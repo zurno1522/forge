@@ -33,8 +33,8 @@ public class SimulationActionLinkageTest extends AITest {
         final Player ai = game.getPlayers().get(1);
         final SpellAbility sa = ability(game, "Shock");
         sa.setActivatingPlayer(ai);
-        game.setRecordAiDecisions(true);
         try (Trace trace = new Trace(game, true)) {
+            game.setRecordAiDecisions(true);
             game.fireEvent(new GameEventShuffle(ai.getView()));
             forge.ai.AiChoiceRecorder.targeting(ai, sa, "EXECUTION", () -> {
                 sa.getTargets().add(game.getPlayers().get(0));
