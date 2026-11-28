@@ -14,7 +14,7 @@ The [COV-008C production admission contract](Simulation-Production-Admission-Con
 
 The [V29 checkpoint contract](Simulation-V29-Cost-Checkpoint-Contract.md) has its [controlled V28/V29 comparison](Simulation-V29-Controlled-Cost-Assessment.md) delivered. The controlled refresh selects no runtime optimization or sampling policy.
 
-The [collector/UTF-8 and representative later-family/failure cohort](Simulation-V29-Pipeline-Cost-Assessment.md) is now delivered, following the profiler unwind hardening. Native Monte Carlo/process-resource validation is the next measurement increment. Encoding/writing remains the leading CPU candidate; optimization and optional sampling remain separate subsequent commits.
+The [collector/UTF-8 and representative later-family/failure cohort](Simulation-V29-Pipeline-Cost-Assessment.md) is now delivered, following the profiler unwind hardening. Native Monte Carlo/process resources and the production-shaped hash gate are delivered; optional admission is implemented in its separate coverage-policy commit. Encoding/writing remains the leading CPU candidate. The [selected OPT-004 string-emission contract](Simulation-String-Encoder-Optimization-Contract.md) starts the conditional runtime investigation with byte/permission/order compatibility retained.
 
 | Priority | Item | Design and completion criteria |
 | --- | --- | --- |
