@@ -21,3 +21,15 @@ Include actual recorded message replay plus native full/filtered/order/timeout c
 OPT-004 owns string emission and its writer-error regressions. Full producer freezing, copied-controller construction and exact transient retention remain OPT-005/OPT-002. Trusted immutable reuse needs its own representation/ownership contract; ordinary unmodifiable wrappers and arbitrary Number values do not establish deep immutability. Canonical ordering remains OPT-003 and needs new evidence before a runtime change. After this increment, review the refreshed phase/allocation evidence and select or defer those conditional items explicitly, in separate commits.
 
 Design and runtime implementation retain separate commits. This contract changes no production behavior or measurements.
+
+## Delivered writer-error prerequisite
+
+The actual writer close regression fails against ff770754252: when flush and close
+throw the same IOException instance, Throwable.addSuppressed rejects self-suppression
+and masks it with IllegalArgumentException. The separate fix skips only that
+self-suppression. Four writer cases pass afterward, preserving the primary error,
+retaining a distinct secondary error, attempting both operations once and retiring
+the writer even after failure. Healthy JSON/UTF-8 behavior is unchanged. See the
+[fail-before/pass-after receipt](assessments/OPT-004-writer-close/checks.json).
+This is a branch trace-writer defect, not an upstream rules/card bug or an encoder
+speedup; the bulk-emission work remains a separate increment.

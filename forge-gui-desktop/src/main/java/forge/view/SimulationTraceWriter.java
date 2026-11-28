@@ -49,7 +49,7 @@ final class SimulationTraceWriter implements AutoCloseable {
         IOException failure = null;
         try { writer.flush(); } catch (IOException e) { failure = e; }
         try { writer.close(); } catch (IOException e) {
-            if (failure == null) { failure = e; } else { failure.addSuppressed(e); }
+            if (failure == null) { failure = e; } else if (failure != e) { failure.addSuppressed(e); }
         } finally { closed = true; }
         if (failure != null) { throw failure; }
     }

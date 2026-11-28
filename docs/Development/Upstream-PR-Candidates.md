@@ -151,3 +151,10 @@ Track this with PR-003 as an enhancement candidate; consider whether the neutral
 COV-008B native timeout testing exposed two outcomes from one game: initialization overwrote GameOver with Mulligan/Play after a forced draw. No admission State had been created, so the experimental policy had not run. GameAction now checks terminal state and writes each startup stage under Game's existing monitor. Public setAge and snapshot/restart semantics remain unchanged. Both native regression paths fail before the fix and pass after it; the focused suite passes 37 cases.
 
 On 2026-11-27, fetched master GameAction/Game sources still contain the unguarded assignments and setter. Review covered all 242 open PR titles/bodies and changed filenames for the seven nearest candidates (#12253, #13098, #12246, #12790, #11627, #11314, #12180); no superseding fix was identified in that scoped review. This is not an exhaustive unrelated-patch audit or upstream runtime validation. Adapt the regression's branch draw helper and rerun then-current upstream CI before a PR. No upstream PR opened. [Reproduction, retained invalid trace and review](Simulation-Startup-Termination-Hardening.md).
+
+Trace follow-up: optional V29 hash-four admission remains part of PR-003's
+observation enhancement, with prefix retained as default. Its setup/accounting-cap
+fixes and the writer-close fix for a repeated IOException belong to this branch's
+tracing implementation. They are not established upstream engine/card defects.
+See [optional admission](Simulation-Optional-Hash-Admission.md) and the
+[writer-error prerequisite](Simulation-String-Encoder-Optimization-Contract.md#delivered-writer-error-prerequisite).

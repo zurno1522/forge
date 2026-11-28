@@ -2,7 +2,11 @@ package forge.view;
 
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import org.testng.annotations.DataProvider;
 
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.StringWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.LinkedHashMap;
@@ -10,6 +14,24 @@ import java.util.List;
 import java.util.Map;
 
 public class SimulationTraceWriterTest {
+    @DataProvider public Object[][] closeFailures() { return new Object[][]{{true},{false}}; }
+
+    @Test(dataProvider="closeFailures",groups={"UnitTest","fast"})
+    public void closePreservesPrimaryIOExceptionAndRetiresTheWriter(boolean sameFailure) throws Exception {
+        final IOException primary=new IOException("flush failed"),secondary=sameFailure?primary:new IOException("close failed");
+        final int[] calls={0,0};
+        final BufferedWriter backend=new BufferedWriter(new StringWriter()) {
+            @Override public void flush() throws IOException {calls[0]++;throw primary;}
+            @Override public void close() throws IOException {calls[1]++;throw secondary;}
+        };
+        final var constructor=SimulationTraceWriter.class.getDeclaredConstructor(BufferedWriter.class);constructor.setAccessible(true);
+        final var writer=constructor.newInstance(backend);
+        Assert.assertSame(Assert.expectThrows(IOException.class,writer::close),primary);
+        Assert.assertEquals(calls,new int[]{1,1});
+        Assert.assertEquals(primary.getSuppressed().length,sameFailure?0:1);
+        if(!sameFailure)Assert.assertSame(primary.getSuppressed()[0],secondary);
+        writer.close();Assert.assertEquals(calls,new int[]{1,1});
+    }
     @Test(groups = { "UnitTest", "fast" })
     public void writesOneJsonObjectPerLineWithStableNestedShapes() throws Exception {
         final Path file = Files.createTempFile("forge-sim-trace-", ".jsonl");

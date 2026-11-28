@@ -1,0 +1,20 @@
+{
+  "scope": "BRANCH_TRACE_WRITER_CLOSE_FAILURE_VISIBILITY",
+  "baseline": "ff770754252",
+  "beforeTests": 4,
+  "beforeFailures": 1,
+  "beforeMessage": "Expected IOException to be thrown, but IllegalArgumentException was thrown",
+  "afterTests": 4,
+  "afterFailures": 0,
+  "sameIOExceptionPreserved": true,
+  "distinctSecondarySuppressed": true,
+  "closeAttemptedOnceAndIdempotentAfterFailure": true,
+  "beforeLogSha256": "0cfbbe3c89b7ea11ff6a4b4f0d660b1011f3c720fe69e74f3c5461280c9f832a",
+  "afterLogSha256": "4fa5bd8f3783bdfdbc0212bae0b4b6da983563afa5b55c71c9fa4de2c6c57129",
+  "sources": {
+    "forge-gui-desktop/src/main/java/forge/view/SimulationTraceWriter.java": "b2f2f39dfb6c8057307577d0e875618f0ea1ff3cbf5368abd83b9f1ed2fe51c6",
+    "forge-gui-desktop/src/test/java/forge/view/SimulationTraceWriterTest.java": "a0671c544ce3ac3024a02fd12edbceb12e6d1188a140da518ffdadf7bcc52856"
+  },
+  "runtimeWireChanges": false,
+  "trainingReady": false
+}
