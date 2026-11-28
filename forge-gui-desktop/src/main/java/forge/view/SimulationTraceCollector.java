@@ -7,6 +7,7 @@ import forge.ai.AiActionExecutionEvent;
 import forge.ai.AiActionReference;
 import forge.ai.AiChoiceEvent;
 import forge.ai.PlayerControllerAi;
+import forge.ai.AiInputCaptureConfig;
 import forge.ai.AiObservationAccounting;
 import forge.card.GamePieceType;
 import forge.game.Game;
@@ -46,6 +47,7 @@ final class SimulationTraceCollector {
     private final Game game;
     private final SimulationTraceWriter writer;
     private final SimulationTraceWriter decisionWriter;
+    private final AiInputCaptureConfig inputCaptureConfig;
     private final int gameNumber;
     private final Map<LobbyPlayer, Integer> participantIds;
     private final Integer matchId;
@@ -73,6 +75,15 @@ final class SimulationTraceCollector {
             final SimulationTraceWriter decisionWriter, final int gameNumber,
             final Map<LobbyPlayer, Integer> participantIds, final Integer matchId,
             final Integer gameInMatch, final Integer tournamentRound) {
+        this(game, writer, decisionWriter, gameNumber, participantIds, matchId, gameInMatch,
+                tournamentRound, AiInputCaptureConfig.prefix());
+    }
+
+    SimulationTraceCollector(final Game game, final SimulationTraceWriter writer,
+            final SimulationTraceWriter decisionWriter, final int gameNumber,
+            final Map<LobbyPlayer, Integer> participantIds, final Integer matchId,
+            final Integer gameInMatch, final Integer tournamentRound, final AiInputCaptureConfig inputCaptureConfig) {
+        this.inputCaptureConfig = java.util.Objects.requireNonNull(inputCaptureConfig, "input capture configuration");
         this.game = game;
         this.writer = writer;
         this.decisionWriter = decisionWriter;
@@ -86,9 +97,11 @@ final class SimulationTraceCollector {
     void attach() {
         int participants = 0;
         for (final Player player : game.getPlayers()) {
-            if (participants++ == 16) { accountingReceipt.incomplete(); break; }
-            if (player.getController() instanceof PlayerControllerAi ai) {
-                ai.configureInputCapture();
+            // Policy setup applies to every original AI; the source-ledger cap only limits accounting.
+            final PlayerControllerAi ai = player.getController() instanceof PlayerControllerAi controller ? controller : null;
+            if (ai != null) { ai.configureInputCapture(inputCaptureConfig); }
+            if (participants++ >= 16) { accountingReceipt.incomplete(); continue; }
+            if (ai != null) {
                 accountingPlayers.put(player.getId(), ai);
                 accountingSources.add(ai.configureObservationAccounting());
             }

@@ -65,16 +65,29 @@ import java.util.stream.Collectors;
 public class PlayerControllerAi extends PlayerController {
     private final AiController brains;
     private AiInputContext.State inputContextState;
+    private AiInputCaptureConfig inputCaptureConfig = AiInputCaptureConfig.prefix();
+    private boolean inputCaptureConfigured;
     private volatile AiObservationAccounting observationAccounting;
     private final Game inputContextGame;
     private final boolean originalInputContextOwner;
 
-    /** Setup only; never resets an existing budget or capture counter. Prefix is the only supported policy. */
+    /** Setup only; never resets an existing budget or capture counter. */
     public synchronized void configureInputCapture() {
+        configureInputCapture(AiInputCaptureConfig.prefix());
+    }
+
+    /** Explicit observation-only configuration, before recording or disclosure intake. */
+    public synchronized void configureInputCapture(final AiInputCaptureConfig config) {
+        java.util.Objects.requireNonNull(config, "input capture configuration");
         if (!ownsInputContext() || inputContextGame.isSimulationCopy()
                 || inputContextState != null || inputContextGame.isRecordingAiDecisions()) {
             throw new IllegalStateException("Input capture must be configured on the original controller before recording or disclosure intake");
         }
+        if (inputCaptureConfigured && !inputCaptureConfig.equals(config)) {
+            throw new IllegalStateException("Conflicting input capture policy");
+        }
+        inputCaptureConfig = config;
+        inputCaptureConfigured = true;
     }
 
     boolean ownsInputContext() {
@@ -99,7 +112,7 @@ public class PlayerControllerAi extends PlayerController {
         if (!ownsInputContext() || inputContextGame.isSimulationCopy()) {
             throw new IllegalStateException("Input context belongs to the original controller and game");
         }
-        if (inputContextState == null) { inputContextState = new AiInputContext.State(player); }
+        if (inputContextState == null) { inputContextState = new AiInputContext.State(player, inputCaptureConfig); }
         return inputContextState;
     }
 

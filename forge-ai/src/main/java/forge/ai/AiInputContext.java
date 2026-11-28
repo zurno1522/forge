@@ -44,9 +44,14 @@ final class AiInputContext {
     static final class State {
         private final AtomicLong remaining;
         private final AiContextDisclosures disclosures;
-        private final AiInputAdmission admission = new AiInputAdmission();
+        private final AiInputAdmission admission;
 
         State(final Player chooser) {
+            this(chooser, AiInputCaptureConfig.prefix());
+        }
+
+        State(final Player chooser, final AiInputCaptureConfig config) {
+            admission = new AiInputAdmission(config, chooser.getId());
             remaining = new AtomicLong(MAX_GAME_WORK / Math.max(1, chooser.getGame().getRegisteredPlayers().size()));
             disclosures = new AiContextDisclosures(chooser, this::acquireWork);
         }
@@ -102,6 +107,9 @@ final class AiInputContext {
         final Map<String, Object> admission = state.nextAdmission();
         if ("COUNTER_OVERFLOW".equals(admission.get("status"))) {
             return unavailable(chooser, timing, stateBasis, "COUNTER_OVERFLOW", admission);
+        }
+        if ("SAMPLED_OUT".equals(admission.get("status"))) {
+            return unavailable(chooser, timing, stateBasis, "ADMISSION_SAMPLED", admission);
         }
         if (!state.acquireWork()) { return unavailable(chooser, timing, stateBasis, "BUDGET_EXHAUSTED", admission); }
         return new Capture(chooser, timing, stateBasis, open, state, prompt, options, parameters, admission).build();

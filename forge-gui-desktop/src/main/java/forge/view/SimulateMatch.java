@@ -9,6 +9,7 @@ import org.apache.commons.lang3.time.StopWatch;
 
 import forge.LobbyPlayer;
 import forge.ai.AiProfileUtil;
+import forge.ai.AiInputCaptureConfig;
 import forge.ai.simulation.FlatMonteCarloStats;
 import forge.deck.Deck;
 import forge.deck.DeckGroup;
@@ -66,6 +67,10 @@ public class SimulateMatch {
                 }
 
                 options = new ArrayList<>();
+                if ((a.equals("-input-policy") || a.equals("-observation-seed")) && params.containsKey(a.substring(1))) {
+                    System.err.println(a + " must be specified once");
+                    return;
+                }
                 params.put(a.substring(1), options);
             } else if (options != null) {
                 options.add(a);
@@ -112,6 +117,10 @@ public class SimulateMatch {
             decisionFile = params.get("log-decisions").get(0);
         }
 
+        final AiInputCaptureConfig inputCaptureConfig;
+        try { inputCaptureConfig = inputCaptureConfig(params); }
+        catch (IllegalArgumentException invalid) { System.err.println(invalid.getMessage()); return; }
+
         // Flat Monte Carlo is a match preference that only the GUI applies (HostedMatch); without this switch a
         // simulation always runs the plain heuristic AI, whatever the preference says.
         flatMonteCarlo = null;
@@ -152,7 +161,7 @@ public class SimulateMatch {
         }
 
         if (params.containsKey("t")) {
-            simulateTournament(params, rules, outputGamelog, traceFile, decisionFile, seed);
+            simulateTournament(params, rules, outputGamelog, traceFile, decisionFile, seed, inputCaptureConfig);
             System.out.flush();
             return;
         }
@@ -226,7 +235,7 @@ public class SimulateMatch {
                         matchSize != 0 ? "MATCH" : "GAMES",
                         matchSize == 0 ? nGames : null,
                         matchSize != 0 ? rules.getGamesPerMatch() : null,
-                        null, null, seed, pilotMode());
+                        null, null, seed, pilotMode(), inputCaptureConfig);
             }
 
             if (matchSize != 0) {
@@ -264,7 +273,7 @@ public class SimulateMatch {
     }
 
     private static void argumentHelp() {
-        System.out.println("Syntax: forge.exe sim -d <deck1[.dck]> ... <deckX[.dck]> -D [D] -n [N] -m [M] -t [T] -p [P] -f [F] -s [S] -a [A] -mc [on|max|off] -log-game [FILE] -log-decisions [FILE] -q");
+        System.out.println("Syntax: forge.exe sim -d <deck1[.dck]> ... <deckX[.dck]> -D [D] -n [N] -m [M] -t [T] -p [P] -f [F] -s [S] -a [A] -mc [on|max|off] -log-game [FILE] -log-decisions [FILE] -input-policy [prefix|hash4] -observation-seed [S] -q");
         System.out.println("\tsim - stands for simulation mode");
         System.out.println("\tdeck1 (or deck2,...,X) - constructed deck name or filename (has to be quoted when contains multiple words)");
         System.out.println("\tdeck is treated as file if it ends with a dot followed by three numbers or letters");
@@ -278,6 +287,8 @@ public class SimulateMatch {
         System.out.println("\tA - AI profile per player, in the same order as the decks (e.g. -a Default Experimental)");
         System.out.println("\tlog-game - Write structured simulation game events to a JSONL file.");
         System.out.println("\tlog-decisions - Write AI decisions and outcomes without full game tracing.");
+        System.out.println("\tinput-policy - Input capture policy: prefix (default) or hash4. Requires a structured output.");
+        System.out.println("\tobservation-seed - Required nonnegative long seed for hash4, independent of the game seed.");
         System.out.println("\tc - Clock flag. Set the maximum time in seconds before calling the match a draw, defaults to 120.");
         System.out.println("\tmc - Flat Monte Carlo AI refinement for this run, on, max or off (default off in simulations; max = desktop strength). Prints timing statistics at the end when on.");
         System.out.println("\tq - Quiet flag. Output just the game result, not the entire game log.");
@@ -369,8 +380,34 @@ public class SimulateMatch {
                 ? "FLAT_MONTE_CARLO_MAX" : "FLAT_MONTE_CARLO" : "HEURISTIC";
     }
 
+    static AiInputCaptureConfig inputCaptureConfig(final Map<String, List<String>> params) {
+        final boolean policySet = params.containsKey("input-policy"), seedSet = params.containsKey("observation-seed");
+        if (!policySet && !seedSet) { return AiInputCaptureConfig.prefix(); }
+        final List<String> values = params.get("input-policy");
+        if (!policySet || values == null || values.size() != 1) {
+            throw new IllegalArgumentException("-input-policy requires exactly one value: prefix or hash4");
+        }
+        final String policy = values.get(0);
+        final AiInputCaptureConfig result;
+        if ("prefix".equalsIgnoreCase(policy)) {
+            if (seedSet) { throw new IllegalArgumentException("Prefix input capture does not take an observation seed"); }
+            result = AiInputCaptureConfig.prefix();
+        } else if ("hash4".equalsIgnoreCase(policy)) {
+            final List<String> seeds = params.get("observation-seed");
+            if (seeds == null || seeds.size() != 1) {
+                throw new IllegalArgumentException("Hash4 requires exactly one -observation-seed");
+            }
+            try { result = AiInputCaptureConfig.hashFour(Long.parseLong(seeds.get(0))); }
+            catch (NumberFormatException invalid) { throw new IllegalArgumentException("Observation seed must be a nonnegative signed long", invalid); }
+        } else { throw new IllegalArgumentException("Unknown input policy (use prefix or hash4): " + policy); }
+        if (!params.containsKey("log-game") && !params.containsKey("log-decisions")) {
+            throw new IllegalArgumentException("Input capture options require -log-game or -log-decisions");
+        }
+        return result;
+    }
+
     private static void simulateTournament(Map<String, List<String>> params, GameRules rules, boolean outputGamelog,
-            String traceFile, String decisionFile, Long seed) {
+            String traceFile, String decisionFile, Long seed, AiInputCaptureConfig inputCaptureConfig) {
         String tournament = params.get("t").get(0);
         AbstractTournament tourney = null;
         int matchPlayers = params.containsKey("p") ? Integer.parseInt(params.get("p").get(0)) : 2;
@@ -443,7 +480,7 @@ public class SimulateMatch {
             if (traceFile != null || decisionFile != null) {
                 traceRun = SimulationTraceRun.open(traceFile, decisionFile, rules, traceParticipants,
                         "TOURNAMENT", null, rules.getGamesPerMatch(),
-                        tournament.toUpperCase(Locale.ROOT), matchPlayers, seed, pilotMode());
+                        tournament.toUpperCase(Locale.ROOT), matchPlayers, seed, pilotMode(), inputCaptureConfig);
             }
 
             tourney.initializeTournament();

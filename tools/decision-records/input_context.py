@@ -48,22 +48,46 @@ def fields(value, expected, message):
     require(isinstance(value, dict) and set(value) == set(expected.split()), message)
 
 
+def admission_hash_selected(seed, chooser, ordinal):
+    mask = (1 << 64) - 1
+    def mix(value):
+        value = ((value ^ (value >> 30)) * 0xbf58476d1ce4e5b9) & mask
+        value = ((value ^ (value >> 27)) * 0x94d049bb133111eb) & mask
+        return value ^ (value >> 31)
+    return (mix(ordinal ^ mix((seed + chooser) & mask)) & 3) == 0
+
+
 def validate_admission(context):
     a = context['admission']
     fields(a, 'schemaVersion policy denominator observationSeed ordinal status', 'invalid admission fields')
     require(integer(a['schemaVersion']) and a['schemaVersion'] == 1, 'unsupported admission version')
-    require(a['observationSeed'] is None, 'prefix admission has an observation seed')
-    require(a['status'] in ('ADMITTED', 'BYPASSED', 'UNESTABLISHED', 'COUNTER_OVERFLOW'), 'unknown admission status')
-    known = a['status'] in ('ADMITTED', 'COUNTER_OVERFLOW')
+    require(a['status'] in ('ADMITTED', 'SAMPLED_OUT', 'BYPASSED', 'UNESTABLISHED', 'COUNTER_OVERFLOW'), 'unknown admission status')
+    known = a['status'] in ('ADMITTED', 'SAMPLED_OUT', 'COUNTER_OVERFLOW')
     if known:
-        require(a['policy'] == 'FIXED_SHARE_PREFIX_V1' and integer(a['denominator']) and a['denominator'] == 1,
-                'unsupported admission policy/denominator')
+        if a['policy'] == 'FIXED_SHARE_PREFIX_V1':
+            require(integer(a['denominator']) and a['denominator'] == 1 and a['observationSeed'] is None,
+                    'invalid prefix admission configuration')
+        else:
+            require(a['policy'] == 'HASH_THINNED_V1' and integer(a['denominator']) and a['denominator'] == 4,
+                    'unsupported admission policy/denominator')
+            require(integer(a['observationSeed']) and 0 <= a['observationSeed'] < 1 << 63,
+                    'invalid observation seed')
+            chooser = context['perspective']['chooserPlayerId']
+            require(integer(chooser) and 0 <= chooser < 1 << 63, 'invalid admission player key')
     else:
-        require(a['policy'] is None and a['denominator'] is None, 'unknown gate claims a policy')
-    if a['status'] == 'ADMITTED':
+        require(a['policy'] is None and a['denominator'] is None and a['observationSeed'] is None, 'unknown gate claims a policy')
+    if a['status'] in ('ADMITTED', 'SAMPLED_OUT'):
         require(integer(a['ordinal']) and 0 < a['ordinal'] < 1 << 63, 'invalid admission ordinal')
+        if a['policy'] == 'HASH_THINNED_V1':
+            require((a['status'] == 'ADMITTED') == admission_hash_selected(a['observationSeed'], chooser, a['ordinal']),
+                    'admission status differs from deterministic hash')
+        if a['status'] == 'SAMPLED_OUT':
+            require(a['policy'] == 'HASH_THINNED_V1' and context['status'] == 'UNAVAILABLE'
+                    and context['omissions'] == [dict(component='CONTEXT', reason='ADMISSION_SAMPLED')],
+                    'sampled admission status/omission mismatch')
+            return
         require(not any(o['component'] in ('CONTEXT', 'PERSPECTIVE') and o['reason'] in
-                        ('HIDDEN', 'UNSUPPORTED', 'CAPTURE_FAILED', 'NO_AUDITED_INPUT_BOUNDARY', 'COUNTER_OVERFLOW')
+                        ('HIDDEN', 'UNSUPPORTED', 'CAPTURE_FAILED', 'NO_AUDITED_INPUT_BOUNDARY', 'COUNTER_OVERFLOW', 'ADMISSION_SAMPLED')
                         for o in context['omissions']), 'admitted gate has a bypass/unknown omission')
     else:
         require(a['ordinal'] is None and context['status'] == 'UNAVAILABLE', 'unissued ticket claims captured input')
@@ -103,7 +127,8 @@ def validate(value, chooser_id, known_players=None, *, parameters_allowed=False)
     for omission in omissions:
         fields(omission, 'component reason', 'invalid omission fields')
         require(omission['component'] in COMPONENTS | ({'STACK'} if version >= 2 else set()) | ({'PROMPT'} if version >= 3 else set()) | ({'PARAMETERS'} if version >= 16 else set())
-                and omission['reason'] in (REASONS | ({'COUNTER_OVERFLOW'} if version >= 10 else set())), 'unknown omission')
+                and omission['reason'] in (REASONS | ({'COUNTER_OVERFLOW'} if version >= 10 else set())
+                    | ({'ADMISSION_SAMPLED'} if version >= 29 else set())), 'unknown omission')
     require(bool(omissions) == (value['status'] != 'CAPTURED'), 'capture status/omission mismatch')
     if version >= 29: validate_admission(value)
     diagnostic = value['diagnostics']

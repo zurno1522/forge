@@ -375,3 +375,28 @@ to the installed/candidate comparison. It accepts the same required paths plus
 with `summarize-prefix-control.py`. Keep its diagnostic scope separate from the
 original hash-four costs. The [follow-up assessment](../../../docs/Development/Simulation-Hash-Prefix-Control-Assessment.md)
 records matching semantics/disassembly and the remaining host/JVM uncertainty.
+
+## Ordinary optional hash native validation
+
+`run-hash-native.py` accepts the required classpath/JDK/profile/output paths and
+uses source-pinned prefix V29 commit 4b36448d61d as a compatibility control.
+It compiles the reference into a separate directory, never switching the active
+checkout. Twelve sequential runs cover damage, repeated choices, Commander,
+timeouts and actual Monte Carlo rollouts. A separate RNG-only launcher installs
+no admission hooks, attempt monitors or game subscriptions. After collection:
+
+```sh
+python3 tools/decision-records/input-context-benchmark/validate-hash-native.py \
+  /path/to/native-results --output /path/to/revalidation.json
+```
+
+The additional verifier checks the complete AI/engine message interleaving,
+not merely the two separate subsequences. Prefix controls retain represented
+inputs; hash controls allow only named input availability/accounting differences.
+Monte Carlo and timeout runs remain outside deterministic normal comparisons.
+See the [optional policy assessment](../../../docs/Development/Simulation-Optional-Hash-Admission.md).
+
+The earlier isolated hash-four overlay is historical and targets prefix-only
+source at 4b36448d61d. Its checked hooks reject the now-integrated producer; use
+a source-pinned checkout to reproduce that cost evidence rather than installing
+a second gate into current production classes.

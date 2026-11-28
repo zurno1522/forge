@@ -1,0 +1,722 @@
+[
+  {
+    "seed": 0,
+    "playerId": 0,
+    "ordinal": 1,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 0,
+    "ordinal": 2,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 0,
+    "ordinal": 3,
+    "selected": true
+  },
+  {
+    "seed": 0,
+    "playerId": 0,
+    "ordinal": 4,
+    "selected": true
+  },
+  {
+    "seed": 0,
+    "playerId": 0,
+    "ordinal": 127,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 0,
+    "ordinal": 2147483648,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 0,
+    "ordinal": 9007199254740992,
+    "selected": true
+  },
+  {
+    "seed": 0,
+    "playerId": 0,
+    "ordinal": 9223372036854775807,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 1,
+    "ordinal": 1,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 1,
+    "ordinal": 2,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 1,
+    "ordinal": 3,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 1,
+    "ordinal": 4,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 1,
+    "ordinal": 127,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 1,
+    "ordinal": 2147483648,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 1,
+    "ordinal": 9007199254740992,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 1,
+    "ordinal": 9223372036854775807,
+    "selected": true
+  },
+  {
+    "seed": 0,
+    "playerId": 7,
+    "ordinal": 1,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 7,
+    "ordinal": 2,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 7,
+    "ordinal": 3,
+    "selected": true
+  },
+  {
+    "seed": 0,
+    "playerId": 7,
+    "ordinal": 4,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 7,
+    "ordinal": 127,
+    "selected": true
+  },
+  {
+    "seed": 0,
+    "playerId": 7,
+    "ordinal": 2147483648,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 7,
+    "ordinal": 9007199254740992,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 7,
+    "ordinal": 9223372036854775807,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 2147483647,
+    "ordinal": 1,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 2147483647,
+    "ordinal": 2,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 2147483647,
+    "ordinal": 3,
+    "selected": true
+  },
+  {
+    "seed": 0,
+    "playerId": 2147483647,
+    "ordinal": 4,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 2147483647,
+    "ordinal": 127,
+    "selected": true
+  },
+  {
+    "seed": 0,
+    "playerId": 2147483647,
+    "ordinal": 2147483648,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 2147483647,
+    "ordinal": 9007199254740992,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 2147483647,
+    "ordinal": 9223372036854775807,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 9223372036854775807,
+    "ordinal": 1,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 9223372036854775807,
+    "ordinal": 2,
+    "selected": true
+  },
+  {
+    "seed": 0,
+    "playerId": 9223372036854775807,
+    "ordinal": 3,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 9223372036854775807,
+    "ordinal": 4,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 9223372036854775807,
+    "ordinal": 127,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 9223372036854775807,
+    "ordinal": 2147483648,
+    "selected": false
+  },
+  {
+    "seed": 0,
+    "playerId": 9223372036854775807,
+    "ordinal": 9007199254740992,
+    "selected": true
+  },
+  {
+    "seed": 0,
+    "playerId": 9223372036854775807,
+    "ordinal": 9223372036854775807,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 0,
+    "ordinal": 1,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 0,
+    "ordinal": 2,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 0,
+    "ordinal": 3,
+    "selected": true
+  },
+  {
+    "seed": 7,
+    "playerId": 0,
+    "ordinal": 4,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 0,
+    "ordinal": 127,
+    "selected": true
+  },
+  {
+    "seed": 7,
+    "playerId": 0,
+    "ordinal": 2147483648,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 0,
+    "ordinal": 9007199254740992,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 0,
+    "ordinal": 9223372036854775807,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 1,
+    "ordinal": 1,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 1,
+    "ordinal": 2,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 1,
+    "ordinal": 3,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 1,
+    "ordinal": 4,
+    "selected": true
+  },
+  {
+    "seed": 7,
+    "playerId": 1,
+    "ordinal": 127,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 1,
+    "ordinal": 2147483648,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 1,
+    "ordinal": 9007199254740992,
+    "selected": true
+  },
+  {
+    "seed": 7,
+    "playerId": 1,
+    "ordinal": 9223372036854775807,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 7,
+    "ordinal": 1,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 7,
+    "ordinal": 2,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 7,
+    "ordinal": 3,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 7,
+    "ordinal": 4,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 7,
+    "ordinal": 127,
+    "selected": true
+  },
+  {
+    "seed": 7,
+    "playerId": 7,
+    "ordinal": 2147483648,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 7,
+    "ordinal": 9007199254740992,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 7,
+    "ordinal": 9223372036854775807,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 2147483647,
+    "ordinal": 1,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 2147483647,
+    "ordinal": 2,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 2147483647,
+    "ordinal": 3,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 2147483647,
+    "ordinal": 4,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 2147483647,
+    "ordinal": 127,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 2147483647,
+    "ordinal": 2147483648,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 2147483647,
+    "ordinal": 9007199254740992,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 2147483647,
+    "ordinal": 9223372036854775807,
+    "selected": true
+  },
+  {
+    "seed": 7,
+    "playerId": 9223372036854775807,
+    "ordinal": 1,
+    "selected": true
+  },
+  {
+    "seed": 7,
+    "playerId": 9223372036854775807,
+    "ordinal": 2,
+    "selected": true
+  },
+  {
+    "seed": 7,
+    "playerId": 9223372036854775807,
+    "ordinal": 3,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 9223372036854775807,
+    "ordinal": 4,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 9223372036854775807,
+    "ordinal": 127,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 9223372036854775807,
+    "ordinal": 2147483648,
+    "selected": true
+  },
+  {
+    "seed": 7,
+    "playerId": 9223372036854775807,
+    "ordinal": 9007199254740992,
+    "selected": false
+  },
+  {
+    "seed": 7,
+    "playerId": 9223372036854775807,
+    "ordinal": 9223372036854775807,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 0,
+    "ordinal": 1,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 0,
+    "ordinal": 2,
+    "selected": true
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 0,
+    "ordinal": 3,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 0,
+    "ordinal": 4,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 0,
+    "ordinal": 127,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 0,
+    "ordinal": 2147483648,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 0,
+    "ordinal": 9007199254740992,
+    "selected": true
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 0,
+    "ordinal": 9223372036854775807,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 1,
+    "ordinal": 1,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 1,
+    "ordinal": 2,
+    "selected": true
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 1,
+    "ordinal": 3,
+    "selected": true
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 1,
+    "ordinal": 4,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 1,
+    "ordinal": 127,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 1,
+    "ordinal": 2147483648,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 1,
+    "ordinal": 9007199254740992,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 1,
+    "ordinal": 9223372036854775807,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 7,
+    "ordinal": 1,
+    "selected": true
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 7,
+    "ordinal": 2,
+    "selected": true
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 7,
+    "ordinal": 3,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 7,
+    "ordinal": 4,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 7,
+    "ordinal": 127,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 7,
+    "ordinal": 2147483648,
+    "selected": true
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 7,
+    "ordinal": 9007199254740992,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 7,
+    "ordinal": 9223372036854775807,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 2147483647,
+    "ordinal": 1,
+    "selected": true
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 2147483647,
+    "ordinal": 2,
+    "selected": true
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 2147483647,
+    "ordinal": 3,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 2147483647,
+    "ordinal": 4,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 2147483647,
+    "ordinal": 127,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 2147483647,
+    "ordinal": 2147483648,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 2147483647,
+    "ordinal": 9007199254740992,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 2147483647,
+    "ordinal": 9223372036854775807,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 9223372036854775807,
+    "ordinal": 1,
+    "selected": true
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 9223372036854775807,
+    "ordinal": 2,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 9223372036854775807,
+    "ordinal": 3,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 9223372036854775807,
+    "ordinal": 4,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 9223372036854775807,
+    "ordinal": 127,
+    "selected": true
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 9223372036854775807,
+    "ordinal": 2147483648,
+    "selected": false
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 9223372036854775807,
+    "ordinal": 9007199254740992,
+    "selected": true
+  },
+  {
+    "seed": 9223372036854775807,
+    "playerId": 9223372036854775807,
+    "ordinal": 9223372036854775807,
+    "selected": true
+  }
+]

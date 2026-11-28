@@ -1,0 +1,635 @@
+{
+  "scope": "ORDINARY_V29_OPTIONAL_HASH_NATIVE_VALIDATION",
+  "trainingReady": false,
+  "runs": [
+    {
+      "label": "damage-BASE",
+      "status": "NORMAL",
+      "processWallSeconds": 16.948173979995772,
+      "gameStartedObserved": true,
+      "initialShuffles": 2,
+      "decisions": 74,
+      "outcomeEligibleDecisions": 74,
+      "inputStatuses": {
+        "PARTIAL": 650,
+        "ABSENT": 31,
+        "CAPTURED": 4
+      },
+      "admissionAudit": {
+        "schemaVersion": 1,
+        "scope": "OBSERVED_V29_CONTEXT_REFERENCES_ONLY",
+        "records": 654,
+        "statuses": {
+          "ADMITTED": 654
+        },
+        "policies": {
+          "FIXED_SHARE_PREFIX_V1": 654
+        }
+      },
+      "contextOmissions": {
+        "DISCLOSURES:UNSUPPORTED": 650
+      },
+      "lastDeclaredAvailableReferenceTurn": 22,
+      "searchRecords": 0,
+      "rollouts": 0,
+      "searchDecidedByRollouts": 0,
+      "searchReasons": {},
+      "sourceCounts": {
+        "entered": 549,
+        "prepared": 549,
+        "omitted": 0,
+        "callbackStarted": 549,
+        "callbackReturned": 549,
+        "callbackThrew": 0,
+        "inputUnavailable": 0,
+        "startAttempts": 549,
+        "startReturned": 549,
+        "terminalAttempts": 549,
+        "terminalReturned": 549,
+        "finished": 549,
+        "observationFailures": 0,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0
+      }
+    },
+    {
+      "label": "damage-PREFIX",
+      "status": "NORMAL",
+      "processWallSeconds": 16.522277572003077,
+      "gameStartedObserved": true,
+      "initialShuffles": 2,
+      "decisions": 74,
+      "outcomeEligibleDecisions": 74,
+      "inputStatuses": {
+        "PARTIAL": 650,
+        "ABSENT": 31,
+        "CAPTURED": 4
+      },
+      "admissionAudit": {
+        "schemaVersion": 1,
+        "scope": "OBSERVED_V29_CONTEXT_REFERENCES_ONLY",
+        "records": 654,
+        "statuses": {
+          "ADMITTED": 654
+        },
+        "policies": {
+          "FIXED_SHARE_PREFIX_V1": 654
+        }
+      },
+      "contextOmissions": {
+        "DISCLOSURES:UNSUPPORTED": 650
+      },
+      "lastDeclaredAvailableReferenceTurn": 22,
+      "searchRecords": 0,
+      "rollouts": 0,
+      "searchDecidedByRollouts": 0,
+      "searchReasons": {},
+      "sourceCounts": {
+        "entered": 549,
+        "prepared": 549,
+        "omitted": 0,
+        "callbackStarted": 549,
+        "callbackReturned": 549,
+        "callbackThrew": 0,
+        "inputUnavailable": 0,
+        "startAttempts": 549,
+        "startReturned": 549,
+        "terminalAttempts": 549,
+        "terminalReturned": 549,
+        "finished": 549,
+        "observationFailures": 0,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0
+      }
+    },
+    {
+      "label": "damage-HASH4",
+      "status": "NORMAL",
+      "processWallSeconds": 14.125224461997277,
+      "gameStartedObserved": true,
+      "initialShuffles": 2,
+      "decisions": 74,
+      "outcomeEligibleDecisions": 74,
+      "inputStatuses": {
+        "UNAVAILABLE": 489,
+        "PARTIAL": 165,
+        "ABSENT": 31
+      },
+      "admissionAudit": {
+        "schemaVersion": 1,
+        "scope": "OBSERVED_V29_CONTEXT_REFERENCES_ONLY",
+        "records": 654,
+        "statuses": {
+          "SAMPLED_OUT": 489,
+          "ADMITTED": 165
+        },
+        "policies": {
+          "HASH_THINNED_V1": 654
+        },
+        "byConfiguration": [
+          {
+            "policy": "HASH_THINNED_V1",
+            "denominator": 4,
+            "observationSeed": 7,
+            "records": 654,
+            "statuses": {
+              "SAMPLED_OUT": 489,
+              "ADMITTED": 165
+            }
+          }
+        ]
+      },
+      "contextOmissions": {
+        "CONTEXT:ADMISSION_SAMPLED": 489,
+        "DISCLOSURES:UNSUPPORTED": 165
+      },
+      "lastDeclaredAvailableReferenceTurn": 22,
+      "searchRecords": 0,
+      "rollouts": 0,
+      "searchDecidedByRollouts": 0,
+      "searchReasons": {},
+      "sourceCounts": {
+        "entered": 549,
+        "prepared": 549,
+        "omitted": 0,
+        "callbackStarted": 549,
+        "callbackReturned": 549,
+        "callbackThrew": 0,
+        "inputUnavailable": 390,
+        "startAttempts": 549,
+        "startReturned": 549,
+        "terminalAttempts": 549,
+        "terminalReturned": 549,
+        "finished": 549,
+        "observationFailures": 0,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0
+      }
+    },
+    {
+      "label": "repeated-HASH4",
+      "status": "NORMAL",
+      "processWallSeconds": 16.405075011003646,
+      "gameStartedObserved": true,
+      "initialShuffles": 2,
+      "decisions": 39,
+      "outcomeEligibleDecisions": 36,
+      "inputStatuses": {
+        "UNAVAILABLE": 151,
+        "PARTIAL": 46,
+        "CAPTURED": 5
+      },
+      "admissionAudit": {
+        "schemaVersion": 1,
+        "scope": "OBSERVED_V29_CONTEXT_REFERENCES_ONLY",
+        "records": 202,
+        "statuses": {
+          "SAMPLED_OUT": 151,
+          "ADMITTED": 51
+        },
+        "policies": {
+          "HASH_THINNED_V1": 202
+        },
+        "byConfiguration": [
+          {
+            "policy": "HASH_THINNED_V1",
+            "denominator": 4,
+            "observationSeed": 7,
+            "records": 202,
+            "statuses": {
+              "SAMPLED_OUT": 151,
+              "ADMITTED": 51
+            }
+          }
+        ]
+      },
+      "contextOmissions": {
+        "CONTEXT:ADMISSION_SAMPLED": 151,
+        "DISCLOSURES:UNSUPPORTED": 46
+      },
+      "lastDeclaredAvailableReferenceTurn": 11,
+      "searchRecords": 0,
+      "rollouts": 0,
+      "searchDecidedByRollouts": 0,
+      "searchReasons": {},
+      "sourceCounts": {
+        "entered": 163,
+        "prepared": 163,
+        "omitted": 0,
+        "callbackStarted": 163,
+        "callbackReturned": 163,
+        "callbackThrew": 0,
+        "inputUnavailable": 123,
+        "startAttempts": 163,
+        "startReturned": 163,
+        "terminalAttempts": 163,
+        "terminalReturned": 163,
+        "finished": 163,
+        "observationFailures": 0,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0
+      }
+    },
+    {
+      "label": "repeated-PREFIX",
+      "status": "NORMAL",
+      "processWallSeconds": 12.392622886996833,
+      "gameStartedObserved": true,
+      "initialShuffles": 2,
+      "decisions": 39,
+      "outcomeEligibleDecisions": 36,
+      "inputStatuses": {
+        "PARTIAL": 183,
+        "CAPTURED": 19
+      },
+      "admissionAudit": {
+        "schemaVersion": 1,
+        "scope": "OBSERVED_V29_CONTEXT_REFERENCES_ONLY",
+        "records": 202,
+        "statuses": {
+          "ADMITTED": 202
+        },
+        "policies": {
+          "FIXED_SHARE_PREFIX_V1": 202
+        }
+      },
+      "contextOmissions": {
+        "DISCLOSURES:UNSUPPORTED": 181,
+        "STACK:UNRESOLVED_BINDING": 2
+      },
+      "lastDeclaredAvailableReferenceTurn": 12,
+      "searchRecords": 0,
+      "rollouts": 0,
+      "searchDecidedByRollouts": 0,
+      "searchReasons": {},
+      "sourceCounts": {
+        "entered": 163,
+        "prepared": 163,
+        "omitted": 0,
+        "callbackStarted": 163,
+        "callbackReturned": 163,
+        "callbackThrew": 0,
+        "inputUnavailable": 0,
+        "startAttempts": 163,
+        "startReturned": 163,
+        "terminalAttempts": 163,
+        "terminalReturned": 163,
+        "finished": 163,
+        "observationFailures": 0,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0
+      }
+    },
+    {
+      "label": "repeated-BASE",
+      "status": "NORMAL",
+      "processWallSeconds": 14.525988344001235,
+      "gameStartedObserved": true,
+      "initialShuffles": 2,
+      "decisions": 39,
+      "outcomeEligibleDecisions": 36,
+      "inputStatuses": {
+        "PARTIAL": 183,
+        "CAPTURED": 19
+      },
+      "admissionAudit": {
+        "schemaVersion": 1,
+        "scope": "OBSERVED_V29_CONTEXT_REFERENCES_ONLY",
+        "records": 202,
+        "statuses": {
+          "ADMITTED": 202
+        },
+        "policies": {
+          "FIXED_SHARE_PREFIX_V1": 202
+        }
+      },
+      "contextOmissions": {
+        "DISCLOSURES:UNSUPPORTED": 181,
+        "STACK:UNRESOLVED_BINDING": 2
+      },
+      "lastDeclaredAvailableReferenceTurn": 12,
+      "searchRecords": 0,
+      "rollouts": 0,
+      "searchDecidedByRollouts": 0,
+      "searchReasons": {},
+      "sourceCounts": {
+        "entered": 163,
+        "prepared": 163,
+        "omitted": 0,
+        "callbackStarted": 163,
+        "callbackReturned": 163,
+        "callbackThrew": 0,
+        "inputUnavailable": 0,
+        "startAttempts": 163,
+        "startReturned": 163,
+        "terminalAttempts": 163,
+        "terminalReturned": 163,
+        "finished": 163,
+        "observationFailures": 0,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0
+      }
+    },
+    {
+      "label": "commander-a-PREFIX",
+      "status": "NORMAL",
+      "processWallSeconds": 59.931399591994705,
+      "gameStartedObserved": true,
+      "initialShuffles": 4,
+      "decisions": 189,
+      "outcomeEligibleDecisions": 187,
+      "inputStatuses": {
+        "PARTIAL": 640,
+        "UNAVAILABLE": 1996,
+        "CAPTURED": 21,
+        "ABSENT": 180
+      },
+      "admissionAudit": {
+        "schemaVersion": 1,
+        "scope": "OBSERVED_V29_CONTEXT_REFERENCES_ONLY",
+        "records": 2657,
+        "statuses": {
+          "ADMITTED": 2653,
+          "BYPASSED": 4
+        },
+        "policies": {
+          "FIXED_SHARE_PREFIX_V1": 2653
+        }
+      },
+      "contextOmissions": {
+        "DISCLOSURES:UNSUPPORTED": 623,
+        "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 197,
+        "CONTEXT:BUDGET_EXHAUSTED": 1992,
+        "STACK:UNRESOLVED_BINDING": 19,
+        "DISCLOSURES:OUTSIDE_CAPTURED_PREFIX": 6,
+        "CONTEXT:HIDDEN": 4
+      },
+      "lastDeclaredAvailableReferenceTurn": 28,
+      "searchRecords": 0,
+      "rollouts": 0,
+      "searchDecidedByRollouts": 0,
+      "searchReasons": {},
+      "sourceCounts": {
+        "entered": 2589,
+        "prepared": 2589,
+        "omitted": 0,
+        "callbackStarted": 2589,
+        "callbackReturned": 2589,
+        "callbackThrew": 0,
+        "inputUnavailable": 1857,
+        "startAttempts": 2589,
+        "startReturned": 2589,
+        "terminalAttempts": 2589,
+        "terminalReturned": 2589,
+        "finished": 2589,
+        "observationFailures": 0,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0
+      }
+    },
+    {
+      "label": "commander-a-BASE",
+      "status": "NORMAL",
+      "processWallSeconds": 66.68660390698642,
+      "gameStartedObserved": true,
+      "initialShuffles": 4,
+      "decisions": 189,
+      "outcomeEligibleDecisions": 187,
+      "inputStatuses": {
+        "PARTIAL": 640,
+        "UNAVAILABLE": 1996,
+        "CAPTURED": 21,
+        "ABSENT": 180
+      },
+      "admissionAudit": {
+        "schemaVersion": 1,
+        "scope": "OBSERVED_V29_CONTEXT_REFERENCES_ONLY",
+        "records": 2657,
+        "statuses": {
+          "ADMITTED": 2653,
+          "BYPASSED": 4
+        },
+        "policies": {
+          "FIXED_SHARE_PREFIX_V1": 2653
+        }
+      },
+      "contextOmissions": {
+        "DISCLOSURES:UNSUPPORTED": 623,
+        "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 197,
+        "CONTEXT:BUDGET_EXHAUSTED": 1992,
+        "STACK:UNRESOLVED_BINDING": 19,
+        "DISCLOSURES:OUTSIDE_CAPTURED_PREFIX": 6,
+        "CONTEXT:HIDDEN": 4
+      },
+      "lastDeclaredAvailableReferenceTurn": 28,
+      "searchRecords": 0,
+      "rollouts": 0,
+      "searchDecidedByRollouts": 0,
+      "searchReasons": {},
+      "sourceCounts": {
+        "entered": 2589,
+        "prepared": 2589,
+        "omitted": 0,
+        "callbackStarted": 2589,
+        "callbackReturned": 2589,
+        "callbackThrew": 0,
+        "inputUnavailable": 1857,
+        "startAttempts": 2589,
+        "startReturned": 2589,
+        "terminalAttempts": 2589,
+        "terminalReturned": 2589,
+        "finished": 2589,
+        "observationFailures": 0,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0
+      }
+    },
+    {
+      "label": "commander-a-HASH4",
+      "status": "NORMAL",
+      "processWallSeconds": 70.13489759499498,
+      "gameStartedObserved": true,
+      "initialShuffles": 4,
+      "decisions": 189,
+      "outcomeEligibleDecisions": 187,
+      "inputStatuses": {
+        "UNAVAILABLE": 2001,
+        "PARTIAL": 649,
+        "CAPTURED": 7,
+        "ABSENT": 180
+      },
+      "admissionAudit": {
+        "schemaVersion": 1,
+        "scope": "OBSERVED_V29_CONTEXT_REFERENCES_ONLY",
+        "records": 2657,
+        "statuses": {
+          "SAMPLED_OUT": 1972,
+          "ADMITTED": 681,
+          "BYPASSED": 4
+        },
+        "policies": {
+          "HASH_THINNED_V1": 2653
+        },
+        "byConfiguration": [
+          {
+            "policy": "HASH_THINNED_V1",
+            "denominator": 4,
+            "observationSeed": 7,
+            "records": 2653,
+            "statuses": {
+              "SAMPLED_OUT": 1972,
+              "ADMITTED": 681
+            }
+          }
+        ]
+      },
+      "contextOmissions": {
+        "CONTEXT:ADMISSION_SAMPLED": 1972,
+        "DISCLOSURES:UNSUPPORTED": 614,
+        "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 512,
+        "CONTEXT:BUDGET_EXHAUSTED": 25,
+        "STACK:UNRESOLVED_BINDING": 18,
+        "CONTEXT:HIDDEN": 4,
+        "DISCLOSURES:OUTSIDE_CAPTURED_PREFIX": 3,
+        "STACK:OUTSIDE_CAPTURED_PREFIX": 17
+      },
+      "lastDeclaredAvailableReferenceTurn": 49,
+      "searchRecords": 0,
+      "rollouts": 0,
+      "searchDecidedByRollouts": 0,
+      "searchReasons": {},
+      "sourceCounts": {
+        "entered": 2589,
+        "prepared": 2589,
+        "omitted": 0,
+        "callbackStarted": 2589,
+        "callbackReturned": 2589,
+        "callbackThrew": 0,
+        "inputUnavailable": 1823,
+        "startAttempts": 2589,
+        "startReturned": 2589,
+        "terminalAttempts": 2589,
+        "terminalReturned": 2589,
+        "finished": 2589,
+        "observationFailures": 0,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0
+      }
+    },
+    {
+      "label": "timeout-HASH4",
+      "status": "TIMEOUT",
+      "processWallSeconds": 10.360936969998875,
+      "gameStartedObserved": true,
+      "initialShuffles": 4,
+      "decisions": 0,
+      "outcomeEligibleDecisions": 0,
+      "inputStatuses": {},
+      "admissionAudit": null,
+      "contextOmissions": {},
+      "lastDeclaredAvailableReferenceTurn": null,
+      "searchRecords": 0,
+      "rollouts": 0,
+      "searchDecidedByRollouts": 0,
+      "searchReasons": {},
+      "sourceCounts": {}
+    },
+    {
+      "label": "timeout-PREFIX",
+      "status": "TIMEOUT",
+      "processWallSeconds": 11.73729772400111,
+      "gameStartedObserved": true,
+      "initialShuffles": 4,
+      "decisions": 0,
+      "outcomeEligibleDecisions": 0,
+      "inputStatuses": {},
+      "admissionAudit": null,
+      "contextOmissions": {},
+      "lastDeclaredAvailableReferenceTurn": null,
+      "searchRecords": 0,
+      "rollouts": 0,
+      "searchDecidedByRollouts": 0,
+      "searchReasons": {},
+      "sourceCounts": {}
+    },
+    {
+      "label": "mc-damage-HASH4",
+      "status": "NORMAL",
+      "processWallSeconds": 21.276728002005257,
+      "gameStartedObserved": true,
+      "initialShuffles": 2,
+      "decisions": 96,
+      "outcomeEligibleDecisions": 96,
+      "inputStatuses": {
+        "UNAVAILABLE": 1100,
+        "PARTIAL": 363,
+        "ABSENT": 139,
+        "CAPTURED": 2
+      },
+      "admissionAudit": {
+        "schemaVersion": 1,
+        "scope": "OBSERVED_V29_CONTEXT_REFERENCES_ONLY",
+        "records": 1465,
+        "statuses": {
+          "SAMPLED_OUT": 1100,
+          "ADMITTED": 365
+        },
+        "policies": {
+          "HASH_THINNED_V1": 1465
+        },
+        "byConfiguration": [
+          {
+            "policy": "HASH_THINNED_V1",
+            "denominator": 4,
+            "observationSeed": 7,
+            "records": 1465,
+            "statuses": {
+              "SAMPLED_OUT": 1100,
+              "ADMITTED": 365
+            }
+          }
+        ]
+      },
+      "contextOmissions": {
+        "CONTEXT:ADMISSION_SAMPLED": 1100,
+        "DISCLOSURES:UNSUPPORTED": 363
+      },
+      "lastDeclaredAvailableReferenceTurn": 26,
+      "searchRecords": 21,
+      "rollouts": 99,
+      "searchDecidedByRollouts": 21,
+      "searchReasons": {
+        "kept-heuristic": 16,
+        "wins": 3,
+        "override": 2
+      },
+      "sourceCounts": {
+        "entered": 1354,
+        "prepared": 1354,
+        "omitted": 0,
+        "callbackStarted": 1354,
+        "callbackReturned": 1354,
+        "callbackThrew": 0,
+        "inputUnavailable": 903,
+        "startAttempts": 1354,
+        "startReturned": 1354,
+        "terminalAttempts": 1354,
+        "terminalReturned": 1354,
+        "finished": 1354,
+        "observationFailures": 0,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0
+      }
+    }
+  ]
+}

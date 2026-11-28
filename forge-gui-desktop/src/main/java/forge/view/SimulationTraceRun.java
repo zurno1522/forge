@@ -3,6 +3,7 @@ package forge.view;
 import forge.LobbyPlayer;
 import forge.ai.LobbyPlayerAi;
 import forge.ai.AiObservationAccounting;
+import forge.ai.AiInputCaptureConfig;
 import forge.deck.CardPool;
 import forge.deck.Deck;
 import forge.deck.DeckSection;
@@ -46,11 +47,14 @@ final class SimulationTraceRun implements AutoCloseable {
     private int gamesFailed;
     private boolean finished;
     private final AiObservationAccounting observationAccounting = new AiObservationAccounting();
+    private final AiInputCaptureConfig inputCaptureConfig;
     private long gamesAccounted;
 
-    private SimulationTraceRun(final SimulationTraceWriter writer, final SimulationTraceWriter decisionWriter) {
+    private SimulationTraceRun(final SimulationTraceWriter writer, final SimulationTraceWriter decisionWriter,
+            final AiInputCaptureConfig inputCaptureConfig) {
         this.writer = writer;
         this.decisionWriter = decisionWriter;
+        this.inputCaptureConfig = inputCaptureConfig;
     }
 
     static SimulationTraceRun open(final String filename, final GameRules rules,
@@ -66,6 +70,16 @@ final class SimulationTraceRun implements AutoCloseable {
             final List<RegisteredPlayer> players, final String runMode,
             final Integer requestedGames, final Integer gamesPerMatch,
             final String tournamentType, final Integer playersPerMatch, final Long seed, final String pilotMode) {
+        return open(filename, decisionFilename, rules, players, runMode, requestedGames, gamesPerMatch,
+                tournamentType, playersPerMatch, seed, pilotMode, AiInputCaptureConfig.prefix());
+    }
+
+    static SimulationTraceRun open(final String filename, final String decisionFilename, final GameRules rules,
+            final List<RegisteredPlayer> players, final String runMode,
+            final Integer requestedGames, final Integer gamesPerMatch,
+            final String tournamentType, final Integer playersPerMatch, final Long seed, final String pilotMode,
+            final AiInputCaptureConfig inputCaptureConfig) {
+        java.util.Objects.requireNonNull(inputCaptureConfig, "input capture configuration");
         SimulationTraceWriter writer = null;
         SimulationTraceWriter decisionWriter = null;
         try {
@@ -82,7 +96,7 @@ final class SimulationTraceRun implements AutoCloseable {
             }
             writer = filename == null ? null : SimulationTraceWriter.open(filename);
             decisionWriter = decisionFilename == null ? null : SimulationTraceWriter.open(decisionFilename);
-            final SimulationTraceRun run = new SimulationTraceRun(writer, decisionWriter);
+            final SimulationTraceRun run = new SimulationTraceRun(writer, decisionWriter, inputCaptureConfig);
             run.pilotMode = pilotMode;
             run.writeStarted(rules, players, runMode, requestedGames, gamesPerMatch,
                     tournamentType, playersPerMatch, seed);
@@ -168,7 +182,7 @@ final class SimulationTraceRun implements AutoCloseable {
         gamesAttempted++;
         final SimulationTraceCollector collector =
                 new SimulationTraceCollector(game, writer, decisionWriter, gamesAttempted, participantIds,
-                        matchId, gameInMatch, tournamentRound);
+                        matchId, gameInMatch, tournamentRound, inputCaptureConfig);
         collector.attach();
         game.setRecordAiDecisions(true);
         return collector;

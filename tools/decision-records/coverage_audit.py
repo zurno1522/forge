@@ -37,11 +37,12 @@ def add(count, context, audited, parent_omissions=None):
 
 
 class CoverageAudit:
-    def __init__(self, boundary_groups, turn_groups, audited_boundaries, entry_inventory=None, entry_extensions=None, entry_extensions_v4=None, entry_extensions_v5=None, entry_extensions_v6=None, entry_extensions_v7=None, entry_extensions_v8=None, entry_extensions_v9=None, entry_extensions_v10=None, entry_extensions_v11=None, entry_extensions_v12=None, entry_extensions_v13=None, entry_extensions_v14=None, entry_extensions_v15=None, entry_extensions_v16=None, entry_extensions_v17=None):
+    def __init__(self, boundary_groups, turn_groups, audited_boundaries, entry_inventory=None, entry_extensions=None, entry_extensions_v4=None, entry_extensions_v5=None, entry_extensions_v6=None, entry_extensions_v7=None, entry_extensions_v8=None, entry_extensions_v9=None, entry_extensions_v10=None, entry_extensions_v11=None, entry_extensions_v12=None, entry_extensions_v13=None, entry_extensions_v14=None, entry_extensions_v15=None, entry_extensions_v16=None, entry_extensions_v17=None, *, admission_groups=None):
         self.boundaries = boundary_groups
         self.turns = turn_groups
         self.audited = audited_boundaries
         self.total = counts()
+        self.admission_configs = {} if admission_groups is None else admission_groups
         self.owners = Counter()
         self.entry_inventory = entry_inventory or {}
         self.entries = {key: Counter() for key in ('statuses', 'kinds', 'timings', 'stateBases', 'reasons')}
@@ -62,6 +63,15 @@ class CoverageAudit:
         audited = owner in ('DECISION', 'CHOICE') and boundary in self.audited
         self.owners[owner] += 1
         add(self.total, context, audited, parent_omissions)
+        if context is not None and context.get('admission', {}).get('policy') is not None:
+            a = context['admission']
+            key = (a['policy'], a['denominator'], a['observationSeed'])
+            row = self.admission_configs.get(key)
+            if row is None:
+                row = dict(policy=key[0], denominator=key[1], observationSeed=key[2], records=0, statuses={})
+            row['records'] += 1
+            row['statuses'][a['status']] = row['statuses'].get(a['status'], 0) + 1
+            self.admission_configs[key] = row
         self._group(self.boundaries, (owner, boundary), dict(owner=owner, boundary=boundary), context, audited, parent_omissions)
         key = (run_id, game, turn, player, turn_basis)
         self._group(self.turns, key, dict(runId=run_id, game=game, turn=turn, playerId=player,
@@ -109,6 +119,11 @@ class CoverageAudit:
                 'Repeated frozen references count repeatedly. Gaps and publication order do not establish lost attempts. '
                 'Legacy/absent contexts have unknown admission and are outside this admission denominator. '
                 'UNESTABLISHED can include failed charged work; BYPASSED is a known pre-gate refusal.')
+            if self.total.get('admissionPolicies', {}).get('HASH_THINNED_V1', 0):
+                result['admissionAudit']['byConfiguration'] = sequence('audit_admission_configurations', self.admission_configs.values())
+                result['definitions']['admission'] += (' Configuration groups count observed known-gate references only. '
+                    'Hash thinning is deterministic, not an unbiased probability of captured examples. '
+                    'Sampled-out input does not mean a missing callback; seeds/ordinals are observation metadata outside features.')
         return result
 
 
@@ -117,7 +132,10 @@ def markdown(audit):
     if 'entryLocationAudit' in audit:
         yield 'Independent entry components: ' + json.dumps(audit['entryLocationAudit'], sort_keys=True) + '\n\n'
     if 'admissionAudit' in audit:
-        yield 'Observed V29 admission receipts: ' + json.dumps(audit['admissionAudit'], sort_keys=True) + '\n\n'
+        admission = audit['admissionAudit']
+        yield 'Observed V29 admission receipts: ' + json.dumps({k: v for k, v in admission.items() if k != 'byConfiguration'}, sort_keys=True) + '\n\n'
+        for configuration in admission.get('byConfiguration', ()):
+            yield 'Observed configuration: ' + json.dumps(configuration, sort_keys=True) + '\n\n'
         yield audit['definitions']['admission'] + '\n\n'
     yield (f"Denominator: {audit['totals']['records']} observed records across parent decisions, standalone starts, "
            'nested target records and search operations. These overlap; they are not unique gameplay decisions. '

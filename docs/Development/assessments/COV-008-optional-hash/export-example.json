@@ -1,0 +1,35 @@
+{
+  "source": "damage-HASH4-decisions.jsonl",
+  "outputDirectory": "/workspace/work/hash4-export-example",
+  "files": {
+    "manifest.json": {
+      "bytes": 5078,
+      "sha256": "9ab7ce53809a1eff4dd5473bd2edaf86ecbb886c28d6d1911e0d3b5318710d69"
+    },
+    "coverage.md": {
+      "bytes": 45624,
+      "sha256": "c35c9aa0ad7b9ca2d2f79517f6d893e3bc85fbe4994f6fece0b42705f62c5852"
+    },
+    "coverage.json": {
+      "bytes": 161957,
+      "sha256": "b60d625eb016da61aebeefbcbaa793dfc171e7b726139a5a86c193a58e0fa50c"
+    },
+    "examples.jsonl": {
+      "bytes": 167437,
+      "sha256": "4f39459d074cc472edb0cb988ae0433dbde706ab27a5f667ccb5c44cdb0ef443"
+    },
+    "validation.json": {
+      "bytes": 272,
+      "sha256": "899c529523c52048ed5f8b5b14df132b500cf18c96507eaa14b138654538210a"
+    },
+    "dataset.jsonl": {
+      "bytes": 1062520,
+      "sha256": "fb8933e5d5c8d4f343a7eca31298cada3024dd6e8fa552839d6de4c3b2621f21"
+    },
+    "choices.jsonl": {
+      "bytes": 2216679,
+      "sha256": "c38fdd3f95a687b8cc4b00bba6cbd5709677c1ee115a02f0a33fd776336dbbf2"
+    }
+  },
+  "trainingReady": false
+}
