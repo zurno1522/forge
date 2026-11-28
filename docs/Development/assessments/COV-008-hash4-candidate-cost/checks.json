@@ -1,0 +1,38 @@
+{
+  "timingJvms": 6,
+  "unitJvms": 2,
+  "counterJvms": 3,
+  "measuredTimingRounds": 480,
+  "discardedTimingRounds": 120,
+  "gateTicketsMeasured": 2400000,
+  "fixedCaptureOrCallbackInvocationsMeasured": 266112,
+  "distinctTestNgCases": 20,
+  "eachCleanCheckPassed": 20,
+  "pythonTests": 390,
+  "independentVectors": 120,
+  "prefixSemanticAndSelectedFeatureChecks": true,
+  "unchangedNativeCallbacks": true,
+  "engineRngCallCountsUnchanged": true,
+  "productionClassesUnchanged": true,
+  "sharedObjectsIncludedInGraphs": true,
+  "sourceSha256": {
+    "tools/decision-records/input-context-benchmark/hash-four-candidate/AiInputCaptureConfig.java": "68274f3c3f5f0440ab4d19fb6a1efd2aba829dae2f7ef0dc595e63d94141ce2b",
+    "tools/decision-records/input-context-benchmark/hash-four-candidate/AiInputAdmission.java": "ccdb7b183e9bac722b38784604be6239c1ace26c41538a8d68850d7d02ef6e1e",
+    "tools/decision-records/input-context-benchmark/hash-four-candidate/HashFourCandidateTest.java": "5377cf3d22fa4b126e587d78c80c7b94cb134e749ff8f5bca7847b6b00e35458",
+    "tools/decision-records/input-context-benchmark/hash-four-candidate/HashFourCostProbe.java": "ccabab6ee3312f564abc2c650876a4dc436b4e7b9ba7bf87158b77db41ec7123",
+    "tools/decision-records/input-context-benchmark/hash-four-candidate/run-costs.py": "bc20c215443e0a8114a89d0f370fcb81659aa533a2a168dc682c53836ff8d898",
+    "tools/decision-records/input-context-benchmark/hash-four-candidate/overlay.py": "11dd9a0b849665dfef054d6c466204cb20429681619280ac3bd53b4e9c5b2b2b",
+    "tools/decision-records/input-context-benchmark/hash-four-candidate/summarize-costs.py": "d2d1ad87e4405781aca0daf20c4ffa5b5ddc860a8088236f8684b37e74777421",
+    "tools/decision-records/input-context-benchmark/HashFourCounterCostProbe.java": "f007aa15b8df9cd1590a21cf9142b4b3c534d76531dc9b42d82e4d0d882a057c",
+    "tools/decision-records/input-context-benchmark/run-hash-counter-costs.py": "55c986f409a960d9db290ee9a4078206d91eeaa32cedf80782e048424a28e905",
+    "tools/decision-records/test_hash_four_costs.py": "8e780dbd7e2f1b3195fd1c054344916311105034d8c90b4187d900cce74f102e",
+    "tools/decision-records/input-context-benchmark/fixtures/hash-four-cost-cohort.json.gz": "82c55bb7459c891dc92954b2738a58a6276106bfd68b31bf3fc1c7dab26711b4"
+  },
+  "pythonSuiteLogSha256": "fa12f1dc05e495821f15b827e21fcb67049ea21c20757d85ba055936e27df526",
+  "excluded": {
+    "hash4-candidate-cost-a": "failed model initialization, no complete cohort",
+    "hash4-candidate-cost-final-a": "preliminary; validator exact character-width assumption corrected afterward; raw rows retained as unit fixture only",
+    "hash4-candidate-cost-frozen-a": "Python validation overlapped one timing batch; timing excluded; frozen class artifacts used independently by the later counter cohort"
+  },
+  "trainingReady": false
+}

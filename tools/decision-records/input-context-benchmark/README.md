@@ -345,3 +345,26 @@ The development launcher needs JDK 21; production remains Java 17. No phase agen
 is installed. CPU/all-thread allocation, JVM-lifetime RSS/pool peaks and shutdown
 heap have different scopes; none isolates capture retention or tracing overhead.
 See the [native resource assessment](../../../docs/Development/Simulation-Native-Resource-Cost-Assessment.md).
+
+## Isolated production-shaped hash-four gate
+
+`hash-four-candidate/run-costs.py` accepts the same required classpath/JDK/profile/
+output paths and builds checked V29 source overlays in a separate directory.
+It runs real gate/controller tests, independent long-boundary hash vectors, then
+BASE/PREFIX/HASH4 JVMs. Repeat with `--order hash-first`; avoid other CPU-heavy
+validation while timing. `--checks-only` is explicit and is not a complete cohort.
+
+Validate each full cohort after timing:
+
+```sh
+python3 tools/decision-records/input-context-benchmark/hash-four-candidate/summarize-costs.py \
+  /path/to/candidate-results --output /path/to/candidate-summary.json
+```
+
+`run-hash-counter-costs.py` separately accepts `--candidate-study`, `--classpath-file`,
+`--java-home` and `--output-dir` to measure constructor allocations and object
+graphs against those exact candidate classes with a size-only agent. Its graph
+counts include shared objects and exclude surrounding controller/Game state.
+Neither runner changes production source/classes or exposes a runtime option.
+Ordinary readers still reject hash metadata; omitted input stays separate from
+healthy cost. See the [candidate assessment](../../../docs/Development/Simulation-Hash-Four-Candidate-Cost-Assessment.md).

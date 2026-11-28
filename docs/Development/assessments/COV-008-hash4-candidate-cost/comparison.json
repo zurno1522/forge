@@ -1,0 +1,7061 @@
+{
+  "scope": "ISOLATED_V29_HASH4_COST_CANDIDATE",
+  "groups": [
+    {
+      "mode": "BASE",
+      "kind": "FLOOR",
+      "workload": null,
+      "family": null,
+      "sustained": null,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 18.304265,
+        "minimum": 14.81542,
+        "maximum": 19.40686
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 0.0004,
+        "minimum": 0.0004,
+        "maximum": 0.0004
+      }
+    },
+    {
+      "mode": "BASE",
+      "kind": "GATE",
+      "workload": null,
+      "family": null,
+      "sustained": null,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 168.01869499999998,
+        "minimum": 154.88688,
+        "maximum": 182.88435
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 440.0,
+        "minimum": 440.0,
+        "maximum": 440.0
+      }
+    },
+    {
+      "mode": "BASE",
+      "kind": "CAPTURE",
+      "workload": "SMALL",
+      "family": "CAPTURE",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 51381.078125,
+        "minimum": 46122.3125,
+        "maximum": 58598.34375
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 96306.5,
+        "minimum": 96306.5,
+        "maximum": 96306.5
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        }
+      ]
+    },
+    {
+      "mode": "BASE",
+      "kind": "CAPTURE",
+      "workload": "SMALL",
+      "family": "CAPTURE",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 49664.24625,
+        "minimum": 46130.050833333335,
+        "maximum": 53691.44416666667
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 96376.92666666667,
+        "minimum": 96376.92666666667,
+        "maximum": 96376.92666666667
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        }
+      ]
+    },
+    {
+      "mode": "BASE",
+      "kind": "CAPTURE",
+      "workload": "SMALL",
+      "family": "NUMBER",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 289829.0625,
+        "minimum": 266279.84375,
+        "maximum": 350125.875
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 155586.5,
+        "minimum": 155586.5,
+        "maximum": 155650.5
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        }
+      ]
+    },
+    {
+      "mode": "BASE",
+      "kind": "CAPTURE",
+      "workload": "SMALL",
+      "family": "NUMBER",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 288743.36083333334,
+        "minimum": 282053.12166666664,
+        "maximum": 356142.74833333335
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 155656.95333333334,
+        "minimum": 155656.95333333334,
+        "maximum": 155715.92
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        }
+      ]
+    },
+    {
+      "mode": "BASE",
+      "kind": "CAPTURE",
+      "workload": "SMALL",
+      "family": "ENTITY",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 333475.03125,
+        "minimum": 295592.625,
+        "maximum": 386194.53125
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 176778.5,
+        "minimum": 176778.5,
+        "maximum": 176834.5
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124312
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124312
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124312
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124312
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124312
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124312
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124312
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124312
+        }
+      ]
+    },
+    {
+      "mode": "BASE",
+      "kind": "CAPTURE",
+      "workload": "SMALL",
+      "family": "ENTITY",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 319171.02,
+        "minimum": 306763.5991666667,
+        "maximum": 351477.61916666664
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 176864.95333333334,
+        "minimum": 176848.95333333334,
+        "maximum": 176910.52666666667
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 17592
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 17592
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 17592
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 17592
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 17592
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 17592
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 17592
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 17592
+        }
+      ]
+    },
+    {
+      "mode": "BASE",
+      "kind": "CAPTURE",
+      "workload": "MULTIPLAYER",
+      "family": "CAPTURE",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 238702.125,
+        "minimum": 207050.84375,
+        "maximum": 285335.0625
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 434386.5,
+        "minimum": 434386.5,
+        "maximum": 434386.5
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        }
+      ]
+    },
+    {
+      "mode": "BASE",
+      "kind": "CAPTURE",
+      "workload": "MULTIPLAYER",
+      "family": "CAPTURE",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 50386.58458333333,
+        "minimum": 45392.14083333333,
+        "maximum": 122018.41583333333
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 94389.19333333333,
+        "minimum": 94376.5,
+        "maximum": 94401.88666666667
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        }
+      ]
+    },
+    {
+      "mode": "BASE",
+      "kind": "CAPTURE",
+      "workload": "MULTIPLAYER",
+      "family": "NUMBER",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 1256995.6875,
+        "minimum": 1217818.34375,
+        "maximum": 1445151.75
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 687898.5,
+        "minimum": 687898.5,
+        "maximum": 687930.5
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        }
+      ]
+    },
+    {
+      "mode": "BASE",
+      "kind": "CAPTURE",
+      "workload": "MULTIPLAYER",
+      "family": "NUMBER",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 301708.23875,
+        "minimum": 294142.605,
+        "maximum": 325247.9625
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 157122.99333333335,
+        "minimum": 157097.92666666667,
+        "maximum": 157144.91333333333
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        }
+      ]
+    },
+    {
+      "mode": "BASE",
+      "kind": "CAPTURE",
+      "workload": "MULTIPLAYER",
+      "family": "ENTITY",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 1494417.171875,
+        "minimum": 1445400.375,
+        "maximum": 1555766.375
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 838210.5,
+        "minimum": 838210.5,
+        "maximum": 838210.5
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53568
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53568
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53568
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53568
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53568
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53568
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53568
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53568
+        }
+      ]
+    },
+    {
+      "mode": "BASE",
+      "kind": "CAPTURE",
+      "workload": "MULTIPLAYER",
+      "family": "ENTITY",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 430008.31999999995,
+        "minimum": 416983.1508333333,
+        "maximum": 510827.7808333333
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 242341.03333333333,
+        "minimum": 242322.67333333334,
+        "maximum": 242359.91333333333
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 246,
+            "UNAVAILABLE": 954
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 954
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 246,
+            "UNAVAILABLE": 954
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 954
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 246,
+            "UNAVAILABLE": 954
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 954
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 246,
+            "UNAVAILABLE": 954
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 954
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 246,
+            "UNAVAILABLE": 954
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 954
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 246,
+            "UNAVAILABLE": 954
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 954
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 246,
+            "UNAVAILABLE": 954
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 954
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 246,
+            "UNAVAILABLE": 954
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 954
+          },
+          "remainingWork": 0
+        }
+      ]
+    },
+    {
+      "mode": "BASE",
+      "kind": "CAPTURE",
+      "workload": "CAPPED",
+      "family": "CAPTURE",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 339431.796875,
+        "minimum": 298154.25,
+        "maximum": 767433.8125
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 610350.25,
+        "minimum": 610350.25,
+        "maximum": 610350.25
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        }
+      ]
+    },
+    {
+      "mode": "BASE",
+      "kind": "CAPTURE",
+      "workload": "CAPPED",
+      "family": "CAPTURE",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 83482.19166666667,
+        "minimum": 76716.5325,
+        "maximum": 96679.8175
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 152347.33333333334,
+        "minimum": 152335.21333333335,
+        "maximum": 152359.45333333334
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        }
+      ]
+    },
+    {
+      "mode": "BASE",
+      "kind": "CAPTURE",
+      "workload": "CAPPED",
+      "family": "NUMBER",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 1719785.109375,
+        "minimum": 1674333.1875,
+        "maximum": 1926687.59375
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 953670.25,
+        "minimum": 953670.25,
+        "maximum": 953670.25
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        }
+      ]
+    },
+    {
+      "mode": "BASE",
+      "kind": "CAPTURE",
+      "workload": "CAPPED",
+      "family": "NUMBER",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 448651.99416666664,
+        "minimum": 436870.8566666667,
+        "maximum": 570801.46
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 245381.20666666667,
+        "minimum": 245368.84,
+        "maximum": 245393.08
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        }
+      ]
+    },
+    {
+      "mode": "BASE",
+      "kind": "CAPTURE",
+      "workload": "CAPPED",
+      "family": "ENTITY",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 2154077.375,
+        "minimum": 2103432.59375,
+        "maximum": 3341470.8125
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 1283510.25,
+        "minimum": 1283510.25,
+        "maximum": 1283510.25
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55088
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55088
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55088
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55088
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55088
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55088
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55088
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55088
+        }
+      ]
+    },
+    {
+      "mode": "BASE",
+      "kind": "CAPTURE",
+      "workload": "CAPPED",
+      "family": "ENTITY",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 744185.7983333333,
+        "minimum": 699161.6083333333,
+        "maximum": 855646.6716666666
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 438134.98,
+        "minimum": 438115.24666666664,
+        "maximum": 438139.61333333334
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 288,
+            "UNAVAILABLE": 912
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 912
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 288,
+            "UNAVAILABLE": 912
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 912
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 288,
+            "UNAVAILABLE": 912
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 912
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 288,
+            "UNAVAILABLE": 912
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 912
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 288,
+            "UNAVAILABLE": 912
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 912
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 288,
+            "UNAVAILABLE": 912
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 912
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 288,
+            "UNAVAILABLE": 912
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 912
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 288,
+            "UNAVAILABLE": 912
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 912
+          },
+          "remainingWork": 0
+        }
+      ]
+    },
+    {
+      "mode": "PREFIX",
+      "kind": "FLOOR",
+      "workload": null,
+      "family": null,
+      "sustained": null,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 19.39025,
+        "minimum": 14.17948,
+        "maximum": 48.86329
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 0.0004,
+        "minimum": 0.0004,
+        "maximum": 0.0004
+      }
+    },
+    {
+      "mode": "PREFIX",
+      "kind": "GATE",
+      "workload": null,
+      "family": null,
+      "sustained": null,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 212.26743499999998,
+        "minimum": 157.62174,
+        "maximum": 366.98055
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 440.0,
+        "minimum": 440.0,
+        "maximum": 440.0
+      }
+    },
+    {
+      "mode": "PREFIX",
+      "kind": "CAPTURE",
+      "workload": "SMALL",
+      "family": "CAPTURE",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 88118.046875,
+        "minimum": 50357.1875,
+        "maximum": 231920.375
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 96146.5,
+        "minimum": 95770.5,
+        "maximum": 96522.5
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        }
+      ]
+    },
+    {
+      "mode": "PREFIX",
+      "kind": "CAPTURE",
+      "workload": "SMALL",
+      "family": "CAPTURE",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 56487.8825,
+        "minimum": 47176.916666666664,
+        "maximum": 90308.2475
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 96216.92666666667,
+        "minimum": 95840.92666666667,
+        "maximum": 96592.92666666667
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        }
+      ]
+    },
+    {
+      "mode": "PREFIX",
+      "kind": "CAPTURE",
+      "workload": "SMALL",
+      "family": "NUMBER",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 335781.015625,
+        "minimum": 270483.40625,
+        "maximum": 667605.375
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 155446.5,
+        "minimum": 155050.5,
+        "maximum": 155842.5
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124392
+        }
+      ]
+    },
+    {
+      "mode": "PREFIX",
+      "kind": "CAPTURE",
+      "workload": "SMALL",
+      "family": "NUMBER",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 292620.1845833333,
+        "minimum": 276115.5891666667,
+        "maximum": 615081.96
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 155516.95333333334,
+        "minimum": 155120.95333333334,
+        "maximum": 155912.95333333334
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 19992
+        }
+      ]
+    },
+    {
+      "mode": "PREFIX",
+      "kind": "CAPTURE",
+      "workload": "SMALL",
+      "family": "ENTITY",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 384941.234375,
+        "minimum": 302214.59375,
+        "maximum": 508560.25
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 176650.5,
+        "minimum": 176242.5,
+        "maximum": 177058.5
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124312
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124312
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124312
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124312
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124312
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124312
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124312
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 124312
+        }
+      ]
+    },
+    {
+      "mode": "PREFIX",
+      "kind": "CAPTURE",
+      "workload": "SMALL",
+      "family": "ENTITY",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 314321.4658333333,
+        "minimum": 299120.18833333335,
+        "maximum": 715904.68
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 176705.70666666667,
+        "minimum": 176312.95333333334,
+        "maximum": 177099.96666666667
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 17592
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 17592
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 17592
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 17592
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 17592
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 17592
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 17592
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 1200
+          },
+          "omissions": {},
+          "remainingWork": 17592
+        }
+      ]
+    },
+    {
+      "mode": "PREFIX",
+      "kind": "CAPTURE",
+      "workload": "MULTIPLAYER",
+      "family": "CAPTURE",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 404507.484375,
+        "minimum": 220198.375,
+        "maximum": 1312414.0625
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 433830.5,
+        "minimum": 431546.5,
+        "maximum": 436114.5
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        }
+      ]
+    },
+    {
+      "mode": "PREFIX",
+      "kind": "CAPTURE",
+      "workload": "MULTIPLAYER",
+      "family": "CAPTURE",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 88455.37416666668,
+        "minimum": 50946.863333333335,
+        "maximum": 277923.4725
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 94283.93333333332,
+        "minimum": 93815.18666666666,
+        "maximum": 94752.68
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        }
+      ]
+    },
+    {
+      "mode": "PREFIX",
+      "kind": "CAPTURE",
+      "workload": "MULTIPLAYER",
+      "family": "NUMBER",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 1743083.328125,
+        "minimum": 1240438.46875,
+        "maximum": 4945311.4375
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 687346.5,
+        "minimum": 685058.5,
+        "maximum": 689634.5
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53648
+        }
+      ]
+    },
+    {
+      "mode": "PREFIX",
+      "kind": "CAPTURE",
+      "workload": "MULTIPLAYER",
+      "family": "NUMBER",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 349320.9045833333,
+        "minimum": 303616.75666666665,
+        "maximum": 545347.1675
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 157005.3333333333,
+        "minimum": 156536.61333333334,
+        "maximum": 157484.61333333334
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 247,
+            "UNAVAILABLE": 953
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 953
+          },
+          "remainingWork": 0
+        }
+      ]
+    },
+    {
+      "mode": "PREFIX",
+      "kind": "CAPTURE",
+      "workload": "MULTIPLAYER",
+      "family": "ENTITY",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 1468207.484375,
+        "minimum": 1393925.46875,
+        "maximum": 3047561.5625
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 837642.5,
+        "minimum": 835370.5,
+        "maximum": 839914.5
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53568
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53568
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53568
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53568
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53568
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53568
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53568
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "CAPTURED": 32
+          },
+          "omissions": {},
+          "remainingWork": 53568
+        }
+      ]
+    },
+    {
+      "mode": "PREFIX",
+      "kind": "CAPTURE",
+      "workload": "MULTIPLAYER",
+      "family": "ENTITY",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 428335.08499999996,
+        "minimum": 394461.6483333333,
+        "maximum": 580005.2366666667
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 242219.12666666665,
+        "minimum": 241765.70666666667,
+        "maximum": 242672.02666666667
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 246,
+            "UNAVAILABLE": 954
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 954
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 246,
+            "UNAVAILABLE": 954
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 954
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 246,
+            "UNAVAILABLE": 954
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 954
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 246,
+            "UNAVAILABLE": 954
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 954
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 246,
+            "UNAVAILABLE": 954
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 954
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 246,
+            "UNAVAILABLE": 954
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 954
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 246,
+            "UNAVAILABLE": 954
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 954
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "CAPTURED": 246,
+            "UNAVAILABLE": 954
+          },
+          "omissions": {
+            "CONTEXT:BUDGET_EXHAUSTED": 954
+          },
+          "remainingWork": 0
+        }
+      ]
+    },
+    {
+      "mode": "PREFIX",
+      "kind": "CAPTURE",
+      "workload": "CAPPED",
+      "family": "CAPTURE",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 579451.234375,
+        "minimum": 301163.96875,
+        "maximum": 849498.75
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 609874.25,
+        "minimum": 606374.25,
+        "maximum": 613374.25
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        }
+      ]
+    },
+    {
+      "mode": "PREFIX",
+      "kind": "CAPTURE",
+      "workload": "CAPPED",
+      "family": "CAPTURE",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 87631.77291666667,
+        "minimum": 65681.25166666666,
+        "maximum": 192698.34833333333
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 152243.4166666667,
+        "minimum": 151396.13333333333,
+        "maximum": 153085.89333333334
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        }
+      ]
+    },
+    {
+      "mode": "PREFIX",
+      "kind": "CAPTURE",
+      "workload": "CAPPED",
+      "family": "NUMBER",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 2316023.328125,
+        "minimum": 1689724.75,
+        "maximum": 5199358.15625
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 953182.25,
+        "minimum": 949694.25,
+        "maximum": 956670.25
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55168
+        }
+      ]
+    },
+    {
+      "mode": "PREFIX",
+      "kind": "CAPTURE",
+      "workload": "CAPPED",
+      "family": "NUMBER",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 456615.3879166667,
+        "minimum": 419266.18333333335,
+        "maximum": 592331.1691666667
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 245262.88666666666,
+        "minimum": 244429.76,
+        "maximum": 246096.01333333334
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 290,
+            "UNAVAILABLE": 910
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 910
+          },
+          "remainingWork": 0
+        }
+      ]
+    },
+    {
+      "mode": "PREFIX",
+      "kind": "CAPTURE",
+      "workload": "CAPPED",
+      "family": "ENTITY",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 2470369.296875,
+        "minimum": 2184394.28125,
+        "maximum": 2981462.34375
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 1283022.25,
+        "minimum": 1279534.25,
+        "maximum": 1286510.25
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55088
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55088
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55088
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55088
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55088
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55088
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55088
+        },
+        {
+          "admissions": {
+            "ADMITTED": 32
+          },
+          "statuses": {
+            "PARTIAL": 32
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 32,
+            "STACK:UNRESOLVED_BINDING": 32
+          },
+          "remainingWork": 55088
+        }
+      ]
+    },
+    {
+      "mode": "PREFIX",
+      "kind": "CAPTURE",
+      "workload": "CAPPED",
+      "family": "ENTITY",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 728797.0470833334,
+        "minimum": 706009.2716666666,
+        "maximum": 1039384.5016666667
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 438036.05666666664,
+        "minimum": 437184.48,
+        "maximum": 438853.36666666664
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 288,
+            "UNAVAILABLE": 912
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 912
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 288,
+            "UNAVAILABLE": 912
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 912
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 288,
+            "UNAVAILABLE": 912
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 912
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 288,
+            "UNAVAILABLE": 912
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 912
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 288,
+            "UNAVAILABLE": 912
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 912
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 288,
+            "UNAVAILABLE": 912
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 912
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 288,
+            "UNAVAILABLE": 912
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 912
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "ADMITTED": 1200
+          },
+          "statuses": {
+            "PARTIAL": 288,
+            "UNAVAILABLE": 912
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 912
+          },
+          "remainingWork": 0
+        }
+      ]
+    },
+    {
+      "mode": "HASH4",
+      "kind": "FLOOR",
+      "workload": null,
+      "family": null,
+      "sustained": null,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 16.349265,
+        "minimum": 14.2041,
+        "maximum": 21.41708
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 0.0004,
+        "minimum": 0.0004,
+        "maximum": 0.0004
+      }
+    },
+    {
+      "mode": "HASH4",
+      "kind": "GATE",
+      "workload": null,
+      "family": null,
+      "sustained": null,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 104.506495,
+        "minimum": 96.72162,
+        "maximum": 107.96651
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 440.0,
+        "minimum": 440.0,
+        "maximum": 440.0
+      }
+    },
+    {
+      "mode": "HASH4",
+      "kind": "CAPTURE",
+      "workload": "SMALL",
+      "family": "CAPTURE",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 13730.875,
+        "minimum": 13318.3125,
+        "maximum": 17673.28125
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 34269.25,
+        "minimum": 34211.25,
+        "maximum": 34351.25
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 127002
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 127002
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 127002
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 127002
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 127002
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 127002
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 127002
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 127002
+        }
+      ]
+    },
+    {
+      "mode": "HASH4",
+      "kind": "CAPTURE",
+      "workload": "SMALL",
+      "family": "CAPTURE",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 12008.86625,
+        "minimum": 11148.1875,
+        "maximum": 14862.9375
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 29575.873333333333,
+        "minimum": 29529.633333333335,
+        "maximum": 29646.113333333335
+      },
+      "availability": [
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99912
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99912
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99912
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99912
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99912
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99912
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99912
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99912
+        }
+      ]
+    },
+    {
+      "mode": "HASH4",
+      "kind": "CAPTURE",
+      "workload": "SMALL",
+      "family": "NUMBER",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 114761.28125,
+        "minimum": 109823.5625,
+        "maximum": 136344.90625
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 61954.25,
+        "minimum": 61868.25,
+        "maximum": 62040.25
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 127002
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 127002
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 127002
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 127002
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 127002
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 127002
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 127002
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 127002
+        }
+      ]
+    },
+    {
+      "mode": "HASH4",
+      "kind": "CAPTURE",
+      "workload": "SMALL",
+      "family": "NUMBER",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 102486.95999999999,
+        "minimum": 100005.32833333334,
+        "maximum": 105661.26583333334
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 54844.22,
+        "minimum": 54769.98,
+        "maximum": 54918.46
+      },
+      "availability": [
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99912
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99912
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99912
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99912
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99912
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99912
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99912
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99912
+        }
+      ]
+    },
+    {
+      "mode": "HASH4",
+      "kind": "CAPTURE",
+      "workload": "SMALL",
+      "family": "ENTITY",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 134427.640625,
+        "minimum": 128015.28125,
+        "maximum": 194800.0625
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 75625.5,
+        "minimum": 75538.25,
+        "maximum": 75720.25
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 126980
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 126980
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 126980
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 126980
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 126980
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 126980
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 126980
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 126980
+        }
+      ]
+    },
+    {
+      "mode": "HASH4",
+      "kind": "CAPTURE",
+      "workload": "SMALL",
+      "family": "ENTITY",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 123353.65166666667,
+        "minimum": 119591.15833333334,
+        "maximum": 126443.905
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 67939.01999999999,
+        "minimum": 67855.44,
+        "maximum": 68018.00666666667
+      },
+      "availability": [
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99288
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99288
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99288
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99288
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99288
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99288
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99288
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 888,
+            "CAPTURED": 312
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888
+          },
+          "remainingWork": 99288
+        }
+      ]
+    },
+    {
+      "mode": "HASH4",
+      "kind": "CAPTURE",
+      "workload": "MULTIPLAYER",
+      "family": "CAPTURE",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 65044.34375,
+        "minimum": 56176.3125,
+        "maximum": 127697.0
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 140879.25,
+        "minimum": 140333.75,
+        "maximum": 141417.25
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61130
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61130
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61130
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61130
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61130
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61130
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61130
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61130
+        }
+      ]
+    },
+    {
+      "mode": "HASH4",
+      "kind": "CAPTURE",
+      "workload": "MULTIPLAYER",
+      "family": "CAPTURE",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 39028.073749999996,
+        "minimum": 37374.88333333333,
+        "maximum": 85571.09
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 95113.20666666667,
+        "minimum": 94754.8,
+        "maximum": 95464.94
+      },
+      "availability": [
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 953,
+            "CAPTURED": 247
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 65
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 953,
+            "CAPTURED": 247
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 65
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 953,
+            "CAPTURED": 247
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 65
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 953,
+            "CAPTURED": 247
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 65
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 953,
+            "CAPTURED": 247
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 65
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 953,
+            "CAPTURED": 247
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 65
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 953,
+            "CAPTURED": 247
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 65
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 953,
+            "CAPTURED": 247
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 65
+          },
+          "remainingWork": 0
+        }
+      ]
+    },
+    {
+      "mode": "HASH4",
+      "kind": "CAPTURE",
+      "workload": "MULTIPLAYER",
+      "family": "NUMBER",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 405783.765625,
+        "minimum": 390695.125,
+        "maximum": 637886.0
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 229278.25,
+        "minimum": 228704.75,
+        "maximum": 229844.25
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61130
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61130
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61130
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61130
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61130
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61130
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61130
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61130
+        }
+      ]
+    },
+    {
+      "mode": "HASH4",
+      "kind": "CAPTURE",
+      "workload": "MULTIPLAYER",
+      "family": "NUMBER",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 279227.5958333333,
+        "minimum": 273166.03,
+        "maximum": 401555.1716666667
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 157889.64666666667,
+        "minimum": 157500.22666666665,
+        "maximum": 158253.06
+      },
+      "availability": [
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 953,
+            "CAPTURED": 247
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 65
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 953,
+            "CAPTURED": 247
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 65
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 953,
+            "CAPTURED": 247
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 65
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 953,
+            "CAPTURED": 247
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 65
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 953,
+            "CAPTURED": 247
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 65
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 953,
+            "CAPTURED": 247
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 65
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 953,
+            "CAPTURED": 247
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 65
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 953,
+            "CAPTURED": 247
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 65
+          },
+          "remainingWork": 0
+        }
+      ]
+    },
+    {
+      "mode": "HASH4",
+      "kind": "CAPTURE",
+      "workload": "MULTIPLAYER",
+      "family": "ENTITY",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 538776.796875,
+        "minimum": 514563.28125,
+        "maximum": 683419.84375
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 323928.5,
+        "minimum": 323351.25,
+        "maximum": 324466.25
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61108
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61108
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61108
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61108
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61108
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61108
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61108
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "CAPTURED": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61108
+        }
+      ]
+    },
+    {
+      "mode": "HASH4",
+      "kind": "CAPTURE",
+      "workload": "MULTIPLAYER",
+      "family": "ENTITY",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 396440.14666666667,
+        "minimum": 392685.15,
+        "maximum": 402499.3983333333
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 243107.25,
+        "minimum": 242722.15333333332,
+        "maximum": 243447.16
+      },
+      "availability": [
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 954,
+            "CAPTURED": 246
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 66
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 954,
+            "CAPTURED": 246
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 66
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 954,
+            "CAPTURED": 246
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 66
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 954,
+            "CAPTURED": 246
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 66
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 954,
+            "CAPTURED": 246
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 66
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 954,
+            "CAPTURED": 246
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 66
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 954,
+            "CAPTURED": 246
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 66
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 954,
+            "CAPTURED": 246
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "CONTEXT:BUDGET_EXHAUSTED": 66
+          },
+          "remainingWork": 0
+        }
+      ]
+    },
+    {
+      "mode": "HASH4",
+      "kind": "CAPTURE",
+      "workload": "CAPPED",
+      "family": "CAPTURE",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 89657.296875,
+        "minimum": 83696.34375,
+        "maximum": 176162.6875
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 196613.0,
+        "minimum": 195685.0,
+        "maximum": 197513.5
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61548
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61548
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61548
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61548
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61548
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61548
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61548
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61548
+        }
+      ]
+    },
+    {
+      "mode": "HASH4",
+      "kind": "CAPTURE",
+      "workload": "CAPPED",
+      "family": "CAPTURE",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 64456.04708333334,
+        "minimum": 61825.870833333334,
+        "maximum": 65933.70833333333
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 153770.92666666667,
+        "minimum": 153054.07333333333,
+        "maximum": 154466.62
+      },
+      "availability": [
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 910,
+            "PARTIAL": 290
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 22
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 910,
+            "PARTIAL": 290
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 22
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 910,
+            "PARTIAL": 290
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 22
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 910,
+            "PARTIAL": 290
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 22
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 910,
+            "PARTIAL": 290
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 22
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 910,
+            "PARTIAL": 290
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 22
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 910,
+            "PARTIAL": 290
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 22
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 910,
+            "PARTIAL": 290
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 22
+          },
+          "remainingWork": 0
+        }
+      ]
+    },
+    {
+      "mode": "HASH4",
+      "kind": "CAPTURE",
+      "workload": "CAPPED",
+      "family": "NUMBER",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 535955.140625,
+        "minimum": 505222.09375,
+        "maximum": 893569.09375
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 313067.0,
+        "minimum": 312121.0,
+        "maximum": 313973.5
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61548
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61548
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61548
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61548
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61548
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61548
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61548
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61548
+        }
+      ]
+    },
+    {
+      "mode": "HASH4",
+      "kind": "CAPTURE",
+      "workload": "CAPPED",
+      "family": "NUMBER",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 414698.87333333335,
+        "minimum": 412016.0883333333,
+        "maximum": 434361.74333333335
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 246834.65333333332,
+        "minimum": 246111.7,
+        "maximum": 247555.60666666666
+      },
+      "availability": [
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 910,
+            "PARTIAL": 290
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 22
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 910,
+            "PARTIAL": 290
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 22
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 910,
+            "PARTIAL": 290
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 22
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 910,
+            "PARTIAL": 290
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 22
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 910,
+            "PARTIAL": 290
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 22
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 910,
+            "PARTIAL": 290
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 22
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 910,
+            "PARTIAL": 290
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 22
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 910,
+            "PARTIAL": 290
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 290,
+            "STACK:UNRESOLVED_BINDING": 290,
+            "CONTEXT:BUDGET_EXHAUSTED": 22
+          },
+          "remainingWork": 0
+        }
+      ]
+    },
+    {
+      "mode": "HASH4",
+      "kind": "CAPTURE",
+      "workload": "CAPPED",
+      "family": "ENTITY",
+      "sustained": false,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 809371.09375,
+        "minimum": 781300.6875,
+        "maximum": 869085.15625
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 520393.25,
+        "minimum": 519459.5,
+        "maximum": 521319.5
+      },
+      "availability": [
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61526
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61526
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61526
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61526
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61526
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61526
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61526
+        },
+        {
+          "admissions": {
+            "ADMITTED": 10,
+            "SAMPLED_OUT": 22
+          },
+          "statuses": {
+            "PARTIAL": 10,
+            "UNAVAILABLE": 22
+          },
+          "omissions": {
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 10,
+            "STACK:UNRESOLVED_BINDING": 10,
+            "CONTEXT:ADMISSION_SAMPLED": 22
+          },
+          "remainingWork": 61526
+        }
+      ]
+    },
+    {
+      "mode": "HASH4",
+      "kind": "CAPTURE",
+      "workload": "CAPPED",
+      "family": "ENTITY",
+      "sustained": true,
+      "rounds": 8,
+      "cpuNanosPerInvocation": {
+        "median": 669513.7124999999,
+        "minimum": 663929.8975,
+        "maximum": 689004.5133333333
+      },
+      "allocatedBytesPerInvocation": {
+        "median": 439575.91000000003,
+        "minimum": 438852.1666666667,
+        "maximum": 440295.1533333333
+      },
+      "availability": [
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 912,
+            "PARTIAL": 288
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 24
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 912,
+            "PARTIAL": 288
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 24
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 912,
+            "PARTIAL": 288
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 24
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 912,
+            "PARTIAL": 288
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 24
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 912,
+            "PARTIAL": 288
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 24
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 912,
+            "PARTIAL": 288
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 24
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 912,
+            "PARTIAL": 288
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 24
+          },
+          "remainingWork": 0
+        },
+        {
+          "admissions": {
+            "SAMPLED_OUT": 888,
+            "ADMITTED": 312
+          },
+          "statuses": {
+            "UNAVAILABLE": 912,
+            "PARTIAL": 288
+          },
+          "omissions": {
+            "CONTEXT:ADMISSION_SAMPLED": 888,
+            "ENTITIES:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:OUTSIDE_CAPTURED_PREFIX": 288,
+            "STACK:UNRESOLVED_BINDING": 288,
+            "CONTEXT:BUDGET_EXHAUSTED": 24
+          },
+          "remainingWork": 0
+        }
+      ]
+    }
+  ],
+  "counters": {
+    "BASE": {
+      "scope": "ISOLATED_HASH4_COUNTER_CONSTRUCTION_AND_REACHABILITY",
+      "mode": "BASE",
+      "trainingReady": false,
+      "counterShallowBytes": 16,
+      "counterReachableBytesIncludingShared": 40,
+      "twoCounterUnionBytesIncludingShared": 80,
+      "rounds": [
+        {
+          "allocatedBytes": 800416,
+          "iterations": 20000,
+          "warmup": 10000,
+          "round": -1,
+          "cpuNanos": 5391028
+        },
+        {
+          "allocatedBytes": 800000,
+          "iterations": 20000,
+          "warmup": 10000,
+          "round": 0,
+          "cpuNanos": 782281
+        },
+        {
+          "allocatedBytes": 800000,
+          "iterations": 20000,
+          "warmup": 10000,
+          "round": 1,
+          "cpuNanos": 1922494
+        },
+        {
+          "allocatedBytes": 800000,
+          "iterations": 20000,
+          "warmup": 10000,
+          "round": 2,
+          "cpuNanos": 1180337
+        },
+        {
+          "allocatedBytes": 800000,
+          "iterations": 20000,
+          "warmup": 10000,
+          "round": 3,
+          "cpuNanos": 1185155
+        }
+      ],
+      "allocationBytesPerConstruction": [
+        40.0,
+        40.0,
+        40.0,
+        40.0
+      ]
+    },
+    "PREFIX": {
+      "scope": "ISOLATED_HASH4_COUNTER_CONSTRUCTION_AND_REACHABILITY",
+      "mode": "PREFIX",
+      "trainingReady": false,
+      "counterShallowBytes": 32,
+      "counterReachableBytesIncludingShared": 936,
+      "twoCounterUnionBytesIncludingShared": 1408,
+      "rounds": [
+        {
+          "warmup": 10000,
+          "round": -1,
+          "cpuNanos": 9436029,
+          "allocatedBytes": 9440520,
+          "iterations": 20000
+        },
+        {
+          "warmup": 10000,
+          "round": 0,
+          "cpuNanos": 4122960,
+          "allocatedBytes": 9440000,
+          "iterations": 20000
+        },
+        {
+          "warmup": 10000,
+          "round": 1,
+          "cpuNanos": 2788759,
+          "allocatedBytes": 9440000,
+          "iterations": 20000
+        },
+        {
+          "warmup": 10000,
+          "round": 2,
+          "cpuNanos": 11619728,
+          "allocatedBytes": 9440000,
+          "iterations": 20000
+        },
+        {
+          "warmup": 10000,
+          "round": 3,
+          "cpuNanos": 24075636,
+          "allocatedBytes": 9440000,
+          "iterations": 20000
+        }
+      ],
+      "allocationBytesPerConstruction": [
+        472.0,
+        472.0,
+        472.0,
+        472.0
+      ]
+    },
+    "HASH4": {
+      "scope": "ISOLATED_HASH4_COUNTER_CONSTRUCTION_AND_REACHABILITY",
+      "mode": "HASH4",
+      "trainingReady": false,
+      "counterShallowBytes": 32,
+      "counterReachableBytesIncludingShared": 968,
+      "twoCounterUnionBytesIncludingShared": 1440,
+      "rounds": [
+        {
+          "round": -1,
+          "warmup": 10000,
+          "iterations": 20000,
+          "allocatedBytes": 9440416,
+          "cpuNanos": 14179761
+        },
+        {
+          "round": 0,
+          "warmup": 10000,
+          "iterations": 20000,
+          "allocatedBytes": 9440000,
+          "cpuNanos": 8248712
+        },
+        {
+          "round": 1,
+          "warmup": 10000,
+          "iterations": 20000,
+          "allocatedBytes": 9440000,
+          "cpuNanos": 6156846
+        },
+        {
+          "round": 2,
+          "warmup": 10000,
+          "iterations": 20000,
+          "allocatedBytes": 9440000,
+          "cpuNanos": 10884994
+        },
+        {
+          "round": 3,
+          "warmup": 10000,
+          "iterations": 20000,
+          "allocatedBytes": 9440000,
+          "cpuNanos": 9489284
+        }
+      ],
+      "allocationBytesPerConstruction": [
+        472.0,
+        472.0,
+        472.0,
+        472.0
+      ]
+    }
+  },
+  "trainingReady": false
+}
