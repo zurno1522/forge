@@ -368,3 +368,10 @@ counts include shared objects and exclude surrounding controller/Game state.
 Neither runner changes production source/classes or exposes a runtime option.
 Ordinary readers still reject hash metadata; omitted input stays separate from
 healthy cost. See the [candidate assessment](../../../docs/Development/Simulation-Hash-Four-Candidate-Cost-Assessment.md).
+
+`run-hash-prefix-control.py` adds an unchanged source-recompiled prefix control
+to the installed/candidate comparison. It accepts the same required paths plus
+`--candidate-study`; reverse with `--order candidate-first`. Validate afterward
+with `summarize-prefix-control.py`. Keep its diagnostic scope separate from the
+original hash-four costs. The [follow-up assessment](../../../docs/Development/Simulation-Hash-Prefix-Control-Assessment.md)
+records matching semantics/disassembly and the remaining host/JVM uncertainty.

@@ -1,0 +1,29 @@
+{
+  "measuredRounds": 480,
+  "discardedRounds": 120,
+  "timingJvms": 6,
+  "sourceAndClassFreezesMatch": true,
+  "sourceRecompilationChangesNoExecutableDisassembly": {
+    "a/AiInputAdmission": "1d77d8f936d94f2c8b9780c1e5da46599998effa5cd5992f374ca4402f1c7e93",
+    "a/AiInputContext": "44019ed3344ebb28b7d4c05518ab3e48208f5a3a81011d13b3932105a85794b8",
+    "a/AiInputContext$State": "394ae0cbc758c0eed19061fd5d743f12b92f87f115f0602079910d3af6ad3338",
+    "a/PlayerControllerAi": "56ac1e8695779a5335e57c3e165aa47e3839a821acdff6765565b7532b99996f",
+    "b/AiInputAdmission": "1d77d8f936d94f2c8b9780c1e5da46599998effa5cd5992f374ca4402f1c7e93",
+    "b/AiInputContext": "44019ed3344ebb28b7d4c05518ab3e48208f5a3a81011d13b3932105a85794b8",
+    "b/AiInputContext$State": "394ae0cbc758c0eed19061fd5d743f12b92f87f115f0602079910d3af6ad3338",
+    "b/PlayerControllerAi": "56ac1e8695779a5335e57c3e165aa47e3839a821acdff6765565b7532b99996f"
+  },
+  "innerCaptureBuilderDisassemblyIdenticalAcrossAllThree": true,
+  "semanticsMatch": true,
+  "nativeGames": false,
+  "pythonTests": 395,
+  "pythonLogSha256": "430e2574268e32c77176c91bfea728ff0718e409d963fe35bd8ba23efc0f890d",
+  "sources": {
+    "tools/decision-records/input-context-benchmark/run-hash-prefix-control.py": "703416bf866f4ec499ca4dc6441bb99d3a70aea464330b1499647e9be2493425",
+    "tools/decision-records/input-context-benchmark/summarize-prefix-control.py": "ff70889fa140f5aaccaf486a8040e39420c2182977dba02c692dbe432a8fd75b",
+    "tools/decision-records/test_prefix_control_costs.py": "06e37527636e681f484268117d179b9c57c6e4d4e153dd39b69de7f989be714d",
+    "tools/decision-records/input-context-benchmark/fixtures/prefix-control-cohort.json.gz": "5bdff79d34378eef476bee9e61802d4cb21a7b8cfe54dcbcb2e5bd685949c9b2"
+  },
+  "conclusion": "Higher/wider CPU also occurs in installed and unchanged-recompiled controls; no reproducible candidate-specific regression isolated, no overhead-equivalence or deadline-neutrality claim. Native integration/validation may proceed; host/JVM attribution remains OPT-005.",
+  "trainingReady": false
+}

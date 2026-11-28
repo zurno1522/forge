@@ -1,0 +1,50 @@
+{
+  "a/INSTALLED.json": {
+    "bytes": 51097,
+    "sha256": "01234c8ebf9a1ab365b5b8184ffc074607d11fc370ddb80e35bac6d78dbc2d20"
+  },
+  "a/INSTALLED.log": {
+    "bytes": 2785,
+    "sha256": "431d53f575e8428414734ff69cb6ef29799d18adf781fefa53954ab68733d8f6"
+  },
+  "a/RECOMPILED.json": {
+    "bytes": 51100,
+    "sha256": "3026cdc684389f83e0e02671c2cc5574890822aef7003aee350b33a2851327bd"
+  },
+  "a/RECOMPILED.log": {
+    "bytes": 2785,
+    "sha256": "dfa2b93241b7bb4cc15cc44027ca48bb9927a76ca8379ae93016cf71f7329460"
+  },
+  "a/CANDIDATE.json": {
+    "bytes": 51101,
+    "sha256": "3eb7f7d101425e35021231dff32474754d917763283a4752ebff892269002296"
+  },
+  "a/CANDIDATE.log": {
+    "bytes": 2785,
+    "sha256": "dfa2b93241b7bb4cc15cc44027ca48bb9927a76ca8379ae93016cf71f7329460"
+  },
+  "b/INSTALLED.json": {
+    "bytes": 51098,
+    "sha256": "72b0d89ee68b05677263e417862e3a2474a17fd1a554684185f03e34b04c44b5"
+  },
+  "b/INSTALLED.log": {
+    "bytes": 2785,
+    "sha256": "dfa2b93241b7bb4cc15cc44027ca48bb9927a76ca8379ae93016cf71f7329460"
+  },
+  "b/RECOMPILED.json": {
+    "bytes": 51086,
+    "sha256": "2a52a82420d86bd0b8a6806bfd95a48f7a1964aa994222d864062ec1e5e1a824"
+  },
+  "b/RECOMPILED.log": {
+    "bytes": 2785,
+    "sha256": "431d53f575e8428414734ff69cb6ef29799d18adf781fefa53954ab68733d8f6"
+  },
+  "b/CANDIDATE.json": {
+    "bytes": 51089,
+    "sha256": "9dfb07d84a5b4fc6325755e03c9c80e85ed8ad1fef68de557454d07813b21338"
+  },
+  "b/CANDIDATE.log": {
+    "bytes": 2785,
+    "sha256": "431d53f575e8428414734ff69cb6ef29799d18adf781fefa53954ab68733d8f6"
+  }
+}

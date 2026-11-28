@@ -22,6 +22,8 @@ Writer character counts include warmup. Existing terminal elapsedNanos values ha
 
 ## CPU review: enablement gate remains open
 
+This section records the original finding. The [unchanged-source control follow-up](Simulation-Hash-Prefix-Control-Assessment.md) subsequently reproduces the wider CPU distribution in installed/unchanged controls and permits optional integration with the stated host/JVM and native-validation limits. The original figures below are retained.
+
 | Pure gate | Median ns / ticket | Observed range ns | Allocated bytes / ticket |
 | --- | ---: | ---: | ---: |
 | Current prefix | 168.0 | 154.9–182.9 | 440 |
