@@ -276,13 +276,20 @@ public class AiZoneSelectionHistoryTest extends AITest {
             return changed.cards;
         });
         Assert.assertNull(progress(picks(changed).get(1)));
-        Assert.assertEquals(prompt(picks(changed).get(1)).get("kind"), "ZONE_CHANGE_REQUEST");
+        assertReplacementInputUnavailable(picks(changed).get(1));
         final Fixture subclass = fixture();
         subclass.chooser.dangerouslySetController(new PlayerControllerAi(subclass.game, subclass.chooser, subclass.chooser.getLobbyPlayer()) { });
         Assert.assertSame(choose(subclass), subclass.cards);
         for (var child : picks(subclass)) {
-            Assert.assertNull(progress(child)); Assert.assertEquals(prompt(child).get("kind"), "ZONE_CHANGE_REQUEST");
+            Assert.assertNull(progress(child)); assertReplacementInputUnavailable(child);
         }
+    }
+
+    private void assertReplacementInputUnavailable(Map<String,Object> child) {
+        Assert.assertNull(policy(child));
+        Assert.assertEquals(input(child).get("status"),"UNAVAILABLE");
+        Assert.assertEquals(((Map<?,?>)input(child).get("admission")).get("status"),"BYPASSED");
+        Assert.assertEquals(input(child).get("omissions"),List.of(Map.of("component","PERSPECTIVE","reason","UNSUPPORTED")));
     }
 
     @Test(groups={"UnitTest","fast"})
