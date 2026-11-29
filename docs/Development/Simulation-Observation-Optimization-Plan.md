@@ -22,8 +22,10 @@ the next selected item is memory/root-lifetime design, not another runtime chang
 The [memory root/lifetime inventory and contract](Simulation-Observation-Memory-Contract.md)
 now selects a separate identity-deduplicated boundary-footprint implementation.
 It explicitly fences engine ownership, distinguishes shared roots and writer
-buffers, and keeps exact transient peaks open. Implementation/measurement is the
-next increment; numeric compatibility remains a separate later design.
+buffers, and keeps exact transient peaks open. Its [first implementation and
+measurement](Simulation-Observation-Memory-Assessment.md) is delivered with
+named-boundary and retirement checks; broader owner scopes and true peaks remain
+open. Numeric compatibility is the next separate design.
 
 The [COV-008C production admission contract](Simulation-Production-Admission-Contract.md) places the broader OPT-005 checkpoint after the now [implemented prefix V29 metadata](Simulation-Prefix-Admission-Assessment.md) and before optional hash-policy enablement. Measure the same represented V28 information with metadata costs named separately, and include a production-shaped candidate check before enabling sampling. The isolated experiment monitor is not the production cost baseline.
 

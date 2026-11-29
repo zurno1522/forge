@@ -498,3 +498,26 @@ full normalized record order are checked. The checksummed arithmetic floor and
 whole-trial compilation/GC indicators have separate scopes; they are never used
 to subtract/normalize capture CPU. See the [contract](../../../docs/Development/Simulation-Pipeline-Calibration-Contract.md)
 and [measured interpretation](../../../docs/Development/Simulation-Pipeline-Calibration-Assessment.md).
+
+## OPT-005 named boundary memory
+
+`run-boundary-memory.py` takes the same required classpath/JDK/profile/new-output
+arguments as the calibration runner. It compiles a separate memory agent, walker
+and real collector/writer fixture, runs four executable Java checks, then runs
+CONTROL (no class rewriting), PRE_REUSE (default event reference bb925f6c332) and
+CURRENT. It covers three board sizes and seven healthy/failure/disabled/copied
+paths. No CPU-performance or actual-game result is generated.
+
+```sh
+python3 tools/decision-records/input-context-benchmark/validate-boundary-memory.py \
+  /path/to/study --output /path/to/study/validation.json
+```
+
+The verifier checks named-root arithmetic, complete graph reports, current-state
+admission, retirement, callback exceptions, unchanged RNG and physical input/
+full-filtered records across all controls. Failed capture/output remains separate
+from healthy footprints. The agent/probe requires only its declared development
+module opens. Unknown/inaccessible storage produces incomplete reports rather
+than an exact smaller number. Reports and scoped root slots contain no surviving
+sampled-object references after finish. See the [inventory/contract](../../../docs/Development/Simulation-Observation-Memory-Contract.md)
+and [boundary observations and remaining gaps](../../../docs/Development/Simulation-Observation-Memory-Assessment.md).

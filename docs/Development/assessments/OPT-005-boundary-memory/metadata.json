@@ -1,0 +1,778 @@
+{
+  "scope": "NAMED_BOUNDARY_MEMORY_NOT_PEAK_NOT_TIMING",
+  "trainingReady": false,
+  "reference": "bb925f6c332cda924685b59312ac6ca41c1202cd",
+  "revision": "e019af40fdd1345f773d24283559acc6fa643d6b",
+  "dirty": true,
+  "sources": {
+    "tools/decision-records/input-context-benchmark/InputContextPhaseAgent.java": "c21e1cd402d847851dd1b8ffa486c8ca8092166502502219ba33cb8427f9e581",
+    "tools/decision-records/input-context-benchmark/InputContextPhaseMetrics.java": "87905f0502c2a3eb31272b395bc67bcde55baa4d64d988ee76f9e562c09c8727",
+    "tools/decision-records/input-context-benchmark/InputContextWorkloadProbe.java": "873500584d2bed5fee882eabde4833c9d664753212bc673919e6932cac6a8a2b",
+    "tools/decision-records/input-context-benchmark/InputContextPipelineProbe.java": "ec7b1925703fdc669a6d97ddc38ffdad81e123baf5a7e5b54d08f80ad4afc36c",
+    "tools/decision-records/input-context-benchmark/TraceCollectorProbeSink.java": "60dc1f985c07a2272ed64122ff2a9bb0d906e97c226c0bcf988ea5b2b3e1fdf7",
+    "tools/decision-records/input-context-benchmark/TraceWriterProbeSink.java": "ed99a4f5d198edff45b8ce84e82f2cf4e65ae60cf3d4b7be3a822eaa872d3ad0",
+    "tools/decision-records/input-context-benchmark/BoundaryFootprint.java": "087d784dc38ef7d08ac8a14353454ce6fc949f461c28bf0ab39a399df41981c5",
+    "tools/decision-records/input-context-benchmark/BoundaryMemorySamples.java": "0353dea70e0c202786ec92a71d97d9f9e7e187a452b9e11038e088114462a768",
+    "tools/decision-records/input-context-benchmark/BoundaryMemoryAgent.java": "f38406a3a692a4b518cd56dc8fb18b0279b1f5fdbe960b79d6698d4753aba631",
+    "tools/decision-records/input-context-benchmark/TraceMemoryProbeSink.java": "3d1013c3105413b1412bee5708a5c8bb11f78b77e5cc52d3b7118be242ebaf60",
+    "tools/decision-records/input-context-benchmark/BoundaryMemoryProbe.java": "4d3f24e35e4300c27d7f2daae53431a325d8080df545896590e9ccf707546bbd",
+    "tools/decision-records/input-context-benchmark/BoundaryMemoryChecks.java": "0f4b5dd87be536385130f373c54d7f2b8b826a98fb1d91af1f36d769a91d6798",
+    "tools/decision-records/input-context-benchmark/WriterMemoryChecks.java": "64a2bef39d8ed789ea9285631fc4f4da332910a82bfebbc0b2834afc62dd7408",
+    "tools/decision-records/input-context-benchmark/fixtures/boundary-memory/forge/game/MemoryEngineSentinel.java": "b66798e4f49266ad55a462b9b07dc72c8464713da25ea2919e664ac55f0aaff5",
+    "tools/decision-records/input-context-benchmark/run-boundary-memory.py": "308258346864a1d72c9ce5dd8fe3624370a955a9731b038bd3de96d32e95bf1f",
+    "tools/decision-records/input-context-benchmark/validate-boundary-memory.py": "f9c6e3c6f06ce37fa52e17145d5208b9f4e1dbc0a16c821af57fe4ce5492a85f",
+    "forge-ai/src/main/java/forge/ai/AiInputContext.java": "b58641d2cfaa57bf74fb3a5c839ae490810a38c862d5fb918ea6868a0d0a09dc",
+    "forge-ai/src/main/java/forge/ai/AiContextDisclosures.java": "09625c00ff9c801a78afd42252578081969253c0055936c25f1054295a45ccac",
+    "forge-ai/src/main/java/forge/ai/AiInputAdmission.java": "889bffac978943a8b2410bc7051af4c54574928591027a3a8befb2769801064a",
+    "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java": "45c6737f7154158be7fa01d4c94202c3f4e9f3897e0abbf64873e7bccea1a590",
+    "forge-ai/src/main/java/forge/ai/AiDecisionEvent.java": "5d705fe32bb71b32f88ad104242811f6f850ed0370b562187a2a05245825a0fb",
+    "forge-ai/src/main/java/forge/ai/AiChoiceRecorder.java": "6918c531f459e7aab9ffe64b8c7581429d7bff837eb56d139df5c1896ff0be2f",
+    "forge-gui-desktop/src/main/java/forge/view/SimulationTraceCollector.java": "46338427262cc9d0f3bfe0cbdc5d2ccc66e5d640f162c2ae752c80537ff87538",
+    "forge-gui-desktop/src/main/java/forge/view/SimulationTraceWriter.java": "82d3c2d516b9ed12d7cf74c45621cb96fba6e65185c3172b8aeca032d08e85d7"
+  },
+  "implementations": {
+    "PRE_REUSE": {
+      "sourceSha256": "578e38da16b4f2791b9b72ef8d51b017a32f84ad27007b8e82fdc1eb26074187",
+      "classes": {
+        "forge/ai/AiDecisionEvent.class": "5a03214d07e67fa136c66ac162a347edf1834ae31b63195a0048aafd1c8a5067"
+      }
+    },
+    "CURRENT": {
+      "sourceSha256": "5d705fe32bb71b32f88ad104242811f6f850ed0370b562187a2a05245825a0fb",
+      "classes": {
+        "forge/ai/AiDecisionEvent$FrozenMap.class": "60caf171026c1344363d8d2d340d09c8180ee67aba89a8d198cab60e0a33485b",
+        "forge/ai/AiDecisionEvent.class": "ce1be46e793bd0e49779f93d67594408cf2858a77d2c7889a3e61357c4e065fe",
+        "forge/ai/AiDecisionEvent$FrozenList.class": "47fabbd2f2169ba29cdbadd2787ff1f43fb16d90c507b9590bb4d3e04c966366"
+      }
+    }
+  },
+  "commands": {
+    "walker": [
+      "xvfb-run",
+      "-a",
+      "/workspace/.forge-tools/jdk/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+      "-Xms256m",
+      "-Xmx1g",
+      "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+      "--add-exports=java.base/jdk.internal.org.objectweb.asm.commons=ALL-UNNAMED",
+      "-Duser.home=/workspace/.forge-home",
+      "-Dforge.memory.enabled=false",
+      "-javaagent:/workspace/work/boundary-memory-release/agent.jar",
+      "--add-opens=java.base/java.lang=ALL-UNNAMED",
+      "--add-opens=java.base/java.util=ALL-UNNAMED",
+      "--add-opens=java.base/java.math=ALL-UNNAMED",
+      "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED",
+      "--add-opens=java.base/java.io=ALL-UNNAMED",
+      "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED",
+      "-cp",
+      "/workspace/work/boundary-memory-release/CURRENT/classes:/workspace/work/boundary-memory-release/writer:/workspace/work/boundary-memory-release/common:/workspace/forge/forge-gui-desktop/target/test-classes:/workspace/forge/forge-gui-desktop/target/classes:/workspace/forge/forge-core/target/classes:/workspace/.forge-cache/m2/com/google/guava/guava/33.3.1-android/guava-33.3.1-android.jar:/workspace/.forge-cache/m2/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.jar:/workspace/.forge-cache/m2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/workspace/.forge-cache/m2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar:/workspace/.forge-cache/m2/org/checkerframework/checker-qual/3.43.0/checker-qual-3.43.0.jar:/workspace/.forge-cache/m2/com/google/errorprone/error_prone_annotations/2.28.0/error_prone_annotations-2.28.0.jar:/workspace/.forge-cache/m2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/workspace/.forge-cache/m2/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/workspace/.forge-cache/m2/org/apache/commons/commons-text/1.12.0/commons-text-1.12.0.jar:/workspace/.forge-cache/m2/com/apptasticsoftware/rssreader/3.8.2/rssreader-3.8.2.jar:/workspace/.forge-cache/m2/org/tinylog/slf4j-tinylog/2.7.0/slf4j-tinylog-2.7.0.jar:/workspace/.forge-cache/m2/org/tinylog/tinylog-api/2.7.0/tinylog-api-2.7.0.jar:/workspace/.forge-cache/m2/org/tinylog/tinylog-impl/2.7.0/tinylog-impl-2.7.0.jar:/workspace/forge/forge-game/target/classes:/workspace/.forge-cache/m2/io/sentry/sentry/8.21.1/sentry-8.21.1.jar:/workspace/.forge-cache/m2/org/jgrapht/jgrapht-core/1.5.2/jgrapht-core-1.5.2.jar:/workspace/.forge-cache/m2/org/jheaps/jheaps/0.14/jheaps-0.14.jar:/workspace/.forge-cache/m2/org/apfloat/apfloat/1.10.1/apfloat-1.10.1.jar:/workspace/forge/forge-ai/target/classes:/workspace/.forge-cache/m2/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar:/workspace/forge/forge-gui/target/classes:/workspace/.forge-cache/m2/xmlpull/xmlpull/1.1.3.4a/xmlpull-1.1.3.4a.jar:/workspace/.forge-cache/m2/com/thoughtworks/xstream/xstream/1.4.21/xstream-1.4.21.jar:/workspace/.forge-cache/m2/io/github/x-stream/mxparser/1.2.2/mxparser-1.2.2.jar:/workspace/.forge-cache/m2/io/netty/netty-all/4.1.115.Final/netty-all-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-buffer/4.1.115.Final/netty-buffer-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec/4.1.115.Final/netty-codec-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-dns/4.1.115.Final/netty-codec-dns-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-haproxy/4.1.115.Final/netty-codec-haproxy-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-http/4.1.115.Final/netty-codec-http-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-http2/4.1.115.Final/netty-codec-http2-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-memcache/4.1.115.Final/netty-codec-memcache-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-mqtt/4.1.115.Final/netty-codec-mqtt-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-redis/4.1.115.Final/netty-codec-redis-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-smtp/4.1.115.Final/netty-codec-smtp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-socks/4.1.115.Final/netty-codec-socks-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-stomp/4.1.115.Final/netty-codec-stomp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-xml/4.1.115.Final/netty-codec-xml-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-common/4.1.115.Final/netty-common-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler/4.1.115.Final/netty-handler-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-unix-common/4.1.115.Final/netty-transport-native-unix-common-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler-proxy/4.1.115.Final/netty-handler-proxy-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler-ssl-ocsp/4.1.115.Final/netty-handler-ssl-ocsp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver/4.1.115.Final/netty-resolver-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns/4.1.115.Final/netty-resolver-dns-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport/4.1.115.Final/netty-transport-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-rxtx/4.1.115.Final/netty-transport-rxtx-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-sctp/4.1.115.Final/netty-transport-sctp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-udt/4.1.115.Final/netty-transport-udt-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-classes-epoll/4.1.115.Final/netty-transport-classes-epoll-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-classes-kqueue/4.1.115.Final/netty-transport-classes-kqueue-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-classes-macos/4.1.115.Final/netty-resolver-dns-classes-macos-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-aarch_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-riscv64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-kqueue/4.1.115.Final/netty-transport-native-kqueue-4.1.115.Final-osx-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-kqueue/4.1.115.Final/netty-transport-native-kqueue-4.1.115.Final-osx-aarch_64.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-native-macos/4.1.115.Final/netty-resolver-dns-native-macos-4.1.115.Final-osx-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-native-macos/4.1.115.Final/netty-resolver-dns-native-macos-4.1.115.Final-osx-aarch_64.jar:/workspace/.forge-cache/m2/org/jupnp/org.jupnp/3.0.5/org.jupnp-3.0.5.jar:/workspace/.forge-cache/m2/org/jupnp/org.jupnp.support/3.0.5/org.jupnp.support-3.0.5.jar:/workspace/.forge-cache/m2/at/yawk/lz4/lz4-java/1.10.2/lz4-java-1.10.2.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-client/9.4.57.v20241219/jetty-client-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-http/9.4.57.v20241219/jetty-http-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-util/9.4.57.v20241219/jetty-util-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-io/9.4.57.v20241219/jetty-io-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-server/9.4.57.v20241219/jetty-server-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/javax/servlet/javax.servlet-api/3.1.0/javax.servlet-api-3.1.0.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-servlet/9.4.57.v20241219/jetty-servlet-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-security/9.4.57.v20241219/jetty-security-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-util-ajax/9.4.57.v20241219/jetty-util-ajax-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/com/google/code/gson/gson/2.13.2/gson-2.13.2.jar:/workspace/.forge-cache/m2/com/miglayout/miglayout-swing/4.2/miglayout-swing-4.2.jar:/workspace/.forge-cache/m2/com/miglayout/miglayout-core/4.2/miglayout-core-4.2.jar:/workspace/.forge-cache/m2/com/mortennobel/java-image-scaling/0.8.6/java-image-scaling-0.8.6.jar:/workspace/.forge-cache/m2/com/jhlabs/filters/2.0.235/filters-2.0.235.jar:/workspace/.forge-cache/m2/org/testng/testng/7.10.2/testng-7.10.2.jar:/workspace/.forge-cache/m2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar:/workspace/.forge-cache/m2/org/webjars/jquery/3.7.1/jquery-3.7.1.jar:/workspace/.forge-cache/m2/org/mockito/mockito-core/5.14.2/mockito-core-5.14.2.jar:/workspace/.forge-cache/m2/net/bytebuddy/byte-buddy/1.18.14/byte-buddy-1.18.14.jar:/workspace/.forge-cache/m2/net/bytebuddy/byte-buddy-agent/1.18.14/byte-buddy-agent-1.18.14.jar:/workspace/.forge-cache/m2/org/objenesis/objenesis/3.4/objenesis-3.4.jar:/workspace/.forge-cache/m2/org/freemarker/freemarker/2.3.33/freemarker-2.3.33.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/jlayer/1.0.1.4/jlayer-1.0.1.4.jar:/workspace/.forge-cache/m2/junit/junit/3.8.2/junit-3.8.2.jar:/workspace/.forge-cache/m2/com/beust/jcommander/1.82/jcommander-1.82.jar:/workspace/.forge-cache/m2/com/sipgate/mp3-wav/1.0.4/mp3-wav-1.0.4.jar:/workspace/.forge-cache/m2/javazoom/jlayer/1.0.1/jlayer-1.0.1.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/mp3spi/1.9.5.4/mp3spi-1.9.5.4.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/tritonus-share/0.3.7.4/tritonus-share-0.3.7.4.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-jpeg/3.12.0/imageio-jpeg-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-core/3.12.0/imageio-core-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-metadata/3.12.0/imageio-metadata-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-lang/3.12.0/common-lang-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-io/3.12.0/common-io-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-image/3.12.0/common-image-3.12.0.jar:",
+      "forge.ai.BoundaryMemoryChecks"
+    ],
+    "blocked": [
+      "xvfb-run",
+      "-a",
+      "/workspace/.forge-tools/jdk/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+      "-Xms256m",
+      "-Xmx1g",
+      "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+      "--add-exports=java.base/jdk.internal.org.objectweb.asm.commons=ALL-UNNAMED",
+      "-Duser.home=/workspace/.forge-home",
+      "-Dforge.memory.enabled=false",
+      "-javaagent:/workspace/work/boundary-memory-release/agent.jar",
+      "-cp",
+      "/workspace/work/boundary-memory-release/CURRENT/classes:/workspace/work/boundary-memory-release/writer:/workspace/work/boundary-memory-release/common:/workspace/forge/forge-gui-desktop/target/test-classes:/workspace/forge/forge-gui-desktop/target/classes:/workspace/forge/forge-core/target/classes:/workspace/.forge-cache/m2/com/google/guava/guava/33.3.1-android/guava-33.3.1-android.jar:/workspace/.forge-cache/m2/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.jar:/workspace/.forge-cache/m2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/workspace/.forge-cache/m2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar:/workspace/.forge-cache/m2/org/checkerframework/checker-qual/3.43.0/checker-qual-3.43.0.jar:/workspace/.forge-cache/m2/com/google/errorprone/error_prone_annotations/2.28.0/error_prone_annotations-2.28.0.jar:/workspace/.forge-cache/m2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/workspace/.forge-cache/m2/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/workspace/.forge-cache/m2/org/apache/commons/commons-text/1.12.0/commons-text-1.12.0.jar:/workspace/.forge-cache/m2/com/apptasticsoftware/rssreader/3.8.2/rssreader-3.8.2.jar:/workspace/.forge-cache/m2/org/tinylog/slf4j-tinylog/2.7.0/slf4j-tinylog-2.7.0.jar:/workspace/.forge-cache/m2/org/tinylog/tinylog-api/2.7.0/tinylog-api-2.7.0.jar:/workspace/.forge-cache/m2/org/tinylog/tinylog-impl/2.7.0/tinylog-impl-2.7.0.jar:/workspace/forge/forge-game/target/classes:/workspace/.forge-cache/m2/io/sentry/sentry/8.21.1/sentry-8.21.1.jar:/workspace/.forge-cache/m2/org/jgrapht/jgrapht-core/1.5.2/jgrapht-core-1.5.2.jar:/workspace/.forge-cache/m2/org/jheaps/jheaps/0.14/jheaps-0.14.jar:/workspace/.forge-cache/m2/org/apfloat/apfloat/1.10.1/apfloat-1.10.1.jar:/workspace/forge/forge-ai/target/classes:/workspace/.forge-cache/m2/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar:/workspace/forge/forge-gui/target/classes:/workspace/.forge-cache/m2/xmlpull/xmlpull/1.1.3.4a/xmlpull-1.1.3.4a.jar:/workspace/.forge-cache/m2/com/thoughtworks/xstream/xstream/1.4.21/xstream-1.4.21.jar:/workspace/.forge-cache/m2/io/github/x-stream/mxparser/1.2.2/mxparser-1.2.2.jar:/workspace/.forge-cache/m2/io/netty/netty-all/4.1.115.Final/netty-all-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-buffer/4.1.115.Final/netty-buffer-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec/4.1.115.Final/netty-codec-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-dns/4.1.115.Final/netty-codec-dns-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-haproxy/4.1.115.Final/netty-codec-haproxy-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-http/4.1.115.Final/netty-codec-http-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-http2/4.1.115.Final/netty-codec-http2-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-memcache/4.1.115.Final/netty-codec-memcache-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-mqtt/4.1.115.Final/netty-codec-mqtt-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-redis/4.1.115.Final/netty-codec-redis-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-smtp/4.1.115.Final/netty-codec-smtp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-socks/4.1.115.Final/netty-codec-socks-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-stomp/4.1.115.Final/netty-codec-stomp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-xml/4.1.115.Final/netty-codec-xml-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-common/4.1.115.Final/netty-common-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler/4.1.115.Final/netty-handler-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-unix-common/4.1.115.Final/netty-transport-native-unix-common-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler-proxy/4.1.115.Final/netty-handler-proxy-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler-ssl-ocsp/4.1.115.Final/netty-handler-ssl-ocsp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver/4.1.115.Final/netty-resolver-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns/4.1.115.Final/netty-resolver-dns-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport/4.1.115.Final/netty-transport-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-rxtx/4.1.115.Final/netty-transport-rxtx-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-sctp/4.1.115.Final/netty-transport-sctp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-udt/4.1.115.Final/netty-transport-udt-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-classes-epoll/4.1.115.Final/netty-transport-classes-epoll-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-classes-kqueue/4.1.115.Final/netty-transport-classes-kqueue-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-classes-macos/4.1.115.Final/netty-resolver-dns-classes-macos-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-aarch_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-riscv64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-kqueue/4.1.115.Final/netty-transport-native-kqueue-4.1.115.Final-osx-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-kqueue/4.1.115.Final/netty-transport-native-kqueue-4.1.115.Final-osx-aarch_64.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-native-macos/4.1.115.Final/netty-resolver-dns-native-macos-4.1.115.Final-osx-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-native-macos/4.1.115.Final/netty-resolver-dns-native-macos-4.1.115.Final-osx-aarch_64.jar:/workspace/.forge-cache/m2/org/jupnp/org.jupnp/3.0.5/org.jupnp-3.0.5.jar:/workspace/.forge-cache/m2/org/jupnp/org.jupnp.support/3.0.5/org.jupnp.support-3.0.5.jar:/workspace/.forge-cache/m2/at/yawk/lz4/lz4-java/1.10.2/lz4-java-1.10.2.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-client/9.4.57.v20241219/jetty-client-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-http/9.4.57.v20241219/jetty-http-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-util/9.4.57.v20241219/jetty-util-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-io/9.4.57.v20241219/jetty-io-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-server/9.4.57.v20241219/jetty-server-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/javax/servlet/javax.servlet-api/3.1.0/javax.servlet-api-3.1.0.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-servlet/9.4.57.v20241219/jetty-servlet-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-security/9.4.57.v20241219/jetty-security-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-util-ajax/9.4.57.v20241219/jetty-util-ajax-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/com/google/code/gson/gson/2.13.2/gson-2.13.2.jar:/workspace/.forge-cache/m2/com/miglayout/miglayout-swing/4.2/miglayout-swing-4.2.jar:/workspace/.forge-cache/m2/com/miglayout/miglayout-core/4.2/miglayout-core-4.2.jar:/workspace/.forge-cache/m2/com/mortennobel/java-image-scaling/0.8.6/java-image-scaling-0.8.6.jar:/workspace/.forge-cache/m2/com/jhlabs/filters/2.0.235/filters-2.0.235.jar:/workspace/.forge-cache/m2/org/testng/testng/7.10.2/testng-7.10.2.jar:/workspace/.forge-cache/m2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar:/workspace/.forge-cache/m2/org/webjars/jquery/3.7.1/jquery-3.7.1.jar:/workspace/.forge-cache/m2/org/mockito/mockito-core/5.14.2/mockito-core-5.14.2.jar:/workspace/.forge-cache/m2/net/bytebuddy/byte-buddy/1.18.14/byte-buddy-1.18.14.jar:/workspace/.forge-cache/m2/net/bytebuddy/byte-buddy-agent/1.18.14/byte-buddy-agent-1.18.14.jar:/workspace/.forge-cache/m2/org/objenesis/objenesis/3.4/objenesis-3.4.jar:/workspace/.forge-cache/m2/org/freemarker/freemarker/2.3.33/freemarker-2.3.33.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/jlayer/1.0.1.4/jlayer-1.0.1.4.jar:/workspace/.forge-cache/m2/junit/junit/3.8.2/junit-3.8.2.jar:/workspace/.forge-cache/m2/com/beust/jcommander/1.82/jcommander-1.82.jar:/workspace/.forge-cache/m2/com/sipgate/mp3-wav/1.0.4/mp3-wav-1.0.4.jar:/workspace/.forge-cache/m2/javazoom/jlayer/1.0.1/jlayer-1.0.1.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/mp3spi/1.9.5.4/mp3spi-1.9.5.4.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/tritonus-share/0.3.7.4/tritonus-share-0.3.7.4.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-jpeg/3.12.0/imageio-jpeg-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-core/3.12.0/imageio-core-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-metadata/3.12.0/imageio-metadata-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-lang/3.12.0/common-lang-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-io/3.12.0/common-io-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-image/3.12.0/common-image-3.12.0.jar:",
+      "forge.ai.BoundaryMemoryChecks",
+      "blocked"
+    ],
+    "buffers": [
+      "xvfb-run",
+      "-a",
+      "/workspace/.forge-tools/jdk/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+      "-Xms256m",
+      "-Xmx1g",
+      "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+      "--add-exports=java.base/jdk.internal.org.objectweb.asm.commons=ALL-UNNAMED",
+      "-Duser.home=/workspace/.forge-home",
+      "-Dforge.memory.enabled=false",
+      "-javaagent:/workspace/work/boundary-memory-release/agent.jar",
+      "--add-opens=java.base/java.lang=ALL-UNNAMED",
+      "--add-opens=java.base/java.util=ALL-UNNAMED",
+      "--add-opens=java.base/java.math=ALL-UNNAMED",
+      "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED",
+      "--add-opens=java.base/java.io=ALL-UNNAMED",
+      "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED",
+      "-cp",
+      "/workspace/work/boundary-memory-release/CURRENT/classes:/workspace/work/boundary-memory-release/writer:/workspace/work/boundary-memory-release/common:/workspace/forge/forge-gui-desktop/target/test-classes:/workspace/forge/forge-gui-desktop/target/classes:/workspace/forge/forge-core/target/classes:/workspace/.forge-cache/m2/com/google/guava/guava/33.3.1-android/guava-33.3.1-android.jar:/workspace/.forge-cache/m2/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.jar:/workspace/.forge-cache/m2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/workspace/.forge-cache/m2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar:/workspace/.forge-cache/m2/org/checkerframework/checker-qual/3.43.0/checker-qual-3.43.0.jar:/workspace/.forge-cache/m2/com/google/errorprone/error_prone_annotations/2.28.0/error_prone_annotations-2.28.0.jar:/workspace/.forge-cache/m2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/workspace/.forge-cache/m2/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/workspace/.forge-cache/m2/org/apache/commons/commons-text/1.12.0/commons-text-1.12.0.jar:/workspace/.forge-cache/m2/com/apptasticsoftware/rssreader/3.8.2/rssreader-3.8.2.jar:/workspace/.forge-cache/m2/org/tinylog/slf4j-tinylog/2.7.0/slf4j-tinylog-2.7.0.jar:/workspace/.forge-cache/m2/org/tinylog/tinylog-api/2.7.0/tinylog-api-2.7.0.jar:/workspace/.forge-cache/m2/org/tinylog/tinylog-impl/2.7.0/tinylog-impl-2.7.0.jar:/workspace/forge/forge-game/target/classes:/workspace/.forge-cache/m2/io/sentry/sentry/8.21.1/sentry-8.21.1.jar:/workspace/.forge-cache/m2/org/jgrapht/jgrapht-core/1.5.2/jgrapht-core-1.5.2.jar:/workspace/.forge-cache/m2/org/jheaps/jheaps/0.14/jheaps-0.14.jar:/workspace/.forge-cache/m2/org/apfloat/apfloat/1.10.1/apfloat-1.10.1.jar:/workspace/forge/forge-ai/target/classes:/workspace/.forge-cache/m2/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar:/workspace/forge/forge-gui/target/classes:/workspace/.forge-cache/m2/xmlpull/xmlpull/1.1.3.4a/xmlpull-1.1.3.4a.jar:/workspace/.forge-cache/m2/com/thoughtworks/xstream/xstream/1.4.21/xstream-1.4.21.jar:/workspace/.forge-cache/m2/io/github/x-stream/mxparser/1.2.2/mxparser-1.2.2.jar:/workspace/.forge-cache/m2/io/netty/netty-all/4.1.115.Final/netty-all-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-buffer/4.1.115.Final/netty-buffer-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec/4.1.115.Final/netty-codec-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-dns/4.1.115.Final/netty-codec-dns-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-haproxy/4.1.115.Final/netty-codec-haproxy-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-http/4.1.115.Final/netty-codec-http-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-http2/4.1.115.Final/netty-codec-http2-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-memcache/4.1.115.Final/netty-codec-memcache-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-mqtt/4.1.115.Final/netty-codec-mqtt-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-redis/4.1.115.Final/netty-codec-redis-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-smtp/4.1.115.Final/netty-codec-smtp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-socks/4.1.115.Final/netty-codec-socks-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-stomp/4.1.115.Final/netty-codec-stomp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-xml/4.1.115.Final/netty-codec-xml-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-common/4.1.115.Final/netty-common-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler/4.1.115.Final/netty-handler-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-unix-common/4.1.115.Final/netty-transport-native-unix-common-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler-proxy/4.1.115.Final/netty-handler-proxy-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler-ssl-ocsp/4.1.115.Final/netty-handler-ssl-ocsp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver/4.1.115.Final/netty-resolver-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns/4.1.115.Final/netty-resolver-dns-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport/4.1.115.Final/netty-transport-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-rxtx/4.1.115.Final/netty-transport-rxtx-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-sctp/4.1.115.Final/netty-transport-sctp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-udt/4.1.115.Final/netty-transport-udt-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-classes-epoll/4.1.115.Final/netty-transport-classes-epoll-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-classes-kqueue/4.1.115.Final/netty-transport-classes-kqueue-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-classes-macos/4.1.115.Final/netty-resolver-dns-classes-macos-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-aarch_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-riscv64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-kqueue/4.1.115.Final/netty-transport-native-kqueue-4.1.115.Final-osx-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-kqueue/4.1.115.Final/netty-transport-native-kqueue-4.1.115.Final-osx-aarch_64.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-native-macos/4.1.115.Final/netty-resolver-dns-native-macos-4.1.115.Final-osx-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-native-macos/4.1.115.Final/netty-resolver-dns-native-macos-4.1.115.Final-osx-aarch_64.jar:/workspace/.forge-cache/m2/org/jupnp/org.jupnp/3.0.5/org.jupnp-3.0.5.jar:/workspace/.forge-cache/m2/org/jupnp/org.jupnp.support/3.0.5/org.jupnp.support-3.0.5.jar:/workspace/.forge-cache/m2/at/yawk/lz4/lz4-java/1.10.2/lz4-java-1.10.2.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-client/9.4.57.v20241219/jetty-client-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-http/9.4.57.v20241219/jetty-http-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-util/9.4.57.v20241219/jetty-util-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-io/9.4.57.v20241219/jetty-io-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-server/9.4.57.v20241219/jetty-server-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/javax/servlet/javax.servlet-api/3.1.0/javax.servlet-api-3.1.0.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-servlet/9.4.57.v20241219/jetty-servlet-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-security/9.4.57.v20241219/jetty-security-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-util-ajax/9.4.57.v20241219/jetty-util-ajax-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/com/google/code/gson/gson/2.13.2/gson-2.13.2.jar:/workspace/.forge-cache/m2/com/miglayout/miglayout-swing/4.2/miglayout-swing-4.2.jar:/workspace/.forge-cache/m2/com/miglayout/miglayout-core/4.2/miglayout-core-4.2.jar:/workspace/.forge-cache/m2/com/mortennobel/java-image-scaling/0.8.6/java-image-scaling-0.8.6.jar:/workspace/.forge-cache/m2/com/jhlabs/filters/2.0.235/filters-2.0.235.jar:/workspace/.forge-cache/m2/org/testng/testng/7.10.2/testng-7.10.2.jar:/workspace/.forge-cache/m2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar:/workspace/.forge-cache/m2/org/webjars/jquery/3.7.1/jquery-3.7.1.jar:/workspace/.forge-cache/m2/org/mockito/mockito-core/5.14.2/mockito-core-5.14.2.jar:/workspace/.forge-cache/m2/net/bytebuddy/byte-buddy/1.18.14/byte-buddy-1.18.14.jar:/workspace/.forge-cache/m2/net/bytebuddy/byte-buddy-agent/1.18.14/byte-buddy-agent-1.18.14.jar:/workspace/.forge-cache/m2/org/objenesis/objenesis/3.4/objenesis-3.4.jar:/workspace/.forge-cache/m2/org/freemarker/freemarker/2.3.33/freemarker-2.3.33.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/jlayer/1.0.1.4/jlayer-1.0.1.4.jar:/workspace/.forge-cache/m2/junit/junit/3.8.2/junit-3.8.2.jar:/workspace/.forge-cache/m2/com/beust/jcommander/1.82/jcommander-1.82.jar:/workspace/.forge-cache/m2/com/sipgate/mp3-wav/1.0.4/mp3-wav-1.0.4.jar:/workspace/.forge-cache/m2/javazoom/jlayer/1.0.1/jlayer-1.0.1.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/mp3spi/1.9.5.4/mp3spi-1.9.5.4.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/tritonus-share/0.3.7.4/tritonus-share-0.3.7.4.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-jpeg/3.12.0/imageio-jpeg-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-core/3.12.0/imageio-core-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-metadata/3.12.0/imageio-metadata-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-lang/3.12.0/common-lang-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-io/3.12.0/common-io-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-image/3.12.0/common-image-3.12.0.jar:",
+      "forge.view.WriterMemoryChecks"
+    ],
+    "instrumented-failure": [
+      "xvfb-run",
+      "-a",
+      "/workspace/.forge-tools/jdk/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+      "-Xms256m",
+      "-Xmx1g",
+      "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+      "--add-exports=java.base/jdk.internal.org.objectweb.asm.commons=ALL-UNNAMED",
+      "-Duser.home=/workspace/.forge-home",
+      "-Dforge.memory.enabled=true",
+      "-javaagent:/workspace/work/boundary-memory-release/agent.jar",
+      "--add-opens=java.base/java.lang=ALL-UNNAMED",
+      "--add-opens=java.base/java.util=ALL-UNNAMED",
+      "--add-opens=java.base/java.math=ALL-UNNAMED",
+      "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED",
+      "--add-opens=java.base/java.io=ALL-UNNAMED",
+      "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED",
+      "-cp",
+      "/workspace/work/boundary-memory-release/CURRENT/classes:/workspace/work/boundary-memory-release/writer:/workspace/work/boundary-memory-release/common:/workspace/forge/forge-gui-desktop/target/test-classes:/workspace/forge/forge-gui-desktop/target/classes:/workspace/forge/forge-core/target/classes:/workspace/.forge-cache/m2/com/google/guava/guava/33.3.1-android/guava-33.3.1-android.jar:/workspace/.forge-cache/m2/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.jar:/workspace/.forge-cache/m2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/workspace/.forge-cache/m2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar:/workspace/.forge-cache/m2/org/checkerframework/checker-qual/3.43.0/checker-qual-3.43.0.jar:/workspace/.forge-cache/m2/com/google/errorprone/error_prone_annotations/2.28.0/error_prone_annotations-2.28.0.jar:/workspace/.forge-cache/m2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/workspace/.forge-cache/m2/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/workspace/.forge-cache/m2/org/apache/commons/commons-text/1.12.0/commons-text-1.12.0.jar:/workspace/.forge-cache/m2/com/apptasticsoftware/rssreader/3.8.2/rssreader-3.8.2.jar:/workspace/.forge-cache/m2/org/tinylog/slf4j-tinylog/2.7.0/slf4j-tinylog-2.7.0.jar:/workspace/.forge-cache/m2/org/tinylog/tinylog-api/2.7.0/tinylog-api-2.7.0.jar:/workspace/.forge-cache/m2/org/tinylog/tinylog-impl/2.7.0/tinylog-impl-2.7.0.jar:/workspace/forge/forge-game/target/classes:/workspace/.forge-cache/m2/io/sentry/sentry/8.21.1/sentry-8.21.1.jar:/workspace/.forge-cache/m2/org/jgrapht/jgrapht-core/1.5.2/jgrapht-core-1.5.2.jar:/workspace/.forge-cache/m2/org/jheaps/jheaps/0.14/jheaps-0.14.jar:/workspace/.forge-cache/m2/org/apfloat/apfloat/1.10.1/apfloat-1.10.1.jar:/workspace/forge/forge-ai/target/classes:/workspace/.forge-cache/m2/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar:/workspace/forge/forge-gui/target/classes:/workspace/.forge-cache/m2/xmlpull/xmlpull/1.1.3.4a/xmlpull-1.1.3.4a.jar:/workspace/.forge-cache/m2/com/thoughtworks/xstream/xstream/1.4.21/xstream-1.4.21.jar:/workspace/.forge-cache/m2/io/github/x-stream/mxparser/1.2.2/mxparser-1.2.2.jar:/workspace/.forge-cache/m2/io/netty/netty-all/4.1.115.Final/netty-all-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-buffer/4.1.115.Final/netty-buffer-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec/4.1.115.Final/netty-codec-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-dns/4.1.115.Final/netty-codec-dns-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-haproxy/4.1.115.Final/netty-codec-haproxy-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-http/4.1.115.Final/netty-codec-http-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-http2/4.1.115.Final/netty-codec-http2-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-memcache/4.1.115.Final/netty-codec-memcache-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-mqtt/4.1.115.Final/netty-codec-mqtt-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-redis/4.1.115.Final/netty-codec-redis-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-smtp/4.1.115.Final/netty-codec-smtp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-socks/4.1.115.Final/netty-codec-socks-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-stomp/4.1.115.Final/netty-codec-stomp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-xml/4.1.115.Final/netty-codec-xml-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-common/4.1.115.Final/netty-common-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler/4.1.115.Final/netty-handler-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-unix-common/4.1.115.Final/netty-transport-native-unix-common-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler-proxy/4.1.115.Final/netty-handler-proxy-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler-ssl-ocsp/4.1.115.Final/netty-handler-ssl-ocsp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver/4.1.115.Final/netty-resolver-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns/4.1.115.Final/netty-resolver-dns-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport/4.1.115.Final/netty-transport-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-rxtx/4.1.115.Final/netty-transport-rxtx-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-sctp/4.1.115.Final/netty-transport-sctp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-udt/4.1.115.Final/netty-transport-udt-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-classes-epoll/4.1.115.Final/netty-transport-classes-epoll-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-classes-kqueue/4.1.115.Final/netty-transport-classes-kqueue-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-classes-macos/4.1.115.Final/netty-resolver-dns-classes-macos-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-aarch_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-riscv64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-kqueue/4.1.115.Final/netty-transport-native-kqueue-4.1.115.Final-osx-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-kqueue/4.1.115.Final/netty-transport-native-kqueue-4.1.115.Final-osx-aarch_64.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-native-macos/4.1.115.Final/netty-resolver-dns-native-macos-4.1.115.Final-osx-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-native-macos/4.1.115.Final/netty-resolver-dns-native-macos-4.1.115.Final-osx-aarch_64.jar:/workspace/.forge-cache/m2/org/jupnp/org.jupnp/3.0.5/org.jupnp-3.0.5.jar:/workspace/.forge-cache/m2/org/jupnp/org.jupnp.support/3.0.5/org.jupnp.support-3.0.5.jar:/workspace/.forge-cache/m2/at/yawk/lz4/lz4-java/1.10.2/lz4-java-1.10.2.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-client/9.4.57.v20241219/jetty-client-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-http/9.4.57.v20241219/jetty-http-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-util/9.4.57.v20241219/jetty-util-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-io/9.4.57.v20241219/jetty-io-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-server/9.4.57.v20241219/jetty-server-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/javax/servlet/javax.servlet-api/3.1.0/javax.servlet-api-3.1.0.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-servlet/9.4.57.v20241219/jetty-servlet-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-security/9.4.57.v20241219/jetty-security-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-util-ajax/9.4.57.v20241219/jetty-util-ajax-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/com/google/code/gson/gson/2.13.2/gson-2.13.2.jar:/workspace/.forge-cache/m2/com/miglayout/miglayout-swing/4.2/miglayout-swing-4.2.jar:/workspace/.forge-cache/m2/com/miglayout/miglayout-core/4.2/miglayout-core-4.2.jar:/workspace/.forge-cache/m2/com/mortennobel/java-image-scaling/0.8.6/java-image-scaling-0.8.6.jar:/workspace/.forge-cache/m2/com/jhlabs/filters/2.0.235/filters-2.0.235.jar:/workspace/.forge-cache/m2/org/testng/testng/7.10.2/testng-7.10.2.jar:/workspace/.forge-cache/m2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar:/workspace/.forge-cache/m2/org/webjars/jquery/3.7.1/jquery-3.7.1.jar:/workspace/.forge-cache/m2/org/mockito/mockito-core/5.14.2/mockito-core-5.14.2.jar:/workspace/.forge-cache/m2/net/bytebuddy/byte-buddy/1.18.14/byte-buddy-1.18.14.jar:/workspace/.forge-cache/m2/net/bytebuddy/byte-buddy-agent/1.18.14/byte-buddy-agent-1.18.14.jar:/workspace/.forge-cache/m2/org/objenesis/objenesis/3.4/objenesis-3.4.jar:/workspace/.forge-cache/m2/org/freemarker/freemarker/2.3.33/freemarker-2.3.33.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/jlayer/1.0.1.4/jlayer-1.0.1.4.jar:/workspace/.forge-cache/m2/junit/junit/3.8.2/junit-3.8.2.jar:/workspace/.forge-cache/m2/com/beust/jcommander/1.82/jcommander-1.82.jar:/workspace/.forge-cache/m2/com/sipgate/mp3-wav/1.0.4/mp3-wav-1.0.4.jar:/workspace/.forge-cache/m2/javazoom/jlayer/1.0.1/jlayer-1.0.1.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/mp3spi/1.9.5.4/mp3spi-1.9.5.4.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/tritonus-share/0.3.7.4/tritonus-share-0.3.7.4.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-jpeg/3.12.0/imageio-jpeg-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-core/3.12.0/imageio-core-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-metadata/3.12.0/imageio-metadata-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-lang/3.12.0/common-lang-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-io/3.12.0/common-io-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-image/3.12.0/common-image-3.12.0.jar:",
+      "forge.ai.BoundaryMemoryChecks"
+    ],
+    "CONTROL": [
+      "xvfb-run",
+      "-a",
+      "/workspace/.forge-tools/jdk/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+      "-Xms256m",
+      "-Xmx1g",
+      "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+      "--add-exports=java.base/jdk.internal.org.objectweb.asm.commons=ALL-UNNAMED",
+      "-Duser.home=/workspace/.forge-home",
+      "-Dforge.memory.enabled=false",
+      "-javaagent:/workspace/work/boundary-memory-release/agent.jar",
+      "--add-opens=java.base/java.lang=ALL-UNNAMED",
+      "--add-opens=java.base/java.util=ALL-UNNAMED",
+      "--add-opens=java.base/java.math=ALL-UNNAMED",
+      "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED",
+      "--add-opens=java.base/java.io=ALL-UNNAMED",
+      "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED",
+      "-cp",
+      "/workspace/work/boundary-memory-release/CURRENT/classes:/workspace/work/boundary-memory-release/writer:/workspace/work/boundary-memory-release/common:/workspace/forge/forge-gui-desktop/target/test-classes:/workspace/forge/forge-gui-desktop/target/classes:/workspace/forge/forge-core/target/classes:/workspace/.forge-cache/m2/com/google/guava/guava/33.3.1-android/guava-33.3.1-android.jar:/workspace/.forge-cache/m2/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.jar:/workspace/.forge-cache/m2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/workspace/.forge-cache/m2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar:/workspace/.forge-cache/m2/org/checkerframework/checker-qual/3.43.0/checker-qual-3.43.0.jar:/workspace/.forge-cache/m2/com/google/errorprone/error_prone_annotations/2.28.0/error_prone_annotations-2.28.0.jar:/workspace/.forge-cache/m2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/workspace/.forge-cache/m2/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/workspace/.forge-cache/m2/org/apache/commons/commons-text/1.12.0/commons-text-1.12.0.jar:/workspace/.forge-cache/m2/com/apptasticsoftware/rssreader/3.8.2/rssreader-3.8.2.jar:/workspace/.forge-cache/m2/org/tinylog/slf4j-tinylog/2.7.0/slf4j-tinylog-2.7.0.jar:/workspace/.forge-cache/m2/org/tinylog/tinylog-api/2.7.0/tinylog-api-2.7.0.jar:/workspace/.forge-cache/m2/org/tinylog/tinylog-impl/2.7.0/tinylog-impl-2.7.0.jar:/workspace/forge/forge-game/target/classes:/workspace/.forge-cache/m2/io/sentry/sentry/8.21.1/sentry-8.21.1.jar:/workspace/.forge-cache/m2/org/jgrapht/jgrapht-core/1.5.2/jgrapht-core-1.5.2.jar:/workspace/.forge-cache/m2/org/jheaps/jheaps/0.14/jheaps-0.14.jar:/workspace/.forge-cache/m2/org/apfloat/apfloat/1.10.1/apfloat-1.10.1.jar:/workspace/forge/forge-ai/target/classes:/workspace/.forge-cache/m2/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar:/workspace/forge/forge-gui/target/classes:/workspace/.forge-cache/m2/xmlpull/xmlpull/1.1.3.4a/xmlpull-1.1.3.4a.jar:/workspace/.forge-cache/m2/com/thoughtworks/xstream/xstream/1.4.21/xstream-1.4.21.jar:/workspace/.forge-cache/m2/io/github/x-stream/mxparser/1.2.2/mxparser-1.2.2.jar:/workspace/.forge-cache/m2/io/netty/netty-all/4.1.115.Final/netty-all-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-buffer/4.1.115.Final/netty-buffer-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec/4.1.115.Final/netty-codec-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-dns/4.1.115.Final/netty-codec-dns-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-haproxy/4.1.115.Final/netty-codec-haproxy-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-http/4.1.115.Final/netty-codec-http-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-http2/4.1.115.Final/netty-codec-http2-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-memcache/4.1.115.Final/netty-codec-memcache-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-mqtt/4.1.115.Final/netty-codec-mqtt-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-redis/4.1.115.Final/netty-codec-redis-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-smtp/4.1.115.Final/netty-codec-smtp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-socks/4.1.115.Final/netty-codec-socks-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-stomp/4.1.115.Final/netty-codec-stomp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-xml/4.1.115.Final/netty-codec-xml-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-common/4.1.115.Final/netty-common-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler/4.1.115.Final/netty-handler-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-unix-common/4.1.115.Final/netty-transport-native-unix-common-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler-proxy/4.1.115.Final/netty-handler-proxy-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler-ssl-ocsp/4.1.115.Final/netty-handler-ssl-ocsp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver/4.1.115.Final/netty-resolver-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns/4.1.115.Final/netty-resolver-dns-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport/4.1.115.Final/netty-transport-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-rxtx/4.1.115.Final/netty-transport-rxtx-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-sctp/4.1.115.Final/netty-transport-sctp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-udt/4.1.115.Final/netty-transport-udt-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-classes-epoll/4.1.115.Final/netty-transport-classes-epoll-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-classes-kqueue/4.1.115.Final/netty-transport-classes-kqueue-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-classes-macos/4.1.115.Final/netty-resolver-dns-classes-macos-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-aarch_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-riscv64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-kqueue/4.1.115.Final/netty-transport-native-kqueue-4.1.115.Final-osx-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-kqueue/4.1.115.Final/netty-transport-native-kqueue-4.1.115.Final-osx-aarch_64.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-native-macos/4.1.115.Final/netty-resolver-dns-native-macos-4.1.115.Final-osx-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-native-macos/4.1.115.Final/netty-resolver-dns-native-macos-4.1.115.Final-osx-aarch_64.jar:/workspace/.forge-cache/m2/org/jupnp/org.jupnp/3.0.5/org.jupnp-3.0.5.jar:/workspace/.forge-cache/m2/org/jupnp/org.jupnp.support/3.0.5/org.jupnp.support-3.0.5.jar:/workspace/.forge-cache/m2/at/yawk/lz4/lz4-java/1.10.2/lz4-java-1.10.2.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-client/9.4.57.v20241219/jetty-client-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-http/9.4.57.v20241219/jetty-http-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-util/9.4.57.v20241219/jetty-util-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-io/9.4.57.v20241219/jetty-io-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-server/9.4.57.v20241219/jetty-server-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/javax/servlet/javax.servlet-api/3.1.0/javax.servlet-api-3.1.0.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-servlet/9.4.57.v20241219/jetty-servlet-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-security/9.4.57.v20241219/jetty-security-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-util-ajax/9.4.57.v20241219/jetty-util-ajax-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/com/google/code/gson/gson/2.13.2/gson-2.13.2.jar:/workspace/.forge-cache/m2/com/miglayout/miglayout-swing/4.2/miglayout-swing-4.2.jar:/workspace/.forge-cache/m2/com/miglayout/miglayout-core/4.2/miglayout-core-4.2.jar:/workspace/.forge-cache/m2/com/mortennobel/java-image-scaling/0.8.6/java-image-scaling-0.8.6.jar:/workspace/.forge-cache/m2/com/jhlabs/filters/2.0.235/filters-2.0.235.jar:/workspace/.forge-cache/m2/org/testng/testng/7.10.2/testng-7.10.2.jar:/workspace/.forge-cache/m2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar:/workspace/.forge-cache/m2/org/webjars/jquery/3.7.1/jquery-3.7.1.jar:/workspace/.forge-cache/m2/org/mockito/mockito-core/5.14.2/mockito-core-5.14.2.jar:/workspace/.forge-cache/m2/net/bytebuddy/byte-buddy/1.18.14/byte-buddy-1.18.14.jar:/workspace/.forge-cache/m2/net/bytebuddy/byte-buddy-agent/1.18.14/byte-buddy-agent-1.18.14.jar:/workspace/.forge-cache/m2/org/objenesis/objenesis/3.4/objenesis-3.4.jar:/workspace/.forge-cache/m2/org/freemarker/freemarker/2.3.33/freemarker-2.3.33.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/jlayer/1.0.1.4/jlayer-1.0.1.4.jar:/workspace/.forge-cache/m2/junit/junit/3.8.2/junit-3.8.2.jar:/workspace/.forge-cache/m2/com/beust/jcommander/1.82/jcommander-1.82.jar:/workspace/.forge-cache/m2/com/sipgate/mp3-wav/1.0.4/mp3-wav-1.0.4.jar:/workspace/.forge-cache/m2/javazoom/jlayer/1.0.1/jlayer-1.0.1.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/mp3spi/1.9.5.4/mp3spi-1.9.5.4.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/tritonus-share/0.3.7.4/tritonus-share-0.3.7.4.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-jpeg/3.12.0/imageio-jpeg-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-core/3.12.0/imageio-core-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-metadata/3.12.0/imageio-metadata-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-lang/3.12.0/common-lang-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-io/3.12.0/common-io-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-image/3.12.0/common-image-3.12.0.jar:",
+      "forge.ai.BoundaryMemoryProbe",
+      "/workspace/work/boundary-memory-release/CONTROL/results",
+      "false"
+    ],
+    "PRE_REUSE": [
+      "xvfb-run",
+      "-a",
+      "/workspace/.forge-tools/jdk/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+      "-Xms256m",
+      "-Xmx1g",
+      "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+      "--add-exports=java.base/jdk.internal.org.objectweb.asm.commons=ALL-UNNAMED",
+      "-Duser.home=/workspace/.forge-home",
+      "-Dforge.memory.enabled=true",
+      "-javaagent:/workspace/work/boundary-memory-release/agent.jar",
+      "--add-opens=java.base/java.lang=ALL-UNNAMED",
+      "--add-opens=java.base/java.util=ALL-UNNAMED",
+      "--add-opens=java.base/java.math=ALL-UNNAMED",
+      "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED",
+      "--add-opens=java.base/java.io=ALL-UNNAMED",
+      "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED",
+      "-cp",
+      "/workspace/work/boundary-memory-release/PRE_REUSE/classes:/workspace/work/boundary-memory-release/writer:/workspace/work/boundary-memory-release/common:/workspace/forge/forge-gui-desktop/target/test-classes:/workspace/forge/forge-gui-desktop/target/classes:/workspace/forge/forge-core/target/classes:/workspace/.forge-cache/m2/com/google/guava/guava/33.3.1-android/guava-33.3.1-android.jar:/workspace/.forge-cache/m2/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.jar:/workspace/.forge-cache/m2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/workspace/.forge-cache/m2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar:/workspace/.forge-cache/m2/org/checkerframework/checker-qual/3.43.0/checker-qual-3.43.0.jar:/workspace/.forge-cache/m2/com/google/errorprone/error_prone_annotations/2.28.0/error_prone_annotations-2.28.0.jar:/workspace/.forge-cache/m2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/workspace/.forge-cache/m2/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/workspace/.forge-cache/m2/org/apache/commons/commons-text/1.12.0/commons-text-1.12.0.jar:/workspace/.forge-cache/m2/com/apptasticsoftware/rssreader/3.8.2/rssreader-3.8.2.jar:/workspace/.forge-cache/m2/org/tinylog/slf4j-tinylog/2.7.0/slf4j-tinylog-2.7.0.jar:/workspace/.forge-cache/m2/org/tinylog/tinylog-api/2.7.0/tinylog-api-2.7.0.jar:/workspace/.forge-cache/m2/org/tinylog/tinylog-impl/2.7.0/tinylog-impl-2.7.0.jar:/workspace/forge/forge-game/target/classes:/workspace/.forge-cache/m2/io/sentry/sentry/8.21.1/sentry-8.21.1.jar:/workspace/.forge-cache/m2/org/jgrapht/jgrapht-core/1.5.2/jgrapht-core-1.5.2.jar:/workspace/.forge-cache/m2/org/jheaps/jheaps/0.14/jheaps-0.14.jar:/workspace/.forge-cache/m2/org/apfloat/apfloat/1.10.1/apfloat-1.10.1.jar:/workspace/forge/forge-ai/target/classes:/workspace/.forge-cache/m2/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar:/workspace/forge/forge-gui/target/classes:/workspace/.forge-cache/m2/xmlpull/xmlpull/1.1.3.4a/xmlpull-1.1.3.4a.jar:/workspace/.forge-cache/m2/com/thoughtworks/xstream/xstream/1.4.21/xstream-1.4.21.jar:/workspace/.forge-cache/m2/io/github/x-stream/mxparser/1.2.2/mxparser-1.2.2.jar:/workspace/.forge-cache/m2/io/netty/netty-all/4.1.115.Final/netty-all-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-buffer/4.1.115.Final/netty-buffer-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec/4.1.115.Final/netty-codec-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-dns/4.1.115.Final/netty-codec-dns-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-haproxy/4.1.115.Final/netty-codec-haproxy-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-http/4.1.115.Final/netty-codec-http-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-http2/4.1.115.Final/netty-codec-http2-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-memcache/4.1.115.Final/netty-codec-memcache-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-mqtt/4.1.115.Final/netty-codec-mqtt-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-redis/4.1.115.Final/netty-codec-redis-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-smtp/4.1.115.Final/netty-codec-smtp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-socks/4.1.115.Final/netty-codec-socks-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-stomp/4.1.115.Final/netty-codec-stomp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-xml/4.1.115.Final/netty-codec-xml-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-common/4.1.115.Final/netty-common-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler/4.1.115.Final/netty-handler-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-unix-common/4.1.115.Final/netty-transport-native-unix-common-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler-proxy/4.1.115.Final/netty-handler-proxy-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler-ssl-ocsp/4.1.115.Final/netty-handler-ssl-ocsp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver/4.1.115.Final/netty-resolver-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns/4.1.115.Final/netty-resolver-dns-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport/4.1.115.Final/netty-transport-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-rxtx/4.1.115.Final/netty-transport-rxtx-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-sctp/4.1.115.Final/netty-transport-sctp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-udt/4.1.115.Final/netty-transport-udt-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-classes-epoll/4.1.115.Final/netty-transport-classes-epoll-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-classes-kqueue/4.1.115.Final/netty-transport-classes-kqueue-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-classes-macos/4.1.115.Final/netty-resolver-dns-classes-macos-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-aarch_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-riscv64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-kqueue/4.1.115.Final/netty-transport-native-kqueue-4.1.115.Final-osx-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-kqueue/4.1.115.Final/netty-transport-native-kqueue-4.1.115.Final-osx-aarch_64.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-native-macos/4.1.115.Final/netty-resolver-dns-native-macos-4.1.115.Final-osx-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-native-macos/4.1.115.Final/netty-resolver-dns-native-macos-4.1.115.Final-osx-aarch_64.jar:/workspace/.forge-cache/m2/org/jupnp/org.jupnp/3.0.5/org.jupnp-3.0.5.jar:/workspace/.forge-cache/m2/org/jupnp/org.jupnp.support/3.0.5/org.jupnp.support-3.0.5.jar:/workspace/.forge-cache/m2/at/yawk/lz4/lz4-java/1.10.2/lz4-java-1.10.2.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-client/9.4.57.v20241219/jetty-client-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-http/9.4.57.v20241219/jetty-http-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-util/9.4.57.v20241219/jetty-util-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-io/9.4.57.v20241219/jetty-io-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-server/9.4.57.v20241219/jetty-server-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/javax/servlet/javax.servlet-api/3.1.0/javax.servlet-api-3.1.0.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-servlet/9.4.57.v20241219/jetty-servlet-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-security/9.4.57.v20241219/jetty-security-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-util-ajax/9.4.57.v20241219/jetty-util-ajax-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/com/google/code/gson/gson/2.13.2/gson-2.13.2.jar:/workspace/.forge-cache/m2/com/miglayout/miglayout-swing/4.2/miglayout-swing-4.2.jar:/workspace/.forge-cache/m2/com/miglayout/miglayout-core/4.2/miglayout-core-4.2.jar:/workspace/.forge-cache/m2/com/mortennobel/java-image-scaling/0.8.6/java-image-scaling-0.8.6.jar:/workspace/.forge-cache/m2/com/jhlabs/filters/2.0.235/filters-2.0.235.jar:/workspace/.forge-cache/m2/org/testng/testng/7.10.2/testng-7.10.2.jar:/workspace/.forge-cache/m2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar:/workspace/.forge-cache/m2/org/webjars/jquery/3.7.1/jquery-3.7.1.jar:/workspace/.forge-cache/m2/org/mockito/mockito-core/5.14.2/mockito-core-5.14.2.jar:/workspace/.forge-cache/m2/net/bytebuddy/byte-buddy/1.18.14/byte-buddy-1.18.14.jar:/workspace/.forge-cache/m2/net/bytebuddy/byte-buddy-agent/1.18.14/byte-buddy-agent-1.18.14.jar:/workspace/.forge-cache/m2/org/objenesis/objenesis/3.4/objenesis-3.4.jar:/workspace/.forge-cache/m2/org/freemarker/freemarker/2.3.33/freemarker-2.3.33.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/jlayer/1.0.1.4/jlayer-1.0.1.4.jar:/workspace/.forge-cache/m2/junit/junit/3.8.2/junit-3.8.2.jar:/workspace/.forge-cache/m2/com/beust/jcommander/1.82/jcommander-1.82.jar:/workspace/.forge-cache/m2/com/sipgate/mp3-wav/1.0.4/mp3-wav-1.0.4.jar:/workspace/.forge-cache/m2/javazoom/jlayer/1.0.1/jlayer-1.0.1.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/mp3spi/1.9.5.4/mp3spi-1.9.5.4.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/tritonus-share/0.3.7.4/tritonus-share-0.3.7.4.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-jpeg/3.12.0/imageio-jpeg-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-core/3.12.0/imageio-core-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-metadata/3.12.0/imageio-metadata-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-lang/3.12.0/common-lang-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-io/3.12.0/common-io-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-image/3.12.0/common-image-3.12.0.jar:",
+      "forge.ai.BoundaryMemoryProbe",
+      "/workspace/work/boundary-memory-release/PRE_REUSE/results",
+      "true"
+    ],
+    "CURRENT": [
+      "xvfb-run",
+      "-a",
+      "/workspace/.forge-tools/jdk/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+      "-Xms256m",
+      "-Xmx1g",
+      "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+      "--add-exports=java.base/jdk.internal.org.objectweb.asm.commons=ALL-UNNAMED",
+      "-Duser.home=/workspace/.forge-home",
+      "-Dforge.memory.enabled=true",
+      "-javaagent:/workspace/work/boundary-memory-release/agent.jar",
+      "--add-opens=java.base/java.lang=ALL-UNNAMED",
+      "--add-opens=java.base/java.util=ALL-UNNAMED",
+      "--add-opens=java.base/java.math=ALL-UNNAMED",
+      "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED",
+      "--add-opens=java.base/java.io=ALL-UNNAMED",
+      "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED",
+      "-cp",
+      "/workspace/work/boundary-memory-release/CURRENT/classes:/workspace/work/boundary-memory-release/writer:/workspace/work/boundary-memory-release/common:/workspace/forge/forge-gui-desktop/target/test-classes:/workspace/forge/forge-gui-desktop/target/classes:/workspace/forge/forge-core/target/classes:/workspace/.forge-cache/m2/com/google/guava/guava/33.3.1-android/guava-33.3.1-android.jar:/workspace/.forge-cache/m2/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.jar:/workspace/.forge-cache/m2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/workspace/.forge-cache/m2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar:/workspace/.forge-cache/m2/org/checkerframework/checker-qual/3.43.0/checker-qual-3.43.0.jar:/workspace/.forge-cache/m2/com/google/errorprone/error_prone_annotations/2.28.0/error_prone_annotations-2.28.0.jar:/workspace/.forge-cache/m2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/workspace/.forge-cache/m2/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/workspace/.forge-cache/m2/org/apache/commons/commons-text/1.12.0/commons-text-1.12.0.jar:/workspace/.forge-cache/m2/com/apptasticsoftware/rssreader/3.8.2/rssreader-3.8.2.jar:/workspace/.forge-cache/m2/org/tinylog/slf4j-tinylog/2.7.0/slf4j-tinylog-2.7.0.jar:/workspace/.forge-cache/m2/org/tinylog/tinylog-api/2.7.0/tinylog-api-2.7.0.jar:/workspace/.forge-cache/m2/org/tinylog/tinylog-impl/2.7.0/tinylog-impl-2.7.0.jar:/workspace/forge/forge-game/target/classes:/workspace/.forge-cache/m2/io/sentry/sentry/8.21.1/sentry-8.21.1.jar:/workspace/.forge-cache/m2/org/jgrapht/jgrapht-core/1.5.2/jgrapht-core-1.5.2.jar:/workspace/.forge-cache/m2/org/jheaps/jheaps/0.14/jheaps-0.14.jar:/workspace/.forge-cache/m2/org/apfloat/apfloat/1.10.1/apfloat-1.10.1.jar:/workspace/forge/forge-ai/target/classes:/workspace/.forge-cache/m2/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar:/workspace/forge/forge-gui/target/classes:/workspace/.forge-cache/m2/xmlpull/xmlpull/1.1.3.4a/xmlpull-1.1.3.4a.jar:/workspace/.forge-cache/m2/com/thoughtworks/xstream/xstream/1.4.21/xstream-1.4.21.jar:/workspace/.forge-cache/m2/io/github/x-stream/mxparser/1.2.2/mxparser-1.2.2.jar:/workspace/.forge-cache/m2/io/netty/netty-all/4.1.115.Final/netty-all-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-buffer/4.1.115.Final/netty-buffer-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec/4.1.115.Final/netty-codec-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-dns/4.1.115.Final/netty-codec-dns-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-haproxy/4.1.115.Final/netty-codec-haproxy-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-http/4.1.115.Final/netty-codec-http-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-http2/4.1.115.Final/netty-codec-http2-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-memcache/4.1.115.Final/netty-codec-memcache-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-mqtt/4.1.115.Final/netty-codec-mqtt-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-redis/4.1.115.Final/netty-codec-redis-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-smtp/4.1.115.Final/netty-codec-smtp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-socks/4.1.115.Final/netty-codec-socks-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-stomp/4.1.115.Final/netty-codec-stomp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-xml/4.1.115.Final/netty-codec-xml-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-common/4.1.115.Final/netty-common-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler/4.1.115.Final/netty-handler-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-unix-common/4.1.115.Final/netty-transport-native-unix-common-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler-proxy/4.1.115.Final/netty-handler-proxy-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler-ssl-ocsp/4.1.115.Final/netty-handler-ssl-ocsp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver/4.1.115.Final/netty-resolver-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns/4.1.115.Final/netty-resolver-dns-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport/4.1.115.Final/netty-transport-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-rxtx/4.1.115.Final/netty-transport-rxtx-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-sctp/4.1.115.Final/netty-transport-sctp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-udt/4.1.115.Final/netty-transport-udt-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-classes-epoll/4.1.115.Final/netty-transport-classes-epoll-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-classes-kqueue/4.1.115.Final/netty-transport-classes-kqueue-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-classes-macos/4.1.115.Final/netty-resolver-dns-classes-macos-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-aarch_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-riscv64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-kqueue/4.1.115.Final/netty-transport-native-kqueue-4.1.115.Final-osx-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-kqueue/4.1.115.Final/netty-transport-native-kqueue-4.1.115.Final-osx-aarch_64.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-native-macos/4.1.115.Final/netty-resolver-dns-native-macos-4.1.115.Final-osx-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-native-macos/4.1.115.Final/netty-resolver-dns-native-macos-4.1.115.Final-osx-aarch_64.jar:/workspace/.forge-cache/m2/org/jupnp/org.jupnp/3.0.5/org.jupnp-3.0.5.jar:/workspace/.forge-cache/m2/org/jupnp/org.jupnp.support/3.0.5/org.jupnp.support-3.0.5.jar:/workspace/.forge-cache/m2/at/yawk/lz4/lz4-java/1.10.2/lz4-java-1.10.2.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-client/9.4.57.v20241219/jetty-client-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-http/9.4.57.v20241219/jetty-http-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-util/9.4.57.v20241219/jetty-util-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-io/9.4.57.v20241219/jetty-io-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-server/9.4.57.v20241219/jetty-server-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/javax/servlet/javax.servlet-api/3.1.0/javax.servlet-api-3.1.0.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-servlet/9.4.57.v20241219/jetty-servlet-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-security/9.4.57.v20241219/jetty-security-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-util-ajax/9.4.57.v20241219/jetty-util-ajax-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/com/google/code/gson/gson/2.13.2/gson-2.13.2.jar:/workspace/.forge-cache/m2/com/miglayout/miglayout-swing/4.2/miglayout-swing-4.2.jar:/workspace/.forge-cache/m2/com/miglayout/miglayout-core/4.2/miglayout-core-4.2.jar:/workspace/.forge-cache/m2/com/mortennobel/java-image-scaling/0.8.6/java-image-scaling-0.8.6.jar:/workspace/.forge-cache/m2/com/jhlabs/filters/2.0.235/filters-2.0.235.jar:/workspace/.forge-cache/m2/org/testng/testng/7.10.2/testng-7.10.2.jar:/workspace/.forge-cache/m2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar:/workspace/.forge-cache/m2/org/webjars/jquery/3.7.1/jquery-3.7.1.jar:/workspace/.forge-cache/m2/org/mockito/mockito-core/5.14.2/mockito-core-5.14.2.jar:/workspace/.forge-cache/m2/net/bytebuddy/byte-buddy/1.18.14/byte-buddy-1.18.14.jar:/workspace/.forge-cache/m2/net/bytebuddy/byte-buddy-agent/1.18.14/byte-buddy-agent-1.18.14.jar:/workspace/.forge-cache/m2/org/objenesis/objenesis/3.4/objenesis-3.4.jar:/workspace/.forge-cache/m2/org/freemarker/freemarker/2.3.33/freemarker-2.3.33.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/jlayer/1.0.1.4/jlayer-1.0.1.4.jar:/workspace/.forge-cache/m2/junit/junit/3.8.2/junit-3.8.2.jar:/workspace/.forge-cache/m2/com/beust/jcommander/1.82/jcommander-1.82.jar:/workspace/.forge-cache/m2/com/sipgate/mp3-wav/1.0.4/mp3-wav-1.0.4.jar:/workspace/.forge-cache/m2/javazoom/jlayer/1.0.1/jlayer-1.0.1.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/mp3spi/1.9.5.4/mp3spi-1.9.5.4.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/tritonus-share/0.3.7.4/tritonus-share-0.3.7.4.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-jpeg/3.12.0/imageio-jpeg-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-core/3.12.0/imageio-core-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-metadata/3.12.0/imageio-metadata-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-lang/3.12.0/common-lang-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-io/3.12.0/common-io-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-image/3.12.0/common-image-3.12.0.jar:",
+      "forge.ai.BoundaryMemoryProbe",
+      "/workspace/work/boundary-memory-release/CURRENT/results",
+      "true"
+    ]
+  },
+  "completed": [
+    "CONTROL",
+    "PRE_REUSE",
+    "CURRENT"
+  ],
+  "artifacts": {
+    "CONTROL": {
+      "measurementsSha256": "1daf815e85f33a47032f3fbb29d692333f34abc5fbda4e2d63ae9b41b0d964be",
+      "files": {
+        "MULTIPLAYER-WRITER_FAILED-full.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "SMALL-EXHAUSTED-decisions.jsonl": {
+          "bytes": 1817,
+          "sha256": "57bddd2d44eca22b068bf35c8710de4216474054acd18d70d02318dbf941973a"
+        },
+        "MULTIPLAYER-DISABLED-decisions.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "SMALL-NORMAL-full.jsonl": {
+          "bytes": 17083,
+          "sha256": "9b6e4dd4d35432d5f08fce664b2af46bc10b9d7d5fb7026689258c0e8bf9a369"
+        },
+        "MULTIPLAYER-EXHAUSTED-decisions.jsonl": {
+          "bytes": 1819,
+          "sha256": "cf54d93b74673d2234b4c7b4bb2d20a3cf5608c397715df62b3452b2bf372c04"
+        },
+        "SMALL-NORMAL-decisions.jsonl": {
+          "bytes": 17083,
+          "sha256": "9b6e4dd4d35432d5f08fce664b2af46bc10b9d7d5fb7026689258c0e8bf9a369"
+        },
+        "SMALL-COPY-decisions.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "CAPPED-WRITER_FAILED-full.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "SMALL-EXHAUSTED-full.jsonl": {
+          "bytes": 1817,
+          "sha256": "57bddd2d44eca22b068bf35c8710de4216474054acd18d70d02318dbf941973a"
+        },
+        "CAPPED-CALLBACK_FAILED-full.jsonl": {
+          "bytes": 49099,
+          "sha256": "a53b5361afb74b0be5d285b5d75a782442d914c4c8bf226467e45ca8b693b27d"
+        },
+        "MULTIPLAYER-CAPTURE_FAILED-full.jsonl": {
+          "bytes": 1833,
+          "sha256": "c73f3b3f878d3549c799ab1dc2cea9f67fd312328923c6a3a1f0117d4925b896"
+        },
+        "CAPPED-CAPTURE_FAILED-full.jsonl": {
+          "bytes": 1834,
+          "sha256": "dc4bf3ae966be4ea5e6040a6880d375fbc4aa767d8dbee99af2f6a853f09e46b"
+        },
+        "CAPPED-DISABLED-full.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "MULTIPLAYER-NORMAL-decisions.jsonl": {
+          "bytes": 89331,
+          "sha256": "ff8d183e5705490a6359ccbd15d6ee63414b68cffbb20734af9253c6c02a5165"
+        },
+        "SMALL-WRITER_FAILED-full.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "MULTIPLAYER-CAPTURE_FAILED-decisions.jsonl": {
+          "bytes": 1833,
+          "sha256": "c73f3b3f878d3549c799ab1dc2cea9f67fd312328923c6a3a1f0117d4925b896"
+        },
+        "SMALL-COPY-full.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "CAPPED-COPY-decisions.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "CAPPED-EXHAUSTED-decisions.jsonl": {
+          "bytes": 1820,
+          "sha256": "9caca048b1b1903df4787e7d24932e14b738eb4a01edfd0ed3ad15bdc05b9c6e"
+        },
+        "CAPPED-WRITER_FAILED-decisions.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "CAPPED-DISABLED-decisions.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "CAPPED-EXHAUSTED-full.jsonl": {
+          "bytes": 1820,
+          "sha256": "9caca048b1b1903df4787e7d24932e14b738eb4a01edfd0ed3ad15bdc05b9c6e"
+        },
+        "MULTIPLAYER-EXHAUSTED-full.jsonl": {
+          "bytes": 1819,
+          "sha256": "cf54d93b74673d2234b4c7b4bb2d20a3cf5608c397715df62b3452b2bf372c04"
+        },
+        "SMALL-CALLBACK_FAILED-full.jsonl": {
+          "bytes": 6743,
+          "sha256": "dd950066d0465089ef963748fd75b901a57839780ce62141ea725d0fdb8ef73e"
+        },
+        "MULTIPLAYER-DISABLED-full.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "CAPPED-NORMAL-decisions.jsonl": {
+          "bytes": 130254,
+          "sha256": "f2c1ab68b610d697bbabeed406c01bfbf53180b2f8961714ac32140c0d009650"
+        },
+        "SMALL-DISABLED-full.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "CAPPED-COPY-full.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "SMALL-CAPTURE_FAILED-decisions.jsonl": {
+          "bytes": 1831,
+          "sha256": "695eb6a444bc1382756312d7b1a89e8c8b008779854ca9d75fb21922ce7189f7"
+        },
+        "MULTIPLAYER-CALLBACK_FAILED-decisions.jsonl": {
+          "bytes": 36846,
+          "sha256": "99d6e8e3e590bb25a1dba78aaff3752cbe176778ef39610705781e4f73265120"
+        },
+        "MULTIPLAYER-NORMAL-full.jsonl": {
+          "bytes": 89331,
+          "sha256": "ff8d183e5705490a6359ccbd15d6ee63414b68cffbb20734af9253c6c02a5165"
+        },
+        "CAPPED-CAPTURE_FAILED-decisions.jsonl": {
+          "bytes": 1834,
+          "sha256": "dc4bf3ae966be4ea5e6040a6880d375fbc4aa767d8dbee99af2f6a853f09e46b"
+        },
+        "SMALL-DISABLED-decisions.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "CAPPED-CALLBACK_FAILED-decisions.jsonl": {
+          "bytes": 49099,
+          "sha256": "a53b5361afb74b0be5d285b5d75a782442d914c4c8bf226467e45ca8b693b27d"
+        },
+        "SMALL-CALLBACK_FAILED-decisions.jsonl": {
+          "bytes": 6743,
+          "sha256": "dd950066d0465089ef963748fd75b901a57839780ce62141ea725d0fdb8ef73e"
+        },
+        "MULTIPLAYER-COPY-full.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "SMALL-WRITER_FAILED-decisions.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "MULTIPLAYER-CALLBACK_FAILED-full.jsonl": {
+          "bytes": 36846,
+          "sha256": "99d6e8e3e590bb25a1dba78aaff3752cbe176778ef39610705781e4f73265120"
+        },
+        "CAPPED-NORMAL-full.jsonl": {
+          "bytes": 130254,
+          "sha256": "f2c1ab68b610d697bbabeed406c01bfbf53180b2f8961714ac32140c0d009650"
+        },
+        "MULTIPLAYER-COPY-decisions.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "MULTIPLAYER-WRITER_FAILED-decisions.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "SMALL-CAPTURE_FAILED-full.jsonl": {
+          "bytes": 1831,
+          "sha256": "695eb6a444bc1382756312d7b1a89e8c8b008779854ca9d75fb21922ce7189f7"
+        }
+      }
+    },
+    "PRE_REUSE": {
+      "measurementsSha256": "3e89476854adb31b10ec2b0a1d59d35398ba3a3c4bc9bb9864e8c68185420f47",
+      "files": {
+        "MULTIPLAYER-WRITER_FAILED-full.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "SMALL-EXHAUSTED-decisions.jsonl": {
+          "bytes": 1819,
+          "sha256": "ea58e52e861d1992bfe02ebb33262e227efac3891364c66bd43e4373038b3c93"
+        },
+        "MULTIPLAYER-DISABLED-decisions.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "SMALL-NORMAL-full.jsonl": {
+          "bytes": 17085,
+          "sha256": "9d73d75b8371f8a9e1cddf7779a30fb056289a364b3c57655f5c6a4be133e38c"
+        },
+        "MULTIPLAYER-EXHAUSTED-decisions.jsonl": {
+          "bytes": 1819,
+          "sha256": "ecdecb06237982b77dce0f5c6dfe4d8cf67fad1641ade344d01729cda2272375"
+        },
+        "SMALL-NORMAL-decisions.jsonl": {
+          "bytes": 17085,
+          "sha256": "9d73d75b8371f8a9e1cddf7779a30fb056289a364b3c57655f5c6a4be133e38c"
+        },
+        "SMALL-COPY-decisions.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "CAPPED-WRITER_FAILED-full.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "SMALL-EXHAUSTED-full.jsonl": {
+          "bytes": 1819,
+          "sha256": "ea58e52e861d1992bfe02ebb33262e227efac3891364c66bd43e4373038b3c93"
+        },
+        "CAPPED-CALLBACK_FAILED-full.jsonl": {
+          "bytes": 49099,
+          "sha256": "612b9dc90da1727fae2f7937f96706dbbfe6bbac4b445e2e4af29951014961ab"
+        },
+        "MULTIPLAYER-CAPTURE_FAILED-full.jsonl": {
+          "bytes": 1833,
+          "sha256": "015e74ae75e090e39176512fceca3ce62b0d765dd50132c0d9dbd8f220c407b3"
+        },
+        "CAPPED-CAPTURE_FAILED-full.jsonl": {
+          "bytes": 1835,
+          "sha256": "c52e50e5c01882818ec69237261b3e51991f4c2aa3d45f8c3ecc8a1ebb75f94a"
+        },
+        "CAPPED-DISABLED-full.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "MULTIPLAYER-NORMAL-decisions.jsonl": {
+          "bytes": 89332,
+          "sha256": "ec39b43ad48139b657451bb0077c4c092939798c8c193af850831a571568e769"
+        },
+        "SMALL-WRITER_FAILED-full.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "MULTIPLAYER-CAPTURE_FAILED-decisions.jsonl": {
+          "bytes": 1833,
+          "sha256": "015e74ae75e090e39176512fceca3ce62b0d765dd50132c0d9dbd8f220c407b3"
+        },
+        "SMALL-COPY-full.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "CAPPED-COPY-decisions.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "CAPPED-EXHAUSTED-decisions.jsonl": {
+          "bytes": 1821,
+          "sha256": "81f4965ef283a6878f02b70ed801b84261ead288bf766dd77a6aa4413ea7357e"
+        },
+        "CAPPED-WRITER_FAILED-decisions.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "CAPPED-DISABLED-decisions.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "CAPPED-EXHAUSTED-full.jsonl": {
+          "bytes": 1821,
+          "sha256": "81f4965ef283a6878f02b70ed801b84261ead288bf766dd77a6aa4413ea7357e"
+        },
+        "MULTIPLAYER-EXHAUSTED-full.jsonl": {
+          "bytes": 1819,
+          "sha256": "ecdecb06237982b77dce0f5c6dfe4d8cf67fad1641ade344d01729cda2272375"
+        },
+        "SMALL-CALLBACK_FAILED-full.jsonl": {
+          "bytes": 6744,
+          "sha256": "27a394dc63495aa860698a188a6f97c6f71cfa175e7a38d568f0d1571ef21ba5"
+        },
+        "MULTIPLAYER-DISABLED-full.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "CAPPED-NORMAL-decisions.jsonl": {
+          "bytes": 130257,
+          "sha256": "716911b9dc31f3f977fc8a878287bf12fa9e9e229d2471536dffbd6f4e72ca8b"
+        },
+        "SMALL-DISABLED-full.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "CAPPED-COPY-full.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "SMALL-CAPTURE_FAILED-decisions.jsonl": {
+          "bytes": 1832,
+          "sha256": "f8a170acf7d85afc07ff0592d41d5f59acacc6e6540b8d45de2a30b8c429b308"
+        },
+        "MULTIPLAYER-CALLBACK_FAILED-decisions.jsonl": {
+          "bytes": 36848,
+          "sha256": "11b3d10ed4c0f63186945c5c0863a14200bfb2802466a49dd47dea37f7da2d06"
+        },
+        "MULTIPLAYER-NORMAL-full.jsonl": {
+          "bytes": 89332,
+          "sha256": "ec39b43ad48139b657451bb0077c4c092939798c8c193af850831a571568e769"
+        },
+        "CAPPED-CAPTURE_FAILED-decisions.jsonl": {
+          "bytes": 1835,
+          "sha256": "c52e50e5c01882818ec69237261b3e51991f4c2aa3d45f8c3ecc8a1ebb75f94a"
+        },
+        "SMALL-DISABLED-decisions.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "CAPPED-CALLBACK_FAILED-decisions.jsonl": {
+          "bytes": 49099,
+          "sha256": "612b9dc90da1727fae2f7937f96706dbbfe6bbac4b445e2e4af29951014961ab"
+        },
+        "SMALL-CALLBACK_FAILED-decisions.jsonl": {
+          "bytes": 6744,
+          "sha256": "27a394dc63495aa860698a188a6f97c6f71cfa175e7a38d568f0d1571ef21ba5"
+        },
+        "MULTIPLAYER-COPY-full.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "SMALL-WRITER_FAILED-decisions.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "MULTIPLAYER-CALLBACK_FAILED-full.jsonl": {
+          "bytes": 36848,
+          "sha256": "11b3d10ed4c0f63186945c5c0863a14200bfb2802466a49dd47dea37f7da2d06"
+        },
+        "CAPPED-NORMAL-full.jsonl": {
+          "bytes": 130257,
+          "sha256": "716911b9dc31f3f977fc8a878287bf12fa9e9e229d2471536dffbd6f4e72ca8b"
+        },
+        "MULTIPLAYER-COPY-decisions.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "MULTIPLAYER-WRITER_FAILED-decisions.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "SMALL-CAPTURE_FAILED-full.jsonl": {
+          "bytes": 1832,
+          "sha256": "f8a170acf7d85afc07ff0592d41d5f59acacc6e6540b8d45de2a30b8c429b308"
+        }
+      }
+    },
+    "CURRENT": {
+      "measurementsSha256": "8a6d65559de69ca476395e361a420bcb7559b3157e0140cf460f9af06b8038b5",
+      "files": {
+        "MULTIPLAYER-WRITER_FAILED-full.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "SMALL-EXHAUSTED-decisions.jsonl": {
+          "bytes": 1819,
+          "sha256": "c2709d1543e0601296c934fbac4f3d6dc7968b47748022f768be8b711bc0ea91"
+        },
+        "MULTIPLAYER-DISABLED-decisions.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "SMALL-NORMAL-full.jsonl": {
+          "bytes": 17085,
+          "sha256": "cd2d1e301a57730b52581083ceb0cbc7e9de95cc5a7111e512f884aa29456e77"
+        },
+        "MULTIPLAYER-EXHAUSTED-decisions.jsonl": {
+          "bytes": 1819,
+          "sha256": "d1d15f5fead117b23720d2a1cce1bc7f4315744b152d6ade8568b3092211240c"
+        },
+        "SMALL-NORMAL-decisions.jsonl": {
+          "bytes": 17085,
+          "sha256": "cd2d1e301a57730b52581083ceb0cbc7e9de95cc5a7111e512f884aa29456e77"
+        },
+        "SMALL-COPY-decisions.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "CAPPED-WRITER_FAILED-full.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "SMALL-EXHAUSTED-full.jsonl": {
+          "bytes": 1819,
+          "sha256": "c2709d1543e0601296c934fbac4f3d6dc7968b47748022f768be8b711bc0ea91"
+        },
+        "CAPPED-CALLBACK_FAILED-full.jsonl": {
+          "bytes": 49100,
+          "sha256": "b27b0851e1c653a407b2d714cdcc470bd57a60881a87a86bb740021f23dc54dd"
+        },
+        "MULTIPLAYER-CAPTURE_FAILED-full.jsonl": {
+          "bytes": 1833,
+          "sha256": "204fbf162b728bc27a9130e354f20a460677c977a06d3645bad37d4655f0b6a8"
+        },
+        "CAPPED-CAPTURE_FAILED-full.jsonl": {
+          "bytes": 1835,
+          "sha256": "a0be0b366cf697ad6074ce126255e057ea47840218914884244a7f8942d1a119"
+        },
+        "CAPPED-DISABLED-full.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "MULTIPLAYER-NORMAL-decisions.jsonl": {
+          "bytes": 89332,
+          "sha256": "76c6becb6e4afe2fb7ef8ea4c082424f487a182ed342d29746271d8da3f57015"
+        },
+        "SMALL-WRITER_FAILED-full.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "MULTIPLAYER-CAPTURE_FAILED-decisions.jsonl": {
+          "bytes": 1833,
+          "sha256": "204fbf162b728bc27a9130e354f20a460677c977a06d3645bad37d4655f0b6a8"
+        },
+        "SMALL-COPY-full.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "CAPPED-COPY-decisions.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "CAPPED-EXHAUSTED-decisions.jsonl": {
+          "bytes": 1821,
+          "sha256": "bda79697facf604f54227a2fd89eee533ba42ceaa14427cd98fd7c9fe3f81a30"
+        },
+        "CAPPED-WRITER_FAILED-decisions.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "CAPPED-DISABLED-decisions.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "CAPPED-EXHAUSTED-full.jsonl": {
+          "bytes": 1821,
+          "sha256": "bda79697facf604f54227a2fd89eee533ba42ceaa14427cd98fd7c9fe3f81a30"
+        },
+        "MULTIPLAYER-EXHAUSTED-full.jsonl": {
+          "bytes": 1819,
+          "sha256": "d1d15f5fead117b23720d2a1cce1bc7f4315744b152d6ade8568b3092211240c"
+        },
+        "SMALL-CALLBACK_FAILED-full.jsonl": {
+          "bytes": 6744,
+          "sha256": "a6986ee578d1489b9caf5ccb1d13a2d2b2fd77841ee8696b289eb895995b8579"
+        },
+        "MULTIPLAYER-DISABLED-full.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "CAPPED-NORMAL-decisions.jsonl": {
+          "bytes": 130257,
+          "sha256": "9e31436001384a3ce86b357c13aaddaf449f617749a6ce61467d58fc9c1c7f06"
+        },
+        "SMALL-DISABLED-full.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "CAPPED-COPY-full.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "SMALL-CAPTURE_FAILED-decisions.jsonl": {
+          "bytes": 1832,
+          "sha256": "84f87fb4d53b9a090931f18ae5166b852e7133c5ce0765e4c1ca135902cd0339"
+        },
+        "MULTIPLAYER-CALLBACK_FAILED-decisions.jsonl": {
+          "bytes": 36847,
+          "sha256": "c8dd5db0de76c7aa4fcf6640ccfe0520ca22b638a84919e38f76a9dc2d72dd1c"
+        },
+        "MULTIPLAYER-NORMAL-full.jsonl": {
+          "bytes": 89332,
+          "sha256": "76c6becb6e4afe2fb7ef8ea4c082424f487a182ed342d29746271d8da3f57015"
+        },
+        "CAPPED-CAPTURE_FAILED-decisions.jsonl": {
+          "bytes": 1835,
+          "sha256": "a0be0b366cf697ad6074ce126255e057ea47840218914884244a7f8942d1a119"
+        },
+        "SMALL-DISABLED-decisions.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "CAPPED-CALLBACK_FAILED-decisions.jsonl": {
+          "bytes": 49100,
+          "sha256": "b27b0851e1c653a407b2d714cdcc470bd57a60881a87a86bb740021f23dc54dd"
+        },
+        "SMALL-CALLBACK_FAILED-decisions.jsonl": {
+          "bytes": 6744,
+          "sha256": "a6986ee578d1489b9caf5ccb1d13a2d2b2fd77841ee8696b289eb895995b8579"
+        },
+        "MULTIPLAYER-COPY-full.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "SMALL-WRITER_FAILED-decisions.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "MULTIPLAYER-CALLBACK_FAILED-full.jsonl": {
+          "bytes": 36847,
+          "sha256": "c8dd5db0de76c7aa4fcf6640ccfe0520ca22b638a84919e38f76a9dc2d72dd1c"
+        },
+        "CAPPED-NORMAL-full.jsonl": {
+          "bytes": 130257,
+          "sha256": "9e31436001384a3ce86b357c13aaddaf449f617749a6ce61467d58fc9c1c7f06"
+        },
+        "MULTIPLAYER-COPY-decisions.jsonl": {
+          "bytes": 77,
+          "sha256": "5371bbbf058231dffc94a5fd14e8565555c3772b853690452b35ebc1f6ae688f"
+        },
+        "MULTIPLAYER-WRITER_FAILED-decisions.jsonl": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "SMALL-CAPTURE_FAILED-full.jsonl": {
+          "bytes": 1832,
+          "sha256": "84f87fb4d53b9a090931f18ae5166b852e7133c5ce0765e4c1ca135902cd0339"
+        }
+      }
+    }
+  },
+  "productionClassSha256": {
+    "forge-ai/target/classes/forge/ai/AiInputContext.class": "d6026c4ebc44d27898a119bbab5eb00bd4e9ca59c519f5475e76c4967a2865af",
+    "forge-ai/target/classes/forge/ai/AiInputContext$Capture.class": "79e51e9b9a43bf629aa24eb9edd036fd8dc4163b2b03a2e24c39a02f25b66569",
+    "forge-ai/target/classes/forge/ai/AiInputContext$State.class": "d6ca90b0015f1dd08d2afca924864119ec2fb0e7e7b4ddd33a6076470e700ccf",
+    "forge-ai/target/classes/forge/ai/AiContextDisclosures.class": "91c584b6ae2d5eb51fbdb296b20a86e998f0cd268e32fc81ead72f55061d044c",
+    "forge-ai/target/classes/forge/ai/AiInputAdmission.class": "30a5df72807692151a7e4f7ada96571aaf2e1d5ea45e38f09f48ca3c8d156b9b",
+    "forge-ai/target/classes/forge/ai/PlayerControllerAi.class": "4e450ff30bfbaddf02246469a3d42e6babea2d9cf0990a28d979d8317ffe6b83",
+    "forge-ai/target/classes/forge/ai/AiController.class": "1df8094457fb7c97e3877f63da02d7669709e34bfd2345f987a4d2132f47564c",
+    "forge-ai/target/classes/forge/ai/AiChoiceRecorder.class": "e4b4274c79a0d87473c1a5c509070a8944c79afa122ddd705234bf9371834cae",
+    "forge-ai/target/classes/forge/ai/AiNumberChoiceRecorder.class": "16c811bf29e6d648b77e23365c1139f5653480f7b0fc487ffa55af929fda3cf8",
+    "forge-ai/target/classes/forge/ai/AiDecisionRecorder.class": "28819977f9349a37b897ce466e71a1d93658004f42404593b559110662efde8b",
+    "forge-ai/target/classes/forge/ai/AiActionTracker.class": "a3e0c223c597444c2dc579d4f928800be1be09a6186965f8d9ed2402e3fc7569",
+    "forge-gui-desktop/target/classes/forge/view/SimulationTraceCollector.class": "33102e6f219db3ff1e6a216a9fd2a10211865f7f9b73d42c9becf6cf1d6fa49b",
+    "forge-game/target/classes/forge/game/Game.class": "f97cdada5d44acddf85cc8011e38b9821c3a919081e3b5494340a6266b8ba21e"
+  },
+  "javaVersion": "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)\n",
+  "writer": {
+    "sourceSha256": "82d3c2d516b9ed12d7cf74c45621cb96fba6e65185c3172b8aeca032d08e85d7",
+    "classSha256": "8146037277f1372ff7b61830f9be8732044b2527f22d374bde0af85a940abd13"
+  },
+  "probeClasses": {
+    "forge/ai/BoundaryFootprint$Family.class": "ab935cce996315897c1d7da9679c29d1acc4a4e6fe80cb6f79223c4304c55612",
+    "forge/ai/InputContextPhaseMetrics$State.class": "12c68c5cb49c6077a90c227f364ca2761b588fc302cdfa68ac4e2248eee7554f",
+    "forge/ai/BoundaryFootprint$Root.class": "f905d1c1e9f3e48dd443fe5d1427b73a32d02e9e8c6cf54feb393142a5b220b3",
+    "forge/ai/InputContextPhaseMetrics.class": "18a60009408dea4c409e0d6a6d230960381e71c92240fcbd2e6cc97bf4eb35b2",
+    "forge/ai/BoundaryMemoryProbe.class": "8222cf95c8b91569b82d624bc1fc55021ce29e6dafb383b118f806dda75d4940",
+    "forge/ai/BoundaryMemoryChecks$1.class": "d521925e55ea6214e7a9cd3c361e2324caab088414ba0a524b8867a68fa33163",
+    "forge/ai/BoundaryMemoryAgent$1$1$1.class": "4cba111c5ac9cd523ea26511898ceb0892c427c8db2fab8131de7bf43c9c0fb2",
+    "forge/ai/InputContextWorkloadProbe$Workload.class": "1c8d773fd9f1c29336789ce834b6ac7796ac9a6a79a3037377a7feeb7ebaa2b6",
+    "forge/ai/BoundaryMemorySamples.class": "5839e12f253fbd36a64a0e2b443da0ccb2d5b26440e5aed75d93e01e2e551f4a",
+    "forge/ai/BoundaryMemoryAgent$1.class": "46fdc52f86826c3e135ed5920fb1c256b2c576a2768555303c74d26571716342",
+    "forge/ai/BoundaryMemorySamples$Write.class": "b81e3b543d14f6a11d387f1db1793ebc6ac978ffd83fa5898e07e48e0b24c4cb",
+    "forge/ai/InputContextPhaseAgent.class": "79550e83b79414f63e0364e660d1f490faa187227dcef0677cbe0a3b3e365ee0",
+    "forge/ai/BoundaryMemorySamples$Scope.class": "21352bc26f68c7eb1ce87e479bb0c50bb43a86501352ebc2838bf700ca6aa402",
+    "forge/ai/InputContextPhaseAgent$1$1$1.class": "55d4eef068a34a6fbd5fbde74f6b7c01017dedb4221f0aa78e3e8dac35ee808a",
+    "forge/ai/BoundaryMemoryAgent$1$1.class": "c9456f7a8e8583041a93fd226fe08f0304f06d739161afc29d6d9a787e6ea9c9",
+    "forge/ai/BoundaryMemorySamples$Publication.class": "a68349e01e54683577e0f7a057519b4f1346a7fd7713ff8e76645490a88dd7a8",
+    "forge/ai/BoundaryFootprint$Pending.class": "6386f24c7f9b3742b217cb7806c5c5c843e11ec89de30202f7cf66a23d79925f",
+    "forge/ai/BoundaryMemoryChecks.class": "698931c278b312d5d639cdb95c6fde9222494cf17f006758ceab48b9787420a4",
+    "forge/ai/BoundaryFootprint.class": "acbc1e7f37a5c2e3c0f1ed08a8a33e5295f2bdb4911ce53179bb04f511a0d12a",
+    "forge/ai/BoundaryMemoryAgent.class": "d78180d3a8d3564c86c39f663b907c8f0529f79dd48eb0361bf223ad70203108",
+    "forge/ai/InputContextPhaseAgent$1.class": "e263818225ea9752a43e95e21e05967883875aac1b0f34cf8c519a7568b710fa",
+    "forge/ai/InputContextPhaseAgent$1$1.class": "070eac59bc1e52e597fb6359b78a0749b19edc3568bed1e630b29cd2d3eb10af",
+    "forge/ai/InputContextPipelineProbe.class": "c59f997c45a0b2018ed9f8b708e9b44d60c5bb433f86845165589db2cc10a3ba",
+    "forge/ai/InputContextWorkloadProbe.class": "3c310a7eb175c753f7345387d247bad9d2206d610f07caee7c5eabbd2789f926",
+    "forge/view/TraceWriterProbeSink.class": "3b7d9875d9c6027e9d94b93c86908004cc1cd4329b8a11770c5189fd26222451",
+    "forge/view/TraceMemoryProbeSink.class": "1e1ddf5dcfcffcd6834cc6abdd5ee202522602371f76a369e3515229c6240ee4",
+    "forge/view/TraceWriterProbeSink$CountingWriter.class": "df35aa225e7dde58213ca49b82dd847fc8795277897e8c48beb3ca15f84a5ba4",
+    "forge/view/WriterMemoryChecks.class": "1217dd089f0d5d63268a6bbd307b5e189cfc02603e07ec87c06db7aaee3937f8",
+    "forge/view/TraceCollectorProbeSink.class": "27c4c0580e2cdb6c313c59df3e0a53f2922f25fd9b8e9b79adaa467ee1d4509d",
+    "forge/game/MemoryEngineSentinel.class": "dab524edeadb97d3b2917c2f8c8127fc97322ff7ac694ab333d9dda4a3515f54"
+  },
+  "agentSha256": "3786a0d2f564c2f91ebee269895961bb3cb8243f80c67c081d2e29f4c1fb474c"
+}

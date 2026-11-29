@@ -1,0 +1,1658 @@
+{
+  "PRE_REUSE:SMALL": {
+    "inputFreeze": {
+      "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+      "complete": true,
+      "unionBytes": 50320,
+      "sharedBytes": 7464,
+      "partialVisitedUnionBytes": 50320,
+      "bytesByRootMultiplicity": {
+        "1": 42856,
+        "2": 7464
+      },
+      "roots": {
+        "freezeSource": {
+          "family": "JSON",
+          "visitedBytes": 26136,
+          "referencesExamined": 1669,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 26136,
+          "exclusiveWithinDeclaredSetBytes": 18672
+        },
+        "freezeResult": {
+          "family": "JSON",
+          "visitedBytes": 31648,
+          "referencesExamined": 1883,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 31648,
+          "exclusiveWithinDeclaredSetBytes": 24184
+        }
+      },
+      "issues": [],
+      "boundary": "INPUT_FREEZE"
+    },
+    "enclosingChoiceFreeze": {
+      "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+      "complete": true,
+      "unionBytes": 63336,
+      "sharedBytes": 9032,
+      "partialVisitedUnionBytes": 63336,
+      "bytesByRootMultiplicity": {
+        "1": 54304,
+        "2": 9032
+      },
+      "roots": {
+        "freezeSource": {
+          "family": "JSON",
+          "visitedBytes": 37320,
+          "referencesExamined": 2304,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 37320,
+          "exclusiveWithinDeclaredSetBytes": 28288
+        },
+        "freezeResult": {
+          "family": "JSON",
+          "visitedBytes": 35048,
+          "referencesExamined": 2065,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 35048,
+          "exclusiveWithinDeclaredSetBytes": 26016
+        }
+      },
+      "issues": [],
+      "boundary": "ENTRY_OR_EVENT_FREEZE"
+    },
+    "writerEntry": {
+      "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+      "complete": true,
+      "unionBytes": 69952,
+      "sharedBytes": 35048,
+      "partialVisitedUnionBytes": 69952,
+      "bytesByRootMultiplicity": {
+        "2": 35048,
+        "1": 34904
+      },
+      "roots": {
+        "record": {
+          "family": "JSON",
+          "visitedBytes": 35696,
+          "referencesExamined": 2101,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 35696,
+          "exclusiveWithinDeclaredSetBytes": 648
+        },
+        "publishedEventData": {
+          "family": "JSON",
+          "visitedBytes": 35048,
+          "referencesExamined": 2065,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 35048,
+          "exclusiveWithinDeclaredSetBytes": 0
+        },
+        "full.writer": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "full.bufferedWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 40,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 40,
+          "exclusiveWithinDeclaredSetBytes": 40
+        },
+        "full.chars": {
+          "family": "JSON",
+          "visitedBytes": 16400,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 16400,
+          "exclusiveWithinDeclaredSetBytes": 16400
+        },
+        "full.outputWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "full.encoder": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "full.byteBuffer": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "full.bytes": {
+          "family": "JSON",
+          "visitedBytes": 528,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 528,
+          "exclusiveWithinDeclaredSetBytes": 528
+        },
+        "filtered.writer": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "filtered.bufferedWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 40,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 40,
+          "exclusiveWithinDeclaredSetBytes": 40
+        },
+        "filtered.chars": {
+          "family": "JSON",
+          "visitedBytes": 16400,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 16400,
+          "exclusiveWithinDeclaredSetBytes": 16400
+        },
+        "filtered.outputWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "filtered.encoder": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "filtered.byteBuffer": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "filtered.bytes": {
+          "family": "JSON",
+          "visitedBytes": 528,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 528,
+          "exclusiveWithinDeclaredSetBytes": 528
+        }
+      },
+      "issues": [],
+      "bufferOccupancy": {
+        "full": {
+          "charCapacity": 8192,
+          "charactersBuffered": 0,
+          "closed": false,
+          "byteCapacity": 512,
+          "bytesBuffered": 0
+        },
+        "filtered": {
+          "charCapacity": 8192,
+          "charactersBuffered": 0,
+          "closed": false,
+          "byteCapacity": 512,
+          "bytesBuffered": 0
+        }
+      },
+      "boundary": "BEFORE_WRITE"
+    },
+    "lifecycle": {
+      "before": {
+        "statePresent": false,
+        "trackerPresent": false,
+        "attempts": 0
+      },
+      "active": {
+        "statePresent": true,
+        "facts": 0,
+        "proofs": 0,
+        "missing": 0,
+        "trackerPresent": true,
+        "attempts": 1
+      },
+      "promptClosed": {
+        "statePresent": true,
+        "facts": 0,
+        "proofs": 0,
+        "missing": 0,
+        "trackerPresent": true,
+        "attempts": 1
+      },
+      "retired": {
+        "statePresent": true,
+        "facts": 0,
+        "proofs": 0,
+        "missing": 0,
+        "trackerPresent": true,
+        "attempts": 0
+      }
+    }
+  },
+  "PRE_REUSE:MULTIPLAYER": {
+    "inputFreeze": {
+      "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+      "complete": true,
+      "unionBytes": 266408,
+      "sharedBytes": 26160,
+      "partialVisitedUnionBytes": 266408,
+      "bytesByRootMultiplicity": {
+        "1": 240248,
+        "2": 26160
+      },
+      "roots": {
+        "freezeSource": {
+          "family": "JSON",
+          "visitedBytes": 133712,
+          "referencesExamined": 9628,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 133712,
+          "exclusiveWithinDeclaredSetBytes": 107552
+        },
+        "freezeResult": {
+          "family": "JSON",
+          "visitedBytes": 158856,
+          "referencesExamined": 10483,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 158856,
+          "exclusiveWithinDeclaredSetBytes": 132696
+        }
+      },
+      "issues": [],
+      "boundary": "INPUT_FREEZE"
+    },
+    "enclosingChoiceFreeze": {
+      "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+      "complete": true,
+      "unionBytes": 309704,
+      "sharedBytes": 27696,
+      "partialVisitedUnionBytes": 309704,
+      "bytesByRootMultiplicity": {
+        "1": 282008,
+        "2": 27696
+      },
+      "roots": {
+        "freezeSource": {
+          "family": "JSON",
+          "visitedBytes": 175176,
+          "referencesExamined": 11971,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 175176,
+          "exclusiveWithinDeclaredSetBytes": 147480
+        },
+        "freezeResult": {
+          "family": "JSON",
+          "visitedBytes": 162224,
+          "referencesExamined": 10664,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 162224,
+          "exclusiveWithinDeclaredSetBytes": 134528
+        }
+      },
+      "issues": [],
+      "boundary": "ENTRY_OR_EVENT_FREEZE"
+    },
+    "writerEntry": {
+      "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+      "complete": true,
+      "unionBytes": 197128,
+      "sharedBytes": 162224,
+      "partialVisitedUnionBytes": 197128,
+      "bytesByRootMultiplicity": {
+        "2": 162224,
+        "1": 34904
+      },
+      "roots": {
+        "record": {
+          "family": "JSON",
+          "visitedBytes": 162872,
+          "referencesExamined": 10700,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 162872,
+          "exclusiveWithinDeclaredSetBytes": 648
+        },
+        "publishedEventData": {
+          "family": "JSON",
+          "visitedBytes": 162224,
+          "referencesExamined": 10664,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 162224,
+          "exclusiveWithinDeclaredSetBytes": 0
+        },
+        "full.writer": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "full.bufferedWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 40,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 40,
+          "exclusiveWithinDeclaredSetBytes": 40
+        },
+        "full.chars": {
+          "family": "JSON",
+          "visitedBytes": 16400,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 16400,
+          "exclusiveWithinDeclaredSetBytes": 16400
+        },
+        "full.outputWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "full.encoder": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "full.byteBuffer": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "full.bytes": {
+          "family": "JSON",
+          "visitedBytes": 528,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 528,
+          "exclusiveWithinDeclaredSetBytes": 528
+        },
+        "filtered.writer": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "filtered.bufferedWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 40,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 40,
+          "exclusiveWithinDeclaredSetBytes": 40
+        },
+        "filtered.chars": {
+          "family": "JSON",
+          "visitedBytes": 16400,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 16400,
+          "exclusiveWithinDeclaredSetBytes": 16400
+        },
+        "filtered.outputWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "filtered.encoder": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "filtered.byteBuffer": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "filtered.bytes": {
+          "family": "JSON",
+          "visitedBytes": 528,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 528,
+          "exclusiveWithinDeclaredSetBytes": 528
+        }
+      },
+      "issues": [],
+      "bufferOccupancy": {
+        "full": {
+          "charCapacity": 8192,
+          "charactersBuffered": 0,
+          "closed": false,
+          "byteCapacity": 512,
+          "bytesBuffered": 0
+        },
+        "filtered": {
+          "charCapacity": 8192,
+          "charactersBuffered": 0,
+          "closed": false,
+          "byteCapacity": 512,
+          "bytesBuffered": 0
+        }
+      },
+      "boundary": "BEFORE_WRITE"
+    },
+    "lifecycle": {
+      "before": {
+        "statePresent": true,
+        "facts": 32,
+        "proofs": 32,
+        "missing": 0,
+        "trackerPresent": false,
+        "attempts": 0
+      },
+      "active": {
+        "statePresent": true,
+        "facts": 32,
+        "proofs": 32,
+        "missing": 0,
+        "trackerPresent": true,
+        "attempts": 1
+      },
+      "promptClosed": {
+        "statePresent": true,
+        "facts": 0,
+        "proofs": 0,
+        "missing": 0,
+        "trackerPresent": true,
+        "attempts": 1
+      },
+      "retired": {
+        "statePresent": true,
+        "facts": 0,
+        "proofs": 0,
+        "missing": 0,
+        "trackerPresent": true,
+        "attempts": 0
+      }
+    }
+  },
+  "PRE_REUSE:CAPPED": {
+    "inputFreeze": {
+      "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+      "complete": true,
+      "unionBytes": 359544,
+      "sharedBytes": 35328,
+      "partialVisitedUnionBytes": 359544,
+      "bytesByRootMultiplicity": {
+        "1": 324216,
+        "2": 35328
+      },
+      "roots": {
+        "freezeSource": {
+          "family": "JSON",
+          "visitedBytes": 179896,
+          "referencesExamined": 12924,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 179896,
+          "exclusiveWithinDeclaredSetBytes": 144568
+        },
+        "freezeResult": {
+          "family": "JSON",
+          "visitedBytes": 214976,
+          "referencesExamined": 14104,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 214976,
+          "exclusiveWithinDeclaredSetBytes": 179648
+        }
+      },
+      "issues": [],
+      "boundary": "INPUT_FREEZE"
+    },
+    "enclosingChoiceFreeze": {
+      "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+      "complete": true,
+      "unionBytes": 417656,
+      "sharedBytes": 36824,
+      "partialVisitedUnionBytes": 417656,
+      "bytesByRootMultiplicity": {
+        "1": 380832,
+        "2": 36824
+      },
+      "roots": {
+        "freezeSource": {
+          "family": "JSON",
+          "visitedBytes": 236176,
+          "referencesExamined": 16083,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 236176,
+          "exclusiveWithinDeclaredSetBytes": 199352
+        },
+        "freezeResult": {
+          "family": "JSON",
+          "visitedBytes": 218304,
+          "referencesExamined": 14284,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 218304,
+          "exclusiveWithinDeclaredSetBytes": 181480
+        }
+      },
+      "issues": [],
+      "boundary": "ENTRY_OR_EVENT_FREEZE"
+    },
+    "writerEntry": {
+      "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+      "complete": true,
+      "unionBytes": 253208,
+      "sharedBytes": 218304,
+      "partialVisitedUnionBytes": 253208,
+      "bytesByRootMultiplicity": {
+        "2": 218304,
+        "1": 34904
+      },
+      "roots": {
+        "record": {
+          "family": "JSON",
+          "visitedBytes": 218952,
+          "referencesExamined": 14320,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 218952,
+          "exclusiveWithinDeclaredSetBytes": 648
+        },
+        "publishedEventData": {
+          "family": "JSON",
+          "visitedBytes": 218304,
+          "referencesExamined": 14284,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 218304,
+          "exclusiveWithinDeclaredSetBytes": 0
+        },
+        "full.writer": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "full.bufferedWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 40,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 40,
+          "exclusiveWithinDeclaredSetBytes": 40
+        },
+        "full.chars": {
+          "family": "JSON",
+          "visitedBytes": 16400,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 16400,
+          "exclusiveWithinDeclaredSetBytes": 16400
+        },
+        "full.outputWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "full.encoder": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "full.byteBuffer": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "full.bytes": {
+          "family": "JSON",
+          "visitedBytes": 528,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 528,
+          "exclusiveWithinDeclaredSetBytes": 528
+        },
+        "filtered.writer": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "filtered.bufferedWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 40,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 40,
+          "exclusiveWithinDeclaredSetBytes": 40
+        },
+        "filtered.chars": {
+          "family": "JSON",
+          "visitedBytes": 16400,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 16400,
+          "exclusiveWithinDeclaredSetBytes": 16400
+        },
+        "filtered.outputWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "filtered.encoder": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "filtered.byteBuffer": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "filtered.bytes": {
+          "family": "JSON",
+          "visitedBytes": 528,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 528,
+          "exclusiveWithinDeclaredSetBytes": 528
+        }
+      },
+      "issues": [],
+      "bufferOccupancy": {
+        "full": {
+          "charCapacity": 8192,
+          "charactersBuffered": 0,
+          "closed": false,
+          "byteCapacity": 512,
+          "bytesBuffered": 0
+        },
+        "filtered": {
+          "charCapacity": 8192,
+          "charactersBuffered": 0,
+          "closed": false,
+          "byteCapacity": 512,
+          "bytesBuffered": 0
+        }
+      },
+      "boundary": "BEFORE_WRITE"
+    },
+    "lifecycle": {
+      "before": {
+        "statePresent": true,
+        "facts": 32,
+        "proofs": 32,
+        "missing": 0,
+        "trackerPresent": false,
+        "attempts": 0
+      },
+      "active": {
+        "statePresent": true,
+        "facts": 32,
+        "proofs": 32,
+        "missing": 0,
+        "trackerPresent": true,
+        "attempts": 1
+      },
+      "promptClosed": {
+        "statePresent": true,
+        "facts": 0,
+        "proofs": 0,
+        "missing": 0,
+        "trackerPresent": true,
+        "attempts": 1
+      },
+      "retired": {
+        "statePresent": true,
+        "facts": 0,
+        "proofs": 0,
+        "missing": 0,
+        "trackerPresent": true,
+        "attempts": 0
+      }
+    }
+  },
+  "CURRENT:SMALL": {
+    "inputFreeze": {
+      "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+      "complete": true,
+      "unionBytes": 52048,
+      "sharedBytes": 7464,
+      "partialVisitedUnionBytes": 52048,
+      "bytesByRootMultiplicity": {
+        "1": 44584,
+        "2": 7464
+      },
+      "roots": {
+        "freezeSource": {
+          "family": "JSON",
+          "visitedBytes": 26136,
+          "referencesExamined": 1669,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 26136,
+          "exclusiveWithinDeclaredSetBytes": 18672
+        },
+        "freezeResult": {
+          "family": "JSON",
+          "visitedBytes": 33376,
+          "referencesExamined": 1955,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 33376,
+          "exclusiveWithinDeclaredSetBytes": 25912
+        }
+      },
+      "issues": [],
+      "boundary": "INPUT_FREEZE"
+    },
+    "enclosingChoiceFreeze": {
+      "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+      "complete": true,
+      "unionBytes": 37936,
+      "sharedBytes": 35504,
+      "partialVisitedUnionBytes": 37936,
+      "bytesByRootMultiplicity": {
+        "2": 35504,
+        "1": 2432
+      },
+      "roots": {
+        "freezeSource": {
+          "family": "JSON",
+          "visitedBytes": 36592,
+          "referencesExamined": 2129,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 36592,
+          "exclusiveWithinDeclaredSetBytes": 1088
+        },
+        "freezeResult": {
+          "family": "JSON",
+          "visitedBytes": 36848,
+          "referencesExamined": 2140,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 36848,
+          "exclusiveWithinDeclaredSetBytes": 1344
+        }
+      },
+      "issues": [],
+      "boundary": "ENTRY_OR_EVENT_FREEZE"
+    },
+    "writerEntry": {
+      "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+      "complete": true,
+      "unionBytes": 71752,
+      "sharedBytes": 36848,
+      "partialVisitedUnionBytes": 71752,
+      "bytesByRootMultiplicity": {
+        "2": 36848,
+        "1": 34904
+      },
+      "roots": {
+        "record": {
+          "family": "JSON",
+          "visitedBytes": 37496,
+          "referencesExamined": 2176,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 37496,
+          "exclusiveWithinDeclaredSetBytes": 648
+        },
+        "publishedEventData": {
+          "family": "JSON",
+          "visitedBytes": 36848,
+          "referencesExamined": 2140,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 36848,
+          "exclusiveWithinDeclaredSetBytes": 0
+        },
+        "full.writer": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "full.bufferedWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 40,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 40,
+          "exclusiveWithinDeclaredSetBytes": 40
+        },
+        "full.chars": {
+          "family": "JSON",
+          "visitedBytes": 16400,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 16400,
+          "exclusiveWithinDeclaredSetBytes": 16400
+        },
+        "full.outputWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "full.encoder": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "full.byteBuffer": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "full.bytes": {
+          "family": "JSON",
+          "visitedBytes": 528,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 528,
+          "exclusiveWithinDeclaredSetBytes": 528
+        },
+        "filtered.writer": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "filtered.bufferedWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 40,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 40,
+          "exclusiveWithinDeclaredSetBytes": 40
+        },
+        "filtered.chars": {
+          "family": "JSON",
+          "visitedBytes": 16400,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 16400,
+          "exclusiveWithinDeclaredSetBytes": 16400
+        },
+        "filtered.outputWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "filtered.encoder": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "filtered.byteBuffer": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "filtered.bytes": {
+          "family": "JSON",
+          "visitedBytes": 528,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 528,
+          "exclusiveWithinDeclaredSetBytes": 528
+        }
+      },
+      "issues": [],
+      "bufferOccupancy": {
+        "full": {
+          "charCapacity": 8192,
+          "charactersBuffered": 0,
+          "closed": false,
+          "byteCapacity": 512,
+          "bytesBuffered": 0
+        },
+        "filtered": {
+          "charCapacity": 8192,
+          "charactersBuffered": 0,
+          "closed": false,
+          "byteCapacity": 512,
+          "bytesBuffered": 0
+        }
+      },
+      "boundary": "BEFORE_WRITE"
+    },
+    "lifecycle": {
+      "before": {
+        "statePresent": false,
+        "trackerPresent": false,
+        "attempts": 0
+      },
+      "active": {
+        "statePresent": true,
+        "facts": 0,
+        "proofs": 0,
+        "missing": 0,
+        "trackerPresent": true,
+        "attempts": 1
+      },
+      "promptClosed": {
+        "statePresent": true,
+        "facts": 0,
+        "proofs": 0,
+        "missing": 0,
+        "trackerPresent": true,
+        "attempts": 1
+      },
+      "retired": {
+        "statePresent": true,
+        "facts": 0,
+        "proofs": 0,
+        "missing": 0,
+        "trackerPresent": true,
+        "attempts": 0
+      }
+    }
+  },
+  "CURRENT:MULTIPLAYER": {
+    "inputFreeze": {
+      "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+      "complete": true,
+      "unionBytes": 274784,
+      "sharedBytes": 26160,
+      "partialVisitedUnionBytes": 274784,
+      "bytesByRootMultiplicity": {
+        "1": 248624,
+        "2": 26160
+      },
+      "roots": {
+        "freezeSource": {
+          "family": "JSON",
+          "visitedBytes": 133712,
+          "referencesExamined": 9628,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 133712,
+          "exclusiveWithinDeclaredSetBytes": 107552
+        },
+        "freezeResult": {
+          "family": "JSON",
+          "visitedBytes": 167232,
+          "referencesExamined": 10832,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 167232,
+          "exclusiveWithinDeclaredSetBytes": 141072
+        }
+      },
+      "issues": [],
+      "boundary": "INPUT_FREEZE"
+    },
+    "enclosingChoiceFreeze": {
+      "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+      "complete": true,
+      "unionBytes": 171760,
+      "sharedBytes": 169328,
+      "partialVisitedUnionBytes": 171760,
+      "bytesByRootMultiplicity": {
+        "2": 169328,
+        "1": 2432
+      },
+      "roots": {
+        "freezeSource": {
+          "family": "JSON",
+          "visitedBytes": 170416,
+          "referencesExamined": 11005,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 170416,
+          "exclusiveWithinDeclaredSetBytes": 1088
+        },
+        "freezeResult": {
+          "family": "JSON",
+          "visitedBytes": 170672,
+          "referencesExamined": 11016,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 170672,
+          "exclusiveWithinDeclaredSetBytes": 1344
+        }
+      },
+      "issues": [],
+      "boundary": "ENTRY_OR_EVENT_FREEZE"
+    },
+    "writerEntry": {
+      "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+      "complete": true,
+      "unionBytes": 205576,
+      "sharedBytes": 170672,
+      "partialVisitedUnionBytes": 205576,
+      "bytesByRootMultiplicity": {
+        "2": 170672,
+        "1": 34904
+      },
+      "roots": {
+        "record": {
+          "family": "JSON",
+          "visitedBytes": 171320,
+          "referencesExamined": 11052,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 171320,
+          "exclusiveWithinDeclaredSetBytes": 648
+        },
+        "publishedEventData": {
+          "family": "JSON",
+          "visitedBytes": 170672,
+          "referencesExamined": 11016,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 170672,
+          "exclusiveWithinDeclaredSetBytes": 0
+        },
+        "full.writer": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "full.bufferedWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 40,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 40,
+          "exclusiveWithinDeclaredSetBytes": 40
+        },
+        "full.chars": {
+          "family": "JSON",
+          "visitedBytes": 16400,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 16400,
+          "exclusiveWithinDeclaredSetBytes": 16400
+        },
+        "full.outputWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "full.encoder": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "full.byteBuffer": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "full.bytes": {
+          "family": "JSON",
+          "visitedBytes": 528,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 528,
+          "exclusiveWithinDeclaredSetBytes": 528
+        },
+        "filtered.writer": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "filtered.bufferedWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 40,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 40,
+          "exclusiveWithinDeclaredSetBytes": 40
+        },
+        "filtered.chars": {
+          "family": "JSON",
+          "visitedBytes": 16400,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 16400,
+          "exclusiveWithinDeclaredSetBytes": 16400
+        },
+        "filtered.outputWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "filtered.encoder": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "filtered.byteBuffer": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "filtered.bytes": {
+          "family": "JSON",
+          "visitedBytes": 528,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 528,
+          "exclusiveWithinDeclaredSetBytes": 528
+        }
+      },
+      "issues": [],
+      "bufferOccupancy": {
+        "full": {
+          "charCapacity": 8192,
+          "charactersBuffered": 0,
+          "closed": false,
+          "byteCapacity": 512,
+          "bytesBuffered": 0
+        },
+        "filtered": {
+          "charCapacity": 8192,
+          "charactersBuffered": 0,
+          "closed": false,
+          "byteCapacity": 512,
+          "bytesBuffered": 0
+        }
+      },
+      "boundary": "BEFORE_WRITE"
+    },
+    "lifecycle": {
+      "before": {
+        "statePresent": true,
+        "facts": 32,
+        "proofs": 32,
+        "missing": 0,
+        "trackerPresent": false,
+        "attempts": 0
+      },
+      "active": {
+        "statePresent": true,
+        "facts": 32,
+        "proofs": 32,
+        "missing": 0,
+        "trackerPresent": true,
+        "attempts": 1
+      },
+      "promptClosed": {
+        "statePresent": true,
+        "facts": 0,
+        "proofs": 0,
+        "missing": 0,
+        "trackerPresent": true,
+        "attempts": 1
+      },
+      "retired": {
+        "statePresent": true,
+        "facts": 0,
+        "proofs": 0,
+        "missing": 0,
+        "trackerPresent": true,
+        "attempts": 0
+      }
+    }
+  },
+  "CURRENT:CAPPED": {
+    "inputFreeze": {
+      "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+      "complete": true,
+      "unionBytes": 370680,
+      "sharedBytes": 35328,
+      "partialVisitedUnionBytes": 370680,
+      "bytesByRootMultiplicity": {
+        "1": 335352,
+        "2": 35328
+      },
+      "roots": {
+        "freezeSource": {
+          "family": "JSON",
+          "visitedBytes": 179896,
+          "referencesExamined": 12924,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 179896,
+          "exclusiveWithinDeclaredSetBytes": 144568
+        },
+        "freezeResult": {
+          "family": "JSON",
+          "visitedBytes": 226112,
+          "referencesExamined": 14568,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 226112,
+          "exclusiveWithinDeclaredSetBytes": 190784
+        }
+      },
+      "issues": [],
+      "boundary": "INPUT_FREEZE"
+    },
+    "enclosingChoiceFreeze": {
+      "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+      "complete": true,
+      "unionBytes": 230600,
+      "sharedBytes": 228168,
+      "partialVisitedUnionBytes": 230600,
+      "bytesByRootMultiplicity": {
+        "2": 228168,
+        "1": 2432
+      },
+      "roots": {
+        "freezeSource": {
+          "family": "JSON",
+          "visitedBytes": 229256,
+          "referencesExamined": 14740,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 229256,
+          "exclusiveWithinDeclaredSetBytes": 1088
+        },
+        "freezeResult": {
+          "family": "JSON",
+          "visitedBytes": 229512,
+          "referencesExamined": 14751,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 229512,
+          "exclusiveWithinDeclaredSetBytes": 1344
+        }
+      },
+      "issues": [],
+      "boundary": "ENTRY_OR_EVENT_FREEZE"
+    },
+    "writerEntry": {
+      "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+      "complete": true,
+      "unionBytes": 264416,
+      "sharedBytes": 229512,
+      "partialVisitedUnionBytes": 264416,
+      "bytesByRootMultiplicity": {
+        "2": 229512,
+        "1": 34904
+      },
+      "roots": {
+        "record": {
+          "family": "JSON",
+          "visitedBytes": 230160,
+          "referencesExamined": 14787,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 230160,
+          "exclusiveWithinDeclaredSetBytes": 648
+        },
+        "publishedEventData": {
+          "family": "JSON",
+          "visitedBytes": 229512,
+          "referencesExamined": 14751,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 229512,
+          "exclusiveWithinDeclaredSetBytes": 0
+        },
+        "full.writer": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "full.bufferedWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 40,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 40,
+          "exclusiveWithinDeclaredSetBytes": 40
+        },
+        "full.chars": {
+          "family": "JSON",
+          "visitedBytes": 16400,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 16400,
+          "exclusiveWithinDeclaredSetBytes": 16400
+        },
+        "full.outputWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "full.encoder": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "full.byteBuffer": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "full.bytes": {
+          "family": "JSON",
+          "visitedBytes": 528,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 528,
+          "exclusiveWithinDeclaredSetBytes": 528
+        },
+        "filtered.writer": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "filtered.bufferedWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 40,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 40,
+          "exclusiveWithinDeclaredSetBytes": 40
+        },
+        "filtered.chars": {
+          "family": "JSON",
+          "visitedBytes": 16400,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 16400,
+          "exclusiveWithinDeclaredSetBytes": 16400
+        },
+        "filtered.outputWriter": {
+          "family": "SHALLOW",
+          "visitedBytes": 24,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 24,
+          "exclusiveWithinDeclaredSetBytes": 24
+        },
+        "filtered.encoder": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "filtered.byteBuffer": {
+          "family": "SHALLOW",
+          "visitedBytes": 56,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 56,
+          "exclusiveWithinDeclaredSetBytes": 56
+        },
+        "filtered.bytes": {
+          "family": "JSON",
+          "visitedBytes": 528,
+          "referencesExamined": 1,
+          "excludedEngineIdentities": 0,
+          "excludedEngineEdges": 0,
+          "reachableBytes": 528,
+          "exclusiveWithinDeclaredSetBytes": 528
+        }
+      },
+      "issues": [],
+      "bufferOccupancy": {
+        "full": {
+          "charCapacity": 8192,
+          "charactersBuffered": 0,
+          "closed": false,
+          "byteCapacity": 512,
+          "bytesBuffered": 0
+        },
+        "filtered": {
+          "charCapacity": 8192,
+          "charactersBuffered": 0,
+          "closed": false,
+          "byteCapacity": 512,
+          "bytesBuffered": 0
+        }
+      },
+      "boundary": "BEFORE_WRITE"
+    },
+    "lifecycle": {
+      "before": {
+        "statePresent": true,
+        "facts": 32,
+        "proofs": 32,
+        "missing": 0,
+        "trackerPresent": false,
+        "attempts": 0
+      },
+      "active": {
+        "statePresent": true,
+        "facts": 32,
+        "proofs": 32,
+        "missing": 0,
+        "trackerPresent": true,
+        "attempts": 1
+      },
+      "promptClosed": {
+        "statePresent": true,
+        "facts": 0,
+        "proofs": 0,
+        "missing": 0,
+        "trackerPresent": true,
+        "attempts": 1
+      },
+      "retired": {
+        "statePresent": true,
+        "facts": 0,
+        "proofs": 0,
+        "missing": 0,
+        "trackerPresent": true,
+        "attempts": 0
+      }
+    }
+  }
+}

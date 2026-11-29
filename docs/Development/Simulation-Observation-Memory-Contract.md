@@ -122,3 +122,12 @@ numeric acceptance follows its own compatibility design; this sampler must not
 change it. OPT-003 runtime ordering remains deferred. Coverage policy, durable
 history/control/domain completeness and a learning/training loop retain their
 separate owners. All prospective measurement reports remain trainingReady=false.
+
+## Delivered first checkpoint
+
+The [boundary assessment](Simulation-Observation-Memory-Assessment.md) records
+three isolated memory/control JVMs, 63 real-capture fixture cases, 1,398 complete
+named graph reports, four Java check runs and 42 selected Python cases. It
+preserves the first-copy/reuse tradeoff and explicitly assigns unmeasured owner,
+workload and all-instant peak questions. Numeric compatibility is the next
+separate design item; this result is not full closure of OPT-005.

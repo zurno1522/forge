@@ -1,0 +1,53 @@
+{
+  "scope": "OPT005_NAMED_BOUNDARY_MEMORY_NOT_TRANSIENT_PEAK",
+  "trainingReady": false,
+  "memoryFixtureJvms": 3,
+  "javaCheckPrograms": 4,
+  "fixtureCases": 63,
+  "completeGraphReports": 1398,
+  "physicalFiles": 126,
+  "playedGames": 0,
+  "normalizedControlRecordsEqual": true,
+  "fullFilteredAIOnlyRecordsEqual": true,
+  "originalCallbacksExceptionsAndRngPreserved": true,
+  "samplerSlotsReleased": true,
+  "disclosurePendingActionAndAliasEntriesRetired": true,
+  "selectedClosedWriterBufferLinksReleased": true,
+  "disabledAndCopiedStatesNotCreated": true,
+  "python": {
+    "newMemoryTests": 9,
+    "selectedPassed": 42,
+    "failed": 0
+  },
+  "layout": {
+    "architecture": "amd64",
+    "dataModel": "64",
+    "UseCompressedOops": "true",
+    "UseCompressedClassPointers": "true",
+    "ObjectAlignmentInBytes": "8"
+  },
+  "reference": "bb925f6c332cda924685b59312ac6ca41c1202cd",
+  "productionUnicodeFix": "e019af40fdd",
+  "limits": [
+    "explicit named root usage, not exclusive incremental JVM memory",
+    "not all-instant peak or object liveness",
+    "first-copy/result slightly larger; repeated source/result union lower",
+    "nonempty stack histories and recorder target/search graphs not measured here",
+    "selected buffers only; native memory/cleaners/OS cache excluded",
+    "quiescent chooser fixtures, not all-player/concurrent lifetime proof",
+    "unknown/inaccessible graphs remain incomplete"
+  ],
+  "prototypeRootsExcluded": [
+    "boundary-memory-dev",
+    "boundary-memory-dev2",
+    "boundary-memory-primary",
+    "boundary-memory-final",
+    "boundary-memory-accepted"
+  ],
+  "prototypeReasons": [
+    "JDK implementation sentinel classification",
+    "real callback counter and exception fixtures",
+    "completed artifact binding and retirement validation",
+    "reference-queue limits, VM layout and structured sampler failure reporting"
+  ]
+}
