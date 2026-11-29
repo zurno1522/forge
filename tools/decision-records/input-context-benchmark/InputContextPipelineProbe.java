@@ -22,11 +22,11 @@ import java.util.Map;
 
 /** Fixed callbacks through actual production capture/collector/encoder/UTF-8 flush. No AI policy or game play. */
 public final class InputContextPipelineProbe extends AITest {
-    private static final List<InputContextWorkloadProbe.Workload> FIXTURES = List.of(
+    static final List<InputContextWorkloadProbe.Workload> FIXTURES = List.of(
             new InputContextWorkloadProbe.Workload("SMALL", 2, 4, 0, "NONE"),
             new InputContextWorkloadProbe.Workload("MULTIPLAYER", 4, 18, 8, "PUBLIC32"),
             new InputContextWorkloadProbe.Workload("CAPPED", 4, 40, 12, "PUBLIC32"));
-    private static final List<String> MODES = List.of("NUMBER", "MAX_X", "DAMAGE", "EXHAUSTED", "CAPTURE_FAILURE", "WRITER_FAILURE");
+    static final List<String> MODES = List.of("NUMBER", "MAX_X", "DAMAGE", "EXHAUSTED", "CAPTURE_FAILURE", "WRITER_FAILURE");
     private static volatile Object consumed;
     private static Map<String, Long> totals(AiObservationAccounting ledger) {
         Map<String, Long> result = new LinkedHashMap<>();
@@ -44,7 +44,7 @@ public final class InputContextPipelineProbe extends AITest {
     }
 
     @SuppressWarnings("unchecked")
-    private Map<String, Object> trial(InputContextWorkloadProbe.Workload fixture, String mode, int round, Path root) throws Exception {
+    Map<String, Object> trial(InputContextWorkloadProbe.Workload fixture, String mode, int round, Path root) throws Exception {
         final Game game = new InputContextWorkloadProbe().fixture(fixture); final Player ai = game.getPlayers().get(1);
         final var controller = (PlayerControllerAi) ai.getController();
         // Include real non-ASCII, quotes, slashes, newline and a surrogate pair in permitted public input.

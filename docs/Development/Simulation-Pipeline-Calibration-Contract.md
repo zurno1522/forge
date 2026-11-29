@@ -37,7 +37,8 @@ operations. It must not replenish a player budget or turn exhausted capture into
 a healthy sample. This is a synthetic fixed-callback diagnostic, not played
 games or a policy/search comparison.
 
-Precondition each JVM with three complete untimed sweeps across all nine strata,
+Precondition each JVM with three complete sweeps across all nine strata, excluded
+from retained cost summaries (the reused trial's diagnostics remain recorded),
 then measure nine sweeps. Rotate stratum position so each appears once in every
 position over the measured sweeps; reverse the base order for the second repeat.
 Preserve all preconditioning receipts separately. No adaptive warmup, percentile
@@ -82,3 +83,12 @@ measurement defects must be fixed separately; any runtime optimization needs its
 own design, commit and compatibility checks. Exact transient heap, broader
 resource distributions and numeric-boundary changes stay outside this increment.
 All outputs remain trainingReady=false.
+
+## Delivered checkpoint
+
+The [matched assessment](Simulation-Pipeline-Calibration-Assessment.md) records
+six complete timing JVMs, 486 retained/162 preconditioning windows, 648 physical
+file validations and 33 selected Python cases. Allocation savings persist; CPU
+direction varies across repeats and unchanged controls. Continued compilation
+prevents a steady-state claim. Precise attribution/cross-host calibration remain
+open, and the separate memory/root-lifetime design is next.

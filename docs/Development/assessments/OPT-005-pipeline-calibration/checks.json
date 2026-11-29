@@ -1,0 +1,42 @@
+{
+  "scope": "OPT005_MATCHED_WITHIN_HOST_PIPELINE_CPU_CALIBRATION",
+  "trainingReady": false,
+  "timingJvms": 6,
+  "retainedWindows": 486,
+  "preconditioningWindows": 162,
+  "physicalFilesValidated": 648,
+  "playedGames": 0,
+  "transformedClasses": 0,
+  "currentInstalledAndRecompiledRawExecutableDisassemblyIdentical": true,
+  "completeNormalizedRecordsAcrossControlsEqual": true,
+  "callbackPolicyWorkSourceReceiptsEqual": true,
+  "archivalBytesRoundtripped": true,
+  "declaredRotationsAndCommandsComplete": true,
+  "independentArithmeticFloorChecksums": true,
+  "python": {
+    "newCalibrationCases": 10,
+    "selectedCasesPassed": 33,
+    "failed": 0
+  },
+  "productionJavaChanged": false,
+  "decisions": [
+    "retain accepted OPT-002 allocation benefit and its CPU limitations",
+    "no further runtime optimization or rollback selected",
+    "CPU/JIT attribution and cross-host calibration remain open",
+    "memory/root-lifetime design is next; numeric compatibility remains separate"
+  ],
+  "limits": [
+    "preconditioning did not demonstrate a steady state",
+    "whole-trial compilation deltas are not exclusive timed-window/compiler CPU",
+    "floor is contextual and is never used to normalize or subtract capture costs",
+    "inclusive/GC cleanup scopes remain named",
+    "exact transient memory and actual-game throughput are outside this diagnostic"
+  ],
+  "sourceRevisionAtCollection": "7c1c615c62c62dd2357f2cab7cb990609b680448",
+  "logs": {
+    "pipeline-calibration.log": "d96f1202eaf3bfdaac322169dab29ca167bd4671de590fd16819cb3d8280cfe9",
+    "pipeline-calibration-all-python.log": "646f578b0467a4183277877b8866aab10d460bf30805c507df7b334c0978608a",
+    "comparison-a.log": "8fd0cdd5f20834666d410ce2961454168a919af680b19858b3d5b5e3c5675fd2",
+    "comparison-b.log": "8fd0cdd5f20834666d410ce2961454168a919af680b19858b3d5b5e3c5675fd2"
+  }
+}

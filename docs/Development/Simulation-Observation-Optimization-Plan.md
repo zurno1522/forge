@@ -15,6 +15,10 @@ selects matched within-host CPU/warmup/order calibration first, then a separate
 memory/root-lifetime design, then legacy numeric compatibility design. OPT-003
 runtime work remains deferred. These are distinct concerns and retain separate
 commits; the current checkpoint does not alter production or observation policy.
+The [within-host checkpoint is delivered](Simulation-Pipeline-Calibration-Assessment.md):
+unchanged-control CPU variation persists despite fixed preconditioning and
+rotation. Precise CPU/JIT attribution and cross-host calibration remain open;
+the next selected item is memory/root-lifetime design, not another runtime change.
 
 The [COV-008C production admission contract](Simulation-Production-Admission-Contract.md) places the broader OPT-005 checkpoint after the now [implemented prefix V29 metadata](Simulation-Prefix-Admission-Assessment.md) and before optional hash-policy enablement. Measure the same represented V28 information with metadata costs named separately, and include a production-shaped candidate check before enabling sampling. The isolated experiment monitor is not the production cost baseline.
 

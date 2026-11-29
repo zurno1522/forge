@@ -469,3 +469,32 @@ same six normal/timeout native games (default reference bb925f6c332); the defaul
 `--component writer` retains the writer-only comparison. No experiment admission
 hooks or phase agent are installed by this compatibility runner. See the
 [trusted-freeze assessment](../../../docs/Development/Simulation-Trusted-Freeze-Assessment.md).
+
+## OPT-005 matched within-host pipeline calibration
+
+`run-pipeline-calibration.py` accepts the required `--classpath-file`, `--java-home`,
+`--user-home` and a new `--output-dir`. It compares source-pinned PRE_REUSE,
+installed current and unchanged recompiled event classes in six sequential JVMs,
+with the accepted writer and common producers fixed. Three preconditioning and
+nine rotating measured sweeps cover all nine healthy fixture/callback strata;
+the second repeat reverses JVM and base stratum order. The disabled phase agent
+must transform zero classes. `--smoke` explicitly runs one reduced functional
+control and cannot produce a full comparison.
+
+Each run is validated and losslessly archived before the next JVM starts. The
+verifier reads either original JSONL or those archives without changing recorded
+byte/hash receipts. After all six runs:
+
+```sh
+python3 tools/decision-records/input-context-benchmark/summarize-pipeline-calibration.py \
+  /path/to/study/a --output /path/to/study/comparison-a.json
+python3 tools/decision-records/input-context-benchmark/summarize-pipeline-calibration.py \
+  /path/to/study/b --output /path/to/study/comparison-b.json
+```
+
+Complete metadata, actual effective classpaths, unchanged-control disassembly,
+retained/preconditioning matrices, physical files, callbacks/features/work and
+full normalized record order are checked. The checksummed arithmetic floor and
+whole-trial compilation/GC indicators have separate scopes; they are never used
+to subtract/normalize capture CPU. See the [contract](../../../docs/Development/Simulation-Pipeline-Calibration-Contract.md)
+and [measured interpretation](../../../docs/Development/Simulation-Pipeline-Calibration-Assessment.md).
