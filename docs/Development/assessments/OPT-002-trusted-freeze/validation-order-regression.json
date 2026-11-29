@@ -1,0 +1,15 @@
+{
+  "scope": "UNCOMMITTED_PROTOTYPE_REGRESSION_NOT_UPSTREAM_ENGINE_DEFECT",
+  "before": {
+    "tests": 1,
+    "failed": 1,
+    "classSha256": "760057b91da1a809507d78ca21c645e7daabe9892ce520080581b4d11817e2cd",
+    "sourceSha256": "c66d6867821ae0b272a49d395ddcaac79dcab4dd1532531ff8a93ab7fb4a3a57"
+  },
+  "after": {
+    "focusedTests": 63,
+    "failed": 0,
+    "sourceSha256": "5d705fe32bb71b32f88ad104242811f6f850ed0370b562187a2a05245825a0fb"
+  },
+  "behavior": "Validate/cast a map key before recursively validating its value, preserving the original ClassCastException boundary"
+}

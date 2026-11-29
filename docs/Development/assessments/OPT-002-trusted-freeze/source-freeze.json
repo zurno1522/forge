@@ -1,0 +1,12 @@
+{
+  "forge-ai/src/main/java/forge/ai/AiDecisionEvent.java": "5d705fe32bb71b32f88ad104242811f6f850ed0370b562187a2a05245825a0fb",
+  "forge-gui-desktop/src/test/java/forge/ai/AiDecisionEventTest.java": "4e9a7335fbebe7ed890763f27aafd8ec3fc7242e76ce2de9bdb8c561f5e4a230",
+  "tools/decision-records/test_freeze_reuse_costs.py": "2c17e5e545a11f7188eec0d115acd996fdc32b5bf2d9612fc98c5efcfbfce8ec",
+  "tools/decision-records/input-context-benchmark/FreezeReuseProbe.java": "86fa1caf1bdab2ac55a19a790f1c83b812d58727a6c5d6b256e96e6631ff5aab",
+  "tools/decision-records/input-context-benchmark/run-freeze-reuse.py": "2955c55875236f41ccb38dba7fc1b5e00005e79a4b262549c4c79bf7bb6fb743",
+  "tools/decision-records/input-context-benchmark/summarize-freeze-reuse.py": "c905549727794bec33917faebdabbd66ccd46a1ab6069a36aa6165cf10d309ce",
+  "tools/decision-records/input-context-benchmark/run-pipeline-costs.py": "b02dd2ae14d1bded445591d4e88c597fd76447aa039b56d68aa011aed37e053a",
+  "tools/decision-records/input-context-benchmark/run-writer-native.py": "11b6047773e73ee6891a903ef9e5267b1da9f4d126eb52ffb5f4f72a729d87d7",
+  "tools/decision-records/input-context-benchmark/summarize-writer-costs.py": "75f67ffc7af92cc314f26214f9b16840b938dc8d8cae4f42f4e36c6abbf0847c",
+  "tools/decision-records/input-context-benchmark/fixtures/freeze-reuse-cohort.json.gz": "37209857811f0bc0000a17be669764c46cdb85d82bd7d5be71c7929c2b23f6c7"
+}

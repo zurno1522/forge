@@ -89,3 +89,12 @@ question, not an assertion that legacy arbitrary numeric objects are immutable.
 OPT-005 retains host calibration, exact transient heap, copied-controller costs
 and broader workload distributions. OPT-003 runtime work remains deferred by the
 post-encoder ranking; hidden-world canonical ordering retains its current rules.
+
+## Delivered implementation
+
+The [implementation assessment](Simulation-Trusted-Freeze-Assessment.md) records
+63 focused/244 integration Java cases, 23 Python checks, source-pinned detached
+and collector/UTF-8 costs, and six native compatibility runs. It accepts the
+24–27% healthy pipeline allocation reduction with explicit first-copy and CPU
+tradeoffs. The legacy arbitrary-Number limit, exact transient heap and host/JVM
+calibration remain assigned; OPT-003 runtime work stays deferred by measurement.

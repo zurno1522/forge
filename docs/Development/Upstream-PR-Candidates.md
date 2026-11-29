@@ -158,3 +158,13 @@ fixes and the writer-close fix for a repeated IOException belong to this branch'
 tracing implementation. They are not established upstream engine/card defects.
 See [optional admission](Simulation-Optional-Hash-Admission.md) and the
 [writer-error prerequisite](Simulation-String-Encoder-Optimization-Contract.md#delivered-writer-error-prerequisite).
+
+Performance follow-up: the byte-compatible bulk string encoder and private
+validated-container reuse are PR-003 enhancement candidates. They preserve
+trace fields and engine ordering and do not establish an upstream rules/card
+defect. The reuse contract explicitly excludes legacy arbitrary Number paths
+from trust; tightening that older numeric acceptance needs a separate
+compatibility decision. Review upstream interest and then-current API/consumer
+contracts before proposing these branch features. No upstream PR is opened.
+See [encoder evidence](Simulation-String-Encoder-Assessment.md) and
+[trusted reuse evidence](Simulation-Trusted-Freeze-Assessment.md).

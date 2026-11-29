@@ -1,0 +1,77 @@
+{
+  "scope": "validated native traces; restore with gzip -dk",
+  "files": [
+    {
+      "path": "games/damage-before-decisions.jsonl",
+      "bytes": 6110130,
+      "sha256": "5f62a79a1f71283ff9b83ac8ec74bbe523afc5b7ab34031462b9facdcaa3caba",
+      "gzipSha256": "159e30824c497fbd43051c2f9c70f0cb6974c9e2b47c59401c8ccc2fe0e72d3c"
+    },
+    {
+      "path": "games/commander-a-after-decisions.jsonl",
+      "bytes": 19067738,
+      "sha256": "ac65f8252d63c873aef8c7b5d9b73a22dccf6832cc03c8a762f54a2eb14a0c10",
+      "gzipSha256": "cda6b46e8020be68f1c395fe1cf27100885327c6fdc054d377d4f7316d54f8ca"
+    },
+    {
+      "path": "games/damage-before-full.jsonl",
+      "bytes": 6282757,
+      "sha256": "8afa1e5b330b34720a812c2143f6419aafb796900076ff3e59149858754e9d62",
+      "gzipSha256": "938e7ed73fe0a3b9e736e2b57a43eb97677a36997a7c5429bccd843f1b92251a"
+    },
+    {
+      "path": "games/commander-a-before-decisions.jsonl",
+      "bytes": 19067439,
+      "sha256": "052167d6e1daeeb1298ae0a4bcd1aded7378263e409ee08ccb9275206eecd7c6",
+      "gzipSha256": "d69d393323559b7c26a110bd3e401a61821569e7468e372c5f3695cbd09c94ca"
+    },
+    {
+      "path": "games/damage-after-decisions.jsonl",
+      "bytes": 6110139,
+      "sha256": "eb76f9709affa7b7ab7f08807a7972631fc4c70ffd4bdf8967c5768bba13582e",
+      "gzipSha256": "6255374f663f1dfe76d0007fd1b90c2d10a71b48d1316aa21fc206c128ffcdc7"
+    },
+    {
+      "path": "games/timeout-after-full.jsonl",
+      "bytes": 29535,
+      "sha256": "9241657a595ad9e894ef78ce126da2def74df18e7384acbd306b4673f8be290b",
+      "gzipSha256": "1bfc9bb9fe6893243841bce930bbd8a461c935145cb00d335d669e8222585d3c"
+    },
+    {
+      "path": "games/damage-after-full.jsonl",
+      "bytes": 6282766,
+      "sha256": "a68d3061b45e4e70ef0de43a3fb29347f6045f4b6f6e4d8b6567f4dcc32e6233",
+      "gzipSha256": "3393f0dac7dae51cc08e7912bf832e762c27f6c28a6255ddafcb3ffa326ee092"
+    },
+    {
+      "path": "games/timeout-before-decisions.jsonl",
+      "bytes": 16984,
+      "sha256": "e78e90ae8458e6d097a14bde0cf544762f969cbd627aedeef4076d24a45ba2bf",
+      "gzipSha256": "491e594eed3338f8de2645dc7545bb5db75c8007b91182a3769f1697df1cdd2b"
+    },
+    {
+      "path": "games/timeout-before-full.jsonl",
+      "bytes": 30079,
+      "sha256": "00640cc2ac6e59eccac242ab4364fd3be36645a69984bc1ef159ae3fac67c621",
+      "gzipSha256": "2e049735ac73c69db263ca24ac4d0bf292f86304053bc19b02c11b2591df440c"
+    },
+    {
+      "path": "games/commander-a-after-full.jsonl",
+      "bytes": 20115585,
+      "sha256": "f97ac24c2a6bc453245390fb283fbd6d1e793c24fdfd11d5bcbc8c3de3e48dd5",
+      "gzipSha256": "bf21dd5b487fac99fe61896cc7610ddee9038ceffdc9d2944e9cbf0bc083c5a9"
+    },
+    {
+      "path": "games/commander-a-before-full.jsonl",
+      "bytes": 20115286,
+      "sha256": "f6ee28b87861b39bca625f45287700bfaeaf1808b30f05d3bcbeae9bffd7a545",
+      "gzipSha256": "d8c4dfb9bb1e2dd24da7f76805d3d5685528d288f052b449f2d9dca87bb6a881"
+    },
+    {
+      "path": "games/timeout-after-decisions.jsonl",
+      "bytes": 16985,
+      "sha256": "b45787c087264200232c92e37ba981d2fed93eb54e53f8f1f5025392ac62d009",
+      "gzipSha256": "585232b0f78bc999c8c18365c701106cd0a4ffc098878f93d71ef63c926f4a19"
+    }
+  ]
+}

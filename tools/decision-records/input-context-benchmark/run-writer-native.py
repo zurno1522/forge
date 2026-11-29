@@ -1,4 +1,4 @@
-"""Compare only the trace writer in ordinary native games; never switch the checkout."""
+"""Compare one trace component in ordinary native games; never switch the checkout."""
 import argparse
 import json
 import os
@@ -17,7 +17,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for flag in ('classpath-file', 'java-home', 'user-home', 'output-dir'):
         parser.add_argument('--' + flag, type=Path, required=True)
-    parser.add_argument('--reference', default='3339808b793')
+    parser.add_argument('--reference')
+    parser.add_argument('--component', choices=('writer', 'event'), default='writer')
     args = parser.parse_args()
     repo = HERE.parents[2]
     out = args.output_dir.resolve()
@@ -25,33 +26,37 @@ def main():
     (out / 'games').mkdir()
     (out / 'wrapper').mkdir()
     cp = args.classpath_file.read_text().strip()
-    reference = subprocess.check_output(['git', 'rev-parse', args.reference + '^{commit}'], cwd=repo, text=True).strip()
-    writer_name = 'forge-gui-desktop/src/main/java/forge/view/SimulationTraceWriter.java'
+    reference_arg = args.reference or ('3339808b793' if args.component == 'writer' else 'bb925f6c332')
+    reference = subprocess.check_output(['git', 'rev-parse', reference_arg + '^{commit}'], cwd=repo, text=True).strip()
+    component_name = ('forge-gui-desktop/src/main/java/forge/view/SimulationTraceWriter.java'
+                      if args.component == 'writer' else 'forge-ai/src/main/java/forge/ai/AiDecisionEvent.java')
+    class_name = ('forge/view/SimulationTraceWriter.class' if args.component == 'writer' else 'forge/ai/AiDecisionEvent.class')
     sources = [Path(__file__).resolve(), HERE / 'run-hash-native.py', HERE / 'NativePolicyRngLauncher.java',
-               *[repo / n for n in native.REFERENCE_SOURCES], repo / writer_name,
+               *[repo / n for n in native.REFERENCE_SOURCES], repo / component_name,
                *[HERE.parent / n for n in ('export.py', 'input_context.py', 'coverage_audit.py')]]
-    metadata = dict(scope='ORDINARY_NATIVE_WRITER_COMPATIBILITY', reference=reference,
+    metadata = dict(scope='ORDINARY_NATIVE_WRITER_COMPATIBILITY' if args.component == 'writer' else 'ORDINARY_NATIVE_FREEZE_COMPATIBILITY', reference=reference,
                     revision=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip(),
-                    dirty=bool(subprocess.check_output(['git', 'status', '--porcelain'], cwd=repo)),
+                    dirty=bool(subprocess.check_output(['git', 'status', '--porcelain'], cwd=repo)), component=args.component,
                     sources={str(p.relative_to(repo)): native.sha(p) for p in sources}, writers={}, commands={})
     # Bind the same producer classes used for the optional-policy checkpoint. The
-    # effective writer is compiled explicitly below, so exclude its installed class.
+    # effective component is compiled explicitly below; exclude its installed class.
     prior = json.loads((repo / 'docs/Development/assessments/COV-008-optional-hash/native-metadata.json').read_text())
     metadata['productionClassSha256'] = {
         n: native.sha(repo / n) for n in prior['productionClassSha256']
-        if not n.endswith('/SimulationTraceWriter.class')}
+        if not n.endswith('/' + Path(class_name).name)}
     metadata['javaVersion'] = subprocess.check_output([str(args.java_home / 'bin/java'), '-version'], stderr=subprocess.STDOUT, text=True)
     for label in ('before', 'after'):
         directory = out / label
         directory.mkdir()
-        source = directory / 'SimulationTraceWriter.java'
-        source.write_bytes(subprocess.check_output(['git', 'show', reference + ':' + writer_name], cwd=repo)
-                           if label == 'before' else (repo / writer_name).read_bytes())
+        source = directory / Path(component_name).name
+        source.write_bytes(subprocess.check_output(['git', 'show', reference + ':' + component_name], cwd=repo)
+                           if label == 'before' else (repo / component_name).read_bytes())
         classes = directory / 'classes'
         classes.mkdir()
         subprocess.run([str(args.java_home / 'bin/javac'), '--release', '17', '-cp', cp, '-d', str(classes), str(source)], check=True)
         metadata['writers'][label] = dict(sourceSha256=native.sha(source),
-                                         classSha256=native.sha(classes / 'forge/view/SimulationTraceWriter.class'))
+                                         classSha256=native.sha(classes / class_name),
+                                         classes={str(f.relative_to(classes)): native.sha(f) for f in classes.rglob('*.class')})
     subprocess.run([str(args.java_home / 'bin/javac'), '--release', '17', '-cp', cp,
                     '-d', str(out / 'wrapper'), str(HERE / 'NativePolicyRngLauncher.java')], check=True)
     templates = json.loads((repo / 'docs/Development/assessments/COV-008-native-admission/primary-metadata.json').read_text())['commands']
@@ -80,7 +85,7 @@ def main():
                 command += ['-input-policy', 'hash4', '-observation-seed', '7']
             metadata['commands'][key] = command
             (out / 'metadata.json').write_text(json.dumps(metadata, indent=2) + '\n')
-            print('Running native writer', key, flush=True)
+            print('Running native', args.component, key, flush=True)
             with (out / 'games' / (key + '.log')).open('w') as log:
                 subprocess.run(command, cwd=repo / 'forge-gui-desktop', stdout=log, stderr=subprocess.STDOUT, timeout=360, check=True)
             value = native.validate(out, key, command, reader, policy, False)
@@ -95,15 +100,16 @@ def main():
         if case != 'timeout':
             before, after = (results[case + '-' + label] for label in ('before', 'after'))
             for field in ('sequenceWithInputsSha256', 'eventIndicesSha256'):
-                native.require(before[field] == after[field], 'writer changed native output: ' + case + ' ' + field)
+                native.require(before[field] == after[field], 'component changed native output: ' + case + ' ' + field)
             for field in ('rngCalls', 'rngStateSha256'):
-                native.require(before['rng'][field] == after['rng'][field], 'writer changed engine RNG: ' + case)
+                native.require(before['rng'][field] == after['rng'][field], 'component changed engine RNG: ' + case)
     for group in ('sources', 'productionClassSha256'):
         native.require(all(native.sha(repo / n) == h for n, h in metadata[group].items()), 'native source/class changed')
     for label, receipt in metadata['writers'].items():
-        native.require(native.sha(out / label / 'SimulationTraceWriter.java') == receipt['sourceSha256']
-                       and native.sha(out / label / 'classes/forge/view/SimulationTraceWriter.class') == receipt['classSha256'], 'effective writer changed')
-    print('Validated six native writer runs; two normal full-sequence/RNG pairs, two censored timeouts', flush=True)
+        native.require(native.sha(out / label / Path(component_name).name) == receipt['sourceSha256']
+                       and native.sha(out / label / 'classes' / class_name) == receipt['classSha256']
+                       and all(native.sha(out / label / 'classes' / n) == h for n, h in receipt['classes'].items()), 'effective writer changed')
+    print('Validated six native', args.component, 'runs; two normal full-sequence/RNG pairs, two censored timeouts', flush=True)
 
 
 if __name__ == '__main__':

@@ -148,7 +148,8 @@ def main():
             pipeline_meta = json.loads((directory / 'metadata.json').read_text())
             require(pipeline_meta['smoke'] is False, 'smoke cannot be a cost cohort')
             require(all(pipeline_meta['effectiveWriter'][k] == meta['writers'][label][k] for k in ('sourceSha256', 'classSha256')), 'effective replay/pipeline writer differs')
-            common = (pipeline_meta['sources'], pipeline_meta['productionClassSha256'], pipeline_meta['javaVersion'])
+            common = (pipeline_meta['sources'], pipeline_meta['productionClassSha256'],
+                      pipeline_meta.get('effectiveEvent'), pipeline_meta['javaVersion'])
             if frozen is not None:
                 require(frozen == common, 'producer/probe/JDK changed across pairs')
             frozen = common

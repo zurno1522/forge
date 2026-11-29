@@ -1,0 +1,59 @@
+{
+  "scope": "OPT002_TRUSTED_DETACHED_CONTAINER_REUSE",
+  "trainingReady": false,
+  "reference": "bb925f6c332",
+  "java": {
+    "focusedPassed": 63,
+    "integrationPassed": 244,
+    "failures": 0,
+    "skipped": 0
+  },
+  "python": {
+    "detachedCostValidator": 6,
+    "writerCostValidator": 6,
+    "pipelineValidator": 9,
+    "nativeProjection": 2,
+    "failures": 0
+  },
+  "detached": {
+    "jvms": 4,
+    "retainedWindows": 240,
+    "discardedWindows": 48,
+    "firstRepeatedUnknownNumberStrataSeparate": true,
+    "publishedValueHashesEqual": true
+  },
+  "pipeline": {
+    "jvms": 8,
+    "retainedWindows": 576,
+    "physicalFilesAndSlicesValidated": true,
+    "completeNormalizedRecordsEqual": true,
+    "callbackWorkSourcePolicyReceiptsEqual": true,
+    "ignoredValueFields": [
+      "elapsedNanos"
+    ]
+  },
+  "native": {
+    "runs": 6,
+    "normal": 4,
+    "censoredTimeouts": 2,
+    "fullFilteredReports": 12,
+    "normalCompleteSequenceWithInputsAndIdsPairs": 2,
+    "normalRngPairs": 2,
+    "initialShufflesBeforeGameStarted": true,
+    "effectiveSourceAndNestedClassesMatchDetachedCohort": true
+  },
+  "limits": [
+    "first-copy owning wrappers increase allocation about 8% in known-leaf detached fixtures",
+    "mixed CPU costs: small/fallback cases can be slower; no universal game-speed claim",
+    "arbitrary Number acceptance preserved; affected containing paths never trusted",
+    "exact transient/shared-root retention and host/JVM calibration remain OPT-005",
+    "no schema/permissions/admission/capture-budget changes"
+  ],
+  "logs": {
+    "opt002-java-integration.log": "5f2b8a050111bf7e914080ef147446dda2a5b6d7086507a8a0d6877735f40d21",
+    "opt002-python.log": "6de919c5da87ec82beebd0a1e3a9c74b8e72faefa69a000b7a4b091efc8b9b5f",
+    "opt002-native.log": "172dd247d49cec2e2decfc3abd3b779bdf1df30926becf7813e509c2b52da565",
+    "opt002-comparison.log": "ab814b43487888e1a16585d1c42cf919a9f30c400bfce7875b4c455e215e21fa"
+  },
+  "writerCohortRejectsEffectiveEventDrift": true
+}

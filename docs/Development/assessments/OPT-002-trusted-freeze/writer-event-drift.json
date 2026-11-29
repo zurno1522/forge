@@ -1,0 +1,7 @@
+{
+  "scope": "WRITER_COHORT_REJECTS_CHANGED_EFFECTIVE_EVENT",
+  "rejected": true,
+  "healthyBaseline": "opt004-final",
+  "change": "after variant effectiveEvent only",
+  "expectedError": "producer/probe/JDK changed across pairs"
+}

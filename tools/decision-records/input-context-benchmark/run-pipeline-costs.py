@@ -18,6 +18,7 @@ def main():
     p.add_argument('--order', choices=('control-first', 'profile-first'), default='control-first')
     p.add_argument('--smoke', action='store_true')
     p.add_argument('--writer-reference', help='Compile only the writer from this committed revision; all other producer classes stay current')
+    p.add_argument('--event-reference', help='Compile only AiDecisionEvent from this committed revision; all other producer classes stay current')
     args = p.parse_args()
     if args.iterations < 1 or args.warmup < 1 or args.rounds < (1 if args.smoke else 4): p.error('Positive iterations/warmup and four rounds required, or explicit --smoke')
     here = Path(__file__).resolve().parent; repo = here.parents[2]; out = args.output_dir.resolve(); out.mkdir(parents=True, exist_ok=False)
@@ -35,6 +36,19 @@ def main():
     writer_class = writer_classes / 'forge/view/SimulationTraceWriter.class'
     effective_writer = dict(reference=writer_reference, sourceSha256=sha(writer_source), classSha256=sha(writer_class))
     cp = str(writer_classes) + os.pathsep + cp
+    event_name = 'forge-ai/src/main/java/forge/ai/AiDecisionEvent.java'
+    event_reference = (subprocess.check_output(['git', 'rev-parse', args.event_reference + '^{commit}'], cwd=repo, text=True).strip()
+                       if args.event_reference else None)
+    event_sources = out / 'event-source'; event_sources.mkdir()
+    event_classes = out / 'event-classes'; event_classes.mkdir()
+    event_source = event_sources / 'AiDecisionEvent.java'
+    event_source.write_bytes(subprocess.check_output(['git', 'show', event_reference + ':' + event_name], cwd=repo)
+                             if event_reference else (repo / event_name).read_bytes())
+    subprocess.run([str(args.java_home / 'bin/javac'), '--release', '17', '-cp', cp,
+                    '-d', str(event_classes), str(event_source)], check=True)
+    effective_event = dict(reference=event_reference, sourceSha256=sha(event_source),
+                           classes={str(f.relative_to(event_classes)): sha(f) for f in event_classes.rglob('*.class')})
+    cp = str(event_classes) + os.pathsep + cp
     exports = ['--add-exports=java.base/' + n + '=ALL-UNNAMED' for n in ('jdk.internal.org.objectweb.asm', 'jdk.internal.org.objectweb.asm.commons')]
     sources = [here / (n + '.java') for n in ('InputContextPhaseAgent', 'InputContextPhaseMetrics', 'InputContextWorkloadProbe', 'TraceWriterProbeSink', 'TraceCollectorProbeSink', 'InputContextPipelineProbe')]
     subprocess.run([str(args.java_home / 'bin/javac'), *exports, '-cp', cp, '-d', str(classes), *map(str, sources)], check=True)
@@ -44,6 +58,7 @@ def main():
                     dirty=bool(subprocess.check_output(['git', 'status', '--porcelain'], cwd=repo)), smoke=args.smoke, commands={},
                     scope='SYNTHETIC_OPERATIONS_WITH_REAL_COLLECTOR_UTF8', sources={str(f.relative_to(repo)):sha(f) for f in sources})
     metadata['effectiveWriter'] = effective_writer
+    metadata['effectiveEvent'] = effective_event
     metadata['javaVersion'] = subprocess.check_output([str(args.java_home / 'bin/java'), '-version'], stderr=subprocess.STDOUT, text=True)
     metadata['sources'].update({str(f.relative_to(repo)):sha(f) for f in (Path(__file__).resolve(), here/'summarize-pipeline-costs.py')})
     tracked = [repo / n for n in ('forge-ai/target/classes/forge/ai/AiInputContext.class', 'forge-ai/target/classes/forge/ai/AiInputContext$State.class',
@@ -67,6 +82,8 @@ def main():
     if any(sha(repo / n) != h for n, h in metadata['sources'].items()): raise ValueError('Probe sources changed')
     if sha(writer_class) != effective_writer['classSha256'] or sha(writer_source) != effective_writer['sourceSha256']: raise ValueError('Effective writer changed')
     if not writer_reference and sha(repo / writer_name) != effective_writer['sourceSha256']: raise ValueError('Current writer source changed')
+    if sha(event_source) != effective_event['sourceSha256'] or any(sha(event_classes / n) != h for n, h in effective_event['classes'].items()): raise ValueError('Effective event changed')
+    if not event_reference and sha(repo / event_name) != effective_event['sourceSha256']: raise ValueError('Current event source changed')
     print('Completed synthetic pipeline pair; played games: zero', flush=True)
 
 

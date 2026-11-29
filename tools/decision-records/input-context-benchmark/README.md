@@ -443,3 +443,29 @@ shuffles before GAME_STARTED, and timeout outcome censoring. No phase agent or
 experiment hooks are installed. These games validate compatibility; they are
 not a tracing-overhead or game-throughput benchmark. See the
 [encoder assessment](../../../docs/Development/Simulation-String-Encoder-Assessment.md).
+
+## OPT-002 trusted-container measurements
+
+`run-freeze-reuse.py` accepts `--classpath-file`, `--java-home`, `--output-dir`,
+optional `--reference` (default bb925f6c332) and `--order before-first|after-first`.
+It compiles only the event implementation separately, then measures first versus
+repeated enclosing-event freezes of detached trees with known and unknown numeric
+leaves. These are not games. Repeat both orders without concurrent CPU-heavy work.
+
+`run-pipeline-costs.py --event-reference bb925f6c332` selects the old event with
+all other producer classes and the accepted writer unchanged; omit the option
+for the current event. Effective classes include all private nested classes.
+For `opt002-freeze-{a,b}` and `opt002-pipeline-{before,after}-{a,b}` below one root:
+
+```sh
+python3 tools/decision-records/input-context-benchmark/summarize-freeze-reuse.py \
+  /path/to/common-parent --output /path/to/freeze-comparison.json
+```
+
+The validator keeps first/repeated/unknown-number costs separate and reuses the
+physical pipeline/normalized-record checks. Restore archived JSONL first.
+`run-writer-native.py --component event` compares that component alone in the
+same six normal/timeout native games (default reference bb925f6c332); the default
+`--component writer` retains the writer-only comparison. No experiment admission
+hooks or phase agent are installed by this compatibility runner. See the
+[trusted-freeze assessment](../../../docs/Development/Simulation-Trusted-Freeze-Assessment.md).
