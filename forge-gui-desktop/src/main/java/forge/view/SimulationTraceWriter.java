@@ -17,6 +17,7 @@ import java.util.Map;
  * immediately and not retained in memory.</p>
  */
 final class SimulationTraceWriter implements AutoCloseable {
+    private static final String HEX = "0123456789abcdef";
     private final BufferedWriter writer;
     private boolean closed;
 
@@ -93,8 +94,11 @@ final class SimulationTraceWriter implements AutoCloseable {
 
     private static void appendString(final Appendable out, final String value) throws IOException {
         out.append('"');
+        int start = 0;
         for (int i = 0; i < value.length(); i++) {
             final char c = value.charAt(i);
+            if (c >= 0x20 && c != '"' && c != '\\') { continue; }
+            if (start < i) { appendSpan(out, value, start, i); }
             switch (c) {
                 case '"' -> out.append("\\\"");
                 case '\\' -> out.append("\\\\");
@@ -104,14 +108,25 @@ final class SimulationTraceWriter implements AutoCloseable {
                 case '\r' -> out.append("\\r");
                 case '\t' -> out.append("\\t");
                 default -> {
-                    if (c < 0x20) {
-                        out.append(String.format("\\u%04x", (int)c));
-                    } else {
-                        out.append(c);
-                    }
+                    out.append("\\u00");
+                    out.append(HEX.charAt(c >>> 4));
+                    out.append(HEX.charAt(c & 0xf));
                 }
             }
+            start = i + 1;
         }
+        if (start < value.length()) { appendSpan(out, value, start, value.length()); }
         out.append('"');
+    }
+
+    private static void appendSpan(final Appendable out, final String value,
+                                   final int start, final int end) throws IOException {
+        // BufferedWriter.append(CharSequence, start, end) creates a substring.
+        // Write the original span directly on the production UTF-8 path.
+        if (out instanceof BufferedWriter buffered) {
+            buffered.write(value, start, end - start);
+        } else {
+            out.append(value, start, end);
+        }
     }
 }

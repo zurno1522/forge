@@ -33,3 +33,12 @@ the writer even after failure. Healthy JSON/UTF-8 behavior is unchanged. See the
 [fail-before/pass-after receipt](assessments/OPT-004-writer-close/checks.json).
 This is a branch trace-writer defect, not an upstream rules/card bug or an encoder
 speedup; the bulk-emission work remains a separate increment.
+
+## Delivered string-emission increment
+
+The [implementation assessment](Simulation-String-Encoder-Assessment.md) records
+exact-byte replay, source-pinned pipeline costs, six native compatibility runs,
+72 focused integration cases and 17 Python checks. Bulk spans write directly
+from the original String, avoiding range-append substrings. Whole-pipeline/JVM
+variability and replay allocation limits remain explicit. OPT-002's representation
+design is selected next; OPT-003 runtime work is deferred by the measured ranking.

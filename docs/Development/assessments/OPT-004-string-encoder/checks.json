@@ -1,0 +1,60 @@
+{
+  "scope": "OPT004_STRING_EMISSION_COMPATIBILITY_AND_COSTS",
+  "trainingReady": false,
+  "reference": "3339808b793",
+  "java": {
+    "focusedWriterReference": 43,
+    "focusedWriterOptimized": 43,
+    "focusedIntegrationPassed": 72,
+    "failures": 0,
+    "skipped": 0
+  },
+  "python": {
+    "writerReplayValidator": 6,
+    "pipelineValidator": 9,
+    "nativeSequenceProjection": 2,
+    "failures": 0
+  },
+  "replay": {
+    "jvms": 4,
+    "measuredRounds": 96,
+    "discardedRounds": 16,
+    "exactBytesEveryRound": true,
+    "numericRepresentation": "GSON_LEXICAL_NUMBER"
+  },
+  "pipeline": {
+    "jvms": 8,
+    "measuredWindows": 576,
+    "physicalFilesValidated": true,
+    "normalizedFullRecordsEqual": true,
+    "ignoredValueFields": [
+      "elapsedNanos"
+    ],
+    "objectKeyOrderComparison": "semantic between independent JVMs; exact supplied-object order separately checked by replay",
+    "callbackWorkSourcePolicyReceiptsEqual": true,
+    "finalRevalidationLogSha256": "15dfabf7937e7232f5a8dbe31d94c54b4a328f4bb117fd1bf0811ae0121092cb"
+  },
+  "native": {
+    "runs": 6,
+    "normal": 4,
+    "censoredTimeouts": 2,
+    "fullFilteredReports": 12,
+    "normalCompleteSequenceWithInputsPairs": 2,
+    "normalRngPairs": 2,
+    "initialShufflesBeforeGameStarted": true,
+    "sourceAndEffectiveClassFrozen": true
+  },
+  "limits": [
+    "whole-pipeline timings vary by JVM/order; no universal game-speed claim",
+    "replay allocation depends on JVM compilation; not a general ordinary-message allocation improvement",
+    "inclusive phase costs overlap",
+    "no exact transient heap or cross-host calibration",
+    "no schema/admission/permission/budget changes"
+  ],
+  "logs": {
+    "opt004-java-integration.log": "b4a65ef61cfd027ee88c3c94dca74270230422818df63496a383a183a458c6a7",
+    "opt004-python.log": "5b0afbbcc7f0125182e52260c8d95fd230a64466c0a9bc2bf3c7e21e749bb2d3",
+    "opt004-native.log": "c199efce25cb9b1b829fd0e4165f6be21f3385aac7c605322a78f4e19631648a",
+    "opt004-final-validation.log": "15dfabf7937e7232f5a8dbe31d94c54b4a328f4bb117fd1bf0811ae0121092cb"
+  }
+}

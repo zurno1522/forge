@@ -1,0 +1,862 @@
+{
+  "scope": "PAIRED_WRITER_REPLAY_AND_SYNTHETIC_PIPELINE",
+  "trainingReady": false,
+  "replay": [
+    {
+      "case": "DAMAGE",
+      "costsPerRecord": {
+        "before": {
+          "cpuNanos": {
+            "median": 24345.616760828627,
+            "minimum": 23471.896421845573,
+            "maximum": 35940.25800376648
+          },
+          "allocatedBytes": {
+            "median": 105.41619585687383,
+            "minimum": 105.41619585687383,
+            "maximum": 105.41619585687383
+          }
+        },
+        "after": {
+          "cpuNanos": {
+            "median": 13344.0461393597,
+            "minimum": 10757.24858757062,
+            "maximum": 23205.13559322034
+          },
+          "allocatedBytes": {
+            "median": 325.25800376647834,
+            "minimum": 105.41619585687383,
+            "maximum": 468.0828625235405
+          }
+        }
+      }
+    },
+    {
+      "case": "COMMANDER",
+      "costsPerRecord": {
+        "before": {
+          "cpuNanos": {
+            "median": 40617.38416988417,
+            "minimum": 38444.15057915058,
+            "maximum": 46903.83655083655
+          },
+          "allocatedBytes": {
+            "median": 123.64478764478764,
+            "minimum": 123.64478764478764,
+            "maximum": 123.64478764478764
+          }
+        },
+        "after": {
+          "cpuNanos": {
+            "median": 19197.2972972973,
+            "minimum": 18219.92792792793,
+            "maximum": 22573.851994851993
+          },
+          "allocatedBytes": {
+            "median": 326.2702702702703,
+            "minimum": 123.64478764478764,
+            "maximum": 528.8957528957529
+          }
+        }
+      }
+    },
+    {
+      "case": "HASH4",
+      "costsPerRecord": {
+        "before": {
+          "cpuNanos": {
+            "median": 37957.28617571059,
+            "minimum": 36226.10206718346,
+            "maximum": 51913.50645994832
+          },
+          "allocatedBytes": {
+            "median": 120.9405684754522,
+            "minimum": 120.9405684754522,
+            "maximum": 120.9405684754522
+          }
+        },
+        "after": {
+          "cpuNanos": {
+            "median": 18443.603359173125,
+            "minimum": 16785.62015503876,
+            "maximum": 21580.664082687337
+          },
+          "allocatedBytes": {
+            "median": 318.609819121447,
+            "minimum": 120.9405684754522,
+            "maximum": 516.1033591731266
+          }
+        }
+      }
+    },
+    {
+      "case": "STRING_EDGE",
+      "costsPerRecord": {
+        "before": {
+          "cpuNanos": {
+            "median": 1054331.8333333335,
+            "minimum": 939016.0,
+            "maximum": 1651612.3333333333
+          },
+          "allocatedBytes": {
+            "median": 20768.0,
+            "minimum": 20768.0,
+            "maximum": 20768.0
+          }
+        },
+        "after": {
+          "cpuNanos": {
+            "median": 231943.1666666667,
+            "minimum": 186910.33333333334,
+            "maximum": 434404.6666666667
+          },
+          "allocatedBytes": {
+            "median": 3072.0,
+            "minimum": 3056.0,
+            "maximum": 3088.0
+          }
+        }
+      }
+    }
+  ],
+  "pipeline": [
+    {
+      "fixture": "CAPPED",
+      "mode": "CAPTURE_FAILURE",
+      "status": "EXPECTED_FAILURE",
+      "costsPerOperation": {
+        "before": {
+          "cpuNanos": {
+            "median": 526681.875,
+            "minimum": 283028.5,
+            "maximum": 736040.75
+          },
+          "allocatedBytes": {
+            "median": 383708.0,
+            "minimum": 378816.0,
+            "maximum": 389704.0
+          },
+          "measuredFileBytes": {
+            "median": 1838.875,
+            "minimum": 1838.875,
+            "maximum": 1840.875
+          }
+        },
+        "after": {
+          "cpuNanos": {
+            "median": 372278.0,
+            "minimum": 262825.125,
+            "maximum": 490546.25
+          },
+          "allocatedBytes": {
+            "median": 379388.0,
+            "minimum": 375800.0,
+            "maximum": 382912.0
+          },
+          "measuredFileBytes": {
+            "median": 1838.875,
+            "minimum": 1838.875,
+            "maximum": 1840.875
+          }
+        }
+      }
+    },
+    {
+      "fixture": "CAPPED",
+      "mode": "DAMAGE",
+      "status": "HEALTHY",
+      "costsPerOperation": {
+        "before": {
+          "cpuNanos": {
+            "median": 2416659.3125,
+            "minimum": 1806758.375,
+            "maximum": 4631667.25
+          },
+          "allocatedBytes": {
+            "median": 1018446.0,
+            "minimum": 1012438.0,
+            "maximum": 1025558.0
+          },
+          "measuredFileBytes": {
+            "median": 49338.3125,
+            "minimum": 49338.25,
+            "maximum": 49340.25
+          }
+        },
+        "after": {
+          "cpuNanos": {
+            "median": 1603919.9375,
+            "minimum": 1225613.0,
+            "maximum": 1908165.5
+          },
+          "allocatedBytes": {
+            "median": 1015734.0,
+            "minimum": 1009350.0,
+            "maximum": 1019798.0
+          },
+          "measuredFileBytes": {
+            "median": 49338.25,
+            "minimum": 49338.25,
+            "maximum": 49340.25
+          }
+        }
+      }
+    },
+    {
+      "fixture": "CAPPED",
+      "mode": "EXHAUSTED",
+      "status": "EXHAUSTED",
+      "costsPerOperation": {
+        "before": {
+          "cpuNanos": {
+            "median": 91297.0625,
+            "minimum": 57150.75,
+            "maximum": 110017.125
+          },
+          "allocatedBytes": {
+            "median": 21948.0,
+            "minimum": 21912.0,
+            "maximum": 21984.0
+          },
+          "measuredFileBytes": {
+            "median": 1747.0,
+            "minimum": 1746.875,
+            "maximum": 1749.125
+          }
+        },
+        "after": {
+          "cpuNanos": {
+            "median": 60063.8125,
+            "minimum": 37070.375,
+            "maximum": 82006.0
+          },
+          "allocatedBytes": {
+            "median": 21948.0,
+            "minimum": 21912.0,
+            "maximum": 21984.0
+          },
+          "measuredFileBytes": {
+            "median": 1746.875,
+            "minimum": 1746.875,
+            "maximum": 1749.0
+          }
+        }
+      }
+    },
+    {
+      "fixture": "CAPPED",
+      "mode": "MAX_X",
+      "status": "HEALTHY",
+      "costsPerOperation": {
+        "before": {
+          "cpuNanos": {
+            "median": 2267872.5625,
+            "minimum": 1754751.5,
+            "maximum": 2823062.875
+          },
+          "allocatedBytes": {
+            "median": 1018478.0,
+            "minimum": 1011990.0,
+            "maximum": 1025110.0
+          },
+          "measuredFileBytes": {
+            "median": 49280.3125,
+            "minimum": 49279.25,
+            "maximum": 49281.25
+          }
+        },
+        "after": {
+          "cpuNanos": {
+            "median": 1759107.625,
+            "minimum": 1269720.75,
+            "maximum": 3137721.125
+          },
+          "allocatedBytes": {
+            "median": 1015382.0,
+            "minimum": 1008902.0,
+            "maximum": 1019350.0
+          },
+          "measuredFileBytes": {
+            "median": 49280.25,
+            "minimum": 49279.25,
+            "maximum": 49281.25
+          }
+        }
+      }
+    },
+    {
+      "fixture": "CAPPED",
+      "mode": "NUMBER",
+      "status": "HEALTHY",
+      "costsPerOperation": {
+        "before": {
+          "cpuNanos": {
+            "median": 2330950.375,
+            "minimum": 1685178.0,
+            "maximum": 3085399.75
+          },
+          "allocatedBytes": {
+            "median": 1015775.0,
+            "minimum": 1009287.0,
+            "maximum": 1022407.0
+          },
+          "measuredFileBytes": {
+            "median": 49103.25,
+            "minimum": 49103.25,
+            "maximum": 49105.25
+          }
+        },
+        "after": {
+          "cpuNanos": {
+            "median": 1531093.9375,
+            "minimum": 1256892.0,
+            "maximum": 1931342.25
+          },
+          "allocatedBytes": {
+            "median": 1012679.0,
+            "minimum": 1006199.0,
+            "maximum": 1016647.0
+          },
+          "measuredFileBytes": {
+            "median": 49103.25,
+            "minimum": 49103.25,
+            "maximum": 49105.25
+          }
+        }
+      }
+    },
+    {
+      "fixture": "CAPPED",
+      "mode": "WRITER_FAILURE",
+      "status": "EXPECTED_FAILURE",
+      "costsPerOperation": {
+        "before": {
+          "cpuNanos": {
+            "median": 802318.625,
+            "minimum": 548695.125,
+            "maximum": 1217350.5
+          },
+          "allocatedBytes": {
+            "median": 903000.0,
+            "minimum": 896920.0,
+            "maximum": 910184.0
+          },
+          "measuredFileBytes": {
+            "median": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        },
+        "after": {
+          "cpuNanos": {
+            "median": 809936.5625,
+            "minimum": 546894.25,
+            "maximum": 925241.5
+          },
+          "allocatedBytes": {
+            "median": 899832.0,
+            "minimum": 893976.0,
+            "maximum": 903320.0
+          },
+          "measuredFileBytes": {
+            "median": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        }
+      }
+    },
+    {
+      "fixture": "MULTIPLAYER",
+      "mode": "CAPTURE_FAILURE",
+      "status": "EXPECTED_FAILURE",
+      "costsPerOperation": {
+        "before": {
+          "cpuNanos": {
+            "median": 327593.8125,
+            "minimum": 199380.5,
+            "maximum": 648994.0
+          },
+          "allocatedBytes": {
+            "median": 266964.0,
+            "minimum": 263864.0,
+            "maximum": 272368.0
+          },
+          "measuredFileBytes": {
+            "median": 1837.875,
+            "minimum": 1837.875,
+            "maximum": 1837.875
+          }
+        },
+        "after": {
+          "cpuNanos": {
+            "median": 316472.4375,
+            "minimum": 193993.5,
+            "maximum": 438153.875
+          },
+          "allocatedBytes": {
+            "median": 264372.0,
+            "minimum": 262064.0,
+            "maximum": 272440.0
+          },
+          "measuredFileBytes": {
+            "median": 1837.875,
+            "minimum": 1837.875,
+            "maximum": 1837.875
+          }
+        }
+      }
+    },
+    {
+      "fixture": "MULTIPLAYER",
+      "mode": "DAMAGE",
+      "status": "HEALTHY",
+      "costsPerOperation": {
+        "before": {
+          "cpuNanos": {
+            "median": 1882768.5,
+            "minimum": 1479667.875,
+            "maximum": 2812442.625
+          },
+          "allocatedBytes": {
+            "median": 744304.0,
+            "minimum": 741240.0,
+            "maximum": 753704.0
+          },
+          "measuredFileBytes": {
+            "median": 37077.25,
+            "minimum": 37077.25,
+            "maximum": 37086.25
+          }
+        },
+        "after": {
+          "cpuNanos": {
+            "median": 1414340.5,
+            "minimum": 1049222.875,
+            "maximum": 1846367.625
+          },
+          "allocatedBytes": {
+            "median": 744056.0,
+            "minimum": 739368.0,
+            "maximum": 749816.0
+          },
+          "measuredFileBytes": {
+            "median": 37077.25,
+            "minimum": 37076.875,
+            "maximum": 37086.25
+          }
+        }
+      }
+    },
+    {
+      "fixture": "MULTIPLAYER",
+      "mode": "EXHAUSTED",
+      "status": "EXHAUSTED",
+      "costsPerOperation": {
+        "before": {
+          "cpuNanos": {
+            "median": 108456.1875,
+            "minimum": 66475.25,
+            "maximum": 137525.375
+          },
+          "allocatedBytes": {
+            "median": 21948.0,
+            "minimum": 21912.0,
+            "maximum": 21984.0
+          },
+          "measuredFileBytes": {
+            "median": 1746.0,
+            "minimum": 1745.875,
+            "maximum": 1746.25
+          }
+        },
+        "after": {
+          "cpuNanos": {
+            "median": 83558.6875,
+            "minimum": 43111.625,
+            "maximum": 98159.75
+          },
+          "allocatedBytes": {
+            "median": 21948.0,
+            "minimum": 21912.0,
+            "maximum": 21984.0
+          },
+          "measuredFileBytes": {
+            "median": 1745.9375,
+            "minimum": 1745.875,
+            "maximum": 1746.0
+          }
+        }
+      }
+    },
+    {
+      "fixture": "MULTIPLAYER",
+      "mode": "MAX_X",
+      "status": "HEALTHY",
+      "costsPerOperation": {
+        "before": {
+          "cpuNanos": {
+            "median": 2049806.0625,
+            "minimum": 1405616.75,
+            "maximum": 2860220.625
+          },
+          "allocatedBytes": {
+            "median": 743856.0,
+            "minimum": 740792.0,
+            "maximum": 753256.0
+          },
+          "measuredFileBytes": {
+            "median": 37018.25,
+            "minimum": 37018.25,
+            "maximum": 37027.25
+          }
+        },
+        "after": {
+          "cpuNanos": {
+            "median": 1401305.4375,
+            "minimum": 1034863.75,
+            "maximum": 1908382.5
+          },
+          "allocatedBytes": {
+            "median": 743608.0,
+            "minimum": 738920.0,
+            "maximum": 749368.0
+          },
+          "measuredFileBytes": {
+            "median": 37018.25,
+            "minimum": 37018.0,
+            "maximum": 37027.25
+          }
+        }
+      }
+    },
+    {
+      "fixture": "MULTIPLAYER",
+      "mode": "NUMBER",
+      "status": "HEALTHY",
+      "costsPerOperation": {
+        "before": {
+          "cpuNanos": {
+            "median": 1940201.375,
+            "minimum": 1415688.375,
+            "maximum": 2714099.875
+          },
+          "allocatedBytes": {
+            "median": 741191.0,
+            "minimum": 738089.0,
+            "maximum": 750553.0
+          },
+          "measuredFileBytes": {
+            "median": 36842.25,
+            "minimum": 36842.25,
+            "maximum": 36851.25
+          }
+        },
+        "after": {
+          "cpuNanos": {
+            "median": 1481574.5,
+            "minimum": 994910.0,
+            "maximum": 1615804.625
+          },
+          "allocatedBytes": {
+            "median": 740905.0,
+            "minimum": 736217.0,
+            "maximum": 758185.0
+          },
+          "measuredFileBytes": {
+            "median": 36842.25,
+            "minimum": 36841.5,
+            "maximum": 36851.25
+          }
+        }
+      }
+    },
+    {
+      "fixture": "MULTIPLAYER",
+      "mode": "WRITER_FAILURE",
+      "status": "EXPECTED_FAILURE",
+      "costsPerOperation": {
+        "before": {
+          "cpuNanos": {
+            "median": 606546.0625,
+            "minimum": 434188.625,
+            "maximum": 1002967.375
+          },
+          "allocatedBytes": {
+            "median": 659278.0,
+            "minimum": 656142.0,
+            "maximum": 662414.0
+          },
+          "measuredFileBytes": {
+            "median": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        },
+        "after": {
+          "cpuNanos": {
+            "median": 533486.5,
+            "minimum": 449409.25,
+            "maximum": 1218331.0
+          },
+          "allocatedBytes": {
+            "median": 656686.0,
+            "minimum": 654414.0,
+            "maximum": 658958.0
+          },
+          "measuredFileBytes": {
+            "median": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        }
+      }
+    },
+    {
+      "fixture": "SMALL",
+      "mode": "CAPTURE_FAILURE",
+      "status": "EXPECTED_FAILURE",
+      "costsPerOperation": {
+        "before": {
+          "cpuNanos": {
+            "median": 273345.5,
+            "minimum": 235327.75,
+            "maximum": 415607.625
+          },
+          "allocatedBytes": {
+            "median": 76984.0,
+            "minimum": 76864.0,
+            "maximum": 79166.0
+          },
+          "measuredFileBytes": {
+            "median": 1836.875,
+            "minimum": 1836.875,
+            "maximum": 1837.0
+          }
+        },
+        "after": {
+          "cpuNanos": {
+            "median": 224721.5,
+            "minimum": 122802.625,
+            "maximum": 300989.0
+          },
+          "allocatedBytes": {
+            "median": 76912.0,
+            "minimum": 76912.0,
+            "maximum": 78640.0
+          },
+          "measuredFileBytes": {
+            "median": 1836.875,
+            "minimum": 1836.125,
+            "maximum": 1837.125
+          }
+        }
+      }
+    },
+    {
+      "fixture": "SMALL",
+      "mode": "DAMAGE",
+      "status": "HEALTHY",
+      "costsPerOperation": {
+        "before": {
+          "cpuNanos": {
+            "median": 613507.625,
+            "minimum": 312859.75,
+            "maximum": 1974339.375
+          },
+          "allocatedBytes": {
+            "median": 152407.0,
+            "minimum": 152027.0,
+            "maximum": 153755.0
+          },
+          "measuredFileBytes": {
+            "median": 6976.25,
+            "minimum": 6975.25,
+            "maximum": 6977.125
+          }
+        },
+        "after": {
+          "cpuNanos": {
+            "median": 582338.75,
+            "minimum": 312607.0,
+            "maximum": 1240640.125
+          },
+          "allocatedBytes": {
+            "median": 152147.0,
+            "minimum": 151883.0,
+            "maximum": 153911.0
+          },
+          "measuredFileBytes": {
+            "median": 6976.25,
+            "minimum": 6975.25,
+            "maximum": 6977.125
+          }
+        }
+      }
+    },
+    {
+      "fixture": "SMALL",
+      "mode": "EXHAUSTED",
+      "status": "EXHAUSTED",
+      "costsPerOperation": {
+        "before": {
+          "cpuNanos": {
+            "median": 137680.6875,
+            "minimum": 88499.75,
+            "maximum": 187102.5
+          },
+          "allocatedBytes": {
+            "median": 21984.0,
+            "minimum": 21960.0,
+            "maximum": 22048.0
+          },
+          "measuredFileBytes": {
+            "median": 1746.1875,
+            "minimum": 1745.875,
+            "maximum": 1746.375
+          }
+        },
+        "after": {
+          "cpuNanos": {
+            "median": 132017.4375,
+            "minimum": 72757.75,
+            "maximum": 205690.875
+          },
+          "allocatedBytes": {
+            "median": 22008.0,
+            "minimum": 22008.0,
+            "maximum": 22048.0
+          },
+          "measuredFileBytes": {
+            "median": 1746.125,
+            "minimum": 1745.875,
+            "maximum": 1746.625
+          }
+        }
+      }
+    },
+    {
+      "fixture": "SMALL",
+      "mode": "MAX_X",
+      "status": "HEALTHY",
+      "costsPerOperation": {
+        "before": {
+          "cpuNanos": {
+            "median": 643231.0625,
+            "minimum": 373033.5,
+            "maximum": 894698.75
+          },
+          "allocatedBytes": {
+            "median": 151891.0,
+            "minimum": 151579.0,
+            "maximum": 153307.0
+          },
+          "measuredFileBytes": {
+            "median": 6917.25,
+            "minimum": 6914.25,
+            "maximum": 6917.25
+          }
+        },
+        "after": {
+          "cpuNanos": {
+            "median": 618864.0,
+            "minimum": 300153.0,
+            "maximum": 940077.75
+          },
+          "allocatedBytes": {
+            "median": 151699.0,
+            "minimum": 151699.0,
+            "maximum": 153427.0
+          },
+          "measuredFileBytes": {
+            "median": 6917.25,
+            "minimum": 6914.25,
+            "maximum": 6917.375
+          }
+        }
+      }
+    },
+    {
+      "fixture": "SMALL",
+      "mode": "NUMBER",
+      "status": "HEALTHY",
+      "costsPerOperation": {
+        "before": {
+          "cpuNanos": {
+            "median": 557701.875,
+            "minimum": 336940.875,
+            "maximum": 953697.125
+          },
+          "allocatedBytes": {
+            "median": 149195.0,
+            "minimum": 148883.0,
+            "maximum": 150611.0
+          },
+          "measuredFileBytes": {
+            "median": 6741.25,
+            "minimum": 6738.25,
+            "maximum": 6741.25
+          }
+        },
+        "after": {
+          "cpuNanos": {
+            "median": 502220.75,
+            "minimum": 253923.75,
+            "maximum": 560948.25
+          },
+          "allocatedBytes": {
+            "median": 149003.0,
+            "minimum": 149003.0,
+            "maximum": 149003.0
+          },
+          "measuredFileBytes": {
+            "median": 6741.25,
+            "minimum": 6738.25,
+            "maximum": 6741.25
+          }
+        }
+      }
+    },
+    {
+      "fixture": "SMALL",
+      "mode": "WRITER_FAILURE",
+      "status": "EXPECTED_FAILURE",
+      "costsPerOperation": {
+        "before": {
+          "cpuNanos": {
+            "median": 223259.5,
+            "minimum": 201772.0,
+            "maximum": 282201.875
+          },
+          "allocatedBytes": {
+            "median": 131907.0,
+            "minimum": 131811.0,
+            "maximum": 132643.0
+          },
+          "measuredFileBytes": {
+            "median": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        },
+        "after": {
+          "cpuNanos": {
+            "median": 183547.0625,
+            "minimum": 120221.25,
+            "maximum": 321249.875
+          },
+          "allocatedBytes": {
+            "median": 131811.0,
+            "minimum": 131811.0,
+            "maximum": 133539.0
+          },
+          "measuredFileBytes": {
+            "median": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "forge-gui-desktop/src/main/java/forge/view/SimulationTraceWriter.java": "82d3c2d516b9ed12d7cf74c45621cb96fba6e65185c3172b8aeca032d08e85d7",
+  "forge-gui-desktop/src/test/java/forge/view/SimulationTraceWriterTest.java": "d58c1063cbb68ce510d62e16f69bd5101efefdd56802419244a4b74657ef9a24",
+  "tools/decision-records/test_writer_costs.py": "314067f7ad1b6f55714cc5a6d1e58a153a4abddf6b9f47fcded71f1dfdb21e00",
+  "tools/decision-records/input-context-benchmark/run-writer-native.py": "58e8063a2855b3cef2d1c8108314ff019f1c9f3d744bf2863ae1101ceed5d59f",
+  "tools/decision-records/input-context-benchmark/summarize-writer-costs.py": "c59282be73acc22c008c70972c585f675ca2a5e8b8c4b641bc73203a5b192511",
+  "tools/decision-records/input-context-benchmark/run-writer-replay.py": "ced4ebe7b5bc7681d0b12586a25602b98178026a7090d0e62e8c15db2f483ad4",
+  "tools/decision-records/input-context-benchmark/TraceWriterReplayProbe.java": "57ef4ac98f26518bf9b85ff08d5d8322eb664a5b69dfe246da3fcbe844d54aa3",
+  "tools/decision-records/input-context-benchmark/run-pipeline-costs.py": "d78b12c0a592071c4a063f72024c0f4c92fb4e69ad23a7f3939a41b7b9343ec8",
+  "tools/decision-records/input-context-benchmark/fixtures/writer-replay-case.json.gz": "595a94288133afc1bc0737b6a5e42b08354bf7caec0bc70a3b216b1284b065bb"
+}

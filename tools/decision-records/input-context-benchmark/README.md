@@ -365,9 +365,10 @@ python3 tools/decision-records/input-context-benchmark/hash-four-candidate/summa
 `--java-home` and `--output-dir` to measure constructor allocations and object
 graphs against those exact candidate classes with a size-only agent. Its graph
 counts include shared objects and exclude surrounding controller/Game state.
-Neither runner changes production source/classes or exposes a runtime option.
-Ordinary readers still reject hash metadata; omitted input stays separate from
-healthy cost. See the [candidate assessment](../../../docs/Development/Simulation-Hash-Four-Candidate-Cost-Assessment.md).
+Neither isolated runner changes production source/classes or exposes a runtime
+option. This historical gate preceded ordinary-reader support for hash metadata;
+the separate optional-policy increment below adds that support. Omitted input
+stays separate from healthy cost. See the [candidate assessment](../../../docs/Development/Simulation-Hash-Four-Candidate-Cost-Assessment.md).
 
 `run-hash-prefix-control.py` adds an unchanged source-recompiled prefix control
 to the installed/candidate comparison. It accepts the same required paths plus
@@ -400,3 +401,45 @@ The earlier isolated hash-four overlay is historical and targets prefix-only
 source at 4b36448d61d. Its checked hooks reject the now-integrated producer; use
 a source-pinned checkout to reproduce that cost evidence rather than installing
 a second gate into current production classes.
+
+## OPT-004 writer-only comparisons
+
+`run-writer-replay.py` accepts `--corpus`, `--classpath-file`, `--java-home` and
+`--output-dir`. The corpus directory contains `manifest.json` with case names,
+record/byte counts and SHA-256 hashes, plus one `NAME.jsonl` per case. The committed
+assessment includes the bounded corpus archive. The default reference is the
+close-fixed writer at 3339808b793; only that writer is source-pinned. Run once
+with `--order before-first` and again with `--order after-first`. Exact UTF-8 bytes
+must match the supplied corpus in every round. Gson parsing/lexical numbers are
+development replay machinery, outside timing and absent from production encoding.
+
+`run-pipeline-costs.py --writer-reference 3339808b793` compares that writer against
+the same current producer; omit the option for the current writer. Each run
+compiles and hashes its effective writer explicitly instead of relying on a
+possibly stale installed class. Use opposite control/profile orders and repeat
+before/after orders. Keep all JVMs and subsequent validators sequential; do not
+overlap timing with tests, compilation or export work.
+
+For roots named `opt004-final-replay-{a,b}` and
+`opt004-final-pipeline-{before,after}-{a,b}` beneath a common parent:
+
+```sh
+python3 tools/decision-records/input-context-benchmark/summarize-writer-costs.py \
+  /path/to/common-parent --output /path/to/writer-comparison.json
+```
+
+The verifier checks exact replay bytes, complete pipeline matrices, physical
+files, callback/work/source receipts, and complete normalized records/order.
+Only elapsedNanos and independent JSON object key order may vary in the pipeline.
+Failure/unavailable strata remain separate from healthy costs. Use `--prefix`
+for another naming prefix. Restore losslessly archived JSONL files first.
+
+`run-writer-native.py` accepts the required classpath/JDK/profile/output paths
+used by the other native runners. It compares six sequential games with only
+the writer changed: normal damage-prefix and four-player Commander-hash pairs,
+plus two one-second timeouts. It validates ordinary full/filtered reports,
+complete input/event interleaving and RNG equality for normal pairs, initial
+shuffles before GAME_STARTED, and timeout outcome censoring. No phase agent or
+experiment hooks are installed. These games validate compatibility; they are
+not a tracing-overhead or game-throughput benchmark. See the
+[encoder assessment](../../../docs/Development/Simulation-String-Encoder-Assessment.md).
