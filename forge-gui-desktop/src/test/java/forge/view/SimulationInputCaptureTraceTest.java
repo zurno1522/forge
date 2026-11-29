@@ -17,6 +17,42 @@ import java.nio.file.Path;
 import java.util.List;
 
 public class SimulationInputCaptureTraceTest extends AITest {
+    @Test(groups = {"UnitTest", "fast"})
+    public void truncatedSupplementaryNameKeepsBothTraceOutputsHealthy() throws Exception {
+        final Game game = initAndCreateGame();
+        final var player = game.getPlayers().get(1);
+        final var card = addCardToZone("Memnite", player, ZoneType.Battlefield);
+        card.setName("x".repeat(255) + "🧪z");
+        final var ability = addCardToZone("Lightning Bolt", player, ZoneType.Hand).getFirstSpellAbility();
+        ability.setActivatingPlayer(player);
+        final Path directory = Files.createTempDirectory("forge-input-unicode-");
+        final Path full = directory.resolve("full.jsonl"), filtered = directory.resolve("decisions.jsonl");
+        final var callbacks = new java.util.concurrent.atomic.AtomicInteger();
+        try {
+            try (var run = SimulationTraceRun.open(full.toString(), filtered.toString(), game.getRules(),
+                    game.getMatch().getPlayers(), "GAMES", 1, null, null, null, 11L, "HEURISTIC")) {
+                final var collector = run.beginGame(game, null, null, null);
+                for (var actor : game.getPlayers()) { game.fireEvent(new GameEventShuffle(actor.getView())); }
+                game.fireEvent(new GameEventGameStarted(game.getRules().getGameType(), player.getView(),
+                        game.getPlayers().stream().map(actor -> actor.getView()).toList()));
+                Assert.assertEquals(AiNumberChoiceRecorder.range(player, ability, "CONTROLLER_NUMBER_RANGE", 0, 7,
+                        () -> { callbacks.incrementAndGet(); return 3; }), Integer.valueOf(3));
+                run.finishGame(collector, "TIMEOUT", null); run.finishNormal();
+                collector.checkHealthy();
+            }
+            final var choices = read(filtered).stream().filter(r -> "AI_SUBORDINATE_CHOICE".equals(r.get("type").getAsString())).toList();
+            Assert.assertEquals(callbacks.get(), 1); Assert.assertEquals(choices.size(), 2);
+            Assert.assertEquals(read(full).stream().filter(r -> "AI_SUBORDINATE_CHOICE".equals(r.get("type").getAsString())).toList(), choices);
+            final var context = choices.get(0).getAsJsonObject("choice").getAsJsonObject("inputContext");
+            Assert.assertTrue(context.getAsJsonObject("policy").getAsJsonArray("cards").asList().stream()
+                    .map(element -> element.getAsJsonObject().get("name"))
+                    .anyMatch(name -> !name.isJsonNull() && "x".repeat(255).equals(name.getAsString())));
+            Assert.assertEquals(read(full).get(1).get("type").getAsString(), "SHUFFLE");
+            Assert.assertEquals(read(filtered).get(read(filtered).size() - 1).get("status").getAsString(), "TIMEOUT");
+            Assert.assertNull(game.getEventObservationFailure());
+        } finally { Files.deleteIfExists(full); Files.deleteIfExists(filtered); Files.deleteIfExists(directory); }
+    }
+
     @DataProvider public Object[][] outputModes() { return new Object[][]{{false},{true}}; }
 
     @Test(groups={"UnitTest","fast"}) public void accountingCapDoesNotChangeTheConfiguredPolicyOfLaterPlayers() throws Exception {

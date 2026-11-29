@@ -1,0 +1,33 @@
+{
+  "scope": "INPUT_TEXT_VALID_SURROGATE_PREFIX_REGRESSION",
+  "reference": "725685b5f29",
+  "beforeSourceSha256": "2ae05302c233c8f987ab467dc1c7b58e3798f6315c196b11b413ced443f6640e",
+  "afterSourceSha256": "b58641d2cfaa57bf74fb3a5c839ae490810a38c862d5fb918ea6868a0d0a09dc",
+  "beforeUnit": {
+    "cases": 3,
+    "passed": 2,
+    "failed": 1
+  },
+  "beforeRealStreams": {
+    "cases": 1,
+    "failed": 1,
+    "cause": "java.nio.charset.MalformedInputException"
+  },
+  "afterFocusedJava": {
+    "passed": 75,
+    "failed": 0,
+    "skipped": 0
+  },
+  "classification": "PR-003 branch observation defect, not upstream engine/card defect",
+  "beforeClassHashCaptured": false,
+  "preserves": [
+    "256 UTF-16-unit bound",
+    "TEXT/OUTSIDE_CAPTURED_PREFIX omission",
+    "original engine string",
+    "native callback result/count",
+    "full/filtered choice parity",
+    "initial shuffle ordering",
+    "timeout status"
+  ],
+  "trainingReady": false
+}

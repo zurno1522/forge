@@ -12,6 +12,7 @@ import forge.game.player.RegisteredPlayer;
 import forge.game.zone.ZoneType;
 import forge.deck.Deck;
 import org.testng.Assert;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import java.util.ArrayList;
@@ -20,6 +21,25 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class AiInputContextTest extends AITest {
+    @DataProvider public Object[][] supplementaryTextBoundaries() { return new Object[][]{{254}, {255}, {256}}; }
+
+    @Test(dataProvider = "supplementaryTextBoundaries", groups = {"UnitTest", "fast"})
+    public void publicTextTruncationPreservesUtf8AtSupplementaryBoundaries(int prefixLength) throws Exception {
+        final Game game = game();
+        final Player ai = game.getPlayers().get(1);
+        final Card source = addCardToZone("Memnite", ai, ZoneType.Battlefield);
+        final String original = "x".repeat(prefixLength) + "🧪z";
+        source.setName(original);
+        final Map<String, Object> context = capture(ai);
+        final String projected = (String) card(context, source).get("name");
+        // A valid engine string must not become malformed UTF-16 during projection.
+        java.nio.charset.StandardCharsets.UTF_8.newEncoder().encode(java.nio.CharBuffer.wrap(projected));
+        Assert.assertEquals(projected, prefixLength == 254 ? "x".repeat(254) + "🧪" : "x".repeat(Math.min(prefixLength, 256)));
+        Assert.assertEquals(source.getName(), original);
+        Assert.assertTrue(((List<?>) context.get("omissions")).stream().map(item -> (Map<?, ?>) item)
+                .anyMatch(item -> "TEXT".equals(item.get("component")) && "OUTSIDE_CAPTURED_PREFIX".equals(item.get("reason"))));
+    }
+
     private Game game() {
         final Game game = initAndCreateGame();
         game.setRecordAiDecisions(true);

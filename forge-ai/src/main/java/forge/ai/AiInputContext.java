@@ -213,7 +213,9 @@ final class AiInputContext {
             if (value == null) { return ""; }
             if (value.length() <= MAX_TEXT) { return value; }
             omit("TEXT", "OUTSIDE_CAPTURED_PREFIX");
-            return value.substring(0, MAX_TEXT);
+            int end = MAX_TEXT;
+            if (Character.isHighSurrogate(value.charAt(end - 1)) && Character.isLowSurrogate(value.charAt(end))) { end--; }
+            return value.substring(0, end);
         }
 
         private Map<String, Object> permittedCard(final Card card, final ZoneType zone) {

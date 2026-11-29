@@ -168,3 +168,9 @@ compatibility decision. Review upstream interest and then-current API/consumer
 contracts before proposing these branch features. No upstream PR is opened.
 See [encoder evidence](Simulation-String-Encoder-Assessment.md) and
 [trusted reuse evidence](Simulation-Trusted-Freeze-Assessment.md).
+
+Input-text follow-up: valid supplementary Unicode could be split at the V29 text
+prefix, causing malformed UTF-8 and trace finalization failure. This is a
+PR-003 branch-observation defect, not an upstream card/rules defect. The separate
+fix preserves the text bound/omission and has actual capture and full/filtered
+stream regressions. [Reproduction and checks](Simulation-Input-Text-Unicode-Hardening.md).
