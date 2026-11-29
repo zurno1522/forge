@@ -19,6 +19,11 @@ The [within-host checkpoint is delivered](Simulation-Pipeline-Calibration-Assess
 unchanged-control CPU variation persists despite fixed preconditioning and
 rotation. Precise CPU/JIT attribution and cross-host calibration remain open;
 the next selected item is memory/root-lifetime design, not another runtime change.
+The [memory root/lifetime inventory and contract](Simulation-Observation-Memory-Contract.md)
+now selects a separate identity-deduplicated boundary-footprint implementation.
+It explicitly fences engine ownership, distinguishes shared roots and writer
+buffers, and keeps exact transient peaks open. Implementation/measurement is the
+next increment; numeric compatibility remains a separate later design.
 
 The [COV-008C production admission contract](Simulation-Production-Admission-Contract.md) places the broader OPT-005 checkpoint after the now [implemented prefix V29 metadata](Simulation-Prefix-Admission-Assessment.md) and before optional hash-policy enablement. Measure the same represented V28 information with metadata costs named separately, and include a production-shaped candidate check before enabling sampling. The isolated experiment monitor is not the production cost baseline.
 
