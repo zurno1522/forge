@@ -37,6 +37,15 @@ public final class BoundaryMemoryChecks {
         require(Boolean.FALSE.equals(graph(Map.of("engine", json(engine))).get("complete")), "Engine object accepted as detached JSON");
         var unknown = graph(Map.of("number", json(new AtomicLong(3))));
         require(Boolean.FALSE.equals(unknown.get("complete")) && unknown.get("unionBytes") == null, "Legacy mutable number claimed exact detached footprint");
+        final Number engineOwner = new Number() {
+            private final Object owner = engine;
+            public int intValue() { return 3; } public long longValue() { return 3; }
+            public float floatValue() { return 3; } public double doubleValue() { return 3; }
+            @Override public String toString() { return owner == null ? "0" : "3"; }
+        };
+        var detached = new AiDecisionEvent(Map.of("number", engineOwner)).data();
+        require(detached.get("number") != engineOwner && Boolean.TRUE.equals(graph(Map.of("snapshot", json(detached))).get("complete")),
+                "Frozen custom number retained an engine-owning source or was not recognized");
         require(Boolean.TRUE.equals(graph(Map.of("cell", new BoundaryFootprint.Root(new AtomicLong(3), BoundaryFootprint.Family.INDEX))).get("complete")), "Owned counter cell rejected");
         Object opaque = new Object() { @Override public String toString() { throw new AssertionError("Do not stringify target"); } };
         require(Boolean.FALSE.equals(graph(Map.of("opaque", json(opaque))).get("complete")), "Opaque object accepted");

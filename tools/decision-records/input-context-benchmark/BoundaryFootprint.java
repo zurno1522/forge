@@ -38,7 +38,9 @@ public final class BoundaryFootprint {
     private static boolean immutableNumber(Object value) {
         Class<?> type = value.getClass();
         return type == Byte.class || type == Short.class || type == Integer.class || type == Long.class
-                || type == Float.class || type == Double.class || type == BigInteger.class || type == BigDecimal.class;
+                || type == Float.class || type == Double.class || type == BigInteger.class || type == BigDecimal.class
+                || type.getNestHost() == AiDecisionEvent.class
+                && type.getName().equals(AiDecisionEvent.class.getName() + "$FrozenNumber");
     }
     private static boolean allowed(Object value, Family family) {
         if (value instanceof Number && !immutableNumber(value)) {

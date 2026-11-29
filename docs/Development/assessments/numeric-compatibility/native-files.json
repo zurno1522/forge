@@ -1,0 +1,62 @@
+{
+  "damage-before-decisions.jsonl": {
+    "bytes": 6110108,
+    "sha256": "e551730c50881d84fb4f94fb1424d1c3d129c4117af6a412eeb6652e3ef639df",
+    "archive": "games/damage-before-decisions.jsonl.gz"
+  },
+  "commander-a-after-decisions.jsonl": {
+    "bytes": 19067566,
+    "sha256": "1d9bd389b4040353d786a87c5bb4d83355b12824c84e40d02cd381568d3801bb",
+    "archive": "games/commander-a-after-decisions.jsonl.gz"
+  },
+  "damage-before-full.jsonl": {
+    "bytes": 6282735,
+    "sha256": "1f37daeb4c6dbdcbbae9947433a152f0bb25695173bde755fbbc02193426f218",
+    "archive": "games/damage-before-full.jsonl.gz"
+  },
+  "commander-a-before-decisions.jsonl": {
+    "bytes": 19067772,
+    "sha256": "ea032d4a9a52342cfaf88600470318d1b85f68f01fb44308c65c4dcdbd2fccda",
+    "archive": "games/commander-a-before-decisions.jsonl.gz"
+  },
+  "damage-after-decisions.jsonl": {
+    "bytes": 6110160,
+    "sha256": "5d63c652b64303d7c657c5e7775ccf67071723d3b42c9d247bc6dc8a04fdfec3",
+    "archive": "games/damage-after-decisions.jsonl.gz"
+  },
+  "timeout-after-full.jsonl": {
+    "bytes": 30079,
+    "sha256": "55712ef687bcb241b62e0a780a1d0e2675bc65ca7f374f015b4d6fffc3105a10",
+    "archive": "games/timeout-after-full.jsonl.gz"
+  },
+  "damage-after-full.jsonl": {
+    "bytes": 6282787,
+    "sha256": "531c4a1ade425b7eb7d3d75aa6114de5af1941fa7bf90c5e3c91f5b8f7588a70",
+    "archive": "games/damage-after-full.jsonl.gz"
+  },
+  "timeout-before-decisions.jsonl": {
+    "bytes": 16985,
+    "sha256": "bb6e682dc3dda891464e2514728be51fc588a434d34b1f8b4864619827528b43",
+    "archive": "games/timeout-before-decisions.jsonl.gz"
+  },
+  "timeout-before-full.jsonl": {
+    "bytes": 28462,
+    "sha256": "108ac84fb7d395656a78dbec74dd3684378784e7010717cbc531f1b712455c31",
+    "archive": "games/timeout-before-full.jsonl.gz"
+  },
+  "commander-a-after-full.jsonl": {
+    "bytes": 20115413,
+    "sha256": "66f7933b9e301e84b3005cc234e5a5d842a71438cafd03654fab7433fac13dd3",
+    "archive": "games/commander-a-after-full.jsonl.gz"
+  },
+  "commander-a-before-full.jsonl": {
+    "bytes": 20115619,
+    "sha256": "2ad8ec8f1360c06d5383fc847c90a5323f3aae8bd0148b619aaa28bbec5ae158",
+    "archive": "games/commander-a-before-full.jsonl.gz"
+  },
+  "timeout-after-decisions.jsonl": {
+    "bytes": 16984,
+    "sha256": "aacb43d6c236608294cbd5bfcef5cef78f6b7f84babcd57e05466414cb2d26b9",
+    "archive": "games/timeout-after-decisions.jsonl.gz"
+  }
+}

@@ -15,6 +15,32 @@ import java.util.List;
 import java.util.Map;
 
 public class SimulationTraceWriterTest {
+    @Test(groups = {"UnitTest", "fast"})
+    public void publishedNumericSnapshotKeepsItsValueAndExactSpellingAtPhysicalWrite() throws Exception {
+        final Path file = Files.createTempFile("forge-frozen-number-", ".jsonl");
+        final var mutable = new java.util.concurrent.atomic.AtomicLong(1234567890123456789L);
+        final var reads = new java.util.concurrent.atomic.AtomicInteger();
+        final Number custom = new Number() {
+            public int intValue() { throw new AssertionError(); }
+            public long longValue() { throw new AssertionError(); }
+            public float floatValue() { throw new AssertionError(); }
+            public double doubleValue() { throw new AssertionError(); }
+            @Override public String toString() { reads.incrementAndGet(); return "-0.12300E+04"; }
+        };
+        final var data = new LinkedHashMap<String, Object>();
+        data.put("mutable", mutable); data.put("custom", custom);
+        final var event = new forge.ai.AiDecisionEvent(data);
+        mutable.set(0); data.clear();
+        try {
+            try (var writer = SimulationTraceWriter.open(file.toString())) {
+                writer.write(event.data()); writer.write(new forge.ai.AiChoiceEvent(event.data()).data());
+            }
+            final String line = "{\"mutable\":1234567890123456789,\"custom\":-0.12300E+04}" + System.lineSeparator();
+            Assert.assertEquals(Files.readAllBytes(file), (line + line).getBytes(StandardCharsets.UTF_8));
+            Assert.assertEquals(reads.get(), 1);
+        } finally { Files.deleteIfExists(file); }
+    }
+
     @DataProvider public Object[][] controls() {
         final String[] escaped={"\\u0000","\\u0001","\\u0002","\\u0003","\\u0004","\\u0005","\\u0006","\\u0007","\\b","\\t","\\n","\\u000b","\\f","\\r","\\u000e","\\u000f","\\u0010","\\u0011","\\u0012","\\u0013","\\u0014","\\u0015","\\u0016","\\u0017","\\u0018","\\u0019","\\u001a","\\u001b","\\u001c","\\u001d","\\u001e","\\u001f"};
         final Object[][] cases=new Object[escaped.length][];

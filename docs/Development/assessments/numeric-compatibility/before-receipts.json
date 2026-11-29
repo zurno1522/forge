@@ -1,0 +1,12 @@
+{
+  "before.log": {
+    "bytes": 237,
+    "sha256": "029eae0a6fb9a060eba96e5937ffb8b52fa53fff7667d1b2d3eb88af327f67c4",
+    "archive": "before.log.gz"
+  },
+  "before/testng-results.xml": {
+    "bytes": 108566,
+    "sha256": "14c6eff186f6fc7053b04b901a823d014d52be9f3bf8a1df37c047c151698daf",
+    "archive": "before/testng-results.xml.gz"
+  }
+}

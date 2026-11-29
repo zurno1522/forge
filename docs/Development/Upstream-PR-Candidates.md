@@ -174,3 +174,12 @@ prefix, causing malformed UTF-8 and trace finalization failure. This is a
 PR-003 branch-observation defect, not an upstream card/rules defect. The separate
 fix preserves the text bound/omission and has actual capture and full/filtered
 stream regressions. [Reproduction and checks](Simulation-Input-Text-Unicode-Hardening.md).
+
+Numeric follow-up: the separate [compatibility contract](Simulation-Numeric-Compatibility-Contract.md)
+and [implementation review](Simulation-Numeric-Compatibility-Assessment.md) now
+resolve the earlier arbitrary-Number detachment limit. Custom/mutable numeric
+sources are snapshotted as valid JSON spellings before publication, with an
+explicit Java concrete-type/identity change; nonfinite/invalid numeric values
+fail visibly. This is PR-003 branch observation hardening and API compatibility
+work, not an upstream engine/card defect. Native output/order/RNG checks retain
+the ordinary producer wire contract. No upstream PR is opened.

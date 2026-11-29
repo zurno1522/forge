@@ -1,0 +1,6 @@
+{
+  "source": "forge-gui-desktop/target/surefire-reports/testng-results.xml",
+  "bytes": 245358,
+  "sha256": "6bd53379610c78a1e5315799fb41f8c7fb576e76dde26b671cb6593e985d6556",
+  "archive": "after-testng-results.xml.gz"
+}

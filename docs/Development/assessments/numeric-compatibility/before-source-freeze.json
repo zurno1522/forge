@@ -1,0 +1,8 @@
+{
+  "revision": "18562168d7f529e50a68581fb440c9a6ca5d53f3",
+  "sha256": {
+    "forge-ai/target/classes/forge/ai/AiDecisionEvent.class": "8554a6d2c26416583ce0380750bf5f6ad2a787e892f2d72f4f347a0583e055d5",
+    "forge-ai/src/main/java/forge/ai/AiDecisionEvent.java": "5d705fe32bb71b32f88ad104242811f6f850ed0370b562187a2a05245825a0fb",
+    "forge-gui-desktop/src/test/java/forge/ai/AiDecisionNumericTest.java": "90e57b918c73887655f31141b23e00fb12847306508aba1b43f161ffb2fa1d68"
+  }
+}

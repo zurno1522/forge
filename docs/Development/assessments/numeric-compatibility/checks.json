@@ -1,0 +1,116 @@
+{
+  "scope": "DETACHED_NUMERIC_TELEMETRY_COMPATIBILITY_NOT_PERFORMANCE",
+  "trainingReady": false,
+  "baseRevision": "18562168d7f529e50a68581fb440c9a6ca5d53f3",
+  "dirty": true,
+  "before": {
+    "cases": 35,
+    "passed": 1,
+    "failed": 34,
+    "sourceClassReceipt": "before-source-freeze.json"
+  },
+  "after": {
+    "javaCases": 240,
+    "failed": 0,
+    "skipped": 0,
+    "pythonCases": 40,
+    "nativeGames": 6,
+    "normalSequenceRngPairs": 2,
+    "censoredTimeouts": 2,
+    "memoryFixtureCases": 63,
+    "completeMemoryBoundaryReports": 1398,
+    "memoryJavaCheckPrograms": 4
+  },
+  "sources": {
+    "forge-ai/src/main/java/forge/ai/AiDecisionEvent.java": "42ca30d56c16d7cb7dd1f84d81754980e38d0680913ac33686ff384fd1793fbf",
+    "forge-gui-desktop/src/test/java/forge/ai/AiDecisionNumericTest.java": "90e57b918c73887655f31141b23e00fb12847306508aba1b43f161ffb2fa1d68",
+    "forge-gui-desktop/src/test/java/forge/ai/AiDecisionEventTest.java": "10d33c22c2ed5cdab886796781a88ec8b4297a5c356c3521bc34499ca676c78b",
+    "forge-gui-desktop/src/test/java/forge/ai/AiChoiceRecorderTest.java": "e1eb08ebaf4333b8f89f847b12d3f6b9e35dcee6a896e7fb1ea5f97e7397bfc2",
+    "forge-gui-desktop/src/test/java/forge/view/SimulationTraceWriterTest.java": "82fd0b969a5fdd444a6ae0c5c77300d9076c599805d995be70811943ebb92274",
+    "tools/decision-records/input-context-benchmark/BoundaryFootprint.java": "e5796c0fcfd5f8bb3c5dd2068e73fb4e9b36bc849d87211808f2705e957bba96",
+    "tools/decision-records/input-context-benchmark/BoundaryMemoryChecks.java": "8eae539cf471309a1dace89ca30b225c456b18ee875b5e8debfbd8b1f3c7c4ae"
+  },
+  "installedEventClasses": {
+    "forge-ai/target/classes/forge/ai/AiDecisionEvent$NumberGrammar.class": "944fc92733a3a585244aa5d548cfe4ec33bd5771ad705f98bc9ac482f048b6a5",
+    "forge-ai/target/classes/forge/ai/AiDecisionEvent$FrozenNumber.class": "222aea6c2c2aeaa49e6a70a490899a81c09136a3e8b540c8c8915e035116c627",
+    "forge-ai/target/classes/forge/ai/AiDecisionEvent$FrozenMap.class": "f40277b66001f7f0eb2fb7e86850ec6cd51632dcbe4245260bb2fc80c9ea4142",
+    "forge-ai/target/classes/forge/ai/AiDecisionEvent.class": "cd71325ec2cdbae048e9784aaf76087a366cbd60c536d4b25f34e666e018d000",
+    "forge-ai/target/classes/forge/ai/AiDecisionEvent$FrozenList.class": "c6fe285bc77d35d857275980c4efc24204d984f6e5c7057ca31add3d6051c5a2"
+  },
+  "files": {
+    "java-after.log.gz": {
+      "bytes": 2875,
+      "sha256": "1e6a8e0472a480fe4b3514bda1f8443cd92cbe7971bb53784845bbf95ab12e55"
+    },
+    "after.xml.gz": {
+      "bytes": 11700,
+      "sha256": "500a01dd541b46b6b78752d2a2345d280221123870a3608a61e3ee39f9690a5d"
+    },
+    "memory-java-logs.json.gz": {
+      "bytes": 830,
+      "sha256": "569aeb3ac6d651760d63a3a3081a8a1d6feaed569f6018331b19e8c385823d30"
+    },
+    "native-results.json": {
+      "bytes": 1274003,
+      "sha256": "b6171ea36517c8a2965d7ded7d0487e31b5b807e546fe70e3e98efc7c81ea03c"
+    },
+    "before.log.gz": {
+      "bytes": 142,
+      "sha256": "fd20994219b75bacc758781367fe7956331a062d1373afb292412ec713e033df"
+    },
+    "memory.log.gz": {
+      "bytes": 135,
+      "sha256": "13833df63c345988d14f1e0feffd430926fc4b4fd363dce61bbf1038cb482d5f"
+    },
+    "native-files.json": {
+      "bytes": 2399,
+      "sha256": "4c47bd5e4bbd796904fd1c1fa8b549612787239807f0c9a8d60f56f5e516a39f"
+    },
+    "memory-measurements.json.gz": {
+      "bytes": 85627,
+      "sha256": "d61c20408cecade8ed274d744aac505c92a1a4cf804e79c3f3f108f602e3c9bd"
+    },
+    "python.log.gz": {
+      "bytes": 56,
+      "sha256": "a97f9719aab7b9950c4162b0043e4059d47bd9b991d4ac1f394121ea369b6c5a"
+    },
+    "native.log.gz": {
+      "bytes": 146,
+      "sha256": "8a5d4c64519877af255e40c8414d4a5162e99059392dfd6187f93a3eebb16e7c"
+    },
+    "memory-validation.json": {
+      "bytes": 6718,
+      "sha256": "b43fef3ee47f83af54703faeed369c8b045907699779f785b3df54b7549b0dcf"
+    },
+    "after-testng-receipt.json": {
+      "bytes": 222,
+      "sha256": "427caba72cee55abfb6016d02a3e83dc9eac04fe5fda45dd888a4ee8f65f571c"
+    },
+    "memory-validation.log.gz": {
+      "bytes": 97,
+      "sha256": "96ff1a2e997153ff52842e4821d8e02891bf6a6980cde27670c339ccaed6568b"
+    },
+    "before.xml.gz": {
+      "bytes": 2845,
+      "sha256": "23d5d13b88a8d03e5f768a533cdc8a7e62d1254c10da069447c1f88ea4ba88f2"
+    },
+    "before-source-freeze.json": {
+      "bytes": 480,
+      "sha256": "a409372fbdeaee07f5ae1288caabbdda1592fc5a484da68a0d3d506466119eb0"
+    },
+    "native-metadata.json": {
+      "bytes": 71343,
+      "sha256": "5794f0fbc172d79cef2fcb43119455dcd1a5cf4bfc5994cf4da8edba7e5fd82a"
+    },
+    "before-receipts.json": {
+      "bytes": 344,
+      "sha256": "32bc8d2207a59c0c4b2f05ccaf3cc902f19dfd571352064335690de384218f68"
+    },
+    "memory-metadata.json": {
+      "bytes": 106151,
+      "sha256": "fecad45a7daa5a98284769dc4a4f31fe676961c3ffa982fd7b932c803c6719b1"
+    }
+  },
+  "workspaceRawRoot": "/workspace/work/numeric-compatibility",
+  "gapReview": "Simulation-Numeric-Compatibility-Assessment.md"
+}

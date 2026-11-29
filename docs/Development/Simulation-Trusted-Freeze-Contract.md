@@ -1,5 +1,10 @@
 # OPT-002: trusted detached container reuse
 
+This records the original optimization contract and its historical numeric
+compatibility limit. The later, separate [numeric compatibility contract](Simulation-Numeric-Compatibility-Contract.md)
+supersedes that limit; its [implementation review](Simulation-Numeric-Compatibility-Assessment.md)
+documents the explicit Java API change rather than attributing it to OPT-002.
+
 The [post-encoder assessment](Simulation-String-Encoder-Assessment.md) selects
 repeated freezing as the next allocation investigation. In the NUMBER pipeline,
 context/event freezing allocate approximately 165/208 KB per operation in

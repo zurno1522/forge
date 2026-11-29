@@ -56,7 +56,8 @@ public record AiDecisionEvent(Map<String, Object> data) implements Event {
             }
             return trusted ? new FrozenList(result) : Collections.unmodifiableList(result);
         }
-        if (value == null || value instanceof String || value instanceof Number || value instanceof Boolean) {
+        if (value instanceof Number number) { return freezeNumber(number); }
+        if (value == null || value instanceof String || value instanceof Boolean) {
             return value;
         }
         throw new IllegalArgumentException("Decision telemetry requires JSON values, got " + value.getClass());
@@ -64,12 +65,44 @@ public record AiDecisionEvent(Map<String, Object> data) implements Event {
 
     private static boolean trusted(final Object value) {
         if (value == null || value instanceof String || value instanceof Boolean
-                || value instanceof FrozenMap || value instanceof FrozenList) { return true; }
+                || value instanceof FrozenMap || value instanceof FrozenList || value instanceof FrozenNumber) { return true; }
         final Class<?> type = value.getClass();
-        // Number is extensible; preserve legacy acceptance without trusting it.
+        // Exact immutable numeric classes only; subclasses may retain mutable state.
         return type == Byte.class || type == Short.class || type == Integer.class
                 || type == Long.class || type == Float.class || type == Double.class
                 || type == BigInteger.class || type == BigDecimal.class;
+    }
+
+    private static Number freezeNumber(final Number number) {
+        if (number instanceof Double d && !Double.isFinite(d)
+                || number instanceof Float f && !Float.isFinite(f)) {
+            throw new IllegalArgumentException("Decision telemetry requires a valid JSON number");
+        }
+        if (trusted(number)) { return number; }
+        // Read custom code once, before publication; never retain the source Number.
+        final String text = number.toString();
+        if (text == null || !NumberGrammar.JSON.matcher(text).matches()) {
+            throw new IllegalArgumentException("Decision telemetry requires a valid JSON number");
+        }
+        return new FrozenNumber(text);
+    }
+
+    /** Initialized only for custom numeric sources, outside the ordinary producer path. */
+    private static final class NumberGrammar {
+        private static final java.util.regex.Pattern JSON = java.util.regex.Pattern.compile(
+                "-?(0|[1-9][0-9]*)(\\.[0-9]+)?([eE][+-]?[0-9]+)?");
+    }
+
+    /** Lossless JSON spelling, independent of caller-defined state and conversions. */
+    private static final class FrozenNumber extends Number {
+        private static final long serialVersionUID = 1L;
+        private final String text;
+        private FrozenNumber(final String text) { this.text = text; }
+        @Override public int intValue() { return new BigDecimal(text).intValue(); }
+        @Override public long longValue() { return new BigDecimal(text).longValue(); }
+        @Override public float floatValue() { return Float.parseFloat(text); }
+        @Override public double doubleValue() { return Double.parseDouble(text); }
+        @Override public String toString() { return text; }
     }
 
     /** Only constructed from a fresh, recursively validated container owned here. */

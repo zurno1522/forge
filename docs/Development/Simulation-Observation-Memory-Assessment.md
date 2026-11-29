@@ -105,7 +105,7 @@ its 75-case pass-after receipt.
 | Parent target/search material, overlapping captures, concurrent mutation and all players | OPT-005 later fixture/ownership scopes. Current quiescent chooser fixtures do not certify these graphs. |
 | Exclusive JVM retention, shared model/constants, native storage and other layouts | OPT-005 separate scopes. Inclusive reachable bytes and Java getObjectSize are insufficient. |
 | CPU/JIT attribution | Remains under the separate matched-CPU assessment; memory runs provide no CPU gain estimate. |
-| Legacy custom/mutable Number values | Separate numeric compatibility design next. This walker deliberately refuses to infer their detachment. |
+| Legacy custom/mutable Number values | The later [separate numeric contract and implementation](Simulation-Numeric-Compatibility-Assessment.md) snapshots published custom numeric sources. Raw unknown Number graphs still remain unsupported; this historical study does not infer their detachment. |
 
 The first named-boundary implementation is delivered within its declared scope.
 OPT-003 ordering remains deferred by measurement. Data completeness and learning

@@ -64,7 +64,7 @@ public class AiDecisionEventTest {
     }
 
     @Test(dataProvider = "unknownNumbers", groups = {"UnitTest", "fast"})
-    public void unknownAndSubclassedNumbersNeverConferContainerTrust(Number number) {
+    public void unknownAndSubclassedNumbersBecomeDetachedBeforeContainerReuse(Number number) {
         final var items = new ArrayList<Object>(List.of(number));
         final var source = new LinkedHashMap<String, Object>();
         source.put("items", items);
@@ -73,10 +73,10 @@ public class AiDecisionEventTest {
         items.clear(); source.clear();
         Assert.assertEquals(((List<?>) first.get("items")).size(), 1);
         Assert.assertEquals(second, first);
-        Assert.assertNotSame(second, first);
-        Assert.assertNotSame(second.get("items"), first.get("items"));
-        Assert.assertSame(((List<?>) second.get("items")).get(0), number,
-                "The optimization must preserve legacy arbitrary-Number acceptance");
+        Assert.assertSame(second, first);
+        final var snapshot = (Number) ((List<?>) second.get("items")).get(0);
+        Assert.assertNotSame(snapshot, number);
+        Assert.assertEquals(snapshot.toString(), "3");
     }
 
     @DataProvider public Object[][] unsupportedValues() {

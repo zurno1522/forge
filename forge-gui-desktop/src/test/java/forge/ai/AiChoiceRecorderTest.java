@@ -29,6 +29,38 @@ public class AiChoiceRecorderTest extends AITest {
     }
 
     @Test(groups = {"UnitTest", "fast"})
+    public void numericOptionsAreFrozenBeforeTheOriginalCallbackMutatesTheirSource() {
+        final Fixture f = fixture();
+        final var number = new java.util.concurrent.atomic.AtomicLong(7);
+        final var calls = new AtomicInteger();
+        Assert.assertEquals(AiChoiceRecorder.observe(f.ai, f.ability, "NUMBER_SELECTION", null, "TEST_NUMBER",
+                () -> Map.of("limit", number), () -> { calls.incrementAndGet(); number.set(99); return 3; },
+                selected -> selected), Integer.valueOf(3));
+        Assert.assertEquals(calls.get(), 1); Assert.assertEquals(f.events.size(), 2);
+        Assert.assertEquals(((Map<?, ?>) f.events.get(0).get("options")).get("limit").toString(), "7");
+        Assert.assertEquals(f.events.get(1).get("selection"), 3);
+        Assert.assertNull(f.game.getEventObservationFailure());
+    }
+
+    @DataProvider public Object[][] numericFailures() { return new Object[][]{{true, false}, {true, true}, {false, false}}; }
+
+    @Test(dataProvider = "numericFailures", groups = {"UnitTest", "fast"})
+    public void invalidNumericMetadataCannotRerunOrReplaceTheCallback(boolean invalidOptions, boolean callbackThrows) {
+        final Fixture f = fixture();
+        final var calls = new AtomicInteger();
+        final var original = new IllegalStateException("original callback");
+        final java.util.function.Supplier<Integer> operation = () -> AiChoiceRecorder.observe(f.ai, f.ability,
+                "NUMBER_SELECTION", null, "TEST_NUMBER", () -> Map.of("limit", invalidOptions ? Double.NaN : 7),
+                () -> { calls.incrementAndGet(); if (callbackThrows) { throw original; } return 3; },
+                selected -> Double.POSITIVE_INFINITY);
+        if (callbackThrows) { Assert.assertSame(Assert.expectThrows(IllegalStateException.class, operation::get), original); }
+        else { Assert.assertEquals(operation.get(), Integer.valueOf(3)); }
+        Assert.assertEquals(calls.get(), 1);
+        Assert.assertEquals(f.events.size(), invalidOptions ? 0 : 1);
+        Assert.assertTrue(f.game.getEventObservationFailure() instanceof IllegalArgumentException);
+    }
+
+    @Test(groups = {"UnitTest", "fast"})
     public void callbackRunsOnceAndThePriorPlanIsFrozenBeforeItsMutation() {
         final Fixture f = fixture();
         final AtomicInteger calls = new AtomicInteger();
