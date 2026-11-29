@@ -10,6 +10,12 @@ The [current combined execution order](Simulation-Observation-Roadmap.md) has co
 
 ## Ordered backlog
 
+After the delivered OPT-004/OPT-002 increments, the [resumed checkpoint order](Simulation-Pipeline-Calibration-Contract.md)
+selects matched within-host CPU/warmup/order calibration first, then a separate
+memory/root-lifetime design, then legacy numeric compatibility design. OPT-003
+runtime work remains deferred. These are distinct concerns and retain separate
+commits; the current checkpoint does not alter production or observation policy.
+
 The [COV-008C production admission contract](Simulation-Production-Admission-Contract.md) places the broader OPT-005 checkpoint after the now [implemented prefix V29 metadata](Simulation-Prefix-Admission-Assessment.md) and before optional hash-policy enablement. Measure the same represented V28 information with metadata costs named separately, and include a production-shaped candidate check before enabling sampling. The isolated experiment monitor is not the production cost baseline.
 
 The [V29 checkpoint contract](Simulation-V29-Cost-Checkpoint-Contract.md) has its [controlled V28/V29 comparison](Simulation-V29-Controlled-Cost-Assessment.md) delivered. The controlled refresh selects no runtime optimization or sampling policy.
