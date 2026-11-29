@@ -25,7 +25,7 @@ It explicitly fences engine ownership, distinguishes shared roots and writer
 buffers, and keeps exact transient peaks open. Its [first implementation and
 measurement](Simulation-Observation-Memory-Assessment.md) is delivered with
 named-boundary and retirement checks; broader owner scopes and true peaks remain
-open. Numeric compatibility is the next separate design.
+open. The [numeric compatibility contract](Simulation-Numeric-Compatibility-Contract.md) now selects detached, spelling-preserving snapshots for custom numbers and early rejection of invalid numeric JSON. Its implementation and compatibility checks are the next separate item.
 
 The [COV-008C production admission contract](Simulation-Production-Admission-Contract.md) places the broader OPT-005 checkpoint after the now [implemented prefix V29 metadata](Simulation-Prefix-Admission-Assessment.md) and before optional hash-policy enablement. Measure the same represented V28 information with metadata costs named separately, and include a production-shaped candidate check before enabling sampling. The isolated experiment monitor is not the production cost baseline.
 
