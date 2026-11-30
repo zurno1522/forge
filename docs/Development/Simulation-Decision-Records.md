@@ -1,5 +1,9 @@
 # Simulation decision records
 
+For project-level status, use the [five-priority learning roadmap](Simulation-Learning-Roadmap.md).
+The historical recording increments below are subsystem tasks, not completion
+of the project's training-contract, broader-coverage, benchmark or learner stages.
+
 Optional inline choice contexts are documented in [the implemented partial-view profile](Simulation-Input-Context.md).
 
 When decision collection (`sim ... -log-decisions decisions.jsonl`) or structured game tracing (`sim ... -log-game path.jsonl`) is enabled, the real game's AI emits an `AiDecisionEvent`. The desktop trace collector writes it as `AI_DECISION` in the same JSONL stream as game events. The AI has no file-writing dependency. These observational events do not use the rules-event visitor or change engine event ordering.

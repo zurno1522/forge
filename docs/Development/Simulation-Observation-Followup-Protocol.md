@@ -1,5 +1,9 @@
 # Observation follow-up priorities and measurement boundaries
 
+These are local measurement priorities. The [five project priorities](Simulation-Learning-Roadmap.md)
+remain separate: completing owner/lifetime items 1 and 2 below does not complete
+the training-input/action contract or advance the project to the learned pilot.
+
 Reviewed 2026-11-30 after the [populated stack lifetime checkpoint](Simulation-Stack-Identity-Memory-Assessment.md).
 The audited COV-006/007 scopes, optional V29 admission, OPT-004 encoder, OPT-002
 reuse, matched within-host CPU checkpoint, named-boundary memory, Unicode

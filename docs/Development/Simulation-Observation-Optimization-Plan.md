@@ -1,5 +1,9 @@
 # Observation optimization design priorities
 
+This supporting performance plan is separate from the
+[five-priority learning roadmap](Simulation-Learning-Roadmap.md); its completed
+or deferred items do not establish completion of the project's later stages.
+
 Status: OPT-004 bulk encoding and OPT-002 trusted reuse are implemented; OPT-001/005 have delivered checkpoints with broader measurement gaps open. OPT-003 runtime work remains deferred. The original input-context baseline is `f115c6f2843`. Information coverage has a separate [design backlog](Simulation-Observation-Coverage-Plan.md); the [current remaining priorities and protocol review](Simulation-Observation-Followup-Protocol.md) distinguish delivered increments from pending research.
 
 The selected [collector/accounting](Simulation-Collector-Owner-Memory-Assessment.md)

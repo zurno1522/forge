@@ -1,5 +1,9 @@
 # Observation work: execution order after COV-001 review
 
+This is a supporting COV/OPT workstream under the
+[five-priority project roadmap](Simulation-Learning-Roadmap.md). Its execution
+order is separate from the project stages; the learned pilot remains stage 5.
+
 COV-001 is complete. Its [assigned gaps](Simulation-Observation-Coverage-Plan.md#assigned-cov-001-gaps-and-scheduling) do not block measurement of known captured operations. OPT-001 has [phase results and a gap review](Simulation-Observation-Cost-Assessment.md). COV-002 has [bounded stack inputs and assigned remaining gaps](Simulation-Stack-Input-Context.md). COV-003 adds [typed controller request constraints and family requirements](Simulation-Prompt-Input-Context.md). Coverage and optimization continue to use separate implementation commits and a gap review before proceeding to the subsequent item.
 
 The [current follow-up priorities and measurement protocol review](Simulation-Observation-Followup-Protocol.md) distinguish completed checkpoints from remaining owner, CPU, host and peak work.
