@@ -1,5 +1,30 @@
 # Development cost probe
 
+## Populated stack identity lifetimes
+
+The separate OPT-005 stack workload uses real selected free spells and real
+controller/stack transitions. With the desktop classes built, run:
+
+```sh
+python3 tools/decision-records/input-context-benchmark/run-boundary-memory.py \
+  --workload stack-identities --classpath-file /path/to/classpath.txt \
+  --java-home /path/to/jdk-21 --user-home /path/to/writable-profile \
+  --output-dir /path/to/new-stack-memory-results
+python3 tools/decision-records/input-context-benchmark/validate-stack-identity-memory.py \
+  /path/to/new-stack-memory-results --output /path/to/validation.json
+```
+
+CONTROL and CURRENT use the same current producer, with the memory agent off/on.
+The reference argument remains provenance metadata; this workload does not
+compile a before-change event overlay. Depths 1/8/32 each resolve, bulk-clear or
+close observation with entries in flight. The first individual removal sample
+registers before the collector's emission observer, so it can see a populated
+completion index. It changes no existing engine event ordering. A consumer-held
+selected-action root is explicit after selection; retirement is logical index
+release, not a claim about JVM-exclusive storage or GC liveness. These are
+controlled operations, not completed simulation games or CPU/peak measurements.
+The default `boundary` workload and its existing validator remain separate.
+
 ## V29 prefix admission compatibility
 
 V29 adds gate receipts while retaining prefix capture. Run the source-pinned V28

@@ -16,6 +16,7 @@ def main():
     for flag in ('classpath-file', 'java-home', 'user-home', 'output-dir'):
         parser.add_argument('--' + flag, type=Path, required=True)
     parser.add_argument('--reference', default='bb925f6c332')
+    parser.add_argument('--workload', choices=('boundary', 'stack-identities'), default='boundary')
     args = parser.parse_args()
     here = Path(__file__).resolve().parent
     repo = here.parents[2]
@@ -29,6 +30,9 @@ def main():
     names = ['InputContextPhaseAgent', 'InputContextPhaseMetrics', 'InputContextWorkloadProbe', 'InputContextPipelineProbe',
              'TraceCollectorProbeSink', 'TraceWriterProbeSink', 'BoundaryFootprint', 'BoundaryMemorySamples', 'BoundaryMemoryAgent',
              'TraceMemoryProbeSink', 'BoundaryMemoryProbe', 'BoundaryMemoryChecks', 'WriterMemoryChecks']
+    stack_workload = args.workload == 'stack-identities'
+    if stack_workload:
+        names.append('StackIdentityMemoryProbe')
     sources = [here / (n + '.java') for n in names]
     sources += [here / 'fixtures/boundary-memory/forge/game/MemoryEngineSentinel.java']
     event_name = 'forge-ai/src/main/java/forge/ai/AiDecisionEvent.java'
@@ -37,10 +41,11 @@ def main():
                 ('AiInputContext', 'AiContextDisclosures', 'AiInputAdmission', 'PlayerControllerAi', 'AiDecisionEvent', 'AiChoiceRecorder')]
     producer += ['forge-gui-desktop/src/main/java/forge/view/' + n + '.java' for n in ('SimulationTraceCollector', 'SimulationTraceWriter')]
     reference = subprocess.check_output(['git', 'rev-parse', args.reference + '^{commit}'], cwd=repo, text=True).strip()
-    meta = dict(scope='NAMED_BOUNDARY_MEMORY_NOT_PEAK_NOT_TIMING', trainingReady=False, reference=reference,
+    meta = dict(scope='STACK_IDENTITY_LIFETIMES_NOT_PEAK_NOT_TIMING' if stack_workload else 'NAMED_BOUNDARY_MEMORY_NOT_PEAK_NOT_TIMING', trainingReady=False, reference=reference,
                 revision=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip(),
                 dirty=bool(subprocess.check_output(['git', 'status', '--porcelain'], cwd=repo)),
-                sources={str(p.relative_to(repo)): sha(p) for p in sources + [Path(__file__).resolve(), here / 'validate-boundary-memory.py'] + [repo / n for n in producer]},
+                sources={str(p.relative_to(repo)): sha(p) for p in sources + [Path(__file__).resolve(), here / 'validate-boundary-memory.py']
+                         + ([here / 'validate-stack-identity-memory.py'] if stack_workload else []) + [repo / n for n in producer]},
                 implementations={}, commands={}, completed=[], artifacts={})
     selected = [repo / 'forge-ai/target/classes/forge/ai' / (n + '.class') for n in
                 ('AiInputContext', 'AiInputContext$Capture', 'AiInputContext$State', 'AiContextDisclosures', 'AiInputAdmission',
@@ -48,7 +53,7 @@ def main():
     selected += [repo / 'forge-gui-desktop/target/classes/forge/view/SimulationTraceCollector.class', repo / 'forge-game/target/classes/forge/game/Game.class']
     meta['productionClassSha256'] = {str(p.relative_to(repo)): sha(p) for p in selected}
     meta['javaVersion'] = subprocess.check_output([str(args.java_home / 'bin/java'), '-version'], stderr=subprocess.STDOUT, text=True)
-    for label in ('PRE_REUSE', 'CURRENT'):
+    for label in (('CURRENT',) if stack_workload else ('PRE_REUSE', 'CURRENT')):
         directory = out / label
         directory.mkdir()
         source = directory / 'AiDecisionEvent.java'
@@ -97,9 +102,12 @@ def main():
         with (out / (label + '.log')).open('w') as log:
             subprocess.run(cmd, cwd=repo / 'forge-gui-desktop', stdout=log, stderr=subprocess.STDOUT, check=True, timeout=120)
         freeze()
-    for label, enabled, variant in [('CONTROL', False, 'CURRENT'), ('PRE_REUSE', True, 'PRE_REUSE'), ('CURRENT', True, 'CURRENT')]:
+    trials = [('CONTROL', False, 'CURRENT'), ('CURRENT', True, 'CURRENT')] if stack_workload else [
+        ('CONTROL', False, 'CURRENT'), ('PRE_REUSE', True, 'PRE_REUSE'), ('CURRENT', True, 'CURRENT')]
+    for label, enabled, variant in trials:
         directory = out / label / 'results'
-        cmd = command('forge.ai.BoundaryMemoryProbe', enabled, (directory, str(enabled).lower()), variant=variant)
+        cmd = command('forge.ai.StackIdentityMemoryProbe' if stack_workload else 'forge.ai.BoundaryMemoryProbe',
+                      enabled, (directory, str(enabled).lower()), variant=variant)
         meta['commands'][label] = cmd
         (out / 'metadata.json').write_text(json.dumps(meta, indent=2) + '\n')
         print('Running boundary-memory', label, flush=True)

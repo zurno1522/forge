@@ -57,3 +57,10 @@ and all-player roots remain separate OPT-005 scopes. Exact transient peaks and
 CPU/JIT/cross-host attribution remain separate measurement concerns; this item
 does not silently complete them. OPT-003 runtime ordering changes remain deferred
 by the measured cost ranking.
+
+## Delivered checkpoint
+
+The [implementation, measurements and gap review](Simulation-Stack-Identity-Memory-Assessment.md)
+record real depth-1/8/32 transitions and retirement, with instrumentation-off/on
+record/RNG equivalence and independently validated designated roots. Whole-owner,
+broader provenance/control and exact transient-peak scopes remain explicitly open.

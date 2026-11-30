@@ -101,7 +101,7 @@ its 75-case pass-after receipt.
 | Remaining question | Owner and decision |
 | --- | --- |
 | Exact transient peaks and actual stack-local liveness between samples | OPT-005 VM-level profiler/protocol work. This checkpoint does not close it. |
-| Whole collector/recorder/tracker heap and nonempty stack/resolution histories | OPT-005 broader owner/workload study. Here the selected pending-action/alias/proof/cell roots are populated; other collector indexes are sampled empty. Unclassified future values must remain incomplete until a typed adapter is added. |
+| Whole collector/recorder/tracker heap and nonempty stack/resolution histories | OPT-005 broader owner/workload study. Here the selected pending-action/alias/proof/cell roots are populated; other collector indexes are sampled empty. The later [populated stack identity checkpoint](Simulation-Stack-Identity-Memory-Assessment.md) measures real cast/resolution/clear/close index transitions, while full owner graphs remain open. Unclassified future values must remain incomplete until a typed adapter is added. |
 | Parent target/search material, overlapping captures, concurrent mutation and all players | OPT-005 later fixture/ownership scopes. Current quiescent chooser fixtures do not certify these graphs. |
 | Exclusive JVM retention, shared model/constants, native storage and other layouts | OPT-005 separate scopes. Inclusive reachable bytes and Java getObjectSize are insufficient. |
 | CPU/JIT attribution | Remains under the separate matched-CPU assessment; memory runs provide no CPU gain estimate. |

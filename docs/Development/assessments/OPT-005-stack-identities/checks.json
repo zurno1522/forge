@@ -1,0 +1,102 @@
+{
+  "scope": "POPULATED_STACK_IDENTITY_MEMORY_NOT_PEAK_NOT_TIMING",
+  "trainingReady": false,
+  "baseRevision": "472a4fe1589a4f16151e777596ce01d03911525f",
+  "dirty": true,
+  "productionCodeChanged": false,
+  "acceptedWorkspaceRoot": "/workspace/work/stack-identity-memory-primary",
+  "cases": 18,
+  "selectedSpellsPerJvm": 123,
+  "individualResolutionsPerJvm": 41,
+  "completeBoundaryReports": 6491,
+  "javaCheckPrograms": 4,
+  "pythonTests": 50,
+  "defaultWorkload": {
+    "cases": 63,
+    "completeBoundaryReports": 1398,
+    "validation": "default-validation.json"
+  },
+  "gapReview": "Simulation-Stack-Identity-Memory-Assessment.md",
+  "sources": {
+    "tools/decision-records/input-context-benchmark/BoundaryFootprint.java": "7357034b45cd2cc21fda88c6866dbfc79ed32b501439fb265267364ec56f8272",
+    "tools/decision-records/input-context-benchmark/BoundaryMemoryChecks.java": "0c9047b6d88874659adda460639eb17661b9b3bdea413992aa549a9fd16055cb",
+    "tools/decision-records/input-context-benchmark/TraceMemoryProbeSink.java": "258a707aa4550cc9fa2d821aea9182c5d297ed5bbc5260b9869b35570b2389db",
+    "tools/decision-records/input-context-benchmark/StackIdentityMemoryProbe.java": "4321f2a4f84b6bb495e2dcf09e75352bdfc965673352739b74bff97a0eb7ed65",
+    "tools/decision-records/input-context-benchmark/run-boundary-memory.py": "cd86e581c7a8b9486770980d30324cfa7ea031d3762827162075c9c50eef04d5",
+    "tools/decision-records/input-context-benchmark/validate-stack-identity-memory.py": "a46d5d869256e1349892b7787cec43ba8284e53ec0b23b54f580531a4bd769b8",
+    "tools/decision-records/input-context-benchmark/fixtures/stack-identity-memory-cases.json.gz": "ebb603c57e4a0c0c682b638229955a492f5cc3f798c326fbd8a3d91e49ce9118",
+    "tools/decision-records/test_stack_identity_memory.py": "7fd06381c0c28e9f131659ac23dc48291857a1f3d3f55d7ef8a9be499844e399"
+  },
+  "validationDependencies": {
+    "tools/decision-records/input_context.py": "e7c86fa90dc1b1bdd84a20bafde3cf84b2ae01e38ef4622d3a2da054501baf18",
+    "tools/decision-records/observation_accounting.py": "ac1beeef44c19d56b65cd0ed4fa1d2944c2a704f9eb3098cda7231a9f8121e0b",
+    "tools/decision-records/coverage_audit.py": "049ca3a42a138d9ce7f968b01578027afac4d10f7fc97ecfa43562ddbf1eb533",
+    "tools/decision-records/choice_events.py": "7de022dda5c66df61edc278fcd003237db9c6f1b3336ea16799dfa3606fe1337",
+    "tools/decision-records/received_parameters.py": "007ae4eebecece38baf8c694bb8ca7f9760fa0a99d645826f2524ea5dffa17fe",
+    "tools/decision-records/decision_spool.py": "8ba3d6fb90f53dad28d00a5990d4c5d85cbefebe41b9dd3a44e84f72cf454335",
+    "tools/decision-records/capture_accounting.py": "226564abda9560e7e802604ed6cf2150484db6fe4a7f897e0b104a74192d506b",
+    "tools/decision-records/entry_location.py": "dd61fac5163ea1016b8f03e204a930d5a491a260839b5af55a0c7433624aa262",
+    "tools/decision-records/export.py": "365aaeed3bf56947fb06be65c31c94e814bd2cac6fad04a87039fb1a6a45e4f2",
+    "tools/decision-records/input-context-benchmark/summarize-writer-costs.py": "75f67ffc7af92cc314f26214f9b16840b938dc8d8cae4f42f4e36c6abbf0847c",
+    "tools/decision-records/input-context-benchmark/validate-boundary-memory.py": "f9c6e3c6f06ce37fa52e17145d5208b9f4e1dbc0a16c821af57fe4ce5492a85f",
+    "tools/decision-records/input-context-benchmark/validate-stack-identity-memory.py": "a46d5d869256e1349892b7787cec43ba8284e53ec0b23b54f580531a4bd769b8"
+  },
+  "files": {
+    "selected-boundaries.json": {
+      "bytes": 114811,
+      "sha256": "0c4ff46acb8a7d33fb26abce004ec723a10b34973add996afd99dbd56e8de31f"
+    },
+    "java-logs.json.gz": {
+      "bytes": 801,
+      "sha256": "d38aff6263ad46cd8c44a6c56a5f8046fa368489179f3b83e6c1aca7bf8d36aa"
+    },
+    "measurements.json.gz": {
+      "bytes": 327667,
+      "sha256": "78182ddde952f0f025eed3e53bbe4c4057b72343fbe71a8abd06c4aae815be1e"
+    },
+    "rejected-prototype-metadata.json": {
+      "bytes": 79807,
+      "sha256": "4622c9d53be6c2e322902e662b761c66c1047cc52e26ff5e4d4ed5a52a4b3e87"
+    },
+    "rejected-prototype-archives.json": {
+      "bytes": 8713,
+      "sha256": "3f3dd2cbb05bd0e1d662dbf1ba7ec0b0f56c90bf30fd3273b61c77f56c25623b"
+    },
+    "validation.log.gz": {
+      "bytes": 89,
+      "sha256": "f5d6810fadc3667edbe9a29ccb1b6afe1e6973130aff86067ab7b6f2672fd1fc"
+    },
+    "python.log.gz": {
+      "bytes": 56,
+      "sha256": "51b7c9ded22209e74b43667ce361161eaaa437f6991f394d1e8c6b583e8694f4"
+    },
+    "metadata.json": {
+      "bytes": 80067,
+      "sha256": "4f2216de8e6f9e1e8144c204225d48c4fd52d64cce1280a48ec2cb4e7c7437ae"
+    },
+    "rejected-late-sample.log.gz": {
+      "bytes": 401,
+      "sha256": "a1ca5589d7e22cd658a220a2e6dfd8c5e629be81b164ba058fb9abae97aa5f26"
+    },
+    "files.json": {
+      "bytes": 5869,
+      "sha256": "c08c3304d566f394cd104402c090222cb651904e11c110be250e37bbd98138fd"
+    },
+    "default-metadata.json": {
+      "bytes": 106615,
+      "sha256": "6bce0c53650d0fb1964421ed83d6f68d7b34b5f595726ecda6b933771a5529d2"
+    },
+    "runner.log.gz": {
+      "bytes": 125,
+      "sha256": "fc5b4a84e8bf38ddded63a0390525e9cbdf5b7271a6e905da55efb282784632b"
+    },
+    "validation.json": {
+      "bytes": 3374,
+      "sha256": "c000132f020c42823d8e32197143b2a1c7c3c6d0a75f707a0cf714f63e95789f"
+    },
+    "default-validation.json": {
+      "bytes": 6718,
+      "sha256": "b43fef3ee47f83af54703faeed369c8b045907699779f785b3df54b7549b0dcf"
+    }
+  }
+}

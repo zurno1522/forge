@@ -47,6 +47,9 @@ public final class BoundaryMemoryChecks {
         require(detached.get("number") != engineOwner && Boolean.TRUE.equals(graph(Map.of("snapshot", json(detached))).get("complete")),
                 "Frozen custom number retained an engine-owning source or was not recognized");
         require(Boolean.TRUE.equals(graph(Map.of("cell", new BoundaryFootprint.Root(new AtomicLong(3), BoundaryFootprint.Family.INDEX))).get("complete")), "Owned counter cell rejected");
+        final var reference = new AiActionReference("1:1", "1:1:0");
+        require(Boolean.TRUE.equals(graph(Map.of("reference", new BoundaryFootprint.Root(reference, BoundaryFootprint.Family.INDEX))).get("complete")), "Typed index reference rejected");
+        require(Boolean.FALSE.equals(graph(Map.of("reference", json(reference))).get("complete")), "Index adapter conferred detached JSON trust");
         Object opaque = new Object() { @Override public String toString() { throw new AssertionError("Do not stringify target"); } };
         require(Boolean.FALSE.equals(graph(Map.of("opaque", json(opaque))).get("complete")), "Opaque object accepted");
         require(Boolean.TRUE.equals(graph(Map.of("single", json(List.of("one")))).get("complete")), "List12 storage sentinel rejected");

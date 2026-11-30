@@ -1,0 +1,230 @@
+[
+  {
+    "path": "CONTROL/results/32-CLEAR-decisions.jsonl",
+    "bytes": 5009227,
+    "sha256": "bc056863c4bc606bc896133249f5f4f681865bbfe661eedd51bf61b8abb89cc5",
+    "archive": "CONTROL/results/32-CLEAR-decisions.jsonl.gz"
+  },
+  {
+    "path": "CONTROL/results/32-CLOSE_INFLIGHT-decisions.jsonl",
+    "bytes": 5007858,
+    "sha256": "a6e594ea170150b69b5f67753c536f96fe936187e3245976e458fd85d3a2eead",
+    "archive": "CONTROL/results/32-CLOSE_INFLIGHT-decisions.jsonl.gz"
+  },
+  {
+    "path": "CONTROL/results/32-RESOLVE-decisions.jsonl",
+    "bytes": 5017118,
+    "sha256": "c7175940b6896e533acb2e0a917899c9c66c5a0c8e8f486d22bd071579f8e92b",
+    "archive": "CONTROL/results/32-RESOLVE-decisions.jsonl.gz"
+  },
+  {
+    "path": "CONTROL/results/1-CLEAR-decisions.jsonl",
+    "bytes": 24736,
+    "sha256": "aca8d2be586b090bf8cd3403612ecff3264e2b9b76370ec3e39b66a76a691a72",
+    "archive": "CONTROL/results/1-CLEAR-decisions.jsonl.gz"
+  },
+  {
+    "path": "CONTROL/results/1-CLEAR-full.jsonl",
+    "bytes": 25130,
+    "sha256": "11f7988a4162e9d5e1e4e23e031334f6a1aebcfa1232251dd3c3758f1d3c1f87",
+    "archive": "CONTROL/results/1-CLEAR-full.jsonl.gz"
+  },
+  {
+    "path": "CONTROL/results/8-RESOLVE-decisions.jsonl",
+    "bytes": 786180,
+    "sha256": "94d47c81f886d94ed8fab7cc4cac06573ebae9c88920af59ca5b499794236794",
+    "archive": "CONTROL/results/8-RESOLVE-decisions.jsonl.gz"
+  },
+  {
+    "path": "CONTROL/results/1-RESOLVE-full.jsonl",
+    "bytes": 25671,
+    "sha256": "4ff39ffdb5c56a464afa051fcbc1f1ce95c2003cafb0c64e6690b52d1441b4f8",
+    "archive": "CONTROL/results/1-RESOLVE-full.jsonl.gz"
+  },
+  {
+    "path": "CONTROL/results/8-RESOLVE-full.jsonl",
+    "bytes": 792747,
+    "sha256": "c06fe3bb5714e95212b6b17fb907396da70fbb764df500443e5f1cb4fc5a8224",
+    "archive": "CONTROL/results/8-RESOLVE-full.jsonl.gz"
+  },
+  {
+    "path": "CONTROL/results/8-CLOSE_INFLIGHT-full.jsonl",
+    "bytes": 787215,
+    "sha256": "5301434187352cdf6cf88e4a6c7bac3252f05ed0f736742795636e2d3bc17f6b",
+    "archive": "CONTROL/results/8-CLOSE_INFLIGHT-full.jsonl.gz"
+  },
+  {
+    "path": "CONTROL/results/32-CLOSE_INFLIGHT-full.jsonl",
+    "bytes": 5020582,
+    "sha256": "796b8cebd40191bd1ba3a6a572253a15d6640ab7bf5bcee0d713eb4bdfce6e62",
+    "archive": "CONTROL/results/32-CLOSE_INFLIGHT-full.jsonl.gz"
+  },
+  {
+    "path": "CONTROL/results/32-RESOLVE-full.jsonl",
+    "bytes": 5043442,
+    "sha256": "08614ef260c2d12897483c6cd8eab292cb322e511b9852778f100351e7e226c0",
+    "archive": "CONTROL/results/32-RESOLVE-full.jsonl.gz"
+  },
+  {
+    "path": "CONTROL/results/8-CLOSE_INFLIGHT-decisions.jsonl",
+    "bytes": 784040,
+    "sha256": "cd967b29a4b43856f3d6f8aeeded15a8677c11713fc456af19c0522554152c4f",
+    "archive": "CONTROL/results/8-CLOSE_INFLIGHT-decisions.jsonl.gz"
+  },
+  {
+    "path": "CONTROL/results/8-CLEAR-full.jsonl",
+    "bytes": 787611,
+    "sha256": "75b04e8d5e6adb29412123534ac89cbc55cc19aa075caf15bf748206f8d4ac99",
+    "archive": "CONTROL/results/8-CLEAR-full.jsonl.gz"
+  },
+  {
+    "path": "CONTROL/results/1-CLOSE_INFLIGHT-decisions.jsonl",
+    "bytes": 24556,
+    "sha256": "90ae271d425ff8cc3b65e8cc122ffb8672a3d3ef9d8dad405b5b47e139578a06",
+    "archive": "CONTROL/results/1-CLOSE_INFLIGHT-decisions.jsonl.gz"
+  },
+  {
+    "path": "CONTROL/results/1-RESOLVE-decisions.jsonl",
+    "bytes": 24856,
+    "sha256": "fc902a86c824e5436ef82e7fcc24dcc4732f9db6531129b1473bb30ab1636952",
+    "archive": "CONTROL/results/1-RESOLVE-decisions.jsonl.gz"
+  },
+  {
+    "path": "CONTROL/results/8-CLEAR-decisions.jsonl",
+    "bytes": 784436,
+    "sha256": "7c7a54d30d8d7b1a4059ccc4697264ff357eababb00ddc52f24fdcddc87dd955",
+    "archive": "CONTROL/results/8-CLEAR-decisions.jsonl.gz"
+  },
+  {
+    "path": "CONTROL/results/1-CLOSE_INFLIGHT-full.jsonl",
+    "bytes": 24950,
+    "sha256": "85249da63f24c87cbf74c0d0c8c99d69b762b88d6b1116476a5ab70b8584cd23",
+    "archive": "CONTROL/results/1-CLOSE_INFLIGHT-full.jsonl.gz"
+  },
+  {
+    "path": "CONTROL/results/32-CLEAR-full.jsonl",
+    "bytes": 5021951,
+    "sha256": "62be58bc0faac4c94dd2e71f5be92262c5ca32b513f3791f99c60b421ae84f5a",
+    "archive": "CONTROL/results/32-CLEAR-full.jsonl.gz"
+  },
+  {
+    "path": "CURRENT/results/32-CLEAR-decisions.jsonl",
+    "bytes": 5009308,
+    "sha256": "a75775bcfa7fe8e7947bb31e150fe388c1c25ccf1f84519d8d893be963144cb3",
+    "archive": "CURRENT/results/32-CLEAR-decisions.jsonl.gz"
+  },
+  {
+    "path": "CURRENT/results/32-CLOSE_INFLIGHT-decisions.jsonl",
+    "bytes": 5007954,
+    "sha256": "253e9e6e85e25cce22498bf1bc08fc0b1a5445e8c0fc30914f85b8326174595c",
+    "archive": "CURRENT/results/32-CLOSE_INFLIGHT-decisions.jsonl.gz"
+  },
+  {
+    "path": "CURRENT/results/32-RESOLVE-decisions.jsonl",
+    "bytes": 5017195,
+    "sha256": "a90509908f789a672f53e22e27f6a905ff71d70ff25898a936ef88b35e5f6ece",
+    "archive": "CURRENT/results/32-RESOLVE-decisions.jsonl.gz"
+  },
+  {
+    "path": "CURRENT/results/1-CLEAR-decisions.jsonl",
+    "bytes": 24739,
+    "sha256": "19f26fcd882bf78eb631dc2c2b7fa8cc7aba6d1a56ff9413bb89858a678f4f20",
+    "archive": "CURRENT/results/1-CLEAR-decisions.jsonl.gz"
+  },
+  {
+    "path": "CURRENT/results/1-CLEAR-full.jsonl",
+    "bytes": 25133,
+    "sha256": "4a7ecfd72b15fbff5f9bfa624a2bb7b46cb96fdf3031efe14021d72d1c5eb7fe",
+    "archive": "CURRENT/results/1-CLEAR-full.jsonl.gz"
+  },
+  {
+    "path": "CURRENT/results/8-RESOLVE-decisions.jsonl",
+    "bytes": 786209,
+    "sha256": "6cfe836974c4184ba2be08e1890064e106e3e7e8dcc51b2f50826d14eaf06818",
+    "archive": "CURRENT/results/8-RESOLVE-decisions.jsonl.gz"
+  },
+  {
+    "path": "CURRENT/results/1-RESOLVE-full.jsonl",
+    "bytes": 25673,
+    "sha256": "1264a1628b9d138bfabd3b0476b2cfb426bed3b925f4e54b392b63555c946ea8",
+    "archive": "CURRENT/results/1-RESOLVE-full.jsonl.gz"
+  },
+  {
+    "path": "CURRENT/results/8-RESOLVE-full.jsonl",
+    "bytes": 792776,
+    "sha256": "92538c417e0b38164ef83d83d48a285268b81be93820fb803eef14cf3e603339",
+    "archive": "CURRENT/results/8-RESOLVE-full.jsonl.gz"
+  },
+  {
+    "path": "CURRENT/results/8-CLOSE_INFLIGHT-full.jsonl",
+    "bytes": 787233,
+    "sha256": "e737ee2fa6682a91eabea13baeb5a0cd3811b2366a9f321d04d2d9750243d0d2",
+    "archive": "CURRENT/results/8-CLOSE_INFLIGHT-full.jsonl.gz"
+  },
+  {
+    "path": "CURRENT/results/32-CLOSE_INFLIGHT-full.jsonl",
+    "bytes": 5020678,
+    "sha256": "b9b3c86ff16dc87a00df315fc917a191fc82d50950153f5cfd07babd7a974a6d",
+    "archive": "CURRENT/results/32-CLOSE_INFLIGHT-full.jsonl.gz"
+  },
+  {
+    "path": "CURRENT/results/32-RESOLVE-full.jsonl",
+    "bytes": 5043519,
+    "sha256": "74014fc31546f2ce094d32410c041cd89680c2c2a67cc2b5f5bc8477121cc1e3",
+    "archive": "CURRENT/results/32-RESOLVE-full.jsonl.gz"
+  },
+  {
+    "path": "CURRENT/results/8-CLOSE_INFLIGHT-decisions.jsonl",
+    "bytes": 784058,
+    "sha256": "d17f425fe7dcccb9b63856b88776667cc9a304e55db5f323951c96139eb4bc93",
+    "archive": "CURRENT/results/8-CLOSE_INFLIGHT-decisions.jsonl.gz"
+  },
+  {
+    "path": "CURRENT/results/8-CLEAR-full.jsonl",
+    "bytes": 787631,
+    "sha256": "e31752eb5467b48da2f9b83445951d00b2e3449ca3f829beef725b41a9d1c563",
+    "archive": "CURRENT/results/8-CLEAR-full.jsonl.gz"
+  },
+  {
+    "path": "CURRENT/results/1-CLOSE_INFLIGHT-decisions.jsonl",
+    "bytes": 24558,
+    "sha256": "5de11a970df117163f577f215fe95a2b5876992f7a4f61164254727ab2c3f3b8",
+    "archive": "CURRENT/results/1-CLOSE_INFLIGHT-decisions.jsonl.gz"
+  },
+  {
+    "path": "CURRENT/results/1-RESOLVE-decisions.jsonl",
+    "bytes": 24858,
+    "sha256": "8486371675808e07af166b375494b1b6c2918c0e50d2106eeb4a67758e103ebf",
+    "archive": "CURRENT/results/1-RESOLVE-decisions.jsonl.gz"
+  },
+  {
+    "path": "CURRENT/results/8-CLEAR-decisions.jsonl",
+    "bytes": 784456,
+    "sha256": "391a351ef9dd5e65323f2725c3df506ff317a436d8518efecdb5509c5f6aeda6",
+    "archive": "CURRENT/results/8-CLEAR-decisions.jsonl.gz"
+  },
+  {
+    "path": "CURRENT/results/1-CLOSE_INFLIGHT-full.jsonl",
+    "bytes": 24952,
+    "sha256": "326f6bb2974a0d1bf004d29dd910a64b9aa6f95aba013d73a07b7013dc8e2b7c",
+    "archive": "CURRENT/results/1-CLOSE_INFLIGHT-full.jsonl.gz"
+  },
+  {
+    "path": "CURRENT/results/32-CLEAR-full.jsonl",
+    "bytes": 5022032,
+    "sha256": "f5c98399c1511600c84a9438ce14309cbcf7580f12ac6d8b330834e028345913",
+    "archive": "CURRENT/results/32-CLEAR-full.jsonl.gz"
+  },
+  {
+    "path": "CONTROL/results/measurements.json",
+    "bytes": 9569,
+    "sha256": "196574a8ce136104bfc7489f36c52bb4f4d5a1265f9941cf66757c8e65615259",
+    "archive": "CONTROL/results/measurements.json.gz"
+  },
+  {
+    "path": "CURRENT/results/measurements.json",
+    "bytes": 17893965,
+    "sha256": "c686d8c4a79d47da1efca827a77e030642689df2edd4402cd7c79070f56c3d3f",
+    "archive": "CURRENT/results/measurements.json.gz"
+  }
+]

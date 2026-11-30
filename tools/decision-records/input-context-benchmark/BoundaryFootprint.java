@@ -50,7 +50,7 @@ public final class BoundaryFootprint {
                 && (sentinel(value, "java.util.HashSet", "PRESENT") || sentinel(value, "java.util.IdentityHashMap", "NULL_KEY"))) { return true; }
         if (value instanceof String || value instanceof Boolean || immutableNumber(value) || value.getClass().isArray()
                 || value instanceof Map<?, ?> || value instanceof Collection<?> || value instanceof Map.Entry<?, ?>) { return true; }
-        return family == Family.INDEX && (value instanceof Enum<?> || List.of("forge.ai.AiContextDisclosures$Proof",
+        return family == Family.INDEX && (value.getClass() == AiActionReference.class || value instanceof Enum<?> || List.of("forge.ai.AiContextDisclosures$Proof",
                 "forge.ai.AiInputAdmission", "forge.ai.AiInputCaptureConfig").contains(value.getClass().getName()));
     }
     public static Map<String, Object> measure(Map<String, Root> roots, ToLongFunction<Object> size, int limit) {

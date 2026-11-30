@@ -29,9 +29,15 @@ public final class TraceMemoryProbeSink implements AutoCloseable {
         return result;
     }
     public void sampleIndexes(String boundary) {
+        sampleIndexes(boundary, null);
+    }
+    public void sampleIndexes(String boundary, Object retainedSelectedAction) {
         var roots = new LinkedHashMap<String, BoundaryFootprint.Root>();
         for (String name : new String[]{"unstartedActions", "stackActions", "completedStacks", "abilityToStack", "mulligansByPlayer"}) {
             roots.put(name, new BoundaryFootprint.Root(BoundaryMemorySamples.field(collector, name), BoundaryFootprint.Family.INDEX));
+        }
+        if (retainedSelectedAction != null) {
+            roots.put("retainedSelectedAction", new BoundaryFootprint.Root(retainedSelectedAction, BoundaryFootprint.Family.JSON));
         }
         BoundaryMemorySamples.roots(boundary, roots);
     }

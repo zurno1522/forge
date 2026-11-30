@@ -1,0 +1,3647 @@
+[
+  {
+    "depth": 1,
+    "exit": "RESOLVE",
+    "states": {
+      "BEFORE": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "PENDING": {
+        "unstartedActions": 1,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "STACKED": {
+        "unstartedActions": 0,
+        "stackActions": 1,
+        "completedStacks": 0,
+        "abilityToStack": 1,
+        "mulligansByPlayer": 0
+      },
+      "REMOVAL_ENTRY": {
+        "unstartedActions": 0,
+        "stackActions": 1,
+        "completedStacks": 1,
+        "abilityToStack": 1,
+        "mulligansByPlayer": 0
+      },
+      "POST_EXIT": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "RETIRED": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      }
+    },
+    "samplerRngCalls": 0,
+    "operationRngCalls": 0,
+    "engineStackAfterClose": 0,
+    "samples": [
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 288,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 288,
+        "bytesByRootMultiplicity": {
+          "1": 288
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          }
+        },
+        "issues": [],
+        "boundary": "BEFORE"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 2272,
+        "sharedBytes": 344,
+        "partialVisitedUnionBytes": 2272,
+        "bytesByRootMultiplicity": {
+          "1": 1928,
+          "2": 344
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 1208,
+            "referencesExamined": 53,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1208,
+            "exclusiveWithinDeclaredSetBytes": 864
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 840
+          }
+        },
+        "issues": [],
+        "boundary": "PENDING"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 1880,
+        "sharedBytes": 96,
+        "partialVisitedUnionBytes": 1880,
+        "bytesByRootMultiplicity": {
+          "1": 1784,
+          "2": 96
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 328,
+            "referencesExamined": 11,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 328,
+            "exclusiveWithinDeclaredSetBytes": 256
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 208,
+            "referencesExamined": 5,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 208,
+            "exclusiveWithinDeclaredSetBytes": 160
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1112
+          }
+        },
+        "issues": [],
+        "boundary": "STACKED"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 2008,
+        "sharedBytes": 96,
+        "partialVisitedUnionBytes": 2008,
+        "bytesByRootMultiplicity": {
+          "1": 1912,
+          "2": 72,
+          "3": 24
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 328,
+            "referencesExamined": 11,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 328,
+            "exclusiveWithinDeclaredSetBytes": 256
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 216,
+            "referencesExamined": 6,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 216,
+            "exclusiveWithinDeclaredSetBytes": 192
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 208,
+            "referencesExamined": 5,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 208,
+            "exclusiveWithinDeclaredSetBytes": 160
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1112
+          }
+        },
+        "issues": [],
+        "boundary": "REMOVAL_ENTRY"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 1792,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 1792,
+        "bytesByRootMultiplicity": {
+          "1": 1792
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 3,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 128,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 128,
+            "exclusiveWithinDeclaredSetBytes": 128
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1184
+          }
+        },
+        "issues": [],
+        "boundary": "POST_EXIT"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 1816,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 1816,
+        "bytesByRootMultiplicity": {
+          "1": 1816
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 168,
+            "referencesExamined": 4,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 168,
+            "exclusiveWithinDeclaredSetBytes": 168
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 3,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 128,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 128,
+            "exclusiveWithinDeclaredSetBytes": 128
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1184
+          }
+        },
+        "issues": [],
+        "boundary": "RETIRED"
+      }
+    ]
+  },
+  {
+    "depth": 1,
+    "exit": "CLEAR",
+    "states": {
+      "BEFORE": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "PENDING": {
+        "unstartedActions": 1,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "STACKED": {
+        "unstartedActions": 0,
+        "stackActions": 1,
+        "completedStacks": 0,
+        "abilityToStack": 1,
+        "mulligansByPlayer": 0
+      },
+      "POST_EXIT": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "RETIRED": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      }
+    },
+    "samplerRngCalls": 0,
+    "operationRngCalls": 0,
+    "engineStackAfterClose": 0,
+    "samples": [
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 288,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 288,
+        "bytesByRootMultiplicity": {
+          "1": 288
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          }
+        },
+        "issues": [],
+        "boundary": "BEFORE"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 2272,
+        "sharedBytes": 344,
+        "partialVisitedUnionBytes": 2272,
+        "bytesByRootMultiplicity": {
+          "1": 1928,
+          "2": 344
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 1208,
+            "referencesExamined": 53,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1208,
+            "exclusiveWithinDeclaredSetBytes": 864
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 840
+          }
+        },
+        "issues": [],
+        "boundary": "PENDING"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 1904,
+        "sharedBytes": 72,
+        "partialVisitedUnionBytes": 1904,
+        "bytesByRootMultiplicity": {
+          "1": 1832,
+          "2": 72
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 328,
+            "referencesExamined": 11,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 328,
+            "exclusiveWithinDeclaredSetBytes": 256
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 208,
+            "referencesExamined": 5,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 208,
+            "exclusiveWithinDeclaredSetBytes": 184
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1136
+          }
+        },
+        "issues": [],
+        "boundary": "STACKED"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 1752,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 1752,
+        "bytesByRootMultiplicity": {
+          "1": 1752
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 168,
+            "referencesExamined": 4,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 168,
+            "exclusiveWithinDeclaredSetBytes": 168
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 4,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1184
+          }
+        },
+        "issues": [],
+        "boundary": "POST_EXIT"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 1776,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 1776,
+        "bytesByRootMultiplicity": {
+          "1": 1776
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 168,
+            "referencesExamined": 4,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 168,
+            "exclusiveWithinDeclaredSetBytes": 168
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 168,
+            "referencesExamined": 4,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 168,
+            "exclusiveWithinDeclaredSetBytes": 168
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 4,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1184
+          }
+        },
+        "issues": [],
+        "boundary": "RETIRED"
+      }
+    ]
+  },
+  {
+    "depth": 1,
+    "exit": "CLOSE_INFLIGHT",
+    "states": {
+      "BEFORE": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "PENDING": {
+        "unstartedActions": 1,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "STACKED": {
+        "unstartedActions": 0,
+        "stackActions": 1,
+        "completedStacks": 0,
+        "abilityToStack": 1,
+        "mulligansByPlayer": 0
+      },
+      "POST_EXIT": {
+        "unstartedActions": 0,
+        "stackActions": 1,
+        "completedStacks": 0,
+        "abilityToStack": 1,
+        "mulligansByPlayer": 0
+      },
+      "RETIRED": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      }
+    },
+    "samplerRngCalls": 0,
+    "operationRngCalls": 0,
+    "engineStackAfterClose": 1,
+    "samples": [
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 288,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 288,
+        "bytesByRootMultiplicity": {
+          "1": 288
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          }
+        },
+        "issues": [],
+        "boundary": "BEFORE"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 2272,
+        "sharedBytes": 344,
+        "partialVisitedUnionBytes": 2272,
+        "bytesByRootMultiplicity": {
+          "1": 1928,
+          "2": 344
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 1208,
+            "referencesExamined": 53,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1208,
+            "exclusiveWithinDeclaredSetBytes": 864
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 840
+          }
+        },
+        "issues": [],
+        "boundary": "PENDING"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 1904,
+        "sharedBytes": 72,
+        "partialVisitedUnionBytes": 1904,
+        "bytesByRootMultiplicity": {
+          "1": 1832,
+          "2": 72
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 328,
+            "referencesExamined": 11,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 328,
+            "exclusiveWithinDeclaredSetBytes": 256
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 208,
+            "referencesExamined": 5,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 208,
+            "exclusiveWithinDeclaredSetBytes": 184
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1136
+          }
+        },
+        "issues": [],
+        "boundary": "STACKED"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 1904,
+        "sharedBytes": 72,
+        "partialVisitedUnionBytes": 1904,
+        "bytesByRootMultiplicity": {
+          "1": 1832,
+          "2": 72
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 328,
+            "referencesExamined": 11,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 328,
+            "exclusiveWithinDeclaredSetBytes": 256
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 208,
+            "referencesExamined": 5,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 208,
+            "exclusiveWithinDeclaredSetBytes": 184
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1136
+          }
+        },
+        "issues": [],
+        "boundary": "POST_EXIT"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 1736,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 1736,
+        "bytesByRootMultiplicity": {
+          "1": 1736
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 168,
+            "referencesExamined": 4,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 168,
+            "exclusiveWithinDeclaredSetBytes": 168
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 128,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 128,
+            "exclusiveWithinDeclaredSetBytes": 128
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1184
+          }
+        },
+        "issues": [],
+        "boundary": "RETIRED"
+      }
+    ]
+  },
+  {
+    "depth": 8,
+    "exit": "RESOLVE",
+    "states": {
+      "BEFORE": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "PENDING": {
+        "unstartedActions": 1,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "STACKED": {
+        "unstartedActions": 0,
+        "stackActions": 8,
+        "completedStacks": 0,
+        "abilityToStack": 8,
+        "mulligansByPlayer": 0
+      },
+      "REMOVAL_ENTRY": {
+        "unstartedActions": 0,
+        "stackActions": 8,
+        "completedStacks": 1,
+        "abilityToStack": 8,
+        "mulligansByPlayer": 0
+      },
+      "POST_EXIT": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "RETIRED": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      }
+    },
+    "samplerRngCalls": 0,
+    "operationRngCalls": 0,
+    "engineStackAfterClose": 0,
+    "samples": [
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 288,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 288,
+        "bytesByRootMultiplicity": {
+          "1": 288
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          }
+        },
+        "issues": [],
+        "boundary": "BEFORE"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 2272,
+        "sharedBytes": 344,
+        "partialVisitedUnionBytes": 2272,
+        "bytesByRootMultiplicity": {
+          "1": 1928,
+          "2": 344
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 1208,
+            "referencesExamined": 53,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1208,
+            "exclusiveWithinDeclaredSetBytes": 864
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 840
+          }
+        },
+        "issues": [],
+        "boundary": "PENDING"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 3584,
+        "sharedBytes": 240,
+        "partialVisitedUnionBytes": 3584,
+        "bytesByRootMultiplicity": {
+          "1": 3344,
+          "2": 240
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 1616,
+            "referencesExamined": 74,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1616,
+            "exclusiveWithinDeclaredSetBytes": 1376
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 768,
+            "referencesExamined": 26,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 768,
+            "exclusiveWithinDeclaredSetBytes": 576
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1136
+          }
+        },
+        "issues": [],
+        "boundary": "STACKED"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 3712,
+        "sharedBytes": 240,
+        "partialVisitedUnionBytes": 3712,
+        "bytesByRootMultiplicity": {
+          "1": 3472,
+          "2": 216,
+          "3": 24
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 1616,
+            "referencesExamined": 74,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1616,
+            "exclusiveWithinDeclaredSetBytes": 1376
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 216,
+            "referencesExamined": 6,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 216,
+            "exclusiveWithinDeclaredSetBytes": 192
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 768,
+            "referencesExamined": 26,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 768,
+            "exclusiveWithinDeclaredSetBytes": 576
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1136
+          }
+        },
+        "issues": [],
+        "boundary": "REMOVAL_ENTRY"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 1792,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 1792,
+        "bytesByRootMultiplicity": {
+          "1": 1792
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 3,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 128,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 128,
+            "exclusiveWithinDeclaredSetBytes": 128
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1184
+          }
+        },
+        "issues": [],
+        "boundary": "POST_EXIT"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 1816,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 1816,
+        "bytesByRootMultiplicity": {
+          "1": 1816
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 168,
+            "referencesExamined": 4,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 168,
+            "exclusiveWithinDeclaredSetBytes": 168
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 3,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 128,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 128,
+            "exclusiveWithinDeclaredSetBytes": 128
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1184
+          }
+        },
+        "issues": [],
+        "boundary": "RETIRED"
+      }
+    ]
+  },
+  {
+    "depth": 8,
+    "exit": "CLEAR",
+    "states": {
+      "BEFORE": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "PENDING": {
+        "unstartedActions": 1,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "STACKED": {
+        "unstartedActions": 0,
+        "stackActions": 8,
+        "completedStacks": 0,
+        "abilityToStack": 8,
+        "mulligansByPlayer": 0
+      },
+      "POST_EXIT": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "RETIRED": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      }
+    },
+    "samplerRngCalls": 0,
+    "operationRngCalls": 0,
+    "engineStackAfterClose": 0,
+    "samples": [
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 288,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 288,
+        "bytesByRootMultiplicity": {
+          "1": 288
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          }
+        },
+        "issues": [],
+        "boundary": "BEFORE"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 2272,
+        "sharedBytes": 344,
+        "partialVisitedUnionBytes": 2272,
+        "bytesByRootMultiplicity": {
+          "1": 1928,
+          "2": 344
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 1208,
+            "referencesExamined": 53,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1208,
+            "exclusiveWithinDeclaredSetBytes": 864
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 840
+          }
+        },
+        "issues": [],
+        "boundary": "PENDING"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 3584,
+        "sharedBytes": 240,
+        "partialVisitedUnionBytes": 3584,
+        "bytesByRootMultiplicity": {
+          "1": 3344,
+          "2": 240
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 1616,
+            "referencesExamined": 74,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1616,
+            "exclusiveWithinDeclaredSetBytes": 1376
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 768,
+            "referencesExamined": 26,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 768,
+            "exclusiveWithinDeclaredSetBytes": 576
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1136
+          }
+        },
+        "issues": [],
+        "boundary": "STACKED"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 1752,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 1752,
+        "bytesByRootMultiplicity": {
+          "1": 1752
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 168,
+            "referencesExamined": 4,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 168,
+            "exclusiveWithinDeclaredSetBytes": 168
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 4,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1184
+          }
+        },
+        "issues": [],
+        "boundary": "POST_EXIT"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 1776,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 1776,
+        "bytesByRootMultiplicity": {
+          "1": 1776
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 168,
+            "referencesExamined": 4,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 168,
+            "exclusiveWithinDeclaredSetBytes": 168
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 168,
+            "referencesExamined": 4,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 168,
+            "exclusiveWithinDeclaredSetBytes": 168
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 4,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1184
+          }
+        },
+        "issues": [],
+        "boundary": "RETIRED"
+      }
+    ]
+  },
+  {
+    "depth": 8,
+    "exit": "CLOSE_INFLIGHT",
+    "states": {
+      "BEFORE": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "PENDING": {
+        "unstartedActions": 1,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "STACKED": {
+        "unstartedActions": 0,
+        "stackActions": 8,
+        "completedStacks": 0,
+        "abilityToStack": 8,
+        "mulligansByPlayer": 0
+      },
+      "POST_EXIT": {
+        "unstartedActions": 0,
+        "stackActions": 8,
+        "completedStacks": 0,
+        "abilityToStack": 8,
+        "mulligansByPlayer": 0
+      },
+      "RETIRED": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      }
+    },
+    "samplerRngCalls": 0,
+    "operationRngCalls": 0,
+    "engineStackAfterClose": 8,
+    "samples": [
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 288,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 288,
+        "bytesByRootMultiplicity": {
+          "1": 288
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          }
+        },
+        "issues": [],
+        "boundary": "BEFORE"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 2272,
+        "sharedBytes": 344,
+        "partialVisitedUnionBytes": 2272,
+        "bytesByRootMultiplicity": {
+          "1": 1928,
+          "2": 344
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 1208,
+            "referencesExamined": 53,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1208,
+            "exclusiveWithinDeclaredSetBytes": 864
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 840
+          }
+        },
+        "issues": [],
+        "boundary": "PENDING"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 3584,
+        "sharedBytes": 240,
+        "partialVisitedUnionBytes": 3584,
+        "bytesByRootMultiplicity": {
+          "2": 240,
+          "1": 3344
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 1616,
+            "referencesExamined": 74,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1616,
+            "exclusiveWithinDeclaredSetBytes": 1376
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 768,
+            "referencesExamined": 26,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 768,
+            "exclusiveWithinDeclaredSetBytes": 576
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1136
+          }
+        },
+        "issues": [],
+        "boundary": "STACKED"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 3584,
+        "sharedBytes": 240,
+        "partialVisitedUnionBytes": 3584,
+        "bytesByRootMultiplicity": {
+          "2": 240,
+          "1": 3344
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 1616,
+            "referencesExamined": 74,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1616,
+            "exclusiveWithinDeclaredSetBytes": 1376
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 768,
+            "referencesExamined": 26,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 768,
+            "exclusiveWithinDeclaredSetBytes": 576
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1136
+          }
+        },
+        "issues": [],
+        "boundary": "POST_EXIT"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 1736,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 1736,
+        "bytesByRootMultiplicity": {
+          "1": 1736
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 168,
+            "referencesExamined": 4,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 168,
+            "exclusiveWithinDeclaredSetBytes": 168
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 128,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 128,
+            "exclusiveWithinDeclaredSetBytes": 128
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1184
+          }
+        },
+        "issues": [],
+        "boundary": "RETIRED"
+      }
+    ]
+  },
+  {
+    "depth": 32,
+    "exit": "RESOLVE",
+    "states": {
+      "BEFORE": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "PENDING": {
+        "unstartedActions": 1,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "STACKED": {
+        "unstartedActions": 0,
+        "stackActions": 32,
+        "completedStacks": 0,
+        "abilityToStack": 32,
+        "mulligansByPlayer": 0
+      },
+      "REMOVAL_ENTRY": {
+        "unstartedActions": 0,
+        "stackActions": 32,
+        "completedStacks": 1,
+        "abilityToStack": 32,
+        "mulligansByPlayer": 0
+      },
+      "POST_EXIT": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "RETIRED": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      }
+    },
+    "samplerRngCalls": 0,
+    "operationRngCalls": 0,
+    "engineStackAfterClose": 0,
+    "samples": [
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 288,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 288,
+        "bytesByRootMultiplicity": {
+          "1": 288
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          }
+        },
+        "issues": [],
+        "boundary": "BEFORE"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 2272,
+        "sharedBytes": 344,
+        "partialVisitedUnionBytes": 2272,
+        "bytesByRootMultiplicity": {
+          "1": 1928,
+          "2": 344
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 1208,
+            "referencesExamined": 53,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1208,
+            "exclusiveWithinDeclaredSetBytes": 864
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 840
+          }
+        },
+        "issues": [],
+        "boundary": "PENDING"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 9728,
+        "sharedBytes": 816,
+        "partialVisitedUnionBytes": 9728,
+        "bytesByRootMultiplicity": {
+          "1": 8912,
+          "2": 816
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 6224,
+            "referencesExamined": 290,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 6224,
+            "exclusiveWithinDeclaredSetBytes": 5408
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 2880,
+            "referencesExamined": 98,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 2880,
+            "exclusiveWithinDeclaredSetBytes": 2112
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1136
+          }
+        },
+        "issues": [],
+        "boundary": "STACKED"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 9856,
+        "sharedBytes": 816,
+        "partialVisitedUnionBytes": 9856,
+        "bytesByRootMultiplicity": {
+          "1": 9040,
+          "2": 792,
+          "3": 24
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 6224,
+            "referencesExamined": 290,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 6224,
+            "exclusiveWithinDeclaredSetBytes": 5408
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 216,
+            "referencesExamined": 6,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 216,
+            "exclusiveWithinDeclaredSetBytes": 192
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 2880,
+            "referencesExamined": 98,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 2880,
+            "exclusiveWithinDeclaredSetBytes": 2112
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1136
+          }
+        },
+        "issues": [],
+        "boundary": "REMOVAL_ENTRY"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 2176,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 2176,
+        "bytesByRootMultiplicity": {
+          "1": 2176
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 336,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 336,
+            "exclusiveWithinDeclaredSetBytes": 336
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 3,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 320,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 320,
+            "exclusiveWithinDeclaredSetBytes": 320
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1184
+          }
+        },
+        "issues": [],
+        "boundary": "POST_EXIT"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 2200,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 2200,
+        "bytesByRootMultiplicity": {
+          "1": 2200
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 168,
+            "referencesExamined": 4,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 168,
+            "exclusiveWithinDeclaredSetBytes": 168
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 336,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 336,
+            "exclusiveWithinDeclaredSetBytes": 336
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 3,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 320,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 320,
+            "exclusiveWithinDeclaredSetBytes": 320
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1184
+          }
+        },
+        "issues": [],
+        "boundary": "RETIRED"
+      }
+    ]
+  },
+  {
+    "depth": 32,
+    "exit": "CLEAR",
+    "states": {
+      "BEFORE": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "PENDING": {
+        "unstartedActions": 1,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "STACKED": {
+        "unstartedActions": 0,
+        "stackActions": 32,
+        "completedStacks": 0,
+        "abilityToStack": 32,
+        "mulligansByPlayer": 0
+      },
+      "POST_EXIT": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "RETIRED": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      }
+    },
+    "samplerRngCalls": 0,
+    "operationRngCalls": 0,
+    "engineStackAfterClose": 0,
+    "samples": [
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 288,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 288,
+        "bytesByRootMultiplicity": {
+          "1": 288
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          }
+        },
+        "issues": [],
+        "boundary": "BEFORE"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 2272,
+        "sharedBytes": 344,
+        "partialVisitedUnionBytes": 2272,
+        "bytesByRootMultiplicity": {
+          "1": 1928,
+          "2": 344
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 1208,
+            "referencesExamined": 53,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1208,
+            "exclusiveWithinDeclaredSetBytes": 864
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 840
+          }
+        },
+        "issues": [],
+        "boundary": "PENDING"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 9728,
+        "sharedBytes": 816,
+        "partialVisitedUnionBytes": 9728,
+        "bytesByRootMultiplicity": {
+          "1": 8912,
+          "2": 816
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 6224,
+            "referencesExamined": 290,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 6224,
+            "exclusiveWithinDeclaredSetBytes": 5408
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 2880,
+            "referencesExamined": 98,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 2880,
+            "exclusiveWithinDeclaredSetBytes": 2112
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1136
+          }
+        },
+        "issues": [],
+        "boundary": "STACKED"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 2136,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 2136,
+        "bytesByRootMultiplicity": {
+          "1": 2136
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 360,
+            "referencesExamined": 4,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 360,
+            "exclusiveWithinDeclaredSetBytes": 360
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 336,
+            "referencesExamined": 4,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 336,
+            "exclusiveWithinDeclaredSetBytes": 336
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1184
+          }
+        },
+        "issues": [],
+        "boundary": "POST_EXIT"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 2160,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 2160,
+        "bytesByRootMultiplicity": {
+          "1": 2160
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 168,
+            "referencesExamined": 4,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 168,
+            "exclusiveWithinDeclaredSetBytes": 168
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 360,
+            "referencesExamined": 4,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 360,
+            "exclusiveWithinDeclaredSetBytes": 360
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 336,
+            "referencesExamined": 4,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 336,
+            "exclusiveWithinDeclaredSetBytes": 336
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1184
+          }
+        },
+        "issues": [],
+        "boundary": "RETIRED"
+      }
+    ]
+  },
+  {
+    "depth": 32,
+    "exit": "CLOSE_INFLIGHT",
+    "states": {
+      "BEFORE": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "PENDING": {
+        "unstartedActions": 1,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "STACKED": {
+        "unstartedActions": 0,
+        "stackActions": 32,
+        "completedStacks": 0,
+        "abilityToStack": 32,
+        "mulligansByPlayer": 0
+      },
+      "POST_EXIT": {
+        "unstartedActions": 0,
+        "stackActions": 32,
+        "completedStacks": 0,
+        "abilityToStack": 32,
+        "mulligansByPlayer": 0
+      },
+      "RETIRED": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      }
+    },
+    "samplerRngCalls": 0,
+    "operationRngCalls": 0,
+    "engineStackAfterClose": 32,
+    "samples": [
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 288,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 288,
+        "bytesByRootMultiplicity": {
+          "1": 288
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          }
+        },
+        "issues": [],
+        "boundary": "BEFORE"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 2272,
+        "sharedBytes": 344,
+        "partialVisitedUnionBytes": 2272,
+        "bytesByRootMultiplicity": {
+          "1": 1928,
+          "2": 344
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 1208,
+            "referencesExamined": 53,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1208,
+            "exclusiveWithinDeclaredSetBytes": 864
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 840
+          }
+        },
+        "issues": [],
+        "boundary": "PENDING"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 9728,
+        "sharedBytes": 816,
+        "partialVisitedUnionBytes": 9728,
+        "bytesByRootMultiplicity": {
+          "1": 8912,
+          "2": 816
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 6224,
+            "referencesExamined": 290,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 6224,
+            "exclusiveWithinDeclaredSetBytes": 5408
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 2880,
+            "referencesExamined": 98,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 2880,
+            "exclusiveWithinDeclaredSetBytes": 2112
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1136
+          }
+        },
+        "issues": [],
+        "boundary": "STACKED"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 9728,
+        "sharedBytes": 816,
+        "partialVisitedUnionBytes": 9728,
+        "bytesByRootMultiplicity": {
+          "1": 8912,
+          "2": 816
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 144,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 144,
+            "exclusiveWithinDeclaredSetBytes": 144
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 6224,
+            "referencesExamined": 290,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 6224,
+            "exclusiveWithinDeclaredSetBytes": 5408
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 2880,
+            "referencesExamined": 98,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 2880,
+            "exclusiveWithinDeclaredSetBytes": 2112
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1136
+          }
+        },
+        "issues": [],
+        "boundary": "POST_EXIT"
+      },
+      {
+        "scope": "NAMED_BOUNDARY_REACHABILITY_NOT_TRANSIENT_PEAK",
+        "complete": true,
+        "unionBytes": 2120,
+        "sharedBytes": 0,
+        "partialVisitedUnionBytes": 2120,
+        "bytesByRootMultiplicity": {
+          "1": 2120
+        },
+        "roots": {
+          "unstartedActions": {
+            "family": "INDEX",
+            "visitedBytes": 168,
+            "referencesExamined": 4,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 168,
+            "exclusiveWithinDeclaredSetBytes": 168
+          },
+          "stackActions": {
+            "family": "INDEX",
+            "visitedBytes": 336,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 336,
+            "exclusiveWithinDeclaredSetBytes": 336
+          },
+          "completedStacks": {
+            "family": "INDEX",
+            "visitedBytes": 64,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 64,
+            "exclusiveWithinDeclaredSetBytes": 64
+          },
+          "abilityToStack": {
+            "family": "INDEX",
+            "visitedBytes": 320,
+            "referencesExamined": 2,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 320,
+            "exclusiveWithinDeclaredSetBytes": 320
+          },
+          "mulligansByPlayer": {
+            "family": "INDEX",
+            "visitedBytes": 48,
+            "referencesExamined": 1,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 48,
+            "exclusiveWithinDeclaredSetBytes": 48
+          },
+          "retainedSelectedAction": {
+            "family": "JSON",
+            "visitedBytes": 1184,
+            "referencesExamined": 55,
+            "excludedEngineIdentities": 0,
+            "excludedEngineEdges": 0,
+            "reachableBytes": 1184,
+            "exclusiveWithinDeclaredSetBytes": 1184
+          }
+        },
+        "issues": [],
+        "boundary": "RETIRED"
+      }
+    ]
+  }
+]
