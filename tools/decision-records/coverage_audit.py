@@ -44,13 +44,20 @@ class CoverageAudit:
         self.total = counts()
         self.admission_configs = {} if admission_groups is None else admission_groups
         self.owners = Counter()
+        self.has_v30 = False
+        self.draw_requests = Counter()
         self.entry_inventory = entry_inventory or {}
         self.entries = {key: Counter() for key in ('statuses', 'kinds', 'timings', 'stateBases', 'reasons')}
         self.entry_owners = set()
         self.entry_extensions = {3: entry_extensions or {}, 4: entry_extensions_v4 or {}, 5: entry_extensions_v5 or {}, 6: entry_extensions_v6 or {}, 7: entry_extensions_v7 or {}, 8: entry_extensions_v8 or {}, 9: entry_extensions_v9 or {}, 10: entry_extensions_v10 or {}, 11: entry_extensions_v11 or {}, 12: entry_extensions_v12 or {}, 13: entry_extensions_v13 or {}, 14: entry_extensions_v14 or {}, 15: entry_extensions_v15 or {}, 16: entry_extensions_v16 or {}, 17: entry_extensions_v17 or {}}
         self.observed_entry_extensions = {}
 
-    def observe(self, owner, boundary, context, *, run_id, game, turn, player, turn_basis, parent_omissions=None, entry_location=None):
+    def observe(self, owner, boundary, context, *, run_id, game, turn, player, turn_basis, parent_omissions=None, entry_location=None, parameter_receipt=None):
+        self.has_v30 |= context is not None and context['schemaVersion'] >= 30
+        if owner == 'CHOICE' and boundary == 'CONTROLLER_NUMBER_RANGE' and parameter_receipt is not None and parameter_receipt.get('kind') == 'DRAW_COUNT_REQUEST':
+            self.draw_requests['completeReceivedRequests'] += 1
+            projected = ((context or {}).get('policy') or {}).get('receivedParameters')
+            self.draw_requests['withPermittedParameters' if projected is not None and projected.get('kind') == 'DRAW_COUNT_REQUEST' else 'withoutPermittedParameters'] += 1
         if entry_location is not None:
             self.entry_owners.add(owner)
             for version, inventory in self.entry_extensions.items():
@@ -110,8 +117,12 @@ class CoverageAudit:
             for version, inventory in self.observed_entry_extensions.items():
                 result['entryLocationAudit']['knownInputBoundaryInventoryExtensionV' + str(version)] = inventory
             result['definitions']['byTurn'] += ' Present entry components supply their own clock with ENTRY_LOCATION; unavailable entries stay null with ENTRY_LOCATION_UNAVAILABLE. playerId remains the owning chooser, not the turn player.'
+        if self.has_v30:
+            result['drawCountRequestAudit'] = dict(schemaVersion=1, scope='OBSERVED_COMPLETE_DRAW_RECEIPTS_ONLY',
+                **{key:self.draw_requests[key] for key in ('completeReceivedRequests','withPermittedParameters','withoutPermittedParameters')},
+                unobservedRequestCount=None, trainingReady=False)
         if 'admissionStatuses' in self.total:
-            result['admissionAudit'] = dict(schemaVersion=1, scope='OBSERVED_V29_CONTEXT_REFERENCES_ONLY',
+            result['admissionAudit'] = dict(schemaVersion=1, scope='OBSERVED_V29_PLUS_CONTEXT_REFERENCES_ONLY' if self.has_v30 else 'OBSERVED_V29_CONTEXT_REFERENCES_ONLY',
                                           records=sum(self.total['admissionStatuses'].values()),
                                           statuses=dict(self.total['admissionStatuses']),
                                           policies=dict(self.total.get('admissionPolicies', {})))
@@ -133,10 +144,12 @@ def markdown(audit):
         yield 'Independent entry components: ' + json.dumps(audit['entryLocationAudit'], sort_keys=True) + '\n\n'
     if 'admissionAudit' in audit:
         admission = audit['admissionAudit']
-        yield 'Observed V29 admission receipts: ' + json.dumps({k: v for k, v in admission.items() if k != 'byConfiguration'}, sort_keys=True) + '\n\n'
+        yield ('Observed V29+ admission receipts: ' if admission['scope'] == 'OBSERVED_V29_PLUS_CONTEXT_REFERENCES_ONLY' else 'Observed V29 admission receipts: ') + json.dumps({k: v for k, v in admission.items() if k != 'byConfiguration'}, sort_keys=True) + '\n\n'
         for configuration in admission.get('byConfiguration', ()):
             yield 'Observed configuration: ' + json.dumps(configuration, sort_keys=True) + '\n\n'
         yield audit['definitions']['admission'] + '\n\n'
+    if 'drawCountRequestAudit' in audit:
+        yield 'Native draw-count receipts (not complete learning examples): ' + json.dumps(audit['drawCountRequestAudit'], sort_keys=True) + '\n\n'
     yield (f"Denominator: {audit['totals']['records']} observed records across parent decisions, standalone starts, "
            'nested target records and search operations. These overlap; they are not unique gameplay decisions. '
            'Unobserved decision count and complete learning-example count are unknown.\n\n')

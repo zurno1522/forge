@@ -1,0 +1,44 @@
+[
+  {
+    "original": "draw-baseline-decisions.jsonl",
+    "sha256": "2df54f57c2a8eb8641bcdab642f053438ed6bace50d0b472ff4b5c3d59b5f667",
+    "bytes": 16929406,
+    "archive": "draw-baseline-decisions.jsonl.gz",
+    "archiveBytes": 477677
+  },
+  {
+    "original": "draw-baseline-full.jsonl",
+    "sha256": "b7aa85b5888d1e43324d3173f252417d3a5d3b0fe7d6201d26f9dba13e911fee",
+    "bytes": 17346327,
+    "archive": "draw-baseline-full.jsonl.gz",
+    "archiveBytes": 554812
+  },
+  {
+    "original": "draw-decisions.jsonl",
+    "sha256": "0600612597feed24335722e17351111215823d262fb33124cc1ed9b2f0599ce4",
+    "bytes": 16930998,
+    "archive": "draw-decisions.jsonl.gz",
+    "archiveBytes": 476858
+  },
+  {
+    "original": "draw-full.jsonl",
+    "sha256": "6c414cb45ea8b0228543ef94bd597b3f020c410d8f740981130473185fb23f28",
+    "bytes": 17347919,
+    "archive": "draw-full.jsonl.gz",
+    "archiveBytes": 554168
+  },
+  {
+    "original": "simple-decisions.jsonl",
+    "sha256": "0f2be7eef0d7c50c388419c6b65185f2050a27fba235443c7b65e14a41564feb",
+    "bytes": 3923219,
+    "archive": "simple-decisions.jsonl.gz",
+    "archiveBytes": 121933
+  },
+  {
+    "original": "simple-full.jsonl",
+    "sha256": "a92fb854f994ebb3e52c59b69852c3a77eed17d7db61bd57b9bed940dfc78eae",
+    "bytes": 4095074,
+    "archive": "simple-full.jsonl.gz",
+    "archiveBytes": 151021
+  }
+]

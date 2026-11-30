@@ -11,7 +11,8 @@ loosening perspective/timing/missingness. The contract describes one current
 native request, not every possible consequence of its draw operation.
 The later [interface/wire contract](Draw-Count-Interface-Version-Contract.md#v31-separate-effective-chooser-hand-limit)
 places this hand limit in a separate chooser-only V31 component after V30
-native request support; neither profile is emitted yet.
+native request support. [V30 is implemented](../Simulation-Native-Draw-Request-Input.md);
+V31 hand-limit input remains the next unselected task.
 
 ## Boundary and permission
 
@@ -25,8 +26,8 @@ this document specifies observation permissions, not how to infer a family.
 
 Only values authorized at this boundary can be features. A complete, valid
 future family example requires this allowlist plus the semantic/domain and
-eligibility contracts. Current V29 does not implement the new hand-limit input
-or certify the family. Keep all existing exports `trainingReady=false`.
+eligibility contracts. Current V30 implements the typed native witness but lacks
+the new hand-limit input and family certification. Keep all existing exports `trainingReady=false`.
 
 ## Feature allowlist
 
@@ -44,7 +45,7 @@ flattening of the record, `policy`, request diagnostics or trace is allowed.
 | Current card presentations | Existing policy.cards fields only: owner/controller local relations, zone, tapped, faceDown, identityKnown, nullable name, current types/manaCost, nullable power/toughness and counters. Do not infer an unseen identity from a face-down presentation or a null field. | Existing `permittedCard` requires chooser visibility; private/opponent/library identities are not granted by this family. Current card data does not include a complete rule/keyword/ability description. |
 | Card collections | Treat permitted presentations as a multiset with local relational references. Preserve multiplicity; do not break indistinguishable-card ties using IDs, engine iteration order, private library/hand positions or diagnostic bindings. References cannot carry memory across views. | Existing capture canonicalizes hidden-order presentations; the family encoder must not turn collection offsets into hidden ordering features. Broader durable knowledge remains outside this design. |
 | Public active root stack | Existing policy.stack entries in their declared top-first order, kind/controller/source, public rootX and root target/dividedAmount fields, plus resolving/isResolving metadata. Only already proved local associations may be used. | Existing bounded root stack projection. A root target list is not a subability graph. Required unresolved/truncated stack or operation association rejects the initial family. |
-| Current numeric request | Exact received minimum/maximum, plus typed native draw-request meaning and affected-chooser role when supplied by the future approved capability. A wrapper/subability request need not equal the public stack root. | V3+ already permits scalar range values; current V29 lacks a draw caller witness. F2-E2-T2 / F2-E3-T2 own semantics/implementation; no complete effect-graph proof is required. |
+| Current numeric request | Exact received minimum/maximum, plus typed native draw-request meaning and affected-chooser role when supplied by V30. A wrapper/subability request need not equal the public stack root. | V3+ already permits scalar range values; V1–V29 lack a draw caller witness; V30 supplies the typed native witness. F2-E2-T2 / F2-E3-T2 own semantics/implementation; no complete effect-graph proof is required. |
 
 Permission to use a presentation does not establish that it contains every
 strategically relevant characteristic. Names do not authorize looking up

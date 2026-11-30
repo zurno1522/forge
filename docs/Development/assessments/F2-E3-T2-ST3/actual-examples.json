@@ -1,0 +1,1270 @@
+{
+  "scope": "Actual STARTED message excerpt; not a complete game stream",
+  "messages": [
+    {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 688,
+      "turn": 10,
+      "phase": "UPKEEP",
+      "choice": {
+        "choiceSchemaVersion": 1,
+        "choiceId": "choice:134",
+        "parentChoiceId": null,
+        "status": "STARTED",
+        "choiceType": "NUMBER_SELECTION",
+        "boundary": "CONTROLLER_NUMBER_RANGE",
+        "stage": "RESOLUTION",
+        "chooserPlayerId": 1,
+        "chooserKind": "AI",
+        "abilityId": 376,
+        "sourceId": 13,
+        "decisionId": null,
+        "actionId": null,
+        "candidateAbilityId": null,
+        "assessmentId": null,
+        "resolvingAbilityId": 377,
+        "entryLocation": {
+          "schemaVersion": 1,
+          "status": "CAPTURED",
+          "kind": "SELECTOR",
+          "timing": "BEFORE_SELECTOR",
+          "stateBasis": "RULES_STATE",
+          "turn": 10,
+          "phase": "UPKEEP",
+          "turnPlayerId": 0,
+          "reason": null
+        },
+        "options": {
+          "callbackParameters": {
+            "schemaVersion": 1,
+            "coverage": "COMPLETE",
+            "kind": "DRAW_COUNT_REQUEST",
+            "values": {
+              "minimum": 0,
+              "maximum": 2,
+              "drawer": {
+                "type": "PLAYER",
+                "id": 1
+              }
+            },
+            "reason": null
+          },
+          "minimum": 0,
+          "maximum": 2,
+          "coverage": "OBSERVED_RANGE"
+        },
+        "inputContext": {
+          "schemaVersion": 30,
+          "profile": "PERMITTED_CHOICE_VIEW_V30",
+          "timing": "BEFORE_SELECTOR",
+          "stateBasis": "RULES_STATE",
+          "admission": {
+            "schemaVersion": 1,
+            "policy": "FIXED_SHARE_PREFIX_V1",
+            "denominator": 1,
+            "observationSeed": null,
+            "ordinal": 80,
+            "status": "ADMITTED"
+          },
+          "perspective": {
+            "chooserPlayerId": 1,
+            "controllingPlayerId": 1
+          },
+          "status": "PARTIAL",
+          "coverage": {
+            "options": "DIAGNOSTIC_ONLY",
+            "receivedParameters": "RECEIVED_CALLBACK_PARAMETERS_V1",
+            "prompt": "CONTROLLER_REQUEST_V1",
+            "stack": "PUBLIC_ROOT_STACK_V1",
+            "history": "INCOMPLETE",
+            "playerView": "PERMITTED_CURRENT_FIELDS_V1",
+            "disclosures": "STACK_RESOLUTION"
+          },
+          "policy": {
+            "turn": 10,
+            "phase": "UPKEEP",
+            "turnPlayer": "p0",
+            "chooser": "p1",
+            "players": [
+              {
+                "entityRef": "p0",
+                "life": 18,
+                "handCount": 4,
+                "libraryCount": 48,
+                "floatingManaColors": []
+              },
+              {
+                "entityRef": "p1",
+                "life": 16,
+                "handCount": 4,
+                "libraryCount": 47,
+                "floatingManaColors": []
+              }
+            ],
+            "cards": [
+              {
+                "entityRef": "c0",
+                "owner": "p0",
+                "controller": "p0",
+                "zone": "Battlefield",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Island",
+                "types": "Basic Land - Island",
+                "manaCost": "no cost",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c1",
+                "owner": "p0",
+                "controller": "p0",
+                "zone": "Battlefield",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Island",
+                "types": "Basic Land - Island",
+                "manaCost": "no cost",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c2",
+                "owner": "p0",
+                "controller": "p0",
+                "zone": "Battlefield",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Island",
+                "types": "Basic Land - Island",
+                "manaCost": "no cost",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c3",
+                "owner": "p0",
+                "controller": "p0",
+                "zone": "Battlefield",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Watercourser",
+                "types": "Creature - Elemental",
+                "manaCost": "{2}{U}",
+                "power": 2,
+                "toughness": 3,
+                "counters": {}
+              },
+              {
+                "entityRef": "c4",
+                "owner": "p0",
+                "controller": "p0",
+                "zone": "Battlefield",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Island",
+                "types": "Basic Land - Island",
+                "manaCost": "no cost",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c5",
+                "owner": "p0",
+                "controller": "p0",
+                "zone": "Graveyard",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Ponder",
+                "types": "Sorcery",
+                "manaCost": "{U}",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c6",
+                "owner": "p0",
+                "controller": "p0",
+                "zone": "Graveyard",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Mana Leak",
+                "types": "Instant",
+                "manaCost": "{1}{U}",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c7",
+                "owner": "p0",
+                "controller": "p0",
+                "zone": "Graveyard",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Arcane Denial",
+                "types": "Instant",
+                "manaCost": "{1}{U}",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c8",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Battlefield",
+                "tapped": true,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Island",
+                "types": "Basic Land - Island",
+                "manaCost": "no cost",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c9",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Battlefield",
+                "tapped": true,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Island",
+                "types": "Basic Land - Island",
+                "manaCost": "no cost",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c10",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Battlefield",
+                "tapped": true,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Island",
+                "types": "Basic Land - Island",
+                "manaCost": "no cost",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c11",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Battlefield",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Island",
+                "types": "Basic Land - Island",
+                "manaCost": "no cost",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c12",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Battlefield",
+                "tapped": true,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Wind Drake",
+                "types": "Creature - Drake",
+                "manaCost": "{2}{U}",
+                "power": 2,
+                "toughness": 2,
+                "counters": {}
+              },
+              {
+                "entityRef": "c13",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Graveyard",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Ponder",
+                "types": "Sorcery",
+                "manaCost": "{U}",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c14",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Graveyard",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Wind Drake",
+                "types": "Creature - Drake",
+                "manaCost": "{2}{U}",
+                "power": 2,
+                "toughness": 2,
+                "counters": {}
+              },
+              {
+                "entityRef": "c15",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Graveyard",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Preordain",
+                "types": "Sorcery",
+                "manaCost": "{U}",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c16",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Graveyard",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Watercourser",
+                "types": "Creature - Elemental",
+                "manaCost": "{2}{U}",
+                "power": 2,
+                "toughness": 3,
+                "counters": {}
+              },
+              {
+                "entityRef": "c17",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Hand",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Cloudkin Seer",
+                "types": "Creature - Elemental Wizard",
+                "manaCost": "{2}{U}",
+                "power": 2,
+                "toughness": 1,
+                "counters": {}
+              },
+              {
+                "entityRef": "c18",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Hand",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Divination",
+                "types": "Sorcery",
+                "manaCost": "{2}{U}",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c19",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Hand",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Mana Leak",
+                "types": "Instant",
+                "manaCost": "{1}{U}",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c20",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Hand",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Watercourser",
+                "types": "Creature - Elemental",
+                "manaCost": "{2}{U}",
+                "power": 2,
+                "toughness": 3,
+                "counters": {}
+              }
+            ],
+            "stack": {
+              "entries": [
+                {
+                  "entityRef": "s0",
+                  "kind": "ABILITY",
+                  "controller": "p0",
+                  "source": null,
+                  "rootX": null,
+                  "targets": null,
+                  "targetsCoverage": "UNAVAILABLE"
+                },
+                {
+                  "entityRef": "s1",
+                  "kind": "ABILITY",
+                  "controller": "p0",
+                  "source": null,
+                  "rootX": null,
+                  "targets": null,
+                  "targetsCoverage": "UNAVAILABLE"
+                }
+              ],
+              "truncated": false,
+              "isResolving": true,
+              "resolving": "s0",
+              "resolvingCoverage": "CAPTURED"
+            },
+            "prompt": {
+              "kind": "NUMBER_RANGE",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "receivedParameters": {
+              "kind": "DRAW_COUNT_REQUEST",
+              "minimum": 0,
+              "maximum": 2,
+              "drawer": "p1"
+            },
+            "disclosedFacts": []
+          },
+          "diagnostics": {
+            "playerBindings": [
+              {
+                "id": 0,
+                "entityRef": "p0"
+              },
+              {
+                "id": 1,
+                "entityRef": "p1"
+              }
+            ],
+            "cardBindings": [
+              {
+                "entityRef": "c0",
+                "id": 34,
+                "gameTimestamp": 22
+              },
+              {
+                "entityRef": "c1",
+                "id": 41,
+                "gameTimestamp": 31
+              },
+              {
+                "entityRef": "c2",
+                "id": 45,
+                "gameTimestamp": 37
+              },
+              {
+                "entityRef": "c3",
+                "id": 20,
+                "gameTimestamp": 38
+              },
+              {
+                "entityRef": "c4",
+                "id": 38,
+                "gameTimestamp": 55
+              },
+              {
+                "entityRef": "c5",
+                "id": 59,
+                "gameTimestamp": 27
+              },
+              {
+                "entityRef": "c6",
+                "id": 25,
+                "gameTimestamp": 35
+              },
+              {
+                "entityRef": "c7",
+                "id": 13,
+                "gameTimestamp": 86
+              },
+              {
+                "entityRef": "c8",
+                "id": 110,
+                "gameTimestamp": 15
+              },
+              {
+                "entityRef": "c9",
+                "id": 109,
+                "gameTimestamp": 29
+              },
+              {
+                "entityRef": "c10",
+                "id": 97,
+                "gameTimestamp": 33
+              },
+              {
+                "entityRef": "c11",
+                "id": 104,
+                "gameTimestamp": 40
+              },
+              {
+                "entityRef": "c12",
+                "id": 114,
+                "gameTimestamp": 53
+              },
+              {
+                "entityRef": "c13",
+                "id": 120,
+                "gameTimestamp": 20
+              },
+              {
+                "entityRef": "c14",
+                "id": 116,
+                "gameTimestamp": 34
+              },
+              {
+                "entityRef": "c15",
+                "id": 70,
+                "gameTimestamp": 44
+              },
+              {
+                "entityRef": "c16",
+                "id": 78,
+                "gameTimestamp": 85
+              },
+              {
+                "entityRef": "c17",
+                "id": 61,
+                "gameTimestamp": 39
+              },
+              {
+                "entityRef": "c18",
+                "id": 68,
+                "gameTimestamp": 43
+              },
+              {
+                "entityRef": "c19",
+                "id": 87,
+                "gameTimestamp": 72
+              },
+              {
+                "entityRef": "c20",
+                "id": 80,
+                "gameTimestamp": 32
+              }
+            ],
+            "optionBindings": {
+              "truncated": false,
+              "items": [],
+              "coverage": "UNSUPPORTED"
+            },
+            "stackBindings": [
+              {
+                "entityRef": "s0",
+                "abilityId": 377,
+                "id": 40
+              },
+              {
+                "entityRef": "s1",
+                "abilityId": 375,
+                "id": 39
+              }
+            ]
+          },
+          "omissions": [
+            {
+              "component": "STACK",
+              "reason": "UNRESOLVED_BINDING"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 821,
+      "turn": 10,
+      "phase": "MAIN2",
+      "choice": {
+        "choiceSchemaVersion": 1,
+        "choiceId": "choice:170",
+        "parentChoiceId": null,
+        "status": "STARTED",
+        "choiceType": "NUMBER_SELECTION",
+        "boundary": "CONTROLLER_NUMBER_RANGE",
+        "stage": "RESOLUTION",
+        "chooserPlayerId": 1,
+        "chooserKind": "AI",
+        "abilityId": 405,
+        "sourceId": 24,
+        "decisionId": null,
+        "actionId": null,
+        "candidateAbilityId": null,
+        "assessmentId": null,
+        "resolvingAbilityId": 406,
+        "entryLocation": {
+          "schemaVersion": 1,
+          "status": "CAPTURED",
+          "kind": "SELECTOR",
+          "timing": "BEFORE_SELECTOR",
+          "stateBasis": "RULES_STATE",
+          "turn": 10,
+          "phase": "MAIN2",
+          "turnPlayerId": 0,
+          "reason": null
+        },
+        "options": {
+          "callbackParameters": {
+            "schemaVersion": 1,
+            "coverage": "COMPLETE",
+            "kind": "DRAW_COUNT_REQUEST",
+            "values": {
+              "minimum": 0,
+              "maximum": 3,
+              "drawer": {
+                "type": "PLAYER",
+                "id": 1
+              }
+            },
+            "reason": null
+          },
+          "minimum": 0,
+          "maximum": 3,
+          "coverage": "OBSERVED_RANGE"
+        },
+        "inputContext": {
+          "schemaVersion": 30,
+          "profile": "PERMITTED_CHOICE_VIEW_V30",
+          "timing": "BEFORE_SELECTOR",
+          "stateBasis": "RULES_STATE",
+          "admission": {
+            "schemaVersion": 1,
+            "policy": "FIXED_SHARE_PREFIX_V1",
+            "denominator": 1,
+            "observationSeed": null,
+            "ordinal": 81,
+            "status": "ADMITTED"
+          },
+          "perspective": {
+            "chooserPlayerId": 1,
+            "controllingPlayerId": 1
+          },
+          "status": "CAPTURED",
+          "coverage": {
+            "options": "DIAGNOSTIC_ONLY",
+            "receivedParameters": "RECEIVED_CALLBACK_PARAMETERS_V1",
+            "prompt": "CONTROLLER_REQUEST_V1",
+            "stack": "PUBLIC_ROOT_STACK_V1",
+            "history": "INCOMPLETE",
+            "playerView": "PERMITTED_CURRENT_FIELDS_V1",
+            "disclosures": "STACK_RESOLUTION"
+          },
+          "policy": {
+            "turn": 10,
+            "phase": "MAIN2",
+            "turnPlayer": "p0",
+            "chooser": "p1",
+            "players": [
+              {
+                "entityRef": "p0",
+                "life": 18,
+                "handCount": 4,
+                "libraryCount": 46,
+                "floatingManaColors": []
+              },
+              {
+                "entityRef": "p1",
+                "life": 12,
+                "handCount": 6,
+                "libraryCount": 45,
+                "floatingManaColors": []
+              }
+            ],
+            "cards": [
+              {
+                "entityRef": "c0",
+                "owner": "p0",
+                "controller": "p0",
+                "zone": "Battlefield",
+                "tapped": true,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Island",
+                "types": "Basic Land - Island",
+                "manaCost": "no cost",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c1",
+                "owner": "p0",
+                "controller": "p0",
+                "zone": "Battlefield",
+                "tapped": true,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Island",
+                "types": "Basic Land - Island",
+                "manaCost": "no cost",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c2",
+                "owner": "p0",
+                "controller": "p0",
+                "zone": "Battlefield",
+                "tapped": true,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Island",
+                "types": "Basic Land - Island",
+                "manaCost": "no cost",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c3",
+                "owner": "p0",
+                "controller": "p0",
+                "zone": "Battlefield",
+                "tapped": true,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Watercourser",
+                "types": "Creature - Elemental",
+                "manaCost": "{2}{U}",
+                "power": 4,
+                "toughness": 1,
+                "counters": {}
+              },
+              {
+                "entityRef": "c4",
+                "owner": "p0",
+                "controller": "p0",
+                "zone": "Battlefield",
+                "tapped": true,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Island",
+                "types": "Basic Land - Island",
+                "manaCost": "no cost",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c5",
+                "owner": "p0",
+                "controller": "p0",
+                "zone": "Battlefield",
+                "tapped": true,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Island",
+                "types": "Basic Land - Island",
+                "manaCost": "no cost",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c6",
+                "owner": "p0",
+                "controller": "p0",
+                "zone": "Battlefield",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Indentured Djinn",
+                "types": "Creature - Djinn",
+                "manaCost": "{1}{U}{U}",
+                "power": 4,
+                "toughness": 4,
+                "counters": {}
+              },
+              {
+                "entityRef": "c7",
+                "owner": "p0",
+                "controller": "p0",
+                "zone": "Graveyard",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Ponder",
+                "types": "Sorcery",
+                "manaCost": "{U}",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c8",
+                "owner": "p0",
+                "controller": "p0",
+                "zone": "Graveyard",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Mana Leak",
+                "types": "Instant",
+                "manaCost": "{1}{U}",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c9",
+                "owner": "p0",
+                "controller": "p0",
+                "zone": "Graveyard",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Arcane Denial",
+                "types": "Instant",
+                "manaCost": "{1}{U}",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c10",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Battlefield",
+                "tapped": true,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Island",
+                "types": "Basic Land - Island",
+                "manaCost": "no cost",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c11",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Battlefield",
+                "tapped": true,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Island",
+                "types": "Basic Land - Island",
+                "manaCost": "no cost",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c12",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Battlefield",
+                "tapped": true,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Island",
+                "types": "Basic Land - Island",
+                "manaCost": "no cost",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c13",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Battlefield",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Island",
+                "types": "Basic Land - Island",
+                "manaCost": "no cost",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c14",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Battlefield",
+                "tapped": true,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Wind Drake",
+                "types": "Creature - Drake",
+                "manaCost": "{2}{U}",
+                "power": 2,
+                "toughness": 2,
+                "counters": {}
+              },
+              {
+                "entityRef": "c15",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Graveyard",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Ponder",
+                "types": "Sorcery",
+                "manaCost": "{U}",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c16",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Graveyard",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Wind Drake",
+                "types": "Creature - Drake",
+                "manaCost": "{2}{U}",
+                "power": 2,
+                "toughness": 2,
+                "counters": {}
+              },
+              {
+                "entityRef": "c17",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Graveyard",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Preordain",
+                "types": "Sorcery",
+                "manaCost": "{U}",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c18",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Graveyard",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Watercourser",
+                "types": "Creature - Elemental",
+                "manaCost": "{2}{U}",
+                "power": 2,
+                "toughness": 3,
+                "counters": {}
+              },
+              {
+                "entityRef": "c19",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Hand",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Cloudkin Seer",
+                "types": "Creature - Elemental Wizard",
+                "manaCost": "{2}{U}",
+                "power": 2,
+                "toughness": 1,
+                "counters": {}
+              },
+              {
+                "entityRef": "c20",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Hand",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Divination",
+                "types": "Sorcery",
+                "manaCost": "{2}{U}",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c21",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Hand",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Island",
+                "types": "Basic Land - Island",
+                "manaCost": "no cost",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c22",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Hand",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Island",
+                "types": "Basic Land - Island",
+                "manaCost": "no cost",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c23",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Hand",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Mana Leak",
+                "types": "Instant",
+                "manaCost": "{1}{U}",
+                "power": null,
+                "toughness": null,
+                "counters": {}
+              },
+              {
+                "entityRef": "c24",
+                "owner": "p1",
+                "controller": "p1",
+                "zone": "Hand",
+                "tapped": false,
+                "faceDown": false,
+                "identityKnown": true,
+                "name": "Watercourser",
+                "types": "Creature - Elemental",
+                "manaCost": "{2}{U}",
+                "power": 2,
+                "toughness": 3,
+                "counters": {}
+              }
+            ],
+            "stack": {
+              "entries": [
+                {
+                  "entityRef": "s0",
+                  "kind": "ABILITY",
+                  "controller": "p0",
+                  "source": "c6",
+                  "rootX": null,
+                  "targets": [],
+                  "targetsCoverage": "ROOT_TARGETS_ONLY"
+                }
+              ],
+              "truncated": false,
+              "isResolving": true,
+              "resolving": "s0",
+              "resolvingCoverage": "CAPTURED"
+            },
+            "prompt": {
+              "kind": "NUMBER_RANGE",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "receivedParameters": {
+              "kind": "DRAW_COUNT_REQUEST",
+              "minimum": 0,
+              "maximum": 3,
+              "drawer": "p1"
+            },
+            "disclosedFacts": []
+          },
+          "diagnostics": {
+            "playerBindings": [
+              {
+                "id": 0,
+                "entityRef": "p0"
+              },
+              {
+                "id": 1,
+                "entityRef": "p1"
+              }
+            ],
+            "cardBindings": [
+              {
+                "entityRef": "c0",
+                "id": 34,
+                "gameTimestamp": 22
+              },
+              {
+                "entityRef": "c1",
+                "id": 41,
+                "gameTimestamp": 31
+              },
+              {
+                "entityRef": "c2",
+                "id": 45,
+                "gameTimestamp": 37
+              },
+              {
+                "entityRef": "c3",
+                "id": 20,
+                "gameTimestamp": 38
+              },
+              {
+                "entityRef": "c4",
+                "id": 38,
+                "gameTimestamp": 55
+              },
+              {
+                "entityRef": "c5",
+                "id": 43,
+                "gameTimestamp": 91
+              },
+              {
+                "entityRef": "c6",
+                "id": 24,
+                "gameTimestamp": 108
+              },
+              {
+                "entityRef": "c7",
+                "id": 59,
+                "gameTimestamp": 27
+              },
+              {
+                "entityRef": "c8",
+                "id": 25,
+                "gameTimestamp": 35
+              },
+              {
+                "entityRef": "c9",
+                "id": 13,
+                "gameTimestamp": 86
+              },
+              {
+                "entityRef": "c10",
+                "id": 110,
+                "gameTimestamp": 15
+              },
+              {
+                "entityRef": "c11",
+                "id": 109,
+                "gameTimestamp": 29
+              },
+              {
+                "entityRef": "c12",
+                "id": 97,
+                "gameTimestamp": 33
+              },
+              {
+                "entityRef": "c13",
+                "id": 104,
+                "gameTimestamp": 40
+              },
+              {
+                "entityRef": "c14",
+                "id": 114,
+                "gameTimestamp": 53
+              },
+              {
+                "entityRef": "c15",
+                "id": 120,
+                "gameTimestamp": 20
+              },
+              {
+                "entityRef": "c16",
+                "id": 116,
+                "gameTimestamp": 34
+              },
+              {
+                "entityRef": "c17",
+                "id": 70,
+                "gameTimestamp": 44
+              },
+              {
+                "entityRef": "c18",
+                "id": 78,
+                "gameTimestamp": 85
+              },
+              {
+                "entityRef": "c19",
+                "id": 61,
+                "gameTimestamp": 39
+              },
+              {
+                "entityRef": "c20",
+                "id": 68,
+                "gameTimestamp": 43
+              },
+              {
+                "entityRef": "c21",
+                "id": 91,
+                "gameTimestamp": 87
+              },
+              {
+                "entityRef": "c22",
+                "id": 93,
+                "gameTimestamp": 88
+              },
+              {
+                "entityRef": "c23",
+                "id": 87,
+                "gameTimestamp": 72
+              },
+              {
+                "entityRef": "c24",
+                "id": 80,
+                "gameTimestamp": 32
+              }
+            ],
+            "optionBindings": {
+              "truncated": false,
+              "items": [],
+              "coverage": "UNSUPPORTED"
+            },
+            "stackBindings": [
+              {
+                "entityRef": "s0",
+                "abilityId": 406,
+                "id": 49
+              }
+            ]
+          },
+          "omissions": []
+        }
+      }
+    }
+  ]
+}

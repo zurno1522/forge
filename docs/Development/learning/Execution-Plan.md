@@ -20,31 +20,34 @@ at the design level. Its [request-only scope decision](Draw-Count-Request-Scope-
 is **Complete (scoped), revised design**: both routes were compared and the
 request-only partially observed contract is the working design. Dependent
 input/eligibility specifications and implementation prerequisites are reconciled.
-The latest continuation selected **F2-E3-T2-ST1 — Complete (scoped)**,
+The preceding continuation selected **F2-E3-T2-ST1 — Complete (scoped)**,
 interface/version design only. The [interface contract](Draw-Count-Interface-Version-Contract.md)
 specifies the engine-owned request/controller seam, planned V30/V31 profiles,
 reader migration, hand-limit placement, acceptance cases and implementation
 order. The latest continuation selects the bounded **F2-E3-T2-ST2/ST3 V30
 implementation batch**, in that order, with separate commits and gap review.
-ST2 is Complete (scoped); ST3 is In progress. V31 hand limits, derived family exports,
-capability certification, training and benchmarks remain outside this batch.
-No runtime implementation, readiness change or F5
-pilot/objective is selected. A design may establish a blocker rather than
-silently widening the scope to make implementation possible.
+ST2 and ST3 are Complete (scoped); no task is currently active. V31 hand limits,
+derived family exports, capability certification, training and benchmarks remain
+outside this batch.
+The completed V30 batch is the only selected runtime implementation. No
+readiness change or F5 pilot/objective is selected. A design may establish a
+blocker rather than silently widening the scope to make implementation possible.
 
-The delivered scope is the family/boundary inventory, readiness matrix,
+The earlier design-audit scope was the family/boundary inventory, readiness matrix,
 bounded first-scope recommendation, draft input/action contract and owned gaps
 specified in [F2-E3-T1](Feature-2-Training-Contract.md#f2-e3-t1-audit-and-specify-the-next-training-contract-slice).
 The [audit/proposal](Training-Contract-Audit.md) satisfies that task's four design
 subtasks and exit criteria. Existing producer/consumer source and fixtures are
 evidence, not a new training campaign. F4-E1-T1 remains a candidate; neither this
-audit nor the selected dependency designs activate it or F2-E3-T2 automatically.
+audit nor the selected dependency designs automatically activated it or F2-E3-T2;
+the later continuations explicitly selected the V30 batch.
 
 The earlier completed selection was repository planning/documentation: define the five features,
 explain the epics contributing to each, backfill existing completed stories/tasks
 with evidence, and establish how future work is selected and decomposed.
-No runtime feature implementation, new profiling campaign, benchmark execution,
-model/framework selection, training run or external ticket creation is selected.
+That earlier hierarchy-consolidation selection included no runtime feature
+implementation, profiling/benchmark campaign, model/framework selection, training
+run or external ticket creation.
 
 This hierarchy-consolidation work is plan maintenance, not a sixth product
 feature or completion of F2's model-facing contract. The resulting feature/epic
@@ -55,13 +58,13 @@ implementation or user acceptance of every unresolved design choice.
 
 | Order | Story/task | Deliverable | Execution boundary |
 | --- | --- | --- | --- |
-| Selected implementation batch | F2-E3-T2-ST2 / F2-E3-T2-ST3 in [Feature 2](Feature-2-Training-Contract.md) | Implement compatible V30 native draw witness and reader/report support, with own gap review and separate commits. | ST2 complete; ST3 in progress before publication. No new streams consumed by an old reader. Follow the completed ST1 API/wire/dispatch contract. |
-| After compatible V30 | F2-E1-T3, then F2-E4-T3 in [Feature 2](Feature-2-Training-Contract.md) | V31 chooser hand-limit capture/reader, then opt-in scoped eligibility/derived export with actual tuple validation. | Planned, dependent on earlier slices; separate owners/commits. No global readiness flip, learner or benchmark campaign. |
+| Selected implementation batch | F2-E3-T2-ST2 / F2-E3-T2-ST3 in [Feature 2](Feature-2-Training-Contract.md) | Implement compatible V30 native draw witness and reader/report support, with own gap review and separate commits. | Complete (scoped). Producer/reader compatibility validated before publication. No new streams consumed by an old reader. Follow the completed ST1 API/wire/dispatch contract. |
+| Next candidate after compatible V30 | F2-E1-T3, then F2-E4-T3 in [Feature 2](Feature-2-Training-Contract.md) | V31 chooser hand-limit capture/reader, then opt-in scoped eligibility/derived export with actual tuple validation. | Hand-limit slice Ready, not selected; derived eligibility/export Planned and dependent on required inputs. Separate owners/commits. No global readiness flip, learner or benchmark campaign. |
 | Parallel design candidate | F4-E1-T1 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Versioned benchmark-charter proposal: comparison arms, corpus/budgets, dependencies and open decisions. | Design only; seeded test evidence can be reused, but no experiment campaign or hold-out data selection is silently finalized. |
 | Later | F3-E1-T2 and family design tasks in [Feature 3](Feature-3-Decision-Coverage.md) | Complete branch/entry inventories and combat/reactive/mulligan contracts informed by F2. | Coverage implementation gets its own selected stories/tasks after contracts and dependencies are resolved. |
 | Last | F5-E1-T1 in [Feature 5](Feature-5-Narrow-Learned-Pilot.md) | Bounded pilot/objective proposal once prerequisites are available. | Blocked/planned; no learner, neural framework or model authority is selected now. |
 
-F2-E3-T2-ST1 is complete; the rows above remain candidate work.
+The selected V30 batch is complete; the other rows above remain candidate work.
 Starting a selected task must
 update this file with its ID, scope, dependencies and acceptance/evidence links.
 The user may authorize a bounded group of already specified tasks; that does not
@@ -268,6 +271,48 @@ returns, failure identity and three added projection-field charges are exercised
 [Evidence](../assessments/F2-E3-T2-ST2/validation.json). Source/gap review found no
 remaining producer-scope defect. This is not a full-reactor or timing claim.
 
-ST3 is the next selected part of the batch. The V30 producer commit remains
-unpublished until its reader/report support is complete; no new stream is consumed
-by the old exporter. V31 hand-limit capture/derived eligibility stay unselected.
+At that checkpoint ST3 followed before publication; no new stream was consumed
+by the old exporter. Subsequent ST3 review found a receiver-ownership defect: an
+unregistered native controller could borrow the current controller perspective.
+The [separate producer follow-up](../assessments/F2-E3-T2-ST2/ownership-followup.json)
+passes the actual receiver explicitly and checks original/current ownership
+before reading typed metadata. Its regression fails before the fix; 441 selected
+Java cases, including 16 draw-count cases, pass afterward. No remaining producer
+scope defect was established. V31 hand-limit capture/derived eligibility stay
+unselected.
+
+## F2-E3-T2-ST3 reader completion and batch review
+
+Implemented strict V30 native receipt/role/range and own-entry policy validation,
+including specific diagnostic permission refusals, coverage denominators and
+profile/report inheritance. Added five reader/export unit methods; all 476 Python
+tests pass. Thirty saved absent/V1–V29 streams retain 209 byte-identical artifact
+files; the pre-change reader refuses V30. [Evidence](../assessments/F2-E3-T2-ST3/validation.json).
+
+Three smoke games (new draw-heavy mirror, its pre-change seven-class overlay
+control, simple decks) finish NORMAL. The new mirror records 12 complete native
+receipts and 12 permitted parameter projections. Full/filtered datasets, choices,
+examples and validation match; source provenance/count reports may differ. Its
+1,630 normalized engine events match the control, including two initial shuffles
+before GAME_STARTED. Recorded callback-accounting counts and native numeric
+counts match the control, with zero reported observation failures in that scope.
+Raw artifacts are archived losslessly with hashes; excerpts are not whole games.
+A [fourth smoke execution](../assessments/F2-E3-T2-ST3/owner-fixed-validation.json)
+repeats the draw mirror with the ownership-fixed producer: NORMAL, 12 received/
+permitted requests, the same 1,630 engine facts/order, matching callback counts,
+zero reported callback observation failures and matching full/filtered data files.
+Earlier receipts retain their original producer provenance.
+
+Review fixed standalone-versus-nested option-shape handling and required the
+new projection's numeric prompt; permission-refusal exceptions remain specific
+to the new kind. No remaining current-scope defect was established. This is
+correctness evidence, not a timing-neutrality/strength/certification claim.
+
+The selected V30 ST2/ST3 batch is complete with separate commits. Current
+producers emit V30; old data/readiness meanings and limits remain unchanged.
+The [runtime contract](../Simulation-Native-Draw-Request-Input.md) links actual
+output and validation. Next bounded candidate is **F2-E1-T3**, planned V31
+chooser hand-limit capture plus reader support; it is Ready, not selected.
+F2-E4-T3 derived eligibility/export follows required inputs/tuple validation.
+No V31 fields, --family option, global readiness flip, learner, benchmark or
+deferred optimization was added in this batch. F2 remains In progress.

@@ -49,9 +49,10 @@ future capability specification. A log hash proves artifact identity, not which
 uncommitted implementation produced it. Unknown provenance cannot silently
 certify a new capability.
 
-**Current result:** V1–V29 numeric inputs lack the new hand-limit capability and
-typed draw witness. The revised native request profile has no implemented or
-certified capability tuple. Consequently **no current row passes this proposed
+**Current result:** V1–V29 lack the typed native witness; V30 now implements
+it with [validated producer/reader support](../Simulation-Native-Draw-Request-Input.md).
+V1–V30 still lack the required V31 hand-limit capability and a certified family
+tuple. Consequently **no current row passes this proposed
 family contract**, even if its original diagnostic record validates normally.
 
 ## Ordered eligibility gates

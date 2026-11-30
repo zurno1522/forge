@@ -125,6 +125,6 @@ class NativeAdmissionValidationTests(unittest.TestCase):
 
     def test_v28_experimental_overlay_refuses_new_production_admission_instead_of_replacing_its_gate(self):
         production=Path(__file__).resolve().parents[2]/'forge-ai/src/main/java/forge/ai/AiInputContext.java';source=production.read_text()
-        self.assertIn('PERMITTED_CHOICE_VIEW_V29', source)
+        self.assertIn('PERMITTED_CHOICE_VIEW_V30', source)
         self.assertEqual(production.read_text(),source)
         with self.assertRaisesRegex(ValueError, 'source-boundary review'):runner.overlay_source(source)

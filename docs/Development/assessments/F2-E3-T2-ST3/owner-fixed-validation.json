@@ -1,0 +1,295 @@
+{
+  "task": "F2-E3-T2-ST3",
+  "scope": "Post-ownership-fix current-producer draw mirror, compared with the existing pre-V30 seven-class control",
+  "producerCommit": "3b561e1f9efb97822eae281268c114a4e64d6896",
+  "seed": 12111,
+  "decks": [
+    "choice-draw-count.dck",
+    "choice-draw-count.dck"
+  ],
+  "monteCarlo": "off",
+  "timeoutSeconds": 90,
+  "command": {
+    "workspaceFile": "/workspace/work/v30-games/owner-fixed-command.json",
+    "sha256": "b592911eaae5c88e943a8ca43cffde86380e6216552400cc872078cc0509923b",
+    "classpathSha256": "edda330b5d1bafe078af007a80602d96c136101bbc2659648d10604790df6dc1"
+  },
+  "initialTypes": [
+    "RUN_STARTED",
+    "SHUFFLE",
+    "SHUFFLE",
+    "GAME_STARTED"
+  ],
+  "finishes": [
+    {
+      "type": "GAME_EXECUTION_FINISHED",
+      "game": 1,
+      "status": "NORMAL"
+    },
+    {
+      "type": "RUN_FINISHED",
+      "status": "NORMAL",
+      "gamesNormal": 1,
+      "gamesTimedOut": 0,
+      "gamesFailed": 0
+    }
+  ],
+  "normalizedEngineEventsEqualToControl": true,
+  "normalizedEngineRecords": 1630,
+  "engineNormalization": "Exclude AI/RUN/administrative execution events and eventIndex/elapsed fields; preserve all remaining engine facts and order",
+  "summaries": {
+    "full": {
+      "executionStatuses": {
+        "NORMAL": 1
+      },
+      "runs": 1,
+      "games": 1,
+      "decisions": 124,
+      "trainingReady": false,
+      "drawCountRequestAudit": {
+        "schemaVersion": 1,
+        "scope": "OBSERVED_COMPLETE_DRAW_RECEIPTS_ONLY",
+        "completeReceivedRequests": 12,
+        "withPermittedParameters": 12,
+        "withoutPermittedParameters": 0,
+        "unobservedRequestCount": null,
+        "trainingReady": false
+      }
+    },
+    "decisions": {
+      "executionStatuses": {
+        "NORMAL": 1
+      },
+      "runs": 1,
+      "games": 1,
+      "decisions": 124,
+      "trainingReady": false,
+      "drawCountRequestAudit": {
+        "schemaVersion": 1,
+        "scope": "OBSERVED_COMPLETE_DRAW_RECEIPTS_ONLY",
+        "completeReceivedRequests": 12,
+        "withPermittedParameters": 12,
+        "withoutPermittedParameters": 0,
+        "unobservedRequestCount": null,
+        "trainingReady": false
+      }
+    }
+  },
+  "fullFilteredArtifactHashes": {
+    "full": {
+      "manifest.json": "01ba936b9adfd17ee20bc082d0a02daf612a45c9a43e0b268eeb747253233b8e",
+      "coverage.md": "03b5f2e0d6b84a3e01a098060e9abf2d2afdf25eaf3f03bf57ab7cf72ea3eb42",
+      "coverage.json": "665032013b39fa727537e3209c2e6128514bfd392ccdd6130df99d622fa94eda",
+      "examples.jsonl": "5f4e22204ee8db3f2b6afe484e0cd8cf3d0bda99e0f0d878604d38048ba6775b",
+      "validation.json": "12c7e71393397513f113ad8cc3313b2f003e652c04ecf8b3be5eea6aa559f20c",
+      "dataset.jsonl": "cfb85b32f1b98933950460ed3d4a4a5a3c8d0fd2763b80d007b479001efdb195",
+      "choices.jsonl": "b2cb319ac2b7ee03bd3f0e49db019e94393163a66c40e690da0201475440d5f0"
+    },
+    "decisions": {
+      "manifest.json": "622911135435fe9bb7b21547c0ef688625a8a358e08994afc79b12a80282ff25",
+      "coverage.md": "981e68d0049545a945492fb3350ef6e4f6d226cb17002b1fb068e7dcd2ebc708",
+      "coverage.json": "a602fab9d1d7ffdee1949502089ca4996304fe857f993ee5f6fb13cfec8ac4fa",
+      "examples.jsonl": "5f4e22204ee8db3f2b6afe484e0cd8cf3d0bda99e0f0d878604d38048ba6775b",
+      "validation.json": "12c7e71393397513f113ad8cc3313b2f003e652c04ecf8b3be5eea6aa559f20c",
+      "dataset.jsonl": "cfb85b32f1b98933950460ed3d4a4a5a3c8d0fd2763b80d007b479001efdb195",
+      "choices.jsonl": "b2cb319ac2b7ee03bd3f0e49db019e94393163a66c40e690da0201475440d5f0"
+    }
+  },
+  "fullFilteredArtifactHashEqual": {
+    "manifest.json": false,
+    "coverage.md": false,
+    "coverage.json": false,
+    "examples.jsonl": true,
+    "validation.json": true,
+    "dataset.jsonl": true,
+    "choices.jsonl": true
+  },
+  "observedCallbackAccountingCountsEqualToControl": true,
+  "observedBoundaryAccountingEqualToControl": true,
+  "observationAccounting": {
+    "schemaVersion": 1,
+    "scope": "ORIGINAL_AI_STANDALONE_CALLBACKS",
+    "runsPresent": 1,
+    "runsAbsent": 0,
+    "scopeComplete": true,
+    "overflowed": false,
+    "counts": {
+      "entered": 884,
+      "prepared": 872,
+      "omitted": 12,
+      "callbackStarted": 884,
+      "callbackReturned": 884,
+      "callbackThrew": 0,
+      "inputUnavailable": 0,
+      "startAttempts": 872,
+      "startReturned": 872,
+      "terminalAttempts": 872,
+      "terminalReturned": 872,
+      "finished": 884,
+      "observationFailures": 0,
+      "omittedUnsupported": 12,
+      "omittedClosed": 0,
+      "omittedFailure": 0
+    },
+    "collector": {
+      "collectorStarts": 872,
+      "collectorTerminals": 872
+    },
+    "byBoundary": {
+      "UNCLASSIFIED": {
+        "entered": 12,
+        "prepared": 0,
+        "omitted": 12,
+        "callbackStarted": 12,
+        "callbackReturned": 12,
+        "callbackThrew": 0,
+        "inputUnavailable": 0,
+        "startAttempts": 0,
+        "startReturned": 0,
+        "terminalAttempts": 0,
+        "terminalReturned": 0,
+        "finished": 12,
+        "observationFailures": 0,
+        "omittedUnsupported": 12,
+        "omittedClosed": 0,
+        "omittedFailure": 0
+      },
+      "AUTO_MANA_PAYMENT": {
+        "entered": 232,
+        "prepared": 232,
+        "omitted": 0,
+        "callbackStarted": 232,
+        "callbackReturned": 232,
+        "callbackThrew": 0,
+        "inputUnavailable": 0,
+        "startAttempts": 232,
+        "startReturned": 232,
+        "terminalAttempts": 232,
+        "terminalReturned": 232,
+        "finished": 232,
+        "observationFailures": 0,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0
+      },
+      "CONTROLLER_NUMBER_RANGE": {
+        "entered": 12,
+        "prepared": 12,
+        "omitted": 0,
+        "callbackStarted": 12,
+        "callbackReturned": 12,
+        "callbackThrew": 0,
+        "inputUnavailable": 0,
+        "startAttempts": 12,
+        "startReturned": 12,
+        "terminalAttempts": 12,
+        "terminalReturned": 12,
+        "finished": 12,
+        "observationFailures": 0,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0
+      },
+      "COST_VISITOR": {
+        "entered": 364,
+        "prepared": 364,
+        "omitted": 0,
+        "callbackStarted": 364,
+        "callbackReturned": 364,
+        "callbackThrew": 0,
+        "inputUnavailable": 0,
+        "startAttempts": 364,
+        "startReturned": 364,
+        "terminalAttempts": 364,
+        "terminalReturned": 364,
+        "finished": 364,
+        "observationFailures": 0,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0
+      },
+      "DRAW_AMOUNT_TARGET_POLICY": {
+        "entered": 112,
+        "prepared": 112,
+        "omitted": 0,
+        "callbackStarted": 112,
+        "callbackReturned": 112,
+        "callbackThrew": 0,
+        "inputUnavailable": 0,
+        "startAttempts": 112,
+        "startReturned": 112,
+        "terminalAttempts": 112,
+        "terminalReturned": 112,
+        "finished": 112,
+        "observationFailures": 0,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0
+      },
+      "MANA_SOURCE_OPTIONS": {
+        "entered": 132,
+        "prepared": 132,
+        "omitted": 0,
+        "callbackStarted": 132,
+        "callbackReturned": 132,
+        "callbackThrew": 0,
+        "inputUnavailable": 0,
+        "startAttempts": 132,
+        "startReturned": 132,
+        "terminalAttempts": 132,
+        "terminalReturned": 132,
+        "finished": 132,
+        "observationFailures": 0,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0
+      },
+      "TRIGGER_PREPARATION": {
+        "entered": 20,
+        "prepared": 20,
+        "omitted": 0,
+        "callbackStarted": 20,
+        "callbackReturned": 20,
+        "callbackThrew": 0,
+        "inputUnavailable": 0,
+        "startAttempts": 20,
+        "startReturned": 20,
+        "terminalAttempts": 20,
+        "terminalReturned": 20,
+        "finished": 20,
+        "observationFailures": 0,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0
+      }
+    },
+    "invocationsInFlightAtCutoffs": 0,
+    "callbacksInFlightAtCutoffs": 0,
+    "startsMissingAtCutoffs": 12,
+    "startRecordMissingFractionAtCutoffs": 0.013574660633484163,
+    "nestedInvocationCount": null,
+    "uninstrumentedDecisionCount": null
+  },
+  "archives": [
+    {
+      "original": "draw-owner-fixed-full.jsonl",
+      "sha256": "e92e0c2ffd4d079599847c274de2959f43c8d2d8686cd58ddf23497ee8ffdfac",
+      "bytes": 17347902,
+      "archive": "draw-owner-fixed-full.jsonl.gz",
+      "archiveBytes": 560951
+    },
+    {
+      "original": "draw-owner-fixed-decisions.jsonl",
+      "sha256": "09a7e2962deb79235f07d18c504c39823f4baccadde295be6dce10c37bdfa179",
+      "bytes": 16930981,
+      "archive": "draw-owner-fixed-decisions.jsonl.gz",
+      "archiveBytes": 484109
+    }
+  ],
+  "limits": [
+    "One additional game, not a benchmark or playing-strength claim.",
+    "Pre-V30 control uses the documented seven-class overlay, not an entire old build.",
+    "Observation failures/counts have the recorded original-controller callback scope; uninstrumented decisions remain unknown.",
+    "V31 hand limit, eligibility and learning are not implemented; trainingReady=false."
+  ]
+}

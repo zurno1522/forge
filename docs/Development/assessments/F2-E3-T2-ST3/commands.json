@@ -1,0 +1,46 @@
+{
+  "scope": "Command settings; full workspace command array hash pins the source",
+  "workspaceCommandFile": "/workspace/work/v30-games/commands.json",
+  "sha256": "4c62d093c68589553c5a734e1cc752db0299b283817951a25d601a8b8df4f259",
+  "games": {
+    "draw": {
+      "-f": "constructed",
+      "-mc": "off",
+      "-n": "1",
+      "-s": "12111",
+      "-c": "90",
+      "decks": [
+        "choice-draw-count.dck",
+        "choice-draw-count.dck"
+      ],
+      "classpathSha256": "edda330b5d1bafe078af007a80602d96c136101bbc2659648d10604790df6dc1",
+      "baselineOverlay": false
+    },
+    "draw-baseline": {
+      "-f": "constructed",
+      "-mc": "off",
+      "-n": "1",
+      "-s": "12111",
+      "-c": "90",
+      "decks": [
+        "choice-draw-count.dck",
+        "choice-draw-count.dck"
+      ],
+      "classpathSha256": "f8dcf539ad2c428590cfe0b2091f422f79806970c2e406a32196d8b44d0184d9",
+      "baselineOverlay": true
+    },
+    "simple": {
+      "-f": "constructed",
+      "-mc": "off",
+      "-n": "1",
+      "-s": "12001",
+      "-c": "90",
+      "decks": [
+        "trace-green.dck",
+        "trace-red.dck"
+      ],
+      "classpathSha256": "edda330b5d1bafe078af007a80602d96c136101bbc2659648d10604790df6dc1",
+      "baselineOverlay": false
+    }
+  }
+}

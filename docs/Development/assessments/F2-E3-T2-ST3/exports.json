@@ -1,0 +1,110 @@
+{
+  "summaries": {
+    "draw-full": {
+      "executionStatuses": {
+        "NORMAL": 1
+      },
+      "runs": 1,
+      "games": 1,
+      "decisions": 124,
+      "trainingReady": false,
+      "drawCountRequestAudit": {
+        "schemaVersion": 1,
+        "scope": "OBSERVED_COMPLETE_DRAW_RECEIPTS_ONLY",
+        "completeReceivedRequests": 12,
+        "withPermittedParameters": 12,
+        "withoutPermittedParameters": 0,
+        "unobservedRequestCount": null,
+        "trainingReady": false
+      }
+    },
+    "draw-decisions": {
+      "executionStatuses": {
+        "NORMAL": 1
+      },
+      "runs": 1,
+      "games": 1,
+      "decisions": 124,
+      "trainingReady": false,
+      "drawCountRequestAudit": {
+        "schemaVersion": 1,
+        "scope": "OBSERVED_COMPLETE_DRAW_RECEIPTS_ONLY",
+        "completeReceivedRequests": 12,
+        "withPermittedParameters": 12,
+        "withoutPermittedParameters": 0,
+        "unobservedRequestCount": null,
+        "trainingReady": false
+      }
+    },
+    "draw-baseline-full": {
+      "executionStatuses": {
+        "NORMAL": 1
+      },
+      "runs": 1,
+      "games": 1,
+      "decisions": 124,
+      "trainingReady": false
+    },
+    "draw-baseline-decisions": {
+      "executionStatuses": {
+        "NORMAL": 1
+      },
+      "runs": 1,
+      "games": 1,
+      "decisions": 124,
+      "trainingReady": false
+    },
+    "simple-full": {
+      "executionStatuses": {
+        "NORMAL": 1
+      },
+      "runs": 1,
+      "games": 1,
+      "decisions": 78,
+      "trainingReady": false
+    },
+    "simple-decisions": {
+      "executionStatuses": {
+        "NORMAL": 1
+      },
+      "runs": 1,
+      "games": 1,
+      "decisions": 78,
+      "trainingReady": false
+    }
+  },
+  "fullFilteredArtifactHashEqual": {
+    "draw": {
+      "manifest.json": false,
+      "coverage.md": false,
+      "coverage.json": false,
+      "examples.jsonl": true,
+      "validation.json": true,
+      "dataset.jsonl": true,
+      "choices.jsonl": true
+    },
+    "draw-baseline": {
+      "manifest.json": false,
+      "coverage.md": false,
+      "coverage.json": false,
+      "examples.jsonl": true,
+      "validation.json": true,
+      "dataset.jsonl": true,
+      "choices.jsonl": true
+    },
+    "simple": {
+      "manifest.json": false,
+      "coverage.md": false,
+      "coverage.json": false,
+      "examples.jsonl": true,
+      "validation.json": true,
+      "dataset.jsonl": true,
+      "choices.jsonl": true
+    }
+  },
+  "sourceProvenanceAndCountsMayDiffer": [
+    "manifest.json",
+    "coverage.json",
+    "coverage.md"
+  ]
+}

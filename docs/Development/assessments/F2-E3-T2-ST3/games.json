@@ -1,0 +1,177 @@
+{
+  "games": {
+    "draw-baseline-full": {
+      "records": 3639,
+      "types": {
+        "RUN_STARTED": 1,
+        "SHUFFLE": 4,
+        "GAME_STARTED": 1,
+        "ZONE_CHANGE": 260,
+        "STARTING_HAND_FINALIZED": 2,
+        "TURN_BEGAN": 28,
+        "PHASE_CHANGED": 360,
+        "AI_DECISION": 124,
+        "AI_ACTION_EXECUTION": 138,
+        "LAND_PLAYED": 27,
+        "AI_SUBORDINATE_CHOICE": 1744,
+        "CARD_TAPPED": 282,
+        "MANA_POOL_CHANGED": 264,
+        "STACK_ADDED": 80,
+        "CARDS_DRAWN": 60,
+        "STACK_RESOLVED": 72,
+        "STACK_REMOVED": 80,
+        "ATTACKERS_DECLARED": 28,
+        "TURN_ENDED": 27,
+        "STACK_COUNTERED": 8,
+        "SCRY": 3,
+        "BLOCKERS_DECLARED": 5,
+        "PLAYER_DAMAGED": 8,
+        "LIFE_LOST": 5,
+        "CARDS_DISCARDED": 3,
+        "ENTITY_DAMAGED": 18,
+        "CARD_DESTROYED": 2,
+        "PLAYER_LOST": 1,
+        "GAME_OUTCOME": 1,
+        "GAME_FINISHED": 1,
+        "GAME_EXECUTION_FINISHED": 1,
+        "RUN_FINISHED": 1
+      },
+      "drawRequests": 0,
+      "initialTypes": [
+        "RUN_STARTED",
+        "SHUFFLE",
+        "SHUFFLE",
+        "GAME_STARTED"
+      ],
+      "finishes": [
+        {
+          "type": "GAME_EXECUTION_FINISHED",
+          "game": 1,
+          "status": "NORMAL"
+        },
+        {
+          "type": "RUN_FINISHED",
+          "status": "NORMAL",
+          "gamesNormal": 1,
+          "gamesTimedOut": 0,
+          "gamesFailed": 0
+        }
+      ]
+    },
+    "draw-full": {
+      "records": 3639,
+      "types": {
+        "RUN_STARTED": 1,
+        "SHUFFLE": 4,
+        "GAME_STARTED": 1,
+        "ZONE_CHANGE": 260,
+        "STARTING_HAND_FINALIZED": 2,
+        "TURN_BEGAN": 28,
+        "PHASE_CHANGED": 360,
+        "AI_DECISION": 124,
+        "AI_ACTION_EXECUTION": 138,
+        "LAND_PLAYED": 27,
+        "AI_SUBORDINATE_CHOICE": 1744,
+        "CARD_TAPPED": 282,
+        "MANA_POOL_CHANGED": 264,
+        "STACK_ADDED": 80,
+        "CARDS_DRAWN": 60,
+        "STACK_RESOLVED": 72,
+        "STACK_REMOVED": 80,
+        "ATTACKERS_DECLARED": 28,
+        "TURN_ENDED": 27,
+        "STACK_COUNTERED": 8,
+        "SCRY": 3,
+        "BLOCKERS_DECLARED": 5,
+        "PLAYER_DAMAGED": 8,
+        "LIFE_LOST": 5,
+        "CARDS_DISCARDED": 3,
+        "ENTITY_DAMAGED": 18,
+        "CARD_DESTROYED": 2,
+        "PLAYER_LOST": 1,
+        "GAME_OUTCOME": 1,
+        "GAME_FINISHED": 1,
+        "GAME_EXECUTION_FINISHED": 1,
+        "RUN_FINISHED": 1
+      },
+      "drawRequests": 12,
+      "initialTypes": [
+        "RUN_STARTED",
+        "SHUFFLE",
+        "SHUFFLE",
+        "GAME_STARTED"
+      ],
+      "finishes": [
+        {
+          "type": "GAME_EXECUTION_FINISHED",
+          "game": 1,
+          "status": "NORMAL"
+        },
+        {
+          "type": "RUN_FINISHED",
+          "status": "NORMAL",
+          "gamesNormal": 1,
+          "gamesTimedOut": 0,
+          "gamesFailed": 0
+        }
+      ]
+    },
+    "simple-full": {
+      "records": 1614,
+      "types": {
+        "RUN_STARTED": 1,
+        "SHUFFLE": 2,
+        "GAME_STARTED": 1,
+        "ZONE_CHANGE": 103,
+        "STARTING_HAND_FINALIZED": 2,
+        "TURN_BEGAN": 24,
+        "PHASE_CHANGED": 310,
+        "AI_SUBORDINATE_CHOICE": 626,
+        "AI_DECISION": 78,
+        "AI_ACTION_EXECUTION": 62,
+        "LAND_PLAYED": 17,
+        "ATTACKERS_DECLARED": 24,
+        "CARD_TAPPED": 107,
+        "MANA_POOL_CHANGED": 84,
+        "STACK_ADDED": 19,
+        "STACK_RESOLVED": 19,
+        "STACK_REMOVED": 19,
+        "TURN_ENDED": 23,
+        "CARDS_DRAWN": 23,
+        "ENTITY_DAMAGED": 18,
+        "CARD_DESTROYED": 11,
+        "BLOCKERS_DECLARED": 13,
+        "PLAYER_DAMAGED": 13,
+        "LIFE_LOST": 10,
+        "PLAYER_LOST": 1,
+        "GAME_OUTCOME": 1,
+        "GAME_FINISHED": 1,
+        "GAME_EXECUTION_FINISHED": 1,
+        "RUN_FINISHED": 1
+      },
+      "drawRequests": 0,
+      "initialTypes": [
+        "RUN_STARTED",
+        "SHUFFLE",
+        "SHUFFLE",
+        "GAME_STARTED"
+      ],
+      "finishes": [
+        {
+          "type": "GAME_EXECUTION_FINISHED",
+          "game": 1,
+          "status": "NORMAL"
+        },
+        {
+          "type": "RUN_FINISHED",
+          "status": "NORMAL",
+          "gamesNormal": 1,
+          "gamesTimedOut": 0,
+          "gamesFailed": 0
+        }
+      ]
+    }
+  },
+  "normalizedDrawEngineEventsEqual": true,
+  "engineNormalization": "Exclude AI/RUN/administrative execution events and eventIndex/elapsed fields; preserve all remaining engine facts and order"
+}

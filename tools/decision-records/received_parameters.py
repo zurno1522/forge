@@ -1,6 +1,7 @@
 """Typed request arguments at audited callbacks; no option-pool permission."""
 
 SHAPES = {
+    'DRAW_COUNT_REQUEST': {'drawer', 'minimum', 'maximum'},
     'DAMAGE_POLICY_REQUEST': {'operation','mandatory'},
     'DRAW_POLICY_REQUEST': {'mandatory'},
     'MAX_X_CALCULATION_REQUEST': {'effect'},
@@ -17,7 +18,7 @@ SHAPES = {
     'ENTITY_ATTACHMENT_ROLES': {'entities'}, 'ENTITY_ATTACKER_ROLES': {'entities'},
     'ENTITY_MANA_VALUE_LIMIT': {'manaValueLimit'}, 'ENTITY_COUNTER_REQUEST': {'counterType', 'amount', 'target'},
 }
-NUMBER_KINDS = {'NONE', 'VOTER', 'COUNTER_AMOUNT', 'COUNTER_TRANSFER_AMOUNT'}
+NUMBER_KINDS = {'DRAW_COUNT_REQUEST', 'NONE', 'VOTER', 'COUNTER_AMOUNT', 'COUNTER_TRANSFER_AMOUNT'}
 ENTITY_KINDS = {'NONE', 'ENTITY_CARD_ROLE', 'ENTITY_TARGET_ROLE', 'ENTITY_MANA_VALUE_LIMIT', 'ENTITY_COUNTER_REQUEST', 'ENTITY_ATTACHMENT_ROLES', 'ENTITY_ATTACKER_ROLES'}
 TRIGGER_KINDS = {'TRIGGER_REQUIREMENT'}
 MANA_KINDS = {'MANA_POOL_REQUEST'}
@@ -33,7 +34,7 @@ MAX_X_CALCULATION_KINDS = {'MAX_X_CALCULATION_REQUEST'}
 DRAW_POLICY_KINDS = {'DRAW_POLICY_REQUEST'}
 DAMAGE_POLICY_KINDS = {'DAMAGE_POLICY_REQUEST'}
 DAMAGE_OPERATIONS = {'CAN_PLAY','TRIGGER','LIFE_DRAIN'}
-MIN_PROFILE = {'DAMAGE_POLICY_REQUEST': 28, 'DRAW_POLICY_REQUEST': 27, 'MAX_X_CALCULATION_REQUEST': 26, 'EXILE_RANKING_REQUEST': 25, 'DISCARD_PICK_REQUEST': 24, 'DISCARD_BATCH_REQUEST': 23, 'SACRIFICE_PICK_REQUEST': 22, 'CARD_PAYMENT_REQUEST': 21, 'MANA_SOURCE_REQUEST': 20, 'MANA_POOL_REQUEST': 19, 'TRIGGER_REQUIREMENT': 17, 'ENTITY_ATTACHMENT_ROLES': 18, 'ENTITY_ATTACKER_ROLES': 18}
+MIN_PROFILE = {'DRAW_COUNT_REQUEST': 30, 'DAMAGE_POLICY_REQUEST': 28, 'DRAW_POLICY_REQUEST': 27, 'MAX_X_CALCULATION_REQUEST': 26, 'EXILE_RANKING_REQUEST': 25, 'DISCARD_PICK_REQUEST': 24, 'DISCARD_BATCH_REQUEST': 23, 'SACRIFICE_PICK_REQUEST': 22, 'CARD_PAYMENT_REQUEST': 21, 'MANA_SOURCE_REQUEST': 20, 'MANA_POOL_REQUEST': 19, 'TRIGGER_REQUIREMENT': 17, 'ENTITY_ATTACHMENT_ROLES': 18, 'ENTITY_ATTACKER_ROLES': 18}
 ROLE_LIST_KINDS = {'ENTITY_ATTACHMENT_ROLES', 'ENTITY_ATTACKER_ROLES'}
 MAX_ROLE_LIST = 64
 MANA_SHARDS = {'B2', 'BG', 'BGP', 'BLACK', 'BLUE', 'BP', 'BR', 'BRP', 'CB', 'CG', 'COLORED_X', 'COLORLESS', 'CR', 'CU', 'CW', 'G2', 'GENERIC', 'GP', 'GREEN', 'GU', 'GUP', 'GW', 'GWP', 'R2', 'RED', 'RG', 'RGP', 'RP', 'RW', 'RWP', 'S', 'U2', 'UB', 'UBP', 'UP', 'UR', 'URP', 'W2', 'WB', 'WBP', 'WHITE', 'WP', 'WU', 'WUP', 'X'}
@@ -47,6 +48,7 @@ def integer(value): return isinstance(value, int) and not isinstance(value, bool
 
 
 def roles(kind):
+    if kind == 'DRAW_COUNT_REQUEST': return {'drawer': {'PLAYER'}}
     if kind == 'VOTER': return {'voter': {'PLAYER'}}
     if kind == 'ENTITY_CARD_ROLE': return {'entity': {'CARD'}}
     return {key: {'CARD', 'PLAYER'} for key in SHAPES[kind] & {'source', 'target'}}
@@ -59,6 +61,9 @@ def role_array(value):
 
 
 def scalars(kind, values):
+    if kind == 'DRAW_COUNT_REQUEST':
+        require(integer(values['minimum']) and values['minimum'] == 0
+                and integer(values['maximum']) and 0 < values['maximum'] < (1 << 31), 'invalid draw-count bounds')
     if kind=='DAMAGE_POLICY_REQUEST':
         require(isinstance(values['operation'],str) and values['operation'] in DAMAGE_OPERATIONS, 'invalid Damage operation')
         require(isinstance(values['mandatory'],bool) if values['operation']=='TRIGGER' else values['mandatory'] is None, 'invalid operation mandatory flag')
@@ -103,6 +108,7 @@ def receipt(value, family, typed_reference, version=16):
         require(kind is None and value['values'] is None and value['reason'] == 'UNSUPPORTED', 'unsupported shape carries values'); return
     require(isinstance(kind, str) and kind in allowed, 'unknown or wrong-family shape')
     require(version >= MIN_PROFILE.get(kind, 16), 'shape requires a newer profile')
+    if kind == 'DRAW_COUNT_REQUEST': require(value['coverage'] == 'COMPLETE', 'draw-count receipt cannot be a bounded prefix')
     if value['coverage'] == 'UNAVAILABLE':
         require(value['values'] is None and value['reason'] == 'OUTSIDE_CAPTURED_PREFIX', 'invalid bounded refusal'); return
     require(value['coverage'] == 'COMPLETE' and value['reason'] is None
@@ -118,7 +124,7 @@ def receipt(value, family, typed_reference, version=16):
         typed_reference(ref, ref['type'])
 
 
-def projection(value, coverage, player_refs, cards, omissions, allowed, version=16, chooser=None):
+def projection(value, coverage, player_refs, cards, omissions, allowed, version=16, chooser=None, *, state_basis=None, resolving=False):
     require(coverage in ('RECEIVED_CALLBACK_PARAMETERS_V1','UNSUPPORTED','UNAVAILABLE'), 'unknown capability')
     if not allowed: require(coverage == 'UNSUPPORTED' and value is None, 'parameters at unaudited boundary')
     require((value is not None) == (coverage == 'RECEIVED_CALLBACK_PARAMETERS_V1'), 'capability/projection mismatch')
@@ -128,6 +134,9 @@ def projection(value, coverage, player_refs, cards, omissions, allowed, version=
     require(isinstance(value, dict) and isinstance(value.get('kind'), str) and value['kind'] in SHAPES, 'unknown shape')
     kind = value['kind']; require(version >= MIN_PROFILE.get(kind, 16), 'shape requires a newer profile')
     require(set(value) == {'kind'} | SHAPES[kind], 'invalid projected fields'); scalars(kind, value)
+    if kind == 'DRAW_COUNT_REQUEST':
+        require(state_basis == 'RULES_STATE' and resolving is True and value['drawer'] == chooser,
+                'draw-count projection lacks rules resolution or actual chooser')
     public = {c['entityRef'] for c in cards if c['zone'] in ('Battlefield','Command','Graveyard','Stack') or c['zone'] == 'Exile' and not c['faceDown']}
     for key in list_roles(kind):
         role_array(value[key])
@@ -146,14 +155,35 @@ def projection(value, coverage, player_refs, cards, omissions, allowed, version=
 
 def arguments(choice):
     context = choice['inputContext']; value = (context['policy'] or {}).get('receivedParameters')
-    if context['policy'] is None: return
     received = choice['options']['callbackParameters']
+    draw = received['kind'] == 'DRAW_COUNT_REQUEST'
+    if draw:
+        require(context['schemaVersion'] >= 30 and choice['choiceType'] == 'NUMBER_SELECTION'
+                and choice['boundary'] == 'CONTROLLER_NUMBER_RANGE' and 'entryLocation' in choice,
+                'draw-count request lacks its own numeric entry/profile')
+        raw = received['values']; options = choice['options']
+        require(raw['drawer'] == dict(type='PLAYER', id=choice['chooserPlayerId'])
+                and (raw['minimum'], raw['maximum']) == (options['minimum'], options['maximum']),
+                'draw-count receipt differs from actual chooser/range')
+    if context['policy'] is None: return
+    permitted_draw = (context['stateBasis'] == 'RULES_STATE' and context['timing'] == 'BEFORE_SELECTOR'
+                      and choice['stage'] == 'RESOLUTION' and context['policy']['stack']['isResolving'] is True)
+
     require(context['coverage']['receivedParameters'] != 'UNSUPPORTED', 'audited parameter capability silently absent')
     if value is None:
         reasons = {o['reason'] for o in context['omissions'] if o['component'] == 'PARAMETERS'}
+        if draw and not permitted_draw:
+            require('UNSUPPORTED' in reasons, 'draw-count permission refusal lacks matching omission')
+            return
         require(('UNRESOLVED_BINDING' in reasons and (any(received['values'][key] is not None for key in roles(received['kind'])) or any(received['values'][key] for key in list_roles(received['kind'])))) if received['coverage'] == 'COMPLETE' else received['reason'] in reasons, 'parameter refusal differs from receipt')
         return
     require(received['coverage'] == 'COMPLETE' and value['kind'] == received['kind'], 'unsupported/different received shape claims features')
+    if value['kind'] == 'DRAW_COUNT_REQUEST':
+        require(permitted_draw, 'draw-count features outside resolution entry')
+        prompt = context['policy'].get('prompt')
+        require(isinstance(prompt, dict) and prompt.get('kind') == 'NUMBER_RANGE'
+                and context['coverage']['prompt'] == 'CONTROLLER_REQUEST_V1',
+                'draw-count features lack their received numeric prompt')
     diagnostic = context['diagnostics']; kind = value['kind']
     bindings = {b['entityRef']: dict(type='PLAYER', id=b['id']) for b in diagnostic['playerBindings']}
     bindings.update({b['entityRef']: dict(type='CARD', id=b['id'], gameTimestamp=b['gameTimestamp']) for b in diagnostic['cardBindings']})

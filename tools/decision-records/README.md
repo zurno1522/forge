@@ -7,7 +7,13 @@ export/analysis tools; their availability does not imply a completed learner.
 
 Optional inline choice contexts are documented in [the implemented partial-view profile](../../docs/Development/Simulation-Input-Context.md).
 
-V29 retains prefix admission by default. Opt in to deterministic thinning with
+V30 adds [native conditional draw-count request receipts](../../docs/Development/Simulation-Native-Draw-Request-Input.md)
+with exact drawer/range and rules/resolution permission checks. Planning and
+nonresolution receipts remain diagnostic. Existing V1–V29 streams retain their
+meaning; older readers refuse V30. Hand-limit input and the optional derived
+family export remain planned, so all current exports stay trainingReady=false.
+
+V30 retains V29 prefix admission by default. Opt in to deterministic thinning with
 `-input-policy hash4 -observation-seed 7` alongside `-log-decisions` and/or
 `-log-game`. The observation seed is separate from `-s`; sampled views remain
 explicit unavailable records with unchanged callbacks. See the

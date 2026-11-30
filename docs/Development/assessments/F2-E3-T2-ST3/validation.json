@@ -1,0 +1,93 @@
+{
+  "task": "F2-E3-T2-ST3",
+  "producerCommit": "6c36f440f72",
+  "pythonTests": 476,
+  "newPythonTestMethods": 5,
+  "javaValidation": "../F2-E3-T2-ST2/validation.json",
+  "gamesNormal": 4,
+  "newDrawRequests": 12,
+  "newDrawRequestsWithPermittedParameters": 12,
+  "normalizedDrawControlEngineEventsEqual": true,
+  "normalizedEngineRecords": 1630,
+  "initialShufflesBeforeGameStarted": 2,
+  "fullFilteredDataFilesEqual": [
+    "dataset.jsonl",
+    "choices.jsonl",
+    "examples.jsonl",
+    "validation.json"
+  ],
+  "legacyStreams": 30,
+  "legacyArtifactFilesByteIdentical": 209,
+  "observedCallbackAccountingCountsEqualToControl": true,
+  "nativeNumberRangeAccountingEqualToControl": true,
+  "recordedCallbackObservationFailures": 0,
+  "nativeNumberRangeAccounting": {
+    "entered": 12,
+    "prepared": 12,
+    "omitted": 0,
+    "callbackStarted": 12,
+    "callbackReturned": 12,
+    "callbackThrew": 0,
+    "inputUnavailable": 0,
+    "startAttempts": 12,
+    "startReturned": 12,
+    "terminalAttempts": 12,
+    "terminalReturned": 12,
+    "finished": 12,
+    "observationFailures": 0,
+    "omittedUnsupported": 0,
+    "omittedClosed": 0,
+    "omittedFailure": 0
+  },
+  "rawArtifacts": {
+    "workspaceRoot": "/workspace/work/v30-games",
+    "losslesslyArchived": true
+  },
+  "limits": [
+    "Four smoke executions: original mirror, pre-change control, simple game, then one owner-fixed repeat; not a benchmark",
+    "Seven-class overlay is an engine-event control, not a performance comparison",
+    "Java focused/broad suites overlap; not a full test-reactor claim",
+    "Counts are observed callback/receipt scopes, not all opportunities or complete learning examples",
+    "V31 hand limit and family certification/derived export remain pending; trainingReady=false"
+  ],
+  "readerFiles": [
+    {
+      "path": "tools/decision-records/coverage_audit.py",
+      "sha256": "6f44940f789ca409e605db18acd2f0922d7c248ead9103d3b44dd24fe63ed621"
+    },
+    {
+      "path": "tools/decision-records/export.py",
+      "sha256": "63a9bd2fe5a628ab76db73a9a686da1dbd6a471ef503801a95e110f45b67e727"
+    },
+    {
+      "path": "tools/decision-records/input_context.py",
+      "sha256": "4125c97216386f5d32ab002a3a41af7d8edc01f41b61e79d48c6950eddc38ce2"
+    },
+    {
+      "path": "tools/decision-records/received_parameters.py",
+      "sha256": "4d2cf74238e1c0457f1b36a1b8f5617ad9e5c373c2fb54fa922237df5d4badbd"
+    },
+    {
+      "path": "tools/decision-records/test_draw_count_request.py",
+      "sha256": "462fdaace6fa3be0ef435304ca8a40b1b4b304dabcc536404a5a1ee91ffccdc2"
+    },
+    {
+      "path": "tools/decision-records/test_game_admission.py",
+      "sha256": "02c80ffd4512558577a6de3a09d33faf14cd0bfbbe6a716da6a704330881f0ba"
+    }
+  ],
+  "pythonRun": {
+    "log": "/workspace/work/v30-reader-final-reviewed.log",
+    "sha256": "aa96c80370bb7afac7b5bd230379856828e7cab6066a323c8d9f5babf6aa2b55"
+  },
+  "preChangeReaderRejectsV30": true,
+  "producerCommitScope": "Original three smoke executions; preserved as initial checkpoint evidence",
+  "finalProducerCommit": "3b561e1f9efb97822eae281268c114a4e64d6896",
+  "javaOwnershipFollowup": "../F2-E3-T2-ST2/ownership-followup.json",
+  "finalSelectedJavaTests": 441,
+  "initialGamesNormal": 3,
+  "additionalOwnerFixedGamesNormal": 1,
+  "additionalGameValidation": "owner-fixed-validation.json",
+  "newDrawRequestsScope": "12 in each new-producer draw mirror; original and owner-fixed repeat, not independent workloads",
+  "finalReaderHistoricalBytesRechecked": true
+}

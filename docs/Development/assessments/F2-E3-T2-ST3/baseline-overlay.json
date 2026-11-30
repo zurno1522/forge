@@ -1,0 +1,13 @@
+{
+  "revision": "caafd7ae65e",
+  "scope": "Seven pre-V30 classes over otherwise current build; engine-event control only, not whole-build performance comparison",
+  "files": {
+    "forge-ai/src/main/java/forge/ai/AiChoiceRecorder.java": "6918c531f459e7aab9ffe64b8c7581429d7bff837eb56d139df5c1896ff0be2f",
+    "forge-ai/src/main/java/forge/ai/AiInputContext.java": "b58641d2cfaa57bf74fb3a5c839ae490810a38c862d5fb918ea6868a0d0a09dc",
+    "forge-ai/src/main/java/forge/ai/AiNumberChoiceRecorder.java": "ed5157e50543300b9f326bc39b375e1d98d3b4818612446a912cce00bfd75c39",
+    "forge-ai/src/main/java/forge/ai/AiReceivedParameters.java": "ef0c2e69512df91144aa24f18150b276648cd9d6dc8f58b325241d1bbf7b035e",
+    "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java": "45c6737f7154158be7fa01d4c94202c3f4e9f3897e0abbf64873e7bccea1a590",
+    "forge-game/src/main/java/forge/game/player/PlayerController.java": "52f435cb9ab6bad30adf9912b659b9db40eb75f9a70f0b9e9c1b8ba235e21018",
+    "forge-game/src/main/java/forge/game/ability/effects/DrawEffect.java": "5fea8730e0ff86f71fba98f5ed45358a60554c895fa1371350c1b3a9cb26a6fe"
+  }
+}

@@ -8,7 +8,9 @@ This specifies the next implementation slices for
 [DRAW_COUNT_REQUEST_V1](Draw-Count-Request-Scope-Decision.md), the
 [permitted input contract](Draw-Count-Input-Contract.md) and
 [eligibility rules](Draw-Count-Eligibility.md). No runtime fields, API, profile,
-derived artifact or certification are implemented by this document.
+derived artifact or certification are implemented by this document. Subsequent
+[V30 ST2/ST3 implementation](../Simulation-Native-Draw-Request-Input.md) now emits
+and reads the typed request; V31/derived artifacts remain planned.
 
 ## Decisions and ownership
 
@@ -20,8 +22,9 @@ derived artifact or certification are implemented by this document.
 | Effective hand limit | Separate chooser-only component, outside players and request parameters, with tagged LIMITED/UNLIMITED semantics. Planned subsequent profile V31. | F2-E1-T3 |
 | Family dataset | Optional derived request dataset/rejection ledger, separately versioned and explicitly requested. General diagnostic exports/readiness retain their meanings. | F2-E4-T3 |
 
-Profile numbers 30 and 31 are **planned allocations** after current V29. They
-are not emitted now. Recheck allocation before implementation; if another
+Profile numbers 30 and 31 were **planned allocations** after the V29 baseline. They
+were not emitted at design delivery. V30 is now implemented by ST2/ST3; V31
+is not emitted. Recheck the remaining allocation before implementation; if another
 selected change consumes them, update this contract/consumer tests rather than
 reuse a number for different semantics. No unrelated schema or budget change is
 included. Choice schema, action/decision IDs, lifecycle and engine ordering stay
@@ -30,7 +33,7 @@ unchanged.
 ## Engine carrier and controller seam
 
 Add the following engine-owned types/signature under forge-game; names are the
-specified API design, not currently compiled declarations:
+specified API design, subsequently implemented by ST2:
 
 ```java
 public record NumberChoiceContext(Origin origin, SpellAbility ability,
@@ -353,5 +356,5 @@ cannot prove an unaudited producer trustworthy, and this design grants no
 complete effect/Markov/strength guarantee. Test the actual new units when they
 exist; this documentation-only task adds no runtime tests, game results or
 performance claims. Validation is source inspection, local links/anchors,
-hierarchy/status and whitespace checks. Current producers still emit V29 and
-all current exports remain trainingReady=false.
+hierarchy/status and whitespace checks. At design delivery producers emitted V29; the subsequent ST2/ST3 batch emits
+V30 with validated reader support. All current exports remain trainingReady=false.

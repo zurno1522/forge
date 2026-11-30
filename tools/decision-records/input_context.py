@@ -17,6 +17,7 @@ PROFILES = {1: PROFILE, 2: 'PERMITTED_CHOICE_VIEW_V2', 3: 'PERMITTED_CHOICE_VIEW
             5: 'PERMITTED_CHOICE_VIEW_V5', 6: 'PERMITTED_CHOICE_VIEW_V6', 7: 'PERMITTED_CHOICE_VIEW_V7', 8: 'PERMITTED_CHOICE_VIEW_V8', 9: 'PERMITTED_CHOICE_VIEW_V9', 10: 'PERMITTED_CHOICE_VIEW_V10', 11: 'PERMITTED_CHOICE_VIEW_V11', 12: 'PERMITTED_CHOICE_VIEW_V12', 13: 'PERMITTED_CHOICE_VIEW_V13', 14: 'PERMITTED_CHOICE_VIEW_V14', 15: 'PERMITTED_CHOICE_VIEW_V15', 16: 'PERMITTED_CHOICE_VIEW_V16', 17: 'PERMITTED_CHOICE_VIEW_V17', 18: 'PERMITTED_CHOICE_VIEW_V18', 19: 'PERMITTED_CHOICE_VIEW_V19', 20: 'PERMITTED_CHOICE_VIEW_V20', 21: 'PERMITTED_CHOICE_VIEW_V21', 22: 'PERMITTED_CHOICE_VIEW_V22', 23: 'PERMITTED_CHOICE_VIEW_V23', 24: 'PERMITTED_CHOICE_VIEW_V24', 25: 'PERMITTED_CHOICE_VIEW_V25', 26: 'PERMITTED_CHOICE_VIEW_V26', 27: 'PERMITTED_CHOICE_VIEW_V27', 28: 'PERMITTED_CHOICE_VIEW_V28'}
 ZONE_BRANCHES = {'ORDINARY_HIDDEN_ORIGIN', 'SAME_NAME_HIDDEN_ORIGIN', 'EACH_TYPE_HIDDEN_ORIGIN', 'HEIST', 'DRAFT'}
 PROFILES[29] = 'PERMITTED_CHOICE_VIEW_V29'
+PROFILES[30] = 'PERMITTED_CHOICE_VIEW_V30'
 TIMINGS = {'BEFORE_SELECTOR', 'BEFORE_OPERATION', 'AFTER_SELECTION_BEFORE_APPLICATION', 'UNESTABLISHED'}
 STATE_BASES = {'RULES_STATE', 'PLANNING_WORKING_STATE', 'UNESTABLISHED'}
 REASONS = {'HIDDEN', 'UNSUPPORTED', 'OUTSIDE_CAPTURED_PREFIX', 'UNRESOLVED_BINDING',
@@ -238,7 +239,8 @@ def validate(value, chooser_id, known_players=None, *, parameters_allowed=False)
     if version >= 3:
         validate_prompt(policy['prompt'], coverage['prompt'], refs, omissions, value['stateBasis'], version)
     if version >= 16:
-        _parameters.projection(policy['receivedParameters'], coverage['receivedParameters'], refs, cards, omissions, parameters_allowed, version, policy['chooser'])
+        _parameters.projection(policy['receivedParameters'], coverage['receivedParameters'], refs, cards, omissions, parameters_allowed, version, policy['chooser'],
+                               state_basis=value['stateBasis'], resolving=policy['stack']['isResolving'])
     if version >= 4:
         validate_option_links(diagnostic['optionBindings'], refs, cards)
 
