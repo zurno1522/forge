@@ -1,5 +1,19 @@
 # Development cost probe
 
+## Typed collector/accounting owner fields
+
+Run `run-boundary-memory.py --workload collector-owners` with the same required
+classpath/JDK/profile/new-output arguments as the other memory workloads, then
+run `validate-collector-owner-memory.py RESULTS --output validation.json`.
+CONTROL/CURRENT use the same producer with the independent agent off/on. Exact
+field contracts classify inline storage, JSON/index/borrowed edges and named
+engine/writer/subscription/exception fences. Shared controller counters and
+caller roots are deduplicated; unknown schemas produce incomplete totals.
+This is a fenced reachable footprint, not exclusive heap, CPU or a peak study.
+Disabled/marked-copy fixtures retain the initial collector setup but must not
+acquire input state through observation. Source ledgers remain after close for
+final accounting; closed does not mean zero retained bytes.
+
 ## Populated stack identity lifetimes
 
 The separate OPT-005 stack workload uses real selected free spells and real

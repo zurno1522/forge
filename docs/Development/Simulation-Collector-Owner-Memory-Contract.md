@@ -42,3 +42,7 @@ Recorder/attempt/target/search/provenance holders and their wider lifetimes belo
 to priority 2, with their own typed adapter extension and fixtures. CPU/JIT and
 cross-host/peak work stay separate; no speedup or learning-readiness claim follows
 from this checkpoint.
+
+The [implementation and gap review](Simulation-Collector-Owner-Memory-Assessment.md)
+delivers this typed collector/accounting scope with real shared-source and
+retirement evidence. The other owner/lifetime scopes remain separate work.

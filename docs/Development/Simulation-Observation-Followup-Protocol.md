@@ -16,7 +16,7 @@ included in the completed checkpoints.
 
 | Priority | Owner and next bounded deliverable | Evidence required to close that scope |
 | --- | --- | --- |
-| 1 | OPT-005 typed owner-field inventory/adapters, collector/accounting first | Account for every nonstatic field as inline storage, traversed owned/borrowed storage, or an explicitly named fence. Reject new/unclassified fields. Deduplicate selected owner roots together, including controller-owned accounting cells also referenced by the collector. Measure real active/retired cases and writer storage separately. This still does not establish JVM-exclusive allocation ownership. |
+| 1: delivered scoped checkpoint | OPT-005 [typed collector/accounting fields](Simulation-Collector-Owner-Memory-Assessment.md) | Account for every nonstatic field as inline storage, traversed owned/borrowed storage, or an explicitly named fence. Reject new/unclassified fields. Deduplicate selected owner roots together, including controller-owned accounting cells also referenced by the collector. Measure real active/retired cases and writer storage separately. This still does not establish JVM-exclusive allocation ownership. |
 | 2 | OPT-005 parent target/search/provenance lifetimes and wider exits | Extend the typed contract to recorder/attempt/provenance holders, then populate actual target/search material. Separate counter-pending/final removal, direct/nonstack, overlapping and all-player scopes rather than claiming them from untargeted single-chooser casts. Cover disabled/copy/error/timeout retirement and still-readable published data. Use controlled engine operations; Monte Carlo wall-clock games are not deterministic before/after controls. |
 | 3 | OPT-005 CPU/JIT diagnostic protocol | Retain the matched fixture, preconditioning, rotations and unchanged-source controls. Add bounded phase/thread correlation and compilation/execution-stack diagnostics in separate diagnostic JVMs; measure profiler overhead independently. Require a reproducible variant-specific effect beyond unchanged-control variation before selecting a CPU optimization. Do not subtract the calibrated timer floor or treat whole-trial compilation totals as method-level attribution. |
 | 4 | OPT-005 independent-host replay | Repeat the fixed protocol on another independently measured host/JDK/layout with complete provenance. The current evidence comes from one host; another JVM here is not cross-host replication. Keep raw distributions and control variation rather than normalizing away host differences. Existing runners provide the starting protocol, not a completed cross-host result. |
@@ -73,7 +73,8 @@ roadmap now point to delivered assessments and this remaining order. This is a
 documentation correction, not an undiscovered engine defect.
 
 No current production fix is selected by the broader memory/CPU questions. The
-typed owner adapters and broader fixture implementations are still pending;
+collector/accounting adapter checkpoint is delivered; recorder/provenance
+adapters and broader lifetime fixtures remain priority 2;
 exact-peak research and independent-host evidence remain open. Controlled-player,
 team/search-control permissions, direct/nonstack disclosure lifetimes and durable
 historical knowledge retain their separate coverage designs. Full legal sets,

@@ -20,7 +20,7 @@ import java.util.function.ToLongFunction;
 public final class BoundaryFootprint {
     public enum Family { JSON, INDEX, SHALLOW }
     public record Root(Object value, Family family) { }
-    private record Pending(Object value, boolean listStorageSentinel) { }
+    private record Pending(Object value, boolean listStorageSentinel, Family family) { }
     private static boolean sentinel(Object value, String type, String name) {
         try {
             var field = Class.forName(type, false, BoundaryFootprint.class.getClassLoader()).getDeclaredField(name);
@@ -54,6 +54,9 @@ public final class BoundaryFootprint {
                 "forge.ai.AiInputAdmission", "forge.ai.AiInputCaptureConfig").contains(value.getClass().getName()));
     }
     public static Map<String, Object> measure(Map<String, Root> roots, ToLongFunction<Object> size, int limit) {
+        return measure(roots, size, limit, null);
+    }
+    public static Map<String, Object> measure(Map<String, Root> roots, ToLongFunction<Object> size, int limit, OwnerFieldPolicy policy) {
         if (limit < 1 || roots.isEmpty()) { throw new IllegalArgumentException("Positive limit and named roots required"); }
         var membership = new IdentityHashMap<Object, BitSet>();
         var sizes = new IdentityHashMap<Object, Long>();
@@ -63,53 +66,91 @@ public final class BoundaryFootprint {
         try {
             for (int index = 0; index < names.size(); index++) {
                 String name = names.get(index); Root root = roots.get(name);
-                var seen = new IdentityHashMap<Object, Boolean>();
+                var seen = new IdentityHashMap<Object, Integer>();
                 var fenced = new IdentityHashMap<Object, Boolean>();
+                var opaque = new IdentityHashMap<Object, Boolean>();
+                var fieldFences = new LinkedHashMap<String, Long>();
+                var classifications = new LinkedHashMap<String, Object>();
+                var ownerCounts = new LinkedHashMap<String, Long>();
+                var primitiveStates = new LinkedHashMap<String, List<Map<String, Object>>>();
                 var pending = new ArrayDeque<Pending>();
-                if (root.value != null) { pending.add(new Pending(root.value, false)); }
-                long bytes = 0, edges = 0, references = 0;
+                if (root.value != null) { pending.add(new Pending(root.value, false, root.family)); }
+                long bytes = 0, edges = 0, references = 0, opaqueEdges = 0;
                 try {
                     scan: while (!pending.isEmpty()) {
                         if (++references > limit) { issues.add(Map.of("root", name, "reason", "REFERENCE_LIMIT")); break; }
                         var itemAt = pending.removeFirst(); Object value = itemAt.value;
+                        Family family = itemAt.family;
                         if (engine(value)) {
                             edges++; fenced.put(value, true);
-                            if (root.family != Family.INDEX) { issues.add(Map.of("root", name, "reason", "ENGINE_REFERENCE", "type", value.getClass().getName())); }
+                            if (family != Family.INDEX) { issues.add(Map.of("root", name, "reason", "ENGINE_REFERENCE", "type", value.getClass().getName())); }
                             continue;
                         }
                         boolean implementationSentinel = itemAt.listStorageSentinel && sentinel(value, "java.util.ImmutableCollections", "EMPTY");
-                        if (root.family != Family.SHALLOW && !implementationSentinel && !allowed(value, root.family)) {
+                        var rules = policy == null || family != Family.INDEX ? null : policy.rules(value.getClass());
+                        if (rules != null && !policy.valid(value.getClass())) {
+                            issues.add(Map.of("root", name, "reason", "OWNER_SCHEMA_MISMATCH", "type", value.getClass().getName())); continue;
+                        }
+                        if (family != Family.SHALLOW && rules == null && !implementationSentinel && !allowed(value, family)) {
                             issues.add(Map.of("root", name, "reason", "UNSUPPORTED_TYPE", "type", value.getClass().getName())); continue;
                         }
-                        if (seen.put(value, true) != null) { continue; }
+                        Integer previous = seen.get(value); int bit = 1 << family.ordinal();
+                        if (previous != null && (previous & bit) != 0) { continue; }
+                        seen.put(value, (previous == null ? 0 : previous) | bit);
                         if (seen.size() > limit) { issues.add(Map.of("root", name, "reason", "TRAVERSAL_LIMIT")); break; }
                         Long count = sizes.get(value);
                         if (count == null) { count = size.applyAsLong(value); if (count < 0) { throw new IllegalStateException("Negative object size"); } sizes.put(value, count); }
-                        bytes += count;
+                        if (previous == null) { bytes += count; }
                         membership.computeIfAbsent(value, ignored -> new BitSet()).set(index);
-                        if (root.family == Family.SHALLOW || value instanceof Enum<?>) { continue; }
+                        if (family == Family.SHALLOW || value instanceof Enum<?>) { continue; }
                         Class<?> type = value.getClass();
+                        var states = new LinkedHashMap<String, Object>();
+                        if (rules != null) {
+                            var description = new LinkedHashMap<String, Object>();
+                            rules.forEach((field, rule) -> description.put(field, Map.of("type", rule.type(), "edge", rule.edge().name())));
+                            classifications.put(type.getName(), description); ownerCounts.merge(type.getName(), 1L, Long::sum);
+                            primitiveStates.computeIfAbsent(type.getName(), ignored -> new ArrayList<>()).add(states);
+                        }
                         if (type.isArray()) {
                             if (!type.getComponentType().isPrimitive()) {
                                 for (int i = 0; i < Array.getLength(value); i++) {
                                     Object item = Array.get(value, i);
                                     if (item != null) {
                                         if (pending.size() >= limit) { issues.add(Map.of("root", name, "reason", "REFERENCE_QUEUE_LIMIT")); break scan; }
-                                        pending.add(new Pending(item, false));
+                                        pending.add(new Pending(item, false, family));
                                     }
                                 }
                             }
                         } else {
                             for (Class<?> current = type; current != null; current = current.getSuperclass()) {
                                 for (var field : current.getDeclaredFields()) {
-                                    if (Modifier.isStatic(field.getModifiers()) || field.getType().isPrimitive()) { continue; }
+                                    if (Modifier.isStatic(field.getModifiers()) || rules == null && field.getType().isPrimitive()) { continue; }
                                     if (!field.trySetAccessible()) { issues.add(Map.of("root", name, "reason", "INACCESSIBLE_FIELD", "field", field.toString())); continue; }
                                     try {
                                         Object item = field.get(value);
+                                        Family childFamily = family;
+                                        if (rules != null) {
+                                            var rule = rules.get(field.getName());
+                                            if (rule.edge() == OwnerFieldPolicy.Edge.INLINE) { states.put(field.getName(), item); continue; }
+                                            String label = type.getName() + "." + field.getName() + ":" + rule.edge().name();
+                                            if (item != null && (rule.edge() == OwnerFieldPolicy.Edge.WRITER_FENCE
+                                                    || rule.edge() == OwnerFieldPolicy.Edge.SUBSCRIPTION_FENCE
+                                                    || rule.edge() == OwnerFieldPolicy.Edge.DIAGNOSTIC_FENCE)) {
+                                                opaqueEdges++; opaque.put(item, true); fieldFences.merge(label, 1L, Long::sum); continue;
+                                            }
+                                            if (item != null && rule.edge() == OwnerFieldPolicy.Edge.ENGINE && !engine(item)) {
+                                                issues.add(Map.of("root", name, "reason", "ENGINE_FIELD_MISMATCH", "field", label)); continue;
+                                            }
+                                            if (item != null && (rule.edge() == OwnerFieldPolicy.Edge.ENGINE || rule.edge() == OwnerFieldPolicy.Edge.BORROWED_INDEX)) {
+                                                fieldFences.merge(label, 1L, Long::sum);
+                                            }
+                                            childFamily = rule.edge() == OwnerFieldPolicy.Edge.JSON ? Family.JSON
+                                                    : rule.edge() == OwnerFieldPolicy.Edge.SHALLOW ? Family.SHALLOW : Family.INDEX;
+                                        }
                                         boolean storage = current.getName().equals("java.util.ImmutableCollections$List12") && field.getName().equals("e1");
                                         if (item != null) {
                                             if (pending.size() >= limit) { issues.add(Map.of("root", name, "reason", "REFERENCE_QUEUE_LIMIT")); break scan; }
-                                            pending.add(new Pending(item, storage));
+                                            pending.add(new Pending(item, storage, childFamily));
                                         }
                                     }
                                     catch (IllegalAccessException error) { throw new IllegalStateException(error); }
@@ -121,8 +162,13 @@ public final class BoundaryFootprint {
                     row.put("family", root.family.name()); row.put("visitedBytes", bytes);
                     row.put("referencesExamined", references);
                     row.put("excludedEngineIdentities", fenced.size()); row.put("excludedEngineEdges", edges);
+                    if (policy != null) {
+                        row.put("excludedOpaqueIdentities", opaque.size()); row.put("excludedOpaqueEdges", opaqueEdges);
+                        row.put("fieldEdges", fieldFences); row.put("ownerFieldPolicies", classifications);
+                        row.put("ownerInstanceCounts", ownerCounts); row.put("ownerPrimitiveStates", primitiveStates);
+                    }
                     perRoot.put(name, row);
-                } finally { pending.clear(); seen.clear(); fenced.clear(); }
+                } finally { pending.clear(); seen.clear(); fenced.clear(); opaque.clear(); }
             }
             long union = 0, shared = 0; long[] exclusive = new long[names.size()];
             var multiplicities = new LinkedHashMap<String, Long>();

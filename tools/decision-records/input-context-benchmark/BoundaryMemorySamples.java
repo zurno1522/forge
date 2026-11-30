@@ -51,6 +51,9 @@ public final class BoundaryMemorySamples {
     public static void roots(String boundary, Map<String, BoundaryFootprint.Root> roots) {
         sample(boundary, () -> BoundaryFootprint.measure(roots, BoundaryMemoryAgent.instrumentation::getObjectSize, 100000));
     }
+    public static void ownerRoots(String boundary, Map<String, BoundaryFootprint.Root> roots) {
+        sample(boundary, () -> BoundaryFootprint.measure(roots, BoundaryMemoryAgent.instrumentation::getObjectSize, 100000, OwnerFieldPolicy.collector()));
+    }
     private static Map<String, Object> writerGraph(Object record) {
         Scope scope = LOCAL.get();
         var roots = new LinkedHashMap<String, BoundaryFootprint.Root>();

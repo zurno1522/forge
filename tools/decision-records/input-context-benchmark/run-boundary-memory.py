@@ -16,7 +16,7 @@ def main():
     for flag in ('classpath-file', 'java-home', 'user-home', 'output-dir'):
         parser.add_argument('--' + flag, type=Path, required=True)
     parser.add_argument('--reference', default='bb925f6c332')
-    parser.add_argument('--workload', choices=('boundary', 'stack-identities'), default='boundary')
+    parser.add_argument('--workload', choices=('boundary', 'stack-identities', 'collector-owners'), default='boundary')
     args = parser.parse_args()
     here = Path(__file__).resolve().parent
     repo = here.parents[2]
@@ -29,10 +29,14 @@ def main():
     opens = ['java.lang', 'java.util', 'java.math', 'java.util.concurrent.atomic', 'java.io', 'sun.nio.cs']
     names = ['InputContextPhaseAgent', 'InputContextPhaseMetrics', 'InputContextWorkloadProbe', 'InputContextPipelineProbe',
              'TraceCollectorProbeSink', 'TraceWriterProbeSink', 'BoundaryFootprint', 'BoundaryMemorySamples', 'BoundaryMemoryAgent',
-             'TraceMemoryProbeSink', 'BoundaryMemoryProbe', 'BoundaryMemoryChecks', 'WriterMemoryChecks']
+             'TraceMemoryProbeSink', 'BoundaryMemoryProbe', 'BoundaryMemoryChecks', 'WriterMemoryChecks', 'OwnerFieldPolicy']
     stack_workload = args.workload == 'stack-identities'
+    owner_workload = args.workload == 'collector-owners'
+    current_only = stack_workload or owner_workload
     if stack_workload:
         names.append('StackIdentityMemoryProbe')
+    if owner_workload:
+        names += ['CollectorOwnerMemoryProbe', 'OwnerMemoryChecks']
     sources = [here / (n + '.java') for n in names]
     sources += [here / 'fixtures/boundary-memory/forge/game/MemoryEngineSentinel.java']
     event_name = 'forge-ai/src/main/java/forge/ai/AiDecisionEvent.java'
@@ -40,20 +44,27 @@ def main():
     producer = ['forge-ai/src/main/java/forge/ai/' + n + '.java' for n in
                 ('AiInputContext', 'AiContextDisclosures', 'AiInputAdmission', 'PlayerControllerAi', 'AiDecisionEvent', 'AiChoiceRecorder')]
     producer += ['forge-gui-desktop/src/main/java/forge/view/' + n + '.java' for n in ('SimulationTraceCollector', 'SimulationTraceWriter')]
+    producer += ['forge-ai/src/main/java/forge/ai/' + n + '.java' for n in ('AiObservationAccounting', 'AiInputCaptureConfig', 'AiActionReference')]
+    validation_sources = [here / 'summarize-writer-costs.py'] + [p for p in here.parent.glob('*.py') if not p.name.startswith('test')]
+    if owner_workload:
+        validation_sources.append(here / 'validate-collector-owner-memory.py')
     reference = subprocess.check_output(['git', 'rev-parse', args.reference + '^{commit}'], cwd=repo, text=True).strip()
-    meta = dict(scope='STACK_IDENTITY_LIFETIMES_NOT_PEAK_NOT_TIMING' if stack_workload else 'NAMED_BOUNDARY_MEMORY_NOT_PEAK_NOT_TIMING', trainingReady=False, reference=reference,
+    scope = ('TYPED_COLLECTOR_OWNER_FIELDS_NOT_EXCLUSIVE_NOT_PEAK_NOT_TIMING' if owner_workload else
+             'STACK_IDENTITY_LIFETIMES_NOT_PEAK_NOT_TIMING' if stack_workload else 'NAMED_BOUNDARY_MEMORY_NOT_PEAK_NOT_TIMING')
+    meta = dict(scope=scope, workload=args.workload, trainingReady=False, reference=reference,
                 revision=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip(),
                 dirty=bool(subprocess.check_output(['git', 'status', '--porcelain'], cwd=repo)),
                 sources={str(p.relative_to(repo)): sha(p) for p in sources + [Path(__file__).resolve(), here / 'validate-boundary-memory.py']
-                         + ([here / 'validate-stack-identity-memory.py'] if stack_workload else []) + [repo / n for n in producer]},
+                         + ([here / 'validate-stack-identity-memory.py'] if stack_workload else []) + validation_sources + [repo / n for n in producer]},
                 implementations={}, commands={}, completed=[], artifacts={})
     selected = [repo / 'forge-ai/target/classes/forge/ai' / (n + '.class') for n in
                 ('AiInputContext', 'AiInputContext$Capture', 'AiInputContext$State', 'AiContextDisclosures', 'AiInputAdmission',
-                 'PlayerControllerAi', 'AiController', 'AiChoiceRecorder', 'AiNumberChoiceRecorder', 'AiDecisionRecorder', 'AiActionTracker')]
+                 'PlayerControllerAi', 'AiController', 'AiChoiceRecorder', 'AiNumberChoiceRecorder', 'AiDecisionRecorder', 'AiActionTracker',
+                 'AiObservationAccounting', 'AiInputCaptureConfig', 'AiActionReference')]
     selected += [repo / 'forge-gui-desktop/target/classes/forge/view/SimulationTraceCollector.class', repo / 'forge-game/target/classes/forge/game/Game.class']
     meta['productionClassSha256'] = {str(p.relative_to(repo)): sha(p) for p in selected}
     meta['javaVersion'] = subprocess.check_output([str(args.java_home / 'bin/java'), '-version'], stderr=subprocess.STDOUT, text=True)
-    for label in (('CURRENT',) if stack_workload else ('PRE_REUSE', 'CURRENT')):
+    for label in (('CURRENT',) if current_only else ('PRE_REUSE', 'CURRENT')):
         directory = out / label
         directory.mkdir()
         source = directory / 'AiDecisionEvent.java'
@@ -96,17 +107,20 @@ def main():
               ('blocked', 'forge.ai.BoundaryMemoryChecks', False, ('blocked',), True),
               ('buffers', 'forge.view.WriterMemoryChecks', False, (), False),
               ('instrumented-failure', 'forge.ai.BoundaryMemoryChecks', True, (), False)]
+    if owner_workload:
+        checks.append(('owner-fields', 'forge.ai.OwnerMemoryChecks', False, (), False))
     for label, main, enabled, extra, blocked in checks:
         cmd = command(main, enabled, extra, blocked)
         meta['commands'][label] = cmd
         with (out / (label + '.log')).open('w') as log:
             subprocess.run(cmd, cwd=repo / 'forge-gui-desktop', stdout=log, stderr=subprocess.STDOUT, check=True, timeout=120)
         freeze()
-    trials = [('CONTROL', False, 'CURRENT'), ('CURRENT', True, 'CURRENT')] if stack_workload else [
+    trials = [('CONTROL', False, 'CURRENT'), ('CURRENT', True, 'CURRENT')] if current_only else [
         ('CONTROL', False, 'CURRENT'), ('PRE_REUSE', True, 'PRE_REUSE'), ('CURRENT', True, 'CURRENT')]
     for label, enabled, variant in trials:
         directory = out / label / 'results'
-        cmd = command('forge.ai.StackIdentityMemoryProbe' if stack_workload else 'forge.ai.BoundaryMemoryProbe',
+        cmd = command('forge.ai.CollectorOwnerMemoryProbe' if owner_workload else
+                      'forge.ai.StackIdentityMemoryProbe' if stack_workload else 'forge.ai.BoundaryMemoryProbe',
                       enabled, (directory, str(enabled).lower()), variant=variant)
         meta['commands'][label] = cmd
         (out / 'metadata.json').write_text(json.dumps(meta, indent=2) + '\n')

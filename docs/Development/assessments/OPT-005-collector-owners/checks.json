@@ -1,0 +1,78 @@
+{
+  "scope": "TYPED_COLLECTOR_ACCOUNTING_FIELDS_NOT_EXCLUSIVE_NOT_PEAK_NOT_TIMING",
+  "trainingReady": false,
+  "revisionBeforeCommit": "6040b81936059bbe86c2ff0fde5c3b0376cc71b5",
+  "dirty": true,
+  "productionCodeChanged": false,
+  "workspaceRawRoot": "/workspace/work/collector-owner-memory-release",
+  "cases": 28,
+  "completeBoundaryReports": 538,
+  "javaCheckPrograms": 5,
+  "ownerJavaAssertions": 13,
+  "pythonTests": 60,
+  "defaultRegressionCases": 63,
+  "stackRegressionCases": 18,
+  "sources": {
+    "tools/decision-records/input-context-benchmark/BoundaryFootprint.java": "08d44ba910822f5fa8694d1fe7f74db24f8702ebbcda63b0011a930da135d750",
+    "tools/decision-records/input-context-benchmark/BoundaryMemorySamples.java": "f8eb976ec8c586bedb2c1e3d433466136802cd822424d5e34bce34e4dc04652a",
+    "tools/decision-records/input-context-benchmark/OwnerFieldPolicy.java": "9bf2883fc3436c70adb36ed0f137ca674c5e3c2336d700cd19225586b455a3c9",
+    "tools/decision-records/input-context-benchmark/OwnerMemoryChecks.java": "cfedea23f59cb5a4efacdffece2631346eb3fa7a03ed22503af26ca073bd20c5",
+    "tools/decision-records/input-context-benchmark/CollectorOwnerMemoryProbe.java": "99ca3f3b416ce6e7fc999474081c2900c8e43b5936f87d9b894a67610ac0dfba",
+    "tools/decision-records/input-context-benchmark/TraceMemoryProbeSink.java": "f3196922f28c7635d6574d6954164cbc057778c324768a333ce545cd0737a3e3",
+    "tools/decision-records/input-context-benchmark/run-boundary-memory.py": "19547d062b61502651bcb5feb968afd35c591f95692a7e1dfff5542180b713c4",
+    "tools/decision-records/input-context-benchmark/validate-collector-owner-memory.py": "e33cd4dcb6d0778244bdd8f3237aa4aaa9cec9f51748d140ef6bf245a09efc04",
+    "tools/decision-records/input-context-benchmark/fixtures/collector-owner-memory-cases.json.gz": "81ce2cee16dd47c136eb5cb1d1482696f89c30812ab7297dd4b62099b4522054",
+    "tools/decision-records/test_collector_owner_memory.py": "8ae47499eab4bf1c96edb2b67fe9b5de343acc1d1d0c5ae56f6edef07aa89d5b"
+  },
+  "files": {
+    "selected-boundaries.json": {
+      "bytes": 46173,
+      "sha256": "7b554102e18a3c9246b143ac808e0a5af97da0fac230b7753c683888d9360346"
+    },
+    "java-logs.json.gz": {
+      "bytes": 818,
+      "sha256": "3da9001dd623d0f9f0511a8fac8d485fb70474fd3c5ad375fb097dabc6f1c696"
+    },
+    "measurements.json.gz": {
+      "bytes": 47302,
+      "sha256": "1b9b06d58850e953e01109dbb60d3290505a6f76e4be70b37a212b5ae3a25d87"
+    },
+    "stack-metadata.json": {
+      "bytes": 82839,
+      "sha256": "90321de6a6fb0024b12351238113c751bec6fe5afd6b186daca27a91687e1612"
+    },
+    "python.log.gz": {
+      "bytes": 56,
+      "sha256": "89d5125ec9109dd84e7be5818801eccbe21fcebcbbeab174cd0a1afd12b51e98"
+    },
+    "metadata.json": {
+      "bytes": 96821,
+      "sha256": "e41691aaf51cc3a9d759412a4f0109a599d54326c7e296b50252be2028558464"
+    },
+    "regressions.log.gz": {
+      "bytes": 274,
+      "sha256": "a645299ab6e270b94cd08ec99c21e698de763a2104cded594543e5a4899855eb"
+    },
+    "stack-validation.json": {
+      "bytes": 3374,
+      "sha256": "c000132f020c42823d8e32197143b2a1c7c3c6d0a75f707a0cf714f63e95789f"
+    },
+    "files.json": {
+      "bytes": 8891,
+      "sha256": "25f876affbeeec1474498ec914435e858fe12058644edbb9d1995e264f2e980b"
+    },
+    "default-metadata.json": {
+      "bytes": 109305,
+      "sha256": "726ec2dcd0588e615bd0cf56ded54c2abd507cce420c177ebf2d6c928e642952"
+    },
+    "validation.json": {
+      "bytes": 5045,
+      "sha256": "6d14f86c0cbacfbaed7a9a90cc7f05a28768651569966f0a4a794f8cbc6fa577"
+    },
+    "default-validation.json": {
+      "bytes": 6718,
+      "sha256": "b43fef3ee47f83af54703faeed369c8b045907699779f785b3df54b7549b0dcf"
+    }
+  },
+  "gapReview": "Simulation-Collector-Owner-Memory-Assessment.md"
+}

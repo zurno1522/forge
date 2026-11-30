@@ -13,8 +13,11 @@ public final class TraceMemoryProbeSink implements AutoCloseable {
     private final SimulationTraceWriter full, filtered;
     private final SimulationTraceCollector collector;
     public TraceMemoryProbeSink(Game game, Path main, Path decisions) throws IOException {
+        this(game, main, decisions, Map.of());
+    }
+    public TraceMemoryProbeSink(Game game, Path main, Path decisions, Map<forge.LobbyPlayer, Integer> participants) throws IOException {
         full = SimulationTraceWriter.open(main.toString()); filtered = SimulationTraceWriter.open(decisions.toString());
-        collector = new SimulationTraceCollector(game, full, filtered, 1, Map.of(), null, null, null); collector.attach();
+        collector = new SimulationTraceCollector(game, full, filtered, 1, participants, null, null, null); collector.attach();
     }
     public Map<String, Object> writers() { return Map.of("full", full, "filtered", filtered); }
     public void flush() throws IOException { full.flush(); filtered.flush(); }
@@ -40,6 +43,19 @@ public final class TraceMemoryProbeSink implements AutoCloseable {
             roots.put("retainedSelectedAction", new BoundaryFootprint.Root(retainedSelectedAction, BoundaryFootprint.Family.JSON));
         }
         BoundaryMemorySamples.roots(boundary, roots);
+    }
+    public void sampleOwners(String boundary, Map<String, BoundaryFootprint.Root> existingOwners) {
+        var roots = new LinkedHashMap<String, BoundaryFootprint.Root>();
+        roots.put("collector", new BoundaryFootprint.Root(collector, BoundaryFootprint.Family.INDEX));
+        roots.putAll(existingOwners);
+        BoundaryMemorySamples.ownerRoots(boundary, roots);
+    }
+    public Map<String, Object> ownerState() {
+        var sources = (java.util.List<?>) BoundaryMemorySamples.field(collector, "accountingSources");
+        return Map.of("closed", BoundaryMemorySamples.field(collector, "closed"), "sources", sources.size(),
+                "closedSources", sources.stream().filter(s -> Boolean.TRUE.equals(BoundaryMemorySamples.field(s, "closed"))).count(),
+                "failurePresent", BoundaryMemorySamples.field(collector, "failure") != null,
+                "receiptClosed", BoundaryMemorySamples.field(BoundaryMemorySamples.field(collector, "accountingReceipt"), "closed"));
     }
     @Override public void close() throws IOException {
         try { collector.executionFinished("NORMAL", null); }

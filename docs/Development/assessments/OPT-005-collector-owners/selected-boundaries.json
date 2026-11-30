@@ -1,0 +1,1354 @@
+[
+  {
+    "players": 2,
+    "mode": "NORMAL",
+    "boundary": "OWNERS_BEFORE",
+    "unionBytes": 33720,
+    "sharedBytes": 23176,
+    "collectorReachableBytes": 33720,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 2,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 0
+    }
+  },
+  {
+    "players": 2,
+    "mode": "NORMAL",
+    "boundary": "OWNERS_ACTIVE",
+    "unionBytes": 93984,
+    "sharedBytes": 23720,
+    "collectorReachableBytes": 34824,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 2,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 1,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 2
+    }
+  },
+  {
+    "players": 2,
+    "mode": "NORMAL",
+    "boundary": "OWNERS_RETIRED",
+    "unionBytes": 93480,
+    "sharedBytes": 23224,
+    "collectorReachableBytes": 33824,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 2,
+      "failurePresent": false,
+      "sources": 2,
+      "receiptClosed": true,
+      "closed": true,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 2
+    }
+  },
+  {
+    "players": 2,
+    "mode": "EXHAUSTED",
+    "boundary": "OWNERS_BEFORE",
+    "unionBytes": 33720,
+    "sharedBytes": 23176,
+    "collectorReachableBytes": 33720,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 2,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 1
+    }
+  },
+  {
+    "players": 2,
+    "mode": "EXHAUSTED",
+    "boundary": "OWNERS_ACTIVE",
+    "unionBytes": 33720,
+    "sharedBytes": 23176,
+    "collectorReachableBytes": 33720,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 2,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 2
+    }
+  },
+  {
+    "players": 2,
+    "mode": "EXHAUSTED",
+    "boundary": "OWNERS_RETIRED",
+    "unionBytes": 33744,
+    "sharedBytes": 23176,
+    "collectorReachableBytes": 33744,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 2,
+      "failurePresent": false,
+      "sources": 2,
+      "receiptClosed": true,
+      "closed": true,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 2
+    }
+  },
+  {
+    "players": 2,
+    "mode": "CAPTURE_FAILED",
+    "boundary": "OWNERS_BEFORE",
+    "unionBytes": 33720,
+    "sharedBytes": 23176,
+    "collectorReachableBytes": 33720,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 2,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 0
+    }
+  },
+  {
+    "players": 2,
+    "mode": "CAPTURE_FAILED",
+    "boundary": "OWNERS_ACTIVE",
+    "unionBytes": 33720,
+    "sharedBytes": 23176,
+    "collectorReachableBytes": 33720,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.failure:DIAGNOSTIC_FENCE": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": true,
+      "sources": 2,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 2
+    }
+  },
+  {
+    "players": 2,
+    "mode": "CAPTURE_FAILED",
+    "boundary": "OWNERS_RETIRED",
+    "unionBytes": 33720,
+    "sharedBytes": 23176,
+    "collectorReachableBytes": 33720,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.failure:DIAGNOSTIC_FENCE": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 2,
+      "failurePresent": true,
+      "sources": 2,
+      "receiptClosed": true,
+      "closed": true,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 2
+    }
+  },
+  {
+    "players": 2,
+    "mode": "WRITER_FAILED",
+    "boundary": "OWNERS_BEFORE",
+    "unionBytes": 33720,
+    "sharedBytes": 23176,
+    "collectorReachableBytes": 33720,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 2,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 0
+    }
+  },
+  {
+    "players": 2,
+    "mode": "WRITER_FAILED",
+    "boundary": "OWNERS_ACTIVE",
+    "unionBytes": 33720,
+    "sharedBytes": 23176,
+    "collectorReachableBytes": 33720,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.failure:DIAGNOSTIC_FENCE": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": true,
+      "sources": 2,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 2
+    }
+  },
+  {
+    "players": 2,
+    "mode": "WRITER_FAILED",
+    "boundary": "OWNERS_RETIRED",
+    "unionBytes": 33720,
+    "sharedBytes": 23176,
+    "collectorReachableBytes": 33720,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.failure:DIAGNOSTIC_FENCE": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 2,
+      "failurePresent": true,
+      "sources": 2,
+      "receiptClosed": true,
+      "closed": true,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 2
+    }
+  },
+  {
+    "players": 2,
+    "mode": "CALLBACK_FAILED",
+    "boundary": "OWNERS_BEFORE",
+    "unionBytes": 33720,
+    "sharedBytes": 23176,
+    "collectorReachableBytes": 33720,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 2,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 0
+    }
+  },
+  {
+    "players": 2,
+    "mode": "CALLBACK_FAILED",
+    "boundary": "OWNERS_ACTIVE",
+    "unionBytes": 33720,
+    "sharedBytes": 23176,
+    "collectorReachableBytes": 33720,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 2,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 2
+    }
+  },
+  {
+    "players": 2,
+    "mode": "CALLBACK_FAILED",
+    "boundary": "OWNERS_RETIRED",
+    "unionBytes": 33744,
+    "sharedBytes": 23176,
+    "collectorReachableBytes": 33744,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 2,
+      "failurePresent": false,
+      "sources": 2,
+      "receiptClosed": true,
+      "closed": true,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 2
+    }
+  },
+  {
+    "players": 2,
+    "mode": "DISABLED",
+    "boundary": "OWNERS_BEFORE",
+    "unionBytes": 33720,
+    "sharedBytes": 23176,
+    "collectorReachableBytes": 33720,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 2,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 0
+    }
+  },
+  {
+    "players": 2,
+    "mode": "DISABLED",
+    "boundary": "OWNERS_ACTIVE",
+    "unionBytes": 33720,
+    "sharedBytes": 23176,
+    "collectorReachableBytes": 33720,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 2,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 0
+    }
+  },
+  {
+    "players": 2,
+    "mode": "DISABLED",
+    "boundary": "OWNERS_RETIRED",
+    "unionBytes": 33744,
+    "sharedBytes": 23176,
+    "collectorReachableBytes": 33744,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 2,
+      "failurePresent": false,
+      "sources": 2,
+      "receiptClosed": true,
+      "closed": true,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 0
+    }
+  },
+  {
+    "players": 2,
+    "mode": "COPY",
+    "boundary": "OWNERS_BEFORE",
+    "unionBytes": 33720,
+    "sharedBytes": 23176,
+    "collectorReachableBytes": 33720,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 2,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 0
+    }
+  },
+  {
+    "players": 2,
+    "mode": "COPY",
+    "boundary": "OWNERS_ACTIVE",
+    "unionBytes": 33720,
+    "sharedBytes": 23176,
+    "collectorReachableBytes": 33720,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 2,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 0
+    }
+  },
+  {
+    "players": 2,
+    "mode": "COPY",
+    "boundary": "OWNERS_RETIRED",
+    "unionBytes": 33744,
+    "sharedBytes": 23176,
+    "collectorReachableBytes": 33744,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 2,
+      "failurePresent": false,
+      "sources": 2,
+      "receiptClosed": true,
+      "closed": true,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 0
+    }
+  },
+  {
+    "players": 4,
+    "mode": "NORMAL",
+    "boundary": "OWNERS_BEFORE",
+    "unionBytes": 53608,
+    "sharedBytes": 42952,
+    "collectorReachableBytes": 53608,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 4,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 0
+    }
+  },
+  {
+    "players": 4,
+    "mode": "NORMAL",
+    "boundary": "OWNERS_ACTIVE",
+    "unionBytes": 269752,
+    "sharedBytes": 43544,
+    "collectorReachableBytes": 54712,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 4,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 1,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 4
+    }
+  },
+  {
+    "players": 4,
+    "mode": "NORMAL",
+    "boundary": "OWNERS_RETIRED",
+    "unionBytes": 269248,
+    "sharedBytes": 43048,
+    "collectorReachableBytes": 53712,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 4,
+      "failurePresent": false,
+      "sources": 4,
+      "receiptClosed": true,
+      "closed": true,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 4
+    }
+  },
+  {
+    "players": 4,
+    "mode": "EXHAUSTED",
+    "boundary": "OWNERS_BEFORE",
+    "unionBytes": 53608,
+    "sharedBytes": 42952,
+    "collectorReachableBytes": 53608,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 4,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 1
+    }
+  },
+  {
+    "players": 4,
+    "mode": "EXHAUSTED",
+    "boundary": "OWNERS_ACTIVE",
+    "unionBytes": 53608,
+    "sharedBytes": 42952,
+    "collectorReachableBytes": 53608,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 4,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 4
+    }
+  },
+  {
+    "players": 4,
+    "mode": "EXHAUSTED",
+    "boundary": "OWNERS_RETIRED",
+    "unionBytes": 53632,
+    "sharedBytes": 42952,
+    "collectorReachableBytes": 53632,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 4,
+      "failurePresent": false,
+      "sources": 4,
+      "receiptClosed": true,
+      "closed": true,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 4
+    }
+  },
+  {
+    "players": 4,
+    "mode": "CAPTURE_FAILED",
+    "boundary": "OWNERS_BEFORE",
+    "unionBytes": 53608,
+    "sharedBytes": 42952,
+    "collectorReachableBytes": 53608,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 4,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 0
+    }
+  },
+  {
+    "players": 4,
+    "mode": "CAPTURE_FAILED",
+    "boundary": "OWNERS_ACTIVE",
+    "unionBytes": 53608,
+    "sharedBytes": 42952,
+    "collectorReachableBytes": 53608,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.failure:DIAGNOSTIC_FENCE": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": true,
+      "sources": 4,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 4
+    }
+  },
+  {
+    "players": 4,
+    "mode": "CAPTURE_FAILED",
+    "boundary": "OWNERS_RETIRED",
+    "unionBytes": 53608,
+    "sharedBytes": 42952,
+    "collectorReachableBytes": 53608,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.failure:DIAGNOSTIC_FENCE": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 4,
+      "failurePresent": true,
+      "sources": 4,
+      "receiptClosed": true,
+      "closed": true,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 4
+    }
+  },
+  {
+    "players": 4,
+    "mode": "WRITER_FAILED",
+    "boundary": "OWNERS_BEFORE",
+    "unionBytes": 53608,
+    "sharedBytes": 42952,
+    "collectorReachableBytes": 53608,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 4,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 0
+    }
+  },
+  {
+    "players": 4,
+    "mode": "WRITER_FAILED",
+    "boundary": "OWNERS_ACTIVE",
+    "unionBytes": 53608,
+    "sharedBytes": 42952,
+    "collectorReachableBytes": 53608,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.failure:DIAGNOSTIC_FENCE": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": true,
+      "sources": 4,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 4
+    }
+  },
+  {
+    "players": 4,
+    "mode": "WRITER_FAILED",
+    "boundary": "OWNERS_RETIRED",
+    "unionBytes": 53608,
+    "sharedBytes": 42952,
+    "collectorReachableBytes": 53608,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.failure:DIAGNOSTIC_FENCE": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 4,
+      "failurePresent": true,
+      "sources": 4,
+      "receiptClosed": true,
+      "closed": true,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 4
+    }
+  },
+  {
+    "players": 4,
+    "mode": "CALLBACK_FAILED",
+    "boundary": "OWNERS_BEFORE",
+    "unionBytes": 53608,
+    "sharedBytes": 42952,
+    "collectorReachableBytes": 53608,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 4,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 0
+    }
+  },
+  {
+    "players": 4,
+    "mode": "CALLBACK_FAILED",
+    "boundary": "OWNERS_ACTIVE",
+    "unionBytes": 53608,
+    "sharedBytes": 42952,
+    "collectorReachableBytes": 53608,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 4,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 4
+    }
+  },
+  {
+    "players": 4,
+    "mode": "CALLBACK_FAILED",
+    "boundary": "OWNERS_RETIRED",
+    "unionBytes": 53632,
+    "sharedBytes": 42952,
+    "collectorReachableBytes": 53632,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 4,
+      "failurePresent": false,
+      "sources": 4,
+      "receiptClosed": true,
+      "closed": true,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 4
+    }
+  },
+  {
+    "players": 4,
+    "mode": "DISABLED",
+    "boundary": "OWNERS_BEFORE",
+    "unionBytes": 53608,
+    "sharedBytes": 42952,
+    "collectorReachableBytes": 53608,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 4,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 0
+    }
+  },
+  {
+    "players": 4,
+    "mode": "DISABLED",
+    "boundary": "OWNERS_ACTIVE",
+    "unionBytes": 53608,
+    "sharedBytes": 42952,
+    "collectorReachableBytes": 53608,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 4,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 0
+    }
+  },
+  {
+    "players": 4,
+    "mode": "DISABLED",
+    "boundary": "OWNERS_RETIRED",
+    "unionBytes": 53632,
+    "sharedBytes": 42952,
+    "collectorReachableBytes": 53632,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 4,
+      "failurePresent": false,
+      "sources": 4,
+      "receiptClosed": true,
+      "closed": true,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 0
+    }
+  },
+  {
+    "players": 4,
+    "mode": "COPY",
+    "boundary": "OWNERS_BEFORE",
+    "unionBytes": 53608,
+    "sharedBytes": 42952,
+    "collectorReachableBytes": 53608,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 4,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 0
+    }
+  },
+  {
+    "players": 4,
+    "mode": "COPY",
+    "boundary": "OWNERS_ACTIVE",
+    "unionBytes": 53608,
+    "sharedBytes": 42952,
+    "collectorReachableBytes": 53608,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 0,
+      "failurePresent": false,
+      "sources": 4,
+      "receiptClosed": false,
+      "closed": false,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 0
+    }
+  },
+  {
+    "players": 4,
+    "mode": "COPY",
+    "boundary": "OWNERS_RETIRED",
+    "unionBytes": 53632,
+    "sharedBytes": 42952,
+    "collectorReachableBytes": 53632,
+    "collectorOpaqueFences": {
+      "forge.view.SimulationTraceCollector.accountingSources:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.game:ENGINE": 1,
+      "forge.view.SimulationTraceCollector.writer:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.decisionWriter:WRITER_FENCE": 1,
+      "forge.view.SimulationTraceCollector.inputCaptureConfig:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.participantIds:BORROWED_INDEX": 1,
+      "forge.view.SimulationTraceCollector.observation:SUBSCRIPTION_FENCE": 1
+    },
+    "state": {
+      "closedSources": 4,
+      "failurePresent": false,
+      "sources": 4,
+      "receiptClosed": true,
+      "closed": true,
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "inputStates": 0
+    }
+  }
+]

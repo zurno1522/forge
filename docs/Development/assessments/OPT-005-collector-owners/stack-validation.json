@@ -1,0 +1,93 @@
+{
+  "scope": "VALIDATED_STACK_IDENTITY_LIFETIMES_NOT_PEAK_NOT_TIMING",
+  "trainingReady": false,
+  "completedSimulationGames": 0,
+  "normalizedRecordsEqual": true,
+  "fullFilteredSharedFieldsEqual": true,
+  "implementations": {
+    "CONTROL": {
+      "cases": 9,
+      "samples": 0,
+      "fingerprints": {
+        "1:RESOLVE": {
+          "recordsSha256": "3a8d789c723ef5b65c2dad5c88c30b2b46395ffdb873f32f0f06d1409912e0b2",
+          "operationRngCalls": 0
+        },
+        "1:CLEAR": {
+          "recordsSha256": "8e8b26f0abdfe7902c7872c12724e442f5c9b1c6c61ff3e7d180f1e8b26eafe1",
+          "operationRngCalls": 0
+        },
+        "1:CLOSE_INFLIGHT": {
+          "recordsSha256": "e9f1aa9aec94dfec2b3116dffd34fa125d1576f7775f934de9faec81d8ffe8ee",
+          "operationRngCalls": 0
+        },
+        "8:RESOLVE": {
+          "recordsSha256": "7539cecfde75c472662ffce308bb624e5492d166d2ecb516fb6fce3b449f9510",
+          "operationRngCalls": 0
+        },
+        "8:CLEAR": {
+          "recordsSha256": "3341610fff2f89f0a204d7cad901cdbc9ba36b7e8f1bfbafc7216da275df3094",
+          "operationRngCalls": 0
+        },
+        "8:CLOSE_INFLIGHT": {
+          "recordsSha256": "1a098075bd2f55649da2da65a7ee8f33ef1bd3ff074eee5b22ae1d31902bead1",
+          "operationRngCalls": 0
+        },
+        "32:RESOLVE": {
+          "recordsSha256": "71e509d2b04cf8e905759363d89330a1f9553e50b8401efbac282836a5965637",
+          "operationRngCalls": 0
+        },
+        "32:CLEAR": {
+          "recordsSha256": "90ebf676cb6cca29581bf04d9c7eb7a8828818248c0ba678a0681e7736942303",
+          "operationRngCalls": 0
+        },
+        "32:CLOSE_INFLIGHT": {
+          "recordsSha256": "10e5a190b5f005decb0131359bd1256114b7dae65b551ad5c32821f1610ae08d",
+          "operationRngCalls": 0
+        }
+      }
+    },
+    "CURRENT": {
+      "cases": 9,
+      "samples": 6491,
+      "fingerprints": {
+        "1:RESOLVE": {
+          "recordsSha256": "3a8d789c723ef5b65c2dad5c88c30b2b46395ffdb873f32f0f06d1409912e0b2",
+          "operationRngCalls": 0
+        },
+        "1:CLEAR": {
+          "recordsSha256": "8e8b26f0abdfe7902c7872c12724e442f5c9b1c6c61ff3e7d180f1e8b26eafe1",
+          "operationRngCalls": 0
+        },
+        "1:CLOSE_INFLIGHT": {
+          "recordsSha256": "e9f1aa9aec94dfec2b3116dffd34fa125d1576f7775f934de9faec81d8ffe8ee",
+          "operationRngCalls": 0
+        },
+        "8:RESOLVE": {
+          "recordsSha256": "7539cecfde75c472662ffce308bb624e5492d166d2ecb516fb6fce3b449f9510",
+          "operationRngCalls": 0
+        },
+        "8:CLEAR": {
+          "recordsSha256": "3341610fff2f89f0a204d7cad901cdbc9ba36b7e8f1bfbafc7216da275df3094",
+          "operationRngCalls": 0
+        },
+        "8:CLOSE_INFLIGHT": {
+          "recordsSha256": "1a098075bd2f55649da2da65a7ee8f33ef1bd3ff074eee5b22ae1d31902bead1",
+          "operationRngCalls": 0
+        },
+        "32:RESOLVE": {
+          "recordsSha256": "71e509d2b04cf8e905759363d89330a1f9553e50b8401efbac282836a5965637",
+          "operationRngCalls": 0
+        },
+        "32:CLEAR": {
+          "recordsSha256": "90ebf676cb6cca29581bf04d9c7eb7a8828818248c0ba678a0681e7736942303",
+          "operationRngCalls": 0
+        },
+        "32:CLOSE_INFLIGHT": {
+          "recordsSha256": "10e5a190b5f005decb0131359bd1256114b7dae65b551ad5c32821f1610ae08d",
+          "operationRngCalls": 0
+        }
+      }
+    }
+  }
+}
