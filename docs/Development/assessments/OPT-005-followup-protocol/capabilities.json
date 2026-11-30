@@ -1,0 +1,48 @@
+{
+  "scope": "SOURCE_FIELD_INVENTORY_AND_JFR_SCHEMA_AVAILABILITY_NOT_MEASUREMENT",
+  "trainingReady": false,
+  "revision": "251cf71fe04fb010953c64be038bdce3428bc6f0",
+  "jdkVersion": "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)\n",
+  "jdkTools": {
+    "java": "6698f6f10143ed8463b06062281c727152d2e0ae2a3569b1716fbb2c6cedf0ba",
+    "javap": "441f77cb775d4a7f52ef9d5d675292b395a730981e8a17d3eb4376ace9452d43",
+    "jfr": "399d4bf2e611f34b7d64c155d5c40a88026bc333a8122f92c8ccde064c5ebb69"
+  },
+  "availableJfrEventSchemas": [
+    "ObjectAllocationSample",
+    "ObjectAllocationInNewTLAB",
+    "ObjectAllocationOutsideTLAB",
+    "OldObjectSample",
+    "ExecutionSample",
+    "Compilation"
+  ],
+  "nativeHeadersPresent": {
+    "jni.h": true,
+    "jvmti.h": true
+  },
+  "nativeCompilerPresent": true,
+  "sources": {
+    "forge-ai/src/main/java/forge/ai/AiDecisionRecorder.java": "03ed38d283ccfe29489b0af774f351e31c9a51771fc82ac1fe142fbabaebdaf4",
+    "forge-ai/src/main/java/forge/ai/AiActionTracker.java": "2caf8d77672aa59817365437b6c2503f54c4eb1b5847f7102ca7535c7a004994",
+    "forge-ai/src/main/java/forge/ai/AiTargetProvenance.java": "38836ea060db9eeaf4628fddfe162ebda8fcbe6622bc6dfa2ce6fe994ec34248",
+    "forge-ai/src/main/java/forge/ai/AiObservationAccounting.java": "9f3f420871a98cbae97ed3fe32a73519d36c486e2359b08c8a22f4bfd99f2a9e",
+    "forge-gui-desktop/src/main/java/forge/view/SimulationTraceCollector.java": "46338427262cc9d0f3bfe0cbdc5d2ccc66e5d640f162c2ae752c80537ff87538"
+  },
+  "installedClasses": {
+    "forge-ai/target/classes/forge/ai/AiDecisionRecorder.class": "28819977f9349a37b897ce466e71a1d93658004f42404593b559110662efde8b",
+    "forge-ai/target/classes/forge/ai/AiActionTracker.class": "a3e0c223c597444c2dc579d4f928800be1be09a6186965f8d9ed2402e3fc7569",
+    "forge-ai/target/classes/forge/ai/AiTargetProvenance.class": "d68118f9713ef8404472422017f469219ffd8a5d23e09ffa5656cde2f31c3a7b",
+    "forge-ai/target/classes/forge/ai/AiObservationAccounting.class": "bb9c11a81e7c0d34523a9424f7467585e0d5dad08a7e2ec1d6e4113ad1d378a4",
+    "forge-gui-desktop/target/classes/forge/view/SimulationTraceCollector.class": "33102e6f219db3ff1e6a216a9fd2a10211865f7f9b73d42c9becf6cf1d6fa49b"
+  },
+  "artifacts": {
+    "owner-fields.txt.gz": {
+      "bytes": 2668,
+      "sha256": "f2ff61734f78ef478d5854b9373932019149572a98f99d4dbcccf9b9d6029062"
+    },
+    "jfr-metadata.txt.gz": {
+      "bytes": 18196,
+      "sha256": "519bdbdb1368ab0cc2aa0fdc026f644817abdf5a346c941c9e51aad38395b9e6"
+    }
+  }
+}
