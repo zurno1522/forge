@@ -71,8 +71,11 @@ The [request-only scope decision](learning/Draw-Count-Request-Scope-Decision.md)
 completes F2-E2-T2's revised design: prove the current draw request, keep partial
 observation and outcome uncertainty explicit, and retire the unproved
 absence-of-replacements restriction. No runtime population is certified.
-The next candidate is F2-E3-T2-ST1's interface/version design; implementation
-and training readiness are not delivered by these designs.
+F2-E3-T2-ST1's [interface/version contract](learning/Draw-Count-Interface-Version-Contract.md)
+is complete (scoped): typed request V30, chooser hand-limit V31 and opt-in
+derived exports have explicit seams/ownership. The next candidate is the bounded
+V30 ST2/ST3 implementation batch. No runtime fields or training readiness are
+delivered by these designs.
 
 The [legacy work map](learning/Legacy-Work-Map.md) assigns existing COV/HARD/OPT
 capabilities to primary work items. Technical contracts and measured evidence

@@ -51,7 +51,7 @@ are features versus diagnostics. Raw engine IDs/timestamps are not model keys.
 | --- | --- | --- |
 | F2-E1-T1: Implement the bounded permitted-view foundation | Complete (scoped). COV-002/004 foundations and audited timing/visibility hardening provide partial own/public views, stack/resolving inputs, delivered facts and current diagnostic associations. V29 retains their bounded semantics. | [Observation contract](../Simulation-Observation-Contract.md), [initial implementation](../Simulation-Input-Context.md), [stack inputs](../Simulation-Stack-Input-Context.md), [bindings](../Simulation-Context-Bindings.md), [independent target entry](../Simulation-Target-Entry-Context.md), [nested planning inputs](../Simulation-Nested-Target-Context.md), [search entry/view](../Simulation-Search-Input-Context.md), [mode entry/view](../Simulation-Mode-Input-Context.md). |
 | F2-E1-T2: Specify the selected family's model input/perspective contract | Complete (scoped), design only. [Draw-count input contract](Draw-Count-Input-Contract.md) defines exact permitted components, local associations/collection meaning, timing, missingness and tagged LIMITED/UNLIMITED hand-limit semantics. | Source evidence and positive/negative cases distinguish inactive numeric maxima, hidden ordering and unavailable inputs. No new capture or readiness is delivered. E2/E4 own effect sufficiency and eligibility. |
-| F2-E1-T3: Capture the chooser's effective hand-limit input | Planned; not selected for implementation. Add the designed tagged hand limit at the existing original-chooser boundary after its version/component placement is specified with F2-E3-T2/F2-E4-T2. | Acceptance: finite signed values, unlimited with no inactive numeric feature, frozen entry state, hidden-world invariance, off/copy/closed getter bypass, work charging, failure isolation and producer/consumer version/legacy tests. Preserve callback/result/exception/RNG/order and budgets. [Design and test cases](Draw-Count-Input-Contract.md#hand-limit-meaning-and-capture-design). |
+| F2-E1-T3: Capture the chooser's effective hand-limit input | Planned; not selected for implementation, dependent on compatible V30 request support. ST1 specifies planned V31 policy.chooserHandLimit / coverage.chooserHandLimit and HAND_LIMIT omissions at admitted native draw requests only. | Acceptance: finite signed values, unlimited with no inactive numeric feature/getter, frozen entry, off/copy/closed bypass, two/three work units, failure isolation and V31 producer/consumer/legacy tests. Preserve callback/result/exception/RNG/order and budgets. [Input design](Draw-Count-Input-Contract.md#hand-limit-meaning-and-capture-design), [wire contract](Draw-Count-Interface-Version-Contract.md#v31-separate-effective-chooser-hand-limit). |
 
 COV-003 typed-request receipt implementation has its primary home in F2-E2-T1;
 this epic reuses it as a dependency. Privacy/timing-specific repairs remain in
@@ -127,8 +127,8 @@ positive and negative example specifications, and a bounded owned follow-up
 list. Unknowns and tradeoffs are explicit; no runtime or training-readiness
 change is bundled into completion of this design task.
 
-**F2-E3-T2: Implement the selected domain/binding contract — Planned; the
-semantic design blocker is resolved, interface/version design is still needed.**
+**F2-E3-T2: Implement the selected domain/binding contract — In progress (design
+milestone only).** ST1 is complete; no runtime work is selected.
 F2-E1-T2 and F2-E4-T2 designs are complete; F2-E1-T3's missing hand-limit capture
 remains a dependency for complete family examples. No runtime task is selected.
 The [request-scope decision](Draw-Count-Request-Scope-Decision.md) defines the
@@ -138,9 +138,9 @@ callback/RNG/event ordering, not just report schemas.
 
 | Subtask | Status / concrete deliverable | Acceptance and dependencies |
 | --- | --- | --- |
-| F2-E3-T2-ST1 | Planned; next bounded design candidate. Specify the engine-owned typed carrier/controller seam, profile/component/wire placement and migration across producer/reader. | Preserve original plain-versus-map overload dispatch and non-AI behavior; explicitly locate hand-limit and request evidence without engine-to-AI dependency, ambient state or new ID registry. Coordinate F2-E1-T3/F2-E4-T3; no runtime code in this design increment. |
-| F2-E3-T2-ST2 | Planned; implement native request witness/value binding after ST1, under separately selected implementation scope. | Actual DrawEffect/direct/wrapper/subability dispatch tests; exact chooser/game/ability/bounds checks; no guessed family from title/API, clamping, hidden replacement queries, duplicate callback or changed RNG/event order. |
-| F2-E3-T2-ST3 | Planned; integrate producer/consumer domain compatibility after ST1/ST2. | Validate declared profile/receipt agreement and reject foreign/stale/unsupported requests; old streams retain their diagnostic bytes/false readiness. No entity-pool grant or complete effect claim. Scoped eligibility/export remains primarily F2-E4-T3; hand-limit capture remains F2-E1-T3. |
+| F2-E3-T2-ST1 | Complete (scoped), design only. [Interface/version contract](Draw-Count-Interface-Version-Contract.md) selects engine-owned NumberChoiceContext / chooseNumberWithContext, V30 typed received parameters, V31 chooser-only hand limit and opt-in derived export. | Preserves plain/map/non-AI/subclass dispatch; one native recorder/callback; strict profile/role/range and permission-refusal checks; no new ambient state/IDs. Hand-limit/reader ownership and release order are explicit. |
+| F2-E3-T2-ST2 | Ready, not selected; implement V30 native request witness/value binding under a bounded ST2/ST3 batch. | Follow ST1's exact native-class/shared-helper and legacy-subclass fallback. Actual direct/wrapper/subability dispatch, role/range/null/mismatch/copy/closed/failure tests; no inferred family, clamping, hidden query or duplicate callbacks. The carrier binds arguments, not asynchronous freshness tokens. |
+| F2-E3-T2-ST3 | Ready for the coordinated ST2/ST3 batch, not selected; implement V30 consumer/profile/domain compatibility before consuming new streams. | Exact receipt/projection/actor/range and stage/basis refusal; strict legacy/unknown-version behavior, coverage/report updates and unchanged old artifacts. ST2 alone must not be consumed by an old reader. V31 producer/consumer hand-limit extension belongs to F2-E1-T3; derived eligibility/export to F2-E4-T3. |
 
 ## F2-E4: Scoped example eligibility and versioned data contracts
 
@@ -163,7 +163,7 @@ and version rather than inferred from record presence or the eventual winner.
 | --- | --- | --- |
 | F2-E4-T1: Validate schema, lifecycle and export compatibility | Complete (scoped). Existing readers validate supported versions, identity consistency, lifecycle/censoring and legacy bytes while preserving trainingReady=false. This is not a certified learning dataset. General exporter hardening/spooling is owned by F1-E4-T2. | [Export/eligibility behavior](../../../tools/decision-records/README.md), [context schema](../Simulation-Input-Context.md), [completeness requirements](../Simulation-Context-Bindings.md#per-family-completeness-contract). |
 | F2-E4-T2: Design versioned family eligibility | Complete (scoped), revised design. [Draw-count eligibility](Draw-Count-Eligibility.md) specifies capability/version gates, native caller-witness refusals, compatibility, value/lifecycle checks and optional outcome association under request-only semantics. | Conditional positive/negative specifications reuse actual reader invariants. Missing typed witness/input/certified capability still refuses all current rows. Replacements/linked consequences alone are not rejection criteria; no runtime readiness changes. |
-| F2-E4-T3: Implement scoped eligibility and derived family export | Planned; not selected. After F2-E3-T2-ST1 settles capability/wire placement and the required producer components are available, implement the revised request-only validator and explicitly versioned derived artifact. | Acceptance: real-unit positive/negative gates, stable refusal reasons/count denominators, parentless/actual-chooser joins, invalid-return retention, current diagnostic byte compatibility, strict unknown-version refusal and transactional publication. No global readiness flip, fake semantic certificate or mandatory outcome label. [Design](Draw-Count-Eligibility.md). |
+| F2-E4-T3: Implement scoped eligibility and derived family export | Planned; not selected, dependent on V30/V31 producer/consumer components and actual tuple validation. ST1 specifies optional --family draw-count-request-v1 with schema-1 draw-count-requests.jsonl / draw-count-manifest.json; reuse the existing spool. | Follow [eligibility gates](Draw-Count-Eligibility.md) and [exact output/migration contract](Draw-Count-Interface-Version-Contract.md#reader-migration-and-optional-derived-output): real-unit gates, reason counts, actual chooser, invalid-return retention, legacy/default compatibility, strict version refusal and all-artifact transactional preflight/publication. No global readiness flip or mandatory outcome label. |
 
 ## F2-E5: Coverage, invocation accounting and sustained availability
 
@@ -243,7 +243,9 @@ Completed subtasks of F2-E6-T4:
 F2-E1-T2, F2-E2-T2 and F2-E4-T2 are complete (scoped), design only, for the
 [revised request-only contract](Draw-Count-Request-Scope-Decision.md). The earlier
 semantic restriction was explicitly retired; it was not proved. No runtime
-task is active. Next candidate is F2-E3-T2-ST1's interface/version design.
+task is active. ST1's [interface/version design](Draw-Count-Interface-Version-Contract.md)
+is complete. Next candidate is a bounded V30 F2-E3-T2-ST2/ST3 implementation
+batch, with a gap review and separate commits before V31 hand-limit work.
 F2-E1-T3/F2-E3-T2/F2-E4-T3 implementation and F5 remain unselected.
 F4 benchmark design is a separate candidate.
 Preserve separate commits and review current/prior defects before later work.

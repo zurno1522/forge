@@ -9,6 +9,9 @@ The subsequent [request-only scope decision](Draw-Count-Request-Scope-Decision.m
 revises effect/applicability guarantees, without adding permitted fields or
 loosening perspective/timing/missingness. The contract describes one current
 native request, not every possible consequence of its draw operation.
+The later [interface/wire contract](Draw-Count-Interface-Version-Contract.md#v31-separate-effective-chooser-hand-limit)
+places this hand limit in a separate chooser-only V31 component after V30
+native request support; neither profile is emitted yet.
 
 ## Boundary and permission
 

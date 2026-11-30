@@ -1,0 +1,89 @@
+{
+  "task": "F2-E3-T2-ST1",
+  "status": "COMPLETE_SCOPED_DESIGN_ONLY",
+  "sourceRevision": "ee454b0ec5abd93ddd88f4ae382ea0bca3be3658",
+  "files": [
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiChoiceRecorder.java",
+      "sha256": "6918c531f459e7aab9ffe64b8c7581429d7bff837eb56d139df5c1896ff0be2f"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiInputContext.java",
+      "sha256": "b58641d2cfaa57bf74fb3a5c839ae490810a38c862d5fb918ea6868a0d0a09dc"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiNumberChoiceRecorder.java",
+      "sha256": "ed5157e50543300b9f326bc39b375e1d98d3b4818612446a912cce00bfd75c39"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiReceivedParameters.java",
+      "sha256": "ef0c2e69512df91144aa24f18150b276648cd9d6dc8f58b325241d1bbf7b035e"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java",
+      "sha256": "45c6737f7154158be7fa01d4c94202c3f4e9f3897e0abbf64873e7bccea1a590"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/ability/effects/DrawEffect.java",
+      "sha256": "5fea8730e0ff86f71fba98f5ed45358a60554c895fa1371350c1b3a9cb26a6fe"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/mana/ManaPoolChoiceContext.java",
+      "sha256": "e321fc706714f9e80c0ad04cea22a62c62091b95b3f7c7daf5e047bb589ebbe5"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/player/Player.java",
+      "sha256": "05767d8b69f5d4de5638eaef8d13111a24678799eed2a6834953467b7a6b154d"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/player/PlayerController.java",
+      "sha256": "52f435cb9ab6bad30adf9912b659b9db40eb75f9a70f0b9e9c1b8ba235e21018"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/player/PlayerView.java",
+      "sha256": "8534d403aa786a03d906d2b5c58171811d8cd8226d3ae70da06a5c53e61e1950"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/player/ZoneChangeSelectionRequest.java",
+      "sha256": "26c4d4016c1c1e1a4366ea69a2968c0f3ade5e298b01c15e629852ac41780afb"
+    },
+    {
+      "path": "tools/decision-records/choice_events.py",
+      "sha256": "7de022dda5c66df61edc278fcd003237db9c6f1b3336ea16799dfa3606fe1337"
+    },
+    {
+      "path": "tools/decision-records/export.py",
+      "sha256": "365aaeed3bf56947fb06be65c31c94e814bd2cac6fad04a87039fb1a6a45e4f2"
+    },
+    {
+      "path": "tools/decision-records/input_context.py",
+      "sha256": "e7c86fa90dc1b1bdd84a20bafde3cf84b2ae01e38ef4622d3a2da054501baf18"
+    },
+    {
+      "path": "tools/decision-records/received_parameters.py",
+      "sha256": "007ae4eebecece38baf8c694bb8ca7f9760fa0a99d645826f2524ea5dffa17fe"
+    }
+  ],
+  "decisions": {
+    "controllerEntry": "chooseNumberWithContext",
+    "engineCarrier": "forge.game.player.NumberChoiceContext",
+    "nativeOrigin": "DRAW_UPTO",
+    "plannedRequestProfile": 30,
+    "plannedHandLimitProfile": 31,
+    "customAiSubclassTypedCoverage": "UNSUPPORTED_LEGACY_DISPATCH_PRESERVED",
+    "rawChoiceSchemaChanged": false,
+    "ambientStateAdded": false,
+    "newIdentityAllocator": false,
+    "derivedExport": "OPT_IN_FAMILY_SCHEMA_1"
+  },
+  "validation": {
+    "method": "Source/dispatch/version/receipt inspection, JSON syntax, local documentation hierarchy/links and whitespace",
+    "illustrativeJsonFragments": 2,
+    "runtimeTestsRun": false,
+    "newGames": 0,
+    "newBenchmarks": 0
+  },
+  "runtimeChanged": false,
+  "currentProducerProfile": "PERMITTED_CHOICE_VIEW_V29",
+  "currentTrainingReady": false
+}

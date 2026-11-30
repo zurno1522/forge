@@ -7,6 +7,10 @@ Source baseline: `c78c80d3042`; runtime/consumer code remains unchanged from
 resolves F2-E2-T2's design blocker and revises the semantic gate below.
 This specification cannot itself certify a positive runtime population,
 implement a reader or change `trainingReady=false`.
+The subsequent [interface/version contract](Draw-Count-Interface-Version-Contract.md)
+specifies the planned V30/V31 producer extensions, exact initial capability
+tuple and opt-in schema-1 derived artifacts. Its placement/output decisions
+complement the gates below; none is implemented by these design documents.
 
 ## Three different questions
 

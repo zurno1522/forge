@@ -6,6 +6,10 @@ Source baseline: `5d8aff5d9a0`. The latest continuation resumes the semantic
 design task; this record selects the request-only route as the working design
 and reconciles its dependent contracts. Runtime implementation, capability
 certification, F5's pilot/objective and a benchmark campaign remain unselected.
+The subsequent [interface/version contract](Draw-Count-Interface-Version-Contract.md)
+completes ST1 with planned V30/V31 allocations and exact dispatch/wire/reader
+decisions. Its native V30 implementation batch is the current next candidate;
+the implementation requirements below remain acceptance evidence, not code.
 
 ## Decision and changed guarantee
 
