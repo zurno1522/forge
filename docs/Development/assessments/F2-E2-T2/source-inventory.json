@@ -1,0 +1,122 @@
+{
+  "task": "F2-E2-T2",
+  "status": "BLOCKED",
+  "sourceRevision": "060704e0cc97c219c1d4f0cdfff7a00ab31d7eee",
+  "scope": "Literal Draw/Upto card lines plus named native boundary/dispatch/replacement source; not every generated path, runtime count or certified population",
+  "literalDrawUptoLines": [
+    {
+      "path": "forge-gui/res/cardsfolder/a/arcane_denial.txt",
+      "line": 8,
+      "text": "SVar:DrawTwo:DB$ Draw | NumCards$ 2 | Defined$ DelayTriggerRemembered | Upto$ True | AILogic$ OptionalDraw"
+    },
+    {
+      "path": "forge-gui/res/cardsfolder/d/diminishing_returns.txt",
+      "line": 6,
+      "text": "SVar:DBDraw:DB$ Draw | Defined$ Player | NumCards$ 7 | Upto$ True | AILogic$ OptionalDraw | StackDescription$ SpellDescription | SpellDescription$ Then each player draws up to seven cards."
+    },
+    {
+      "path": "forge-gui/res/cardsfolder/f/fatal_lore.txt",
+      "line": 7,
+      "text": "SVar:ChooserDraws:DB$ Draw | NumCards$ 3 | Defined$ ChoosingPlayer | Upto$ True"
+    },
+    {
+      "path": "forge-gui/res/cardsfolder/i/indentured_djinn.txt",
+      "line": 7,
+      "text": "SVar:TrigDraw:DB$ Draw | Defined$ Player.Other | NumCards$ 3 | Upto$ True | AILogic$ OptionalDraw"
+    },
+    {
+      "path": "forge-gui/res/cardsfolder/s/shah_of_naar_isle.txt",
+      "line": 8,
+      "text": "SVar:TrigDraw:DB$ Draw | Defined$ Player.Opponent | Upto$ True | NumCards$ 3 | AILogic$ OptionalDraw"
+    },
+    {
+      "path": "forge-gui/res/cardsfolder/t/temporary_truce.txt",
+      "line": 4,
+      "text": "A:SP$ Draw | Defined$ Player | Upto$ True | NumCards$ 2 | RememberDrawn$ AllReplaced | SubAbility$ DBRepeat | AILogic$ GainLife | SpellDescription$ Each player may draw up to two cards. For each card less than two a player draws this way, that player gains 2 life."
+    },
+    {
+      "path": "forge-gui/res/cardsfolder/t/trade_secrets.txt",
+      "line": 5,
+      "text": "SVar:DBDraw:DB$ Draw | NumCards$ 4 | Upto$ True | Defined$ You | AILogic$ OptionalDraw | SubAbility$ DBChooseNumber | StackDescription$ None"
+    },
+    {
+      "path": "forge-gui/res/cardsfolder/t/trade_secrets.txt",
+      "line": 9,
+      "text": "SVar:DBSubDraw:DB$ Draw | Defined$ You | NumCards$ 4 | Upto$ True | AILogic$ OptionalDraw"
+    },
+    {
+      "path": "forge-gui/res/cardsfolder/t/truce.txt",
+      "line": 4,
+      "text": "A:SP$ Draw | Defined$ Player | Upto$ True | NumCards$ 2 | RememberDrawn$ AllReplaced | SubAbility$ DBRepeat | AILogic$ GainLife | SpellDescription$ Each player may draw up to two cards. For each card less than two a player draws this way, that player gains 2 life."
+    }
+  ],
+  "files": [
+    {
+      "path": "forge-ai/src/main/java/forge/ai/ability/DrawAi.java",
+      "sha256": "ddf20561b9723b0588f8d6798cf2948680ea1048242cd12a887f7e4e3e7226e2"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/ability/AbilityUtils.java",
+      "sha256": "e558ae570cde64c86f29a6989f288e51a0efeb1c3aac7e90c939130d984ad798"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/ability/effects/DrawEffect.java",
+      "sha256": "5fea8730e0ff86f71fba98f5ed45358a60554c895fa1371350c1b3a9cb26a6fe"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/player/Player.java",
+      "sha256": "05767d8b69f5d4de5638eaef8d13111a24678799eed2a6834953467b7a6b154d"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/replacement/ReplacementHandler.java",
+      "sha256": "a52411bde96e4fa4e395b69eb2b42f6bcac4779470505f6c9b04c6f9d3b8131f"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/staticability/StaticAbilityCantDraw.java",
+      "sha256": "0cbae3af0e446d5bca1fedaf6b97ad05904d5305947c377a246c6f5da9a98542"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/trigger/WrappedAbility.java",
+      "sha256": "a95ed6ac1cb2051add9b237977ed4f3bbb1914d104518b8df39b15aa379d5258"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/zone/MagicStack.java",
+      "sha256": "211543d26b644a43b5dd8a753bd132a75177431622b9700d298039e8db773bc5"
+    },
+    {
+      "path": "forge-gui/res/cardsfolder/a/arcane_denial.txt",
+      "sha256": "958cbec83b0a3a10708ffb8961067204faefbad5170e4a8ef6ff87ffaf31c44b"
+    },
+    {
+      "path": "forge-gui/res/cardsfolder/d/diminishing_returns.txt",
+      "sha256": "4eeab410b86da672b2315ef1974fda2cfe18e39ef7a11778b4f721c28916d287"
+    },
+    {
+      "path": "forge-gui/res/cardsfolder/f/fatal_lore.txt",
+      "sha256": "df991cc8e52cf927bc7af66e086933614e21a020aac6f0a03cacb6b82dd759a3"
+    },
+    {
+      "path": "forge-gui/res/cardsfolder/i/indentured_djinn.txt",
+      "sha256": "164f5b287b24c664a3e78198845bd0d535370d76522dd9cca60b8b582da418ba"
+    },
+    {
+      "path": "forge-gui/res/cardsfolder/s/shah_of_naar_isle.txt",
+      "sha256": "e9e0b4722451ccb0d2d92b3ec5f2b039b2d45bd97ce080a84dd4f517bc7904e5"
+    },
+    {
+      "path": "forge-gui/res/cardsfolder/t/temporary_truce.txt",
+      "sha256": "01ed98dc7d72d20b6d33e1e442b934d1ea8b9f46542c146d4a35e1ad704c9244"
+    },
+    {
+      "path": "forge-gui/res/cardsfolder/t/trade_secrets.txt",
+      "sha256": "320a8f1288e8ee04ed6183028c1b19b5108d4dacbf20d5afe27df82774ffb93d"
+    },
+    {
+      "path": "forge-gui/res/cardsfolder/t/truce.txt",
+      "sha256": "6ab7bbc2bdd3ca39fbe3374e33c7d0305cf56f097e505770d1e94d63ae12f78f"
+    }
+  ],
+  "runtimeChanged": false,
+  "newGames": 0,
+  "blocker": "No permission-safe general-runtime proof of the proposed exclusion of custom draw replacements/linked payoffs; native wrapper applicability also needs positive validation"
+}

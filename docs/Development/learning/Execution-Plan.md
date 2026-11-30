@@ -14,7 +14,9 @@ The user's instruction to continue following the documentation selected
 to continue selects its proposed draw-count scope as a **working design scope**
 and the bounded design batch **F2-E1-T2 → F2-E2-T2 → F2-E4-T2**. Complete and
 review each task in its own commit. F2-E1-T2 is Complete (scoped), design only;
-the other two are selected but not started. No runtime implementation, readiness change or F5
+F2-E2-T2 is Blocked after its source/design audit; F2-E4-T2 is selected but not
+started and can specify refusal/compatibility independently of that blocker.
+No runtime implementation, readiness change or F5
 pilot/objective is selected. A design may establish a blocker rather than
 silently widening the scope to make implementation possible.
 
@@ -126,3 +128,26 @@ The concrete missing capture is assigned to F2-E1-T3 (Planned, not selected),
 dependent on capability/version placement. Effect/applicability and eligibility
 remain assigned to the next two designs in the selected batch. F2-E3-T2 and F5
 implementation remain outside that batch.
+
+## F2-E2-T2 audit and blocker record
+
+Delivered [Draw-Count-Semantics](Draw-Count-Semantics.md) and
+[source inventory](../assessments/F2-E2-T2/source-inventory.json): native
+confirmation/limit/request/draw order, units/affected-role meaning, resolving
+root/wrapper distinctions and nine literal card-source candidates in eight
+files. No source occurrence is claimed as an eligible runtime example.
+
+The task remains **Blocked** on its own acceptance: current permitted inputs
+cannot prove absence of custom replacements/linked payoffs, and inspecting the
+full engine replacement list for gating could leak hidden information. A useful
+positive supported population and native wrapper proof are not established.
+Resume by explicitly selecting a public semantic-proof design or revising the
+scope's guarantees to a request-only partially observed contract. Neither route
+is automatically chosen. The gap stays with F2-E2-T2; F2-E3-T2 remains blocked.
+
+Validation is source/hash inventory, equal-number/different-effect and wrapper
+counterexample review, local links/IDs and whitespace. No runtime tests, games,
+schemas or readiness changes were needed for this documentation increment.
+F2-E4-T2 may continue within the selected design batch to define conservative
+rejection and version/lifecycle handling. Its completion cannot certify the
+blocked semantic predicate or a positive learning population.
