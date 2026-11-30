@@ -8,11 +8,20 @@ implementation work.
 ## Current authorization envelope
 
 Planning consolidation is **Complete (scoped)**: the feature/epic designs,
-completed-work mapping, governance and work-item template are delivered. No
-implementation task is currently active. The next design items below remain
-proposals pending user selection.
+completed-work mapping, governance and work-item template are delivered.
+The user's instruction to continue following the documentation selected
+**F2-E3-T1 — Complete (scoped)**, a design/source audit. No implementation task
+is active; the recommendation is pending scope review.
 
-The completed selection was repository planning/documentation: define the five features,
+The delivered scope is the family/boundary inventory, readiness matrix,
+bounded first-scope recommendation, draft input/action contract and owned gaps
+specified in [F2-E3-T1](Feature-2-Training-Contract.md#f2-e3-t1-audit-and-specify-the-next-training-contract-slice).
+The [audit/proposal](Training-Contract-Audit.md) satisfies that task's four design
+subtasks and exit criteria. Existing producer/consumer source and fixtures are
+evidence, not a new training campaign. F4-E1-T1 remains a candidate; completing
+this audit does not activate it or F2-E3-T2 automatically.
+
+The earlier completed selection was repository planning/documentation: define the five features,
 explain the epics contributing to each, backfill existing completed stories/tasks
 with evidence, and establish how future work is selected and decomposed.
 No runtime feature implementation, new profiling campaign, benchmark execution,
@@ -27,12 +36,13 @@ implementation or user acceptance of every unresolved design choice.
 
 | Order | Story/task | Deliverable | Execution boundary |
 | --- | --- | --- | --- |
-| Next | [F2-E3-T1](Feature-2-Training-Contract.md#f2-e3-t1-audit-and-specify-the-next-training-contract-slice) | Evidence/eligibility matrix, supported-family recommendation, scoped model-facing input/action contract proposal and owned implementation gaps. | Design/source audit only. Does not implement model bindings, flip trainingReady, choose a learning objective or build a pilot. |
+| Next scope decision | F2-E1-T2 / F2-E2-T2 / F2-E4-T2 in [Feature 2](Feature-2-Training-Contract.md) | Accept/revise the audit's self up-to draw-count scope, then select its field, semantic/applicability and eligibility designs. | Proposed design work only. No input capture/schema/readiness changes or domain implementation is active. The [owned follow-ups](Training-Contract-Audit.md#owned-follow-ups-and-decisions) state acceptance and dependencies. |
 | Parallel design candidate | F4-E1-T1 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Versioned benchmark-charter proposal: comparison arms, corpus/budgets, dependencies and open decisions. | Design only; seeded test evidence can be reused, but no experiment campaign or hold-out data selection is silently finalized. |
 | Later | F3-E1-T2 and family design tasks in [Feature 3](Feature-3-Decision-Coverage.md) | Complete branch/entry inventories and combat/reactive/mulligan contracts informed by F2. | Coverage implementation gets its own selected stories/tasks after contracts and dependencies are resolved. |
 | Last | F5-E1-T1 in [Feature 5](Feature-5-Narrow-Learned-Pilot.md) | Bounded pilot/objective proposal once prerequisites are available. | Blocked/planned; no learner, neural framework or model authority is selected now. |
 
-These rows are candidate work, not 'In progress'. Starting a selected task must
+F2-E3-T1's selected design scope is complete; these rows are candidate work.
+Starting a selected task must
 update this file with its ID, scope, dependencies and acceptance/evidence links.
 The user may authorize a bounded group of already specified tasks; that does not
 remove the gap review between them or authorize a later feature automatically.
@@ -67,3 +77,30 @@ Record: task ID and scope; changed contracts/artifacts; acceptance results;
 evidence/commit links; current-scope defects fixed; remaining gaps and owners;
 and whether the next task is still within the selected envelope. Update the
 feature/epic status only to the degree supported by that record.
+
+## F2-E3-T1 completion record
+
+Delivered [Training-Contract-Audit](Training-Contract-Audit.md): actual
+family/boundary/version inventory (ST1), per-family readiness matrix (ST2),
+conditional self up-to draw-count recommendation (ST3), draft input/action and
+eligibility requirements, positive/negative example specifications and owned
+follow-ups (ST4). Source baseline and hashes are pinned in the
+[audit receipt](../assessments/F2-E3-T1/source-audit.json).
+
+Validation: 94 existing Python prompt/numeric/choice/export tests pass; local
+documentation links/anchors, hierarchy parents and whitespace are checked.
+Java source/tests were inspected, not rerun; no new full games, benchmarks,
+runtime schemas, learner or training readiness changed. The design review
+distinguishes conditional confirmation, requested versus actual draw counts,
+parentless choice closure and optional outcome linkage.
+
+No violation of the existing runtime contract was established. Missing typed
+draw semantics/applicability and resolving proof belong to F2-E2-T2;
+field/hand-limit meaning to F2-E1-T2; domain/binding implementation to F2-E3-T2;
+versioned eligibility/compatibility and any required outcome join to F2-E4-T2.
+F3/F4/F5 dependencies retain the primary homes listed in the audit. Input capture
+implementation stories must be specified after the missing fields are designed.
+
+The next decision is accepting/revising this bounded scope before selecting its
+dependency designs. No later task is currently active. F2 remains In progress,
+F3/F4 planned and F5 last/blocked; F1's scoped completion is unchanged.

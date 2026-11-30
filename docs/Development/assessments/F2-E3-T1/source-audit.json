@@ -1,0 +1,113 @@
+{
+  "task": "F2-E3-T1",
+  "kind": "DESIGN_SOURCE_AUDIT_ONLY",
+  "sourceRevision": "3db9f09272d74a2362ddf5f54c56a9d86346050f",
+  "sourceFiles": [
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiChoiceRecorder.java",
+      "sha256": "6918c531f459e7aab9ffe64b8c7581429d7bff837eb56d139df5c1896ff0be2f"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiController.java",
+      "sha256": "a0fad0fc1ce146196c107b9d193fb49d0359a6e92ad1c16790691377a79d6747"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiDecisionRecorder.java",
+      "sha256": "03ed38d283ccfe29489b0af774f351e31c9a51771fc82ac1fe142fbabaebdaf4"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiInputContext.java",
+      "sha256": "b58641d2cfaa57bf74fb3a5c839ae490810a38c862d5fb918ea6868a0d0a09dc"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiModeChoiceRecorder.java",
+      "sha256": "cc0c822a8e9847434c6d83e4b89e2d3d575a041913518ea65b00677e441877b8"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiNumberChoiceRecorder.java",
+      "sha256": "ed5157e50543300b9f326bc39b375e1d98d3b4818612446a912cce00bfd75c39"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiPromptInput.java",
+      "sha256": "ade7ba0e4370190b4049e41fcca913b3b4ee435a6f4e42b37cf51937e9bab8bb"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiReceivedParameters.java",
+      "sha256": "ef0c2e69512df91144aa24f18150b276648cd9d6dc8f58b325241d1bbf7b035e"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java",
+      "sha256": "45c6737f7154158be7fa01d4c94202c3f4e9f3897e0abbf64873e7bccea1a590"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/ability/effects/ChooseNumberEffect.java",
+      "sha256": "86537f1ebdbf722641d97c05e7399a9c9e1737e24c412edbcd0b6c191541e0ac"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/ability/effects/DrawEffect.java",
+      "sha256": "5fea8730e0ff86f71fba98f5ed45358a60554c895fa1371350c1b3a9cb26a6fe"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/ability/effects/LifeSetEffect.java",
+      "sha256": "8d4fa88ad01a3a2ab9babe503417ca47ed23325f242dba56e1bd1e0213fef41f"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/ability/effects/RollDiceEffect.java",
+      "sha256": "24779656780ee10f2e906b0ba268098778c57b752c83d029666e8dd17c013239"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/staticability/StaticAbilityCantDraw.java",
+      "sha256": "0cbae3af0e446d5bca1fedaf6b97ad05904d5305947c377a246c6f5da9a98542"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiNumberChoiceRecorderTest.java",
+      "sha256": "be88f7c04dbd8774db4c0e888d21bea4f865bdfe786e7cf81c8737be9023842b"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiPromptInputContextTest.java",
+      "sha256": "96e93567c35ad9b4cdda4e7a48be3ec9791f79213eb5339d115698457372d779"
+    },
+    {
+      "path": "tools/decision-records/choice_events.py",
+      "sha256": "7de022dda5c66df61edc278fcd003237db9c6f1b3336ea16799dfa3606fe1337"
+    },
+    {
+      "path": "tools/decision-records/export.py",
+      "sha256": "365aaeed3bf56947fb06be65c31c94e814bd2cac6fad04a87039fb1a6a45e4f2"
+    },
+    {
+      "path": "tools/decision-records/input_context.py",
+      "sha256": "e7c86fa90dc1b1bdd84a20bafde3cf84b2ae01e38ef4622d3a2da054501baf18"
+    },
+    {
+      "path": "tools/decision-records/test_choice_events.py",
+      "sha256": "4798a20ee0923075014a9f6869a866d705ffb9ee8e9e0dd88dcf0207ac115005"
+    },
+    {
+      "path": "tools/decision-records/test_export.py",
+      "sha256": "2b4889af310c3f333b55d69afbd3af74ff3747e22bbdcce3e3e3b32cff05be39"
+    },
+    {
+      "path": "tools/decision-records/test_number_choices.py",
+      "sha256": "de066a912df5ab9f7f037f580aedd663f82379671d10c8264fc89e9564ecfae5"
+    },
+    {
+      "path": "tools/decision-records/test_prompt_input_context.py",
+      "sha256": "ed801f28aaaff36a21446c13ff66dec8f19c9946683b00bc053a9a107ed21c94"
+    }
+  ],
+  "validation": {
+    "command": "python -m unittest test_prompt_input_context test_number_choices test_choice_events test_export",
+    "workingDirectory": "tools/decision-records",
+    "testsRun": 94,
+    "failures": 0,
+    "errors": 0,
+    "result": "OK",
+    "scope": "Existing Python regressions; no new family certification",
+    "java": "Source/tests inspected, not rerun",
+    "newFullGames": 0,
+    "newBenchmarks": 0
+  },
+  "runtimeChanges": false,
+  "trainingReadinessChanges": false
+}

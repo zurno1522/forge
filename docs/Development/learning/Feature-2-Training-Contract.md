@@ -50,7 +50,7 @@ are features versus diagnostics. Raw engine IDs/timestamps are not model keys.
 | Work item | Status and scope | Evidence / dependency |
 | --- | --- | --- |
 | F2-E1-T1: Implement the bounded permitted-view foundation | Complete (scoped). COV-002/004 foundations and audited timing/visibility hardening provide partial own/public views, stack/resolving inputs, delivered facts and current diagnostic associations. V29 retains their bounded semantics. | [Observation contract](../Simulation-Observation-Contract.md), [initial implementation](../Simulation-Input-Context.md), [stack inputs](../Simulation-Stack-Input-Context.md), [bindings](../Simulation-Context-Bindings.md), [independent target entry](../Simulation-Target-Entry-Context.md), [nested planning inputs](../Simulation-Nested-Target-Context.md), [search entry/view](../Simulation-Search-Input-Context.md), [mode entry/view](../Simulation-Mode-Input-Context.md). |
-| F2-E1-T2: Specify the selected family's model input/perspective contract | Planned. Following F2-E3-T1's audit/recommendation, name required fields, omissions, permitted roles and identity lifetime; identify concrete capture gaps rather than importing privileged columns. | Depends on the selected scope from F2-E3-T1. Acceptance requires field-by-field permission/timing evidence and rejection examples for unsupported perspectives/history. No new capture is authorized by this task description. |
+| F2-E1-T2: Specify the selected family's model input/perspective contract | Planned; pending scope review. The [F2-E3-T1 audit](Training-Contract-Audit.md#owned-follow-ups-and-decisions) recommends self up-to draw count and identifies the allowlist, hand-limit/no-limit meaning and missingness contract. | Depends on acceptance of the recommended scope. Acceptance requires field-by-field permission/timing evidence and rejection examples for unsupported perspectives/history. Any absent-field capture gets a separately specified implementation story; no new capture is authorized here. |
 
 COV-003 typed-request receipt implementation has its primary home in F2-E2-T1;
 this epic reuses it as a dependency. Privacy/timing-specific repairs remain in
@@ -79,15 +79,16 @@ from its later result. Required semantics must be proved for the chosen family.
 | Work item | Status and scope | Evidence / dependency |
 | --- | --- | --- |
 | F2-E2-T1: Capture audited request/planning/progress inputs | Complete (scoped). V3 and V5–V28 typed requests, outer operations, role collections, received totals, prior-pick histories and named X/payment/calculation entries describe their actual boundaries. These do not grant every pool model permission or complete effect semantics. | [Typed prompts](../Simulation-Prompt-Input-Context.md), [mode bounds](../Simulation-Mode-Request-Contract.md), [repeated choice contract](../Simulation-Repeated-Choice-Contract.md), [zone request/progress](../Simulation-Zone-Request-Contract.md), [spell parameters](../Simulation-Spell-Ability-Request-Contract.md), [remaining callback inputs](../Simulation-Remaining-Callback-Input-Contract.md), [payment inventory](../Simulation-Payment-Boundary-Inventory.md), [V28 calculation entry](../Simulation-Damage-Policy-Calculation-Contract.md). |
-| F2-E2-T2: Audit semantic sufficiency for the chosen family | Planned. Specify effect meaning, amount units, mandatory/optional roles and successive-resource state needed by that learning task; assign concrete absent inputs to existing-family F2 work or new-family F3 work. | Depends on F2-E3-T1's scoped recommendation. Acceptance includes counterexamples that have equal recorded numbers but different required meanings; unsupported cases remain excluded. |
+| F2-E2-T2: Audit semantic sufficiency for the chosen family | Planned; pending scope review. Following the [audit](Training-Contract-Audit.md#owned-follow-ups-and-decisions), prove caller/stage/unit/affected-player meaning, confirmation conditioning, draw-limit adjustment, resolving association and a permission-safe supported-behavior predicate. | Depends on acceptance of the recommended scope. Acceptance includes equal-number/different-effect counterexamples and a useful supported population. Unknown linked/replacement behavior remains excluded; revise the proposal if safe applicability cannot be established. |
 
 ## F2-E3: Model-facing action domains and safe bindings
 
 **Contribution:** turn a permitted request into a defined selectable domain whose
 options bind unambiguously to state/engine operations. Keep rules legality,
 affordability, heuristic filtering and observed candidate coverage separate.
-**Status: Planned.** Diagnostic option associations are implemented under
-F2-E1-T1; model-facing membership/count/order permission is not.
+**Status: In progress (design).** F2-E3-T1's audit/proposal is complete.
+Diagnostic option associations are implemented under F2-E1-T1; independent
+entity/mode pool grants and selected-family domain certification remain pending.
 
 **Deliverable:** a scoped action specification with feature-safe option meaning,
 binding/ambiguity rules, stale-action handling requirements and an explicit
@@ -102,7 +103,11 @@ reject invalid/unsupported selections without inventing an earlier choice.
 
 ### F2-E3-T1: Audit and specify the next training-contract slice
 
-**Status: Planned; next design task.** This task produces a concrete design and
+**Status: Complete (scoped), design only.** The
+[audit and first-scope proposal](Training-Contract-Audit.md) delivers all four
+subtasks below, with [source/test evidence](../assessments/F2-E3-T1/source-audit.json).
+It recommends conditional self up-to draw count; scope acceptance and the owned
+input/semantic/eligibility designs remain pending. This task produces a concrete design and
 readiness/gap inventory, not code for a learner or an automatic implementation
 queue. Its output recommends one bounded initial family and identifies decisions
 still requiring project-owner review.
@@ -120,9 +125,13 @@ list. Unknowns and tradeoffs are explicit; no runtime or training-readiness
 change is bundled into completion of this design task.
 
 **F2-E3-T2: Implement the selected domain/binding contract — Planned, blocked on
-F2-E3-T1.** Create concrete stories/subtasks only after the contract's gaps are
-known and its scope is settled. Acceptance must include producer/consumer
-compatibility and actual permission/binding tests, not just report schemas.
+scope review and the required F2-E1-T2 / F2-E2-T2 / F2-E4-T2 specifications.**
+The [audit's follow-ups](Training-Contract-Audit.md#owned-follow-ups-and-decisions)
+identify a typed caller/domain witness and value binding as the proposed work.
+Create concrete implementation subtasks only once that scope and capability
+design are settled. Acceptance must include producer/consumer compatibility,
+exact bounds, invalid-return retention, permission/binding tests and unchanged
+callback/RNG/event ordering, not just report schemas.
 
 ## F2-E4: Scoped example eligibility and versioned data contracts
 
@@ -144,7 +153,7 @@ and version rather than inferred from record presence or the eventual winner.
 | Work item | Status and scope | Evidence / dependency |
 | --- | --- | --- |
 | F2-E4-T1: Validate schema, lifecycle and export compatibility | Complete (scoped). Existing readers validate supported versions, identity consistency, lifecycle/censoring and legacy bytes while preserving trainingReady=false. This is not a certified learning dataset. General exporter hardening/spooling is owned by F1-E4-T2. | [Export/eligibility behavior](../../../tools/decision-records/README.md), [context schema](../Simulation-Input-Context.md), [completeness requirements](../Simulation-Context-Bindings.md#per-family-completeness-contract). |
-| F2-E4-T2: Design versioned family eligibility | Planned; depends on F2-E3-T1 and the required F2-E1/E2/E3 scope. Define exact acceptance/rejection reasons, migration and consumer behavior before changing schemas/readiness. | Design acceptance requires evidence-backed positive/negative example specifications and compatibility rules for retained partial/legacy data. Create separate implementation stories when the design identifies concrete work; this task alone cannot deliver readiness certification. |
+| F2-E4-T2: Design versioned family eligibility | Planned; pending scope review and required F2-E1/E2/E3 specifications. The [audit](Training-Contract-Audit.md#owned-follow-ups-and-decisions) adds explicit conditional-family eligibility, native-int/value handling, standalone outcome-join requirements if needed, rejection reasons and compatibility. | Design acceptance requires evidence-backed positive/negative example specifications and rules for retained partial/legacy data. Separate valid return, outcome availability and objective eligibility. Create separate implementation stories after the specification; this task alone cannot deliver readiness certification. |
 
 ## F2-E5: Coverage, invocation accounting and sustained availability
 
@@ -221,9 +230,10 @@ Completed subtasks of F2-E6-T4:
 
 ## Current execution boundary
 
-Only the F2-E3-T1 design/readiness audit is identified here as the next design
-slice; it is not already complete or an instruction to start F2-E3-T2/F5.
-F4 benchmark design can proceed in parallel through its own planned work.
-Create implementation stories/tasks and subtasks when the audit identifies an
-actual bounded gap, with a primary owner, dependencies and acceptance evidence.
+The F2-E3-T1 design/readiness audit is complete; its
+[recommendation and owned gaps](Training-Contract-Audit.md) are ready for review.
+This does not activate F2-E3-T2/F5. Accept or revise the initial scope before
+selecting its input/semantic/eligibility designs. F4 benchmark design remains a
+separate candidate. Create implementation stories/subtasks after those designs
+settle actual bounded gaps, with dependencies and acceptance evidence.
 Preserve separate commits and review current/prior defects before later work.

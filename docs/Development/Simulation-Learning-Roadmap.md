@@ -58,11 +58,14 @@ HARD integrity work → supported copy/retirement/emission-time repairs. Another
 **F2 → F2-E6 → F2-E6-T4 → F2-E6-T4-ST5**: training-contract feasibility → resource
 scope → lifetime checkpoints → controlled parent/provenance measurement.
 
-The next proposed design path is
+The completed design-audit path is
 **F2 → F2-E3 → F2-E3-T1 → F2-E3-T1-ST1–ST4**: establish a model-facing action
 contract by auditing actual evidence, preparing a readiness matrix, recommending
-one bounded scope and specifying a contract with owned gaps. It is **Planned**,
-not already implemented or automatically selected.
+one bounded scope and specifying a contract with owned gaps. The
+[audit/proposal](learning/Training-Contract-Audit.md) is **Complete (scoped), design
+only**. Conditional self up-to draw count is recommended; scope acceptance and
+input/semantic/eligibility designs remain pending. Runtime implementation and
+training readiness are not delivered by this audit.
 
 The [legacy work map](learning/Legacy-Work-Map.md) assigns existing COV/HARD/OPT
 capabilities to primary work items. Technical contracts and measured evidence
