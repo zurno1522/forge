@@ -162,6 +162,18 @@ public class AiDrawCountRequestTest extends AITest {
     }
 
     @Test(groups = {"UnitTest", "fast"})
+    public void unregisteredNativeControllerCannotBorrowTheCurrentControllersTypedPermission() {
+        final var f = fixture();
+        final var unregistered = new PlayerControllerAi(f.game, f.ai, f.ai.getLobbyPlayer());
+        Assert.assertNotSame(f.ai.getController(), unregistered);
+        Assert.assertEquals(unregistered.chooseNumberWithContext(f.draw, "draw", 0, 3, request(f)), 3);
+        Assert.assertEquals(starts(f).size(), 1);
+        Assert.assertEquals(receipt(starts(f).get(0)).get("coverage"), "UNSUPPORTED");
+        Assert.assertNull(parameters(starts(f).get(0)));
+        Assert.assertNull(f.game.getEventObservationFailure());
+    }
+
+    @Test(groups = {"UnitTest", "fast"})
     public void nativeDrawLimitAdjustsTheRequestAndAUsedLimitSkipsTheNextNumericChoice() {
         final var f = fixture();
         addCardToZone("Spirit of the Labyrinth", f.ai, ZoneType.Battlefield);
@@ -199,7 +211,7 @@ public class AiDrawCountRequestTest extends AITest {
         if (mode.equals("COPY")) { f.game.markAsSimulationCopy(); }
         if (mode.equals("HIDDEN")) { f.draw.getHostCard().turnFaceDown(); }
         final var calls = new AtomicInteger();
-        Assert.assertEquals(AiNumberChoiceRecorder.controllerRangeWithContext(f.ai, f.draw, 0, 3, request(f),
+        Assert.assertEquals(AiNumberChoiceRecorder.controllerRangeWithContext((PlayerControllerAi) f.ai.getController(), f.ai, f.draw, 0, 3, request(f),
                 () -> { calls.incrementAndGet(); return 4; }), 4);
         Assert.assertEquals(calls.get(), 1);
         Assert.assertEquals(state.remainingWork(), before);
@@ -215,14 +227,14 @@ public class AiDrawCountRequestTest extends AITest {
         AiNumberChoiceRecorder.controllerRange(f.ai, f.draw, 0, 3, () -> 0);
         final long genericWork = before - state.remainingWork(); before = state.remainingWork();
         final var calls = new AtomicInteger();
-        Assert.assertEquals(AiNumberChoiceRecorder.controllerRangeWithContext(f.ai, f.draw, 0, 3, request(f),
+        Assert.assertEquals(AiNumberChoiceRecorder.controllerRangeWithContext((PlayerControllerAi) f.ai.getController(), f.ai, f.draw, 0, 3, request(f),
                 () -> { calls.incrementAndGet(); return 4; }), 4);
         Assert.assertEquals(before - state.remainingWork() - genericWork, 3L);
         Assert.assertEquals(calls.get(), 1);
         Assert.assertEquals(((Map<?, ?>) f.events.get(3).get("selection")).get("domainMatch"), "OUTSIDE_OBSERVED_DOMAIN");
         final var failure = new IllegalStateException("original callback");
         Assert.assertSame(Assert.expectThrows(IllegalStateException.class,
-                () -> AiNumberChoiceRecorder.controllerRangeWithContext(f.ai, f.draw, 0, 3, request(f), () -> { throw failure; })), failure);
+                () -> AiNumberChoiceRecorder.controllerRangeWithContext((PlayerControllerAi) f.ai.getController(), f.ai, f.draw, 0, 3, request(f), () -> { throw failure; })), failure);
         Assert.assertEquals(f.events.get(5).get("status"), "ERROR");
         Assert.assertNull(f.game.getEventObservationFailure());
     }

@@ -41,10 +41,11 @@ final class AiReceivedParameters {
     }
     private AiReceivedParameters() { }
 
-    static Input drawCount(final Player chooser, final SpellAbility ability, final int minimum, final int maximum,
+    static Input drawCount(final PlayerControllerAi receiver, final Player chooser, final SpellAbility ability, final int minimum, final int maximum,
             final NumberChoiceContext context) {
         // Options precede view admission: never inspect new metadata under an unsupported perspective.
-        if (!AiInputContext.supportsPerspective(chooser) || context == null
+        if (receiver == null || !receiver.ownsInputContext(chooser)
+                || !AiInputContext.supportsPerspective(chooser) || context == null
                 || context.origin() != NumberChoiceContext.Origin.DRAW_UPTO || context.ability() != ability
                 || context.chooser() != chooser || context.minimum() != minimum || context.maximum() != maximum
                 || minimum != 0 || maximum <= 0 || ability == null

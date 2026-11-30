@@ -1207,7 +1207,7 @@ public class PlayerControllerAi extends PlayerController {
             forge.game.player.NumberChoiceContext context) {
         return context == null
                 ? AiNumberChoiceRecorder.controllerRange(player, sa, min, max, () -> brains.chooseNumber(sa, title, min, max))
-                : AiNumberChoiceRecorder.controllerRangeWithContext(player, sa, min, max, context,
+                : AiNumberChoiceRecorder.controllerRangeWithContext(this, player, sa, min, max, context,
                         () -> brains.chooseNumber(sa, title, min, max));
     }
 

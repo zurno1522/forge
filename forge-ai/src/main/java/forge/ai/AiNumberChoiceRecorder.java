@@ -31,10 +31,10 @@ public final class AiNumberChoiceRecorder {
                 () -> AiReceivedParameters.capture(AiReceivedParameters.Family.NUMBER, params), callback);
     }
 
-    static int controllerRangeWithContext(final Player chooser, final SpellAbility ability, final int min, final int max,
+    static int controllerRangeWithContext(final PlayerControllerAi receiver, final Player chooser, final SpellAbility ability, final int min, final int max,
             final NumberChoiceContext context, final Supplier<Integer> callback) {
         return observeControllerRange(chooser, ability, min, max,
-                () -> AiReceivedParameters.drawCount(chooser, ability, min, max, context), callback);
+                () -> AiReceivedParameters.drawCount(receiver, chooser, ability, min, max, context), callback);
     }
 
     private static int observeControllerRange(final Player chooser, final SpellAbility ability, final int min, final int max,

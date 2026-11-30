@@ -1,0 +1,53 @@
+{
+  "task": "F2-E3-T2-ST2",
+  "kind": "Producer ownership gap found in ST3 review",
+  "sourceBaseRevision": "6c36f440f72a45ae2978cb745d157d1343ce1ec1",
+  "defect": "An unregistered native controller could borrow the registered current controller perspective to produce a complete DRAW_COUNT_REQUEST receipt.",
+  "fix": "Pass the receiver explicitly and require receiver.ownsInputContext(chooser) before inspecting typed context; preserve original callback and result.",
+  "files": [
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiNumberChoiceRecorder.java",
+      "sha256": "e9909c087db8171537f4a1093fccc2311a83f02ad51b658b307715d7220b93fb"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiReceivedParameters.java",
+      "sha256": "9bf107f8729bd7fa77a7413a61481b87102b2ae5b56630a69c6788e732fdaef9"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java",
+      "sha256": "808270fbbff6a2411ab5308ac2bf46541dbe62de67bf6f6fe8372c35f8b2257b"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiDrawCountRequestTest.java",
+      "sha256": "16d5788bf485189ecc4e74f06ea5e870102919baef2f8768d3e4611d9b090996"
+    }
+  ],
+  "regression": {
+    "method": "AiDrawCountRequestTest.unregisteredNativeControllerCannotBorrowTheCurrentControllersTypedPermission",
+    "before": {
+      "log": "/workspace/work/v30-owner-red/test.log",
+      "sha256": "13ef5524ddd541125c192331a409bededc55ae3cdbc266cff7b52e1ea9d26d50",
+      "tests": 1,
+      "failures": 1
+    },
+    "after": {
+      "log": "/workspace/work/v30-owner-fixed-java.log",
+      "sha256": "64d978436160124f5a85f1da7e2ff893a77516d8e0f6280136b827b9c449e3b8",
+      "tests": 441,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "newDrawCountCases": 16
+    }
+  },
+  "gapReview": [
+    "Receiver ownership is checked separately from current-controller perspective; no new admission ticket, budget, ID or engine-state mutation.",
+    "Existing native direct/wrapped/subability/opponent resolution tests exercise the permitted path; old/custom dispatch and return/exception tests still pass.",
+    "This closes a producer-scope defect; V31 and family eligibility remain outside this increment."
+  ],
+  "limits": [
+    "Selected Java tests only; no full-reactor or timing-neutrality claim.",
+    "The earlier validation.json pins the initial producer checkpoint and is preserved unchanged.",
+    "ST3 reader support is still required before publication."
+  ]
+}
