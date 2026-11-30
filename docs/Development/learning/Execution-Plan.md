@@ -10,16 +10,21 @@ implementation work.
 Planning consolidation is **Complete (scoped)**: the feature/epic designs,
 completed-work mapping, governance and work-item template are delivered.
 The user's instruction to continue following the documentation selected
-**F2-E3-T1 — Complete (scoped)**, a design/source audit. No implementation task
-is active; the recommendation is pending scope review.
+**F2-E3-T1 — Complete (scoped)**, a design/source audit. The subsequent instruction
+to continue selects its proposed draw-count scope as a **working design scope**
+and the bounded design batch **F2-E1-T2 → F2-E2-T2 → F2-E4-T2**. Complete and
+review each task in its own commit. F2-E1-T2 is Complete (scoped), design only;
+the other two are selected but not started. No runtime implementation, readiness change or F5
+pilot/objective is selected. A design may establish a blocker rather than
+silently widening the scope to make implementation possible.
 
 The delivered scope is the family/boundary inventory, readiness matrix,
 bounded first-scope recommendation, draft input/action contract and owned gaps
 specified in [F2-E3-T1](Feature-2-Training-Contract.md#f2-e3-t1-audit-and-specify-the-next-training-contract-slice).
 The [audit/proposal](Training-Contract-Audit.md) satisfies that task's four design
 subtasks and exit criteria. Existing producer/consumer source and fixtures are
-evidence, not a new training campaign. F4-E1-T1 remains a candidate; completing
-this audit does not activate it or F2-E3-T2 automatically.
+evidence, not a new training campaign. F4-E1-T1 remains a candidate; neither this
+audit nor the selected dependency designs activate it or F2-E3-T2 automatically.
 
 The earlier completed selection was repository planning/documentation: define the five features,
 explain the epics contributing to each, backfill existing completed stories/tasks
@@ -36,12 +41,12 @@ implementation or user acceptance of every unresolved design choice.
 
 | Order | Story/task | Deliverable | Execution boundary |
 | --- | --- | --- | --- |
-| Next scope decision | F2-E1-T2 / F2-E2-T2 / F2-E4-T2 in [Feature 2](Feature-2-Training-Contract.md) | Accept/revise the audit's self up-to draw-count scope, then select its field, semantic/applicability and eligibility designs. | Proposed design work only. No input capture/schema/readiness changes or domain implementation is active. The [owned follow-ups](Training-Contract-Audit.md#owned-follow-ups-and-decisions) state acceptance and dependencies. |
+| Selected design batch | F2-E1-T2 → F2-E2-T2 → F2-E4-T2 in [Feature 2](Feature-2-Training-Contract.md) | Field allowlist/hand-limit meaning; caller/effect/applicability proof; versioned eligibility and compatibility. | Working scope: conditional self up-to draw count. Own gap review/commit for each. No capture/schema/readiness changes or domain implementation. |
 | Parallel design candidate | F4-E1-T1 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Versioned benchmark-charter proposal: comparison arms, corpus/budgets, dependencies and open decisions. | Design only; seeded test evidence can be reused, but no experiment campaign or hold-out data selection is silently finalized. |
 | Later | F3-E1-T2 and family design tasks in [Feature 3](Feature-3-Decision-Coverage.md) | Complete branch/entry inventories and combat/reactive/mulligan contracts informed by F2. | Coverage implementation gets its own selected stories/tasks after contracts and dependencies are resolved. |
 | Last | F5-E1-T1 in [Feature 5](Feature-5-Narrow-Learned-Pilot.md) | Bounded pilot/objective proposal once prerequisites are available. | Blocked/planned; no learner, neural framework or model authority is selected now. |
 
-F2-E3-T1's selected design scope is complete; these rows are candidate work.
+Only the three dependency designs are selected; other rows remain candidates.
 Starting a selected task must
 update this file with its ID, scope, dependencies and acceptance/evidence links.
 The user may authorize a bounded group of already specified tasks; that does not
@@ -101,6 +106,23 @@ versioned eligibility/compatibility and any required outcome join to F2-E4-T2.
 F3/F4/F5 dependencies retain the primary homes listed in the audit. Input capture
 implementation stories must be specified after the missing fields are designed.
 
-The next decision is accepting/revising this bounded scope before selecting its
-dependency designs. No later task is currently active. F2 remains In progress,
+The subsequent continuation selected the dependency design batch above, using
+the recommendation as its working scope. Runtime implementation remains outside
+that batch. F2 remains In progress,
 F3/F4 planned and F5 last/blocked; F1's scoped completion is unchanged.
+
+## F2-E1-T2 completion record
+
+Delivered [Draw-Count-Input-Contract](Draw-Count-Input-Contract.md): per-field
+permission/timing/representation, feature versus metadata exclusions,
+local-reference/collection semantics, initial missingness rules and tagged
+LIMITED/UNLIMITED hand-limit meaning. Source baseline is pinned in the design;
+existing player/view code independently stores and exposes the unlimited flag.
+Review resolved inactive numeric maxima, hidden ordering and range/feature
+conflation. Local links/anchors, hierarchy IDs and whitespace are validated;
+no runtime change or new game/test result is claimed for this documentation task.
+
+The concrete missing capture is assigned to F2-E1-T3 (Planned, not selected),
+dependent on capability/version placement. Effect/applicability and eligibility
+remain assigned to the next two designs in the selected batch. F2-E3-T2 and F5
+implementation remain outside that batch.

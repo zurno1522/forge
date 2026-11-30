@@ -63,9 +63,11 @@ The completed design-audit path is
 contract by auditing actual evidence, preparing a readiness matrix, recommending
 one bounded scope and specifying a contract with owned gaps. The
 [audit/proposal](learning/Training-Contract-Audit.md) is **Complete (scoped), design
-only**. Conditional self up-to draw count is recommended; scope acceptance and
-input/semantic/eligibility designs remain pending. Runtime implementation and
-training readiness are not delivered by this audit.
+only**. Conditional self up-to draw count is the working scope for the selected
+F2-E1-T2 / F2-E2-T2 / F2-E4-T2 dependency designs. The
+[input specification](learning/Draw-Count-Input-Contract.md) is complete; semantic
+and eligibility designs follow under the execution plan. Runtime implementation
+and training readiness are not delivered by these designs.
 
 The [legacy work map](learning/Legacy-Work-Map.md) assigns existing COV/HARD/OPT
 capabilities to primary work items. Technical contracts and measured evidence
