@@ -27,3 +27,8 @@ This order completes the initial accounting framework before broad capture expan
 See the separate [coverage backlog](Simulation-Observation-Coverage-Plan.md) and [optimization backlog](Simulation-Observation-Optimization-Plan.md) for acceptance criteria. A completed measurement does not itself authorize the next runtime optimization; review its evidence and gaps first.
 
 The [typed collector/accounting owner checkpoint](Simulation-Collector-Owner-Memory-Assessment.md) now closes follow-up priority 1 within its explicit fences; the [parent/attempt/provenance follow-up](Simulation-Parent-Lifetime-Memory-Assessment.md) also delivers its controlled two-player scope, with broader player/control/concurrency scopes retained separately.
+
+The [CPU-priority reassessment](Simulation-Observation-CPU-Reassessment.md) defers
+new diagnostics without claiming CPU attribution is resolved. No further runtime
+optimization is selected; independent-host/peak research and broader coverage or
+learning design remain separately scoped.

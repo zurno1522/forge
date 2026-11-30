@@ -8,7 +8,7 @@ scopes. This review does not complete the observation or learning epics.
 
 The previous optimization order has no further selected production patch:
 OPT-003 remains conditional/deferred, and OPT-005 retains measurement work.
-The priorities below organize those remaining investigations. Each needs its own
+The priorities below distinguish delivered checkpoints from remaining investigations. Each needs its own
 bounded implementation/assessment commit and gap review; they are not silently
 included in the completed checkpoints.
 
@@ -18,7 +18,7 @@ included in the completed checkpoints.
 | --- | --- | --- |
 | 1: delivered scoped checkpoint | OPT-005 [typed collector/accounting fields](Simulation-Collector-Owner-Memory-Assessment.md) | Account for every nonstatic field as inline storage, traversed owned/borrowed storage, or an explicitly named fence. Reject new/unclassified fields. Deduplicate selected owner roots together, including controller-owned accounting cells also referenced by the collector. Measure real active/retired cases and writer storage separately. This still does not establish JVM-exclusive allocation ownership. |
 | 2: delivered scoped checkpoint | OPT-005 [parent/attempt/provenance lifetimes](Simulation-Parent-Lifetime-Memory-Assessment.md) | Extend the typed contract to recorder/attempt/provenance holders, then populate actual target/search material. Separate counter-pending/final removal, direct/nonstack, overlapping and all-player scopes rather than claiming them from untargeted single-chooser casts. Cover disabled/copy/error/timeout retirement and still-readable published data. Use controlled engine operations; Monte Carlo wall-clock games are not deterministic before/after controls. |
-| 3 | OPT-005 CPU/JIT diagnostic protocol | Retain the matched fixture, preconditioning, rotations and unchanged-source controls. Add bounded phase/thread correlation and compilation/execution-stack diagnostics in separate diagnostic JVMs; measure profiler overhead independently. Require a reproducible variant-specific effect beyond unchanged-control variation before selecting a CPU optimization. Do not subtract the calibrated timer floor or treat whole-trial compilation totals as method-level attribution. |
+| 3: deferred after reassessment | OPT-005 [CPU/JIT diagnostic protocol](Simulation-Observation-CPU-Reassessment.md) | Resume for an actionable performance question; current memory results are not CPU evidence. Retain matched fixtures, rotations and unchanged controls. Correlate bounded phase/thread windows with compilation/execution diagnostics and measure profiler overhead separately. Require a reproducible variant-specific effect before selecting an optimization. |
 | 4 | OPT-005 independent-host replay | Repeat the fixed protocol on another independently measured host/JDK/layout with complete provenance. The current evidence comes from one host; another JVM here is not cross-host replication. Keep raw distributions and control variation rather than normalizing away host differences. Existing runners provide the starting protocol, not a completed cross-host result. |
 | Research scope | OPT-005 all-instant transient-peak protocol | Define ownership and VM root/liveness semantics before implementing a profiler. First demonstrate that the protocol distinguishes ephemeral caller locals, reused model objects, duplicate versus shared payloads, dead-but-uncollected objects and native storage. No existing boundary/allocation/heap-pool counter closes this question. |
 | Conditional | OPT-003 construction/canonical ordering | Keep deferred by the measured approximately 10–15 microsecond ordering cost and unresolved whole-pipeline CPU variation. Require a newly demonstrated cost or meaningful construction-allocation benefit before a runtime change. Preserve hidden-world invariance and current canonical keys. Numeric compatibility hardening is already delivered and is not an incidental ordering change. |
@@ -76,8 +76,9 @@ No current production fix is selected by the broader memory/CPU questions. The
 collector/accounting adapter checkpoint is delivered; recorder/provenance
 adapters and controlled two-player lifetime fixtures are also delivered within
 the [priority-2 contract](Simulation-Parent-Lifetime-Memory-Assessment.md); broader
-player/control/concurrency scopes remain open;
-exact-peak research and independent-host evidence remain open. Controlled-player,
+player/control/concurrency scopes remain open. The [CPU reassessment](Simulation-Observation-CPU-Reassessment.md)
+defers new diagnostics without closing attribution; exact-peak research and
+independent-host evidence remain open. Controlled-player,
 team/search-control permissions, direct/nonstack disclosure lifetimes and durable
 historical knowledge retain their separate coverage designs. Full legal sets,
 reward/outcome design and a neural trainer/pilot remain later learning work.

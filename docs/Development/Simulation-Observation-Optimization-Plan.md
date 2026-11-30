@@ -2,6 +2,12 @@
 
 Status: OPT-004 bulk encoding and OPT-002 trusted reuse are implemented; OPT-001/005 have delivered checkpoints with broader measurement gaps open. OPT-003 runtime work remains deferred. The original input-context baseline is `f115c6f2843`. Information coverage has a separate [design backlog](Simulation-Observation-Coverage-Plan.md); the [current remaining priorities and protocol review](Simulation-Observation-Followup-Protocol.md) distinguish delivered increments from pending research.
 
+The selected [collector/accounting](Simulation-Collector-Owner-Memory-Assessment.md)
+and [parent/attempt/provenance](Simulation-Parent-Lifetime-Memory-Assessment.md)
+memory follow-ups are delivered. The [separate CPU reassessment](Simulation-Observation-CPU-Reassessment.md)
+defers new CPU/JIT instrumentation until it answers an actionable performance
+question; attribution, independent-host and exact-peak scopes remain open.
+
 OPT-001 now has [phase measurements and an assigned gap review](Simulation-Observation-Cost-Assessment.md). Exact transient retention and broader validation remain open. The current roadmap supersedes the historical review pause; code/gap review continues autonomously between items. The measurements rank OPT-004 first for CPU investigation and OPT-002 first for allocation; canonical-ordering work in OPT-003 is lower priority in the measured fixtures.
 
 Optimization work reduces the cost of producing and storing the same represented information. It does not gain a performance improvement by silently omitting inputs, weakening privacy, moving capture after selection or reusing stale state. Coverage additions can proceed independently, subject to their existing cost guardrails; optimization comparisons must name the exact coverage/profile baseline they preserve.
