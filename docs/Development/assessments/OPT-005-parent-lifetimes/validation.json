@@ -1,0 +1,85 @@
+{
+  "scope": "VALIDATED_PARENT_PROVENANCE_LIFETIMES_NOT_EXCLUSIVE_NOT_PEAK_NOT_TIMING",
+  "trainingReady": false,
+  "normalizedRecordsEqual": true,
+  "fullFilteredSharedFieldsEqual": true,
+  "implementations": {
+    "CONTROL": {
+      "cases": 8,
+      "samples": 0,
+      "fingerprints": {
+        "TARGET_RESOLVE": {
+          "recordsSha256": "7f736619b37cde06c0e3c9fb123f44f835fb834ab7527bf6d9d5906e5402b2e0",
+          "operationRngCalls": 0
+        },
+        "TARGET_COUNTER": {
+          "recordsSha256": "21245fe4db37f59e33fd4397c237ad49ba9429404ba18a58ef8d925d50cc423f",
+          "operationRngCalls": 0
+        },
+        "SEARCH_ERROR": {
+          "recordsSha256": "59ffc33e874512979dccb96d447dbdf6605a7f1a6caf1a2e77c4b96f66255e6a",
+          "operationRngCalls": 0
+        },
+        "CLOSE_IN_SEARCH": {
+          "recordsSha256": "99c6e5fb17123cb3455748ea4b965f8edad24e59bd028be1f122d75e33340460",
+          "operationRngCalls": 0
+        },
+        "OVERLAPPING_PARENTS": {
+          "recordsSha256": "737352ca369de0b11ddef7d0139c4b0f854614e5bbefc94ed5f38bb39e7e59b7",
+          "operationRngCalls": 0
+        },
+        "DIRECT_MANA": {
+          "recordsSha256": "c2eca369705415b519d487bf00728e9f5a0832a3a925156ebba345cec479578e",
+          "operationRngCalls": 0
+        },
+        "DISABLED": {
+          "recordsSha256": "6b2356512e3fc12654050574e2c9da4549bfe18f36d5e86618f0e611b838f242",
+          "operationRngCalls": 0
+        },
+        "COPY": {
+          "recordsSha256": "a65e45da656911cb5c08b3f484d2ea84959ba620865e25b4bf60d43e1e288b23",
+          "operationRngCalls": 0
+        }
+      }
+    },
+    "CURRENT": {
+      "cases": 8,
+      "samples": 997,
+      "fingerprints": {
+        "TARGET_RESOLVE": {
+          "recordsSha256": "7f736619b37cde06c0e3c9fb123f44f835fb834ab7527bf6d9d5906e5402b2e0",
+          "operationRngCalls": 0
+        },
+        "TARGET_COUNTER": {
+          "recordsSha256": "21245fe4db37f59e33fd4397c237ad49ba9429404ba18a58ef8d925d50cc423f",
+          "operationRngCalls": 0
+        },
+        "SEARCH_ERROR": {
+          "recordsSha256": "59ffc33e874512979dccb96d447dbdf6605a7f1a6caf1a2e77c4b96f66255e6a",
+          "operationRngCalls": 0
+        },
+        "CLOSE_IN_SEARCH": {
+          "recordsSha256": "99c6e5fb17123cb3455748ea4b965f8edad24e59bd028be1f122d75e33340460",
+          "operationRngCalls": 0
+        },
+        "OVERLAPPING_PARENTS": {
+          "recordsSha256": "737352ca369de0b11ddef7d0139c4b0f854614e5bbefc94ed5f38bb39e7e59b7",
+          "operationRngCalls": 0
+        },
+        "DIRECT_MANA": {
+          "recordsSha256": "c2eca369705415b519d487bf00728e9f5a0832a3a925156ebba345cec479578e",
+          "operationRngCalls": 0
+        },
+        "DISABLED": {
+          "recordsSha256": "6b2356512e3fc12654050574e2c9da4549bfe18f36d5e86618f0e611b838f242",
+          "operationRngCalls": 0
+        },
+        "COPY": {
+          "recordsSha256": "a65e45da656911cb5c08b3f484d2ea84959ba620865e25b4bf60d43e1e288b23",
+          "operationRngCalls": 0
+        }
+      }
+    }
+  },
+  "completedSimulationGames": 0
+}

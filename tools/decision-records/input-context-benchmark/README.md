@@ -1,5 +1,19 @@
 # Development cost probe
 
+## Parent/attempt/provenance lifetimes
+
+Run `run-boundary-memory.py --workload parent-lifetimes` with the standard
+classpath/JDK/profile/new-output arguments, followed by
+`validate-parent-lifetime-memory.py RESULTS --output validation.json`.
+Eight controlled cases cover real target additions/search application, overlapping
+original-AI parents, real activation/counter effects, immediate mana, callback
+error/closure and disabled/marked-copy paths. Exact field contracts include inner
+outer references and narrowly declared borrowed identity markers. Marker trust
+never extends to JSON. Sparse-array/raw-key inspection work is bounded. Input
+serialization checks run after sampling; retained recorder/publication roots are
+explicit, not a natural-liveness or exclusive-heap claim. No rollouts, completed
+games, CPU speedups or learner readiness are established by this workload.
+
 ## Typed collector/accounting owner fields
 
 Run `run-boundary-memory.py --workload collector-owners` with the same required

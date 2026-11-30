@@ -43,3 +43,7 @@ direct/nonstack disclosure rule, opaque subscription/exception internals, exact
 transient peaks or JVM-exclusive heap. Review and assign those limits after the
 implementation; reassess CPU/JIT work separately rather than automatically
 starting a new optimization.
+
+The [implementation and gap review](Simulation-Parent-Lifetime-Memory-Assessment.md)
+deliver the declared controlled cases. Broader player/control/concurrency and
+unrestricted VM-retention questions retain their separate scopes.

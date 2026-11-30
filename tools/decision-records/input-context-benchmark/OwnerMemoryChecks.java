@@ -59,6 +59,26 @@ public final class OwnerMemoryChecks {
                 BoundaryMemoryAgent.instrumentation::getObjectSize, 10000, new OwnerFieldPolicy(Map.of(Holder.class, rules())));
         require(aliased.get("unionBytes").equals(expected) && aliased.get("sharedBytes").equals(BoundaryMemoryAgent.instrumentation.getObjectSize(bytes)),
                 "Cross-root owner/consumer sharing incorrect");
+        var markerRules = rules(); markerRules.put("index", new OwnerFieldPolicy.Rule("java.lang.Object", OwnerFieldPolicy.Edge.BORROWED_IDENTITY_KEYS));
+        Object marker = new Object(); var identities = new java.util.IdentityHashMap<Object, Object>(); identities.put(marker, "origin");
+        holder.index = identities; holder.json = null;
+        require(Boolean.TRUE.equals(graph(holder, markerRules).get("complete")), "Declared borrowed identity key rejected");
+        holder.json = marker;
+        require(Boolean.FALSE.equals(graph(holder, markerRules).get("complete")), "Borrowed identity marker granted JSON trust");
+        holder.json = null; holder.index = Map.of(marker, "origin");
+        require(Boolean.FALSE.equals(graph(holder, markerRules).get("complete")), "Marker field accepted wrong map implementation");
+        identities.clear(); identities.put("unexpected-string-key", "origin"); holder.index = identities;
+        require(Boolean.FALSE.equals(graph(holder, markerRules).get("complete")), "Non-marker identity key silently accepted");
+        identities.clear(); identities.put(marker, "origin"); holder.json = new Object();
+        require(Boolean.FALSE.equals(graph(holder, markerRules).get("complete")), "Unrelated opaque object gained marker permission");
+        var sparse = BoundaryFootprint.measure(Map.of("sparse", new BoundaryFootprint.Root(new Object[100000], BoundaryFootprint.Family.INDEX)),
+                BoundaryMemoryAgent.instrumentation::getObjectSize, 10);
+        require(Boolean.FALSE.equals(sparse.get("complete")) && sparse.get("unionBytes") == null, "Sparse array reference work was unbounded");
+        var markerField = rules(); markerField.put("index", new OwnerFieldPolicy.Rule("java.lang.Object", OwnerFieldPolicy.Edge.MARKER));
+        holder.index = marker; holder.json = null;
+        require(Boolean.TRUE.equals(graph(holder, markerField).get("complete")), "Exact field-owned marker rejected");
+        holder.index = "unexpected";
+        require(Boolean.FALSE.equals(graph(holder, markerField).get("complete")), "Marker field accepted another runtime type");
         System.out.println("PASS owner checks=" + checks);
     }
 }

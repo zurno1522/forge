@@ -1,0 +1,124 @@
+{
+  "scope": "TYPED_PARENT_ATTEMPT_PROVENANCE_LIFETIMES_NOT_EXCLUSIVE_NOT_PEAK_NOT_TIMING",
+  "trainingReady": false,
+  "revisionBeforeCommit": "a6b8a9f61559e116dddb6efa9cdc621154ebdb7f",
+  "dirty": true,
+  "productionCodeChanged": false,
+  "workspaceRawRoot": "/workspace/work/parent-lifetime-memory-accepted",
+  "cases": 16,
+  "completeBoundaryReports": 997,
+  "javaCheckPrograms": 5,
+  "ownerJavaAssertions": 21,
+  "pythonTests": 74,
+  "regressions": {
+    "collector": {
+      "CONTROL": {
+        "cases": 14,
+        "samples": 0
+      },
+      "CURRENT": {
+        "cases": 14,
+        "samples": 538
+      }
+    },
+    "default": {
+      "CONTROL": {
+        "fixtures": 21,
+        "samples": 0
+      },
+      "PRE_REUSE": {
+        "fixtures": 21,
+        "samples": 699
+      },
+      "CURRENT": {
+        "fixtures": 21,
+        "samples": 699
+      }
+    },
+    "stack": {
+      "CONTROL": {
+        "cases": 9,
+        "samples": 0
+      },
+      "CURRENT": {
+        "cases": 9,
+        "samples": 6491
+      }
+    }
+  },
+  "sources": {
+    "tools/decision-records/input-context-benchmark/BoundaryFootprint.java": "913d618d9e042c780907670a6ac032aaa9cf8dda94535cc984dc80e69d723869",
+    "tools/decision-records/input-context-benchmark/BoundaryMemorySamples.java": "1d5e82f896ac2516bf9791c6363f9aa30ea3910731741f5edbc0dc876fe79648",
+    "tools/decision-records/input-context-benchmark/OwnerFieldPolicy.java": "dc6f9fde451ac77ff83946ec854c6f964199f1d7a617dde0157b2c9769b6cb41",
+    "tools/decision-records/input-context-benchmark/OwnerMemoryChecks.java": "3279bb9fa4cd90771275c59af5fdbe80a1d844a5007d742e78afe80146398d33",
+    "tools/decision-records/input-context-benchmark/TraceMemoryProbeSink.java": "37cd5e7fcdf4f1de8a38a7af4b9099daaee796ceb0c47e983f575d9d452e9d77",
+    "tools/decision-records/input-context-benchmark/ParentLifetimeMemoryProbe.java": "081e568fc77a200a3ef5cfeeb9f151a1a2296c51bd7a359aeb3d57df283d9d13",
+    "tools/decision-records/input-context-benchmark/run-boundary-memory.py": "77abb48d020aa517e14415e8d48fee581776783a327f8ca61c4d4a1f5f1437a9",
+    "tools/decision-records/input-context-benchmark/validate-parent-lifetime-memory.py": "ac35b4e3e3e8bb0795fc5dd1951ee3a7ae6da1f7e8c061e42ea75da516e94c1c",
+    "tools/decision-records/input-context-benchmark/fixtures/parent-lifetime-memory-cases.json.gz": "51901c91b8982f7731ccfe0a72bcbe02959b47851ca98446d8142b1aebed9c1e",
+    "tools/decision-records/test_parent_lifetime_memory.py": "8cc7a88e77531ae14c06a00630672267b15a413ed11bfeb5585cc752ef9016d3"
+  },
+  "files": {
+    "selected-boundaries.json": {
+      "bytes": 57650,
+      "sha256": "ef2a5b85f80e32b7c64cc2686bfc4b0f44391f9118ac0b88e3bb805cf80566ee"
+    },
+    "java-logs.json.gz": {
+      "bytes": 826,
+      "sha256": "9bded5a27c00d101b7e375ce181c53df1528325c903872d19d3f81d415954419"
+    },
+    "measurements.json.gz": {
+      "bytes": 96082,
+      "sha256": "5c11098da061d08c2fb793d75a9af04c39981db0b4a7693024855f107d830291"
+    },
+    "stack-metadata.json": {
+      "bytes": 82839,
+      "sha256": "459ffabbb31ac60ebd90db97751384f7d3698ff4bb78be68708b007de652908d"
+    },
+    "final.log.gz": {
+      "bytes": 243,
+      "sha256": "3054b35aa26a22dacce6ac6d5ad24b6715de3c8757ebc9bf57196573dc05711f"
+    },
+    "collector-validation.json": {
+      "bytes": 5045,
+      "sha256": "6d14f86c0cbacfbaed7a9a90cc7f05a28768651569966f0a4a794f8cbc6fa577"
+    },
+    "python.log.gz": {
+      "bytes": 56,
+      "sha256": "6b1012020e8e7c5a7317ed02080c679d997b8cc691cc354f96f643909b812b16"
+    },
+    "metadata.json": {
+      "bytes": 96932,
+      "sha256": "07aa4255873d03cfb4b1c8caa4f64ee0af041b058f831e6deb7def5e587840ec"
+    },
+    "regressions.log.gz": {
+      "bytes": 322,
+      "sha256": "f14cf466f57d1d23f35607ce2e02c26ea00c667d69760dbd64e5ca6de3147291"
+    },
+    "collector-metadata.json": {
+      "bytes": 97061,
+      "sha256": "a77c0d484a6ee6b6d97cafbe7aab82d1dd243d45f8b6f7f6d513b4bb90c4e7d1"
+    },
+    "stack-validation.json": {
+      "bytes": 3374,
+      "sha256": "c000132f020c42823d8e32197143b2a1c7c3c6d0a75f707a0cf714f63e95789f"
+    },
+    "files.json": {
+      "bytes": 5235,
+      "sha256": "858a38d2945be5a0a171b6929736113ce5cb61d40caf4cd4f86ef67558841a45"
+    },
+    "default-metadata.json": {
+      "bytes": 109305,
+      "sha256": "d8ba1cb9a7470bd196674c0632b7bf0471841c3abb6fdce42e66ad690eafa753"
+    },
+    "validation.json": {
+      "bytes": 3080,
+      "sha256": "ad637e6cb0e596c339a31d03c953f4ef6138a45b2c1eaa55d1a43b5751c70e91"
+    },
+    "default-validation.json": {
+      "bytes": 6718,
+      "sha256": "b43fef3ee47f83af54703faeed369c8b045907699779f785b3df54b7549b0dcf"
+    }
+  },
+  "gapReview": "Simulation-Parent-Lifetime-Memory-Assessment.md"
+}

@@ -1,0 +1,2236 @@
+[
+  {
+    "mode": "TARGET_RESOLVE",
+    "boundary": "BEFORE",
+    "unionBytes": 89464,
+    "sharedBytes": 63312,
+    "recorderReachableBytes": 56000,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1
+    },
+    "borrowedIdentityMarkers": 0,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": false,
+      "otherClosed": null,
+      "targetChoices": 0,
+      "searchApplications": 0,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "TARGET_RESOLVE",
+    "boundary": "TARGET_CALLBACK",
+    "unionBytes": 127216,
+    "sharedBytes": 63312,
+    "recorderReachableBytes": 93808,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1
+    },
+    "borrowedIdentityMarkers": 0,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": false,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 0,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "TARGET_RESOLVE",
+    "boundary": "SEARCH_CALLBACK",
+    "unionBytes": 165504,
+    "sharedBytes": 63312,
+    "recorderReachableBytes": 132096,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiDecisionRecorder$SearchPlan": 1,
+      "forge.ai.AiTargetProvenance$Origin": 1,
+      "forge.ai.AiDecisionRecorder$SearchPlanGroup": 1
+    },
+    "borrowedIdentityMarkers": 1,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": false,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 1,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "TARGET_RESOLVE",
+    "boundary": "SEARCH_RETURNED",
+    "unionBytes": 166144,
+    "sharedBytes": 63312,
+    "recorderReachableBytes": 132736,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 2
+    },
+    "borrowedIdentityMarkers": 2,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": false,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "TARGET_RESOLVE",
+    "boundary": "PREPARED",
+    "unionBytes": 211280,
+    "sharedBytes": 148352,
+    "recorderReachableBytes": 146880,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 2
+    },
+    "borrowedIdentityMarkers": 2,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 1,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        1,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "TARGET_RESOLVE",
+    "boundary": "ACTIVE_ATTEMPT",
+    "unionBytes": 210840,
+    "sharedBytes": 148288,
+    "recorderReachableBytes": 146880,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 2
+    },
+    "borrowedIdentityMarkers": 2,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        1,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "TARGET_RESOLVE",
+    "boundary": "STACKED",
+    "unionBytes": 209800,
+    "sharedBytes": 147896,
+    "recorderReachableBytes": 146880,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 2
+    },
+    "borrowedIdentityMarkers": 2,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 1,
+        "completedStacks": 0,
+        "abilityToStack": 1,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "TARGET_RESOLVE",
+    "boundary": "AFTER_OPERATION",
+    "unionBytes": 209736,
+    "sharedBytes": 147848,
+    "recorderReachableBytes": 146880,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 2
+    },
+    "borrowedIdentityMarkers": 2,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "TARGET_RESOLVE",
+    "boundary": "RETIRED",
+    "unionBytes": 209760,
+    "sharedBytes": 147848,
+    "recorderReachableBytes": 146880,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 2
+    },
+    "borrowedIdentityMarkers": 2,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": true,
+        "closed": true,
+        "closedSources": 2
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "TARGET_COUNTER",
+    "boundary": "BEFORE",
+    "unionBytes": 89464,
+    "sharedBytes": 63312,
+    "recorderReachableBytes": 56000,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1
+    },
+    "borrowedIdentityMarkers": 0,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": false,
+      "otherClosed": null,
+      "targetChoices": 0,
+      "searchApplications": 0,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "TARGET_COUNTER",
+    "boundary": "TARGET_CALLBACK",
+    "unionBytes": 127240,
+    "sharedBytes": 63312,
+    "recorderReachableBytes": 93832,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1
+    },
+    "borrowedIdentityMarkers": 0,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": false,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 0,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "TARGET_COUNTER",
+    "boundary": "SEARCH_CALLBACK",
+    "unionBytes": 165600,
+    "sharedBytes": 63312,
+    "recorderReachableBytes": 132192,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiDecisionRecorder$SearchPlan": 1,
+      "forge.ai.AiTargetProvenance$Origin": 1,
+      "forge.ai.AiDecisionRecorder$SearchPlanGroup": 1
+    },
+    "borrowedIdentityMarkers": 1,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": false,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 1,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "TARGET_COUNTER",
+    "boundary": "SEARCH_RETURNED",
+    "unionBytes": 166264,
+    "sharedBytes": 63312,
+    "recorderReachableBytes": 132856,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 2
+    },
+    "borrowedIdentityMarkers": 2,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": false,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "TARGET_COUNTER",
+    "boundary": "PREPARED",
+    "unionBytes": 211424,
+    "sharedBytes": 148496,
+    "recorderReachableBytes": 147000,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 2
+    },
+    "borrowedIdentityMarkers": 2,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 1,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        1,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "TARGET_COUNTER",
+    "boundary": "ACTIVE_ATTEMPT",
+    "unionBytes": 210984,
+    "sharedBytes": 148432,
+    "recorderReachableBytes": 147000,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 2
+    },
+    "borrowedIdentityMarkers": 2,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        1,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "TARGET_COUNTER",
+    "boundary": "STACKED",
+    "unionBytes": 209944,
+    "sharedBytes": 148016,
+    "recorderReachableBytes": 147000,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 2
+    },
+    "borrowedIdentityMarkers": 2,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 1,
+        "completedStacks": 0,
+        "abilityToStack": 1,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "TARGET_COUNTER",
+    "boundary": "COUNTER_PENDING",
+    "unionBytes": 209888,
+    "sharedBytes": 148016,
+    "recorderReachableBytes": 147000,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 2
+    },
+    "borrowedIdentityMarkers": 2,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 1,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "TARGET_COUNTER",
+    "boundary": "AFTER_OPERATION",
+    "unionBytes": 209800,
+    "sharedBytes": 147968,
+    "recorderReachableBytes": 147000,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 2
+    },
+    "borrowedIdentityMarkers": 2,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "TARGET_COUNTER",
+    "boundary": "RETIRED",
+    "unionBytes": 209824,
+    "sharedBytes": 147968,
+    "recorderReachableBytes": 147000,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 2
+    },
+    "borrowedIdentityMarkers": 2,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": true,
+        "closed": true,
+        "closedSources": 2
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "SEARCH_ERROR",
+    "boundary": "BEFORE",
+    "unionBytes": 89464,
+    "sharedBytes": 63312,
+    "recorderReachableBytes": 56000,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1
+    },
+    "borrowedIdentityMarkers": 0,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": false,
+      "otherClosed": null,
+      "targetChoices": 0,
+      "searchApplications": 0,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "SEARCH_ERROR",
+    "boundary": "TARGET_CALLBACK",
+    "unionBytes": 127240,
+    "sharedBytes": 63312,
+    "recorderReachableBytes": 93832,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1
+    },
+    "borrowedIdentityMarkers": 0,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": false,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 0,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "SEARCH_ERROR",
+    "boundary": "SEARCH_CALLBACK",
+    "unionBytes": 165600,
+    "sharedBytes": 63312,
+    "recorderReachableBytes": 132192,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiDecisionRecorder$SearchPlan": 1,
+      "forge.ai.AiTargetProvenance$Origin": 1,
+      "forge.ai.AiDecisionRecorder$SearchPlanGroup": 1
+    },
+    "borrowedIdentityMarkers": 1,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": false,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 1,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "SEARCH_ERROR",
+    "boundary": "SEARCH_RETURNED",
+    "unionBytes": 166112,
+    "sharedBytes": 63312,
+    "recorderReachableBytes": 132704,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 1
+    },
+    "borrowedIdentityMarkers": 1,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": false,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "SEARCH_ERROR",
+    "boundary": "PREPARED",
+    "unionBytes": 208552,
+    "sharedBytes": 147968,
+    "recorderReachableBytes": 146848,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 1
+    },
+    "borrowedIdentityMarkers": 1,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "SEARCH_ERROR",
+    "boundary": "AFTER_OPERATION",
+    "unionBytes": 208552,
+    "sharedBytes": 147968,
+    "recorderReachableBytes": 146848,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 1
+    },
+    "borrowedIdentityMarkers": 1,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "SEARCH_ERROR",
+    "boundary": "RETIRED",
+    "unionBytes": 208576,
+    "sharedBytes": 147968,
+    "recorderReachableBytes": 146848,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 1
+    },
+    "borrowedIdentityMarkers": 1,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": true,
+        "closed": true,
+        "closedSources": 2
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "CLOSE_IN_SEARCH",
+    "boundary": "BEFORE",
+    "unionBytes": 89464,
+    "sharedBytes": 63312,
+    "recorderReachableBytes": 56000,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1
+    },
+    "borrowedIdentityMarkers": 0,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": false,
+      "otherClosed": null,
+      "targetChoices": 0,
+      "searchApplications": 0,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "CLOSE_IN_SEARCH",
+    "boundary": "TARGET_CALLBACK",
+    "unionBytes": 127240,
+    "sharedBytes": 63312,
+    "recorderReachableBytes": 93832,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1
+    },
+    "borrowedIdentityMarkers": 0,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": false,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 0,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "CLOSE_IN_SEARCH",
+    "boundary": "SEARCH_CALLBACK",
+    "unionBytes": 165600,
+    "sharedBytes": 63312,
+    "recorderReachableBytes": 132192,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiDecisionRecorder$SearchPlan": 1,
+      "forge.ai.AiTargetProvenance$Origin": 1,
+      "forge.ai.AiDecisionRecorder$SearchPlanGroup": 1
+    },
+    "borrowedIdentityMarkers": 1,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": false,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 1,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "CLOSE_IN_SEARCH",
+    "boundary": "CLOSED_INSIDE_SEARCH",
+    "unionBytes": 169080,
+    "sharedBytes": 63312,
+    "recorderReachableBytes": 135648,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiDecisionRecorder$SearchPlan": 1,
+      "forge.ai.AiTargetProvenance$Origin": 1,
+      "forge.ai.AiDecisionRecorder$SearchPlanGroup": 1
+    },
+    "borrowedIdentityMarkers": 1,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": true,
+        "closed": true,
+        "closedSources": 2
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 1,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "CLOSE_IN_SEARCH",
+    "boundary": "SEARCH_RETURNED",
+    "unionBytes": 168936,
+    "sharedBytes": 63312,
+    "recorderReachableBytes": 135504,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 1
+    },
+    "borrowedIdentityMarkers": 1,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": true,
+        "closed": true,
+        "closedSources": 2
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "CLOSE_IN_SEARCH",
+    "boundary": "AFTER_OPERATION",
+    "unionBytes": 168936,
+    "sharedBytes": 63312,
+    "recorderReachableBytes": 135504,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 1
+    },
+    "borrowedIdentityMarkers": 1,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": true,
+        "closed": true,
+        "closedSources": 2
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "CLOSE_IN_SEARCH",
+    "boundary": "RETIRED",
+    "unionBytes": 168936,
+    "sharedBytes": 63312,
+    "recorderReachableBytes": 135504,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 1
+    },
+    "borrowedIdentityMarkers": 1,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": true,
+        "closed": true,
+        "closedSources": 2
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "OVERLAPPING_PARENTS",
+    "boundary": "BEFORE",
+    "unionBytes": 89464,
+    "sharedBytes": 63312,
+    "recorderReachableBytes": 56000,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1
+    },
+    "borrowedIdentityMarkers": 0,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": false,
+      "otherClosed": null,
+      "targetChoices": 0,
+      "searchApplications": 0,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "OVERLAPPING_PARENTS",
+    "boundary": "TARGET_CALLBACK",
+    "unionBytes": 127240,
+    "sharedBytes": 63312,
+    "recorderReachableBytes": 93832,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1
+    },
+    "borrowedIdentityMarkers": 0,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": false,
+      "otherClosed": null,
+      "targetChoices": 1,
+      "searchApplications": 0,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "OVERLAPPING_PARENTS",
+    "boundary": "OVERLAPPING_TARGET_CALLBACK",
+    "unionBytes": 215104,
+    "sharedBytes": 65808,
+    "recorderReachableBytes": 93832,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1
+    },
+    "borrowedIdentityMarkers": 0,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": false,
+      "otherClosed": false,
+      "targetChoices": 1,
+      "searchApplications": 0,
+      "liveBeforePlans": 0,
+      "inputStates": 2
+    }
+  },
+  {
+    "mode": "OVERLAPPING_PARENTS",
+    "boundary": "SEARCH_CALLBACK",
+    "unionBytes": 290152,
+    "sharedBytes": 146776,
+    "recorderReachableBytes": 132208,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiDecisionRecorder$SearchPlan": 1,
+      "forge.ai.AiTargetProvenance$Origin": 1,
+      "forge.ai.AiDecisionRecorder$SearchPlanGroup": 1
+    },
+    "borrowedIdentityMarkers": 1,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": false,
+      "otherClosed": true,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 1,
+      "inputStates": 2
+    }
+  },
+  {
+    "mode": "OVERLAPPING_PARENTS",
+    "boundary": "SEARCH_RETURNED",
+    "unionBytes": 290816,
+    "sharedBytes": 146776,
+    "recorderReachableBytes": 132872,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 2
+    },
+    "borrowedIdentityMarkers": 2,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": false,
+      "otherClosed": true,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 2
+    }
+  },
+  {
+    "mode": "OVERLAPPING_PARENTS",
+    "boundary": "PREPARED",
+    "unionBytes": 334288,
+    "sharedBytes": 229096,
+    "recorderReachableBytes": 147016,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 2
+    },
+    "borrowedIdentityMarkers": 2,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 1,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        1,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": true,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 2
+    }
+  },
+  {
+    "mode": "OVERLAPPING_PARENTS",
+    "boundary": "ACTIVE_ATTEMPT",
+    "unionBytes": 333848,
+    "sharedBytes": 229032,
+    "recorderReachableBytes": 147016,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 2
+    },
+    "borrowedIdentityMarkers": 2,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        1,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": true,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 2
+    }
+  },
+  {
+    "mode": "OVERLAPPING_PARENTS",
+    "boundary": "STACKED",
+    "unionBytes": 332808,
+    "sharedBytes": 228616,
+    "recorderReachableBytes": 147016,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 2
+    },
+    "borrowedIdentityMarkers": 2,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 1,
+        "completedStacks": 0,
+        "abilityToStack": 1,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": true,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 2
+    }
+  },
+  {
+    "mode": "OVERLAPPING_PARENTS",
+    "boundary": "AFTER_OPERATION",
+    "unionBytes": 332744,
+    "sharedBytes": 228568,
+    "recorderReachableBytes": 147016,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 2
+    },
+    "borrowedIdentityMarkers": 2,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": true,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 2
+    }
+  },
+  {
+    "mode": "OVERLAPPING_PARENTS",
+    "boundary": "RETIRED",
+    "unionBytes": 332768,
+    "sharedBytes": 228568,
+    "recorderReachableBytes": 147016,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiDecisionRecorder$Assessment": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1,
+      "forge.ai.AiDecisionRecorder$TargetChoice": 1,
+      "forge.ai.AiDecisionRecorder$SearchTargetApplication": 1,
+      "forge.ai.AiTargetProvenance$Origin": 2
+    },
+    "borrowedIdentityMarkers": 2,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": true,
+        "closed": true,
+        "closedSources": 2
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": true,
+      "targetChoices": 1,
+      "searchApplications": 1,
+      "liveBeforePlans": 0,
+      "inputStates": 2
+    }
+  },
+  {
+    "mode": "DIRECT_MANA",
+    "boundary": "BEFORE",
+    "unionBytes": 91536,
+    "sharedBytes": 64776,
+    "recorderReachableBytes": 58072,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1
+    },
+    "borrowedIdentityMarkers": 0,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": false,
+      "otherClosed": null,
+      "targetChoices": 0,
+      "searchApplications": 0,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "DIRECT_MANA",
+    "boundary": "PREPARED",
+    "unionBytes": 123296,
+    "sharedBytes": 72344,
+    "recorderReachableBytes": 65744,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1
+    },
+    "borrowedIdentityMarkers": 0,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 1,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        1,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": null,
+      "targetChoices": 0,
+      "searchApplications": 0,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "DIRECT_MANA",
+    "boundary": "DIRECT_ATTEMPT",
+    "unionBytes": 122856,
+    "sharedBytes": 72280,
+    "recorderReachableBytes": 65744,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1
+    },
+    "borrowedIdentityMarkers": 0,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        1,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": null,
+      "targetChoices": 0,
+      "searchApplications": 0,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "DIRECT_MANA",
+    "boundary": "AFTER_OPERATION",
+    "unionBytes": 121616,
+    "sharedBytes": 71960,
+    "recorderReachableBytes": 65744,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1
+    },
+    "borrowedIdentityMarkers": 0,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": null,
+      "targetChoices": 0,
+      "searchApplications": 0,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "DIRECT_MANA",
+    "boundary": "RETIRED",
+    "unionBytes": 121640,
+    "sharedBytes": 71960,
+    "recorderReachableBytes": 65744,
+    "recorderOwnerCounts": {
+      "forge.ai.AiDecisionRecorder": 1,
+      "forge.ai.AiCaptureAccounting": 2,
+      "forge.ai.AiTargetProvenance": 1
+    },
+    "borrowedIdentityMarkers": 0,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": true,
+        "closed": true,
+        "closedSources": 2
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": true,
+      "otherClosed": null,
+      "targetChoices": 0,
+      "searchApplications": 0,
+      "liveBeforePlans": 0,
+      "inputStates": 1
+    }
+  },
+  {
+    "mode": "DISABLED",
+    "boundary": "BEFORE",
+    "unionBytes": 33512,
+    "sharedBytes": 22904,
+    "recorderReachableBytes": 0,
+    "recorderOwnerCounts": {},
+    "borrowedIdentityMarkers": 0,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": null,
+      "otherClosed": null,
+      "targetChoices": 0,
+      "searchApplications": 0,
+      "liveBeforePlans": 0,
+      "inputStates": 0
+    }
+  },
+  {
+    "mode": "DISABLED",
+    "boundary": "AFTER_OPERATION",
+    "unionBytes": 33592,
+    "sharedBytes": 22904,
+    "recorderReachableBytes": 0,
+    "recorderOwnerCounts": {},
+    "borrowedIdentityMarkers": 0,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": null,
+      "otherClosed": null,
+      "targetChoices": 0,
+      "searchApplications": 0,
+      "liveBeforePlans": 0,
+      "inputStates": 0
+    }
+  },
+  {
+    "mode": "DISABLED",
+    "boundary": "RETIRED",
+    "unionBytes": 33616,
+    "sharedBytes": 22904,
+    "recorderReachableBytes": 0,
+    "recorderOwnerCounts": {},
+    "borrowedIdentityMarkers": 0,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": true,
+        "closed": true,
+        "closedSources": 2
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": null,
+      "otherClosed": null,
+      "targetChoices": 0,
+      "searchApplications": 0,
+      "liveBeforePlans": 0,
+      "inputStates": 0
+    }
+  },
+  {
+    "mode": "COPY",
+    "boundary": "BEFORE",
+    "unionBytes": 33512,
+    "sharedBytes": 22904,
+    "recorderReachableBytes": 0,
+    "recorderOwnerCounts": {},
+    "borrowedIdentityMarkers": 0,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": null,
+      "otherClosed": null,
+      "targetChoices": 0,
+      "searchApplications": 0,
+      "liveBeforePlans": 0,
+      "inputStates": 0
+    }
+  },
+  {
+    "mode": "COPY",
+    "boundary": "AFTER_OPERATION",
+    "unionBytes": 33592,
+    "sharedBytes": 22904,
+    "recorderReachableBytes": 0,
+    "recorderOwnerCounts": {},
+    "borrowedIdentityMarkers": 0,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": false,
+        "closed": false,
+        "closedSources": 0
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": null,
+      "otherClosed": null,
+      "targetChoices": 0,
+      "searchApplications": 0,
+      "liveBeforePlans": 0,
+      "inputStates": 0
+    }
+  },
+  {
+    "mode": "COPY",
+    "boundary": "RETIRED",
+    "unionBytes": 33616,
+    "sharedBytes": 22904,
+    "recorderReachableBytes": 0,
+    "recorderOwnerCounts": {},
+    "borrowedIdentityMarkers": 0,
+    "state": {
+      "collector": {
+        "failurePresent": false,
+        "sources": 2,
+        "receiptClosed": true,
+        "closed": true,
+        "closedSources": 2
+      },
+      "indexes": {
+        "unstartedActions": 0,
+        "stackActions": 0,
+        "completedStacks": 0,
+        "abilityToStack": 0,
+        "mulligansByPlayer": 0
+      },
+      "attempts": [
+        0,
+        0
+      ],
+      "recorderClosed": null,
+      "otherClosed": null,
+      "targetChoices": 0,
+      "searchApplications": 0,
+      "liveBeforePlans": 0,
+      "inputStates": 0
+    }
+  }
+]

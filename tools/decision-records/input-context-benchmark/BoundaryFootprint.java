@@ -69,6 +69,7 @@ public final class BoundaryFootprint {
                 var seen = new IdentityHashMap<Object, Integer>();
                 var fenced = new IdentityHashMap<Object, Boolean>();
                 var opaque = new IdentityHashMap<Object, Boolean>();
+                var borrowedMarkers = new IdentityHashMap<Object, Boolean>();
                 var fieldFences = new LinkedHashMap<String, Long>();
                 var classifications = new LinkedHashMap<String, Object>();
                 var ownerCounts = new LinkedHashMap<String, Long>();
@@ -91,7 +92,8 @@ public final class BoundaryFootprint {
                         if (rules != null && !policy.valid(value.getClass())) {
                             issues.add(Map.of("root", name, "reason", "OWNER_SCHEMA_MISMATCH", "type", value.getClass().getName())); continue;
                         }
-                        if (family != Family.SHALLOW && rules == null && !implementationSentinel && !allowed(value, family)) {
+                        boolean borrowedMarker = family == Family.INDEX && borrowedMarkers.containsKey(value);
+                        if (family != Family.SHALLOW && rules == null && !implementationSentinel && !borrowedMarker && !allowed(value, family)) {
                             issues.add(Map.of("root", name, "reason", "UNSUPPORTED_TYPE", "type", value.getClass().getName())); continue;
                         }
                         Integer previous = seen.get(value); int bit = 1 << family.ordinal();
@@ -102,7 +104,7 @@ public final class BoundaryFootprint {
                         if (count == null) { count = size.applyAsLong(value); if (count < 0) { throw new IllegalStateException("Negative object size"); } sizes.put(value, count); }
                         if (previous == null) { bytes += count; }
                         membership.computeIfAbsent(value, ignored -> new BitSet()).set(index);
-                        if (family == Family.SHALLOW || value instanceof Enum<?>) { continue; }
+                        if (family == Family.SHALLOW || borrowedMarker || value instanceof Enum<?>) { continue; }
                         Class<?> type = value.getClass();
                         var states = new LinkedHashMap<String, Object>();
                         if (rules != null) {
@@ -114,6 +116,7 @@ public final class BoundaryFootprint {
                         if (type.isArray()) {
                             if (!type.getComponentType().isPrimitive()) {
                                 for (int i = 0; i < Array.getLength(value); i++) {
+                                    if (++references > limit) { issues.add(Map.of("root", name, "reason", "REFERENCE_LIMIT")); break scan; }
                                     Object item = Array.get(value, i);
                                     if (item != null) {
                                         if (pending.size() >= limit) { issues.add(Map.of("root", name, "reason", "REFERENCE_QUEUE_LIMIT")); break scan; }
@@ -127,12 +130,33 @@ public final class BoundaryFootprint {
                                     if (Modifier.isStatic(field.getModifiers()) || rules == null && field.getType().isPrimitive()) { continue; }
                                     if (!field.trySetAccessible()) { issues.add(Map.of("root", name, "reason", "INACCESSIBLE_FIELD", "field", field.toString())); continue; }
                                     try {
+                                        if (++references > limit) { issues.add(Map.of("root", name, "reason", "REFERENCE_LIMIT")); break scan; }
                                         Object item = field.get(value);
                                         Family childFamily = family;
                                         if (rules != null) {
                                             var rule = rules.get(field.getName());
                                             if (rule.edge() == OwnerFieldPolicy.Edge.INLINE) { states.put(field.getName(), item); continue; }
                                             String label = type.getName() + "." + field.getName() + ":" + rule.edge().name();
+                                            if (item != null && (rule.edge() == OwnerFieldPolicy.Edge.MARKER || rule.edge() == OwnerFieldPolicy.Edge.BORROWED_MARKER)) {
+                                                if (item.getClass() != Object.class) { issues.add(Map.of("root", name, "reason", "MARKER_FIELD_MISMATCH", "field", label)); continue; }
+                                                fieldFences.merge(label, 1L, Long::sum);
+                                            }
+                                            if (item != null && rule.edge() == OwnerFieldPolicy.Edge.BORROWED_IDENTITY_KEYS) {
+                                                if (item.getClass() != IdentityHashMap.class) { issues.add(Map.of("root", name, "reason", "IDENTITY_MAP_MISMATCH", "field", label)); continue; }
+                                                var tableField = IdentityHashMap.class.getDeclaredField("table");
+                                                if (!tableField.trySetAccessible()) { issues.add(Map.of("root", name, "reason", "INACCESSIBLE_IDENTITY_TABLE", "field", label)); continue; }
+                                                Object[] table = (Object[]) tableField.get(item);
+                                                if (references + table.length / 2L > limit) { issues.add(Map.of("root", name, "reason", "IDENTITY_TABLE_LIMIT", "field", label)); break scan; }
+                                                references += table.length / 2L;
+                                                for (int slot = 0; slot < table.length; slot += 2) {
+                                                    Object key = table[slot];
+                                                    if (key != null) {
+                                                        if (key.getClass() != Object.class) { issues.add(Map.of("root", name, "reason", "IDENTITY_KEY_MISMATCH", "field", label)); }
+                                                        else { borrowedMarkers.put(key, true); }
+                                                    }
+                                                }
+                                                fieldFences.merge(label, 1L, Long::sum);
+                                            }
                                             if (item != null && (rule.edge() == OwnerFieldPolicy.Edge.WRITER_FENCE
                                                     || rule.edge() == OwnerFieldPolicy.Edge.SUBSCRIPTION_FENCE
                                                     || rule.edge() == OwnerFieldPolicy.Edge.DIAGNOSTIC_FENCE)) {
@@ -145,7 +169,8 @@ public final class BoundaryFootprint {
                                                 fieldFences.merge(label, 1L, Long::sum);
                                             }
                                             childFamily = rule.edge() == OwnerFieldPolicy.Edge.JSON ? Family.JSON
-                                                    : rule.edge() == OwnerFieldPolicy.Edge.SHALLOW ? Family.SHALLOW : Family.INDEX;
+                                                    : rule.edge() == OwnerFieldPolicy.Edge.SHALLOW || rule.edge() == OwnerFieldPolicy.Edge.MARKER
+                                                    || rule.edge() == OwnerFieldPolicy.Edge.BORROWED_MARKER ? Family.SHALLOW : Family.INDEX;
                                         }
                                         boolean storage = current.getName().equals("java.util.ImmutableCollections$List12") && field.getName().equals("e1");
                                         if (item != null) {
@@ -153,7 +178,7 @@ public final class BoundaryFootprint {
                                             pending.add(new Pending(item, storage, childFamily));
                                         }
                                     }
-                                    catch (IllegalAccessException error) { throw new IllegalStateException(error); }
+                                    catch (ReflectiveOperationException error) { throw new IllegalStateException(error); }
                                 }
                             }
                         }
@@ -166,9 +191,10 @@ public final class BoundaryFootprint {
                         row.put("excludedOpaqueIdentities", opaque.size()); row.put("excludedOpaqueEdges", opaqueEdges);
                         row.put("fieldEdges", fieldFences); row.put("ownerFieldPolicies", classifications);
                         row.put("ownerInstanceCounts", ownerCounts); row.put("ownerPrimitiveStates", primitiveStates);
+                        row.put("borrowedIdentityKeyMarkers", borrowedMarkers.size());
                     }
                     perRoot.put(name, row);
-                } finally { pending.clear(); seen.clear(); fenced.clear(); opaque.clear(); }
+                } finally { pending.clear(); seen.clear(); fenced.clear(); opaque.clear(); borrowedMarkers.clear(); }
             }
             long union = 0, shared = 0; long[] exclusive = new long[names.size()];
             var multiplicities = new LinkedHashMap<String, Long>();

@@ -16,7 +16,7 @@ def main():
     for flag in ('classpath-file', 'java-home', 'user-home', 'output-dir'):
         parser.add_argument('--' + flag, type=Path, required=True)
     parser.add_argument('--reference', default='bb925f6c332')
-    parser.add_argument('--workload', choices=('boundary', 'stack-identities', 'collector-owners'), default='boundary')
+    parser.add_argument('--workload', choices=('boundary', 'stack-identities', 'collector-owners', 'parent-lifetimes'), default='boundary')
     args = parser.parse_args()
     here = Path(__file__).resolve().parent
     repo = here.parents[2]
@@ -32,11 +32,14 @@ def main():
              'TraceMemoryProbeSink', 'BoundaryMemoryProbe', 'BoundaryMemoryChecks', 'WriterMemoryChecks', 'OwnerFieldPolicy']
     stack_workload = args.workload == 'stack-identities'
     owner_workload = args.workload == 'collector-owners'
-    current_only = stack_workload or owner_workload
+    parent_workload = args.workload == 'parent-lifetimes'
+    current_only = stack_workload or owner_workload or parent_workload
     if stack_workload:
         names.append('StackIdentityMemoryProbe')
-    if owner_workload:
+    if owner_workload or parent_workload:
         names += ['CollectorOwnerMemoryProbe', 'OwnerMemoryChecks']
+    if parent_workload:
+        names.append('ParentLifetimeMemoryProbe')
     sources = [here / (n + '.java') for n in names]
     sources += [here / 'fixtures/boundary-memory/forge/game/MemoryEngineSentinel.java']
     event_name = 'forge-ai/src/main/java/forge/ai/AiDecisionEvent.java'
@@ -45,11 +48,16 @@ def main():
                 ('AiInputContext', 'AiContextDisclosures', 'AiInputAdmission', 'PlayerControllerAi', 'AiDecisionEvent', 'AiChoiceRecorder')]
     producer += ['forge-gui-desktop/src/main/java/forge/view/' + n + '.java' for n in ('SimulationTraceCollector', 'SimulationTraceWriter')]
     producer += ['forge-ai/src/main/java/forge/ai/' + n + '.java' for n in ('AiObservationAccounting', 'AiInputCaptureConfig', 'AiActionReference')]
+    if parent_workload:
+        producer += ['forge-ai/src/main/java/forge/ai/' + n + '.java' for n in ('AiDecisionRecorder', 'AiActionTracker', 'AiTargetProvenance', 'AiCaptureAccounting', 'AiTargetChoiceRecorder')]
     validation_sources = [here / 'summarize-writer-costs.py'] + [p for p in here.parent.glob('*.py') if not p.name.startswith('test')]
     if owner_workload:
         validation_sources.append(here / 'validate-collector-owner-memory.py')
+    if parent_workload:
+        validation_sources.append(here / 'validate-parent-lifetime-memory.py')
     reference = subprocess.check_output(['git', 'rev-parse', args.reference + '^{commit}'], cwd=repo, text=True).strip()
-    scope = ('TYPED_COLLECTOR_OWNER_FIELDS_NOT_EXCLUSIVE_NOT_PEAK_NOT_TIMING' if owner_workload else
+    scope = ('PARENT_PROVENANCE_LIFETIMES_NOT_EXCLUSIVE_NOT_PEAK_NOT_TIMING' if parent_workload else
+             'TYPED_COLLECTOR_OWNER_FIELDS_NOT_EXCLUSIVE_NOT_PEAK_NOT_TIMING' if owner_workload else
              'STACK_IDENTITY_LIFETIMES_NOT_PEAK_NOT_TIMING' if stack_workload else 'NAMED_BOUNDARY_MEMORY_NOT_PEAK_NOT_TIMING')
     meta = dict(scope=scope, workload=args.workload, trainingReady=False, reference=reference,
                 revision=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip(),
@@ -62,6 +70,9 @@ def main():
                  'PlayerControllerAi', 'AiController', 'AiChoiceRecorder', 'AiNumberChoiceRecorder', 'AiDecisionRecorder', 'AiActionTracker',
                  'AiObservationAccounting', 'AiInputCaptureConfig', 'AiActionReference')]
     selected += [repo / 'forge-gui-desktop/target/classes/forge/view/SimulationTraceCollector.class', repo / 'forge-game/target/classes/forge/game/Game.class']
+    if parent_workload:
+        for prefix in ('AiDecisionRecorder', 'AiActionTracker', 'AiCaptureAccounting', 'AiTargetProvenance', 'AiTargetChoiceRecorder'):
+            selected += list((repo / 'forge-ai/target/classes/forge/ai').glob(prefix + '*.class'))
     meta['productionClassSha256'] = {str(p.relative_to(repo)): sha(p) for p in selected}
     meta['javaVersion'] = subprocess.check_output([str(args.java_home / 'bin/java'), '-version'], stderr=subprocess.STDOUT, text=True)
     for label in (('CURRENT',) if current_only else ('PRE_REUSE', 'CURRENT')):
@@ -107,7 +118,7 @@ def main():
               ('blocked', 'forge.ai.BoundaryMemoryChecks', False, ('blocked',), True),
               ('buffers', 'forge.view.WriterMemoryChecks', False, (), False),
               ('instrumented-failure', 'forge.ai.BoundaryMemoryChecks', True, (), False)]
-    if owner_workload:
+    if owner_workload or parent_workload:
         checks.append(('owner-fields', 'forge.ai.OwnerMemoryChecks', False, (), False))
     for label, main, enabled, extra, blocked in checks:
         cmd = command(main, enabled, extra, blocked)
@@ -119,7 +130,7 @@ def main():
         ('CONTROL', False, 'CURRENT'), ('PRE_REUSE', True, 'PRE_REUSE'), ('CURRENT', True, 'CURRENT')]
     for label, enabled, variant in trials:
         directory = out / label / 'results'
-        cmd = command('forge.ai.CollectorOwnerMemoryProbe' if owner_workload else
+        cmd = command('forge.ai.ParentLifetimeMemoryProbe' if parent_workload else 'forge.ai.CollectorOwnerMemoryProbe' if owner_workload else
                       'forge.ai.StackIdentityMemoryProbe' if stack_workload else 'forge.ai.BoundaryMemoryProbe',
                       enabled, (directory, str(enabled).lower()), variant=variant)
         meta['commands'][label] = cmd

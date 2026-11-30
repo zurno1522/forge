@@ -50,6 +50,11 @@ public final class TraceMemoryProbeSink implements AutoCloseable {
         roots.putAll(existingOwners);
         BoundaryMemorySamples.ownerRoots(boundary, roots);
     }
+    public void sampleParents(String boundary, Map<String, BoundaryFootprint.Root> existingOwners) {
+        var roots = new LinkedHashMap<String, BoundaryFootprint.Root>();
+        roots.put("collector", new BoundaryFootprint.Root(collector, BoundaryFootprint.Family.INDEX)); roots.putAll(existingOwners);
+        BoundaryMemorySamples.parentRoots(boundary, roots);
+    }
     public Map<String, Object> ownerState() {
         var sources = (java.util.List<?>) BoundaryMemorySamples.field(collector, "accountingSources");
         return Map.of("closed", BoundaryMemorySamples.field(collector, "closed"), "sources", sources.size(),
@@ -58,7 +63,10 @@ public final class TraceMemoryProbeSink implements AutoCloseable {
                 "receiptClosed", BoundaryMemorySamples.field(BoundaryMemorySamples.field(collector, "accountingReceipt"), "closed"));
     }
     @Override public void close() throws IOException {
-        try { collector.executionFinished("NORMAL", null); }
+        closeWithStatus("NORMAL");
+    }
+    public void closeWithStatus(String status) throws IOException {
+        try { collector.executionFinished(status, null); }
         finally { try { full.close(); } finally { filtered.close(); } }
     }
 }
