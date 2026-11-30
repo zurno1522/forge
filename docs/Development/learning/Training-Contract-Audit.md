@@ -16,8 +16,10 @@ No existing row becomes training-ready; runtime and export formats are unchanged
 
 Subsequent continuation selects this recommendation as a working scope for the
 input/semantic/eligibility design batch. See the [execution plan](Execution-Plan.md)
-for current status and the [input specification](Draw-Count-Input-Contract.md)
-for the completed F2-E1-T2 follow-up. The findings below retain their audit scope.
+for current status. The [input specification](Draw-Count-Input-Contract.md) and
+[eligibility design](Draw-Count-Eligibility.md) are complete; the
+[semantic audit](Draw-Count-Semantics.md) leaves its task Blocked on applicability
+proof. The findings below retain their historical audit scope.
 
 ## Scope and evidence rules
 

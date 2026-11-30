@@ -14,8 +14,9 @@ The user's instruction to continue following the documentation selected
 to continue selects its proposed draw-count scope as a **working design scope**
 and the bounded design batch **F2-E1-T2 → F2-E2-T2 → F2-E4-T2**. Complete and
 review each task in its own commit. F2-E1-T2 is Complete (scoped), design only;
-F2-E2-T2 is Blocked after its source/design audit; F2-E4-T2 is selected but not
-started and can specify refusal/compatibility independently of that blocker.
+F2-E2-T2 is Blocked after its source/design audit; F2-E4-T2 is Complete (scoped),
+design only, specifying refusal/compatibility independently of that blocker.
+The batch has reached its boundary: no task is currently active.
 No runtime implementation, readiness change or F5
 pilot/objective is selected. A design may establish a blocker rather than
 silently widening the scope to make implementation possible.
@@ -43,13 +44,13 @@ implementation or user acceptance of every unresolved design choice.
 
 | Order | Story/task | Deliverable | Execution boundary |
 | --- | --- | --- | --- |
-| Selected design batch | F2-E1-T2 → F2-E2-T2 → F2-E4-T2 in [Feature 2](Feature-2-Training-Contract.md) | Field allowlist/hand-limit meaning; caller/effect/applicability proof; versioned eligibility and compatibility. | Working scope: conditional self up-to draw count. Own gap review/commit for each. No capture/schema/readiness changes or domain implementation. |
+| Next design decision | F2-E2-T2 in [Feature 2](Feature-2-Training-Contract.md) | Resolve the blocked restricted applicability contract: select bounded public semantic proof, or explicitly revise to request-only partial observation. | Neither route is automatically active. Current input/eligibility designs are delivered, but no positive population is certified. No capture/schema/readiness changes or domain implementation. |
 | Parallel design candidate | F4-E1-T1 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Versioned benchmark-charter proposal: comparison arms, corpus/budgets, dependencies and open decisions. | Design only; seeded test evidence can be reused, but no experiment campaign or hold-out data selection is silently finalized. |
 | Later | F3-E1-T2 and family design tasks in [Feature 3](Feature-3-Decision-Coverage.md) | Complete branch/entry inventories and combat/reactive/mulligan contracts informed by F2. | Coverage implementation gets its own selected stories/tasks after contracts and dependencies are resolved. |
 | Last | F5-E1-T1 in [Feature 5](Feature-5-Narrow-Learned-Pilot.md) | Bounded pilot/objective proposal once prerequisites are available. | Blocked/planned; no learner, neural framework or model authority is selected now. |
 
-Only the three dependency designs are selected; other rows remain candidates.
-Starting a selected task must
+The selected design batch has reached its boundary; the rows above remain
+candidate work. Starting a selected task must
 update this file with its ID, scope, dependencies and acceptance/evidence links.
 The user may authorize a bounded group of already specified tasks; that does not
 remove the gap review between them or authorize a later feature automatically.
@@ -151,3 +152,30 @@ schemas or readiness changes were needed for this documentation increment.
 F2-E4-T2 may continue within the selected design batch to define conservative
 rejection and version/lifecycle handling. Its completion cannot certify the
 blocked semantic predicate or a positive learning population.
+
+## F2-E4-T2 completion and batch review
+
+Delivered [Draw-Count-Eligibility](Draw-Count-Eligibility.md): capability/version
+tuple requirements, ordered family refusals, original stream validity versus
+input/action eligibility versus learning-target eligibility, actual-chooser
+identity, optional outcome association, missingness/censoring and compatibility.
+Positive cases are explicitly conditional on a future certified semantic profile;
+all current rows remain outside the proposed family capability.
+
+Validation: source/validator/fixture review, documentation links/anchors,
+hierarchy IDs/parents and whitespace. No new runtime test/game/benchmark is
+claimed. Gap review retained the blocked semantic predicate, missing hand-limit
+capture and unchanged source-wide unknown invocation counts. A native return
+does not become actual draw success or an optimal action; a parent's winner
+cannot be borrowed for a different chooser or a parentless choice.
+
+The three-item batch has been processed with separate commits and gap review:
+**F2-E1-T2 Complete (scoped); F2-E2-T2 Blocked; F2-E4-T2 Complete (scoped)**.
+The E2 acceptance gap was not transferred elsewhere to claim completion.
+F2-E1-T3 and F2-E4-T3 now own concrete capture/reader implementation needs, both
+Planned and not selected. F2-E3-T2 stays blocked on the semantic decision and
+settled capability/wire design. No implementation/readiness change is active.
+
+Next is a design decision on F2-E2-T2's two resume routes, not automatic code,
+training or a benchmark campaign. F2 remains In progress; F3/F4 Planned and F5
+last/blocked. The completed design artifacts do not complete those features.

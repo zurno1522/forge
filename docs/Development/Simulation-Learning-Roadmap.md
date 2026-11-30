@@ -65,9 +65,12 @@ one bounded scope and specifying a contract with owned gaps. The
 [audit/proposal](learning/Training-Contract-Audit.md) is **Complete (scoped), design
 only**. Conditional self up-to draw count is the working scope for the selected
 F2-E1-T2 / F2-E2-T2 / F2-E4-T2 dependency designs. The
-[input specification](learning/Draw-Count-Input-Contract.md) is complete; semantic
-and eligibility designs follow under the execution plan. Runtime implementation
-and training readiness are not delivered by these designs.
+[input specification](learning/Draw-Count-Input-Contract.md) and
+[eligibility design](learning/Draw-Count-Eligibility.md) are complete (scoped).
+The [semantic audit](learning/Draw-Count-Semantics.md) leaves F2-E2-T2 Blocked
+on permission-safe applicability and a useful positive population. The execution
+plan records the next design decision; runtime implementation and training
+readiness are not delivered by these designs.
 
 The [legacy work map](learning/Legacy-Work-Map.md) assigns existing COV/HARD/OPT
 capabilities to primary work items. Technical contracts and measured evidence

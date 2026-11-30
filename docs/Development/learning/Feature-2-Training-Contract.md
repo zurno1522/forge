@@ -126,7 +126,9 @@ list. Unknowns and tradeoffs are explicit; no runtime or training-readiness
 change is bundled into completion of this design task.
 
 **F2-E3-T2: Implement the selected domain/binding contract — Planned, blocked on
-scope review and the required F2-E1-T2 / F2-E2-T2 / F2-E4-T2 specifications.**
+F2-E2-T2's semantic scope/proof decision and settled capability/wire placement.**
+F2-E1-T2 and F2-E4-T2 designs are complete, but F2-E1-T3's missing hand-limit
+capture is still an implementation dependency. No runtime task is selected.
 The [audit's follow-ups](Training-Contract-Audit.md#owned-follow-ups-and-decisions)
 identify a typed caller/domain witness and value binding as the proposed work.
 Create concrete implementation subtasks only once that scope and capability
@@ -154,7 +156,8 @@ and version rather than inferred from record presence or the eventual winner.
 | Work item | Status and scope | Evidence / dependency |
 | --- | --- | --- |
 | F2-E4-T1: Validate schema, lifecycle and export compatibility | Complete (scoped). Existing readers validate supported versions, identity consistency, lifecycle/censoring and legacy bytes while preserving trainingReady=false. This is not a certified learning dataset. General exporter hardening/spooling is owned by F1-E4-T2. | [Export/eligibility behavior](../../../tools/decision-records/README.md), [context schema](../Simulation-Input-Context.md), [completeness requirements](../Simulation-Context-Bindings.md#per-family-completeness-contract). |
-| F2-E4-T2: Design versioned family eligibility | Planned; pending scope review and required F2-E1/E2/E3 specifications. The [audit](Training-Contract-Audit.md#owned-follow-ups-and-decisions) adds explicit conditional-family eligibility, native-int/value handling, standalone outcome-join requirements if needed, rejection reasons and compatibility. | Design acceptance requires evidence-backed positive/negative example specifications and rules for retained partial/legacy data. Separate valid return, outcome availability and objective eligibility. Create separate implementation stories after the specification; this task alone cannot deliver readiness certification. |
+| F2-E4-T2: Design versioned family eligibility | Complete (scoped), design only. [Draw-count eligibility](Draw-Count-Eligibility.md) specifies capability/version gates, ordered refusals, compatibility, value/lifecycle checks and optional outcome association. F2-E2-T2's unproved applicability is an explicit refusal. | Conditional positive/negative specifications reuse actual reader invariants. No current row passes the proposed contract; no runtime readiness changes. The semantic blocker remains with E2. |
+| F2-E4-T3: Implement scoped eligibility and derived family export | Planned; not selected. After F2-E2-T2 resolves the semantic profile and producer/consumer capability placement is settled, implement the approved family validator and explicitly versioned derived artifact. | Acceptance: real-unit positive/negative gates, stable refusal reasons/count denominators, parentless/actual-chooser joins, invalid-return retention, current diagnostic byte compatibility, strict unknown-version refusal and transactional publication. No global readiness flip, fake semantic certificate or mandatory outcome label. [Design](Draw-Count-Eligibility.md). |
 
 ## F2-E5: Coverage, invocation accounting and sustained availability
 
@@ -231,10 +234,10 @@ Completed subtasks of F2-E6-T4:
 
 ## Current execution boundary
 
-The F2-E3-T1 design/readiness audit is complete; its
-[recommendation and owned gaps](Training-Contract-Audit.md) are ready for review.
-This does not activate F2-E3-T2/F5. Accept or revise the initial scope before
-selecting its input/semantic/eligibility designs. F4 benchmark design remains a
-separate candidate. Create implementation stories/subtasks after those designs
-settle actual bounded gaps, with dependencies and acceptance evidence.
+The selected dependency design batch has delivered F2-E1-T2's input contract
+and F2-E4-T2's conservative eligibility design. F2-E2-T2 is **Blocked** on
+permission-safe applicability and a useful positive population; its
+[semantic audit](Draw-Count-Semantics.md) explains the explicit resume routes.
+No runtime task is active. F2-E1-T3/F2-E3-T2/F2-E4-T3 implementation and F5
+remain outside this batch. F4 benchmark design is a separate candidate.
 Preserve separate commits and review current/prior defects before later work.
