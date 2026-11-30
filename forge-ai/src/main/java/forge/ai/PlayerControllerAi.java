@@ -1192,8 +1192,23 @@ public class PlayerControllerAi extends PlayerController {
 
     @Override
     public int chooseNumber(SpellAbility sa, String title, int min, int max) {
-        return AiNumberChoiceRecorder.controllerRange(player, sa, min, max,
-                () -> brains.chooseNumber(sa, title, min, max));
+        return chooseNumberImpl(sa, title, min, max, null);
+    }
+
+    @Override
+    public int chooseNumberWithContext(SpellAbility sa, String title, int min, int max,
+            forge.game.player.NumberChoiceContext context) {
+        // Unknown subclasses keep their original virtual override, without double recording.
+        if (getClass() != PlayerControllerAi.class) { return chooseNumber(sa, title, min, max); }
+        return chooseNumberImpl(sa, title, min, max, context);
+    }
+
+    private int chooseNumberImpl(SpellAbility sa, String title, int min, int max,
+            forge.game.player.NumberChoiceContext context) {
+        return context == null
+                ? AiNumberChoiceRecorder.controllerRange(player, sa, min, max, () -> brains.chooseNumber(sa, title, min, max))
+                : AiNumberChoiceRecorder.controllerRangeWithContext(player, sa, min, max, context,
+                        () -> brains.chooseNumber(sa, title, min, max));
     }
 
     @Override

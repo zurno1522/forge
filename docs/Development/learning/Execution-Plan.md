@@ -24,8 +24,10 @@ The latest continuation selected **F2-E3-T2-ST1 — Complete (scoped)**,
 interface/version design only. The [interface contract](Draw-Count-Interface-Version-Contract.md)
 specifies the engine-owned request/controller seam, planned V30/V31 profiles,
 reader migration, hand-limit placement, acceptance cases and implementation
-order. No task is currently active. Runtime implementation, capability
-certification and training remain unselected.
+order. The latest continuation selects the bounded **F2-E3-T2-ST2/ST3 V30
+implementation batch**, in that order, with separate commits and gap review.
+ST2 is Complete (scoped); ST3 is In progress. V31 hand limits, derived family exports,
+capability certification, training and benchmarks remain outside this batch.
 No runtime implementation, readiness change or F5
 pilot/objective is selected. A design may establish a blocker rather than
 silently widening the scope to make implementation possible.
@@ -53,7 +55,7 @@ implementation or user acceptance of every unresolved design choice.
 
 | Order | Story/task | Deliverable | Execution boundary |
 | --- | --- | --- | --- |
-| Next bounded implementation candidate | F2-E3-T2-ST2 / F2-E3-T2-ST3 in [Feature 2](Feature-2-Training-Contract.md) | Implement compatible V30 native draw witness and reader/report support, with own gap review and separate commits. | Ready, not selected. No new streams consumed by an old reader. Follow the completed ST1 API/wire/dispatch contract. |
+| Selected implementation batch | F2-E3-T2-ST2 / F2-E3-T2-ST3 in [Feature 2](Feature-2-Training-Contract.md) | Implement compatible V30 native draw witness and reader/report support, with own gap review and separate commits. | ST2 complete; ST3 in progress before publication. No new streams consumed by an old reader. Follow the completed ST1 API/wire/dispatch contract. |
 | After compatible V30 | F2-E1-T3, then F2-E4-T3 in [Feature 2](Feature-2-Training-Contract.md) | V31 chooser hand-limit capture/reader, then opt-in scoped eligibility/derived export with actual tuple validation. | Planned, dependent on earlier slices; separate owners/commits. No global readiness flip, learner or benchmark campaign. |
 | Parallel design candidate | F4-E1-T1 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Versioned benchmark-charter proposal: comparison arms, corpus/budgets, dependencies and open decisions. | Design only; seeded test evidence can be reused, but no experiment campaign or hold-out data selection is silently finalized. |
 | Later | F3-E1-T2 and family design tasks in [Feature 3](Feature-3-Decision-Coverage.md) | Complete branch/entry inventories and combat/reactive/mulligan contracts informed by F2. | Coverage implementation gets its own selected stories/tasks after contracts and dependencies are resolved. |
@@ -249,3 +251,23 @@ separate commits and gap review; both are Ready, not selected. Follow with the
 separately owned V31 F2-E1-T3 and derived F2-E4-T3 only when selected and their
 dependencies pass. No new design-only prerequisite is left for the native V30
 batch. F2 remains In progress; other feature statuses are unchanged.
+
+## F2-E3-T2-ST2 producer completion
+
+Implemented the engine-owned typed request and additive controller entry; preserved
+plain/map/non-AI/custom subclass dispatch; bound the exact chooser/ability/range;
+shared the perspective precheck without another admission ticket; passed the
+recorder's captured stage explicitly; and emitted V30 parameters only under the
+declared rules/resolution permission. No new IDs, source slots or budgets.
+
+Validation: 128 focused Java cases (including 15 new draw-request cases) and
+425 broader input/choice/recorder/accounting cases pass. Runs overlap and are not
+summed. Real direct/wrapped/subability/opponent resolution, adjusted draw limits,
+confirmation/zero skips, exact dispatch, invalid metadata, bypass work, observed
+returns, failure identity and three added projection-field charges are exercised.
+[Evidence](../assessments/F2-E3-T2-ST2/validation.json). Source/gap review found no
+remaining producer-scope defect. This is not a full-reactor or timing claim.
+
+ST3 is the next selected part of the batch. The V30 producer commit remains
+unpublished until its reader/report support is complete; no new stream is consumed
+by the old exporter. V31 hand-limit capture/derived eligibility stay unselected.

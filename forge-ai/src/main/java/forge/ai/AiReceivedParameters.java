@@ -12,6 +12,8 @@ import forge.game.card.CounterEnumType;
 import forge.game.card.CounterKeywordType;
 import forge.game.card.CounterType;
 import forge.game.player.Player;
+import forge.game.player.NumberChoiceContext;
+import forge.game.spellability.SpellAbility;
 import forge.game.mana.ManaPoolChoiceContext;
 
 import java.util.ArrayList;
@@ -27,7 +29,7 @@ import java.util.concurrent.atomic.AtomicReference;
 final class AiReceivedParameters {
     static final int MAX_ROLE_LIST = 64;
     enum Family { NUMBER, ENTITY }
-    enum Kind { NONE, VOTER, COUNTER_AMOUNT, COUNTER_TRANSFER_AMOUNT, ENTITY_CARD_ROLE, ENTITY_TARGET_ROLE,
+    enum Kind { NONE, DRAW_COUNT_REQUEST, VOTER, COUNTER_AMOUNT, COUNTER_TRANSFER_AMOUNT, ENTITY_CARD_ROLE, ENTITY_TARGET_ROLE,
         ENTITY_MANA_VALUE_LIMIT, ENTITY_COUNTER_REQUEST, TRIGGER_REQUIREMENT, ENTITY_ATTACHMENT_ROLES, ENTITY_ATTACKER_ROLES, MANA_POOL_REQUEST, MANA_SOURCE_REQUEST, CARD_PAYMENT_REQUEST, SACRIFICE_PICK_REQUEST, DISCARD_BATCH_REQUEST, DISCARD_PICK_REQUEST, EXILE_RANKING_REQUEST, MAX_X_CALCULATION_REQUEST, DRAW_POLICY_REQUEST, DAMAGE_POLICY_REQUEST }
     record Carrier(AtomicReference<Input> receipt) { }
     record Input(Kind kind, String coverage, String reason, Map<String, Object> values, Map<String, AiOptionInput.Entry> roles, Map<String, List<AiOptionInput.Entry>> roleLists) {
@@ -38,6 +40,17 @@ final class AiReceivedParameters {
         }
     }
     private AiReceivedParameters() { }
+
+    static Input drawCount(final Player chooser, final SpellAbility ability, final int minimum, final int maximum,
+            final NumberChoiceContext context) {
+        // Options precede view admission: never inspect new metadata under an unsupported perspective.
+        if (!AiInputContext.supportsPerspective(chooser) || context == null
+                || context.origin() != NumberChoiceContext.Origin.DRAW_UPTO || context.ability() != ability
+                || context.chooser() != chooser || context.minimum() != minimum || context.maximum() != maximum
+                || minimum != 0 || maximum <= 0 || ability == null
+                || ability.getHostCard().getGame() != chooser.getGame()) { return unsupported(); }
+        return roles(Kind.DRAW_COUNT_REQUEST, Map.of("minimum", minimum, "maximum", maximum), Map.of("drawer", chooser));
+    }
 
     static Input trigger(final Boolean mandatory) {
         return mandatory == null ? unsupported() : complete(Kind.TRIGGER_REQUIREMENT, Map.of("mandatory", mandatory), Map.of());
@@ -199,7 +212,7 @@ final class AiReceivedParameters {
         final Map<String, Object> values = new LinkedHashMap<>(scalars);
         final Map<String, AiOptionInput.Entry> roles = new LinkedHashMap<>();
         // Order is declared by the shape, never by an arbitrary input map's iteration order.
-        for (final String key : new String[] {"voter", "source", "target", "entity"}) {
+        for (final String key : new String[] {"voter", "source", "target", "entity", "drawer"}) {
             final GameEntity object = objects.get(key);
             if (object != null) {
                 final Map<String, Object> reference = Collections.unmodifiableMap(AiTargetChoiceRecorder.reference(object));

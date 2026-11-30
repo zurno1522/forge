@@ -120,7 +120,7 @@ public final class AiChoiceRecorder {
             final Supplier<AiPromptInput> prompt, final Supplier<AiOptionInput> optionInput,
             final BiFunction<Capture, Supplier<T>, T> ownedCallback) {
         return observe(chooser, ability, type, requestedStage, boundary, options, callback, selection, timing,
-                open -> AiInputContext.capture(chooser, ability, timing, stateBasis(chooser, ability), open, prompt, optionInput), ownedCallback);
+                (open, actualStage) -> AiInputContext.capture(chooser, ability, timing, stateBasis(chooser, ability), open, prompt, optionInput), ownedCallback);
     }
 
     /** A separate audited request component, independent of prompt/sequence projection. */
@@ -136,7 +136,7 @@ public final class AiChoiceRecorder {
             final Supplier<T> callback, final Function<T, Object> selection, final Supplier<AiPromptInput> prompt,
             final Supplier<AiOptionInput> optionInput, final AiReceivedParameters.Carrier parameters) {
         return observe(chooser, ability, type, stage, boundary, options, callback, selection, timing,
-                open -> AiInputContext.capture(chooser, ability, timing, stateBasis(chooser, ability), open, prompt, optionInput, parameters));
+                (open, actualStage) -> AiInputContext.capture(chooser, ability, timing, stateBasis(chooser, ability), open, prompt, optionInput, parameters, actualStage), null);
     }
 
     private static String stateBasis(final Player chooser, final SpellAbility ability) {
@@ -150,13 +150,13 @@ public final class AiChoiceRecorder {
             final String requestedStage, final String boundary, final Supplier<Map<String, Object>> options,
             final Supplier<T> callback, final Function<T, Object> selection, final String timing,
             final Function<BooleanSupplier, Map<String, Object>> inputCapture) {
-        return observe(chooser, ability, type, requestedStage, boundary, options, callback, selection, timing, inputCapture, null);
+        return observe(chooser, ability, type, requestedStage, boundary, options, callback, selection, timing, inputCapture == null ? null : (open, actualStage) -> inputCapture.apply(open), null);
     }
 
     private static <T> T observe(final Player chooser, final SpellAbility ability, final String type,
             final String requestedStage, final String boundary, final Supplier<Map<String, Object>> options,
             final Supplier<T> callback, final Function<T, Object> selection, final String timing,
-            final Function<BooleanSupplier, Map<String, Object>> inputCapture,
+            final BiFunction<BooleanSupplier, String, Map<String, Object>> inputCapture,
             final BiFunction<Capture, Supplier<T>, T> ownedCallback) {
         final Game game = chooser.getGame();
         AiObservationAccounting.Scope accounting = null;
@@ -175,7 +175,7 @@ public final class AiChoiceRecorder {
     private static <T> T observeAccounted(final Player chooser, final SpellAbility ability, final String type,
             final String requestedStage, final String boundary, final Supplier<Map<String, Object>> options,
             final Supplier<T> callback, final Function<T, Object> selection, final String timing,
-            final Function<BooleanSupplier, Map<String, Object>> inputCapture, final AiObservationAccounting.Scope accounting,
+            final BiFunction<BooleanSupplier, String, Map<String, Object>> inputCapture, final AiObservationAccounting.Scope accounting,
             final BiFunction<Capture, Supplier<T>, T> ownedCallback) {
         final Game game = chooser.getGame();
         Observation observation = null;
@@ -251,7 +251,7 @@ public final class AiChoiceRecorder {
 
         private Observation(final Player chooser, final SpellAbility ability, final String type,
                 final String requestedStage, final String boundary, final Supplier<Map<String, Object>> options,
-                final String timing, final Function<BooleanSupplier, Map<String, Object>> inputCapture,
+                final String timing, final BiFunction<BooleanSupplier, String, Map<String, Object>> inputCapture,
                 final AiObservationAccounting.Scope accounting) {
             game = chooser.getGame();
             this.chooser = chooser;
@@ -311,7 +311,7 @@ public final class AiChoiceRecorder {
             if (inputCapture != null) {
                 Map<String, Object> input;
                 try {
-                    input = visible ? inputCapture.apply(this::open)
+                    input = visible ? inputCapture.apply(this::open, stage)
                             : AiInputContext.unavailable(chooser, "UNESTABLISHED", "UNESTABLISHED", "HIDDEN");
                 } catch (RuntimeException failure) {
                     if (!open()) { abandon(); return; }

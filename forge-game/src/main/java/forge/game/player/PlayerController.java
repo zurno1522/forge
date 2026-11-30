@@ -329,6 +329,10 @@ public abstract class PlayerController {
     }
 
     public abstract int chooseNumber(SpellAbility sa, String title, int min, int max);
+    /** Optional native request metadata; preserve the existing virtual selector by default. */
+    public int chooseNumberWithContext(SpellAbility sa, String title, int min, int max, NumberChoiceContext context) {
+        return chooseNumber(sa, title, min, max);
+    }
     public abstract int chooseNumber(SpellAbility sa, String title, List<Integer> values, Player relatedPlayer);
     public int chooseNumber(SpellAbility sa, String string, int min, int max, Map<String, Object> params) {
         return chooseNumber(sa, string, min, max);

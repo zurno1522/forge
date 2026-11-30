@@ -12,6 +12,7 @@ import forge.game.ability.SpellAbilityEffect;
 import forge.game.card.Card;
 import forge.game.card.CardCollectionView;
 import forge.game.player.Player;
+import forge.game.player.NumberChoiceContext;
 import forge.game.spellability.SpellAbility;
 import forge.game.staticability.StaticAbilityCantDraw;
 import forge.util.Lang;
@@ -94,7 +95,9 @@ public class DrawEffect extends SpellAbilityEffect {
                 continue;
             }
             if (upto) {
-                actualNum = p.getController().chooseNumber(sa, Localizer.getInstance().getMessage("lblHowManyCardDoYouWantDraw"), 0, actualNum);
+                actualNum = p.getController().chooseNumberWithContext(sa,
+                        Localizer.getInstance().getMessage("lblHowManyCardDoYouWantDraw"), 0, actualNum,
+                        new NumberChoiceContext(NumberChoiceContext.Origin.DRAW_UPTO, sa, p, 0, actualNum));
             }
 
             final CardCollectionView drawn = p.drawCards(actualNum, sa, moveParams);

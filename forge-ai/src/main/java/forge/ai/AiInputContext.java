@@ -34,7 +34,7 @@ final class AiInputContext {
     static final int MAX_TEXT = 256;
     static final int MAX_REQUEST_ZONES = ZoneType.values().length;
     static final long MAX_GAME_WORK = 256_000;
-    static final String PROFILE = "PERMITTED_CHOICE_VIEW_V29";
+    static final String PROFILE = "PERMITTED_CHOICE_VIEW_V30";
     private static final List<ZoneType> ZONES = List.of(ZoneType.Battlefield, ZoneType.Command,
             ZoneType.Graveyard, ZoneType.Exile, ZoneType.Hand, ZoneType.Library);
 
@@ -86,24 +86,38 @@ final class AiInputContext {
         return capture(chooser, ability, timing, stateBasis, open, prompt, options, null);
     }
 
+    /** Shared pure perspective precheck: no state allocation, admission ticket or request reads. */
+    static boolean supportsPerspective(final Player chooser) {
+        final Game game = chooser.getGame();
+        if (game.isSimulationCopy()) { return false; }
+        if (chooser.isControlled() || game.getRules().hasSharedTeamTurns()
+                || !(chooser.getController() instanceof PlayerControllerAi controller)
+                || !controller.ownsInputContext(chooser)) {
+            return false;
+        }
+        for (final Player player : game.getPlayers()) {
+            if (player != chooser && player.getControllingPlayer() == chooser) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     static Map<String, Object> capture(final Player chooser, final SpellAbility ability, final String timing,
             final String stateBasis, final BooleanSupplier open, final Supplier<AiPromptInput> prompt,
             final Supplier<AiOptionInput> options, final AiReceivedParameters.Carrier parameters) {
+        return capture(chooser, ability, timing, stateBasis, open, prompt, options, parameters, null);
+    }
+
+    static Map<String, Object> capture(final Player chooser, final SpellAbility ability, final String timing,
+            final String stateBasis, final BooleanSupplier open, final Supplier<AiPromptInput> prompt,
+            final Supplier<AiOptionInput> options, final AiReceivedParameters.Carrier parameters, final String choiceStage) {
         final Game game = chooser.getGame();
         if (!game.isRecordingAiDecisions() || !open.getAsBoolean() || Thread.currentThread().isInterrupted()) {
             return unavailable(chooser, timing, stateBasis, "INTERRUPTED");
         }
-        if (chooser.isControlled() || game.getRules().hasSharedTeamTurns()
-                || !(chooser.getController() instanceof PlayerControllerAi controller)
-                || !controller.ownsInputContext(chooser)) {
-            return unavailable(chooser, timing, stateBasis, "UNSUPPORTED");
-        }
-        for (final Player player : game.getPlayers()) {
-            if (player != chooser && player.getControllingPlayer() == chooser) {
-                return unavailable(chooser, timing, stateBasis, "UNSUPPORTED");
-            }
-        }
-        final State state = controller.inputContextState();
+        if (!supportsPerspective(chooser)) { return unavailable(chooser, timing, stateBasis, "UNSUPPORTED"); }
+        final State state = ((PlayerControllerAi) chooser.getController()).inputContextState();
         final Map<String, Object> admission = state.nextAdmission();
         if ("COUNTER_OVERFLOW".equals(admission.get("status"))) {
             return unavailable(chooser, timing, stateBasis, "COUNTER_OVERFLOW", admission);
@@ -112,7 +126,7 @@ final class AiInputContext {
             return unavailable(chooser, timing, stateBasis, "ADMISSION_SAMPLED", admission);
         }
         if (!state.acquireWork()) { return unavailable(chooser, timing, stateBasis, "BUDGET_EXHAUSTED", admission); }
-        return new Capture(chooser, timing, stateBasis, open, state, prompt, options, parameters, admission).build();
+        return new Capture(chooser, timing, stateBasis, open, state, prompt, options, parameters, admission, choiceStage).build();
     }
 
     static Map<String, Object> unavailable(final Player chooser, final String timing,
@@ -137,7 +151,7 @@ final class AiInputContext {
     private static Map<String, Object> envelope(final Player chooser, final String timing, final String stateBasis,
             final Map<String, Object> admission) {
         final Map<String, Object> result = new LinkedHashMap<>();
-        result.put("schemaVersion", 29);
+        result.put("schemaVersion", 30);
         result.put("profile", PROFILE);
         result.put("timing", timing);
         result.put("stateBasis", stateBasis);
@@ -166,6 +180,7 @@ final class AiInputContext {
         private final Supplier<AiOptionInput> optionInput;
         private String promptCoverage = "UNSUPPORTED";
         private final AiReceivedParameters.Carrier parameterInput;
+        private final String choiceStage;
         private String parameterCoverage = "UNSUPPORTED";
         private final List<Map<String, Object>> omissions = new ArrayList<>();
         private final List<Map<String, Object>> players = new ArrayList<>();
@@ -181,7 +196,8 @@ final class AiInputContext {
         Capture(final Player chooser, final String timing, final String stateBasis,
                 final BooleanSupplier open, final State state, final Supplier<AiPromptInput> promptInput,
                 final Supplier<AiOptionInput> optionInput, final AiReceivedParameters.Carrier parameterInput,
-                final Map<String, Object> admission) {
+                final Map<String, Object> admission, final String choiceStage) {
+            this.choiceStage = choiceStage;
             this.chooser = chooser;
             this.timing = timing;
             this.stateBasis = stateBasis;
@@ -517,6 +533,11 @@ final class AiInputContext {
             final var input = parameterInput.receipt().get();
             if (input == null || !"COMPLETE".equals(input.coverage())) {
                 omit("PARAMETERS", input == null ? "UNSUPPORTED" : input.reason()); return null;
+            }
+            if (input.kind() == AiReceivedParameters.Kind.DRAW_COUNT_REQUEST
+                    && (!"RULES_STATE".equals(stateBasis) || !"BEFORE_SELECTOR".equals(timing)
+                        || !"RESOLUTION".equals(choiceStage) || !chooser.getGame().getStack().isResolving())) {
+                omit("PARAMETERS", "UNSUPPORTED"); return null;
             }
             final Map<String, Object> result = new LinkedHashMap<>(); result.put("kind", input.kind().name());
             for (final var field : input.values().entrySet()) {

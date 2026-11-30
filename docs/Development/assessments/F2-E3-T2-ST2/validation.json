@@ -1,0 +1,98 @@
+{
+  "task": "F2-E3-T2-ST2",
+  "sourceBaseRevision": "caafd7ae65eb819015d8003857e97517979165b6",
+  "files": [
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiChoiceRecorder.java",
+      "sha256": "9fa991778f8923fe393a713a498dfe33c3c61c60b74208a14787ce67ad0ce46a"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiInputContext.java",
+      "sha256": "b8675257f1f8b0fb2a19dc39984c6c82f357497ddab36965a6cc5ecbd8da0c84"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiNumberChoiceRecorder.java",
+      "sha256": "a8ebaa37c442bf290fcfb338330c2ed3f1db0e4303c2d842444bc2a346c9ea42"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiReceivedParameters.java",
+      "sha256": "9b2189451fb5297e6663cc866465cb1df3e2a5dc4ad9c4a7b548574d3dbfbe82"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java",
+      "sha256": "cd6f8236a15fc41019623ae24bcc667b4528fdc2dbb70362fb5063b4275766f8"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/ability/effects/DrawEffect.java",
+      "sha256": "aebf603d35018f0199a85fa86bb30f2536f196553961e476c9afa16bef1ee9b2"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/player/PlayerController.java",
+      "sha256": "eae0ec409ee2a77ed7128649310472b5dac644d73ba34cf8a49af95adf7fcc7e"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiCopyTargetInputTest.java",
+      "sha256": "96c4e906d1f7a36a0eee9010017740143e3919f4c466e245e084295f51afe5d1"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiEntitySelectionHistoryTest.java",
+      "sha256": "11cd27ebe9a8264387a9a182478d0a83ba3091bfc7055309e5163b300aa0d8c5"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiInputAdmissionTest.java",
+      "sha256": "61696aaaf41ed59bcb639241e565139e5e61ce81272b9b17a6df7aa2cd01504d"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiModeInputContextTest.java",
+      "sha256": "eeb02198f508af83f4f2fbcf68badcc0880fe6664c96719d6d7daf89bb6d4a92"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiModePromptInputTest.java",
+      "sha256": "33197f126ffab8b19993aa112bd562fc3783ffb7555cafad6d956471e16d6542"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiMultiEntityChoiceRecorderTest.java",
+      "sha256": "3f2e8396dd442f03438e13318509cac4a93eebbb624d853954c94ed14df84126"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiStackInputContextTest.java",
+      "sha256": "55f19361b69263b3cd4cfae5c4fcb000f1cda3224433e2337f0806d97791afd7"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiZoneOperationRecorderTest.java",
+      "sha256": "7379eab849dfb7d82965ec89a1703f01adf8949f37a512000250be967c79541d"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/player/NumberChoiceContext.java",
+      "sha256": "302123e3ba4e303c3caaa7001a9788d3f56a55cd3e0548da8a5d4881b752e83b"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiDrawCountRequestTest.java",
+      "sha256": "e8727e7bac8636e4b92be90d227a2728e5939b561a6c880b0b8a67261e7dd71f"
+    }
+  ],
+  "javaRuns": [
+    {
+      "path": "/workspace/work/v30-producer-final.log",
+      "sha256": "d26d05d6db469a3ac22c3c71ed3091938b152df0df00ccdeea213248c17162cd",
+      "tests": 128,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "path": "/workspace/work/v30-producer-broad.log",
+      "sha256": "a655cc3d6ccac85cab13a034637c7619a1102316e59f0484346d8c2d0e4bf2ab",
+      "tests": 425,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "newDrawCountTestCases": 15,
+  "scope": "V30 native producer, existing profile assertion updates, real direct/wrapper/subability/opponent draw resolution and shared recorder regressions",
+  "limitations": [
+    "Focused and broad runs overlap; counts are not added",
+    "No full test-reactor or runtime timing claim",
+    "Reader ST3 follows before publication; new streams are not yet passed to exporter",
+    "V31 hand limit and family eligibility remain unimplemented"
+  ]
+}

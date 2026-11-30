@@ -1,6 +1,7 @@
 package forge.ai;
 
 import forge.game.player.Player;
+import forge.game.player.NumberChoiceContext;
 import forge.game.spellability.SpellAbility;
 
 import java.util.ArrayList;
@@ -26,9 +27,21 @@ public final class AiNumberChoiceRecorder {
 
     static int controllerRange(final Player chooser, final SpellAbility ability, final int min, final int max,
             final Map<String, Object> params, final Supplier<Integer> callback) {
+        return observeControllerRange(chooser, ability, min, max,
+                () -> AiReceivedParameters.capture(AiReceivedParameters.Family.NUMBER, params), callback);
+    }
+
+    static int controllerRangeWithContext(final Player chooser, final SpellAbility ability, final int min, final int max,
+            final NumberChoiceContext context, final Supplier<Integer> callback) {
+        return observeControllerRange(chooser, ability, min, max,
+                () -> AiReceivedParameters.drawCount(chooser, ability, min, max, context), callback);
+    }
+
+    private static int observeControllerRange(final Player chooser, final SpellAbility ability, final int min, final int max,
+            final Supplier<AiReceivedParameters.Input> request, final Supplier<Integer> callback) {
         final AtomicReference<AiReceivedParameters.Input> parameters = new AtomicReference<>();
         return AiChoiceRecorder.observeParameters(chooser, ability, "NUMBER_SELECTION", "CONTROLLER_NUMBER_RANGE", () -> {
-            final var received = AiReceivedParameters.capture(AiReceivedParameters.Family.NUMBER, params); parameters.set(received);
+            final var received = request.get(); parameters.set(received);
             return Map.of("coverage", "OBSERVED_RANGE", "minimum", min, "maximum", max, "callbackParameters", received.diagnostics());
         }, callback, value -> numeric(value, null, value >= min && value <= max ? "WITHIN_OBSERVED_DOMAIN" : "OUTSIDE_OBSERVED_DOMAIN"),
                 () -> AiPromptInput.range(min, max), null, new AiReceivedParameters.Carrier(parameters));
