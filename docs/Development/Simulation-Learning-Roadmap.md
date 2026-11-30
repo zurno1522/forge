@@ -67,10 +67,12 @@ only**. Conditional self up-to draw count is the working scope for the selected
 F2-E1-T2 / F2-E2-T2 / F2-E4-T2 dependency designs. The
 [input specification](learning/Draw-Count-Input-Contract.md) and
 [eligibility design](learning/Draw-Count-Eligibility.md) are complete (scoped).
-The [semantic audit](learning/Draw-Count-Semantics.md) leaves F2-E2-T2 Blocked
-on permission-safe applicability and a useful positive population. The execution
-plan records the next design decision; runtime implementation and training
-readiness are not delivered by these designs.
+The [request-only scope decision](learning/Draw-Count-Request-Scope-Decision.md)
+completes F2-E2-T2's revised design: prove the current draw request, keep partial
+observation and outcome uncertainty explicit, and retire the unproved
+absence-of-replacements restriction. No runtime population is certified.
+The next candidate is F2-E3-T2-ST1's interface/version design; implementation
+and training readiness are not delivered by these designs.
 
 The [legacy work map](learning/Legacy-Work-Map.md) assigns existing COV/HARD/OPT
 capabilities to primary work items. Technical contracts and measured evidence

@@ -18,8 +18,11 @@ Subsequent continuation selects this recommendation as a working scope for the
 input/semantic/eligibility design batch. See the [execution plan](Execution-Plan.md)
 for current status. The [input specification](Draw-Count-Input-Contract.md) and
 [eligibility design](Draw-Count-Eligibility.md) are complete; the
-[semantic audit](Draw-Count-Semantics.md) leaves its task Blocked on applicability
-proof. The findings below retain their historical audit scope.
+[semantic audit](Draw-Count-Semantics.md) initially found a blocker in the
+restricted proposal. The later [request-only scope decision](Draw-Count-Request-Scope-Decision.md)
+resolves the design by explicitly replacing that guarantee, not by proving the
+old predicate. The findings and ST3/ST4 restrictions below retain their
+historical audit scope; the decision and execution plan govern current scope.
 
 ## Scope and evidence rules
 

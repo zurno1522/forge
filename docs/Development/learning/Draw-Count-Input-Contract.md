@@ -5,6 +5,10 @@ Working family: conditional self up-to draw count from the
 [F2-E3-T1 audit](Training-Contract-Audit.md). The user's continuation selects this
 scope for design, not a pilot/objective or a claim of useful learning performance.
 Source baseline: `b805d0a001edd761a105a6e2542530363c8e5601`.
+The subsequent [request-only scope decision](Draw-Count-Request-Scope-Decision.md)
+revises effect/applicability guarantees, without adding permitted fields or
+loosening perspective/timing/missingness. The contract describes one current
+native request, not every possible consequence of its draw operation.
 
 ## Boundary and permission
 
@@ -13,7 +17,7 @@ Freeze one detached chooser view at `CONTROLLER_NUMBER_RANGE`,
 calculation and before the existing number callback. Use the actual original
 AI chooser, never the source controller, activator, main-phase parent or future
 draw recipient inferred by name. Normal post-start resolution and an exact
-same-entry request witness are required. F2-E2-T2 owns that witness's semantics;
+same-entry request witness are required. F2-E2-T2 specifies that witness's semantics;
 this document specifies observation permissions, not how to infer a family.
 
 Only values authorized at this boundary can be features. A complete, valid
@@ -37,7 +41,7 @@ flattening of the record, `policy`, request diagnostics or trace is allowed.
 | Current card presentations | Existing policy.cards fields only: owner/controller local relations, zone, tapped, faceDown, identityKnown, nullable name, current types/manaCost, nullable power/toughness and counters. Do not infer an unseen identity from a face-down presentation or a null field. | Existing `permittedCard` requires chooser visibility; private/opponent/library identities are not granted by this family. Current card data does not include a complete rule/keyword/ability description. |
 | Card collections | Treat permitted presentations as a multiset with local relational references. Preserve multiplicity; do not break indistinguishable-card ties using IDs, engine iteration order, private library/hand positions or diagnostic bindings. References cannot carry memory across views. | Existing capture canonicalizes hidden-order presentations; the family encoder must not turn collection offsets into hidden ordering features. Broader durable knowledge remains outside this design. |
 | Public active root stack | Existing policy.stack entries in their declared top-first order, kind/controller/source, public rootX and root target/dividedAmount fields, plus resolving/isResolving metadata. Only already proved local associations may be used. | Existing bounded root stack projection. A root target list is not a subability graph. Required unresolved/truncated stack or operation association rejects the initial family. |
-| Current numeric request | Exact received minimum/maximum, plus typed request meaning and affected-chooser role when supplied by the future approved family capability. | V3+ already permits scalar range values; current V29 lacks a draw caller witness. F2-E2-T2 / F2-E3-T2 own semantics/implementation. |
+| Current numeric request | Exact received minimum/maximum, plus typed native draw-request meaning and affected-chooser role when supplied by the future approved capability. A wrapper/subability request need not equal the public stack root. | V3+ already permits scalar range values; current V29 lacks a draw caller witness. F2-E2-T2 / F2-E3-T2 own semantics/implementation; no complete effect-graph proof is required. |
 
 Permission to use a presentation does not establish that it contains every
 strategically relevant characteristic. Names do not authorize looking up
@@ -110,7 +114,8 @@ The same permitted input/request must produce the same support decision when
 hidden library identities/order, opponent hand identities or diagnostic IDs
 change. In particular, a support predicate must not inspect hidden effects and
 advertise their presence through fallback. E2's semantic design must respect
-this invariant; this input contract does not prove absence of replacements.
+this invariant. The request-only design neither proves nor requires absence of
+replacements; it requires proof of the native caller and actual request instead.
 
 ## Acceptance examples and implementation tests
 
@@ -142,7 +147,7 @@ no new full game, runtime test result, benchmark or readiness claim is made.
 Current-item review resolved unlimited-versus-inactive-integer ambiguity, hidden
 collection order, feature/metadata separation and unchanged domain bounds.
 **F2-E1-T3** owns the concrete missing hand-limit capture after version placement
-is specified. **F2-E2-T2** owns effect/applicability/operation proof;
+is specified. **F2-E2-T2** specifies the revised native request semantics;
 **F2-E4-T2** owns initial eligibility and compatibility; **F2-E3-T2** owns the
 typed domain witness/binding. Other history or broader semantic features need
 their own selected designs. This task's input specification is complete; no

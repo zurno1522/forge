@@ -1,13 +1,16 @@
 # F2-E2-T2: Draw-count semantics and applicability audit
 
-**Status: Blocked after source/design audit.** The caller semantics and required
-witness are specified; the initial restricted population's permission-safe
-applicability proof is not established. Parent:
+**Status: Complete (scoped), revised request-only design.** The
+[scope decision](Draw-Count-Request-Scope-Decision.md) explicitly replaces the
+earlier restricted-population requirement. Its absence-of-replacements claim
+was not proved and is no longer part of this initial contract. Parent:
 [F2-E2](Feature-2-Training-Contract.md#f2-e2-received-constraints-and-effect-semantics).
 Source baseline: `060704e0cc9` (runtime unchanged from `b805d0a001e`).
-This is the second selected design task. It does not widen the
-[audit proposal](Training-Contract-Audit.md) or claim that the missing semantic
-proof can be inferred from [permitted inputs](Draw-Count-Input-Contract.md).
+The source audit below explains the original blocker. The scope decision is the
+current authority for caller/binding eligibility: requested count plus declared
+partial observation, without complete-effect or strategic-sufficiency claims.
+Runtime capture/validation remain unimplemented. [Permitted inputs](Draw-Count-Input-Contract.md)
+retain their current visibility and missingness rules.
 
 ## What the native caller proves
 
@@ -60,11 +63,12 @@ root. The existing root-only stack view and equal source/ability IDs cannot
 certify the whole relation or a fresh atomic operation.
 
 Required future binding: same active game and exact executing ability/affected
-player at the native call; direct resolving-root association or an independently
-audited native wrapper relation; one current entry/lifetime; and no inferred
-arbitrary descendant, historical remembered object or copied plan. An unresolved
-wrapper relation stays unavailable. A successful same-entry association need
-not invent a main-phase decisionId/actionId.
+player at the native call, proved by an explicit caller-to-controller witness,
+with one current entry/lifetime. Native wrapper/subability execution does not
+require equality with the public resolving root or a complete graph model.
+Unknown caller identity, stale/foreign objects and copied/planning requests
+remain unsupported. Current root stack context keeps its existing limited
+meaning. No historical association or main-phase parent is invented.
 
 The witness must originate at the native DrawEffect seam and travel explicitly
 to the existing recorder. A later implementation must choose its typed carrier/
@@ -73,7 +77,7 @@ non-AI behavior, and avoid ambient global state or a new ID registry. The engine
 must not depend on AI implementation classes. Original callbacks, confirmation,
 rule calculations and event publication run once in their original order.
 
-## Why the proposed exclusion cannot yet be certified
+## Why the earlier exclusion was not certified
 
 [Player.drawCards / doDraw](../../../forge-game/src/main/java/forge/game/player/Player.java)
 apply batch DrawCards and per-card Draw replacements after number selection.
@@ -95,10 +99,18 @@ cannot prove an unchanged live ability graph. Classifying all unknowns as
 supported would silently weaken the agreed initial scope. Classifying unknowns
 as unsupported is truthful, but establishes no useful positive population.
 
-This is a missing F2 design proof, not a demonstrated bug in V29's deliberately
-partial observations or in Forge's replacement engine.
+This was a missing proof for the earlier stronger profile, not a demonstrated
+bug in V29's partial observations or Forge's replacement engine. The revised
+request-only contract does not need absence of replacements to state what the
+current native numeric request means. It does not add a replacement query.
 
-## Source candidates and exclusions
+## Source candidates and historical restrictions
+
+The last column below records the earlier restricted proposal's findings.
+These are historical exclusions, superseded by the
+[current request-only cases](Draw-Count-Request-Scope-Decision.md#evidence-and-positivenegative-specifications).
+Multiple/linked/history-derived native requests can now be in the design scope
+one current callback at a time, without certifying the outer operation/history.
 
 A bounded literal-card scan at this revision finds **nine Draw/Upto lines in
 eight card files**. This is neither every generated/native draw path nor a
@@ -123,31 +135,21 @@ or positive-population claim is made from this scan.
 
 | Case | Required semantic decision |
 | --- | --- |
-| Draw 0..3 after confirmation, proved direct native witness | Request count semantics established; population eligibility still requires the declared applicability proof. |
+| Draw 0..3 after confirmation, proved direct native witness | Request count semantics established; input/return/lifecycle and implemented capability gates still apply. No absence-of-replacements proof. |
 | Counter/vote/life callback with the same 0..3 bounds | Reject draw family; numeric values alone cannot identify units or effect. |
 | Source controlled by opponent, chooser is affected drawer | Preserve actual drawer role; do not relabel it as the activator. |
-| Multi-recipient or dependent follow-on effect | Outside the proposed restricted profile, unless an explicitly revised design supports those meanings. |
-| Wrapper/root mismatch | Require the independently proved native relation; never join by equal name/ID. |
+| Multi-recipient or dependent follow-on effect | Each current native callback can satisfy the revised request contract; no complete outer-operation semantics/history is inferred. |
+| Wrapper/root mismatch | Require exact native request binding, not identity equality with the root or a name/ID inference. |
 | Replacement changes actual result | Retain requested count as request evidence; do not call it actual draws or an optimal action. Do not use future result to certify earlier applicability. |
 | Hidden worlds differ only in private effects | Same support decision for the same permitted inputs; no hidden replacement query for gating. |
 | Declined confirmation / adjusted maximum ≤0 | No numeric example; zero is a result only when the numeric callback actually returns it. |
 
-F2-E2-T2 remains **Blocked**, because its useful restricted-population and
-permission-safe applicability acceptance is not satisfied. Resume with one
-explicitly selected design route:
-
-- Prove a bounded public semantic/applicability capability, including native
-  wrapper support and a useful positive fixture/population, with unknown public
-  coverage refusing support and no hidden-dependent support signal; or
-- Revise the scope to a request-only partially observed decision contract that
-  does not exclude replacement/linked outcomes. State the weaker guarantees and
-  let F4/F5 evaluate usefulness; do not implicitly adopt this change here.
-
-These routes affect the contract's claim and need a plan decision before
-implementation. The current design keeps the original restriction and rejects
-unproved applicability. F2-E3-T2 stays blocked. F2-E4-T2 can independently specify
-that rejection, compatibility and lifecycle handling; its completion cannot
-satisfy this semantic gate.
+F2-E2-T2 is now **Complete (scoped), revised design**, under the explicit
+[route comparison and scope decision](Draw-Count-Request-Scope-Decision.md).
+It resolves the blocker by choosing a different guarantee, not by claiming the
+restricted predicate was proved. Native source cases establish concrete request
+semantics; runtime positive examples and competitive usefulness remain unproved.
+F2-E3-T2 still needs interface/version design and selected implementation.
 
 ## Review and evidence
 
@@ -160,7 +162,9 @@ absence of represented replacement text proves absence of replacements.
 Validation is source/hash inventory and documentation link/ID/whitespace review.
 No runtime code, new unit test, full game, benchmark, schema or readiness flag
 changes. Native event/RNG ordering, including pre-start shuffles, remains a
-future implementation acceptance condition. The unresolved applicability gap
-stays with **F2-E2-T2** rather than being transferred to another item to mark
-this task complete. F2-E1-T3 owns hand-limit capture; F2-E3-T2 owns typed
-domain/operation binding; F2-E4-T2 owns eligibility/version design.
+future implementation acceptance condition. The earlier blocker and restricted
+scope remain preserved in the prior commit and pinned source inventory; no
+historical certification is backfilled. F2-E1-T3 owns hand-limit capture;
+F2-E3-T2 owns typed domain/current-request binding; F2-E4-T2 owns the reconciled
+eligibility/version design. The scope decision records the weaker guarantees
+and remaining implementation/learning gates.

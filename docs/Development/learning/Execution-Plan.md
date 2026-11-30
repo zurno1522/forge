@@ -12,11 +12,16 @@ completed-work mapping, governance and work-item template are delivered.
 The user's instruction to continue following the documentation selected
 **F2-E3-T1 — Complete (scoped)**, a design/source audit. The subsequent instruction
 to continue selects its proposed draw-count scope as a **working design scope**
-and the bounded design batch **F2-E1-T2 → F2-E2-T2 → F2-E4-T2**. Complete and
-review each task in its own commit. F2-E1-T2 is Complete (scoped), design only;
-F2-E2-T2 is Blocked after its source/design audit; F2-E4-T2 is Complete (scoped),
-design only, specifying refusal/compatibility independently of that blocker.
-The batch has reached its boundary: no task is currently active.
+and the bounded design batch **F2-E1-T2 → F2-E2-T2 → F2-E4-T2**, with a separate
+review/commit for each. That batch completed the input/eligibility designs and
+recorded a blocker in F2-E2-T2's then-restricted semantic proposal.
+The subsequent continuation selected F2-E2-T2 to resolve the semantic blocker
+at the design level. Its [request-only scope decision](Draw-Count-Request-Scope-Decision.md)
+is **Complete (scoped), revised design**: both routes were compared and the
+request-only partially observed contract is the working design. Dependent
+input/eligibility specifications and implementation prerequisites are reconciled.
+No task is currently active; runtime implementation, capability certification
+and training remain unselected.
 No runtime implementation, readiness change or F5
 pilot/objective is selected. A design may establish a blocker rather than
 silently widening the scope to make implementation possible.
@@ -44,13 +49,13 @@ implementation or user acceptance of every unresolved design choice.
 
 | Order | Story/task | Deliverable | Execution boundary |
 | --- | --- | --- | --- |
-| Next design decision | F2-E2-T2 in [Feature 2](Feature-2-Training-Contract.md) | Resolve the blocked restricted applicability contract: select bounded public semantic proof, or explicitly revise to request-only partial observation. | Neither route is automatically active. Current input/eligibility designs are delivered, but no positive population is certified. No capture/schema/readiness changes or domain implementation. |
+| Next bounded design candidate | F2-E3-T2-ST1 in [Feature 2](Feature-2-Training-Contract.md) | Specify engine-owned typed request/controller seam, profile/wire placement, hand-limit integration and reader migration. | Design only, not yet selected. Request-only semantic design is complete; no producer implementation, new fields, readiness or pilot work starts automatically. |
 | Parallel design candidate | F4-E1-T1 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Versioned benchmark-charter proposal: comparison arms, corpus/budgets, dependencies and open decisions. | Design only; seeded test evidence can be reused, but no experiment campaign or hold-out data selection is silently finalized. |
 | Later | F3-E1-T2 and family design tasks in [Feature 3](Feature-3-Decision-Coverage.md) | Complete branch/entry inventories and combat/reactive/mulligan contracts informed by F2. | Coverage implementation gets its own selected stories/tasks after contracts and dependencies are resolved. |
 | Last | F5-E1-T1 in [Feature 5](Feature-5-Narrow-Learned-Pilot.md) | Bounded pilot/objective proposal once prerequisites are available. | Blocked/planned; no learner, neural framework or model authority is selected now. |
 
-The selected design batch has reached its boundary; the rows above remain
-candidate work. Starting a selected task must
+The design resolution is complete; the rows above remain candidate work.
+Starting a selected task must
 update this file with its ID, scope, dependencies and acceptance/evidence links.
 The user may authorize a bounded group of already specified tasks; that does not
 remove the gap review between them or authorize a later feature automatically.
@@ -130,7 +135,11 @@ dependent on capability/version placement. Effect/applicability and eligibility
 remain assigned to the next two designs in the selected batch. F2-E3-T2 and F5
 implementation remain outside that batch.
 
-## F2-E2-T2 audit and blocker record
+## F2-E2-T2 original audit and blocker record
+
+This is the historical restricted-scope checkpoint, superseded for the current
+design by the request-only resolution below. The original source findings and
+lack of proof are retained; they are not retroactively certified.
 
 Delivered [Draw-Count-Semantics](Draw-Count-Semantics.md) and
 [source inventory](../assessments/F2-E2-T2/source-inventory.json): native
@@ -138,7 +147,7 @@ confirmation/limit/request/draw order, units/affected-role meaning, resolving
 root/wrapper distinctions and nine literal card-source candidates in eight
 files. No source occurrence is claimed as an eligible runtime example.
 
-The task remains **Blocked** on its own acceptance: current permitted inputs
+At this checkpoint the task remained **Blocked** on its own acceptance: permitted inputs
 cannot prove absence of custom replacements/linked payoffs, and inspecting the
 full engine replacement list for gating could leak hidden information. A useful
 positive supported population and native wrapper proof are not established.
@@ -176,6 +185,33 @@ F2-E1-T3 and F2-E4-T3 now own concrete capture/reader implementation needs, both
 Planned and not selected. F2-E3-T2 stays blocked on the semantic decision and
 settled capability/wire design. No implementation/readiness change is active.
 
-Next is a design decision on F2-E2-T2's two resume routes, not automatic code,
+At that checkpoint, next was a decision on F2-E2-T2's two resume routes, not automatic code,
 training or a benchmark campaign. F2 remains In progress; F3/F4 Planned and F5
 last/blocked. The completed design artifacts do not complete those features.
+
+## F2-E2-T2 request-only resolution and gap review
+
+Delivered [Draw-Count-Request-Scope-Decision](Draw-Count-Request-Scope-Decision.md),
+route comparison, explicit guarantee/scope changes, same-entry native witness
+requirements, revised positive/negative specifications and synchronized input,
+semantic, eligibility and feature documents. F2-E2-T2 is **Complete (scoped),
+revised design**. The original “no replacements/linked payoffs” predicate remains
+unproved; this resolution retires that requirement instead of claiming its proof.
+
+The current contract covers one actual conditional native draw-count request at
+a time, including wrapped/subability/repeated/multi-recipient paths when each
+request has its own correct witness/view/lifecycle. It does not certify outer
+plans, historical knowledge, actual draws, optimal actions or objective sufficiency.
+No hidden replacement query or new model permission is introduced.
+
+Validation: native caller/overload/root-wrapper source review at `5d8aff5d9a0`,
+documentation link/anchor/hierarchy and whitespace checks, plus current-status
+and old-restriction reconciliation. No new runtime tests, games, benchmark or
+capability certification is claimed. All current exports remain trainingReady=false.
+
+Remaining work: **F2-E3-T2-ST1** is the concrete next design candidate for the
+typed carrier/controller seam and profile/wire/consumer placement. Its ST2/ST3
+implementation/compatibility work stays Planned, as do F2-E1-T3 hand-limit
+capture and F2-E4-T3 scoped reader/export. They are not an automatically selected
+batch. F4/F5 still decide the population, objective and usefulness before any
+learning claim. F2 remains In progress; F1/F3/F4/F5 statuses are unchanged.

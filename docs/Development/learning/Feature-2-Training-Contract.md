@@ -80,7 +80,7 @@ from its later result. Required semantics must be proved for the chosen family.
 | Work item | Status and scope | Evidence / dependency |
 | --- | --- | --- |
 | F2-E2-T1: Capture audited request/planning/progress inputs | Complete (scoped). V3 and V5–V28 typed requests, outer operations, role collections, received totals, prior-pick histories and named X/payment/calculation entries describe their actual boundaries. These do not grant every pool model permission or complete effect semantics. | [Typed prompts](../Simulation-Prompt-Input-Context.md), [mode bounds](../Simulation-Mode-Request-Contract.md), [repeated choice contract](../Simulation-Repeated-Choice-Contract.md), [zone request/progress](../Simulation-Zone-Request-Contract.md), [spell parameters](../Simulation-Spell-Ability-Request-Contract.md), [remaining callback inputs](../Simulation-Remaining-Callback-Input-Contract.md), [payment inventory](../Simulation-Payment-Boundary-Inventory.md), [V28 calculation entry](../Simulation-Damage-Policy-Calculation-Contract.md). |
-| F2-E2-T2: Audit semantic sufficiency for the chosen family | Blocked after [semantic audit](Draw-Count-Semantics.md). Call order, unit/role, confirmation conditioning, limits and required witness are specified. A permission-safe applicability proof for the restricted population remains unproved; root/trigger wrappers also need positive validation. | Resume by selecting a bounded public semantic-proof design or explicitly revising to a request-only partial-observation contract. Do not query hidden replacement effects or weaken exclusions implicitly. Nine literal draw/up-to lines in eight cards identify source candidates, not certified examples or a useful population. The unsatisfied acceptance remains with this task. |
+| F2-E2-T2: Audit semantic sufficiency for the chosen family | Complete (scoped), revised design. The [scope decision](Draw-Count-Request-Scope-Decision.md) selects exact native draw-count request semantics with declared partial observation. Caller/unit/role/bounds and current executing-request binding are required; absence of replacements/linked effects and a complete effect graph are not claimed. | The earlier [restricted audit](Draw-Count-Semantics.md) and blocker remain historical evidence. Source-backed positive/negative cases define a concrete native request family, not certified runtime examples or learning strength. Native wrapped/subability/repeated callbacks require their own witness/view; no whole-operation/history guarantee. F4/F5 assess objective sufficiency/usefulness. |
 
 ## F2-E3: Model-facing action domains and safe bindings
 
@@ -107,8 +107,10 @@ reject invalid/unsupported selections without inventing an earlier choice.
 **Status: Complete (scoped), design only.** The
 [audit and first-scope proposal](Training-Contract-Audit.md) delivers all four
 subtasks below, with [source/test evidence](../assessments/F2-E3-T1/source-audit.json).
-It recommends conditional self up-to draw count; scope acceptance and the owned
-input/semantic/eligibility designs remain pending. This task produces a concrete design and
+It originally recommended a restricted self up-to draw-count scope. The
+[current request-only decision](Draw-Count-Request-Scope-Decision.md) supersedes
+its stronger effect restrictions and resolves the dependency designs.
+This task produces a concrete design and
 readiness/gap inventory, not code for a learner or an automatic implementation
 queue. Its output recommends one bounded initial family and identifies decisions
 still requiring project-owner review.
@@ -125,16 +127,20 @@ positive and negative example specifications, and a bounded owned follow-up
 list. Unknowns and tradeoffs are explicit; no runtime or training-readiness
 change is bundled into completion of this design task.
 
-**F2-E3-T2: Implement the selected domain/binding contract — Planned, blocked on
-F2-E2-T2's semantic scope/proof decision and settled capability/wire placement.**
-F2-E1-T2 and F2-E4-T2 designs are complete, but F2-E1-T3's missing hand-limit
-capture is still an implementation dependency. No runtime task is selected.
-The [audit's follow-ups](Training-Contract-Audit.md#owned-follow-ups-and-decisions)
-identify a typed caller/domain witness and value binding as the proposed work.
-Create concrete implementation subtasks only once that scope and capability
-design are settled. Acceptance must include producer/consumer compatibility,
+**F2-E3-T2: Implement the selected domain/binding contract — Planned; the
+semantic design blocker is resolved, interface/version design is still needed.**
+F2-E1-T2 and F2-E4-T2 designs are complete; F2-E1-T3's missing hand-limit capture
+remains a dependency for complete family examples. No runtime task is selected.
+The [request-scope decision](Draw-Count-Request-Scope-Decision.md) defines the
+typed native caller witness and value binding. Acceptance includes producer/consumer compatibility,
 exact bounds, invalid-return retention, permission/binding tests and unchanged
 callback/RNG/event ordering, not just report schemas.
+
+| Subtask | Status / concrete deliverable | Acceptance and dependencies |
+| --- | --- | --- |
+| F2-E3-T2-ST1 | Planned; next bounded design candidate. Specify the engine-owned typed carrier/controller seam, profile/component/wire placement and migration across producer/reader. | Preserve original plain-versus-map overload dispatch and non-AI behavior; explicitly locate hand-limit and request evidence without engine-to-AI dependency, ambient state or new ID registry. Coordinate F2-E1-T3/F2-E4-T3; no runtime code in this design increment. |
+| F2-E3-T2-ST2 | Planned; implement native request witness/value binding after ST1, under separately selected implementation scope. | Actual DrawEffect/direct/wrapper/subability dispatch tests; exact chooser/game/ability/bounds checks; no guessed family from title/API, clamping, hidden replacement queries, duplicate callback or changed RNG/event order. |
+| F2-E3-T2-ST3 | Planned; integrate producer/consumer domain compatibility after ST1/ST2. | Validate declared profile/receipt agreement and reject foreign/stale/unsupported requests; old streams retain their diagnostic bytes/false readiness. No entity-pool grant or complete effect claim. Scoped eligibility/export remains primarily F2-E4-T3; hand-limit capture remains F2-E1-T3. |
 
 ## F2-E4: Scoped example eligibility and versioned data contracts
 
@@ -156,8 +162,8 @@ and version rather than inferred from record presence or the eventual winner.
 | Work item | Status and scope | Evidence / dependency |
 | --- | --- | --- |
 | F2-E4-T1: Validate schema, lifecycle and export compatibility | Complete (scoped). Existing readers validate supported versions, identity consistency, lifecycle/censoring and legacy bytes while preserving trainingReady=false. This is not a certified learning dataset. General exporter hardening/spooling is owned by F1-E4-T2. | [Export/eligibility behavior](../../../tools/decision-records/README.md), [context schema](../Simulation-Input-Context.md), [completeness requirements](../Simulation-Context-Bindings.md#per-family-completeness-contract). |
-| F2-E4-T2: Design versioned family eligibility | Complete (scoped), design only. [Draw-count eligibility](Draw-Count-Eligibility.md) specifies capability/version gates, ordered refusals, compatibility, value/lifecycle checks and optional outcome association. F2-E2-T2's unproved applicability is an explicit refusal. | Conditional positive/negative specifications reuse actual reader invariants. No current row passes the proposed contract; no runtime readiness changes. The semantic blocker remains with E2. |
-| F2-E4-T3: Implement scoped eligibility and derived family export | Planned; not selected. After F2-E2-T2 resolves the semantic profile and producer/consumer capability placement is settled, implement the approved family validator and explicitly versioned derived artifact. | Acceptance: real-unit positive/negative gates, stable refusal reasons/count denominators, parentless/actual-chooser joins, invalid-return retention, current diagnostic byte compatibility, strict unknown-version refusal and transactional publication. No global readiness flip, fake semantic certificate or mandatory outcome label. [Design](Draw-Count-Eligibility.md). |
+| F2-E4-T2: Design versioned family eligibility | Complete (scoped), revised design. [Draw-count eligibility](Draw-Count-Eligibility.md) specifies capability/version gates, native caller-witness refusals, compatibility, value/lifecycle checks and optional outcome association under request-only semantics. | Conditional positive/negative specifications reuse actual reader invariants. Missing typed witness/input/certified capability still refuses all current rows. Replacements/linked consequences alone are not rejection criteria; no runtime readiness changes. |
+| F2-E4-T3: Implement scoped eligibility and derived family export | Planned; not selected. After F2-E3-T2-ST1 settles capability/wire placement and the required producer components are available, implement the revised request-only validator and explicitly versioned derived artifact. | Acceptance: real-unit positive/negative gates, stable refusal reasons/count denominators, parentless/actual-chooser joins, invalid-return retention, current diagnostic byte compatibility, strict unknown-version refusal and transactional publication. No global readiness flip, fake semantic certificate or mandatory outcome label. [Design](Draw-Count-Eligibility.md). |
 
 ## F2-E5: Coverage, invocation accounting and sustained availability
 
@@ -234,10 +240,10 @@ Completed subtasks of F2-E6-T4:
 
 ## Current execution boundary
 
-The selected dependency design batch has delivered F2-E1-T2's input contract
-and F2-E4-T2's conservative eligibility design. F2-E2-T2 is **Blocked** on
-permission-safe applicability and a useful positive population; its
-[semantic audit](Draw-Count-Semantics.md) explains the explicit resume routes.
-No runtime task is active. F2-E1-T3/F2-E3-T2/F2-E4-T3 implementation and F5
-remain outside this batch. F4 benchmark design is a separate candidate.
+F2-E1-T2, F2-E2-T2 and F2-E4-T2 are complete (scoped), design only, for the
+[revised request-only contract](Draw-Count-Request-Scope-Decision.md). The earlier
+semantic restriction was explicitly retired; it was not proved. No runtime
+task is active. Next candidate is F2-E3-T2-ST1's interface/version design.
+F2-E1-T3/F2-E3-T2/F2-E4-T3 implementation and F5 remain unselected.
+F4 benchmark design is a separate candidate.
 Preserve separate commits and review current/prior defects before later work.
