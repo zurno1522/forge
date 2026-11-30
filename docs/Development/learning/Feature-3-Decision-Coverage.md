@@ -1,0 +1,247 @@
+# F3 — Expand decision coverage
+
+Status: **Planned** for feature implementation. A limited source-baseline task is
+complete below; it does not make a new choice family ready to implement.
+
+## Feature outcome
+
+An analyst can inspect the AI's combat, reactive-priority and mulligan choices
+with their actual entry context, chooser, represented alternatives and returned
+decision. The records distinguish planning, policy selection, engine validation,
+repair/fallback and committed facts. They do not infer a choice from a later
+declaration or treat a heuristic shortlist as every legal action.
+
+This extends the [existing decision-record scope](../Simulation-Decision-Records.md)
+beyond own-main-phase play selection with an empty stack. It uses the shared
+observation/action semantics owned by [F2](Feature-2-Training-Contract.md), and
+reuses [F1](Feature-1-Subordinate-Choices.md) lifecycle/export infrastructure.
+
+### Scope and limits
+
+- Design and record real choices in the three requested families, including
+  explicit pass/empty/keep results where those are genuine decisions.
+- Give every implemented family an inventory of original-AI entry points,
+  received arguments, working-state boundaries, result forms and known bypasses.
+- Preserve native callbacks, results, exceptions, deadlines, randomness and
+  engine event order. A recorder must not rerun a selector or enumerate a new
+  legal domain as an incidental observation step.
+- Declare the supported formats, perspectives and branch manifest. Unsupported
+  delegated/team behavior or an unobserved branch remains explicit.
+- Preserve old schemas and classifications unless a separately versioned
+  capability deliberately extends them. Existing inputs are never upgraded by
+  inference.
+
+This feature does not choose a neural architecture, train a policy, alter combat
+strategy or mulligan rules, certify every legal alternative, or grant historical
+and hidden-information permissions. F5 owns the learned pilot. F2 owns model
+inputs, action-domain semantics and example eligibility; F4 owns performance-of-
+play comparisons. New records alone do not change `trainingReady=false`.
+
+### Feature completion criteria
+
+The agreed initial manifests for combat, reactive priority and mulligans each
+have implemented recording boundaries, meaningful producer/consumer regressions,
+actual examples and a gap review. Reports separate observed choices, incomplete
+captures, unsupported branches and committed results. Each new family has an F2
+contract decision and an explicit export/lifecycle integration design. Scope
+limits remain attached to completion; a family absent from the manifest is not
+silently counted as covered. Broader game/control/card support may remain open
+only with an explicit owner and a stated effect on the feature's completion scope.
+
+## Current evidence and entry candidates
+
+Source baseline: `0ffbad8c91c`; these method names are inventory starting
+points, not approved instrumentation seams. The branch-level audit in F3-E1-T2 must establish the actual timing.
+
+| Family | Existing source candidates | Existing fact, and the missing distinction |
+| --- | --- | --- |
+| Attack declaration | `PlayerControllerAi.declareAttackers`; `AiController.declareAttackers`, `declareOverriddenAttackers`, `refineAttackWithFlatMonteCarlo`, `removeUnpayableAttackers` | The controller may use a supplied simulation override, heuristic planning, banding reinforcement, search refinement, cost filtering and legality repair. `ATTACKERS_DECLARED` records the committed declaration, not those choices or their offered alternatives. |
+| Blocks, ordering and damage | `PlayerControllerAi.declareBlockers`, `orderBlockers`, `orderAttackers`, `assignCombatDamage`; `AiController.declareBlockersFor` | Native timeout handling can keep partial blocks and complete required blocks. The outer controller can undo an invalid team block. `BLOCKERS_DECLARED` does not identify the original plan, later repair or damage/order choices. |
+| Reactive priority | `AiController.chooseSpellAbilityToPlay`, `beginDecisionCapture`, `reactiveMonteCarloMode`, `chooseReactively` | Existing parent capture is restricted to own MAIN1/MAIN2 with an empty stack. The AI also responds to the stack, acts in combat windows and at an opponent's end step. A reactive search summary or a child target callback does not establish the whole response/pass decision. |
+| Mulligan | `PlayerControllerAi.mulliganKeepHand`, `tuckCardsViaMulligan` | Smart opening-hand policy can fall back to the standard heuristic. Bottoming can return a batch or mutate the received hand during a loop. Existing `MULLIGAN` and hand-retention facts are not keep/bottom alternatives or fresh preselection inputs. |
+
+Sources: [PlayerControllerAi](../../../forge-ai/src/main/java/forge/ai/PlayerControllerAi.java),
+[AiController](../../../forge-ai/src/main/java/forge/ai/AiController.java), and
+[SimulationTraceCollector](../../../forge-gui-desktop/src/main/java/forge/view/SimulationTraceCollector.java).
+The [exporter guide](../../../tools/decision-records/README.md) also supplies the
+current startup/timeout invariants relevant to pregame decisions.
+
+## F3-E1 — Family and boundary inventory
+
+Status: **Planned** for the full inventory; the initial baseline below is
+**Complete (scoped)**.
+
+**Contribution:** establish which operations are actual gameplay decisions before
+adding records. This prevents a whole operation, repair or speculative probe
+from being mislabeled as an atomic selector.
+
+**Deliverable:** a source-pinned family manifest of entry/callback/return paths,
+actors, received inputs, working-state mutations, candidate coverage, native
+fallbacks and close/timeout behavior. Each row states capture classification and
+the F2 information/action contract it requires.
+
+**Dependencies:** F1's recording/export conventions and F2's timing, perspective,
+domain and readiness definitions. Source inventory can inform F2 in parallel;
+family implementation waits for the applicable F2 decisions.
+
+**Acceptance:** every listed controller entry and its known bypasses is classified;
+real games, simulation copies and hypothetical combat/search work are separated;
+unknown alternatives remain unknown; implementation candidates have concrete
+before/after mutation and closure tests. The source baseline above is not a
+substitute for auditing delegated calls, retries and nested operations.
+
+| Task | Status | Result / remaining acceptance |
+| --- | --- | --- |
+| **F3-E1-T1 — Document the existing result/entry baseline** | Complete (scoped) | The source table above identifies the controller methods and committed-event distinction from current repository code. [Decision-record scope](../Simulation-Decision-Records.md) confirms the missing families. This is documentation evidence only: no new instrumentation, runtime validation or full branch audit is claimed. |
+| **F3-E1-T2 — Audit complete branches and propose the initial manifests** | Planned | Produce the source-pinned manifest and resolve which operations are selectors, composite choices, applications, repairs or result facts. List unsupported formats/control perspectives and the exact scope proposed for each initial epic. No new recording implementation is included in this task. |
+
+Necessary subtasks of **F3-E1-T2**:
+
+- **F3-E1-T2-ST1:** inventory attack, block, order and damage callbacks, including
+  predicted combat, simulation overrides, search refinement, costs and repair.
+- **F3-E1-T2-ST2:** inventory response/pass branches, forced/mandatory behavior,
+  opponent-turn/end-step/combat windows and heuristic/search fallbacks.
+- **F3-E1-T2-ST3:** inventory keep/mulligan and bottoming entry/return/mutation
+  paths, including smart-policy fallback and repeated opening-hand procedures.
+- **F3-E1-T2-ST4:** attach actor/perspective, recording/copy guards, deadlines,
+  cancellation, repeated calls and proposed versioned exporter behavior to the
+  manifests. Identify unresolved decisions instead of selecting hidden defaults.
+
+## F3-E2 — Combat choices and declaration provenance
+
+Status: **Planned**.
+
+**Contribution:** explain the choices that produce attacks, blocks, ordering and
+damage allocations, including when later validation changes the proposed plan.
+
+**Deliverable:** an approved initial combat contract and then its scoped
+recording/validation implementation. The design must distinguish a whole
+assignment from per-entity picks; it cannot invent a sequence of choices from a
+final mapping. Exponential attack/block combinations need honest domain coverage,
+not a promised exhaustive enumeration.
+
+**Dependencies:** F3-E1 inventory and applicable F2 state/action contracts.
+Payment/target/mode children reuse F1 when supported; F3 owns the explicit link
+to the new combat operation rather than creating that link from card-ID equality.
+
+**Epic acceptance:**
+
+- Capture the actual attacker's/defender's subject and chooser independently of
+  the turn player. Preserve ownership of teammates' declarations; unsupported
+  control perspectives remain unavailable rather than borrowing another view.
+- Separate heuristic recommendation, search replacement, cost-driven removal,
+  mandatory completion, legality repair and final engine declaration. Empty
+  declarations and timeout-truncated work have distinct truthful meanings.
+- Include or explicitly classify the ordering/damage entry points; declaring
+  attacks and blocks alone must not silently close all combat choice coverage.
+- Freeze permitted preselection inputs before mutation. Predicted combat and
+  rollout overrides retain their planning/simulation classification.
+- Validate original callback-once behavior, required attacks/blocks, partial
+  timeout completion, invalid/team repair and later committed events. Preserve
+  source event order and full/filtered shared fields. Report unobserved branches.
+
+**F3-E2-T1 — Design the first combat recording contract** — **Planned**.
+Resolve whole-assignment versus incremental-choice representation, the initial
+formats/roles, available-domain semantics and operation/commit joins using the
+F3-E1 manifest. Specify producer, exporter, compatibility and behavior-based test
+acceptance. Record decisions and exclusions. Create implementation stories only
+after this design is concrete; none is authorized by this planning document.
+
+## F3-E3 — Reactive-priority decisions and deliberate passes
+
+Status: **Planned**.
+
+**Contribution:** expose what the AI decided when given priority outside the
+existing empty-stack main-phase parent scope, including a deliberate pass.
+
+**Deliverable:** a versioned reactive family contract and scoped recording that
+joins response selection to its actual execution and supported child choices.
+It distinguishes the chooser, active turn player, pending/resolving objects and
+the precise priority window. It does not repurpose the existing main-phase
+declaration for incompatible stack or turn conditions.
+
+**Dependencies:** F3-E1 plus F2's stack, domain, timing and perspective decisions.
+The existing [bounded stack/resolving profile](../Simulation-Stack-Input-Context.md)
+and [entry-location contract](../Simulation-Target-Entry-Context.md) are reusable
+dependencies whose implementation remains owned by F2. Their presence alone is
+not proof that reactive alternatives are known.
+
+**Epic acceptance:**
+
+- Cover the agreed stack-response, opponent-end-step and combat-priority windows
+  with explicit branch coverage. Unsupported ability stacks/search fallbacks
+  cannot be interpreted as absence of a choice.
+- Distinguish a native completed pass from no affordable shortlisted play,
+  unavailable capture, timeout and callback error; null return values alone
+  cannot supply that distinction.
+- Keep engine legality, affordability and heuristic rejection separate. Record
+  only observed alternatives until F2 authorizes a stronger action-domain claim.
+- Attribute target/mode/payment children to an actual live owner. Passing does
+  not create a fictitious executed action or resolution reward.
+- Verify repeated priority windows, controller/turn-role differences, cancellation
+  and original return/exception/RNG behavior. Do not require deterministic
+  Monte Carlo replay from a matching game seed.
+
+**F3-E3-T1 — Design reactive selection/pass ownership** — **Planned**.
+Define the scope matrix, parent/child ownership, pass/error vocabulary, required
+view components and schema/export compatibility. List real source fixtures that
+will distinguish pass, attempted response, changed stack, timeout and unsupported
+perspective. Leave training eligibility with F2 and policy replacement with F5.
+
+## F3-E4 — Pregame keep/mulligan and bottoming choices
+
+Status: **Planned**.
+
+**Contribution:** record the AI's opening-hand decisions and actual bottoming
+procedure without leaking library knowledge or reconstructing choices from a
+committed mulligan count.
+
+**Deliverable:** a pregame family contract, lifecycle/export design and scoped
+keep/bottom recording for declared rules/formats. Keep the native hand procedure
+and fallback behavior. Treat a batch-returning policy as a batch unless the
+source audit establishes genuine individual selectors.
+
+**Dependencies:** F3-E1; F2's private own-hand permissions, procedure meaning,
+action representation and example eligibility; F1's generic export/closure
+infrastructure. F3 owns the family-specific pregame capability change.
+
+**Epic acceptance:**
+
+- Record the received first-player/return-count roles and applicable mulligan
+  rules explicitly. Do not infer the procedure from a later game start, assume
+  every format has the same free mulligans, or reconstruct the original hand
+  after the policy has mutated it.
+- Distinguish keep/mulligan policy from card-bottom selection, smart-policy
+  fallback and committed engine facts. Library movement/order is a later effect,
+  not evidence that the preceding offered domain or per-card choices were known.
+- Use only the chooser's permitted hand and declared knowledge. Deck manifests,
+  future draws and other players' private opening hands remain excluded unless
+  separately authorized by F2.
+- Design pregame identity and export lifecycle explicitly. The current exporter
+  requires `GAME_STARTED` for games with decisions; setup timeouts without it
+  currently have no decision rows. A new pregame decision capability therefore
+  requires deliberate versioned validation, including cancellation before start.
+  Preserve legacy meanings and actual shuffles before `GAME_STARTED`.
+- Validate repeated mulligans, batch/iterative bottoming, zero/forced returns,
+  fallback, timeout/error closure and unchanged game results. Censored pregame
+  termination must not become a draw reward or a successful keep label.
+
+**F3-E4-T1 — Design pregame decision envelopes and keep/bottom semantics** —
+**Planned**. Produce the procedure/domain inventory, timing and mutation contract,
+version/identity proposal and compatibility/closure test matrix. Resolve the
+startup-lifecycle dependency with F2/F1 before creating implementation stories.
+
+## Execution boundary and next review
+
+Only F3-E1-T1 is complete, within its stated documentation scope. All other tasks
+are **Planned**, not **Ready**. The next F3 work is source inventory and contract
+design; current planning does not authorize combat, reactive or mulligan runtime
+changes. F2 remains the current project focus. F4 benchmark design can use these
+planned coverage limits while proceeding in parallel.
+
+After each approved family increment, record what its implementation actually
+captures, verify producer/consumer behavior, assign gaps to the owning epic and
+fix current/prior defects before progressing. New stories/tasks and subtasks are
+added when a concrete design decision or independently verifiable deliverable
+requires them. Deferred algorithm/model choices are not an invitation to create
+an exhaustive speculative task tree.

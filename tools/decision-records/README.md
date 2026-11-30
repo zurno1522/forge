@@ -1,5 +1,10 @@
 # Decision collection and export
 
+The [five-feature roadmap](../../docs/Development/Simulation-Learning-Roadmap.md)
+and its [execution plan](../../docs/Development/learning/Execution-Plan.md) define
+the project hierarchy and selected work. This guide describes the existing
+export/analysis tools; their availability does not imply a completed learner.
+
 Optional inline choice contexts are documented in [the implemented partial-view profile](../../docs/Development/Simulation-Input-Context.md).
 
 V29 retains prefix admission by default. Opt in to deterministic thinning with

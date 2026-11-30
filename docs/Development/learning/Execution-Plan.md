@@ -1,0 +1,69 @@
+# Current execution plan
+
+This file controls work selection under the
+[five-feature roadmap](../Simulation-Learning-Roadmap.md) and
+[planning rules](Plan-Governance.md). It is not a list of automatically authorized
+implementation work.
+
+## Current authorization envelope
+
+Planning consolidation is **Complete (scoped)**: the feature/epic designs,
+completed-work mapping, governance and work-item template are delivered. No
+implementation task is currently active. The next design items below remain
+proposals pending user selection.
+
+The completed selection was repository planning/documentation: define the five features,
+explain the epics contributing to each, backfill existing completed stories/tasks
+with evidence, and establish how future work is selected and decomposed.
+No runtime feature implementation, new profiling campaign, benchmark execution,
+model/framework selection, training run or external ticket creation is selected.
+
+This hierarchy-consolidation work is plan maintenance, not a sixth product
+feature or completion of F2's model-facing contract. The resulting feature/epic
+designs describe proposed work as well as delivered work; neither implies
+implementation or user acceptance of every unresolved design choice.
+
+## Proposed next work, pending selection
+
+| Order | Story/task | Deliverable | Execution boundary |
+| --- | --- | --- | --- |
+| Next | [F2-E3-T1](Feature-2-Training-Contract.md#f2-e3-t1-audit-and-specify-the-next-training-contract-slice) | Evidence/eligibility matrix, supported-family recommendation, scoped model-facing input/action contract proposal and owned implementation gaps. | Design/source audit only. Does not implement model bindings, flip trainingReady, choose a learning objective or build a pilot. |
+| Parallel design candidate | F4-E1-T1 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Versioned benchmark-charter proposal: comparison arms, corpus/budgets, dependencies and open decisions. | Design only; seeded test evidence can be reused, but no experiment campaign or hold-out data selection is silently finalized. |
+| Later | F3-E1-T2 and family design tasks in [Feature 3](Feature-3-Decision-Coverage.md) | Complete branch/entry inventories and combat/reactive/mulligan contracts informed by F2. | Coverage implementation gets its own selected stories/tasks after contracts and dependencies are resolved. |
+| Last | F5-E1-T1 in [Feature 5](Feature-5-Narrow-Learned-Pilot.md) | Bounded pilot/objective proposal once prerequisites are available. | Blocked/planned; no learner, neural framework or model authority is selected now. |
+
+These rows are candidate work, not 'In progress'. Starting a selected task must
+update this file with its ID, scope, dependencies and acceptance/evidence links.
+The user may authorize a bounded group of already specified tasks; that does not
+remove the gap review between them or authorize a later feature automatically.
+
+## Explicitly unscheduled work
+
+The [CPU reassessment](../Simulation-Observation-CPU-Reassessment.md) keeps new
+CPU/JIT diagnostics deferred. Independent-host replay, exact transient peaks and
+conditional construction/ordering optimization remain in F2-E6 with their resume
+conditions. They are not additional gates requiring unbounded research before
+the next learning-contract design.
+
+Broader hidden/history/control knowledge, larger/concurrent retention scopes and
+other currently unsupported families retain explicit feature ownership. Do not
+make a missing-data or fallback decision on their behalf while implementing an
+unrelated task.
+
+## Completion record for this planning increment
+
+Delivered five feature files and the central epic index; assigned existing
+COV/HARD/OPT capabilities to primary stories/tasks; defined future decomposition
+and execution boundaries; linked the plan from project documentation and the
+scoped agent instructions. Validation comprises local path/anchor and parent-ID
+checks, whitespace review and independent scope/dependency/ownership review.
+Review findings about duplicate ownership, mandatory baseline assumptions and
+design-versus-implementation completion were reconciled. No production code,
+training readiness, experimental corpus, model choice or external ticket changed.
+
+## Required completion record for selected work
+
+Record: task ID and scope; changed contracts/artifacts; acceptance results;
+evidence/commit links; current-scope defects fixed; remaining gaps and owners;
+and whether the next task is still within the selected envelope. Update the
+feature/epic status only to the degree supported by that record.

@@ -1,0 +1,229 @@
+# F2: Define the training input/action contract
+
+**Status: In progress.** V29 and its supporting COV/HARD work implement substantial
+observation infrastructure. No model-facing action domain or per-family training
+readiness certification is delivered by those checkpoints; current exports remain
+`trainingReady=false`.
+
+**Outcome:** a consumer can determine, for a specifically supported decision
+family, which inputs it may use, what the offered actions mean, how a selected
+action binds to the captured state/engine operation, and whether a recorded
+example meets that family's declared contract.
+
+The [top-level roadmap](../Simulation-Learning-Roadmap.md) owns feature order.
+This feature converts trustworthy F1 telemetry into a scoped learning interface.
+It does not implement a neural model, inference fallback, training objective or
+trainer (F5), define a campaign's statistical evaluation protocol (F4), or expand
+combat/reactive/mulligan recording (F3).
+
+## Feature contract and completion gate
+
+Completion is per declared supported family and version, with named exclusions.
+It does not require perfect recall, a complete Markov state or all Magic cards,
+but the supported scope must be sufficient for the claimed learning task.
+Unknowns remain unknown. Full trace/deck manifests, later reveals and outcomes
+must not repair an unavailable earlier feature or enter model inputs implicitly.
+
+For the initial supported scope, deliver an approved input/action specification,
+a producer/consumer gap matrix, implemented required gaps, positive/negative
+fixtures, and a readiness decision that rejects unsupported examples. Preserve
+legacy formats and recorded partial data. No global readiness flip follows from
+a captured context, callback success, a legal execution or a completed benchmark.
+
+## F2-E1: Permitted observations, perspective and timing
+
+**Contribution:** identify what the chooser could know at the actual boundary,
+with truthful rules/planning state, current-role identity and missingness.
+**Status: In progress.** Bounded producer views are delivered; certification of
+the chosen family's model input columns remains pending.
+
+**Deliverable:** the permitted-view specification and a family-specific feature
+allowlist covering public/own information, supplied disclosures, relevant stack
+state, omissions and identity lifetime.
+
+**Acceptance:** record chooser/control perspective and independent entry timing;
+freeze detached values before the identified selection; distinguish planning
+working state and cached/application results; preserve hidden-world invariance;
+keep unsupported control/history contexts unavailable; and document which fields
+are features versus diagnostics. Raw engine IDs/timestamps are not model keys.
+
+| Work item | Status and scope | Evidence / dependency |
+| --- | --- | --- |
+| F2-E1-T1: Implement the bounded permitted-view foundation | Complete (scoped). COV-002/004 foundations and audited timing/visibility hardening provide partial own/public views, stack/resolving inputs, delivered facts and current diagnostic associations. V29 retains their bounded semantics. | [Observation contract](../Simulation-Observation-Contract.md), [initial implementation](../Simulation-Input-Context.md), [stack inputs](../Simulation-Stack-Input-Context.md), [bindings](../Simulation-Context-Bindings.md), [independent target entry](../Simulation-Target-Entry-Context.md), [nested planning inputs](../Simulation-Nested-Target-Context.md), [search entry/view](../Simulation-Search-Input-Context.md), [mode entry/view](../Simulation-Mode-Input-Context.md). |
+| F2-E1-T2: Specify the selected family's model input/perspective contract | Planned. Following F2-E3-T1's audit/recommendation, name required fields, omissions, permitted roles and identity lifetime; identify concrete capture gaps rather than importing privileged columns. | Depends on the selected scope from F2-E3-T1. Acceptance requires field-by-field permission/timing evidence and rejection examples for unsupported perspectives/history. No new capture is authorized by this task description. |
+
+COV-003 typed-request receipt implementation has its primary home in F2-E2-T1;
+this epic reuses it as a dependency. Privacy/timing-specific repairs remain in
+F2-E1-T1, including
+[off-path history masking](../Simulation-Entity-Off-Masking-Hardening.md),
+[zone-origin diagnostics](../Simulation-Zone-Origin-Diagnostic-Hardening.md) and
+disclosure association/retirement checks. General dispatch/export integrity has
+its primary home in F1-E4.
+
+## F2-E2: Received constraints and effect semantics
+
+**Contribution:** make the actual question and its units/roles interpretable,
+without confusing heuristic proposals, cached values and engine legal bounds.
+**Status: In progress.** Audited typed receipts are implemented; semantic
+sufficiency for an initial training family is not yet certified.
+
+**Deliverable:** supported family request schemas and required effect/context
+meaning, including quantity units, optionality, repetitions and history where
+applicable. A received bound is not automatically a complete legal range.
+
+**Acceptance:** preserve exact original request values and actual entry state;
+distinguish outer totals, per-pick bounds, prior returns and retained results;
+use explicit unsupported/ambiguous semantics; never derive a preselection input
+from its later result. Required semantics must be proved for the chosen family.
+
+| Work item | Status and scope | Evidence / dependency |
+| --- | --- | --- |
+| F2-E2-T1: Capture audited request/planning/progress inputs | Complete (scoped). V3 and V5–V28 typed requests, outer operations, role collections, received totals, prior-pick histories and named X/payment/calculation entries describe their actual boundaries. These do not grant every pool model permission or complete effect semantics. | [Typed prompts](../Simulation-Prompt-Input-Context.md), [mode bounds](../Simulation-Mode-Request-Contract.md), [repeated choice contract](../Simulation-Repeated-Choice-Contract.md), [zone request/progress](../Simulation-Zone-Request-Contract.md), [spell parameters](../Simulation-Spell-Ability-Request-Contract.md), [remaining callback inputs](../Simulation-Remaining-Callback-Input-Contract.md), [payment inventory](../Simulation-Payment-Boundary-Inventory.md), [V28 calculation entry](../Simulation-Damage-Policy-Calculation-Contract.md). |
+| F2-E2-T2: Audit semantic sufficiency for the chosen family | Planned. Specify effect meaning, amount units, mandatory/optional roles and successive-resource state needed by that learning task; assign concrete absent inputs to existing-family F2 work or new-family F3 work. | Depends on F2-E3-T1's scoped recommendation. Acceptance includes counterexamples that have equal recorded numbers but different required meanings; unsupported cases remain excluded. |
+
+## F2-E3: Model-facing action domains and safe bindings
+
+**Contribution:** turn a permitted request into a defined selectable domain whose
+options bind unambiguously to state/engine operations. Keep rules legality,
+affordability, heuristic filtering and observed candidate coverage separate.
+**Status: Planned.** Diagnostic option associations are implemented under
+F2-E1-T1; model-facing membership/count/order permission is not.
+
+**Deliverable:** a scoped action specification with feature-safe option meaning,
+binding/ambiguity rules, stale-action handling requirements and an explicit
+coverage claim. The specification may define a verified restricted domain; it
+must not call an observed heuristic shortlist the full legal-action mask.
+F5 implements inference/execution adaptation against that specification.
+
+**Acceptance:** define the domain's origin and permitted use; explain pass/no-op,
+duplicates and unknown/truncated pools; separate diagnostic join IDs from model
+identities; specify replay/execution binding and required fresh engine checks;
+reject invalid/unsupported selections without inventing an earlier choice.
+
+### F2-E3-T1: Audit and specify the next training-contract slice
+
+**Status: Planned; next design task.** This task produces a concrete design and
+readiness/gap inventory, not code for a learner or an automatic implementation
+queue. Its output recommends one bounded initial family and identifies decisions
+still requiring project-owner review.
+
+| Subtask | Contribution / required output |
+| --- | --- |
+| F2-E3-T1-ST1 | Inventory existing family/boundary/version semantics from producer and consumer contracts: timing, chooser, received request, observation components, actual alternatives/returns and known loss categories. Distinguish implemented evidence from requirements only. |
+| F2-E3-T1-ST2 | Build a per-family readiness matrix: allowed inputs, effect meaning, option-domain origin/permission, bindings, completeness/ambiguity and lifecycle/outcome eligibility. Mark each requirement proved, missing or unsupported and link evidence. |
+| F2-E3-T1-ST3 | Recommend one initial supported scope with reasons, excluded contexts, bounded dependencies and unresolved decisions. Do not select a family merely because many records exist, or imply all other families must become complete first. |
+| F2-E3-T1-ST4 | Draft the scoped input/action contract and acceptance examples; assign each actual implementation gap to one feature/epic/task and state dependencies. Link F4 benchmark questions and F5 adapter requirements without implementing them. |
+
+**Exit criteria:** a reviewable recommendation, field/domain/eligibility matrix,
+positive and negative example specifications, and a bounded owned follow-up
+list. Unknowns and tradeoffs are explicit; no runtime or training-readiness
+change is bundled into completion of this design task.
+
+**F2-E3-T2: Implement the selected domain/binding contract — Planned, blocked on
+F2-E3-T1.** Create concrete stories/subtasks only after the contract's gaps are
+known and its scope is settled. Acceptance must include producer/consumer
+compatibility and actual permission/binding tests, not just report schemas.
+
+## F2-E4: Scoped example eligibility and versioned data contracts
+
+**Contribution:** make it possible to accept/reject a specific recorded example
+for a declared learning task without silently upgrading partial/legacy data.
+**Status: In progress.** Structural/lifecycle validation exists; scoped readiness
+certification and the model-facing dataset contract remain pending.
+
+**Deliverable:** versioned per-family eligibility and compatibility rules,
+including permitted inputs/actions, source completeness, ambiguity, failure,
+timeout/post-outcome handling and provenance. F4 owns how an experiment scores
+and reports eligible games; F5 owns its optimization/reward/training objective.
+
+**Acceptance:** unsupported/legacy absence stays unknown; administrative forced
+draws are not draw rewards; incomplete/censored events do not acquire invented
+labels; duplicate/cross-game joins fail; readiness is proved for the named family
+and version rather than inferred from record presence or the eventual winner.
+
+| Work item | Status and scope | Evidence / dependency |
+| --- | --- | --- |
+| F2-E4-T1: Validate schema, lifecycle and export compatibility | Complete (scoped). Existing readers validate supported versions, identity consistency, lifecycle/censoring and legacy bytes while preserving trainingReady=false. This is not a certified learning dataset. General exporter hardening/spooling is owned by F1-E4-T2. | [Export/eligibility behavior](../../../tools/decision-records/README.md), [context schema](../Simulation-Input-Context.md), [completeness requirements](../Simulation-Context-Bindings.md#per-family-completeness-contract). |
+| F2-E4-T2: Design versioned family eligibility | Planned; depends on F2-E3-T1 and the required F2-E1/E2/E3 scope. Define exact acceptance/rejection reasons, migration and consumer behavior before changing schemas/readiness. | Design acceptance requires evidence-backed positive/negative example specifications and compatibility rules for retained partial/legacy data. Create separate implementation stories when the design identifies concrete work; this task alone cannot deliver readiness certification. |
+
+## F2-E5: Coverage, invocation accounting and sustained availability
+
+**Contribution:** explain which observed inputs are available, deliberately
+sampled, omitted or unknown, so incomplete collection is not mistaken for a
+complete training population.
+**Status: Complete (scoped).** The deliverables are observed denominators,
+bounded source/collector receipts and V29 admission—not universal callback counts
+or sustained-game completeness.
+
+**Acceptance:** reconcile only declared unsaturated scopes; preserve explicit
+unknown uninstrumented/missing-parent totals; distinguish sampled omissions,
+budget exhaustion, unsupported inputs and failures; preserve callbacks, RNG,
+privacy and authoritative close. Do not derive unbiased example probabilities
+from an admission denominator alone.
+
+| Work item | Status and scope | Evidence |
+| --- | --- | --- |
+| F2-E5-T1: Report observed input coverage | Complete (scoped): COV-001 denominators, components, omission reasons and boundary/turn attribution with explicit unknown complete-example/unobserved-choice counts. | [Coverage definitions and report validation](../Simulation-Coverage-Reporting.md). |
+| F2-E5-T2: Account for original-controller capture/publication | Complete (scoped): COV-001A plus retained-parent target/search ledgers distinguish invocation/capture phases, callback outcomes and collector receipts without a global invocation registry. | [Standalone accounting](../Simulation-Invocation-Accounting.md), [target ledger](../Simulation-Target-Capture-Accounting.md), [search ledger](../Simulation-Search-Capture-Accounting.md). |
+| F2-E5-T3: Design, measure and implement bounded admission | Complete (scoped): COV-008 evidence, prefix-default V29 receipts and optional deterministic hash-four admission preserve fixed capture allowances and engine RNG independence. This does not certify every late-game view. | [Sustained availability design](../Simulation-Sustained-Availability-Design.md), [production contract](../Simulation-Production-Admission-Contract.md), [optional implementation](../Simulation-Optional-Hash-Admission.md). |
+
+F2-E5-T3 has three completed historical engineering subtasks:
+**ST1** controlled/native availability and policy experiments
+([controlled](../Simulation-Admission-Experiment-Assessment.md),
+[native](../Simulation-Native-Admission-Assessment.md)); **ST2** prefix V29
+metadata ([assessment](../Simulation-Prefix-Admission-Assessment.md)); **ST3**
+optional hash-four integration ([validation](../Simulation-Optional-Hash-Admission.md)).
+Their stable full IDs are F2-E5-T3-ST1, F2-E5-T3-ST2 and F2-E5-T3-ST3.
+F4 consumes these cohorts as historical evidence, not duplicate completed runs.
+
+## F2-E6: Bounded capture cost and ownership evidence
+
+**Contribution:** keep the observation contract practical and correctly scoped
+by measuring capture cost, shared storage and retirement rather than silently
+dropping inputs or charging the reachable engine as observation overhead.
+**Status: Complete (scoped checkpoint set); further research Deferred.**
+No performance implementation is currently selected by the remaining research.
+
+**Deliverable:** source-pinned cost/compatibility assessments and typed fenced
+ownership/lifetime evidence, with explicit profiler limits and triggers for later
+work. These are supporting F2 tasks, not additional top-level features or
+learning benchmarks. Runtime fixes for Unicode/numeric detachment are F1-E4-T4.
+
+**Acceptance:** preserve represented information, callback behavior, engine
+ordering and full/filtered parity; name allocation/CPU/reachable-byte scopes;
+deduplicate shared identities; report incomplete graphs honestly; distinguish
+controlled operations, real games, sampled boundaries and exact peaks. T1–T4 constitute the delivered checkpoint set. T5–T8 are deferred extensions,
+not unfinished requirements for that scoped completion. They do not block a
+learning contract unless its actual resource criteria require them.
+
+| Work item | Status and contribution | Evidence |
+| --- | --- | --- |
+| F2-E6-T1: Attribute observation production costs | Complete (scoped): OPT-001 phase attribution and subsequent representative pipeline/profile cost gates separate projection, ordering, freezing, publication and writer work, healthy versus unavailable/failure paths. | [Phase assessment](../Simulation-Observation-Cost-Assessment.md), [V29 controlled costs](../Simulation-V29-Controlled-Cost-Assessment.md), [pipeline costs](../Simulation-V29-Pipeline-Cost-Assessment.md), [hash cost gate](../Simulation-Hash-Four-Candidate-Cost-Assessment.md). |
+| F2-E6-T2: Preserve bytes with bulk string emission | Complete (scoped): OPT-004's production-writer change has exact-byte/error/native compatibility evidence. It is not a universal game-speed claim. | [Encoder assessment](../Simulation-String-Encoder-Assessment.md). |
+| F2-E6-T3: Reuse trusted detached containers | Complete (scoped): OPT-002 lowers repeated-copy allocation with independent mutation tests and explicit first-copy/CPU tradeoffs. Ordinary unmodifiable wrappers remain untrusted. Later numeric hardening has its own F1 owner. | [Trusted-reuse assessment](../Simulation-Trusted-Freeze-Assessment.md). |
+| F2-E6-T4: Validate CPU/resource and owner/lifetime checkpoints | Complete (scoped): the V4 workload checkpoint and completed subtasks below provide separate scopes and source receipts; they do not establish exact peaks, full heap ownership or neural training performance. | [V4 workload assessment](../Simulation-V4-Workload-Assessment.md), [follow-up protocol](../Simulation-Observation-Followup-Protocol.md). |
+| F2-E6-T5: Attribute CPU/JIT variability | Deferred. Resume only for an actionable matched performance question; preserve controls and measure diagnostic overhead. | [CPU reassessment and triggers](../Simulation-Observation-CPU-Reassessment.md). |
+| F2-E6-T6: Repeat on an independent host | Deferred. Requires another independently measured host/JDK/layout and the fixed workload/control protocol; another JVM on this host is insufficient. | [Remaining protocol](../Simulation-Observation-Followup-Protocol.md). |
+| F2-E6-T7: Design exact transient-peak measurement | Deferred research. Define ownership/root/liveness semantics and demonstrate the protocol before claiming all-instant peaks; current reachable/allocation counters are insufficient. | [Memory contract](../Simulation-Observation-Memory-Contract.md), [VM capability limits](../Simulation-Observation-Followup-Protocol.md). |
+| F2-E6-T8: Reconsider construction/canonical-ordering optimization | Deferred/conditional OPT-003. Requires a demonstrated material benefit and hidden-world/order invariance; no new runtime change is selected. | [Optimization plan](../Simulation-Observation-Optimization-Plan.md). |
+
+Completed subtasks of F2-E6-T4:
+
+| Subtask | Scope and evidence |
+| --- | --- |
+| F2-E6-T4-ST1 | Within-host matched CPU/warmup/order calibration; unchanged-control variation remains explicit. [Assessment](../Simulation-Pipeline-Calibration-Assessment.md). |
+| F2-E6-T4-ST2 | Named boundary/root sharing and retirement. [Assessment](../Simulation-Observation-Memory-Assessment.md). |
+| F2-E6-T4-ST3 | Populated stack/resolution identity lifetimes. [Assessment](../Simulation-Stack-Identity-Memory-Assessment.md). |
+| F2-E6-T4-ST4 | Typed collector/accounting fields and shared counters. [Assessment](../Simulation-Collector-Owner-Memory-Assessment.md). |
+| F2-E6-T4-ST5 | Parent/attempt/provenance, counter/direct/overlapping controlled lifetimes and bounded marker traversal. [Assessment](../Simulation-Parent-Lifetime-Memory-Assessment.md). |
+| F2-E6-T4-ST6 | CPU-priority reassessment with explicit deferral; this is a completed decision, not completed CPU/JIT attribution. [Decision](../Simulation-Observation-CPU-Reassessment.md). |
+| F2-E6-T4-ST7 | Native heuristic/Monte Carlo process-resource cohort; completed comparative evidence, not the formal F4 learning benchmark. [Assessment](../Simulation-Native-Resource-Cost-Assessment.md). |
+
+## Current execution boundary
+
+Only the F2-E3-T1 design/readiness audit is identified here as the next design
+slice; it is not already complete or an instruction to start F2-E3-T2/F5.
+F4 benchmark design can proceed in parallel through its own planned work.
+Create implementation stories/tasks and subtasks when the audit identifies an
+actual bounded gap, with a primary owner, dependencies and acceptance evidence.
+Preserve separate commits and review current/prior defects before later work.

@@ -1,0 +1,187 @@
+# F4: Establish learning benchmarks
+
+Status: **Planned**. Existing seeded games and resource studies are supporting
+evidence; a formal learning benchmark has not been delivered. This feature's
+design may proceed alongside F2 and F3. This document defines the work and does
+not select a corpus, authorize a campaign or report a learned-policy result.
+
+## Outcome and contribution
+
+Produce a versioned experiment protocol that can distinguish an improvement in
+piloting from changes in decks, seats, opponent mix, resource allowance, capture
+availability or timeout handling. It must first work with the existing pilot comparison arms selected by the
+charter; heuristic and Monte Carlo configurations are available candidates, not
+implicitly mandatory arms. F5 can later add a versioned learned-policy arm.
+
+F2 owns model/schema/example validity. F4 owns experimental comparisons,
+evaluation eligibility, metrics and claims. F5 owns the training objective and
+policy update process. A valid input or a game win alone does not establish that
+an individual choice was good, and a benchmark does not make current exports
+training-ready. All existing exports remain `trainingReady=false`.
+
+Non-goals are creating the learner, adding decision capture, changing capture
+budgets, promising a strength gain, implementing another profiler or converting
+historical regression runs into a held-out test set after examining their results.
+
+## Dependencies and feature completion
+
+The charter can be drafted now using the current simulation/export platform.
+Actual campaign work requires resolved F4-E1/E2/E3 decisions, available validated
+pilot settings, a named F2 capability where example-level metrics are used, and
+the applicable F3 coverage scope. The complete F2/F3 feature need not be claimed
+merely to compare existing pilots, but unsupported decisions must be explicit.
+F5's evaluation requires its selected earlier-feature milestones; this parallel
+design does not move F5 earlier in the project sequence.
+
+F4 is complete for a declared benchmark version when its charter, partitions,
+seat/budget schedule, eligibility rules, analysis and reproduction artifacts pass
+their specified checks, and the existing baseline arms have an accepted report.
+The report must retain inconclusive/negative findings and its population limits.
+Future benchmark versions or broader deck/control claims are separately scoped.
+
+## Epic tree
+
+### F4-E1: Benchmark charter and baseline comparators
+
+Status: **Planned**.
+
+Contribution: establish what an experiment is trying to measure and which
+comparisons can answer it. This prevents a faster or more permissive pilot from
+being mistaken for a better policy.
+
+Deliverable: a versioned charter naming the decision/format/deck population,
+heuristic and optional Monte Carlo reference configurations, candidate-pilot
+metadata requirements, resource comparison policy, success criteria, stopping
+rule and unsupported claims. The initial population and whether Monte Carlo is
+a primary or secondary comparator remain open decisions, not defaults selected
+by this document.
+
+Acceptance: a reviewer can reconstruct every arm's settings and say which
+comparison supports each proposed conclusion. Wall-clock limits, search effort,
+inference allowance and fallback policy are specified independently. Historical
+90-second heuristic/45-second Monte Carlo resource runs are not presented as an
+equal-budget strength comparison. Pilot mode headers must be checked against
+actual behavior, including actual rollouts where Monte Carlo is claimed.
+
+Dependencies: current simulator/provenance capability; F2's supported family and
+missing-data rules for family-specific analysis; F5 policy identity when added.
+
+#### F4-E1-T1: Specify the versioned benchmark charter
+
+Status: **Planned**; a bounded design task that can proceed in parallel with F2.
+It does not authorize game execution or a trained-policy comparison.
+
+Scope: produce the first reviewable charter, an evidence inventory, a dependency
+list and explicit unresolved choices. A draft may contain open decisions, but it
+cannot be marked ready for campaign execution until the settings and acceptance
+criteria are resolved. Do not choose a sample size or strength threshold merely
+to fill a template; explain the precision/stopping objective.
+
+Subtasks:
+
+- **F4-E1-T1-ST1:** inventory usable current pilot settings, provenance and
+  historical cohorts; label their original purpose, ownership and limitations.
+- **F4-E1-T1-ST2:** propose the comparison arms, workload/participant scope and
+  resource-policy choices, documenting tradeoffs and required decisions.
+- **F4-E1-T1-ST3:** assemble the versioned charter and its dependencies on
+  F4-E2/E3, F2 and the applicable F3 milestone; record what prevents execution.
+
+Done means the charter is reviewable and unresolved decisions are assigned. It
+does not mean those decisions are resolved, a campaign ran, or F4 is complete.
+
+### F4-E2: Held-out corpus and seat design
+
+Status: **Planned**.
+
+Contribution: make results evaluate the intended generalization rather than
+memorization, repeated-game leakage or a favorable starting position.
+
+Deliverable: a versioned corpus manifest with canonical deck hashes, game-format
+rules, opponent/deck assignments, game seeds, partition rules and seat/starting
+player schedule. Separate training, model-selection validation and final test
+roles. Keep every decision from one game in the same partition. Seed/deck-family
+overlap must match the claim: a within-deck experiment and an unseen-deck test
+are different evaluations, not interchangeable labels.
+
+Acceptance: assignments are made before candidate results are inspected; duplicate
+or overlapping game identities are detected; each tested pilot has the declared
+balanced seat exposure. Multiplayer outcomes and rotated game blocks have an
+explicit analysis unit. Reused seeds define a configuration block, not a promise
+that different policies or deadline-driven Monte Carlo follow the same game.
+
+Dependencies: F4-E1's population and comparator decisions. Detailed runner stories
+are created after the manifest/schedule design is settled, not prefilled now.
+
+### F4-E3: Evaluation eligibility, metrics and uncertainty
+
+Status: **Planned**.
+
+Contribution: ensure improvements are measured against the declared objective
+without counting administrative outcomes, hiding unreliable runs or assigning
+game-level success indiscriminately to individual decisions.
+
+Deliverable: versioned analysis rules for valid/invalid runs, game completion,
+normal outcomes, legitimate draws, interrupted games, administrative timeouts,
+exceptions, post-outcome decisions and missing/unsupported decision scopes.
+Report completion, timeout/error rates and observation availability alongside
+strength metrics. Define decision-family metrics and fallback/inference coverage
+separately from whole-game results. Multiplayer result scoring remains an
+explicit charter decision; binary duel scoring cannot be silently reused.
+
+Acceptance: administrative forced draws never become draw rewards. Censored
+games remain visible in reliability denominators, with no silent conversion to a
+normal win/loss or selective removal. If a competitive penalty for timeout is
+chosen, report it as a declared experiment score separate from the recorded game
+outcome. Specify uncertainty estimates and their sampling unit; decisions from
+one game and seat-rotated blocks are not independent repetitions. Predeclare how
+failed/rejected runs and diagnostic replays are retained; a longer successful
+replay does not retroactively uncensor its original timeout.
+
+Dependencies: F4-E1/E2 plus F1/F2's exporter status and eligibility contracts.
+This epic consumes those contracts rather than duplicating their implementation.
+It does not select F5's training objective or reward shaping.
+
+### F4-E4: Reproducible campaign execution and reporting
+
+Status: **Planned**.
+
+Contribution: make an accepted comparison independently inspectable and prevent
+changing source files, partial matrices or discarded failures from producing a
+misleading success report.
+
+Deliverable: an execution/materialization design and, after its task breakdown,
+a runner/report path that binds commands, source/build state, engine and pilot
+versions, deck/corpus manifests, model/checkpoint identity where present, raw
+artifact hashes and every scheduled/completed/rejected case. Keep experiments
+with profiling or special capture policies distinct from ordinary pilot games.
+
+Acceptance: incomplete or failed schedules cannot claim full campaign success;
+outputs validate before analysis; full/filtered representations agree on shared
+facts without double-counting the same run. Reproduction instructions explain
+environment/resource settings and sources of nondeterminism. Reports identify
+the actual sample/population and distinguish compatibility evidence, throughput
+evidence and playing-strength evidence. A baseline-only report must work before
+a learned pilot is available.
+
+Dependencies: the settled charter, corpus and analysis rules. Detailed execution
+stories/tasks are deferred until those decisions determine the implementation.
+
+## Existing work referenced by this feature
+
+These are completed supporting artifacts with primary ownership elsewhere, not
+new completed F4 tasks or evidence that these four epics are delivered:
+
+| Existing work | Contribution to F4 | Primary home / limit |
+| --- | --- | --- |
+| [Decision export and status handling](../../../tools/decision-records/README.md) | Validated records, deck/run provenance, outcomes and censoring behavior. | F1/F2 recording/data contracts; it does not define a learning experiment. |
+| [Native heuristic/Monte Carlo resource cohort](../Simulation-Native-Resource-Cost-Assessment.md) | Real pilot commands, rollout checks, normal/censored examples and measured resource scopes. | F2-E6 profiling support; unequal game limits and small cohorts do not establish an equal-budget strength benchmark. |
+| [Controlled/native admission studies](../Simulation-Native-Admission-Assessment.md) | Preserved seeds/settings, complete/rejected cases, exact heuristic controls and explicit sampling limits. | F2-E5 admission work; these test observation availability, not held-out learning gains. |
+| [CPU priority reassessment](../Simulation-Observation-CPU-Reassessment.md) | Keeps optimization research conditional on an actionable question. | F2-E6; unchanged-control timing variation remains unresolved. |
+
+## Next handoff and open decisions
+
+The next F4 work is **F4-E1-T1**, a design task. Resolve the format/deck population,
+baseline configurations, budget comparison, precision/stopping objective and
+whether multiplayer is in the first benchmark version. Then create the needed
+F4-E2/E3 design tasks from those concrete decisions. Do not instantiate a large
+campaign, implementation subtasks or a learned-policy success claim in advance.

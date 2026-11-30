@@ -1,66 +1,86 @@
-# Top-level Forge learning roadmap
+# Forge learning: five-feature design and work hierarchy
 
-This is the working five-priority project roadmap. The COV, HARD and OPT plans
-are supporting workstreams; completing their numbered tasks does not complete
-the corresponding number in this table. In particular, the recently completed
-memory follow-up priorities 1 and 2 are profiler subtasks, not project stages.
+This is the durable project entry point. The five features retain their agreed
+order and purpose. Epics explain the capability each feature needs; stories or
+engineering/design tasks are created when there is concrete work, with subtasks
+only where useful. These are repository design records, not external tickets.
 
-| Priority | Work | Current status |
+The current work is **planning/documentation only**. The linked design hierarchy
+does not authorize implementing every planned epic. Use the
+[current execution plan](learning/Execution-Plan.md) to identify selected work,
+then follow the [planning and gap-review rules](learning/Plan-Governance.md).
+
+## Feature status and design files
+
+| Feature / priority | Outcome | Status and current boundary |
 | --- | --- | --- |
-| 1 | Record subordinate choices | Delivered for the audited target, mode, numeric/X, payment and related callback boundaries. Records include observed alternatives, chooser/stage, selections and explicit provenance where supported. Coverage is bounded; this is not every choice or an exhaustive legal-action space. |
-| 2 | Define the training input/action contract | Substantial observation work is implemented through V29, with timing, perspective, omissions, candidate-coverage declarations and diagnostic associations. A complete model-facing contract for a supported decision family is still pending; all exported examples remain trainingReady=false. This is the next focus. |
-| 3 | Expand decision coverage | Combat, reactive priority and mulligan decision families remain separate work. Committed engine facts, reactive search summaries or subordinate callbacks outside a main-phase parent do not establish their complete decision records. |
-| 4 | Establish learning benchmarks | Existing test games, seeded comparisons and trace/resource studies provide useful evidence. A formal learning benchmark contract covering baselines, held-out decks/seeds, seat rotation, comparable budgets, metrics and timeout treatment remains pending. This design can proceed alongside priorities 2 and 3. |
-| 5 | Build a narrow learned pilot | Not implemented. Start with one explicitly supported decision type, preserve engine legality checks and heuristic fallback, then train/version/evaluate the policy against the benchmark contract. This remains the last project stage. |
+| [F1 — Record subordinate choices](learning/Feature-1-Subordinate-Choices.md) | Observe who chose, actual offered diagnostic alternatives/returns and supported commitment/execution links. | **Complete (scoped)** for audited target/entity/mode/numeric/X/payment families and recording integrity. This is not every Forge choice or a legal-action mask. |
+| [F2 — Define the training input/action contract](learning/Feature-2-Training-Contract.md) | Specify permitted model inputs, action meaning/domains/bindings and scoped example validity. | **In progress.** Bounded observations and supporting validation/availability/cost work are delivered. Model-facing action domains and family certification remain pending; exports remain trainingReady=false. |
+| [F3 — Expand decision coverage](learning/Feature-3-Decision-Coverage.md) | Observe combat, reactive-priority and mulligan decisions rather than only their final engine facts. | **Planned.** A narrow source-baseline documentation task is complete; new family implementations are not. |
+| [F4 — Establish learning benchmarks](learning/Feature-4-Learning-Benchmarks.md) | Define reproducible, fair baseline/held-out comparisons with seat/budget/status/uncertainty rules. | **Planned.** Historical seeded games/resources are supporting evidence, not a completed learning benchmark. Design can proceed alongside F2/F3. |
+| [F5 — Build a narrow learned pilot](learning/Feature-5-Narrow-Learned-Pilot.md) | Train/version/run one supported policy component with engine legality and heuristic fallback, then evaluate it. | **Planned; prerequisite work blocked.** No learner or trained policy has been built. This remains the last feature. |
 
-## Delivered foundation and its limits
+## Epics and what each contributes
 
-[Decision records](Simulation-Decision-Records.md) and the
-[observation roadmap](Simulation-Observation-Roadmap.md) document choice capture,
-permitted inputs, execution/resolution linkage, exports, source accounting and
-failure/censoring behavior. The [coverage plan](Simulation-Observation-Coverage-Plan.md)
-records their supported boundaries and unresolved coverage. The
-[performance follow-ups](Simulation-Observation-Followup-Protocol.md) and
-[CPU reassessment](Simulation-Observation-CPU-Reassessment.md) retain deferred
-measurement questions; they do not select another production optimization.
+The feature files define scope, deliverables, dependencies, acceptance and the
+actual work-item trees. This summary is navigation, not a second status registry.
 
-Priority 1's documented scopes can close while priority 2 remains incomplete.
-Observed heuristic alternatives are not automatically legal-action masks.
-Likewise, the [current option bindings](Simulation-Context-Bindings.md) establish
-diagnostic associations, not permission to feed pool membership/count/order into
-a model. Candidate rejection can describe strategic filtering or affordability
-rather than engine illegality. Valid telemetry and causal joins alone do not
-certify a training example or assign action quality from the eventual winner.
+| Feature | Epic | Contribution to its feature |
+| --- | --- | --- |
+| F1 | F1-E1: chooser and lifecycle | Establish the real chooser, operation/stage, start and terminal ownership. |
+| F1 | F1-E2: target/entity and mode selections | Preserve actual observed alternatives and selection/commit distinctions. |
+| F1 | F1-E3: numeric/X, payment and repeated operations | Distinguish proposals, quantities, picks, retained results and payment facts. |
+| F1 | F1-E4: execution links and trustworthy trace/export | Keep correlation, immutable delivery, failures, ordering and scalable export reliable. |
+| F2 | F2-E1: permitted observations, perspective and timing | Establish what the chooser could know at the identified boundary. |
+| F2 | F2-E2: received constraints and effect semantics | Establish what question/amount/roles/progress the decision actually concerns. |
+| F2 | F2-E3: model-facing domains and safe bindings | Define authorized selectable options and their state/engine meaning. |
+| F2 | F2-E4: example eligibility and data versioning | Accept/reject examples under a declared capability without upgrading partial data. |
+| F2 | F2-E5: coverage/accounting/availability | Describe omissions, sampled inputs, losses and unknowns with honest denominators. |
+| F2 | F2-E6: bounded capture cost and ownership evidence | Make the declared capture practical and measure its actual supported resource/lifetime scope. |
+| F3 | F3-E1: family/boundary inventory | Identify genuine decisions, operations, repairs and bypasses before recording them. |
+| F3 | F3-E2: combat choices/declaration provenance | Explain attack/block/order/damage decisions and later engine repair/commit. |
+| F3 | F3-E3: reactive priority and passes | Explain response/pass decisions outside the existing parent phase/stack scope. |
+| F3 | F3-E4: pregame keep/mulligan/bottoming | Explain opening-hand choices with deliberate pregame identity/export lifetimes. |
+| F4 | F4-E1: charter/baseline comparators | Specify the question, comparison arms, resource policy and claims. |
+| F4 | F4-E2: held-out corpus and seats | Prevent split leakage and favorable seat/opponent selection. |
+| F4 | F4-E3: evaluation eligibility/metrics | Make status handling, reliability, scoring and uncertainty explicit. |
+| F4 | F4-E4: campaign execution/reporting | Bind settings/source/artifacts and account for every scheduled result. |
+| F5 | F5-E1: bounded scope/objective | Select a supported learning problem and justified supervision/update objective. |
+| F5 | F5-E2: engine adapter/fallback | Apply a policy to a current request with legality, deadlines and observable fallback. |
+| F5 | F5-E3: training/checkpoint lifecycle | Turn eligible data into explicit, reproducible policy updates and loadable versions. |
+| F5 | F5-E4: qualification/bounded rollout | Verify real control, failure paths and the predeclared held-out result. |
 
-The current parent record covers own-main-phase play selection with an empty
-stack. Supported subordinate callbacks can occur elsewhere, but this does not
-complete priority 3. Game-event records of attackers, blockers or mulligans must
-not be relabeled as observed choice alternatives.
+## How completed and future work fit
 
-## Next design work
+A concrete path already delivered is
+**F1 → F1-E4 → F1-E4-T2 → F1-E4-T2-ST2**: recording → trustworthy correlation →
+HARD integrity work → supported copy/retirement/emission-time repairs. Another is
+**F2 → F2-E6 → F2-E6-T4 → F2-E6-T4-ST5**: training-contract feasibility → resource
+scope → lifetime checkpoints → controlled parent/provenance measurement.
 
-Reconcile priority 2's existing implementation against explicit acceptance
-criteria before adding new capture or learning code:
+The next proposed design path is
+**F2 → F2-E3 → F2-E3-T1 → F2-E3-T1-ST1–ST4**: establish a model-facing action
+contract by auditing actual evidence, preparing a readiness matrix, recommending
+one bounded scope and specifying a contract with owned gaps. It is **Planned**,
+not already implemented or automatically selected.
 
-- Define permitted model inputs and supported timing/perspectives, including
-  missing/truncated data and which diagnostic columns remain excluded.
-- Specify each supported action domain, safe option/state bindings and how a
-  chosen action maps back to an engine operation. Keep legality, affordability
-  and heuristic preference distinct; do not infer complete alternatives.
-- Define example eligibility and exclusions for ambiguity, unsupported contexts,
-  interrupted choices, administrative timeouts, errors and post-outcome records.
-- Identify important observation/meaning gaps for the supported family and give
-  each remaining implementation gap an owner and completion test. Certification
-  must be scoped/versioned; do not globally flip trainingReady.
+The [legacy work map](learning/Legacy-Work-Map.md) assigns existing COV/HARD/OPT
+capabilities to primary work items. Technical contracts and measured evidence
+retain their original revisions/limits. Completing a design, recording a fact,
+passing an integration fixture or measuring a profiler graph cannot silently
+close a broader feature or make learning examples ready.
 
-Design priority 4 in parallel: identify heuristic/Monte Carlo baselines, deck and
-seed partitions, seat rotation, resource budgets, outcome metrics and timeout
-censoring. Existing functional regression games are not a substitute for a
-predeclared learning evaluation protocol. The protocol should be usable with
-current pilots before a learned pilot exists.
+F4-E1-T1's benchmark charter is a proposed parallel design task. F3's branch and
+family designs follow their applicable F2 contracts; F5 remains last and blocked
+on its required earlier milestones. Any change to that sequence/scope is a plan
+decision before implementation, not an implicit consequence of finishing a
+supporting optimization sublist.
 
-Priority 3 retains its own family designs and implementation/gap-review commits.
-Priority 5 follows the applicable contracts and benchmark design; it does not
-require claiming exhaustive knowledge of all Magic cards or replacing every
-heuristic. Any narrower supported scope and remaining coverage must be explicit.
-The learner, its training objective and policy adapter are still future work.
+## Plan maintenance
+
+Use [Plan-Governance](learning/Plan-Governance.md) for status, decomposition,
+selection, completion review and gap assignment. Use the
+[work-item template](learning/Work-Item-Template.md) when a new concrete story/task
+is needed. Keep implementation and design outcomes separate, give shared work
+one primary home, and keep current scope in the execution plan so future work
+does not depend on recovering this chat history.
