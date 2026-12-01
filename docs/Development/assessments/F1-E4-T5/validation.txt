@@ -1,0 +1,8 @@
+F1-E4-T5-ST2 final validation
+128 selected Java cases: 11 engine boundary + 117 existing/integrated trace cases; zero failures/errors/skips.
+All six Maven reactor modules succeeded; existing checkstyle checks report zero violations.
+11 new real Game module cases; existing shuffle/start case expanded with one contextual variant.
+No mocks of the Game methods under test; failure, Error identity, default dispatch, observer close/removal, context-only no bus post, and delayed EventBus ownership are asserted.
+Source review: no retained Game context fields, engine-to-AI dependency, rule caller activation, event/wire version, budget or timeout change.
+Initial language-fixture failure corrected; final run uses the exact production/test hashes in validation.json.
+No JaCoCo percentage, whole-reactor test coverage, native simulation strength or resource-neutrality claim.

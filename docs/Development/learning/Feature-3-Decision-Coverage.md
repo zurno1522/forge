@@ -355,8 +355,8 @@ assign the remaining contracts. F3-E2-T1-ST1–ST5 combat design is Complete (sc
 [wire/implementation exit review](Combat-Wire-Implementation-Contract.md#exit-review-and-priorities)
 assigns runtime T2–T6 as Planned and safe combat learning inputs to F2-E1-T4.
 F3-E3-T1-ST1–ST3 reactive and F3-E4-T1-ST1–ST3 mulligan designs are also
-Complete (scoped). Shared seam F1-E4-T5 and each family's T2–T6 runtime work
-remain Planned. No F3 runtime instrumentation is active; next concrete work
+Complete (scoped). Shared seam F1-E4-T5 is Complete (scoped), with 128 selected Java cases
+passing; each family's T2–T6 runtime work remains Planned. No F3 runtime instrumentation is active; next concrete work
 selection belongs in the execution plan, not inferred from design completion.
 F2's initial draw-family contract remains Complete (scoped). F4 baseline/charter
 work retains its own owners; F5 and benchmark campaigns are not activated here.

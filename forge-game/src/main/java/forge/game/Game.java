@@ -33,6 +33,7 @@ import forge.game.card.*;
 import forge.game.combat.Combat;
 import forge.game.event.Event;
 import forge.game.event.EventEmissionObserver;
+import forge.game.event.EngineObservationContext;
 import forge.game.event.GameEventDayTimeChanged;
 import forge.game.event.GameEventAddLog;
 import forge.game.event.GameEventGameOutcome;
@@ -1164,14 +1165,43 @@ public class Game {
             try {
                 observer.capture(event);
             } catch (RuntimeException error) {
-                observationFailure.compareAndSet(null, error);
-                emissionObservers.remove(observer);
-                try { observer.close(); } catch (RuntimeException closeError) {
-                    if (closeError != error) { error.addSuppressed(closeError); }
-                }
+                failEventObservation(observer, error);
             }
         }
         events.post(event);
+    }
+
+    /** Borrow context synchronously; only the original event reaches EventBus. */
+    public void fireEvent(final Event event, final EngineObservationContext context) {
+        if (context == null) { fireEvent(event); return; }
+        for (final EventEmissionObserver observer : emissionObservers) {
+            try {
+                observer.capture(event, context);
+            } catch (RuntimeException error) {
+                failEventObservation(observer, error);
+            }
+        }
+        events.post(event);
+    }
+
+    /** Observational continuation only: no EventBus delivery or retained context. */
+    public void observeEngine(final EngineObservationContext context) {
+        if (context == null) { return; }
+        for (final EventEmissionObserver observer : emissionObservers) {
+            try {
+                observer.captureObservation(context);
+            } catch (RuntimeException error) {
+                failEventObservation(observer, error);
+            }
+        }
+    }
+
+    private void failEventObservation(final EventEmissionObserver observer, final RuntimeException error) {
+        observationFailure.compareAndSet(null, error);
+        emissionObservers.remove(observer);
+        try { observer.close(); } catch (RuntimeException closeError) {
+            if (closeError != error) { error.addSuppressed(closeError); }
+        }
     }
 
     /** Observation does not change the existing EventBus dispatch contract. Not inherited by copies. */

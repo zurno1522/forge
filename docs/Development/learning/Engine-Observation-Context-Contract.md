@@ -3,7 +3,7 @@
 **Complete (scoped), design only.** Parent F1-E4-T5, an extension beyond the
 completed historical F1 integrity scope. Source baseline `84dff6d6be3`;
 [receipt](../assessments/F1-E4-T5/context-sources.json). Discovered during
-F3-E4-T1-ST2; prioritized before continuing that design. No runtime API is added.
+F3-E4-T1-ST2; prioritized before continuing that design. ST2 now implements the API under this revised design; [validation](../assessments/F1-E4-T5/validation.json).
 This revises the combat-only method names in F3-E2-T1-ST4 before implementation.
 
 ## Contribution and chosen boundary
@@ -107,9 +107,10 @@ model knowledge, application authority, full history or training readiness.
 Reviewed actual Game.fireEvent/observe/close behavior and current view-only
 GameEvent payloads. The combat-only hook naming is corrected in the earlier
 contracts now; this is a design repair, not a claim of an existing engine bug.
-Source hashes/links/hierarchy/whitespace checked. Remaining F1-E4-T5-ST2 is
-Planned before dependent runtime recording; no new capability or tests/games
-are claimed by this design. Resume F3-E4-T1-ST2 with this shared dependency.
+Source hashes/links/hierarchy/whitespace checked. F1-E4-T5-ST2 is now Complete (scoped) under the revised marker contract.
+The design itself claims no runtime test/game; the separate implementation
+[receipt](../assessments/F1-E4-T5/validation.json) records its 128 passing cases.
+No new family capability is activated. Resume F3-E4-T1-ST2 with this shared dependency.
 
 
 ## ST3 review repair: independently compilable shared seam
@@ -124,3 +125,27 @@ ST2 tests this forwarding/unknown-metadata behavior on actual Game/observer
 paths. Source is unchanged; links/IDs/whitespace checked, no runtime test claimed
 for this design repair. Runtime implementation is selected next by the latest
 continued-list instruction and its execution-plan record.
+
+
+## ST2 implementation and acceptance review
+
+Implemented method-free EngineObservationContext, backward-compatible default
+observer methods, contextual fireEvent and context-only observeEngine. Shared
+RuntimeException failure isolation retains the first health failure, removes/
+closes the failing observer and preserves suppressed close failure behavior;
+existing Error propagation is unchanged. Plain healthy dispatch remains its
+original route; no context field/registry, new engine rule caller or data version.
+
+11 real Game unit cases cover default/custom/plain/null dispatch, exact original
+object/order, failure/close and Error identity, subscription/retirement, instance
+isolation and delayed bus delivery without context. Review found real trace
+shuffle/start integration only exercised plain emission; expanded that existing
+case for contextual and context-only paths. Final targeted reactor run passes
+128 cases, zero failures/errors/skips, including actual pre-start shuffle order,
+collector failures, startup cancellation and publication/retirement. This is not
+a full-reactor or full-game performance claim. Evidence/source/log hashes:
+[validation](../assessments/F1-E4-T5/validation.json).
+
+No remaining shared-seam defect was established. Family contexts/ingress,
+identity guards, capture/serialization and future input permissions remain the
+owned F3/F2 tasks; this API cannot by itself certify them or activate recording.

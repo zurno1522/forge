@@ -44,8 +44,8 @@ defines Planned runtime tasks and later F2-E1-T5 learning inputs. **F3-E4-T1-ST1
 shared context, cancellation inventory and receipt/count design repairs.
 All three F3 diagnostic family contracts now have bounded implementation tasks.
 F1-E4-T5-ST2 is the shared engine-seam prerequisite before combat/mulligan runtime
-work; **F1-E4-T5-ST2** shared seam is now selected below. Family runtime batches
-remain Planned. F4-E1-T1 charter design may
+work; **F1-E4-T5-ST2** shared seam is now Complete (scoped), with 128
+selected Java cases passing. Family runtime batches remain Planned. F4-E1-T1 charter design may
 proceed alongside it. No new coverage family implementation, learner, training
 run, campaign or deferred optimization is selected by this completion.
 
@@ -876,3 +876,29 @@ null/context-only/no-UI-post, exact object/order, failure removal/close and firs
 health error, Error propagation, subscription/closure and copy independence.
 Run focused engine tests and relevant existing trace/retirement regressions;
 review gaps before selecting later ingress work. Shared seam is now current.
+
+
+## F1-E4-T5-ST2 shared seam implementation review
+
+Implemented the method-free context marker, additive default observer/event/
+context-only entry points and the existing shared RuntimeException failure
+handler. No engine family caller, AI recorder/schema/profile/budget/policy or
+run-status behavior is activated. No Game field stores a context; EventBus gets
+the original event once; default legacy observers receive it once. Runtime
+failures retain first health/close evidence; Error identity remains unchanged.
+
+Final validation: **128 selected Java cases pass**, zero failures/errors/skips:
+11 new actual Game boundary cases plus 117 trace/startup/publication/accounting/
+retirement cases. [Receipt](../assessments/F1-E4-T5/validation.json) pins tested
+source/test/log hashes. Initial fixture-only Localizer failure was corrected;
+intermediate 127-case run overlaps the final run and is not summed. Review found
+the original trace shuffle/start test needed a contextual path; parameterized
+that actual collector unit and retained exact pre-start indices/order. No current
+seam defect remains unassigned. Whitespace/links/hierarchy pass. No full-game,
+whole-reactor-test, memory-peak or timing claim; no coverage-percentage claim.
+
+F1-E4-T5 is Complete (scoped). Next concrete prerequisite is **F3-E2-T2** combat
+request/controller ingress with no recording activation, followed by separately
+paired producer/consumer work. Other family runtime and F2 input/eligibility
+expansions retain their explicit dependencies; F4 audits precede affected
+benchmarks, and no learner/campaign is selected.

@@ -1,0 +1,133 @@
+{
+  "task": "F1-E4-T5-ST2",
+  "sourceBaseRevision": "bdfd36475d14374f00269d8a7d979ccd2f659414",
+  "sourceIdentity": "Exact changed source/test hashes below identify the tested workspace; this is not a clean binary attestation.",
+  "scope": "Shared engine-only API, no native callers or recording capability activated",
+  "productionSources": [
+    {
+      "path": "forge-game/src/main/java/forge/game/Game.java",
+      "sha256": "ab183a0b8c106a243db3a4532d8f5cfae6a2791abb31fb6162bc0d99c4e6d18e"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/event/EventEmissionObserver.java",
+      "sha256": "3615565c8abd3f27b524882b9498ddde1ff2f613a885439e8bdd738e534bef3b"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/event/EngineObservationContext.java",
+      "sha256": "9774525203346422b33f2e1e78168b027ab1e21aa033d46d9808866cfa03fb07"
+    }
+  ],
+  "testSources": [
+    {
+      "path": "forge-game/src/test/java/forge/game/event/EngineObservationContextTest.java",
+      "sha256": "4ae0e8fa265d752a997887ee831d5888b02266c526c5e1a0604eba14c75910e2"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiContextBindingTest.java",
+      "sha256": "742fc7c8babce444df69c4d792e15d8bd9cf012946fad0c2928d7e215e1c7ce0"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiCopyTargetInputTest.java",
+      "sha256": "87ad3ad70069a7ac640e098961c3c93d2497e57d8179be1d2703778a4c331aba"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiDecisionPublicationTest.java",
+      "sha256": "1fa1d956879fc1ccbf326e2c57144a4cc3bd5a1e49bf30c1c0a7fd1f2b209f94"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiObservationAccountingTest.java",
+      "sha256": "f6bebd88f653d1e6978108116ae8982c900c2b1012ef070d92d09f05b2675fcc"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/view/GameStartTerminationTest.java",
+      "sha256": "6dae2fd6594036dc38c87a744711f760c62a0c77a7189cf2965e1f9478aeb1cd"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/view/SimulationActionLinkageTest.java",
+      "sha256": "379e58f32172a1ed7690af502dadebe9727c68665c5195a7b30cb9aa3d5c5a13"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/view/SimulationDecisionOutputTest.java",
+      "sha256": "b4a6294730e0e8209d8ae83c782fcf7da104312ddfff32fe7a11edc94103f9fa"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/view/SimulationTraceCollectorFailureTest.java",
+      "sha256": "1df75d42628f317af0c2f561fb612728453cf9d8f3bfbb8879588de8d9e0d1cf"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/view/SimulationTraceCollectorTest.java",
+      "sha256": "63da7d8b653ed55f8f664ec37af8a0091c449e0bac3f42d9de251f4c8d331637"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/view/SimulationTraceRunTest.java",
+      "sha256": "2045cefb84bc49834ac30c460f0c67a538714ae939b2bdf27ce86524a159b2d2"
+    }
+  ],
+  "finalRun": {
+    "suites": [
+      {
+        "report": "forge-game/target/surefire-reports/TEST-forge.game.event.EngineObservationContextTest.xml",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "classes": [
+          "forge.game.event.EngineObservationContextTest"
+        ]
+      },
+      {
+        "report": "forge-gui-desktop/target/surefire-reports/TEST-TestSuite.xml",
+        "tests": 117,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "classes": [
+          "forge.ai.AiContextBindingTest",
+          "forge.ai.AiCopyTargetInputTest",
+          "forge.ai.AiDecisionPublicationTest",
+          "forge.ai.AiObservationAccountingTest",
+          "forge.view.GameStartTerminationTest",
+          "forge.view.SimulationActionLinkageTest",
+          "forge.view.SimulationDecisionOutputTest",
+          "forge.view.SimulationTraceCollectorFailureTest",
+          "forge.view.SimulationTraceCollectorTest",
+          "forge.view.SimulationTraceRunTest"
+        ]
+      }
+    ],
+    "totalTests": 128,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "fullReactorClaim": false
+  },
+  "logs": [
+    {
+      "workspacePath": "/workspace/work/engine-context/engine-tests.log",
+      "sha256": "8040fdba4efe934f601e5f81d7cf1a9140137e28e5f49657620f5f9135c4a924"
+    },
+    {
+      "workspacePath": "/workspace/work/engine-context/engine-and-trace-tests.log",
+      "sha256": "d076d2d44ba59e6d500fa59c81beeebddd0ca479707379ffe780fde794f9dc57"
+    },
+    {
+      "workspacePath": "/workspace/work/engine-context/final-engine-and-trace-tests.log",
+      "sha256": "2fbbccdce38653261367fe3be556dd00dde90882e1f8b374a6c37654ee37cff0"
+    }
+  ],
+  "review": {
+    "initialFixtureFailure": "Localizer was not initialized before GameType static initialization; standard BeforeClass language setup added. Not an implementation regression reproduction.",
+    "intermediateRun": "127 overlapping selected cases passed before adding the contextual shuffle/start integration variant; do not sum with final run.",
+    "currentScopeGapFixed": "Existing real trace shuffle/start regression now covers plain/null-context and contextual emission plus a context-only no-op, with exact event indices.",
+    "remainingDefectsFound": [],
+    "remainingWorkOwners": [
+      "F3-E2-T2",
+      "F3-E4-T2"
+    ],
+    "limitations": [
+      "No new family recorder/capability, model input, controller policy or timeout/status logic is activated.",
+      "No full-game campaign or performance/GC peak measurement.",
+      "Game isolation is tested with two real Game instances (one marked simulation copy); actual GameCopier construction was source-reviewed."
+    ]
+  }
+}

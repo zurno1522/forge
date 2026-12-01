@@ -17,6 +17,7 @@ import forge.game.ability.AbilityFactory;
 import forge.game.card.Card;
 import forge.game.card.CardView;
 import forge.game.event.GameEventCardAttachment;
+import forge.game.event.EngineObservationContext;
 import forge.game.event.GameEventCardTapped;
 import forge.game.event.GameEventGameStarted;
 import forge.game.event.GameEventShuffle;
@@ -123,17 +124,27 @@ public class SimulationTraceCollectorTest {
         }
     }
 
-    @Test(groups = { "UnitTest", "fast" })
-    public void preservesPregameShufflesBeforeGameStartedWithContiguousIndices() throws Exception {
+    @DataProvider(name = "emissionContext")
+    public Object[][] emissionContext() {
+        return new Object[][] { { false }, { true } };
+    }
+
+    @Test(groups = { "UnitTest", "fast" }, dataProvider = "emissionContext")
+    public void preservesPregameShufflesBeforeGameStartedWithContiguousIndices(
+            final boolean withContext) throws Exception {
         try (Trace trace = new Trace()) {
             final PlayerView first = new PlayerView(1, trace.game.getTracker());
             first.set(TrackableProperty.Name, "First");
             final PlayerView second = new PlayerView(2, trace.game.getTracker());
             second.set(TrackableProperty.Name, "Second");
 
-            trace.game.fireEvent(new GameEventShuffle(first));
-            trace.game.fireEvent(new GameEventShuffle(second));
-            trace.game.fireEvent(new GameEventGameStarted(GameType.Constructed, first, List.of(first, second)));
+            final EngineObservationContext context = withContext ? new EngineObservationContext() {
+                @Override public String toString() { throw new AssertionError("Context must stay out of trace payloads"); }
+            } : null;
+            trace.game.fireEvent(new GameEventShuffle(first), context);
+            trace.game.observeEngine(context); // A legacy collector must not invent a trace event for this.
+            trace.game.fireEvent(new GameEventShuffle(second), context);
+            trace.game.fireEvent(new GameEventGameStarted(GameType.Constructed, first, List.of(first, second)), context);
             trace.collector.executionFinished("NORMAL", null);
 
             final List<JsonObject> records = trace.records();
@@ -146,6 +157,7 @@ public class SimulationTraceCollectorTest {
             }
             Assert.assertEquals(records.get(0).getAsJsonObject("player").get("id").getAsInt(), 1);
             Assert.assertEquals(records.get(1).getAsJsonObject("player").get("id").getAsInt(), 2);
+            Assert.assertNull(trace.game.getEventObservationFailure());
         }
     }
 

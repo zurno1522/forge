@@ -8,6 +8,12 @@ package forge.game.event;
 public interface EventEmissionObserver {
     void capture(Event event);
 
+    /** Capture an event with borrowed metadata; legacy observers still receive the event once. */
+    default void capture(Event event, EngineObservationContext context) { capture(event); }
+
+    /** Observe engine continuation without manufacturing or posting an Event. */
+    default void captureObservation(EngineObservationContext context) { }
+
     /** Release observational state at authoritative execution termination. */
     default void close() { }
 
