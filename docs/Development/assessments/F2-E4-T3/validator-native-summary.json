@@ -1,0 +1,29 @@
+{
+  "drawCountManifestSchemaVersion": 1,
+  "capability": {
+    "family": "DRAW_COUNT_REQUEST_V1",
+    "observationProfile": "PERMITTED_CHOICE_VIEW_V31",
+    "requestKind": "DRAW_COUNT_REQUEST",
+    "inputProjection": "DRAW_COUNT_INPUT_V1",
+    "eligibility": "DRAW_COUNT_ELIGIBILITY_V1"
+  },
+  "provenancePolicy": "CLEAN_FULL_REVISION_V1",
+  "producerFoundation": "f8bb84f606546ae85952ed1c27e017302fd34840",
+  "retained": 12,
+  "accepted": 8,
+  "refused": 4,
+  "reasonCounts": {
+    "INPUT_UNAVAILABLE": 4,
+    "INPUT_BINDING_UNPROVED": 4
+  },
+  "unobservedRequestCount": null,
+  "scope": "RETAINED_NUMBER_RANGE_LIFECYCLES_ONLY",
+  "sources": [
+    {
+      "runId": "d116463c-d8ae-448f-b9ef-ec114bddebdf",
+      "sourceSha256": "b6ee553dd666460a0ce823b4fa9e1a16a96375c65535a49ec84dd97e6d5fa9fd",
+      "engineRevision": "f8bb84f606546ae85952ed1c27e017302fd34840",
+      "engineDirty": "false"
+    }
+  ]
+}

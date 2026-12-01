@@ -368,3 +368,25 @@ receipt; local links/hierarchy and whitespace checked. No runtime export change.
 Selected next: **F2-E4-T3-ST2**. ST4 must retain zero-accepted sample findings and
 prove a genuine positive population before any such claim; partial root bindings
 must not be silently repaired. F4-E1-T2 remains before baseline finalization.
+
+## F2-E4-T3-ST2 validator review and immediate ST5 repair
+
+Implemented the exact tuple's scoped row validator, ordered refusals, strict
+allowlist and retained-row manifest counting. Nine unit methods run the actual
+module on validated lifecycles: native parentless/subability values, invalid
+returns, legacy/provenance, operation mismatch, partial input/bindings, censored
+closure, generic/nonresolution callbacks, required-evidence failures and exact
+source/count accounting. The authentic clean V31 stream gives 12 retained,
+8 accepted and 4 refused for incomplete stack inputs/bindings.
+[Evidence](../assessments/F2-E4-T3/validator-validation.json).
+
+New current-item bug **F2-E4-T3-ST5** was prioritized immediately: the producer
+emits engineDirty as string "false"; the first predicate incorrectly required
+boolean false. A fixture copied from an actual RUN_STARTED receipt fails before
+the correction and passes afterward. The implementation contract now states
+the exact native wire literal; unknown/boolean/dirty flags remain refused.
+No remaining validator defect was established. No hidden data, source-wide
+coverage inference, fake certificate or teacher policy change was introduced.
+
+Selected next: **F2-E4-T3-ST3**, opt-in CLI/library artifacts and transactional
+publication; ST4 follows with actual full/filtered export and compatibility checks.

@@ -1,0 +1,7 @@
+{
+  "engineRevision": "f8bb84f606546ae85952ed1c27e017302fd34840",
+  "engineDirty": "false",
+  "sourceRunId": "d116463c-d8ae-448f-b9ef-ec114bddebdf",
+  "sourceSha256": "b6ee553dd666460a0ce823b4fa9e1a16a96375c65535a49ec84dd97e6d5fa9fd",
+  "scope": "Exact producer provenance fields from a real V31 RUN_STARTED; source stream retained in workspace"
+}

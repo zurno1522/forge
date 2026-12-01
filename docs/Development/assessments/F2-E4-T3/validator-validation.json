@@ -1,0 +1,51 @@
+{
+  "task": "F2-E4-T3-ST2",
+  "producerFoundation": "f8bb84f606546ae85952ed1c27e017302fd34840",
+  "files": [
+    {
+      "path": "tools/decision-records/draw_count_family.py",
+      "sha256": "f15c560ae23b420ce32e944aa4ea54ab133d18890d3997caa93b645958528fb2"
+    },
+    {
+      "path": "tools/decision-records/test_draw_count_family.py",
+      "sha256": "8cb9e4feae96676e4867c5af5e11688dc8acfafe47a868125ee1cd3cac1014c3"
+    },
+    {
+      "path": "tools/decision-records/fixtures/native-v31-provenance.json",
+      "sha256": "9e927dca2b6b9cf173c9576c3ca77c94ce846ee05bf3fe1183fb0c50de472618"
+    }
+  ],
+  "unitTests": 9,
+  "failures": 0,
+  "log": {
+    "path": "/workspace/work/draw-family/unit-validator.log",
+    "sha256": "6542cfa23588d4af4daf63616bca8620905d5eaafa2553b28a1b909d41dc65b8"
+  },
+  "native": {
+    "retained": 12,
+    "accepted": 8,
+    "refused": 4,
+    "reasonCounts": {
+      "INPUT_UNAVAILABLE": 4,
+      "INPUT_BINDING_UNPROVED": 4
+    }
+  },
+  "gapReview": {
+    "fixed": "F2-E4-T3-ST5: native engineDirty metadata is the string false, not a JSON boolean; authentic RUN_STARTED receipt regression fails with the initial predicate and passes after correction.",
+    "regressionBefore": {
+      "path": "/workspace/work/draw-family/native-provenance-red.log",
+      "sha256": "83b2c85cb3785b9e2c92c7fef3219cdaa63f98e7be75d5fa90b1c6c5bf905920"
+    },
+    "currentScopeRemaining": [],
+    "remainingOwners": [
+      "F2-E4-T3-ST3: CLI/spool/artifact transactions",
+      "F2-E4-T3-ST4: full/filtered actual export, default/legacy compatibility and final tuple review"
+    ]
+  },
+  "limits": [
+    "Scoped validator over validated diagnostic rows; no CLI family option or additional artifact yet.",
+    "Source-profile declarations are trusted traceability, not binary attestation.",
+    "Positive unit fixtures use real supported provenance fields and native producer-tested shapes; no fake per-row certificate.",
+    "No teacher/optimality/outcome label or global readiness change."
+  ]
+}

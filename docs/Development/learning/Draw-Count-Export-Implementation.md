@@ -9,8 +9,9 @@ and [eligibility rules](Draw-Count-Eligibility.md); it does not authorize traini
 | Subtask | Deliverable | Status / acceptance |
 | --- | --- | --- |
 | F2-E4-T3-ST1 | Settle the remaining implementation decisions and test/evidence inventory. | Complete (scoped), design: exact tuple, provenance and gate mapping below. No runtime export yet. |
-| F2-E4-T3-ST2 | Implement the scoped row validator with meaningful unit tests against validated native inputs and refusal boundaries. | Selected next. Tests must call the actual module using valid diagnostic lifecycles, retain invalid returns and distinguish metadata from features. |
-| F2-E4-T3-ST3 | Integrate opt-in CLI/library artifacts, manifest/counts, spool traversal and transactional/default compatibility. | Planned after ST2 review; test real publication failures, input/output collision, duplicate sources and validate-only counts. |
+| F2-E4-T3-ST2 | Implement the scoped row validator with meaningful unit tests against validated native inputs and refusal boundaries. | Complete (scoped): nine actual module tests pass; authentic native stream yields 8 accepted / 4 refused. Tests call the actual module using valid diagnostic lifecycles, retain invalid returns and distinguish metadata from features. |
+| F2-E4-T3-ST3 | Integrate opt-in CLI/library artifacts, manifest/counts, spool traversal and transactional/default compatibility. | Selected next after ST2 review; test real publication failures, input/output collision, duplicate sources and validate-only counts. |
+| F2-E4-T3-ST5 | Match native provenance wire type; regression against an actual RUN_STARTED receipt. | Complete (scoped), immediate ST2 gap repair: string "false" is the native format, not boolean false. |
 | F2-E4-T3-ST4 | Validate actual producer output, source provenance, full/filtered parity and positive/refused population; review remaining gaps. | Planned. At least one genuine supported positive is needed before claiming positive runtime population; a zero-accepted smoke remains valid diagnostic evidence. |
 
 Keep independently completed increments in separate commits. Reprioritize a
@@ -27,7 +28,7 @@ native-seam regressions. Registration means the tested schema semantics; it does
 not certify arbitrary future profile numbers or any individual row by name.
 
 Initial provenance policy: **CLEAN_FULL_REVISION_V1**. Require a declared full
-40-hex source revision and engineDirty=false. Legacy/unknown/malformed revisions
+40-hex source revision and the producer's exact `engineDirty:"false"` string. Legacy/unknown/malformed revisions
 or dirty/unknown builds give UNPROVED_PROVENANCE. Dirty builds are not admitted
 in this version: no unreviewed external manifest flag or per-row certificate is
 introduced. Revision metadata provides traceability under the producer's declared
