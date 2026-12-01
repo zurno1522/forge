@@ -15,14 +15,20 @@ by these designs; preserve family-specific payloads and independent strict wire
 schemas. Do not replace it with arbitrary maps, callbacks, serialized ID lookup,
 ambient ThreadLocal requests, a retained context registry or an AI dependency.
 
-Select EngineObservationContext as a sealed interface in forge.game.event.
-CombatObservationContext and MulliganObservationContext are its sealed family
-subinterfaces in the same package (required for unnamed-module sealed types).
-Their final variants hold actual engine request references and native scalars,
-without validation, getters, traversal or defensive copies at construction.
-Extending the sealed set requires a reviewed engine contract; unknown contexts
-cannot be silently interpreted as a known family. No generic result/policy
-command or return value is provided to rules code.
+Select EngineObservationContext as a **method-free engine-owned marker interface**
+in forge.game.event. Each implemented family owns its sealed/final variant set.
+The shared seam does not import family classes or require future family stubs
+to compile. Family adapters match only their exact known variants under declared
+capability/original-owner gates; an unknown marker implementation is ignored as
+unsupported metadata, never silently interpreted as a known family. Game only
+forwards the borrowed context; it does not inspect it or choose rules behavior.
+
+This ST3 review repair replaces ST1's initially proposed sealed root: a root
+permitting undeveloped sealed families would prevent the seam from compiling in
+its own prerequisite commit. No dummy family or arbitrary-map variant is added.
+Known family variants retain actual engine references/scalars without validation,
+getters, traversal or copying in constructors. There is no generic result/policy
+command or return value supplied to rules code.
 
 Keep EventEmissionObserver a functional interface with capture(Event) as its
 sole abstract method. Add only:
@@ -104,3 +110,17 @@ contracts now; this is a design repair, not a claim of an existing engine bug.
 Source hashes/links/hierarchy/whitespace checked. Remaining F1-E4-T5-ST2 is
 Planned before dependent runtime recording; no new capability or tests/games
 are claimed by this design. Resume F3-E4-T1-ST2 with this shared dependency.
+
+
+## ST3 review repair: independently compilable shared seam
+
+**F1-E4-T5-ST3 — Complete (scoped), design repair before ST2.** The original
+sealed-root proposal required concrete family types before their separately
+ordered implementation tasks. Use a method-free marker root with independently
+closed family variants instead. Unknown marker implementations preserve original
+event dispatch and grant no known-family authority. This removes a dependency
+cycle without a new registry, speculative family stubs or Game family switches.
+ST2 tests this forwarding/unknown-metadata behavior on actual Game/observer
+paths. Source is unchanged; links/IDs/whitespace checked, no runtime test claimed
+for this design repair. Runtime implementation is selected next by the latest
+continued-list instruction and its execution-plan record.

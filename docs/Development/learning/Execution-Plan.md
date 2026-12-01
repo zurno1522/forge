@@ -44,7 +44,8 @@ defines Planned runtime tasks and later F2-E1-T5 learning inputs. **F3-E4-T1-ST1
 shared context, cancellation inventory and receipt/count design repairs.
 All three F3 diagnostic family contracts now have bounded implementation tasks.
 F1-E4-T5-ST2 is the shared engine-seam prerequisite before combat/mulligan runtime
-work; runtime batches remain Planned until selected below. F4-E1-T1 charter design may
+work; **F1-E4-T5-ST2** shared seam is now selected below. Family runtime batches
+remain Planned. F4-E1-T1 charter design may
 proceed alongside it. No new coverage family implementation, learner, training
 run, campaign or deferred optimization is selected by this completion.
 
@@ -777,7 +778,7 @@ claimed for this design. ST2 source-free lifetime follows before ST3 wire/input.
 Mulligan ST2 review found combat-specific observer/Game method names would grow
 with each family. Added/prioritized **F1-E4-T5**, shared typed transient context
 extension, and completed its [ST1 design](Engine-Observation-Context-Contract.md).
-One sealed engine context sum and two default observer hooks preserve legacy
+One typed engine context boundary and two default observer hooks preserve legacy
 functional dispatch, null/noop/failure/close and original EventBus delivery.
 Combat contracts now depend on this shared owner instead of implementing another
 family-specific hook. No runtime defect, API or schema change claimed.
@@ -856,3 +857,22 @@ All three F3 family designs are now complete scoped proposals. Next prerequisite
 for concrete coverage implementation is shared seam **F1-E4-T5-ST2**, followed by
 the separately bounded family ingress/producer-consumer stories; a F4 charter
 remains an independent design item. No learner or campaign is active.
+
+
+## F1-E4-T5-ST3 design repair and selected ST2 implementation
+
+Pre-implementation review found ST1's sealed context root would require future
+family classes/stubs before the shared seam could compile independently. Added
+and prioritized **ST3**, now Complete (scoped): method-free engine-owned marker
+root, family-owned closed variants, no Game family switch, and unknown metadata
+unsupported. [Revised contract](Engine-Observation-Context-Contract.md).
+
+The latest continued-list instruction selects **F1-E4-T5-ST2**: implement only
+EngineObservationContext, additive default observer methods, Game's event/context
+and context-only forwarding, and shared existing failure isolation. No rule
+caller, AI family recorder, schema, training permission or policy is activated.
+Meaningful actual Game/observer tests must cover plain/default/custom dispatch,
+null/context-only/no-UI-post, exact object/order, failure removal/close and first
+health error, Error propagation, subscription/closure and copy independence.
+Run focused engine tests and relevant existing trace/retirement regressions;
+review gaps before selecting later ingress work. Shared seam is now current.

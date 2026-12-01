@@ -113,7 +113,7 @@ bounded/scalable CLI processing.
 | F1-E4-T3: Keep identifiers representable across long runs | Complete (scoped). Engine/event numeric identifiers use the documented signed 64-bit representation; compound IDs remain strings and uniqueness remains run/game scoped. This is compatibility hardening, not a claim of infinite resources. | [Identifier widths](../Simulation-Identifier-Widths.md). |
 | F1-E4-T4: Detach published text/numeric values correctly | Complete (scoped). Valid surrogate pairs survive text-prefix truncation; custom/mutable numeric leaves become validated immutable spellings. The Java concrete-type/identity compatibility change is explicit. | [Unicode fix](../Simulation-Input-Text-Unicode-Hardening.md), [numeric compatibility review](../Simulation-Numeric-Compatibility-Assessment.md). Cost/reuse measurements are F2-E6. |
 
-**F1-E4-T5 — Shared typed transient engine contexts** — **Planned extension**
+**F1-E4-T5 — Shared typed transient engine contexts** — **In progress, bounded extension**
 beyond completed historical F1 integrity. Contribution: support explicit combat/
 mulligan continuation witnesses through one engine-only synchronous context API,
 without growing family-specific Game methods or retaining live requests in async
@@ -122,9 +122,12 @@ activation is part of the seam. Dependencies: current synchronous emission and
 failure/retirement behavior. Acceptance: actual Game dispatch/failure/close/async
 payload tests preserve original EventBus events/order and plain observers.
 
-- **F1-E4-T5-ST1 — Complete (scoped), design:** shared sealed context sum, additive
+- **F1-E4-T5-ST1 — Complete (scoped), design:** shared context boundary, additive
   default observer hooks, ownership/failure/no-op/null behavior and migration.
-- **F1-E4-T5-ST2 — Planned:** implement/test the shared engine seam; no AI
+- **F1-E4-T5-ST3 — Complete (scoped), design repair:** independently compilable
+  marker root and family-owned closed variants, unknown metadata unsupported;
+  fixes the original sealed-root prerequisite cycle before ST2.
+- **F1-E4-T5-ST2 — In progress:** implement/test the shared engine seam; no AI
   dependency, recorder activation, arbitrary maps, new registry or UI protocol.
 
 F3-E2-T2 depends on this seam for combat-specific ingress; F3-E4 owns mulligan
