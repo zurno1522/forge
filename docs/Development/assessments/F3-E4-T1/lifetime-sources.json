@@ -1,0 +1,47 @@
+{
+  "task": "F3-E4-T1-ST2",
+  "sourceRevision": "dd3c5b9ed30149201cf5a46ef1268b26f79c3b62",
+  "scope": "Design only: source-free pre-play identity, separate native/engine lifetime, one pending frame, true forced/final procedure facts and cancellation cutoffs",
+  "files": [
+    {
+      "path": "forge-game/src/main/java/forge/game/Game.java",
+      "sha256": "19cc1bdaa2a3e64a15b3e7742571a3edb067c5b9d7805456b7651ed19f0cde9c"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/GameAction.java",
+      "sha256": "294caa309202f6fdebceaaa81019426f959672f391434707f53f685ac0dc668d"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/MulliganService.java",
+      "sha256": "d4ced347709f261e0663edc964ca2e939cf60b0785f13bc2b6bef80724c21c90"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/LondonMulligan.java",
+      "sha256": "04e740c94823807958459c799a560ec00ad11664d4524548c251d348b1530316"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/HoustonMulligan.java",
+      "sha256": "a00f6ed6d39953728f590868633b9170152708670fa8e2be2dc417a646ae9ce2"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/event/GameEventStartingHandFinalized.java",
+      "sha256": "5bf02330f832391374fe27c893cf5f7142147f531648141e22b808743dab37e7"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/event/EventEmissionObserver.java",
+      "sha256": "ca990bbbf5b53a2cffaccfa76e7c4954a4d75e21fbddcdb93468796f0818a0da"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiChoiceRecorder.java",
+      "sha256": "9fa991778f8923fe393a713a498dfe33c3c61c60b74208a14787ce67ad0ce46a"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java",
+      "sha256": "808270fbbff6a2411ab5308ac2bf46541dbe62de67bf6f6fe8372c35f8b2257b"
+    },
+    {
+      "path": "forge-gui-desktop/src/main/java/forge/view/SimulationTraceCollector.java",
+      "sha256": "46338427262cc9d0f3bfe0cbdc5d2ccc66e5d640f162c2ae752c80537ff87538"
+    }
+  ]
+}

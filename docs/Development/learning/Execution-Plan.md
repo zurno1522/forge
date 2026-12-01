@@ -792,3 +792,23 @@ guards the transition to Play. This is a source qualification, not a demonstrate
 engine defect or permission to change native order. ST2 lifetime and ST3 consumer
 censoring own handling. Source/hash/link/ID/whitespace checks pass; no runtime
 test/game claimed. ST2 resumes with the corrected premise.
+
+
+## F3-E4-T1-ST2 source-free lifetime design review
+
+Delivered [mulligan lifetime contract](Mulligan-Lifetime-Contract.md) and
+[source receipt](../assessments/F3-E4-T1/lifetime-sources.json), after shared seam
+and ST7 inventory repairs. Actual post-start mapping/pre-play gate, absent
+phase/source, exact request identity, one pending native/engine frame and no
+fake forced parent are explicit. A false keep closes as MULLIGAN_SELECTED
+before redraw can ask bottom; it does not certify redraw completion. Move routine
+return versus actual destination, final-hand versus Play, callback terminal
+versus later error, and GAME_OUTCOME versus capture cutoff stay separate.
+
+Forced/final-hand procedure facts have no selector result/choice count. Shared
+engine contexts keep live requests out of UI events and resolve before collector
+locks. Isolated observation failure cannot trigger native smart fallback. Native
+closure and post-outcome censoring source/links/hashes/hierarchy/whitespace checked;
+no implementation/tests/games claimed. ST3 exact wire/input/result/consumer and
+implementation planning remains next; no prior/current lifetime defect remains
+unassigned in this scoped proposal.

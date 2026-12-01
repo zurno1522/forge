@@ -317,10 +317,10 @@ Concrete F3-E4-T1 design gaps from ST3, all **Planned** before instrumentation:
 - **F3-E4-T1-ST1 — Complete (scoped), design:** [procedure/count/force contract](Mulligan-Procedure-Contract.md),
   actual rule/free/redraw roles, raw London count after bottom stage, short-circuit
   forced/no-ask, Houston batch and additive pure provenance.
-- **F3-E4-T1-ST2 — Selected next, design:** source-free participant/lifetime after GAME_STARTED but before
-  play, absent phase/ability, repeated procedure, cancellation/setup failure;
-  treat truly earlier-startup choices as separate explicitly approved scope.
-- **F3-E4-T1-ST3:** own-hand snapshot before mutation, safe knowledge permissions,
+- **F3-E4-T1-ST2 — Complete (scoped), design:** [source-free lifetime contract](Mulligan-Lifetime-Contract.md),
+  post-start pre-play identity, independent callback/engine close, no fake
+  forced parent, one pending frame and real post-outcome/authoritative cutoff.
+- **F3-E4-T1-ST3 — Selected next, design:** own-hand snapshot before mutation, safe knowledge permissions,
   smart/fallback and batch/order/commit meaning, versioned consumers/full-filtered
   output and prospective F2 eligibility. No fake spell/card or borrowed later view.
 
