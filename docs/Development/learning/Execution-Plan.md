@@ -36,7 +36,8 @@ reproduce native unlimited-hand/overflow behavior, check current upstream/PRs,
 and make any confirmed, unsuperseded correction with actual selector tests in
 its own commit. This is baseline correctness, not a benchmark campaign. F3-E1-T2-ST1–ST4 are Complete (scoped). Next selected design is **F3-E2-T1**,
 with ST1 origin/actor and ST2 assignment/commit design Complete (scoped). ST3
-ordering/allocation is selected next, then ST4 exact wire/budget/story consolidation. F4-E1-T1 charter design may
+ordering/allocation is Complete (scoped); ST4 exact wire/budget/story consolidation
+is selected next. F4-E1-T1 charter design may
 proceed alongside it. No new coverage family implementation, learner, training
 run, campaign or deferred optimization is selected by this completion.
 
@@ -591,3 +592,20 @@ by themselves define exact wire/budget/worker evidence/implementation acceptance
 Added **F3-E2-T1-ST4**, required before code, after ST3 order/allocation. No
 remaining ST2 staging/lifetime design defect was established. Source/caller/event
 payload, hash, links/hierarchy and whitespace checked. Selected next ST3.
+
+## F3-E2-T1-ST3 ordering/insertion/allocation design review
+
+Delivered [result contract](Combat-Ordering-Damage-Contract.md) and pinned
+[source receipt](../assessments/F3-E2-T1/ordering-damage-sources.json). Full order,
+constrained insertion and allocation are separate questions. Snapshot before
+native sorting; preserve exact returned objects/results. DEFER/null map differs
+from MAP/empty map and null-key DEFENDER; missing capture has its own tag. Actual
+actor/origin/strike step, native application and later damage/reward stay distinct.
+Internal helper ordering and noncombat reuse gain no fabricated combat question.
+
+Source/caller/result/consumer constraints, hashes, local links/hierarchy and
+whitespace checked; no runtime tests/games or new data/schema are implemented.
+No remaining ST3 design defect was established. Exact combined record/row shape,
+worker evidence and capture bounds remain **F3-E2-T1-ST4**, selected next before
+implementation stories or coding. Source-wide unique-action counts stay unknown
+without an explicit engine witness; no parent/association is inferred by card ID.

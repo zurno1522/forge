@@ -1,0 +1,167 @@
+{
+  "task": "F3-E2-T1-ST3",
+  "sourceRevision": "274e8d3800d",
+  "scope": "Design only: permutation versus insertion and damage DEFER/MAP/UNAVAILABLE; actual roles/steps/application versus reward; no new APIs or permissions",
+  "files": [
+    {
+      "path": "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java",
+      "sha256": "808270fbbff6a2411ab5308ac2bf46541dbe62de67bf6f6fe8372c35f8b2257b",
+      "anchors": {
+        "orderBlockers": [
+          637,
+          638
+        ],
+        "orderAttackers": [
+          647,
+          648
+        ],
+        "orderBlocker": [
+          637,
+          638,
+          642,
+          643
+        ],
+        "assignCombatDamage": [
+          358
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiBlockController.java",
+      "sha256": "bc88805d2d4f0417a7ace199dfa8319330687e15165a126dc0168897b36c5495",
+      "anchors": {
+        "orderBlockers": [
+          1250,
+          1275,
+          1280,
+          1320
+        ],
+        "orderAttackers": [
+          1319
+        ],
+        "orderBlocker": [
+          1250,
+          1275,
+          1277,
+          1280,
+          1320
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/ComputerUtilCombat.java",
+      "sha256": "df45af3ab3fc070d8ed31a6dd6117aa52744484bd7c74343d5643f8d0b9b69a0",
+      "anchors": {
+        "distributeAIDamage": [
+          2027,
+          2040
+        ],
+        "return null;": [
+          2064,
+          2471
+        ],
+        "damageMap.put(null": [
+          2094,
+          2122
+        ]
+      }
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/combat/Combat.java",
+      "sha256": "b7e4048e8be05e2be710f6b6351af50b7a441e33f5a34b06b9f02540fa5c3508",
+      "anchors": {
+        "orderBlockersForDamageAssignment": [
+          500,
+          512,
+          522,
+          527
+        ],
+        "addBlockerToDamageAssignmentOrder": [
+          407,
+          561
+        ],
+        "orderAttackersForDamageAssignment": [
+          574,
+          577,
+          581
+        ],
+        "assignCombatDamage": [
+          780,
+          840,
+          844,
+          851,
+          864,
+          897,
+          911,
+          952
+        ],
+        "map == null": [
+          916
+        ],
+        "firstStrikeDamage": [
+          739,
+          745,
+          749,
+          795,
+          802,
+          807,
+          940,
+          946,
+          949,
+          952,
+          953,
+          954,
+          955
+        ]
+      }
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/ability/effects/DamageDealEffect.java",
+      "sha256": "2dc732d6e4edf9e8903b17c3c45c51d03157e3ac319ebea35bd0c4d8273eb2b3",
+      "anchors": {
+        "assignCombatDamage": [
+          231
+        ],
+        "divideOnResolution": [
+          147,
+          220
+        ]
+      }
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/player/PlayerController.java",
+      "sha256": "eae0ec409ee2a77ed7128649310472b5dac644d73ba34cf8a49af95adf7fcc7e",
+      "anchors": {
+        "orderBlocker": [
+          188,
+          197
+        ],
+        "assignCombatDamage": [
+          139
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiChoiceRecorder.java",
+      "sha256": "9fa991778f8923fe393a713a498dfe33c3c61c60b74208a14787ce67ad0ce46a",
+      "anchors": {
+        "ability != null": [
+          182
+        ],
+        "parentChoiceId": [
+          277
+        ]
+      }
+    },
+    {
+      "path": "tools/decision-records/choice_events.py",
+      "sha256": "7de022dda5c66df61edc278fcd003237db9c6f1b3336ea16799dfa3606fe1337",
+      "anchors": {
+        "choice began after its parent choice finished": [
+          975
+        ]
+      }
+    }
+  ],
+  "remainingOwner": "F3-E2-T1-ST4 exact common wire, worker evidence/budget bounds and implementation stories"
+}
