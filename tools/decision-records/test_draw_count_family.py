@@ -88,6 +88,13 @@ class DrawCountFamilyTests(unittest.TestCase):
         self.assertEqual(renamed['inputActionEligible'], original['inputActionEligible'])
         self.assertEqual(renamed['input'], original['input'])
 
+    def test_non_ai_chooser_cannot_borrow_an_ai_input_profile(self):
+        rows = native_rows(); rows[2]['choice']['chooserKind'] = 'OTHER'
+        result = self.result(rows)
+        self.assertFalse(result['inputActionEligible'])
+        self.assertEqual(result['eligibilityReasons'], ['UNSUPPORTED_ENTRY'])
+        self.assertIsNone(result['input']); self.assertIsNone(result['action'])
+
     def test_generic_and_nonresolution_callbacks_cannot_inherit_native_support(self):
         rows = native_rows(); c = rows[2]['choice']; ctx = c['inputContext']
         c['options']['callbackParameters'] = receipt('NONE', {})

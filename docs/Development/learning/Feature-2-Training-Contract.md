@@ -176,7 +176,8 @@ F2-E4-T3-ST1 implementation decisions (Complete scoped, design),
 F2-E4-T3-ST2 row validator/unit tests (selected next),
 F2-E4-T3-ST3 CLI/transactional integration, and
 F2-E4-T3-ST4 actual producer/positive-population validation, and
-F2-E4-T3-ST5 native provenance-type repair found during ST2 (immediate).
+F2-E4-T3-ST5 native provenance-type repair found during ST2 (complete), and
+F2-E4-T3-ST6 explicit non-AI chooser refusal found during ST4 (immediate).
 Review each increment.
 
 ## F2-E5: Coverage, invocation accounting and sustained availability

@@ -1,0 +1,32 @@
+{
+  "task": "F2-E4-T3-ST6",
+  "defect": "An otherwise valid V31 diagnostic row with chooserKind OTHER could pass family eligibility.",
+  "fix": "Require the actual recorded chooser kind AI at the own-entry gate; preserve refused diagnostics and null input/action.",
+  "files": [
+    {
+      "path": "tools/decision-records/draw_count_family.py",
+      "sha256": "ffa35355ea89938fb4b7f222d689f1e7a14b2c990f6db94cf85ca6bed47f9836"
+    },
+    {
+      "path": "tools/decision-records/test_draw_count_family.py",
+      "sha256": "f333ddb9f0243a83e04fc983b5a6fc699b6639a10ce8604bd85d9e54d8e51e22"
+    }
+  ],
+  "red": {
+    "path": "/workspace/work/draw-family/non-ai-red.log",
+    "sha256": "4fa6154335413ec32a128ea08bc38fb8c7f8784d56bd8994c9fe0bfee430932b",
+    "tests": 10,
+    "failures": 1
+  },
+  "green": {
+    "path": "/workspace/work/draw-family/python-owner-final.log",
+    "sha256": "2ad4de569409620bce180af6a0a986aba9c6bdc2241b7ae6f0aada2c90c35c90",
+    "tests": 498,
+    "failures": 0
+  },
+  "review": [
+    "No engine/provenance/schema or generic export changes.",
+    "Actual-native rows are AI; full/filtered artifact recheck follows in ST4.",
+    "Current scope defect fixed before parent completion; no remaining non-AI permission identified."
+  ]
+}

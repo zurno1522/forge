@@ -36,7 +36,7 @@ def evaluate(row, metadata, game):
             and set(revision) != {'0'} and metadata.get('engineDirty') == 'false'): reasons.add('UNPROVED_PROVENANCE')
     if not native:
         reasons.add('SEMANTICS_UNPROVED' if receipt.get('kind') in (None,'NONE') else 'UNSUPPORTED_SEMANTIC_SCOPE')
-    if not (entry.get('status') == 'CAPTURED' and entry.get('kind') == 'SELECTOR'
+    if not (choice['chooserKind'] == 'AI' and entry.get('status') == 'CAPTURED' and entry.get('kind') == 'SELECTOR'
             and entry.get('timing') == ctx.get('timing') == 'BEFORE_SELECTOR'
             and entry.get('stateBasis') == ctx.get('stateBasis') == 'RULES_STATE' and choice['stage'] == 'RESOLUTION'
             and ctx.get('perspective', {}).get('chooserPlayerId') == ctx.get('perspective', {}).get('controllingPlayerId')

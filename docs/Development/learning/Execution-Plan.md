@@ -405,3 +405,13 @@ was established. No generic readiness or teacher-policy change.
 
 Selected next: **F2-E4-T3-ST4**, actual full/filtered artifacts, positive/refused
 rows, default/historical compatibility and final certification scope review.
+
+## F2-E4-T3-ST6 current/prior-scope repair
+
+ST4 review found a row could borrow the V31 profile while declaring chooserKind
+OTHER. Added **ST6**, prioritized it before continuing ST4, and explicitly require
+AI at the own-entry gate. The new actual-validator regression fails before the
+fix; all 498 Python tests pass afterward. [Evidence](../assessments/F2-E4-T3/non-ai-chooser-validation.json).
+Refused diagnostics remain intact, input/action stay null, and no engine behavior,
+wire version, source-wide inference or generic readiness changes. ST4 resumes
+with final-source full/filtered checks; parent completion is still pending.
