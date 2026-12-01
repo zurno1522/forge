@@ -390,3 +390,18 @@ coverage inference, fake certificate or teacher policy change was introduced.
 
 Selected next: **F2-E4-T3-ST3**, opt-in CLI/library artifacts and transactional
 publication; ST4 follows with actual full/filtered export and compatibility checks.
+
+## F2-E4-T3-ST3 integration review
+
+Delivered [opt-in family export](../Simulation-Draw-Count-Family-Export.md) through
+library and CLI, validated spool traversal, exact optional artifact names,
+manifest/counts, validate-only reporting and all-artifact transactional checks.
+497 Python tests pass, including eight new actual export/CLI/publication methods.
+[Evidence](../assessments/F2-E4-T3/export-validation.json). Tests cover unchanged
+general bytes under opt-in, refusal/invalid-return retention, empty legacy ledger,
+duplicate run/input and optional-file collision, staging failure, last-file race
+rollback and source mutation after validation. No remaining integration defect
+was established. No generic readiness or teacher-policy change.
+
+Selected next: **F2-E4-T3-ST4**, actual full/filtered artifacts, positive/refused
+rows, default/historical compatibility and final certification scope review.

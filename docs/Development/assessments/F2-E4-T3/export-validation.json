@@ -1,0 +1,36 @@
+{
+  "task": "F2-E4-T3-ST3",
+  "files": [
+    {
+      "path": "tools/decision-records/export.py",
+      "sha256": "056e062c1699000260c5bff6f067d4ec668c3c4875a798f369122b4402a18d39"
+    },
+    {
+      "path": "tools/decision-records/test_draw_count_export.py",
+      "sha256": "caa15919e954d2dac4ddd97b29aeef290f20c37c38e3745a702d4365ca9c2979"
+    }
+  ],
+  "pythonTests": 497,
+  "newExportMethods": 8,
+  "failures": 0,
+  "log": {
+    "path": "/workspace/work/draw-family/python-final.log",
+    "sha256": "43243c77163be47436a6878e7065ade4a3d49625bfa36cb7c15c9563765e9c31"
+  },
+  "gapReview": {
+    "currentScopeRemaining": [],
+    "verified": [
+      "Actual CLI validate-only counts without file output",
+      "Exact additional artifact names; existing general artifact bytes unchanged with opt-in",
+      "Optional-file collisions/input preservation and full/filtered duplicate-run refusal",
+      "Stage failure and last-file publication race roll back all our artifacts while preserving external files",
+      "Source modified after validation cannot change spooled rows/hash",
+      "Refused invalid returns retained in diagnostics without clamping"
+    ],
+    "remaining": "F2-E4-T3-ST4 actual full/filtered/default compatibility and final tuple validation"
+  },
+  "limits": [
+    "No new Java/engine implementation in this increment; producer evidence is owned by F2-E1-T3.",
+    "No learner, outcome label, global readiness flip, or playing-strength claim."
+  ]
+}

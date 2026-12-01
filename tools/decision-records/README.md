@@ -11,7 +11,8 @@ V30 adds [native conditional draw-count request receipts](../../docs/Development
 with exact drawer/range and rules/resolution permission checks. Planning and
 nonresolution receipts remain diagnostic. Existing V1–V29 streams retain their
 meaning; older readers refuse V30/V31. V31 adds the effective chooser hand limit
-at permitted native requests; the optional derived family export remains next.
+at permitted native requests. The [opt-in scoped family export](../../docs/Development/Simulation-Draw-Count-Family-Export.md)
+adds a retained-row eligibility ledger with --family draw-count-request-v1;
 General exports stay trainingReady=false.
 
 V30/V31 retain V29 prefix admission by default. Opt in to deterministic thinning with

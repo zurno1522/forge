@@ -10,9 +10,9 @@ and [eligibility rules](Draw-Count-Eligibility.md); it does not authorize traini
 | --- | --- | --- |
 | F2-E4-T3-ST1 | Settle the remaining implementation decisions and test/evidence inventory. | Complete (scoped), design: exact tuple, provenance and gate mapping below. No runtime export yet. |
 | F2-E4-T3-ST2 | Implement the scoped row validator with meaningful unit tests against validated native inputs and refusal boundaries. | Complete (scoped): nine actual module tests pass; authentic native stream yields 8 accepted / 4 refused. Tests call the actual module using valid diagnostic lifecycles, retain invalid returns and distinguish metadata from features. |
-| F2-E4-T3-ST3 | Integrate opt-in CLI/library artifacts, manifest/counts, spool traversal and transactional/default compatibility. | Selected next after ST2 review; test real publication failures, input/output collision, duplicate sources and validate-only counts. |
+| F2-E4-T3-ST3 | Integrate opt-in CLI/library artifacts, manifest/counts, spool traversal and transactional/default compatibility. | Complete (scoped): 497 Python tests pass, including eight export/CLI/publication unit methods. Test real publication failures, input/output collision, duplicate sources and validate-only counts. |
 | F2-E4-T3-ST5 | Match native provenance wire type; regression against an actual RUN_STARTED receipt. | Complete (scoped), immediate ST2 gap repair: string "false" is the native format, not boolean false. |
-| F2-E4-T3-ST4 | Validate actual producer output, source provenance, full/filtered parity and positive/refused population; review remaining gaps. | Planned. At least one genuine supported positive is needed before claiming positive runtime population; a zero-accepted smoke remains valid diagnostic evidence. |
+| F2-E4-T3-ST4 | Validate actual producer output, source provenance, full/filtered parity and positive/refused population; review remaining gaps. | Selected next. At least one genuine supported positive is needed before claiming positive runtime population; a zero-accepted smoke remains valid diagnostic evidence. |
 
 Keep independently completed increments in separate commits. Reprioritize a
 current/earlier defect before the next increment; record newly found gaps with

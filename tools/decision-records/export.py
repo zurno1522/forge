@@ -38,6 +38,11 @@ _captures = importlib.util.module_from_spec(_capture_spec)
 _capture_spec.loader.exec_module(_captures)
 
 
+_family_spec = importlib.util.spec_from_file_location('forge_draw_count_family', Path(__file__).with_name('draw_count_family.py'))
+_family = importlib.util.module_from_spec(_family_spec)
+_family_spec.loader.exec_module(_family)
+
+
 def ordered_games(games):
     return games.ordered_keys() if isinstance(games, _spool.Games) else sorted(games)
 
@@ -1431,11 +1436,12 @@ EXPORT_NAMES = ('dataset.jsonl', 'examples.jsonl', 'manifest.json', 'coverage.js
 COMPACT_KEYS = ('runs', 'games', 'decisions', 'executionStatuses', 'outcomeEligibleDecisions', 'censoredDecisions')
 
 
-def export_names(runs):
-    return EXPORT_NAMES + (('choices.jsonl',) if any(r['metadata'].get('choiceEventSchemaVersion') == 1 for r in runs) else ())
+def export_names(runs, family=None):
+    return EXPORT_NAMES + (('choices.jsonl',) if any(r['metadata'].get('choiceEventSchemaVersion') == 1 for r in runs) else ()) \
+        + (('draw-count-requests.jsonl', 'draw-count-manifest.json') if family == _family.OPTION else ())
 
 
-def write_export(out, spool, summary, examples):
+def write_export(out, spool, summary, examples, *, family=None, family_summary=None):
     def json_file(name, value):
         with (out / name).open('w', encoding='utf-8') as sink:
             # json.dump uses the streaming encoder, including our disk-backed list/dict views.
@@ -1516,17 +1522,24 @@ def write_export(out, spool, summary, examples):
               checks=['run/game boundaries', 'event order', 'schemas and identities', 'engine-event references',
                       'visibility constraints', 'status/outcome agreement', 'timeout/error censoring']))
 
+    if family == _family.OPTION:
+        with (out / 'draw-count-requests.jsonl').open('w', encoding='utf-8') as sink:
+            for row in _family.rows(spool.runs, _choices.rows):
+                sink.write(json.dumps(row, ensure_ascii=False) + '\n')
+        json_file('draw-count-manifest.json', family_summary)
 
-def publish_export(out, spool, summary, examples):
+
+def publish_export(out, spool, summary, examples, *, family=None, family_summary=None):
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.forge-export-', dir=out.parent) as directory:
         staged = Path(directory)
-        write_export(staged, spool, summary, examples)
+        options = {} if family is None else dict(family=family, family_summary=family_summary)
+        write_export(staged, spool, summary, examples, **options)
         created_directory = not out.exists()
         out.mkdir(exist_ok=True)
         published = []
         try:
-            for name in export_names(spool.runs):
+            for name in export_names(spool.runs, family):
                 # Same-filesystem exclusive publication cannot overwrite an existing/racing file.
                 os.link(staged / name, out / name)
                 published.append(name)
@@ -1540,7 +1553,8 @@ def publish_export(out, spool, summary, examples):
             raise
 
 
-def export(paths, output_dir=None, examples=12, *, compact_summary=False):
+def export(paths, output_dir=None, examples=12, *, compact_summary=False, family=None):
+    require(family in (None, _family.OPTION), 'unsupported scoped family')
     paths = [Path(p) for p in paths]
     require(len({p.resolve() for p in paths}) == len(paths), 'same input supplied twice')
     with Spool() as spool:
@@ -1554,15 +1568,19 @@ def export(paths, output_dir=None, examples=12, *, compact_summary=False):
             for row in dataset_rows(run):
                 spool.rows.append(row)
         summary = make_coverage(spool.runs, spool.rows, spool=spool)
+        family_summary = _family.summarize(spool.runs, _choices.rows) if family is not None else None
         if output_dir is not None:
             out = Path(output_dir)
-            names = export_names(spool.runs)
+            names = export_names(spool.runs, family)
             require(not any((out / name).exists() for name in names), 'output files already exist; choose a fresh output directory')
             require(not any((out / name).resolve() in {p.resolve() for p in paths} for name in names), 'output would overwrite an input')
-            publish_export(out, spool, summary, examples)
+            options = {} if family is None else dict(family=family, family_summary=family_summary)
+            publish_export(out, spool, summary, examples, **options)
         # The CLI needs only fixed-size counts. Library users may request the full aggregate report.
         result = {key: summary[key] for key in COMPACT_KEYS} if compact_summary else summary
-        return _spool.materialize(result)
+        result = _spool.materialize(result)
+        if family is not None: result['drawCountFamily'] = family_summary
+        return result
 
 
 def main():
@@ -1571,17 +1589,21 @@ def main():
     parser.add_argument('--output-dir', type=Path)
     parser.add_argument('--validate-only', action='store_true')
     parser.add_argument('--examples', type=int, default=12)
+    parser.add_argument('--family', choices=[_family.OPTION])
     args = parser.parse_args()
     if args.validate_only == bool(args.output_dir):
         parser.error('choose exactly one of --output-dir or --validate-only')
     if args.examples < 1:
         parser.error('--examples must be positive')
     try:
-        summary = export(args.inputs, args.output_dir, args.examples, compact_summary=True)
+        summary = export(args.inputs, args.output_dir, args.examples, compact_summary=True, family=args.family)
     except (InvalidData, OSError, sqlite3.Error) as exc:
         print(f'Validation/export failed: {exc}', file=sys.stderr)
         return 1
-    print(json.dumps({k: summary[k] for k in ('runs', 'games', 'decisions', 'executionStatuses', 'outcomeEligibleDecisions', 'censoredDecisions')}, indent=2))
+    result = {k: summary[k] for k in COMPACT_KEYS}
+    if args.family:
+        result['drawCountFamily'] = {k:summary['drawCountFamily'][k] for k in ('retained','accepted','refused','reasonCounts')}
+    print(json.dumps(result, indent=2))
     return 0
 
 
