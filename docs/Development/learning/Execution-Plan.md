@@ -27,7 +27,7 @@ reader migration, hand-limit placement, acceptance cases and implementation
 order. That V30 batch is Complete (scoped). The user's latest instruction to
 continue through the list selects **F2-E1-T3**, then **F2-E4-T3**, with separate
 commits and a bug/gap review after each. **F2-E1-T3 is Complete (scoped)**;
-F2-E4-T3 is selected next. F2-E1-T3 scope was to
+F2-E4-T3 is In progress. F2-E1-T3 scope was to
 implement the specified V31 chooser-only hand-limit component and compatible
 reader/report support. Follow the [V31 contract](Draw-Count-Interface-Version-Contract.md#v31-separate-effective-chooser-hand-limit)
 and [input acceptance](Draw-Count-Input-Contract.md#acceptance-examples-and-implementation-tests):
@@ -354,3 +354,17 @@ Next is selected **F2-E4-T3**, scoped tuple/provenance validator and opt-in
 family ledger/export, preserving generic trainingReady=false and default bytes.
 Actual certification requires producer/consumer evidence; no fake positive flag.
 No learner, benchmark campaign or deferred optimization is selected.
+
+## F2-E4-T3-ST1 implementation decision review
+
+Delivered the [bounded implementation plan](Draw-Count-Export-Implementation.md),
+with exact registered tuple, CLEAN_FULL_REVISION_V1 provenance, gate mapping and
+separate row-validator, CLI/publication and real-population validation increments.
+This closes an implementation-design gap: no dirty-build proof flag is inferred
+from an arbitrary hash. Profile/revision declarations remain traceability, not
+cryptographic attestation. Reviewed against the existing design and actual V31
+receipt; local links/hierarchy and whitespace checked. No runtime export change.
+
+Selected next: **F2-E4-T3-ST2**. ST4 must retain zero-accepted sample findings and
+prove a genuine positive population before any such claim; partial root bindings
+must not be silently repaired. F4-E1-T2 remains before baseline finalization.
