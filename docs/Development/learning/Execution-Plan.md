@@ -34,8 +34,8 @@ reprioritization after each item. **F4-E1-T2 is Complete (scoped)**, the newly
 identified existing OptionalDraw heuristic audit, before freezing that baseline:
 reproduce native unlimited-hand/overflow behavior, check current upstream/PRs,
 and make any confirmed, unsuperseded correction with actual selector tests in
-its own commit. This is baseline correctness, not a benchmark campaign. Then
-return to **F3-E1-T2** coverage boundary inventory; F4-E1-T1 charter design may
+its own commit. This is baseline correctness, not a benchmark campaign. Current selected design is **F3-E1-T2-ST2**, reactive branch inventory, after
+completed ST1 combat inventory; ST3 mulligan and ST4 shared context/export follow. F4-E1-T1 charter design may
 proceed alongside it. No new coverage family implementation, learner, training
 run, campaign or deferred optimization is selected by this completion.
 
@@ -456,3 +456,25 @@ those paths. Do not apply a count formula to repeat/assessment decisions without
 reproduction and current upstream review. No remaining OptionalDraw numeric
 scope defect was established. Next selected design: **F3-E1-T2**, branch/entry
 inventory; F4 charter and adjacent audit retain their separate design gates.
+
+## F3-E1-T2-ST1 combat inventory review
+
+Delivered [combat boundary inventory](Combat-Boundary-Inventory.md) and pinned
+[source manifest](../assessments/F3-E1-T2/combat-sources.json) at `66d2a0a5ff2`.
+Classified five initial callbacks plus orderBlocker and exert/enlist children;
+audited overrides/prediction/search, timeout completion, costs/team repair,
+engine retries/commit, legacy-order bypasses and damage defer/null-key meaning.
+Found shared callbacks reused by Camouflage and noncombat damage effects, so
+phase or method-name inference cannot establish the original request family.
+
+New design gaps assigned to F3-E2-T1-ST1 (origin/actor contract), ST2 (staged
+assignments/commit/costs) and ST3 (order/insertion/allocation algebra), before
+combat instrumentation. No runtime bug was established or new recording added.
+Validation is method/caller/source-hash, local link/hierarchy and whitespace review;
+no coverage-only test or game is needed for this source-only task.
+
+Current/prior defects found in this inventory are design gaps owned above;
+those designs are not implemented by inventory work. Selected next is
+**F3-E1-T2-ST2**, response/pass branch inventory, then ST3 mulligans and ST4 shared
+identity/closure/export requirements. Parent F3-E1-T2 remains In progress; F3
+runtime implementation remains Planned.

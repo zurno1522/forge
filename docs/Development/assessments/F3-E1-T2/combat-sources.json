@@ -1,0 +1,209 @@
+{
+  "task": "F3-E1-T2-ST1",
+  "sourceRevision": "66d2a0a5ff2",
+  "scope": "Combat controller/delegated/engine-call inventory only; source checks, no new runtime tests/games/recording",
+  "files": [
+    {
+      "path": "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java",
+      "sha256": "808270fbbff6a2411ab5308ac2bf46541dbe62de67bf6f6fe8372c35f8b2257b",
+      "methodAndCallAnchors": {
+        "declareAttackers": [
+          1031,
+          1032
+        ],
+        "declareBlockers": [
+          1036
+        ],
+        "exertAttackers": [
+          617,
+          618
+        ],
+        "enlistAttackers": [
+          622
+        ],
+        "orderBlockers": [
+          637,
+          638
+        ],
+        "orderBlocker": [
+          642,
+          643
+        ],
+        "orderAttackers": [
+          647,
+          648
+        ],
+        "assignCombatDamage": [
+          358
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiController.java",
+      "sha256": "761971470cdf8c5789fb6af88871859ddbbca84157a6adf1a3d3f8d9b9b899a1",
+      "methodAndCallAnchors": {
+        "declareBlockersFor": [
+          1615
+        ],
+        "declareOverriddenAttackers": [
+          1648,
+          1699
+        ],
+        "refineAttackWithFlatMonteCarlo": [
+          1662,
+          1713
+        ],
+        "declareAttackers": [
+          296,
+          314,
+          1697,
+          1710,
+          1742
+        ],
+        "removeUnpayableAttackers": [
+          1726,
+          1747
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiAttackController.java",
+      "sha256": "671168474898eae53c5e4c63744af955ca05a6c5b26c5578dd92ed6cf93d6423",
+      "methodAndCallAnchors": {
+        "declareAttackers": [
+          811
+        ],
+        "reinforceWithBanding": [
+          501,
+          502,
+          504
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiBlockController.java",
+      "sha256": "bc88805d2d4f0417a7ace199dfa8319330687e15165a126dc0168897b36c5495",
+      "methodAndCallAnchors": {
+        "assignBlockersForCombat": [
+          1014,
+          1015,
+          1075,
+          1085,
+          1101
+        ],
+        "completeRequiredBlocks": [
+          1023
+        ],
+        "assignAdditionalBlockers": [
+          1089
+        ],
+        "assignBlockersGivenAttackers": [
+          1106
+        ],
+        "orderBlockers": [
+          1250,
+          1275,
+          1280
+        ],
+        "orderBlocker": [
+          1277
+        ],
+        "orderAttackers": [
+          1319
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/ComputerUtilCombat.java",
+      "sha256": "df45af3ab3fc070d8ed31a6dd6117aa52744484bd7c74343d5643f8d0b9b69a0",
+      "methodAndCallAnchors": {
+        "distributeAIDamage": [
+          2040
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/ComputerUtilCard.java",
+      "sha256": "778e4ce821de6cd7ad332c440714761a8315482acb143b92866c63264a0d8cc6",
+      "methodAndCallAnchors": {
+        "assignAdditionalBlockers": [
+          873
+        ],
+        "assignBlockersGivenAttackers": [
+          903
+        ]
+      }
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/phase/PhaseHandler.java",
+      "sha256": "b4c4543c56f2f1f98fe1fc76812e32edd794144d8213d6dca6b41420e5f43fd2",
+      "methodAndCallAnchors": {
+        "declareAttackers": [
+          617
+        ],
+        "declareBlockersFor": [
+          751,
+          784
+        ],
+        "declareBlockersTurnBasedAction": [
+          403,
+          769
+        ]
+      }
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/combat/Combat.java",
+      "sha256": "b7e4048e8be05e2be710f6b6351af50b7a441e33f5a34b06b9f02540fa5c3508",
+      "methodAndCallAnchors": {
+        "orderBlockersForDamageAssignment": [
+          500,
+          512,
+          522,
+          527
+        ],
+        "addBlockerToDamageAssignmentOrder": [
+          407,
+          561
+        ],
+        "orderAttackersForDamageAssignment": [
+          574,
+          577,
+          581
+        ],
+        "assignCombatDamage": [
+          780,
+          911,
+          952
+        ]
+      }
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/ability/effects/CamouflageEffect.java",
+      "sha256": "b3f2ce5961c7d7e8a7e93af83c62225ca8ed5bd200a1af8e98ea3fc0dbb1f0a9",
+      "methodAndCallAnchors": {
+        "declareBlockers": [
+          66
+        ]
+      }
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/ability/effects/DamageDealEffect.java",
+      "sha256": "2dc732d6e4edf9e8903b17c3c45c51d03157e3ac319ebea35bd0c4d8273eb2b3",
+      "methodAndCallAnchors": {
+        "assignCombatDamage": [
+          231
+        ]
+      }
+    }
+  ],
+  "gapOwners": [
+    "F3-E2-T1-ST1 caller origin and actor/control contract",
+    "F3-E2-T1-ST2 assignment phases, costs, repair and commit linkage",
+    "F3-E2-T1-ST3 ordering/insertion/allocation semantics"
+  ],
+  "parentRemaining": [
+    "F3-E1-T2-ST2 reactive",
+    "F3-E1-T2-ST3 mulligan",
+    "F3-E1-T2-ST4 shared identity/closure/export"
+  ]
+}

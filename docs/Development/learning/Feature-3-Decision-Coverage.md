@@ -93,12 +93,13 @@ substitute for auditing delegated calls, retries and nested operations.
 | Task | Status | Result / remaining acceptance |
 | --- | --- | --- |
 | **F3-E1-T1 — Document the existing result/entry baseline** | Complete (scoped) | The source table above identifies the controller methods and committed-event distinction from current repository code. [Decision-record scope](../Simulation-Decision-Records.md) confirms the missing families. This is documentation evidence only: no new instrumentation, runtime validation or full branch audit is claimed. |
-| **F3-E1-T2 — Audit complete branches and propose the initial manifests** | Planned | Produce the source-pinned manifest and resolve which operations are selectors, composite choices, applications, repairs or result facts. List unsupported formats/control perspectives and the exact scope proposed for each initial epic. No new recording implementation is included in this task. |
+| **F3-E1-T2 — Audit complete branches and propose the initial manifests** | In progress; ST1 combat inventory Complete (scoped), ST2 reactive selected next | Produce the source-pinned manifest and resolve which operations are selectors, composite choices, applications, repairs or result facts. List unsupported formats/control perspectives and the exact scope proposed for each initial epic. No new recording implementation is included in this task. |
 
 Necessary subtasks of **F3-E1-T2**:
 
-- **F3-E1-T2-ST1:** inventory attack, block, order and damage callbacks, including
-  predicted combat, simulation overrides, search refinement, costs and repair.
+- **F3-E1-T2-ST1 — Complete (scoped):** [combat branch inventory](Combat-Boundary-Inventory.md),
+  including predicted combat, overrides, search, deadlines/costs/repair,
+  incremental ordering, exert/enlist and effect/noncombat reuse. Source-only validation.
 - **F3-E1-T2-ST2:** inventory response/pass branches, forced/mandatory behavior,
   opponent-turn/end-step/combat windows and heuristic/search fallbacks.
 - **F3-E1-T2-ST3:** inventory keep/mulligan and bottoming entry/return/mutation
@@ -146,6 +147,18 @@ formats/roles, available-domain semantics and operation/commit joins using the
 F3-E1 manifest. Specify producer, exporter, compatibility and behavior-based test
 acceptance. Record decisions and exclusions. Create implementation stories only
 after this design is concrete; none is authorized by this planning document.
+
+F3-E2-T1's concrete design subtasks, discovered/assigned by the ST1 inventory:
+
+- **F3-E2-T1-ST1 — Planned:** caller-origin and chooser/subject/control contract,
+  including phase versus Camouflage/noncombat reuse and predictor/override bypass.
+- **F3-E2-T1-ST2 — Planned:** composite assignment/search/timeout/cost/repair and
+  engine-commit links, including exert/enlist children and retries.
+- **F3-E2-T1-ST3 — Planned:** permutation versus incremental insertion and damage
+  allocation result semantics (null/defer, null-key defender, strike steps).
+
+These subtasks must settle their contracts before combat recording implementation;
+no new runtime schema or feature-ready claim follows from the inventory.
 
 ## F3-E3 — Reactive-priority decisions and deliberate passes
 
