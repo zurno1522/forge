@@ -1,0 +1,154 @@
+{
+  "task": "F3-E2-T1-ST1",
+  "sourceRevision": "b1316536c65",
+  "scope": "Design only: additive engine context, exact original receiver, source-free choice capability V2 proposal; no runtime/profile/permission implementation",
+  "files": [
+    {
+      "path": "forge-game/src/main/java/forge/game/player/PlayerController.java",
+      "sha256": "eae0ec409ee2a77ed7128649310472b5dac644d73ba34cf8a49af95adf7fcc7e",
+      "anchors": {
+        "declareAttackers": [
+          185
+        ],
+        "declareBlockers": [
+          186
+        ],
+        "chooseNumberWithContext": [
+          333
+        ]
+      }
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/player/NumberChoiceContext.java",
+      "sha256": "302123e3ba4e303c3caaa7001a9788d3f56a55cd3e0548da8a5d4881b752e83b",
+      "anchors": {
+        "record NumberChoiceContext": [
+          6
+        ]
+      }
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/combat/Combat.java",
+      "sha256": "b7e4048e8be05e2be710f6b6351af50b7a441e33f5a34b06b9f02540fa5c3508",
+      "anchors": {
+        "getAttackingPlayer": [
+          132,
+          202,
+          761
+        ]
+      }
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/phase/PhaseHandler.java",
+      "sha256": "b4c4543c56f2f1f98fe1fc76812e32edd794144d8213d6dca6b41420e5f43fd2",
+      "anchors": {
+        "declarer.getController().declareAttackers": [
+          617
+        ],
+        "whoDeclaresBlockers.getController().declareBlockers": [
+          764
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java",
+      "sha256": "808270fbbff6a2411ab5308ac2bf46541dbe62de67bf6f6fe8372c35f8b2257b",
+      "anchors": {
+        "ownsInputContext": [
+          82,
+          93,
+          94,
+          97,
+          112,
+          653,
+          664
+        ],
+        "declareAttackers": [
+          1031,
+          1032
+        ],
+        "chooseNumberWithContext": [
+          1199
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiChoiceRecorder.java",
+      "sha256": "9fa991778f8923fe393a713a498dfe33c3c61c60b74208a14787ce67ad0ce46a",
+      "anchors": {
+        "ability != null": [
+          182
+        ],
+        "choiceSchemaVersion": [
+          274,
+          352
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiChoiceEvent.java",
+      "sha256": "efb3c7453a2a2daff0c2a122f0c832117298b5b08bc14e78c3a6eda77cc38b8a",
+      "anchors": {
+        "record AiChoiceEvent": [
+          7
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiInputContext.java",
+      "sha256": "3070fa17a6b7fb31eaf23530817f4faebcbef39ae9365479847698e2096e7e4c",
+      "anchors": {
+        "supportsPerspective": [
+          90,
+          119
+        ]
+      }
+    },
+    {
+      "path": "forge-gui-desktop/src/main/java/forge/view/SimulationTraceRun.java",
+      "sha256": "b9f067390561fd2511b0fc2eb8b711d073eee7f1fb6fe2d38249822fe5d4ee0a",
+      "anchors": {
+        "choiceEventSchemaVersion": [
+          128
+        ]
+      }
+    },
+    {
+      "path": "tools/decision-records/choice_events.py",
+      "sha256": "7de022dda5c66df61edc278fcd003237db9c6f1b3336ea16799dfa3606fe1337",
+      "anchors": {
+        "unsupported standalone choice schema": [
+          954
+        ],
+        "abilityId": [
+          337,
+          396,
+          456,
+          610,
+          611,
+          820,
+          841,
+          926,
+          929,
+          948,
+          961,
+          965
+        ]
+      }
+    },
+    {
+      "path": "tools/decision-records/export.py",
+      "sha256": "056e062c1699000260c5bff6f067d4ec668c3c4875a798f369122b4402a18d39",
+      "anchors": {
+        "unsupported standalone choice capability": [
+          618
+        ]
+      }
+    }
+  ],
+  "remainingOwners": [
+    "F3-E2-T1-ST2 assignment/cost/repair/commit lifetime",
+    "F3-E2-T1-ST3 ordering/insertion/damage semantics",
+    "Combat implementation story after complete contract/acceptance"
+  ]
+}

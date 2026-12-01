@@ -143,7 +143,7 @@ to the new combat operation rather than creating that link from card-ID equality
   timeout completion, invalid/team repair and later committed events. Preserve
   source event order and full/filtered shared fields. Report unobserved branches.
 
-**F3-E2-T1 — Design the first combat recording contract** — **Selected next**.
+**F3-E2-T1 — Design the first combat recording contract** — **In progress**.
 Resolve whole-assignment versus incremental-choice representation, the initial
 formats/roles, available-domain semantics and operation/commit joins using the
 F3-E1 manifest. Specify producer, exporter, compatibility and behavior-based test
@@ -152,9 +152,10 @@ after this design is concrete; none is authorized by this planning document.
 
 F3-E2-T1's concrete design subtasks, discovered/assigned by the ST1 inventory:
 
-- **F3-E2-T1-ST1 — Planned:** caller-origin and chooser/subject/control contract,
-  including phase versus Camouflage/noncombat reuse and predictor/override bypass.
-- **F3-E2-T1-ST2 — Planned:** composite assignment/search/timeout/cost/repair and
+- **F3-E2-T1-ST1 — Complete (scoped), design:** [origin/actor/source-free contract](Combat-Origin-Actor-Contract.md),
+  additive engine context and virtual fallback; own declaration/control gates,
+  strict V2 source-free proposal with unchanged V1 and no fake spell IDs.
+- **F3-E2-T1-ST2 — Selected next:** composite assignment/search/timeout/cost/repair and
   engine-commit links, including exert/enlist children and retries.
 - **F3-E2-T1-ST3 — Planned:** permutation versus incremental insertion and damage
   allocation result semantics (null/defer, null-key defender, strike steps).
@@ -276,8 +277,8 @@ silently included in this observation inventory.
 
 F3-E1-T2-ST1–ST4 are Complete (scoped), source/design inventory only.
 [Shared requirements and exit review](Coverage-Shared-Boundary-Requirements.md)
-assign the remaining contracts. The next selected work is **F3-E2-T1** combat
-design, beginning with ST1 common caller-origin/actor/source-free proposal; ST2
+assign the remaining contracts. Current work is **F3-E2-T1** combat
+design: ST1 origin/actor/source-free is complete (design), and ST2
 assignment/commit and ST3 order/allocation semantics follow. Reactive and mulligan
 contracts have concrete Planned subtasks; no F3 runtime instrumentation is active.
 F2's initial draw-family contract remains Complete (scoped). F4 baseline/charter

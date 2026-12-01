@@ -35,8 +35,8 @@ identified existing OptionalDraw heuristic audit, before freezing that baseline:
 reproduce native unlimited-hand/overflow behavior, check current upstream/PRs,
 and make any confirmed, unsuperseded correction with actual selector tests in
 its own commit. This is baseline correctness, not a benchmark campaign. F3-E1-T2-ST1–ST4 are Complete (scoped). Next selected design is **F3-E2-T1**,
-starting ST1 common origin/actor/source-free proposal, then assignment/commit and
-ordering/allocation contract. F4-E1-T1 charter design may
+with ST1 origin/actor/source-free design Complete (scoped); ST2 assignment/commit
+is selected next, then ST3 ordering/allocation. F4-E1-T1 charter design may
 proceed alongside it. No new coverage family implementation, learner, training
 run, campaign or deferred optimization is selected by this completion.
 
@@ -536,3 +536,22 @@ Next selected: **F3-E2-T1**, starting ST1 common origin/actor/source-free propos
 then ST2 staged assignments/commit and ST3 order/allocation semantics. F4-E1-T3
 adjacent policy audit and F4-E1-T4 existing London PR review precede affected
 baselines; charter remains separate. No learner/campaign/optimization is active.
+
+## F3-E2-T1-ST1 combat origin/actor/source-free design review
+
+Delivered [origin and actor contract](Combat-Origin-Actor-Contract.md) with pinned
+[source receipt](../assessments/F3-E2-T1/origin-sources.json). Select an additive
+engine-owned declaration request, default original virtual dispatch and exact
+native shared-helper observation; caller/receiver/subject/current Combat/origin
+checks precede new capture work. Initial own ordinary nonteam scope is explicit;
+copy/prediction, unknown subclasses and effect reuse gain no inferred permission.
+
+Selected a strict V2 standalone capability/source-free shape proposal rather than
+fake spell IDs or silently optional V1 fields. Legacy V1 stays exact; new readers
+must declare/validate the new capability and preserve old bytes. No runtime API,
+profile number, model permission or implementation is delivered by this design.
+Reviewed caller/method/version/source constraints, local links/IDs and whitespace;
+no runtime tests/games are needed for the documentation-only slice. No remaining
+ST1 design defect was established. ST2 still owns attempt/cost/repair/commit
+witnesses and exact result/association shapes; ST3 owns order/insertion/allocation.
+The carrier is not asynchronous policy authority. Selected next: **F3-E2-T1-ST2**.
