@@ -168,7 +168,7 @@ The exporter validates these typed inputs/results and reports cost kinds, observ
 
 ### Standalone subordinate-choice lifecycles
 
-Runs declaring `choiceEventSchemaVersion: 1` emit immutable `AI_SUBORDINATE_CHOICE` events. A `STARTED` contains `choiceSchemaVersion: 1`, an opaque process-wide 64-bit-sequence-based `choiceId`, nullable `parentChoiceId`, `choiceType`, whitelisted `boundary`, explicit `stage`, actual `chooserPlayerId`/`chooserKind`, ability/source IDs, nullable decision/action/candidate/assessment IDs, nullable `resolvingAbilityId`, and structured `options`. A terminal repeats only the schema/choice ID with `COMPLETED`, `DECLINED` or `ERROR`, a structured/null `selection` and elapsed wall nanoseconds including capture overhead. No prompt, exception message, card name or raw script is included. A hidden source masks the choice type, boundary, options and selection.
+The V1 container, and unchanged V1 rows inside container 2, emit immutable `AI_SUBORDINATE_CHOICE` events. A `STARTED` contains `choiceSchemaVersion: 1`, an opaque process-wide 64-bit-sequence-based `choiceId`, nullable `parentChoiceId`, `choiceType`, whitelisted `boundary`, explicit `stage`, actual `chooserPlayerId`/`chooserKind`, ability/source IDs, nullable decision/action/candidate/assessment IDs, nullable `resolvingAbilityId`, and structured `options`. A terminal repeats only the schema/choice ID with `COMPLETED`, `DECLINED` or `ERROR`, a structured/null `selection` and elapsed wall nanoseconds including capture overhead. No prompt, exception message, card name or raw script is included. A hidden source masks the choice type, boundary, options and selection.
 
 Execution/delegated/controller targeting records preserve the actual returned acceptance flag and ordered final target plan. Effect-copy retargeting preserves its actual final plan, including the engine's fallback to the old plan. The existing unsupported generic retarget operation is a `DECLINED` result; no AI behavior is added. The plan's prior targets are explicitly `PRIOR_TARGET_PLAN_ONLY`, not legal alternatives. The existing heuristic pool wrappers also record standalone pool/return observations when no evaluation recorder owns them. They inherit their active callback's stage and `parentChoiceId`. Options are capped at 256 identities and plans at 128 ability groups/256 targets each, with explicit prefix flags.
 
@@ -366,3 +366,20 @@ The assessment covered dependencies among `AiDecisionRecorder`, `AiActionTracker
 - Compare the current design with focused alternatives, such as a single correlation owner or immutable observational metadata that avoids collector queries into AI internals. Include the complexity and diagnostic costs of each alternative.
 
 Completion requires a written dependency/lifetime map, reproducible measurements, concrete maintenance risks, and a recommendation to retain the design or make a bounded change. Retaining the current architecture is a valid outcome when evidence supports it. Any proposed change must preserve nullable coverage, copied-ability linkage, counter/removal and pregame shuffle ordering, bulk-clear handling, timeout/failure visibility, and full/filtered export consistency, while keeping rules behavior independent of the learning schema. Track any implementation separately after this assessment.
+
+### Combat diagnostic container 2
+
+F3-E2-T3 adds source-free V2 attack/block declaration starts and native returns
+under `combatChoiceSchemaVersion:1` and accounting 2. Unlike V1 spell-associated
+choices, these carry a native subject/origin and bounded diagnostic projections,
+without fabricated source/ability/action IDs, `options` or `inputContext`. A
+COMPLETED void callback records its returned assignment; native ERROR preserves
+the original exception and supplies no result. Native return alone is not engine
+commitment, actual damage, teacher quality or a learning reward.
+
+The strict reader also supports the designed evidence/order/damage sums; native
+stage/worker and engine continuation hooks, then actual ordering/damage callers,
+remain subsequent F3-E2 implementation items. Missing close remains censored.
+Both full and filtered output use detached choice values and original relative
+engine event ordering, including shuffles before GAME_STARTED. See the
+[wire/implementation contract](learning/Combat-Wire-Implementation-Contract.md).

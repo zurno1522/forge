@@ -1,0 +1,44 @@
+{
+  "task": "F3-E2-T3-ST3",
+  "sourceBase": "42c35deb39187c8b221d596f6da0345e304024fe",
+  "selectedJavaCases": 201,
+  "newRecorderCases": 15,
+  "newCollectorCases": 5,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "capabilities": {
+    "choiceEventSchemaVersion": 2,
+    "combatChoiceSchemaVersion": 1,
+    "observationAccountingSchemaVersion": 2
+  },
+  "files": {
+    "forge-ai/src/main/java/forge/ai/AiChoiceRecorder.java": "a3f444c16516d7d70708e3b58d362d16ebef6e29eae2dbdc254f859687b36c01",
+    "forge-ai/src/main/java/forge/ai/AiCombatCapture.java": "14ef6dcd430228a5f091a0ddda4c0bfa2cf9f68e2330e76702af821f7530f5d0",
+    "forge-ai/src/main/java/forge/ai/AiObservationAccounting.java": "38625221e71695b33641c84cccf801000ca30aff1086264dcd93dd98afb9b6e6",
+    "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java": "60ac2c9c2f14cbb0f3c62693ae69098a1199822331dca1846a482651ea55f911",
+    "forge-gui-desktop/src/main/java/forge/view/SimulationTraceCollector.java": "7067bb0b67d62ee3a593c5fa5acee4509a7b17eeb19f6480b8e372feb541b4d8",
+    "forge-gui-desktop/src/main/java/forge/view/SimulationTraceRun.java": "62e3f9b79ae04e5cc8d6971405d14be83dd770487961038d55e1d0e659be21e0",
+    "forge-gui-desktop/src/test/java/forge/view/SimulationTraceCollectorTest.java": "9fe4f385c3b1d5fc71231217b7db29d1d141bf10805bbcf9f2e769ef195696c2",
+    "forge-ai/src/main/java/forge/ai/AiCombatRecorder.java": "00a0e0a0b8a08d5aa1d32e0e111bacba6e2ef954142792df65cd34fe91ef4780",
+    "forge-gui-desktop/src/test/java/forge/ai/AiCombatRecorderTest.java": "d01867b49a2f924fa5fb21ab559eb70e3b96ebc44cd4659010ca2887fea70552",
+    "forge-gui-desktop/src/test/java/forge/view/SimulationCombatChoiceTest.java": "7a71e4aa82b1a2e54c97e9d64594d7c81b6be1450a588707effe2e8a3dfab2d1"
+  },
+  "log": {
+    "path": "/workspace/work/combat-ingress/producer-final-reviewed.log",
+    "sha256": "58e827ac32dc2d2a3e1d4c550a75078167d4d6259c9af5b1fd17ed719d70d177"
+  },
+  "review": [
+    "Exact-native shared private helpers, valid-context subtype fallback once, native error identity with secondary observer Error suppressed.",
+    "One pending original-controller frame, nested invocation omission, later native supersession without fabricated close.",
+    "Collector direct Game-close/replacement/finish retirement outside publication monitor.",
+    "Planning marker prevents heuristic children claiming rules-state inputs; marker restored.",
+    "Separate saturating evidence receipts, callback terminals remain native terminal count.",
+    "Original pre-start shuffle order and full/filtered native choice equality."
+  ],
+  "limits": [
+    "Only declaration starts/native terminals currently produced; stages/worker/engine continuation remain T4 and ordering/damage callers T5.",
+    "Missing engine close is censored; no combat input/action projection or training readiness.",
+    "Full-game export acceptance follows in ST4."
+  ]
+}

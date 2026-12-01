@@ -43,7 +43,7 @@ import java.util.Set;
 final class SimulationTraceCollector {
     private final List<AiObservationAccounting> accountingSources = new ArrayList<>();
     private final Map<Long, PlayerControllerAi> accountingPlayers = new HashMap<>();
-    private final AiObservationAccounting accountingReceipt = new AiObservationAccounting();
+    private final AiObservationAccounting accountingReceipt = AiObservationAccounting.combatDiagnostics();
     private final Game game;
     private final SimulationTraceWriter writer;
     private final SimulationTraceWriter decisionWriter;
@@ -99,7 +99,7 @@ final class SimulationTraceCollector {
         for (final Player player : game.getPlayers()) {
             // Policy setup applies to every original AI; the source-ledger cap only limits accounting.
             final PlayerControllerAi ai = player.getController() instanceof PlayerControllerAi controller ? controller : null;
-            if (ai != null) { ai.configureInputCapture(inputCaptureConfig); }
+            if (ai != null) { ai.configureInputCapture(inputCaptureConfig); ai.configureCombatCapture(); }
             if (participants++ >= 16) { accountingReceipt.incomplete(); continue; }
             if (ai != null) {
                 accountingPlayers.put(player.getId(), ai);
@@ -107,12 +107,19 @@ final class SimulationTraceCollector {
             }
             if (player.isControlled() || game.getRules().hasSharedTeamTurns()) { accountingReceipt.incomplete(); }
         }
-        observation = game.observeEventEmission(event -> {
-            if (event instanceof GameEvent e) { onGameEvent(e); }
-            else if (event instanceof AiDecisionEvent e) { onAiDecision(e); }
-            else if (event instanceof AiActionExecutionEvent e) { onAiActionExecution(e); }
-            else if (event instanceof AiChoiceEvent e) { onAiChoice(e); }
+        observation = game.observeEventEmission(new EventEmissionObserver() {
+            @Override public void capture(final forge.game.event.Event event) {
+                if (event instanceof GameEvent e) { onGameEvent(e); }
+                else if (event instanceof AiDecisionEvent e) { onAiDecision(e); }
+                else if (event instanceof AiActionExecutionEvent e) { onAiActionExecution(e); }
+                else if (event instanceof AiChoiceEvent e) { onAiChoice(e); }
+            }
+            @Override public void close() { retireCombatCaptures(); }
         });
+    }
+
+    private void retireCombatCaptures() {
+        for (final PlayerControllerAi ai : accountingPlayers.values()) { ai.retireCombatCapture(); }
     }
 
     @Subscribe
@@ -123,6 +130,10 @@ final class SimulationTraceCollector {
             final Player player = control.player() == null ? null : game.getPlayer(control.player());
             if (player == null || player.isControlled()
                     || player.getController() != accountingPlayers.get(player.getId())) { accountingReceipt.incomplete(); }
+            if (player != null) {
+                final PlayerControllerAi original = accountingPlayers.get(player.getId());
+                if (original != null && player.getController() != original) { original.retireCombatCapture(); }
+            }
         }
         // Resolve tracker identity before taking our monitor. Tracker emission already holds
         // its own monitor; no collector -> tracker lock edge may exist.
@@ -280,7 +291,8 @@ final class SimulationTraceCollector {
             final Map<String, Object> record = scoped("AI_SUBORDINATE_CHOICE", true);
             record.put("choice", event.data());
             write(record);
-            accountingReceipt.collectorWrite(started);
+            if ("EVIDENCE".equals(event.data().get("status"))) { accountingReceipt.collectorWriteEvidence(); }
+            else { accountingReceipt.collectorWrite(started); }
         } catch (IOException | RuntimeException error) {
             failure = new IOException("Unable to collect simulation choice", error);
         }
@@ -331,6 +343,7 @@ final class SimulationTraceCollector {
             // Never acquire tracker monitors while holding the collector monitor.
             if (finishing) {
                 game.setRecordAiDecisions(false);
+                retireCombatCaptures();
                 game.closeEventObservations();
                 for (final AiObservationAccounting source : accountingSources) { source.close(); }
                 accountingReceipt.close();

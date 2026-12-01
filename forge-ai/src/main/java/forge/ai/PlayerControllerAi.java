@@ -68,6 +68,8 @@ public class PlayerControllerAi extends PlayerController {
     private AiInputCaptureConfig inputCaptureConfig = AiInputCaptureConfig.prefix();
     private boolean inputCaptureConfigured;
     private volatile AiObservationAccounting observationAccounting;
+    private boolean combatCaptureConfigured;
+    private AiCombatRecorder pendingCombat;
     private final Game inputContextGame;
     private final boolean originalInputContextOwner;
 
@@ -103,6 +105,36 @@ public class PlayerControllerAi extends PlayerController {
     public synchronized AiObservationAccounting configureObservationAccounting() {
         if (observationAccounting == null) { observationAccounting = new AiObservationAccounting(); }
         return observationAccounting;
+    }
+
+    /** Trace setup only. Does not reset a capture state, admission counter or pending question. */
+    public synchronized void configureCombatCapture() {
+        if (!ownsInputContext() || inputContextGame.isSimulationCopy() || inputContextGame.isRecordingAiDecisions()) {
+            throw new IllegalStateException("Combat capture must be configured on the original controller before recording");
+        }
+        if (combatCaptureConfigured) { return; }
+        if (observationAccounting != null) { throw new IllegalStateException("Combat accounting must be selected before callback intake"); }
+        observationAccounting = AiObservationAccounting.combatDiagnostics();
+        combatCaptureConfigured = true;
+    }
+
+    synchronized boolean combatCaptureConfigured() { return combatCaptureConfigured; }
+
+    synchronized AiCombatRecorder prepareCombatDeclaration(final Player subject, final Combat combat,
+            final forge.game.combat.CombatDeclarationRequest request) {
+        if (!combatCaptureConfigured || pendingCombat != null && !pendingCombat.nativeFinished()) { return null; }
+        final AiCombatCapture capture = AiCombatCapture.beginDeclaration(this, subject, combat, request);
+        if (capture == null) { return null; }
+        if (pendingCombat != null) { pendingCombat.retire(); }
+        pendingCombat = new AiCombatRecorder(player.getGame(), capture, request);
+        return pendingCombat;
+    }
+
+    /** Authoritative observation/controller retirement. No event, snapshot or engine getter. */
+    public void retireCombatCapture() {
+        final AiCombatRecorder previous;
+        synchronized (this) { previous = pendingCombat; pendingCombat = null; }
+        if (previous != null) { previous.retire(); }
     }
 
     AiObservationAccounting observationAccounting() { return observationAccounting; }
@@ -1029,11 +1061,35 @@ public class PlayerControllerAi extends PlayerController {
 
     @Override
     public void declareAttackers(Player attacker, Combat combat) {
-        brains.declareAttackers(attacker, combat);
+        declareAttackersNative(attacker, combat);
+    }
+
+    private void declareAttackersNative(Player attacker, Combat combat) { brains.declareAttackers(attacker, combat); }
+
+    @Override
+    public void declareAttackersWithContext(Player attacker, Combat combat, forge.game.combat.CombatDeclarationRequest request) {
+        AiCombatRecorder.observeDeclaration(this, attacker, combat, request, forge.game.combat.CombatDeclarationRequest.Origin.PHASE_ATTACK_DECLARATION, () -> {
+            if (getClass() == PlayerControllerAi.class) { declareAttackersNative(attacker, combat); }
+            else { declareAttackers(attacker, combat); }
+            return null;
+        });
     }
 
     @Override
     public void declareBlockers(Player defender, Combat combat) {
+        declareBlockersNative(defender, combat);
+    }
+
+    @Override
+    public void declareBlockersWithContext(Player defender, Combat combat, forge.game.combat.CombatDeclarationRequest request) {
+        AiCombatRecorder.observeDeclaration(this, defender, combat, request, forge.game.combat.CombatDeclarationRequest.Origin.PHASE_BLOCK_DECLARATION, () -> {
+            if (getClass() == PlayerControllerAi.class) { declareBlockersNative(defender, combat); }
+            else { declareBlockers(defender, combat); }
+            return null;
+        });
+    }
+
+    private void declareBlockersNative(Player defender, Combat combat) {
         brains.declareBlockersFor(defender, combat);
         // CR 805.10d: an illegal team block is declared again, so drop this player's blocks rather than repeat it
         if (defender.getSharedTeam().size() > 1 && CombatUtil.validateTeamBlock(combat, defender) != null) {

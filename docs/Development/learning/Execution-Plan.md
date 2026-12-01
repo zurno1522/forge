@@ -11,7 +11,8 @@ The latest user instruction authorizes continuing through the documented list
 until work cannot proceed, with a separate review/commit per item, repairs of
 current/prior-scope defects before progressing, and new gaps owned/reprioritized.
 **F3-E2-T2** is now Complete (scoped) after completed F1-E4-T5.
-Current next selection is **F3-E2-T3**, starting bounded reader/consumer support. Follow F3-E2-T3
+Current selection is **F3-E2-T3**; consumer/capture/native declaration activation
+are complete and ST4 actual artifact validation is next. Follow F3-E2-T3
 paired recorder/reader, T4 declaration evidence, T5 ordering/damage witnesses,
 and T6 actual-manifest validation in dependency order. Then apply the same process
 to the concrete reactive/mulligan tasks. Select/decompose each before editing;
@@ -50,15 +51,16 @@ and make any confirmed, unsuperseded correction with actual selector tests in
 its own commit. This is baseline correctness, not a benchmark campaign. F3-E1-T2-ST1–ST7 source
 inventory and **F3-E2-T1-ST1–ST5** combat design are Complete (scoped).
 The [combat wire/implementation contract](Combat-Wire-Implementation-Contract.md)
-defines diagnostic V2, fixed limits and Planned runtime T2–T6; no recording
-implementation is selected. **F3-E3-T1-ST1–ST3** reactive design is now Complete
+defined diagnostic V2, fixed limits and then-Planned runtime T2–T6; the
+latest continuation now selects the implementation sequence above. **F3-E3-T1-ST1–ST3** reactive design is now Complete
 (scoped), including ST6's prior-inventory repair. The [reactive lifecycle contract](Reactive-Lifecycle-Wire-Contract.md)
 defines Planned runtime tasks and later F2-E1-T5 learning inputs. **F3-E4-T1-ST1–ST3** mulligan design is now Complete (scoped), after the
 shared context, cancellation inventory and receipt/count design repairs.
 All three F3 diagnostic family contracts now have bounded implementation tasks.
 F1-E4-T5-ST2 is the shared engine-seam prerequisite before combat/mulligan runtime
 work; **F1-E4-T5-ST2** shared seam is now Complete (scoped), with 128
-selected Java cases passing. Family runtime batches remain Planned. F4-E1-T1 charter design may
+selected Java cases passing. Combat runtime is now In progress under the latest continuation; other
+family runtime batches remain Planned. F4-E1-T1 charter design may
 proceed alongside it. No new coverage family implementation, learner, training
 run, campaign or deferred optimization is selected by this completion.
 
@@ -977,9 +979,9 @@ remain separate items; no planning gap is used as a premature blocker.
 - **F3-E2-T3-ST2 — Complete (scoped):** bounded shared-work permit and original-controller
   source-free frame/lifecycle, with actual unit budget/sampling/closure/dispatch
   behavior and no retained published engine references.
-- **F3-E2-T3-ST3 — Selected next:** exact-native declaration observation, accounting V2,
+- **F3-E2-T3-ST3 — Complete (scoped):** exact-native declaration observation, accounting V2,
   collector receipt/close and header activation after both sides pass.
-- **F3-E2-T3-ST4 — Planned:** real full/filtered examples, old-reader refusal,
+- **F3-E2-T3-ST4 — Selected next:** real full/filtered examples, old-reader refusal,
   legacy artifact comparison, final scope/gap review before T4 native evidence.
 - **F3-E2-T3-ST5 — Complete (scoped), design clarification:** a saturated
   shared admission counter already has COUNTER_OVERFLOW status, but proposed P
@@ -1058,3 +1060,47 @@ Source publication, pending-frame nesting/supersession/collector retirement and
 configuration remain **ST3**, rather than claiming a standalone helper already
 activates those behaviors. Runtime examples remain ST4; native checkpoints and
 continuation T4; order/damage use of this permit stays T5. Production remains V1.
+
+### F3-E2-T3-ST3 selected scope
+
+Connect exact-native declaration wrappers to one pending original-controller
+frame, preserving legacy virtual dispatch/callback/return/error once. Configure
+only from trace setup; unsupported typed ingress is omittedUnsupported, nested
+requests cannot replace an active native frame, later valid requests retire an
+unfinished engine attempt as censored. Retire on controller replacement, direct
+Game observation close and collector finish, outside collector locks. Run native
+heuristics under the existing planning marker; do not propagate frame/Game to
+workers. Publish detached V2 starts/native terminals only in this increment.
+
+Activate choice container 2/combat capability 1/accounting 2 only together with
+the passed consumer. Keep V1 row shapes unchanged; add separate evidence attempt/
+return/collector receipts without counting evidence as callback terminals. Test
+actual native declarations, subtype fallback/errors, nesting/closure/replacement,
+source-versus-delivery accounting and paired full/filtered header/output. T4
+still owns real stages/worker/engine continuation; a native return without close
+remains explicitly censored. ST4 owns actual export examples/compatibility.
+
+## F3-E2-T3-ST3 producer completion and review
+
+Exact-native attack/block contextual wrappers, original-owner pending frame,
+shared ID namespace, V2 detached starts/native terminals and planning-basis
+scoping are complete. Trace setup selects choice 2/combat 1/accounting 2
+together. Separate evidence publication/receipt counts do not inflate terminals.
+Collector replacement, direct observation closure and execution finish retire
+frames without late getters or synthetic success, outside publication locks.
+
+**201 selected Java cases pass**, zero failures/errors/skips, including valid
+engine-context subtype dispatch, actual native declarations, native exception
+identity (even secondary observer Error), nested omission, supersession, frame
+release, planning-child restoration, V2 receipts/saturation and full/filtered
+choice equality with shuffles before GAME_STARTED. The
+[receipt](../assessments/F3-E2-T3/producer-validation.json) pins exact tested sources.
+The existing V1-aggregate collector fixture was updated to select its actual V2
+ledger; a legacy aggregate deliberately cannot claim complete V2 scope.
+Review strengthened subtype fixtures to use real original-controller factories
+and valid requests. No current producer defect remains unassigned.
+
+Next **ST4** validates actual seeded full/filtered game exports and old-reader
+refusal against this clean producer. Missing engine close is still censored;
+T4 stages/workers/engine continuation and T5 ordering/damage callbacks are
+explicitly outstanding. No combat model inputs, learner or readiness activated.

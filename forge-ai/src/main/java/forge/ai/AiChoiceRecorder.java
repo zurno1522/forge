@@ -23,6 +23,9 @@ public final class AiChoiceRecorder {
     private static final ThreadLocal<Game> PLANNING = new ThreadLocal<>();
     private AiChoiceRecorder() { }
 
+    /** Shared namespace for independent source-free choice families. */
+    static String nextChoiceId() { return "choice:" + SEQUENCE.incrementAndGet(); }
+
     /** A known metadata limitation, distinct from a failing observation getter or callback. */
     static RuntimeException unsupportedOptions() { return new UnsupportedOptions(); }
 
@@ -258,7 +261,7 @@ public final class AiChoiceRecorder {
             this.ability = ability;
             this.accounting = accounting;
             evaluation = evaluation(chooser, ability);
-            id = "choice:" + SEQUENCE.incrementAndGet();
+            id = nextChoiceId();
             if (evaluation != null && !evaluation.choiceCaptureOpen()) {
                 visible = false;
                 stage = requestedStage == null ? "CANDIDATE_EVALUATION" : requestedStage;

@@ -46,7 +46,7 @@ final class SimulationTraceRun implements AutoCloseable {
     private int gamesTimedOut;
     private int gamesFailed;
     private boolean finished;
-    private final AiObservationAccounting observationAccounting = new AiObservationAccounting();
+    private final AiObservationAccounting observationAccounting = AiObservationAccounting.combatDiagnostics();
     private final AiInputCaptureConfig inputCaptureConfig;
     private long gamesAccounted;
 
@@ -125,8 +125,9 @@ final class SimulationTraceRun implements AutoCloseable {
         record.put("type", "RUN_STARTED");
         record.put("schemaVersion", 1);
         record.put("actionEventSchemaVersion", 1);
-        record.put("choiceEventSchemaVersion", 1);
-        record.put("observationAccountingSchemaVersion", 1);
+        record.put("choiceEventSchemaVersion", 2);
+        record.put("combatChoiceSchemaVersion", 1);
+        record.put("observationAccountingSchemaVersion", 2);
         record.put("runId", runId);
         record.put("pilotMode", pilotMode);
         record.put("engineRevision", System.getProperty("forge.simulation.revision", "UNKNOWN"));
@@ -236,7 +237,7 @@ final class SimulationTraceRun implements AutoCloseable {
             if (gamesAccounted != gamesAttempted) { observationAccounting.incomplete(); }
             observationAccounting.reconcileReceipts();
             observationAccounting.close();
-            record.put("observationAccounting", Map.of("schemaVersion", 1,
+            record.put("observationAccounting", Map.of("schemaVersion", 2,
                     "scope", "ORIGINAL_AI_STANDALONE_CALLBACKS", "cutoff", "GAME_CAPTURE_CLOSED",
                     "gamesAccounted", gamesAccounted, "counts", observationAccounting.snapshot()));
             if (writer != null) { writer.write(record); }

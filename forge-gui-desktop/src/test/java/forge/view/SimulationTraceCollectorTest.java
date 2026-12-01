@@ -250,7 +250,7 @@ public class SimulationTraceCollectorTest {
                     "CONTROLLER_NUMBER_RANGE", Map::of, () -> 7, value -> value), Integer.valueOf(7));
             player.clearController(); // Normal game cleanup emits a reset even without a control change.
             trace.collector.executionFinished("TIMEOUT", null);
-            final var aggregate = new AiObservationAccounting();
+            final var aggregate = AiObservationAccounting.combatDiagnostics();
             for (final var snapshot : trace.collector.accountingSnapshots()) { aggregate.merge(snapshot); }
             final var counts = aggregate.snapshot();
             final var row = (Map<?, ?>) ((Map<?, ?>) counts.get("boundaries")).get("UNCLASSIFIED");

@@ -1,6 +1,6 @@
 # COV-001A: bounded standalone invocation accounting
 
-New simulation runs declare `observationAccountingSchemaVersion:1` in `RUN_STARTED` and include optional, independently versioned `observationAccounting` in `RUN_FINISHED`. Existing event order, schemas, choice IDs, input profiles, callback results/exceptions and capture budgets are unchanged. There is no new event stream, per-invocation ID allocator, database or retained invocation registry.
+The original V1 simulation runs declare `observationAccountingSchemaVersion:1` in `RUN_STARTED` and include optional, independently versioned `observationAccounting` in `RUN_FINISHED`. Existing event order, schemas, choice IDs, input profiles, callback results/exceptions and capture budgets are unchanged. There is no new event stream, per-invocation ID allocator, database or retained invocation registry.
 
 ## Scope and bounded ownership
 
@@ -60,3 +60,28 @@ Three fresh simple, numeric and Doctor Who/Ur-Dragon games completed normally, w
 The review corrected the no-op cleanup scope flag within this item. No other current/prior-item functional defect was reproduced. Parent/nested and inner-selector integration belongs to COV-006/007, with new counting scopes defined explicitly rather than inferred from retained parent rows. OPT-005 owns measured accounting/V4 costs and populated-public-proof workloads. Control/team permission expansion and durable delivery remain separate later designs. Proceed to that performance checkpoint without a user-review gate.
 
 Evidence: [actual run summaries/examples](assessments/COV-001A/actual-examples.json), [game/export checks and source hashes](assessments/COV-001A/validation.json), [legacy comparison](assessments/COV-001A/legacy-compatibility.json), [tests and exact validation scope](assessments/COV-001A/tests.json), [commands](assessments/COV-001A/commands.json), [implementation hashes](assessments/COV-001A/implementation-sources.json).
+
+## Combat diagnostic accounting V2
+
+F3-E2-T3 activates accounting 2 with choice container 2 and combat capability 1.
+The V1 callback counters retain their meanings and gain six fixed combat
+boundaries. Supported declaration entry/received metadata can be prepared
+without an ability or model input. `inputUnavailable` counts a native root
+whose entry or request projection is unavailable; partial prefixes remain
+explicit in the raw projection. Unsupported typed ingress is an omitted
+invocation; uninstrumented engine paths remain unknown.
+
+`counts.choiceEvidence` has exactly `attempts`, `returned`, `collectorReceived`,
+`overflowed` and `scopeComplete`. Evidence publication is counted independently
+from callback starts/terminals, with saturating long counters and actual collector
+receipts; a returned publication does not prove collection. Source and receipt
+ledgers merge only after capture closure. V1 ledgers/streams keep the original
+shape; a V1 aggregate cannot claim complete V2 scope.
+
+Combat capture shares the existing original player's work allowance and admission
+sequence, with 512 optional units per question. Subsequent V1 input availability
+can therefore differ in new games; this adds bounded work and does not claim
+deadline neutrality. Native return and engine-attempt close are separate; frame
+retirement releases live references without manufacturing successful close.
+The [combat implementation contract](learning/Combat-Wire-Implementation-Contract.md)
+defines the exact diagnostic boundary; no model projection/readiness is added.

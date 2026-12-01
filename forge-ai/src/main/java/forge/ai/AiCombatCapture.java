@@ -25,7 +25,7 @@ final class AiCombatCapture {
     private volatile AiInputContext.State state;
     private final Map<String, Object> admission;
     private int remaining = MAX_WORK;
-    private boolean nativeFinished;
+    private volatile boolean nativeFinished;
     private volatile boolean retired;
     private String stopReason;
 

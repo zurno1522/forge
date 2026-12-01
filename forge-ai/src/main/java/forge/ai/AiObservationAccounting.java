@@ -18,6 +18,12 @@ public final class AiObservationAccounting {
             "DESTROY_LAND_POOL", "DESTROY_POLYMORPH_POOL", "DAMAGE_OPPONENT_POOL", "DAMAGE_KILLABLES",
             "DAMAGE_MANDATORY_OPPONENT_POOL", "DAMAGE_MANDATORY_FALLBACK_POOL", "DAMAGE_KILLABLE_PLANESWALKERS",
             "DAMAGE_PLANESWALKER_POOL", "DRAW_PLAYER_POOL", "DAMAGE_PLAYER_POOL", "ATTACH_CARD_POOL", "ATTACH_PLAYER_POOL", "MASKED_TARGET_POOL");
+    private static final Set<String> COMBAT_BOUNDARIES = Set.of("COMBAT_ATTACK_DECLARATION", "COMBAT_BLOCK_DECLARATION",
+            "COMBAT_BLOCKER_ORDER", "COMBAT_ATTACKER_ORDER", "COMBAT_BLOCKER_INSERTION", "COMBAT_DAMAGE_ALLOCATION");
+    private final boolean combatDiagnostics;
+    private long evidenceAttempts, evidenceReturned, collectorEvidence;
+    private boolean evidenceOverflowed;
+    private boolean evidenceScopeComplete = true;
     private final Map<String, long[]> cells = new LinkedHashMap<>();
     private boolean closed;
     private boolean overflowed;
@@ -25,9 +31,17 @@ public final class AiObservationAccounting {
     private long collectorStarts;
     private long collectorTerminals;
 
-    public AiObservationAccounting() {
+    public AiObservationAccounting() { this(false); }
+
+    public static AiObservationAccounting combatDiagnostics() { return new AiObservationAccounting(true); }
+
+    private AiObservationAccounting(final boolean combatDiagnostics) {
+        this.combatDiagnostics = combatDiagnostics;
         cells.put("UNCLASSIFIED", new long[FIELDS.size()]);
         for (final String name : new java.util.TreeSet<>(BOUNDARIES)) { cells.put(name, new long[FIELDS.size()]); }
+        if (combatDiagnostics) {
+            for (final String name : new java.util.TreeSet<>(COMBAT_BOUNDARIES)) { cells.put(name, new long[FIELDS.size()]); }
+        }
     }
 
     private void increment(final long[] cell, final int index) {
@@ -39,17 +53,28 @@ public final class AiObservationAccounting {
         final Scope scope = new Scope(); increment(scope.cell, 0); return scope;
     }
 
-    public synchronized void incomplete() { if (!closed) { scopeComplete = false; } }
+    public synchronized void incomplete() { if (!closed) { scopeComplete = false; evidenceScopeComplete = false; } }
     public synchronized void close() { closed = true; }
     public synchronized void reconcileReceipts() {
         long starts = 0, terminals = 0;
         for (final long[] row : cells.values()) { starts = sum(starts, row[7]); terminals = sum(terminals, row[9]); }
         if (collectorStarts > starts || collectorTerminals > terminals) { scopeComplete = false; }
+        if (combatDiagnostics && collectorEvidence > evidenceAttempts) { evidenceScopeComplete = false; }
     }
     public synchronized void collectorWrite(final boolean started) {
         if (closed) { return; }
         if (started) { collectorStarts = sum(collectorStarts, 1); }
         else { collectorTerminals = sum(collectorTerminals, 1); }
+    }
+
+    synchronized void evidenceAttempt() { if (!closed && combatDiagnostics) { evidenceAttempts = evidenceSum(evidenceAttempts, 1); } }
+    synchronized void evidenceReturned() { if (!closed && combatDiagnostics) { evidenceReturned = evidenceSum(evidenceReturned, 1); } }
+    public synchronized void collectorWriteEvidence() { if (!closed && combatDiagnostics) { collectorEvidence = evidenceSum(collectorEvidence, 1); } }
+    synchronized void evidenceIncomplete() { if (!closed) { evidenceScopeComplete = false; } }
+
+    private long evidenceSum(final long left, final long right) {
+        if (Long.MAX_VALUE - left < right) { evidenceOverflowed = true; return Long.MAX_VALUE; }
+        return left + right;
     }
 
     private long sum(final long left, final long right) {
@@ -64,6 +89,15 @@ public final class AiObservationAccounting {
         overflowed |= Boolean.TRUE.equals(snapshot.get("overflowed"));
         collectorStarts = sum(collectorStarts, ((Number) snapshot.get("collectorStarts")).longValue());
         collectorTerminals = sum(collectorTerminals, ((Number) snapshot.get("collectorTerminals")).longValue());
+        if (combatDiagnostics) {
+            if (snapshot.get("choiceEvidence") instanceof Map<?, ?> evidence) {
+                evidenceAttempts = evidenceSum(evidenceAttempts, ((Number) evidence.get("attempts")).longValue());
+                evidenceReturned = evidenceSum(evidenceReturned, ((Number) evidence.get("returned")).longValue());
+                collectorEvidence = evidenceSum(collectorEvidence, ((Number) evidence.get("collectorReceived")).longValue());
+                evidenceScopeComplete &= Boolean.TRUE.equals(evidence.get("scopeComplete")) && Boolean.TRUE.equals(snapshot.get("closed"));
+                evidenceOverflowed |= Boolean.TRUE.equals(evidence.get("overflowed"));
+            } else { evidenceScopeComplete = false; }
+        } else if (snapshot.containsKey("choiceEvidence")) { scopeComplete = false; }
         for (final var entry : ((Map<?, ?>) snapshot.get("boundaries")).entrySet()) {
             final long[] cell = cells.get(entry.getKey());
             if (cell == null) { scopeComplete = false; continue; }
@@ -80,8 +114,13 @@ public final class AiObservationAccounting {
             for (int i = 0; i < FIELDS.size(); i++) { row.put(FIELDS.get(i), entry.getValue()[i]); }
             values.put(entry.getKey(), row);
         }
-        return AiDecisionEvent.freezeMap(Map.of("closed", closed, "overflowed", overflowed, "scopeComplete", scopeComplete,
-                "boundaries", values, "collectorStarts", collectorStarts, "collectorTerminals", collectorTerminals));
+        final Map<String, Object> result = Map.of("closed", closed, "overflowed", overflowed, "scopeComplete", scopeComplete,
+                "boundaries", values, "collectorStarts", collectorStarts, "collectorTerminals", collectorTerminals);
+        if (!combatDiagnostics) { return AiDecisionEvent.freezeMap(result); }
+        final Map<String, Object> extended = new LinkedHashMap<>(result);
+        extended.put("choiceEvidence", Map.of("attempts", evidenceAttempts, "returned", evidenceReturned,
+                "collectorReceived", collectorEvidence, "overflowed", evidenceOverflowed, "scopeComplete", evidenceScopeComplete));
+        return AiDecisionEvent.freezeMap(extended);
     }
 
     final class Scope {

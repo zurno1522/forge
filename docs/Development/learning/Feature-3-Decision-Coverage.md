@@ -391,3 +391,9 @@ F3-E2-T3-ST2/ST6 are **Complete (scoped)**: shared bounded declaration capture
 and charged native assignment traversal pass 113 selected Java cases, including
 actual concurrent retirement. [Receipt](../assessments/F3-E2-T3/capture-validation.json).
 Pending-frame/controller/source integration and activation are ST3.
+
+F3-E2-T3-ST3 is **Complete (scoped)**: native declaration recording, original-
+controller lifetime and paired choice/accounting capability activation pass
+[201 Java cases](../assessments/F3-E2-T3/producer-validation.json). ST4 actual
+exports remain next. Engine stage/continuation and order/damage recording remain
+T4/T5, so F3-E2-T3's overall validation gate is still In progress.
