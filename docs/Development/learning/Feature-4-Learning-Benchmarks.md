@@ -158,6 +158,18 @@ old recorded counts. Validate actual policy behavior and unchanged unaffected
 procedures; preserve original/corrected baseline identity. No runtime correction
 or independent reproduction is claimed by the inventory that created this item.
 
+**F4-E1-T5 — Audit native evaluation-worker lifecycle before affected baselines**
+— **Planned, source concern**. The [ST6 inventory repair](Reactive-Boundary-Inventory.md#st6-inventory-repair-threaded-heuristic-evaluation-and-inner-failures)
+records partial worker expiry, timed get interruption/error/timeout, cancel/join
+and potentially unsupported stop. Recheck upstream/current PRs; reproduce actual
+native return, interruption, mutation/termination behavior with controllable
+worker/unit fixtures before classifying defects or choosing a correction.
+Observation close is not an engine mutation fence. Acceptance: source-pinned
+caller/JDK matrix, actual reproduction or explicit nondefect disposition,
+baseline applicability and a separately selected regression-backed patch if
+needed. Do not add waits/change policy/deadlines inside an unrelated recorder
+patch. This audit precedes affected benchmark claims, not reactive design.
+
 ### F4-E2: Held-out corpus and seat design
 
 Status: **Planned**.

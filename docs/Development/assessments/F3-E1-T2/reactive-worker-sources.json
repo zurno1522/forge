@@ -1,0 +1,24 @@
+{
+  "task": "F3-E1-T2-ST6",
+  "sourceRevision": "a47a0109f7b3ff23339fd1155a5d13fa72a80bd7",
+  "scope": "Prior source inventory repair only: reactive heuristic worker, inner failure/partial returns and cancellation/join/stop/late close",
+  "files": [
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiController.java",
+      "sha256": "761971470cdf8c5789fb6af88871859ddbbca84157a6adf1a3d3f8d9b9b899a1"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiDecisionRecorder.java",
+      "sha256": "03ed38d283ccfe29489b0af774f351e31c9a51771fc82ac1fe142fbabaebdaf4"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiChoiceRecorder.java",
+      "sha256": "9fa991778f8923fe393a713a498dfe33c3c61c60b74208a14787ce67ad0ce46a"
+    }
+  ],
+  "remainingOwners": [
+    "F3-E3-T1-ST2",
+    "F3-E3-T1-ST3",
+    "F4-E1-T5"
+  ]
+}

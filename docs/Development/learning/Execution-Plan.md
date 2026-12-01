@@ -34,7 +34,7 @@ reprioritization after each item. **F4-E1-T2 is Complete (scoped)**, the newly
 identified existing OptionalDraw heuristic audit, before freezing that baseline:
 reproduce native unlimited-hand/overflow behavior, check current upstream/PRs,
 and make any confirmed, unsuperseded correction with actual selector tests in
-its own commit. This is baseline correctness, not a benchmark campaign. F3-E1-T2-ST1–ST5 source
+its own commit. This is baseline correctness, not a benchmark campaign. F3-E1-T2-ST1–ST6 source
 inventory and **F3-E2-T1-ST1–ST4** combat design are Complete (scoped).
 The [combat wire/implementation contract](Combat-Wire-Implementation-Contract.md)
 defines diagnostic V2, fixed limits and Planned runtime T2–T6; no recording
@@ -675,3 +675,16 @@ runtime tests/games claimed or remaining ST1 design defect established. ST2
 candidate/planning/cause evidence remains next; ST3 owns exact parent/action/
 child/work/consumer contract and implementation tasks. Existing legacy capture
 is not widened or relabeled by this design.
+
+
+## F3-E1-T2-ST6 prior-inventory repair before reactive candidate design
+
+Added/prioritized ST6 and completed the [worker inventory repair](Reactive-Boundary-Inventory.md#st6-inventory-repair-threaded-heuristic-evaluation-and-inner-failures):
+real FutureTask worker, partial caught expiry, timed-get failure returning empty,
+cancel/join/stop limits and existing legacy evaluationDecision ownership. An
+outer normal return does not prove no inner evaluation failure or worker exit.
+No native code changed or runtime defect claimed. Source/hash/link/ID/whitespace
+checks pass; no runtime test/game claimed. ST2 candidate/primitive buffer and ST3
+parent/child/close fences own observation work. New F4-E1-T5 owns separate native
+lifecycle reproduction/upstream audit before affected baselines. ST2 resumes;
+this concern does not authorize rewriting native interruption or deadlines.

@@ -69,7 +69,7 @@ current startup/timeout invariants relevant to pregame decisions.
 ## F3-E1 — Family and boundary inventory
 
 Status: **Complete (scoped), source inventory**. F3-E1-T1 baseline and
-F3-E1-T2-ST1–ST5 branch/shared manifests are delivered. No runtime coverage claim.
+F3-E1-T2-ST1–ST6 branch/shared manifests are delivered. No runtime coverage claim.
 
 **Contribution:** establish which operations are actual gameplay decisions before
 adding records. This prevents a whole operation, repair or speculative probe
@@ -109,6 +109,9 @@ Necessary subtasks of **F3-E1-T2**:
 - **F3-E1-T2-ST5 — Complete (scoped), review repair:** parallel forced-attack
   worker expiry/zero result, ignored invokeAll futures, interrupt and Combat
   close fence, with observer isolation assigned to F3-E2-T1-ST2.
+- **F3-E1-T2-ST6 — Complete (scoped), review repair:** [reactive evaluation worker](Reactive-Boundary-Inventory.md#st6-inventory-repair-threaded-heuristic-evaluation-and-inner-failures),
+  inner partial expiry versus outer status, timed get failure/empty return,
+  cancellation/join/unsupported stop and late observation ownership.
 - **F3-E1-T2-ST4 — Complete (scoped):** [shared coverage requirements](Coverage-Shared-Boundary-Requirements.md),
   covering actor/source-free identity, copy/prediction, clocks/deadlines/closure,
   repeated calls, budgets/accounting, consumer migration and owned unresolved contracts.
@@ -302,7 +305,7 @@ silently included in this observation inventory.
 
 ## Execution boundary and next review
 
-F3-E1-T2-ST1–ST5 are Complete (scoped), source/design inventory only.
+F3-E1-T2-ST1–ST6 are Complete (scoped), source/design inventory only.
 [Shared requirements and exit review](Coverage-Shared-Boundary-Requirements.md)
 assign the remaining contracts. F3-E2-T1-ST1–ST4 combat design is Complete (scoped). The
 [wire/implementation exit review](Combat-Wire-Implementation-Contract.md#exit-review-and-priorities)

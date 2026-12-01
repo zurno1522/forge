@@ -40,6 +40,7 @@ parent record, even when standalone children or search facts exist.
 | Config/fallback | Missing reactive config falls back to heuristic counter or first approved play. END_STEP adjusts its search budget. | Unavailable/disabled search versus an actual comparison with pass; preserve resource/fallback reason without claiming equal-budget strength. |
 | Reactive candidates | Heuristic approvals plus bounded discovered extras; alternative-cost counters are expanded, targeted and affordability-checked; guarded Never logic has specific exceptions. | Diagnostic candidate provenance, legal checks versus heuristic rejections, alternate costs and working target mutation. No silent legality mask. |
 | Combat extras filtering | Stack-empty RESPOND keeps interaction/tricks/eligible entries; BLOCKED filters to useful combat tricks and can remove approved plays. | Window-specific heuristic coverage, not all legal instants or actions. |
+| Threaded heuristic evaluation | chooseSpellAbilitiesToPlayFromList creates a daemon FutureTask with the existing nested deadline, evaluationDecision worker ThreadLocal for the legacy recorder, original/alternative-cost expansion, target/cost mutation and partial approvals. Worker expiry returns that partial list; timed get interruption/error/timeout cancels, joins up to two seconds and may try unsupported Thread.stop before returning empty. | Inner evaluation outcome is separate from outer selector status; cancellation/join is not proof of worker termination or complete candidates. Late observations need an explicit bounded close fence before reactive parent publication. See ST6 below. |
 | No shown candidates | After filtering, empty shown/extras returns null without rollout work. | No-approved/discovered-candidate pass, not a recorded search win for holding or proof no legal plays. |
 | Refinement/hold | Combo guards can remove plans. No config/budget may keep the first approved play or null. Actual rollout result can hold and return null; chosen extras require target application/guard checks; approved choices can be retargeted/rechecked and fall back. | Hold selected by search, heuristic fallback, target repair/revalidation and eventual choice are distinct stages. |
 | Reactive runtime error | Deadline propagates to the outer null/timeout behavior. Other reactive search errors keep first shown heuristic/null; counter extras may have target cleanup on normal completion. | Failure fallback is not a voluntary optimal pass. Preserve original exception/cleanup semantics; observation cannot rerun the selector to recover a reason. |
@@ -88,3 +89,51 @@ hierarchy parents and whitespace; no new runtime test or game is claimed.
 Future tests must run actual outer policy/engine modules through early pass,
 searched hold, response, no-candidate/config/error/timeout fallback, copied work,
 list execution and repeated priority, verifying callback-once and preserved order.
+
+
+## ST6 inventory repair: threaded heuristic evaluation and inner failures
+
+Source baseline `a47a0109f7b`; [receipt](../assessments/F3-E1-T2/reactive-worker-sources.json).
+ST2 design review found the earlier branch manifest did not explicitly inventory
+the evaluation worker. Added F3-E1-T2-ST6 and repaired this prior item before
+continuing F3-E3-T1-ST2. No native code was changed or new defect established.
+
+chooseSpellAbilitiesToPlayFromList sorts the supplied list, reads fixed combo
+plan facts, begins the existing nested deadline and starts a daemon FutureTask.
+Legacy decisionRecorder is copied to a local and installed in the worker's
+**existing** evaluationDecision ThreadLocal. Original/alternate-cost expansion,
+heuristic filtering and canPlayAndPayFor mutate activating player, last-state,
+targets/X and approved/extras collections. clearLastState, worker ThreadLocal
+removal and disarm run in their actual finally paths.
+
+The worker catches Expired, marks legacy EVALUATION_TIMEOUT when there is a
+recorder and returns approvals accumulated so far. Outer timed Future.get can
+receive that list normally, or catch InterruptedException, ExecutionException or
+TimeoutException, mark legacy evaluation error/timeout, print native diagnostics,
+cancel(true), join up to 2000 ms, try stop if still alive, and return an empty
+list. stop is unsupported on newer JDKs/Android; no observation may assume that
+code terminates the worker. A get failure returns empty regardless of any
+partial worker list; recording cannot substitute those approvals into policy.
+The outer priority operation may then return null with no outer Expired catch.
+
+New reactive diagnostics must distinguish worker-caught expiry, timed get timeout,
+interruption and execution error, partial returned approvals, cancel requested,
+join interruption, alive-at-existing-check and stop attempted/unsupported. These
+are native observations, not another wait or inferred thread death. Preserve
+native logs, catch/finally, deadlines, returns, side effects and interruption
+behavior; a recording patch is not a rewrite of this engine lifecycle.
+
+F3-E3-T1-ST2 owns bounded detached worker evidence/candidate staging and explicit
+late-close rejection. ST3 owns parent/child/publication fences and accounting.
+Do not capture a new root/Game frame or publish records from the worker merely
+by widening legacy evaluationDecision. Reuse of main-phase infrastructure must
+retain its tested semantics and acknowledge real worker ownership. F4-E1-T5 owns
+a separate baseline/lifecycle audit before affected experiments; this inventory
+is not proof of an upstream fix or authorization for a policy/lifecycle patch.
+
+Validation: inspected worker/scheduler/catch/finally and legacy recorder status
+source, pinned hashes, links/IDs and whitespace. No new test or game is required
+for this source-only correction. Future behavioral tests must drive the actual
+worker outcome paths and hold a worker past close without mutating policy to
+manufacture an observation result; a successful Future cancellation is not a
+sufficient termination assertion.
