@@ -38,8 +38,8 @@ Select these RUN_STARTED declarations together:
 | Field | Selected value / meaning |
 | --- | --- |
 | choiceEventSchemaVersion | 2: container accepts unchanged V1 standalone choices and the exact V2 combat records below. |
-| combatChoiceSchemaVersion | 1: COMBAT_DIAGNOSTICS_V1 family, bounds and evidence semantics. Required for any V2 combat record. |
-| observationAccountingSchemaVersion | 2: original callback ledger with the six new boundaries, plus separately counted combat evidence receipts. |
+| combatChoiceSchemaVersion | 1: COMBAT_DIAGNOSTICS_V1 family, bounds and evidence semantics; other V2 families require their own explicit capability. Required for any V2 combat record. |
+| observationAccountingSchemaVersion | 2: original callback ledger with the six new boundaries, plus separately counted source-free choice evidence receipts. |
 
 RUN_STARTED's existing schemaVersion and actionEventSchemaVersion remain 1.
 Do not upgrade nested V1 candidate target records. Old readers refuse the known
@@ -332,14 +332,19 @@ a path that never ran worker code is not an observed zero-task success.
 
 ## Collector, accounting and export migration
 
+[ST5's shared receipt repair](#st5-review-repair-shared-source-free-evidence-receipts)
+replaces the earlier proposed combatEvidence name before implementation.
+
 Separate native callback accounting from evidence. Accounting V2 keeps the V1
-callback counts envelope/counter meanings and adds exactly combatEvidence to
+callback counts envelope/counter meanings and adds exactly choiceEvidence to
 counts, with {attempts,returned,collectorReceived,overflowed,scopeComplete}.
-These counters cover EVIDENCE publications only (both native and engine paths),
-not choices, parent actions or uniquely legal decisions. Native STARTED and
-COMPLETED/ERROR use the existing start/terminal receipt counters; EVIDENCE never
-enters collectorTerminals. Add exactly the six declared combat boundaries to the
-V2 boundary catalog; retain V1 catalogs and exact old validation paths.
+These counters cover declared source-free V2 EVIDENCE publications only (both
+native and engine paths), across the combat and mulligan families when enabled.
+They are not choices, parent actions or uniquely legal decisions. Native STARTED
+and COMPLETED/ERROR use the existing start/terminal receipt counters; EVIDENCE never
+enters collectorTerminals. Add the six declared combat boundaries and the two
+mulligan boundaries under their respective enabled capabilities to the V2
+boundary catalog; retain V1 catalogs and exact old validation paths.
 
 The source marks attempts before emission/preparation and returned after its
 observational publication call returns. Observer return is not collector receipt.
@@ -432,3 +437,23 @@ F3-E3-T1 reactive and F3-E4-T1 mulligan designs follow at the design level.
 F4-E1-T3/T4 baseline audits precede affected experiments; F4-E1-T1 charter remains
 separate. No new implementation, learner, training run or benchmark campaign is
 selected by this design completion.
+
+
+## ST5 review repair: shared source-free evidence receipts
+
+**F3-E2-T1-ST5 — Complete (scoped), design repair.** During mulligan ST3, the
+proposed combatEvidence ledger field was found to imply one family while the
+same choice protocol must count mulligan continuation evidence. Select the
+single fixed choiceEvidence field now, before V2 implementation. It keeps the
+same attempts/returned/collectorReceived/overflowed/scopeComplete shape and
+counts only EVIDENCE publications for declared supported source-free families.
+Forced/final-hand procedure facts are not EVIDENCE or policy callback receipts.
+No arbitrary family keys, new ledger version per family, or runtime V1 change.
+
+V2 validates its finite boundary catalog against enabled family capabilities;
+combat's six and mulligan's two retain separate callback rows. Existing V1
+catalog/shape/artifact bytes remain exact. Source receipt is
+[wire-repair sources](../assessments/F3-E2-T1/evidence-repair-sources.json).
+No new runtime test/game is claimed for this naming/scope repair. Actual paired
+producer/collector/reader reconciliation belongs to F3-E2-T3 and F3-E4's runtime
+consumer task before activation; missing source-wide family counts stay unknown.

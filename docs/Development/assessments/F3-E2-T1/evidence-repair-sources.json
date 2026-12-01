@@ -1,0 +1,27 @@
+{
+  "task": "F3-E2-T1-ST5",
+  "sourceRevision": "6fcb4e79a3cf7c1475f9bbb55c0cef3db1facd96",
+  "scope": "Design repair only: shared fixed source-free V2 evidence receipts; existing runtime V1 untouched; native mulligan count timing crosscheck",
+  "files": [
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/AbstractMulligan.java",
+      "sha256": "47c0c86d452936ba0a64677fda29d98a5886d6afe774395304c03e61bd238eef"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/LondonMulligan.java",
+      "sha256": "04e740c94823807958459c799a560ec00ad11664d4524548c251d348b1530316"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiObservationAccounting.java",
+      "sha256": "9f3f420871a98cbae97ed3fe32a73519d36c486e2359b08c8a22f4bfd99f2a9e"
+    },
+    {
+      "path": "tools/decision-records/observation_accounting.py",
+      "sha256": "ac1beeef44c19d56b65cd0ed4fa1d2944c2a704f9eb3098cda7231a9f8121e0b"
+    },
+    {
+      "path": "forge-gui-desktop/src/main/java/forge/view/SimulationTraceCollector.java",
+      "sha256": "46338427262cc9d0f3bfe0cbdc5d2ccc66e5d640f162c2ae752c80537ff87538"
+    }
+  ]
+}

@@ -40,10 +40,11 @@ keep merely to fill a field. A force/no-ask diagnostic fact has no keep choice I
 no selector result, and unavailable/not-applicable prompt count, never zero by
 assumption. It is a rule fact, not an AI strategy sample.
 
-`timesMulliganed` is the native completed-redraw counter at entry, not a global
-service-loop number or the number of questions asked. It increments in the
+`timesMulliganed` is the native mulligan counter at entry, not a count of
+completed redraws, a global service-loop number or the number of questions asked. It increments in the
 existing mulligan method before mulliganDraw. Empty-hand early return can leave
-it unchanged; no observer increments it. `firstMulliganFree` is the actual rule
+it unchanged; no observer increments it. During London bottoming it already
+includes the in-progress redraw; never label that count completed mulligans. `firstMulliganFree` is the actual rule
 instance's flag, not a recomputation from the number of still-present players.
 All count values retain native signed-int semantics; diagnostics never clamp or
 normalize the callback's argument.

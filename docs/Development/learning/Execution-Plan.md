@@ -35,7 +35,7 @@ identified existing OptionalDraw heuristic audit, before freezing that baseline:
 reproduce native unlimited-hand/overflow behavior, check current upstream/PRs,
 and make any confirmed, unsuperseded correction with actual selector tests in
 its own commit. This is baseline correctness, not a benchmark campaign. F3-E1-T2-ST1–ST7 source
-inventory and **F3-E2-T1-ST1–ST4** combat design are Complete (scoped).
+inventory and **F3-E2-T1-ST1–ST5** combat design are Complete (scoped).
 The [combat wire/implementation contract](Combat-Wire-Implementation-Contract.md)
 defines diagnostic V2, fixed limits and Planned runtime T2–T6; no recording
 implementation is selected. **F3-E3-T1-ST1–ST3** reactive design is now Complete
@@ -812,3 +812,18 @@ closure and post-outcome censoring source/links/hashes/hierarchy/whitespace chec
 no implementation/tests/games claimed. ST3 exact wire/input/result/consumer and
 implementation planning remains next; no prior/current lifetime defect remains
 unassigned in this scoped proposal.
+
+
+## Prior design repairs before F3-E4-T1-ST3 wire consolidation
+
+Corrected ST1's completed-redraw wording: native timesMulliganed increments
+before mulliganDraw, so bottom entry can include an unfinished redraw. Raw
+counter/argument remain unchanged; no runtime policy fix is claimed.
+
+Added/prioritized **F3-E2-T1-ST5**, [shared evidence-receipt design repair](Combat-Wire-Implementation-Contract.md#st5-review-repair-shared-source-free-evidence-receipts).
+Use one proposed fixed choiceEvidence ledger field for declared source-free
+V2 EVIDENCE rather than combat-only naming; finite enabled boundary catalogs
+separate combat and mulligan callbacks. Forced/final procedure facts remain
+outside callback/evidence receipts. Existing runtime V1 is unchanged. Link/ID/
+source/hash/whitespace checks pass; no tests/games needed for these design fixes.
+Mulligan ST3 resumes; future paired implementation owns real reconciliation tests.

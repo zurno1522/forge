@@ -175,6 +175,10 @@ F3-E2-T1's concrete design subtasks, discovered/assigned by the ST1 inventory:
   evidence receipts, shared allowances, bounded primitive workers and planned
   implementation tasks. No combat model projection is implied by V31.
 
+- **F3-E2-T1-ST5 — Complete (scoped), design repair:** [shared evidence receipts](Combat-Wire-Implementation-Contract.md#st5-review-repair-shared-source-free-evidence-receipts),
+  choiceEvidence counts all declared V2 evidence while callback/forced facts
+  remain separate; unchanged V1 and finite capability-specific boundary catalogs.
+
 These subtasks settle the initial COMBAT_DIAGNOSTICS_V1 proposal. The first
 implementation freezes diagnostic request/result/stages; safe combat model inputs,
 action semantics and eligibility stay under F2-E1-T4. F3-E2 is still Planned:
@@ -332,7 +336,7 @@ silently included in this observation inventory.
 
 F3-E1-T2-ST1–ST7 are Complete (scoped), source/design inventory only.
 [Shared requirements and exit review](Coverage-Shared-Boundary-Requirements.md)
-assign the remaining contracts. F3-E2-T1-ST1–ST4 combat design is Complete (scoped). The
+assign the remaining contracts. F3-E2-T1-ST1–ST5 combat design is Complete (scoped). The
 [wire/implementation exit review](Combat-Wire-Implementation-Contract.md#exit-review-and-priorities)
 assigns runtime T2–T6 as Planned and safe combat learning inputs to F2-E1-T4.
 Reactive and mulligan contracts have concrete Planned subtasks; no F3 runtime
