@@ -381,6 +381,68 @@ public class Combat {
         return false;
     }
 
+    /**
+     * Synchronous diagnostic traversal without making an assignment copy. Every iterator/read
+     * requires the caller's work permission; false means an unobserved remainder, never empty.
+     * The visitor must not mutate combat. No callback or collection view is retained.
+     */
+    public final boolean visitAttackAssignments(final java.util.function.BooleanSupplier work,
+            final java.util.function.BiPredicate<Card, GameEntity> visitor) {
+        if (!work.getAsBoolean()) { return false; }
+        final var entries = attackedByBands.get().entries();
+        if (!work.getAsBoolean()) { return false; }
+        final var bands = entries.iterator();
+        while (true) {
+            if (!work.getAsBoolean()) { return false; }
+            if (!bands.hasNext()) { return true; }
+            if (!work.getAsBoolean()) { return false; }
+            final var entry = bands.next();
+            if (!work.getAsBoolean()) { return false; }
+            final GameEntity defender = entry.getKey();
+            if (!work.getAsBoolean()) { return false; }
+            final AttackingBand band = entry.getValue();
+            if (!work.getAsBoolean()) { return false; }
+            final var attackers = band.getAttackers();
+            if (!work.getAsBoolean()) { return false; }
+            final var cards = attackers.iterator();
+            while (true) {
+                if (!work.getAsBoolean()) { return false; }
+                if (!cards.hasNext()) { break; }
+                if (!work.getAsBoolean()) { return false; }
+                if (!visitor.test(cards.next(), defender)) { return false; }
+            }
+        }
+    }
+
+    /** Same bounded native-order traversal for each actual blocker/attacker relation. */
+    public final boolean visitBlockAssignments(final java.util.function.BooleanSupplier work,
+            final java.util.function.BiPredicate<Card, Card> visitor) {
+        if (!work.getAsBoolean()) { return false; }
+        final var entries = blockedBands.get().entries();
+        if (!work.getAsBoolean()) { return false; }
+        final var bands = entries.iterator();
+        while (true) {
+            if (!work.getAsBoolean()) { return false; }
+            if (!bands.hasNext()) { return true; }
+            if (!work.getAsBoolean()) { return false; }
+            final var entry = bands.next();
+            if (!work.getAsBoolean()) { return false; }
+            final Card blocker = entry.getValue();
+            if (!work.getAsBoolean()) { return false; }
+            final AttackingBand band = entry.getKey();
+            if (!work.getAsBoolean()) { return false; }
+            final var attackers = band.getAttackers();
+            if (!work.getAsBoolean()) { return false; }
+            final var cards = attackers.iterator();
+            while (true) {
+                if (!work.getAsBoolean()) { return false; }
+                if (!cards.hasNext()) { break; }
+                if (!work.getAsBoolean()) { return false; }
+                if (!visitor.test(blocker, cards.next())) { return false; }
+            }
+        }
+    }
+
     public final CardCollection getAttackers() {
         CardCollection result = new CardCollection();
         for (AttackingBand ab : attackedByBands.get().values()) {

@@ -1,0 +1,31 @@
+{
+  "task": "F3-E2-T3-ST2",
+  "dependencyRepair": "F3-E2-T3-ST6",
+  "sourceBase": "ad34144c3479609810bd4e01960f28f939f60eb3",
+  "selectedJavaCases": 113,
+  "newCaptureCases": 21,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "files": {
+    "forge-ai/src/main/java/forge/ai/AiCombatCapture.java": "94ef67e9a3b1463aacdf02745295ab6382cacf68c7e38a2a11eeccccd627d9d8",
+    "forge-ai/src/main/java/forge/ai/AiInputContext.java": "15c42b60616f395f7242b0e8af6f2bbbee9c4219da3e35470f8d2a97ac1ab464",
+    "forge-game/src/main/java/forge/game/combat/Combat.java": "7ea88434662c238720282e6589a169aa72ac71440bc4de1f5ca8236a7bf0b7fc",
+    "forge-gui-desktop/src/test/java/forge/ai/AiCombatCaptureTest.java": "85bda2f19ba8605af41f6d1edcb6b0a38b634ba026d817feb501556d216822ef"
+  },
+  "log": {
+    "path": "/workspace/work/combat-ingress/bounded-final.log",
+    "sha256": "9508aba53add780039526a286d53ad699f2b83eb46a440153dfc72fb490ac7f1"
+  },
+  "review": [
+    "Replaced copy/scan assignment getters with charged, synchronous nonretaining native visitors.",
+    "Charged outer and nested projection admission independently.",
+    "Rejected unsupported variants and live LKI references conservatively.",
+    "Volatile retirement and stable owner snapshots discard in-flight getter results and release live fields; actual concurrent retirement test."
+  ],
+  "limits": [
+    "No producer/header activation or native policy wrapper yet; pending-frame controller ownership/nesting/retirement integration belongs to ST3.",
+    "A per-question 512-unit limit can stop before the 128-item maximum.",
+    "References are same-game non-LKI diagnostic native identities, not an asynchronous freshness or legality certificate."
+  ]
+}

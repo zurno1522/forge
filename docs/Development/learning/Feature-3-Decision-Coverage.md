@@ -209,7 +209,9 @@ F3-E2-T3 subtasks: **F3-E2-T3-ST1** strict consumer/receipt/export first;
 **F3-E2-T3-ST2** shared permit/original-owner frame; **F3-E2-T3-ST3** native
 producer/collector/ledger/header activation; **F3-E2-T3-ST4** actual examples/
 compatibility/gap review; **F3-E2-T3-ST5** prior clarification adds explicit
-COUNTER_OVERFLOW projection missingness before the consumer. Each is reviewed
+COUNTER_OVERFLOW projection missingness before the consumer;
+**F3-E2-T3-ST6** supplies charged native assignment traversal (Complete, scoped,
+with ST2). Each is reviewed
 and committed independently; no new producer is shipped to the old reader.
 
 ## F3-E3 — Reactive-priority decisions and deliberate passes
@@ -384,3 +386,8 @@ F3-E2-T3-ST1 and ST5 are **Complete (scoped)**: the strict diagnostic consumer
 and counter-overflow clarification pass 515 Python cases and 33-stream/230-file
 legacy byte comparison. See the [consumer receipt](../assessments/F3-E2-T3/consumer-validation.json).
 Production activation remains ST3 after bounded ST2 source/frame acceptance.
+
+F3-E2-T3-ST2/ST6 are **Complete (scoped)**: shared bounded declaration capture
+and charged native assignment traversal pass 113 selected Java cases, including
+actual concurrent retirement. [Receipt](../assessments/F3-E2-T3/capture-validation.json).
+Pending-frame/controller/source integration and activation are ST3.

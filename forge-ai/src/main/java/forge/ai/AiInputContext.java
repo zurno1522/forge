@@ -60,7 +60,7 @@ final class AiInputContext {
         long remainingWork() { return remaining.get(); }
         Map<String, Object> nextAdmission() { return admission.next(); }
 
-        private boolean acquireWork() {
+        boolean acquireWork() {
             long available = remaining.get();
             while (available > 0) {
                 if (remaining.compareAndSet(available, available - 1)) { return true; }

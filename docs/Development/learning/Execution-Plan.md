@@ -974,10 +974,10 @@ remain separate items; no planning gap is used as a premature blocker.
   receipt validation, spooled mixed-row export/report/manifest and real-module
   malformed/lifecycle/transaction/legacy compatibility tests. Production remains
   V1 until later producer activation; consumer lands first.
-- **F3-E2-T3-ST2 — Selected next:** bounded shared-work permit and original-controller
+- **F3-E2-T3-ST2 — Complete (scoped):** bounded shared-work permit and original-controller
   source-free frame/lifecycle, with actual unit budget/sampling/closure/dispatch
   behavior and no retained published engine references.
-- **F3-E2-T3-ST3 — Planned:** exact-native declaration observation, accounting V2,
+- **F3-E2-T3-ST3 — Selected next:** exact-native declaration observation, accounting V2,
   collector receipt/close and header activation after both sides pass.
 - **F3-E2-T3-ST4 — Planned:** real full/filtered examples, old-reader refusal,
   legacy artifact comparison, final scope/gap review before T4 native evidence.
@@ -1012,3 +1012,49 @@ separate evidence delivery, mixed versions, prefixes and worker uncertainty.
 No current consumer defect remains unassigned. Runtime examples and paired
 activation remain ST3/ST4, engine checkpoints T4 and actual order/damage callers
 T5. Next is ST2; no model contract/readiness or campaign is introduced.
+
+### F3-E2-T3-ST2 selected acceptance and bounded-source repair
+
+Deliver a package-private diagnostic capture permit/frame using the original
+controller's existing state/admission, 512 question work units and 128-item
+prefixes; freeze only primitive maps/lists and release request/controller refs
+on retirement. No source publication/header activation in this increment. Test
+actual shared budget/tickets, sampling, exact cap, binding failures and closure.
+
+**F3-E2-T3-ST6 — Complete (scoped), dependency repair:** existing Combat.getAttackers,
+getBlockers and reverse/band getters copy or scan unbounded collections. Add
+two synchronous read-only assignment visitors, with a caller work check before
+each traversal/read, no snapshot allocation, rule evaluation, mutation, sorting,
+AI dependency or retained callback. This belongs to current diagnostic capture
+and is completed with ST2 before any recorder uses it. Verify real multi-edge
+combat, native order, no mutation and early stop; never label a copied full
+collection bounded merely because later serialization is capped.
+
+The original-controller frame must distinguish native completion from engine
+close, match requests by identity, prohibit nested replacement, and retire
+without synthetic engine success or late optional reads. Later native heuristic
+work must run under the existing planning marker to avoid labeling hypothetical
+subchoices RULES_STATE; concrete wrapper/accounting/close integration is ST3.
+
+## F3-E2-T3-ST2 capture completion and review
+
+Shared original-player admission/work permit and native request-identity frame
+are complete for declarations, with explicit native-finished versus retired
+lifetimes, 512-question/128-item bounds, charged entry/binding/projection reads
+and detached immutable values. ST6 supplies charged native assignment visitors;
+existing gameplay getters/algorithms/events are unchanged. Supported guards
+exclude replacement/custom/copied/delegated/team/variant/mismatched/closed paths
+before state/tickets. Retirement clears all live fields without engine getters.
+
+**113 selected Java cases pass**, including the new real capture/traversal tests.
+[Receipt](../assessments/F3-E2-T3/capture-validation.json) pins sources and log.
+Tests exercise multi-edge bands, actual block subject/turn, shared counters/
+budget exhaustion, sampled/overflowed zero-work paths, large-combat prefix, LKI
+refusal, visible getter failure and retirement during an admitted getter.
+Review added separate outer-container charges, excluded unsupported variants
+and hardened concurrent retirement. No current capture defect is unassigned.
+
+Source publication, pending-frame nesting/supersession/collector retirement and
+configuration remain **ST3**, rather than claiming a standalone helper already
+activates those behaviors. Runtime examples remain ST4; native checkpoints and
+continuation T4; order/damage use of this permit stays T5. Production remains V1.
