@@ -1,0 +1,255 @@
+{
+  "task": "F3-E1-T2-ST4",
+  "sourceRevision": "84aba9710b0",
+  "scope": "Shared family inventory requirements; no new source-free API, schema/profile, recording, runtime tests or benchmark",
+  "files": [
+    {
+      "path": "forge-game/src/main/java/forge/game/Game.java",
+      "sha256": "19cc1bdaa2a3e64a15b3e7742571a3edb067c5b9d7805456b7651ed19f0cde9c",
+      "anchors": {
+        "nextAiDecisionSequence": [
+          126
+        ],
+        "isRecordingAiDecisions": [
+          129
+        ],
+        "isSimulationCopy": [
+          137
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java",
+      "sha256": "808270fbbff6a2411ab5308ac2bf46541dbe62de67bf6f6fe8372c35f8b2257b",
+      "anchors": {
+        "ownsInputContext": [
+          82,
+          93,
+          94,
+          97,
+          112,
+          653,
+          664
+        ],
+        "configureInputCapture": [
+          75,
+          76,
+          80
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiChoiceRecorder.java",
+      "sha256": "9fa991778f8923fe393a713a498dfe33c3c61c60b74208a14787ce67ad0ce46a",
+      "anchors": {
+        "ability != null": [
+          182
+        ],
+        "choiceSchemaVersion": [
+          274,
+          352
+        ],
+        "choiceCaptureOpen": [
+          82,
+          87,
+          262,
+          338
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiInputContext.java",
+      "sha256": "3070fa17a6b7fb31eaf23530817f4faebcbef39ae9365479847698e2096e7e4c",
+      "anchors": {
+        "supportsPerspective": [
+          90,
+          119
+        ],
+        "MAX_GAME_WORK": [
+          36,
+          55
+        ],
+        "nextAdmission": [
+          61,
+          121
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiEntryLocation.java",
+      "sha256": "bf35fc5a70adea9cc00b3b35828c62b2d3a782c0001bf929bbdf80d665814fab",
+      "anchors": {
+        "UNESTABLISHED": [
+          30,
+          43
+        ],
+        "open.getAsBoolean": [
+          17,
+          33,
+          36
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiActionTracker.java",
+      "sha256": "2caf8d77672aa59817365437b6c2503f54c4eb1b5847f7102ca7535c7a004994",
+      "anchors": {
+        "selectionGeneration": [
+          23,
+          68,
+          72,
+          107,
+          224
+        ],
+        "retire": [
+          22,
+          25,
+          26,
+          52,
+          68,
+          72,
+          118
+        ],
+        "prepareSelected": [
+          75
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiObservationAccounting.java",
+      "sha256": "9f3f420871a98cbae97ed3fe32a73519d36c486e2359b08c8a22f4bfd99f2a9e",
+      "anchors": {
+        "UNCLASSIFIED": [
+          29,
+          88
+        ],
+        "overflowed": [
+          23,
+          34,
+          56,
+          64,
+          83,
+          103
+        ],
+        "scopeComplete": [
+          24,
+          42,
+          47,
+          63,
+          69,
+          83,
+          99,
+          101
+        ]
+      }
+    },
+    {
+      "path": "forge-gui-desktop/src/main/java/forge/view/SimulationTraceRun.java",
+      "sha256": "b9f067390561fd2511b0fc2eb8b711d073eee7f1fb6fe2d38249822fe5d4ee0a",
+      "anchors": {
+        "beginGame": [
+          180
+        ],
+        "collector.attach": [
+          186
+        ],
+        "setRecordAiDecisions": [
+          187
+        ]
+      }
+    },
+    {
+      "path": "forge-gui-desktop/src/main/java/forge/view/SimulationTraceCollector.java",
+      "sha256": "46338427262cc9d0f3bfe0cbdc5d2ccc66e5d640f162c2ae752c80537ff87538",
+      "anchors": {
+        "GAME_STARTED": [
+          381,
+          997
+        ],
+        "executionFinished": [
+          311
+        ],
+        "closeEventObservations": [
+          334
+        ]
+      }
+    },
+    {
+      "path": "tools/decision-records/choice_events.py",
+      "sha256": "7de022dda5c66df61edc278fcd003237db9c6f1b3336ea16799dfa3606fe1337",
+      "anchors": {
+        "abilityId": [
+          337,
+          396,
+          456,
+          610,
+          611,
+          820,
+          841,
+          926,
+          929,
+          948,
+          961,
+          965
+        ],
+        "sourceId": [
+          337,
+          396,
+          456,
+          961,
+          965,
+          1030,
+          1034,
+          1038
+        ],
+        "duplicate standalone choice id": [
+          971
+        ]
+      }
+    },
+    {
+      "path": "tools/decision-records/entry_location.py",
+      "sha256": "dd61fac5163ea1016b8f03e204a930d5a491a260839b5af55a0c7433624aa262",
+      "anchors": {
+        "successive synchronous reads": [
+          37
+        ],
+        "invalid clock": [
+          31
+        ]
+      }
+    },
+    {
+      "path": "tools/decision-records/export.py",
+      "sha256": "056e062c1699000260c5bff6f067d4ec668c3c4875a798f369122b4402a18d39",
+      "anchors": {
+        "unsupported decision type": [
+          265
+        ],
+        "publish_export": [
+          1532,
+          1578
+        ],
+        "sourceSha256": [
+          748,
+          1428
+        ]
+      }
+    }
+  ],
+  "parentExit": {
+    "completeScoped": true,
+    "initialControllersAndKnownBypassesClassified": true,
+    "newRuntimeImplementation": false
+  },
+  "primaryCommonDesignOwner": "F3-E2-T1-ST1 source/origin/actor proposal; other families depend rather than allocate duplicate registries",
+  "remainingDesignOwners": [
+    "F3-E2-T1-ST1/ST2/ST3",
+    "F3-E3-T1-ST1/ST2/ST3",
+    "F3-E4-T1-ST1/ST2/ST3"
+  ],
+  "baselineFollowups": [
+    "F4-E1-T3 adjacent draw policy audit",
+    "F4-E1-T4 existing London PR review/backport"
+  ]
+}

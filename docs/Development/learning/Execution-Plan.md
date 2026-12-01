@@ -34,8 +34,9 @@ reprioritization after each item. **F4-E1-T2 is Complete (scoped)**, the newly
 identified existing OptionalDraw heuristic audit, before freezing that baseline:
 reproduce native unlimited-hand/overflow behavior, check current upstream/PRs,
 and make any confirmed, unsuperseded correction with actual selector tests in
-its own commit. This is baseline correctness, not a benchmark campaign. Current selected design is **F3-E1-T2-ST4**, shared identity/closure/export
-requirements after completed combat, reactive and mulligan inventories. F4-E1-T1 charter design may
+its own commit. This is baseline correctness, not a benchmark campaign. F3-E1-T2-ST1–ST4 are Complete (scoped). Next selected design is **F3-E2-T1**,
+starting ST1 common origin/actor/source-free proposal, then assignment/commit and
+ordering/allocation contract. F4-E1-T1 charter design may
 proceed alongside it. No new coverage family implementation, learner, training
 run, campaign or deferred optimization is selected by this completion.
 
@@ -514,3 +515,24 @@ The known London keep-count concern has an existing upstream fix proposal;
 before that baseline. No duplicate implementation or PR is made here. Validate
 source/methods/links/hierarchy/whitespace; no runtime test/game claim for this
 source-only item. Next selected: **F3-E1-T2-ST4**, shared contract requirements.
+
+## F3-E1-T2-ST4 shared requirements and inventory exit review
+
+Delivered [shared boundary requirements](Coverage-Shared-Boundary-Requirements.md)
+and [source receipt](../assessments/F3-E1-T2/shared-sources.json). Reconciled
+original-controller/copy/prediction guards, source-free questions, non-atomic entry
+clocks, composite mutation, IDs/lifetime/action aliases, native deadline/fallback,
+close fencing, fixed budgets/accounting, actual post-start pre-play mulligans and
+strict new-version/default/full-filtered consumer requirements.
+
+All four source inventory subtasks are Complete (scoped). Reviewed source hashes,
+method/caller anchors, local links/hierarchy and whitespace. No runtime change,
+new unit test/game, schema allocation or F3 implementation claim. No remaining
+inventory defect was established. Common source/origin proposal has one primary
+owner, F3-E2-T1-ST1; other family designs depend on it rather than duplicating a
+registry. Specific contracts remain under the named F3-E2/E3/E4 design subtasks.
+
+Next selected: **F3-E2-T1**, starting ST1 common origin/actor/source-free proposal,
+then ST2 staged assignments/commit and ST3 order/allocation semantics. F4-E1-T3
+adjacent policy audit and F4-E1-T4 existing London PR review precede affected
+baselines; charter remains separate. No learner/campaign/optimization is active.

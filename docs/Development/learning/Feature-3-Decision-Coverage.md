@@ -1,7 +1,7 @@
 # F3 — Expand decision coverage
 
-Status: **Planned** for feature implementation. A limited source-baseline task is
-complete below; it does not make a new choice family ready to implement.
+Status: **Planned** for feature implementation. The source-pinned branch inventory
+F3-E1-T2 is Complete (scoped); family contracts follow before implementation.
 
 ## Feature outcome
 
@@ -68,8 +68,8 @@ current startup/timeout invariants relevant to pregame decisions.
 
 ## F3-E1 — Family and boundary inventory
 
-Status: **Planned** for the full inventory; the initial baseline below is
-**Complete (scoped)**.
+Status: **Complete (scoped), source inventory**. F3-E1-T1 baseline and
+F3-E1-T2-ST1–ST4 branch/shared manifests are delivered. No runtime coverage claim.
 
 **Contribution:** establish which operations are actual gameplay decisions before
 adding records. This prevents a whole operation, repair or speculative probe
@@ -93,7 +93,7 @@ substitute for auditing delegated calls, retries and nested operations.
 | Task | Status | Result / remaining acceptance |
 | --- | --- | --- |
 | **F3-E1-T1 — Document the existing result/entry baseline** | Complete (scoped) | The source table above identifies the controller methods and committed-event distinction from current repository code. [Decision-record scope](../Simulation-Decision-Records.md) confirms the missing families. This is documentation evidence only: no new instrumentation, runtime validation or full branch audit is claimed. |
-| **F3-E1-T2 — Audit complete branches and propose the initial manifests** | In progress; ST1 combat inventory Complete (scoped), ST2 reactive Complete (scoped), ST3 mulligan Complete (scoped), ST4 shared contracts selected next | Produce the source-pinned manifest and resolve which operations are selectors, composite choices, applications, repairs or result facts. List unsupported formats/control perspectives and the exact scope proposed for each initial epic. No new recording implementation is included in this task. |
+| **F3-E1-T2 — Audit complete branches and propose the initial manifests** | Complete (scoped); combat/reactive/mulligan branches and shared source/lifetime/consumer requirements delivered | Produce the source-pinned manifest and resolve which operations are selectors, composite choices, applications, repairs or result facts. List unsupported formats/control perspectives and the exact scope proposed for each initial epic. No new recording implementation is included in this task. |
 
 Necessary subtasks of **F3-E1-T2**:
 
@@ -106,9 +106,9 @@ Necessary subtasks of **F3-E1-T2**:
 - **F3-E1-T2-ST3 — Complete (scoped):** [mulligan branch inventory](Mulligan-Boundary-Inventory.md),
   including all five rules, force/no-ask, actual after-GAME_STARTED pre-play
   timing, raw/remaining counts, batch mutation, smart/fallback and existing PR #12713.
-- **F3-E1-T2-ST4:** attach actor/perspective, recording/copy guards, deadlines,
-  cancellation, repeated calls and proposed versioned exporter behavior to the
-  manifests. Identify unresolved decisions instead of selecting hidden defaults.
+- **F3-E1-T2-ST4 — Complete (scoped):** [shared coverage requirements](Coverage-Shared-Boundary-Requirements.md),
+  covering actor/source-free identity, copy/prediction, clocks/deadlines/closure,
+  repeated calls, budgets/accounting, consumer migration and owned unresolved contracts.
 
 ## F3-E2 — Combat choices and declaration provenance
 
@@ -143,7 +143,7 @@ to the new combat operation rather than creating that link from card-ID equality
   timeout completion, invalid/team repair and later committed events. Preserve
   source event order and full/filtered shared fields. Report unobserved branches.
 
-**F3-E2-T1 — Design the first combat recording contract** — **Planned**.
+**F3-E2-T1 — Design the first combat recording contract** — **Selected next**.
 Resolve whole-assignment versus incremental-choice representation, the initial
 formats/roles, available-domain semantics and operation/commit joins using the
 F3-E1 manifest. Specify producer, exporter, compatibility and behavior-based test
@@ -274,15 +274,16 @@ silently included in this observation inventory.
 
 ## Execution boundary and next review
 
-Only F3-E1-T1 is complete, within its stated documentation scope. All other tasks
-are **Planned**, not **Ready**. The next F3 work is source inventory and contract
-design; current planning does not authorize combat, reactive or mulligan runtime
-changes. F2's initial native draw contract is complete; F3 inventory is current. F4 benchmark design can use these
-planned coverage limits while proceeding in parallel.
+F3-E1-T2-ST1–ST4 are Complete (scoped), source/design inventory only.
+[Shared requirements and exit review](Coverage-Shared-Boundary-Requirements.md)
+assign the remaining contracts. The next selected work is **F3-E2-T1** combat
+design, beginning with ST1 common caller-origin/actor/source-free proposal; ST2
+assignment/commit and ST3 order/allocation semantics follow. Reactive and mulligan
+contracts have concrete Planned subtasks; no F3 runtime instrumentation is active.
+F2's initial draw-family contract remains Complete (scoped). F4 baseline/charter
+work retains its own owners; F5 and benchmark campaigns are not activated here.
 
-After each approved family increment, record what its implementation actually
-captures, verify producer/consumer behavior, assign gaps to the owning epic and
-fix current/prior defects before progressing. New stories/tasks and subtasks are
-added when a concrete design decision or independently verifiable deliverable
-requires them. Deferred algorithm/model choices are not an invitation to create
-an exhaustive speculative task tree.
+Review each design/implementation increment against its acceptance, assign and
+reprioritize discovered gaps, and fix current/prior defects before progressing.
+Create new implementation stories only after applicable family contracts are
+concrete; no unseen schema, domain permission or model authority is assumed.
