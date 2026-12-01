@@ -30,6 +30,7 @@ import forge.game.ability.effects.AddTurnEffect;
 import forge.game.ability.effects.SkipPhaseEffect;
 import forge.game.card.*;
 import forge.game.combat.Combat;
+import forge.game.combat.CombatDeclarationRequest;
 import forge.game.combat.CombatUtil;
 import forge.game.cost.CostEnlist;
 import forge.game.cost.CostExert;
@@ -614,7 +615,9 @@ public class PhaseHandler implements IHasForgeLog {
                     if (!game.getUndoManager().isOwner(declarer)) {
                         game.getUndoManager().barrier("Opponent declared attackers");
                     }
-                    declarer.getController().declareAttackers(attacker, combat);
+                    declarer.getController().declareAttackersWithContext(attacker, combat,
+                            new CombatDeclarationRequest(CombatDeclarationRequest.Origin.PHASE_ATTACK_DECLARATION,
+                                    declarer, attacker, combat));
                 }
                 combat.removeAbsentCombatants();
 
@@ -761,7 +764,9 @@ public class PhaseHandler implements IHasForgeLog {
                     game.getUndoManager().barrier("Opponent declared blockers");
                 }
                 // If not replaced, run normal declare blockers
-                whoDeclaresBlockers.getController().declareBlockers(p, combat);
+                whoDeclaresBlockers.getController().declareBlockersWithContext(p, combat,
+                        new CombatDeclarationRequest(CombatDeclarationRequest.Origin.PHASE_BLOCK_DECLARATION,
+                                whoDeclaresBlockers, p, combat));
             }
         }
     }

@@ -1,0 +1,90 @@
+{
+  "task": "F3-E2-T2",
+  "sourceBaseRevision": "d1d39076312233f9e13597e50e861f233041cb80",
+  "sourceIdentity": "Exact hashes identify tested workspace changes; no clean-binary claim.",
+  "files": [
+    {
+      "path": "forge-game/src/main/java/forge/game/combat/CombatRequest.java",
+      "sha256": "f7670a0cd68fc8f7dca8c961c666a7ef4c234b6b40261dfd7bb0662061cc8271"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/combat/CombatDeclarationRequest.java",
+      "sha256": "82a291e384de3fbdb3fb003ce3e8372f45742204d19c82ec3a1781ec88536fce"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/combat/CombatOrderingRequest.java",
+      "sha256": "f45523747a58e0273693d92032beb00de29369caca03fd1b7ecde53b6d0f2f09"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/combat/CombatDamageRequest.java",
+      "sha256": "ce7cf9936b2e4c3cebd34f7df83e58a10cb0d6ab61db9cfbc88f425befa0ac85"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/event/CombatObservationContext.java",
+      "sha256": "2796306611c20c7e9f409f26052b5a5e0addd34acb077821ae7a849d78a4b697"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/player/PlayerController.java",
+      "sha256": "594e9ccb357221e0f717391cb48a9d05dfa2ecc4ae2380ba9a64b1e7a8827042"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/phase/PhaseHandler.java",
+      "sha256": "f4605143134d84229412d7754e82d7830eb3ba4466e52df8930a06078b38a4d6"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/CombatContextIngressTest.java",
+      "sha256": "bafb3b7f09f7caef01992324ebac342237261f8f1fb6f261bb06bae66524d34a"
+    }
+  ],
+  "finalRun": {
+    "reports": [
+      {
+        "report": "forge-game/target/surefire-reports/TEST-forge.game.event.EngineObservationContextTest.xml",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "report": "forge-gui-desktop/target/surefire-reports/TEST-TestSuite.xml",
+        "tests": 144,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "tests": 155,
+    "newCombatCases": 27,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "runs": [
+    {
+      "path": "/workspace/work/combat-ingress/focused.log",
+      "sha256": "b64b59fe31f8693f7236f681c301c59882f007b4d450f7c8f01e6fc8d1de0543",
+      "scope": "Focused initial run overlaps final; do not sum."
+    },
+    {
+      "path": "/workspace/work/combat-ingress/final.log",
+      "sha256": "817a37bdfe3e88a503212e46664e131e0463de9e558e4b2b013ea90433863988",
+      "scope": "Final exact-source selected reactor run"
+    }
+  ],
+  "review": {
+    "currentScopeRepairs": [
+      "Insertion fixture now asserts a real native input mutation, not duplicate add.",
+      "Mismatched request collections throw on size/emptiness/iteration, proving constructor/default forwarding does not probe/copy metadata."
+    ],
+    "remainingOwners": {
+      "F3-E2-T3": "Paired source-free capture, reader and ledger activation; exact AI and ownership guards.",
+      "F3-E2-T4": "Actual continuation/cost/repair/worker evidence and retention close.",
+      "F3-E2-T5": "Ordering/damage native caller migration/application; helpers/effect calls remain plain."
+    },
+    "limitations": [
+      "No AI recorder, new wire/header, admission/work, controller policy, timeout or rule event is activated.",
+      "Actual engine phase declarations tested with real legacy-compatible controllers, including delegated chooser/subject.",
+      "Native AI insertion tested; no policy-strength or full simulation campaign claim."
+    ]
+  }
+}

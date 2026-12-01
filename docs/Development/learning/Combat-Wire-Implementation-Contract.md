@@ -400,7 +400,8 @@ and budget availability changes remain explicit limits on game equality.
 
 ## Reviewable implementation tasks and acceptance
 
-All tasks below are **Planned, not selected**. They belong to F3-E2, use this
+Tasks are selected individually in the execution plan; T2 is now Complete
+(scoped), with [ingress validation](../assessments/F3-E2-T2/validation.json). They belong to F3-E2, use this
 contract and own separate commits/reviews; dependent work cannot ship a new
 producer to an old reader. F2-E1-T4 remains a separate later learning contract.
 

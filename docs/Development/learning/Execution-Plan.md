@@ -7,6 +7,19 @@ implementation work.
 
 ## Current authorization envelope
 
+The latest user instruction authorizes continuing through the documented list
+until work cannot proceed, with a separate review/commit per item, repairs of
+current/prior-scope defects before progressing, and new gaps owned/reprioritized.
+**F3-E2-T2** is now Complete (scoped) after completed F1-E4-T5.
+Current next selection is **F3-E2-T3**, starting bounded reader/consumer support. Follow F3-E2-T3
+paired recorder/reader, T4 declaration evidence, T5 ordering/damage witnesses,
+and T6 actual-manifest validation in dependency order. Then apply the same process
+to the concrete reactive/mulligan tasks. Select/decompose each before editing;
+this instruction removes the need to pause merely for routine item review.
+Model authority, training objective and benchmark campaigns still require their
+named prerequisite designs; no unsupported domain/permission is inferred.
+
+
 Planning consolidation is **Complete (scoped)**: the feature/epic designs,
 completed-work mapping, governance and work-item template are delivered.
 The user's instruction to continue following the documentation selected
@@ -88,7 +101,8 @@ implementation or user acceptance of every unresolved design choice.
 
 F2's initial family and F4-E1-T2 are complete (scoped). F3 inventory and combat
 and reactive/mulligan designs are complete (scoped). Runtime family recording
-remains separately planned; shared engine-seam implementation is next.
+follows the latest selected implementation sequence; shared seam and combat
+engine ingress are complete (scoped).
 Starting a selected task must
 update this file with its ID, scope, dependencies and acceptance/evidence links.
 The user may authorize a bounded group of already specified tasks; that does not
@@ -902,3 +916,53 @@ request/controller ingress with no recording activation, followed by separately
 paired producer/consumer work. Other family runtime and F2 input/eligibility
 expansions retain their explicit dependencies; F4 audits precede affected
 benchmarks, and no learner/campaign is selected.
+
+
+## F3-E2-T2 selected combat ingress implementation
+
+- Parent: F3-E2, initial combat diagnostics. Status: In progress.
+- Contribution: native engine origin/chooser/subject/argument witnesses and additive
+  virtual compatibility, before any recorder/version activation.
+- Dependencies: completed F3-E2-T1 and F1-E4-T5. Versions remain unchanged.
+- Deliverable: pure final declaration/order/damage requests plus closed native
+  context variants; six additive base controller entries; actual PhaseHandler
+  attack/block declaration call sites carry fresh exact requests. Ordering/damage
+  caller migration/application stays with F3-E2-T5, after paired recording support.
+- Acceptance: real phase/controller units prove actual actor and subject, one
+  legacy/default/custom/native callback, original input mutation and return/error
+  identity, null/mismatched metadata not changing native behavior, constructor
+  purity and no new records/events/budget or AI dependency in engine.
+- Validation: real native phase fixtures and actual base/controller dispatch;
+  existing trace/startup/order/closure regression set. Pin exact tested sources.
+- Gap boundary: no AI observation wrapper, engine continuation, new schema or
+  serialized live references; those are T3/T4/T5 responsibilities.
+
+Subtasks: **F3-E2-T2-ST1** pure requests/context/default entries; **ST2** phase
+caller integration and actual native/compatibility tests; **ST3** final regression,
+source/evidence and gap review. Complete as one bounded task commit after review.
+
+
+## F3-E2-T2 combat ingress implementation and gap review
+
+ST1–ST3 Complete (scoped). Implemented pure final declaration/order/damage
+requests, closed native context variants and six additive controller defaults.
+Actual PhaseHandler attack/block points construct fresh requests with resolved
+chooser and original subject. No constructor probes/copies or validation; no
+new rule events, AI dependency, recorder, schema, policy, deadline or budget.
+Ordering/damage caller migration remains explicitly T5 rather than bypassing
+paired recording readiness. Plain effect/predicted helpers remain plain.
+
+Final **155 selected Java cases pass** (27 new combat, plus existing engine/
+trace/startup/publication/retirement units), zero failures/errors/skips.
+[Receipt](../assessments/F3-E2-T2/validation.json) pins tested sources/logs.
+Actual phase fixtures verify own/delegated actors and exact declared-event
+sequence; real legacy overrides verify mutation/return/error identity once;
+native AI insertion preserves prior relative order. Review strengthened insertion
+to assert real mutation and mismatched metadata to throw if probed/copied.
+No current ingress defect remains unassigned. Source/link/ID/whitespace checks
+pass; no full-game/performance/coverage-percentage claim.
+
+Next **F3-E2-T3** paired source-free V2 support: strict consumer first, then
+bounded original-owner producer/frame/shared work, receipt/collector integration
+and activation only after both sides pass. T4 continuation and T5 other callers
+remain separate items; no planning gap is used as a premature blocker.

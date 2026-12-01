@@ -121,7 +121,7 @@ Necessary subtasks of **F3-E1-T2**:
 
 ## F3-E2 — Combat choices and declaration provenance
 
-Status: **Planned**.
+Status: **In progress**; engine ingress implemented, recording pending.
 
 **Contribution:** explain the choices that produce attacks, blocks, ordering and
 damage allocations, including when later validation changes the proposed plan.
@@ -181,14 +181,14 @@ F3-E2-T1's concrete design subtasks, discovered/assigned by the ST1 inventory:
 
 These subtasks settle the initial COMBAT_DIAGNOSTICS_V1 proposal. The first
 implementation freezes diagnostic request/result/stages; safe combat model inputs,
-action semantics and eligibility stay under F2-E1-T4. F3-E2 is still Planned:
+action semantics and eligibility stay under F2-E1-T4. F3-E2 implementation has started with T2; recording is pending:
 no new runtime schema or feature-ready claim follows from completed design.
 
-Concrete implementation tasks from ST4, all **Planned, not selected**:
+Concrete implementation tasks from ST4; the execution plan selects each bounded item:
 
 | Task | Contribution and dependency | Acceptance / evidence |
 | --- | --- | --- |
-| **F3-E2-T2 — Add contextual engine seams without activation** | Combat request/context variants and additive controller dispatch; depends on F1-E4-T5 shared observer seam, no AI dependency in engine. | Actual virtual dispatch, unchanged native result/mutation/exception, legacy observer once, context-only noop/failure isolation, async payloads and original event ordering. |
+| **F3-E2-T2 — Add contextual engine seams without activation** (Complete, scoped) | Combat request/context variants and additive controller dispatch; depends on F1-E4-T5 shared observer seam, no AI dependency in engine. | Actual virtual dispatch, unchanged native result/mutation/exception, legacy observer once, context-only noop/failure isolation, async payloads and original event ordering. |
 | **F3-E2-T3 — Implement paired source-free V2 recording and consumption** | Recorder/owner frame, strict reader, collector/accounting V2 and transactional diagnostic export; depends T2. | Actual lifecycle, exact shapes, evidence not terminals, request identity/retirement, shared admission/work, legacy bytes, mixed versions, old-reader refusal and rollback; both sides pass before activation. |
 | **F3-E2-T4 — Record declaration stages and explicit engine commitment** | Native assignment/expiry/search, bounded primitive worker evidence, later cost/repair/retry/commit; depends T3. | Real native/helper/PhaseHandler units, zero-versus-expiry, cancelled/interrupted/late workers, unchanged deadlines/RNG/order, source/sink failure, bounded retirement and same-valued distinct requests. |
 | **F3-E2-T5 — Record order/insertion/allocation and application** | Actual Combat typed questions; own subject scope, not delegated banding/noncombat; depends T3. | Pre-sort input, constrained insertion, null sequence/map/empty/defender, first/normal/retry, invalid/partial diagnostics, callback/return identity and no helper pseudo-choice. |
@@ -198,6 +198,12 @@ The [implementation contract](Combat-Wire-Implementation-Contract.md#reviewable-
 defines deliverables, exclusions, limits and behavioral acceptance for each.
 Decompose selected tasks further when needed; neither their listing nor completed
 design selects this runtime batch.
+
+F3-E2-T2 selected subtasks: **F3-E2-T2-ST1** pure requests/context/default
+entries; **F3-E2-T2-ST2** phase declaration caller integration and actual native/
+compatibility units; **F3-E2-T2-ST3** final regression/source/evidence/gap review.
+ST1–ST3 are Complete (scoped): [155-case validation](../assessments/F3-E2-T2/validation.json).
+No recorder or version activation. Actual ordering/damage callers remain T5.
 
 ## F3-E3 — Reactive-priority decisions and deliberate passes
 
@@ -356,7 +362,8 @@ assign the remaining contracts. F3-E2-T1-ST1–ST5 combat design is Complete (sc
 assigns runtime T2–T6 as Planned and safe combat learning inputs to F2-E1-T4.
 F3-E3-T1-ST1–ST3 reactive and F3-E4-T1-ST1–ST3 mulligan designs are also
 Complete (scoped). Shared seam F1-E4-T5 is Complete (scoped), with 128 selected Java cases
-passing; each family's T2–T6 runtime work remains Planned. No F3 runtime instrumentation is active; next concrete work
+passing; combat T2 engine ingress is complete (155 cases); remaining family runtime
+work follows the execution plan. No F3 runtime instrumentation is active; next concrete work
 selection belongs in the execution plan, not inferred from design completion.
 F2's initial draw-family contract remains Complete (scoped). F4 baseline/charter
 work retains its own owners; F5 and benchmark campaigns are not activated here.

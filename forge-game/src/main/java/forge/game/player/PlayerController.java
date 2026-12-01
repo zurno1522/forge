@@ -17,6 +17,9 @@ import forge.game.ability.effects.RollDiceEffect;
 import forge.game.card.*;
 import forge.game.card.sticker.Sticker;
 import forge.game.combat.Combat;
+import forge.game.combat.CombatDeclarationRequest;
+import forge.game.combat.CombatOrderingRequest;
+import forge.game.combat.CombatDamageRequest;
 import forge.game.cost.*;
 import forge.game.keyword.KeywordInterface;
 import forge.game.mana.Mana;
@@ -137,6 +140,13 @@ public abstract class PlayerController {
     public abstract List<PaperCard> chooseCardsYouWonToAddToDeck(List<PaperCard> losses);
 
     public abstract Map<Card, Integer> assignCombatDamage(Card attacker, CardCollectionView blockers, CardCollectionView remaining, int damageDealt, GameEntity defender, boolean overrideOrder);
+
+    /** Additive ingress: preserve original virtual dispatch and exact return/mutation behavior. */
+    public Map<Card, Integer> assignCombatDamageWithContext(Card attacker, CardCollectionView blockers,
+            CardCollectionView remaining, int damageDealt, GameEntity defender, boolean overrideOrder,
+            CombatDamageRequest request) {
+        return assignCombatDamage(attacker, blockers, remaining, damageDealt, defender, overrideOrder);
+    }
     public abstract Map<GameEntity, Integer> divideShield(Card effectSource, Map<GameEntity, Integer> affected, int shieldAmount);
     public abstract Map<Byte, Integer> specifyManaCombo(SpellAbility sa, ColorSet colorSet, int manaAmount, boolean different);
 
@@ -185,7 +195,19 @@ public abstract class PlayerController {
     public abstract void declareAttackers(Player attacker, Combat combat);
     public abstract void declareBlockers(Player defender, Combat combat);
 
+    public void declareAttackersWithContext(Player attacker, Combat combat, CombatDeclarationRequest request) {
+        declareAttackers(attacker, combat);
+    }
+
+    public void declareBlockersWithContext(Player defender, Combat combat, CombatDeclarationRequest request) {
+        declareBlockers(defender, combat);
+    }
+
     public abstract CardCollection orderBlockers(Card attacker, CardCollection blockers);
+
+    public CardCollection orderBlockersWithContext(Card attacker, CardCollection blockers, CombatOrderingRequest request) {
+        return orderBlockers(attacker, blockers);
+    }
 
     /**
      * Add a card to a pre-existing blocking order.
@@ -196,6 +218,15 @@ public abstract class PlayerController {
      */
     public abstract CardCollection orderBlocker(final Card attacker, final Card blocker, final CardCollection oldBlockers);
     public abstract CardCollection orderAttackers(Card blocker, CardCollection attackers);
+
+    public CardCollection orderBlockerWithContext(Card attacker, Card blocker, CardCollection oldBlockers,
+            CombatOrderingRequest request) {
+        return orderBlocker(attacker, blocker, oldBlockers);
+    }
+
+    public CardCollection orderAttackersWithContext(Card blocker, CardCollection attackers, CombatOrderingRequest request) {
+        return orderAttackers(blocker, attackers);
+    }
 
     /** Shows the card to this player*/
     public final void reveal(CardCollectionView cards, ZoneType zone, Player owner) {
