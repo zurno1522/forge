@@ -59,14 +59,17 @@ Racing files are preserved while our own published links are rolled back.
 
 ## Validation and review
 
-497 Python tests pass. Nine validator-unit methods and eight real export/CLI/
+498 Python tests pass. Ten validator-unit methods and eight real export/CLI/
 publication methods exercise actual modules, including authentic native metadata,
 invalid returns, partial/refused inputs, provenance, lifecycle, spool ownership,
-file collisions and rollback. ST2's native stream analysis found eight eligible
-and four incomplete-input rows. Final full/filtered actual artifact and historical
-compatibility validation belongs to ST4; no playing-strength claim follows.
+file collisions and rollback. The authentic native game yields eight eligible and four incomplete-input rows.
+Final-source full/filtered ledgers match exactly, opting in preserves every general
+artifact, and 223 historical files retain their bytes. ST4 is complete;
+[the feature review](learning/Draw-Count-Family-Completion-Review.md) records the
+narrow certification and remaining owners. No playing-strength claim follows.
 
 [Validator evidence](assessments/F2-E4-T3/validator-validation.json),
 [integration evidence](assessments/F2-E4-T3/export-validation.json),
+[final completion validation](assessments/F2-E4-T3/completion-validation.json),
 [implementation plan](learning/Draw-Count-Export-Implementation.md) and
 [eligibility contract](learning/Draw-Count-Eligibility.md) define the current scope.

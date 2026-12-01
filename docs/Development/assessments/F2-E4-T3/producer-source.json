@@ -1,0 +1,14 @@
+{
+  "revision": "f8bb84f606546ae85952ed1c27e017302fd34840",
+  "dirty": false,
+  "seed": 12111,
+  "decks": [
+    "choice-draw-count.dck",
+    "choice-draw-count.dck"
+  ],
+  "monteCarlo": "off",
+  "timeoutSeconds": 90,
+  "workspaceCommandFile": "/workspace/work/draw-family/producer-command.json",
+  "commandFileSha256": "49cdf3fe92edc6b2aa7da5bca2b71fb7edca08bccab1186a87b8c96890cdf920",
+  "classpathSha256": "edda330b5d1bafe078af007a80602d96c136101bbc2659648d10604790df6dc1"
+}

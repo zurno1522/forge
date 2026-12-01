@@ -1,0 +1,18 @@
+{
+  "task": "F2-E4-T3-ST4",
+  "sourceCommit": "df2ae57f7d2280dd3dcf437e3482ef78ba482816",
+  "streams": {
+    "full": {
+      "manifestEqual": true,
+      "familyLedgerSha256": "b5c7c471f0cbeba219c4f449bf12bcb75f2e3f855b935e12d09bb57a04dad110",
+      "accepted": 8,
+      "refused": 4
+    },
+    "decisions": {
+      "manifestEqual": true,
+      "familyLedgerSha256": "b5c7c471f0cbeba219c4f449bf12bcb75f2e3f855b935e12d09bb57a04dad110",
+      "accepted": 8,
+      "refused": 4
+    }
+  }
+}

@@ -28,7 +28,7 @@ this document specifies observation permissions, not how to infer a family.
 Only values authorized at this boundary can be features. A complete, valid
 future family example requires this allowlist plus the semantic/domain and
 eligibility contracts. V30 implements the typed native witness and V31 the hand-limit input; scoped
-family certification/export remains pending. Keep all existing exports `trainingReady=false`.
+family validation/export is now [implemented](../Simulation-Draw-Count-Family-Export.md). Keep all existing exports `trainingReady=false`.
 
 ## Feature allowlist
 

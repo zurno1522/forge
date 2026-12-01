@@ -1,6 +1,6 @@
 # F2-E4-T3: scoped draw-request export implementation plan
 
-Parent: F2-E4, family eligibility and versioning. Selected after F2-E1-T3 in the
+Parent: F2-E4, family eligibility and versioning. Complete (scoped), reviewed after F2-E1-T3 in the
 current execution plan. This implements the existing [wire/output contract](Draw-Count-Interface-Version-Contract.md#reader-migration-and-optional-derived-output)
 and [eligibility rules](Draw-Count-Eligibility.md); it does not authorize training.
 
@@ -13,7 +13,7 @@ and [eligibility rules](Draw-Count-Eligibility.md); it does not authorize traini
 | F2-E4-T3-ST3 | Integrate opt-in CLI/library artifacts, manifest/counts, spool traversal and transactional/default compatibility. | Complete (scoped): 497 Python tests pass, including eight export/CLI/publication unit methods. Test real publication failures, input/output collision, duplicate sources and validate-only counts. |
 | F2-E4-T3-ST5 | Match native provenance wire type; regression against an actual RUN_STARTED receipt. | Complete (scoped), immediate ST2 gap repair: string "false" is the native format, not boolean false. |
 | F2-E4-T3-ST6 | Explicitly refuse non-AI choosers even with an otherwise valid V31 profile. | Complete (scoped), immediate ST4 review repair of ST2: regression fails before fix, 498 Python tests pass afterward. |
-| F2-E4-T3-ST4 | Validate actual producer output, source provenance, full/filtered parity and positive/refused population; review remaining gaps. | Selected next. At least one genuine supported positive is needed before claiming positive runtime population; a zero-accepted smoke remains valid diagnostic evidence. |
+| F2-E4-T3-ST4 | Validate actual producer output, source provenance, full/filtered parity and positive/refused population; review remaining gaps. | Complete (scoped): genuine 8 accepted / 4 refused; full/filtered exact ledger bytes, unchanged general/default artifacts and 223 historical files. A zero-accepted smoke remains valid diagnostic evidence. |
 
 Keep independently completed increments in separate commits. Reprioritize a
 current/earlier defect before the next increment; record newly found gaps with
@@ -78,3 +78,5 @@ must use the real supported tuple, with no fake semantic-certificate flag.
 
 F4-E1-T2 owns the existing OptionalDraw heuristic audit; it remains ahead of
 baseline finalization. F4/F5 retain objective usefulness, evaluation and learning.
+
+The [feature completion review](Draw-Count-Family-Completion-Review.md) links final-source evidence and remaining owners. No initial-family defect remains established.

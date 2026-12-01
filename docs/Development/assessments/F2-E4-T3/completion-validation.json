@@ -1,0 +1,67 @@
+{
+  "task": "F2-E4-T3-ST4",
+  "validatorSourceCommit": "df2ae57f7d2280dd3dcf437e3482ef78ba482816",
+  "producerSourceRevision": "f8bb84f606546ae85952ed1c27e017302fd34840",
+  "files": [
+    {
+      "path": "tools/decision-records/draw_count_family.py",
+      "sha256": "ffa35355ea89938fb4b7f222d689f1e7a14b2c990f6db94cf85ca6bed47f9836"
+    },
+    {
+      "path": "tools/decision-records/export.py",
+      "sha256": "056e062c1699000260c5bff6f067d4ec668c3c4875a798f369122b4402a18d39"
+    },
+    {
+      "path": "tools/decision-records/test_draw_count_family.py",
+      "sha256": "f333ddb9f0243a83e04fc983b5a6fc699b6639a10ce8604bd85d9e54d8e51e22"
+    },
+    {
+      "path": "tools/decision-records/test_draw_count_export.py",
+      "sha256": "caa15919e954d2dac4ddd97b29aeef290f20c37c38e3745a702d4365ca9c2979"
+    }
+  ],
+  "pythonTests": 498,
+  "failures": 0,
+  "log": {
+    "path": "/workspace/work/draw-family/python-owner-final.log",
+    "sha256": "2ad4de569409620bce180af6a0a986aba9c6bdc2241b7ae6f0aada2c90c35c90"
+  },
+  "actualGame": {
+    "status": "NORMAL",
+    "retained": 12,
+    "accepted": 8,
+    "refused": 4,
+    "refusalReasons": {
+      "INPUT_UNAVAILABLE": 4,
+      "INPUT_BINDING_UNPROVED": 4
+    },
+    "fullFilteredLedgerBytesEqual": true,
+    "preFamilyDefaultAndOptInGeneralBytesEqual": true,
+    "normalizedEngineRecordsEqualToControl": 1630,
+    "callbackCountsEqualToControl": true,
+    "recordedCallbackObservationFailures": 0
+  },
+  "historicalDefaultCompatibility": {
+    "streams": 32,
+    "artifactFilesByteIdentical": 223
+  },
+  "review": {
+    "currentScopeDefectsRemaining": [],
+    "fixedOwners": [
+      "F2-E4-T3-ST5 exact native provenance string",
+      "F2-E4-T3-ST6 non-AI chooser refusal"
+    ],
+    "remainingOwners": [
+      "F4-E1-T2 OptionalDraw teacher baseline audit",
+      "F3-E1-T2 broader decision-family inventory",
+      "F4-E1-T1 benchmark charter and dependent F4 design",
+      "F5 objective/adapter/training after earlier prerequisites"
+    ]
+  },
+  "limits": [
+    "Positive runtime population is scoped to the named native family/profile and eight accepted rows in one repeated-seed game.",
+    "Caller-supplied source/profile declarations provide traceability, not binary/source attestation.",
+    "General trainingReady stays false; inputActionEligible is not teacher optimality, actual draw success, outcome eligibility or authorization to train.",
+    "No full-reactor, resource, strength, complete-opportunity or universal Magic knowledge claim."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "engineFactsEqualToV31Control": true,
+  "normalizedEngineRecords": 1630,
+  "initialTypes": [
+    "RUN_STARTED",
+    "SHUFFLE",
+    "SHUFFLE",
+    "GAME_STARTED"
+  ],
+  "callbackCountsEqualToV31Control": true,
+  "recordedCallbackObservationFailures": 0,
+  "scope": "One clean-producer repeated-seed game; original-controller callback accounting only, not every opportunity."
+}

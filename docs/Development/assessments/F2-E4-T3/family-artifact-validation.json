@@ -1,0 +1,148 @@
+{
+  "task": "F2-E4-T3-ST4",
+  "producerRevision": "f8bb84f606546ae85952ed1c27e017302fd34840",
+  "results": {
+    "full": {
+      "familyManifest": {
+        "drawCountManifestSchemaVersion": 1,
+        "capability": {
+          "family": "DRAW_COUNT_REQUEST_V1",
+          "observationProfile": "PERMITTED_CHOICE_VIEW_V31",
+          "requestKind": "DRAW_COUNT_REQUEST",
+          "inputProjection": "DRAW_COUNT_INPUT_V1",
+          "eligibility": "DRAW_COUNT_ELIGIBILITY_V1"
+        },
+        "provenancePolicy": "CLEAN_FULL_REVISION_V1",
+        "producerFoundation": "f8bb84f606546ae85952ed1c27e017302fd34840",
+        "retained": 12,
+        "accepted": 8,
+        "refused": 4,
+        "reasonCounts": {
+          "INPUT_UNAVAILABLE": 4,
+          "INPUT_BINDING_UNPROVED": 4
+        },
+        "unobservedRequestCount": null,
+        "scope": "RETAINED_NUMBER_RANGE_LIFECYCLES_ONLY",
+        "sources": [
+          {
+            "runId": "d116463c-d8ae-448f-b9ef-ec114bddebdf",
+            "sourceSha256": "356a2f906996f6aa3e4fbef98da77eb89dde280686012dcfd57d5f37e95a31eb",
+            "engineRevision": "f8bb84f606546ae85952ed1c27e017302fd34840",
+            "engineDirty": "false"
+          }
+        ]
+      },
+      "cliValidateOnly": {
+        "retained": 12,
+        "accepted": 8,
+        "refused": 4,
+        "reasonCounts": {
+          "INPUT_UNAVAILABLE": 4,
+          "INPUT_BINDING_UNPROVED": 4
+        }
+      },
+      "preFamilyDefaultArtifactBytesEqual": true,
+      "optInGeneralArtifactBytesEqual": true,
+      "gameExecutionStatuses": {
+        "NORMAL": 1
+      },
+      "generalTrainingReady": false,
+      "recordedCallbackObservationFailures": 0
+    },
+    "decisions": {
+      "familyManifest": {
+        "drawCountManifestSchemaVersion": 1,
+        "capability": {
+          "family": "DRAW_COUNT_REQUEST_V1",
+          "observationProfile": "PERMITTED_CHOICE_VIEW_V31",
+          "requestKind": "DRAW_COUNT_REQUEST",
+          "inputProjection": "DRAW_COUNT_INPUT_V1",
+          "eligibility": "DRAW_COUNT_ELIGIBILITY_V1"
+        },
+        "provenancePolicy": "CLEAN_FULL_REVISION_V1",
+        "producerFoundation": "f8bb84f606546ae85952ed1c27e017302fd34840",
+        "retained": 12,
+        "accepted": 8,
+        "refused": 4,
+        "reasonCounts": {
+          "INPUT_UNAVAILABLE": 4,
+          "INPUT_BINDING_UNPROVED": 4
+        },
+        "unobservedRequestCount": null,
+        "scope": "RETAINED_NUMBER_RANGE_LIFECYCLES_ONLY",
+        "sources": [
+          {
+            "runId": "d116463c-d8ae-448f-b9ef-ec114bddebdf",
+            "sourceSha256": "b6ee553dd666460a0ce823b4fa9e1a16a96375c65535a49ec84dd97e6d5fa9fd",
+            "engineRevision": "f8bb84f606546ae85952ed1c27e017302fd34840",
+            "engineDirty": "false"
+          }
+        ]
+      },
+      "cliValidateOnly": {
+        "retained": 12,
+        "accepted": 8,
+        "refused": 4,
+        "reasonCounts": {
+          "INPUT_UNAVAILABLE": 4,
+          "INPUT_BINDING_UNPROVED": 4
+        }
+      },
+      "preFamilyDefaultArtifactBytesEqual": true,
+      "optInGeneralArtifactBytesEqual": true,
+      "gameExecutionStatuses": {
+        "NORMAL": 1
+      },
+      "generalTrainingReady": false,
+      "recordedCallbackObservationFailures": 0
+    }
+  },
+  "artifactHashes": {
+    "full": {
+      "manifest.json": "b77369f78a3c994be10737dd0cf1a90a9c3ea4c53463238fcc887e5c39b29a56",
+      "coverage.md": "29d62c9f7306006d85e9949505af92fa0ac28b462ff37a1233501b61d4db58a8",
+      "coverage.json": "92e37c3ccb60b5c221551fd0d0ec2d22ef1364874e2962963c8079f1ffd2d7c1",
+      "examples.jsonl": "eead0e12df6c74d1fe35a8921f314e692967d14e48d08523e02c7e98d096dc7b",
+      "validation.json": "12c7e71393397513f113ad8cc3313b2f003e652c04ecf8b3be5eea6aa559f20c",
+      "draw-count-requests.jsonl": "b5c7c471f0cbeba219c4f449bf12bcb75f2e3f855b935e12d09bb57a04dad110",
+      "dataset.jsonl": "2125fe46cf24f655883fdc4816c3a1c531b1e9309b86b4fd48ef12f2f84664ef",
+      "draw-count-manifest.json": "92f5e1e1faad1f0026d7f84e0b39f48001c310bfe861d753dd7759f5cdcc4597",
+      "choices.jsonl": "c3104378b203449721c729f5c7cfaecc19962ab480df175d2cb6d13f4c751f3e"
+    },
+    "decisions": {
+      "manifest.json": "747ca7c5ae7f1e9cca9b031fe511e1641d7405d279aca150a31ac21979fbd2d3",
+      "coverage.md": "c3e492ff6a82d5a9caf8f9784490c53595c0dba406193491f0547ef7e15e3e51",
+      "coverage.json": "dfe4ef5e5ab2aad35d8c5d895331ffb1df7c9669a775b88311c1b18c7a51c5af",
+      "examples.jsonl": "eead0e12df6c74d1fe35a8921f314e692967d14e48d08523e02c7e98d096dc7b",
+      "validation.json": "12c7e71393397513f113ad8cc3313b2f003e652c04ecf8b3be5eea6aa559f20c",
+      "draw-count-requests.jsonl": "b5c7c471f0cbeba219c4f449bf12bcb75f2e3f855b935e12d09bb57a04dad110",
+      "dataset.jsonl": "2125fe46cf24f655883fdc4816c3a1c531b1e9309b86b4fd48ef12f2f84664ef",
+      "draw-count-manifest.json": "ca741bbb10db49e629f6c33c8926ca3f5c1aae65efe0188c8a3832b7a58c956e",
+      "choices.jsonl": "c3104378b203449721c729f5c7cfaecc19962ab480df175d2cb6d13f4c751f3e"
+    }
+  },
+  "fullFilteredFamilyLedgerBytesEqual": true,
+  "legacyDefaultStreams": 32,
+  "legacyDefaultArtifactFilesByteIdentical": 223,
+  "archives": [
+    {
+      "original": "native-full.jsonl",
+      "sha256": "356a2f906996f6aa3e4fbef98da77eb89dde280686012dcfd57d5f37e95a31eb",
+      "bytes": 17405035,
+      "archive": "native-full.jsonl.gz",
+      "archiveBytes": 504289
+    },
+    {
+      "original": "native-decisions.jsonl",
+      "sha256": "b6ee553dd666460a0ce823b4fa9e1a16a96375c65535a49ec84dd97e6d5fa9fd",
+      "bytes": 16988114,
+      "archive": "native-decisions.jsonl.gz",
+      "archiveBytes": 427129
+    }
+  ],
+  "limits": [
+    "One seeded native game, full and filtered representations, not two games or a strength benchmark.",
+    "Source manifests differ by actual raw input hash; ledger data is byte-identical.",
+    "Source-wide unobserved opportunities and teacher optimality remain unknown."
+  ]
+}

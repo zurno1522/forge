@@ -49,11 +49,12 @@ future capability specification. A log hash proves artifact identity, not which
 uncommitted implementation produced it. Unknown provenance cannot silently
 certify a new capability.
 
-**Current result:** V1–V29 lack the typed native witness; V30 now implements
-it with [validated producer/reader support](../Simulation-Native-Draw-Request-Input.md).
-V31 now supplies the [hand-limit capability](../Simulation-Chooser-Hand-Limit-Input.md);
-V1–V30 lack it. A scoped family tuple/export is not yet implemented. Consequently **no current row passes this proposed
-family contract**, even if its original diagnostic record validates normally.
+**Current result:** V1–V30 lack the exact required tuple and remain refused by
+the scoped exporter. V31 supplies the typed witness and hand-limit capability;
+[F2-E4-T3 now implements the scoped validator/export](../Simulation-Draw-Count-Family-Export.md).
+Eight authentic rows pass in the validated example game; four partial inputs
+remain refused. This does not upgrade general diagnostics or their readiness.
+The [completion review](Draw-Count-Family-Completion-Review.md) bounds certification.
 
 ## Ordered eligibility gates
 
@@ -186,7 +187,7 @@ and a rejected example does not require deleting its diagnostic record.
 The revised F2-E2-T2 request-only design is complete; the earlier restricted
 predicate was explicitly retired, not proved. Subsequent F2-E3-T2 V30 request
 support and F2-E1-T3 V31 hand-limit capture/reader are complete (scoped).
-**F2-E4-T3** is selected next for the scoped validator/derived artifact, with
-actual capability/provenance validation; the design alone does not certify it. Outcome export is conditional future work after an objective needs
+**F2-E4-T3** is now Complete (scoped), including actual capability/provenance
+validation and the derived ledger. The design alone did not certify it. Outcome export is conditional future work after an objective needs
 it, not a new implementation requirement of this design batch. F2 stays In
 progress and all current exports stay trainingReady=false.
