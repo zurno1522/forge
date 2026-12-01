@@ -12,7 +12,7 @@ until work cannot proceed, with a separate review/commit per item, repairs of
 current/prior-scope defects before progressing, and new gaps owned/reprioritized.
 **F3-E2-T2** is now Complete (scoped) after completed F1-E4-T5.
 Current selection is **F3-E2-T3**; consumer/capture/native declaration activation
-are complete and ST4 actual artifact validation is next. Follow F3-E2-T3
+and actual artifact validation are complete; F3-E2-T4 declaration evidence is next. Follow F3-E2-T3
 paired recorder/reader, T4 declaration evidence, T5 ordering/damage witnesses,
 and T6 actual-manifest validation in dependency order. Then apply the same process
 to the concrete reactive/mulligan tasks. Select/decompose each before editing;
@@ -981,7 +981,7 @@ remain separate items; no planning gap is used as a premature blocker.
   behavior and no retained published engine references.
 - **F3-E2-T3-ST3 — Complete (scoped):** exact-native declaration observation, accounting V2,
   collector receipt/close and header activation after both sides pass.
-- **F3-E2-T3-ST4 — Selected next:** real full/filtered examples, old-reader refusal,
+- **F3-E2-T3-ST4 — Complete (scoped):** real full/filtered examples, old-reader refusal,
   legacy artifact comparison, final scope/gap review before T4 native evidence.
 - **F3-E2-T3-ST5 — Complete (scoped), design clarification:** a saturated
   shared admission counter already has COUNTER_OVERFLOW status, but proposed P
@@ -1104,3 +1104,25 @@ Next **ST4** validates actual seeded full/filtered game exports and old-reader
 refusal against this clean producer. Missing engine close is still censored;
 T4 stages/workers/engine continuation and T5 ordering/damage callbacks are
 explicitly outstanding. No combat model inputs, learner or readiness activated.
+
+## F3-E2-T3-ST4 actual validation and task completion
+
+Clean producer `3c6f598f4a4` ran one native seeded Constructed green/red game
+(seed 12111), normal outcome. Both stream representations pass the strict
+consumer: **13 attack / 5 block roots**, 226 callback starts and native terminals,
+zero source observation failures and complete source accounting. Decision,
+choice, example and structural-validation artifact bytes match full/filtered.
+Old reader refuses capability 2 before artifacts; pre-start shuffle order remains.
+All 18 diagnostic roots are correctly censored for unobserved engine close.
+[Receipt](../assessments/F3-E2-T3/actual-artifact-validation.json) pins revision,
+archives, source/artifact hashes, logs, counts and limits;
+[actual examples](../assessments/F3-E2-T3/actual-declaration-examples.json) include
+nonempty native attack and block returns. Exact consumer source hashes still
+match the completed 33-stream/230-artifact legacy byte receipt. No repeated
+historical campaign, strength comparison or readiness claim is inferred.
+
+T3 is **Complete (scoped)**. Review found no new runtime/consumer defect in the
+actual game; reconciled stale feature-index status and producer availability
+prose. Missing stage/worker/engine continuation evidence is the already selected
+**F3-E2-T4**, not a reason to fabricate closes. Actual order/damage callers remain
+T5 and initial combat-manifest review T6. Continue T4 next under current authority.

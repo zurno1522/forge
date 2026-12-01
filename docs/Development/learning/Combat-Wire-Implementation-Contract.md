@@ -5,8 +5,10 @@
 This consolidates the [origin/actor](Combat-Origin-Actor-Contract.md),
 [assignment/commit](Combat-Assignment-Commit-Contract.md) and
 [ordering/damage](Combat-Ordering-Damage-Contract.md) decisions. Names and limits
-below are selected proposals for implementation, not capabilities of today's
-producer or reader. Recheck version availability when implementation is selected.
+below define the selected diagnostic implementation contract. F3-E2-T3 now
+implements the strict V2 consumer and native declaration starts/returns. T4
+stage/worker/engine continuation and T5 ordering/damage callers remain next;
+capability availability must follow the current execution plan.
 
 ## First delivery and permission boundary
 

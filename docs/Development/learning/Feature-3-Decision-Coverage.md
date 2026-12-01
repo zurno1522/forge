@@ -1,7 +1,8 @@
 # F3 — Expand decision coverage
 
-Status: **Planned** for feature implementation. The source-pinned branch inventory
-F3-E1-T2 is Complete (scoped); family contracts follow before implementation.
+Status: **In progress**. The source-pinned inventory and three family diagnostic
+contracts are complete (scoped). Combat native declarations and the paired V2
+consumer are implemented; stages/engine evidence and order/damage remain next.
 
 ## Feature outcome
 
@@ -121,7 +122,8 @@ Necessary subtasks of **F3-E1-T2**:
 
 ## F3-E2 — Combat choices and declaration provenance
 
-Status: **In progress**; engine ingress implemented, recording pending.
+Status: **In progress**; engine ingress, native declaration recording and paired
+V2 consumption are complete (scoped). T4/T5 evidence/other callbacks remain.
 
 **Contribution:** explain the choices that produce attacks, blocks, ordering and
 damage allocations, including when later validation changes the proposed plan.
@@ -181,15 +183,16 @@ F3-E2-T1's concrete design subtasks, discovered/assigned by the ST1 inventory:
 
 These subtasks settle the initial COMBAT_DIAGNOSTICS_V1 proposal. The first
 implementation freezes diagnostic request/result/stages; safe combat model inputs,
-action semantics and eligibility stay under F2-E1-T4. F3-E2 implementation has started with T2; recording is pending:
-no new runtime schema or feature-ready claim follows from completed design.
+action semantics and eligibility stay under F2-E1-T4. F3-E2-T2/T3 now supply ingress and paired native declaration recording/consumption.
+Diagnostic V2 is active; design completion alone did not activate it, and broader
+family/feature completion still requires T4–T6.
 
 Concrete implementation tasks from ST4; the execution plan selects each bounded item:
 
 | Task | Contribution and dependency | Acceptance / evidence |
 | --- | --- | --- |
 | **F3-E2-T2 — Add contextual engine seams without activation** (Complete, scoped) | Combat request/context variants and additive controller dispatch; depends on F1-E4-T5 shared observer seam, no AI dependency in engine. | Actual virtual dispatch, unchanged native result/mutation/exception, legacy observer once, context-only noop/failure isolation, async payloads and original event ordering. |
-| **F3-E2-T3 — Implement paired source-free V2 recording and consumption** (In progress) | Recorder/owner frame, strict reader, collector/accounting V2 and transactional diagnostic export; depends T2. | Actual lifecycle, exact shapes, evidence not terminals, request identity/retirement, shared admission/work, legacy bytes, mixed versions, old-reader refusal and rollback; both sides pass before activation. |
+| **F3-E2-T3 — Implement paired source-free V2 recording and consumption** (Complete, scoped) | Recorder/owner frame, strict reader, collector/accounting V2 and transactional diagnostic export; depends T2. | Actual lifecycle, exact shapes, evidence not terminals, request identity/retirement, shared admission/work, legacy bytes, mixed versions, old-reader refusal and rollback; both sides pass before activation. |
 | **F3-E2-T4 — Record declaration stages and explicit engine commitment** | Native assignment/expiry/search, bounded primitive worker evidence, later cost/repair/retry/commit; depends T3. | Real native/helper/PhaseHandler units, zero-versus-expiry, cancelled/interrupted/late workers, unchanged deadlines/RNG/order, source/sink failure, bounded retirement and same-valued distinct requests. |
 | **F3-E2-T5 — Record order/insertion/allocation and application** | Actual Combat typed questions; own subject scope, not delegated banding/noncombat; depends T3. | Pre-sort input, constrained insertion, null sequence/map/empty/defender, first/normal/retry, invalid/partial diagnostics, callback/return identity and no helper pseudo-choice. |
 | **F3-E2-T6 — Validate the initial combat manifest and review epic gaps** | Clean-source actual examples, full/filtered/legacy compatibility and scoped completion; depends T4/T5. | Honest branch/accounting/unknowns, focused rare-path fixtures, censored runs, fixed allowances/retirement and original engine events including shuffles before GAME_STARTED. |
@@ -396,4 +399,14 @@ F3-E2-T3-ST3 is **Complete (scoped)**: native declaration recording, original-
 controller lifetime and paired choice/accounting capability activation pass
 [201 Java cases](../assessments/F3-E2-T3/producer-validation.json). ST4 actual
 exports remain next. Engine stage/continuation and order/damage recording remain
-T4/T5, so F3-E2-T3's overall validation gate is still In progress.
+T4/T5; the subsequent ST4 actual-artifact gate below completes T3's scoped acceptance.
+
+F3-E2-T3-ST4 and overall T3 are **Complete (scoped)**: the clean-source
+[actual artifact receipt](../assessments/F3-E2-T3/actual-artifact-validation.json)
+validates one normal seeded green/red game, 13 attacks and 5 blocks, 226 starts/
+native terminals, zero source failures, full/filtered dataset/choice byte parity
+and old-reader refusal. [Actual examples](../assessments/F3-E2-T3/actual-declaration-examples.json)
+retain both families. All 18 roots honestly remain censored without engine close.
+The exact consumer sources still match the 33-stream/230-file legacy receipt.
+Remaining stages/worker/engine continuation are T4, order/damage T5, final combat
+manifest/epic review T6. No learning projection/readiness or benchmark claim.
