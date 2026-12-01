@@ -91,7 +91,7 @@ does not mean those decisions are resolved, a campaign ran, or F4 is complete.
 
 #### F4-E1-T2: Audit the OptionalDraw heuristic's hand-limit behavior
 
-Status: **Planned; source finding from F2-E1-T3 review.** Prioritize before
+Status: **Complete (scoped)**: native OptionalDraw correction and source/PR audit. Prioritize this corrected baseline before
 freezing a draw-count heuristic baseline or finalizing that comparator's charter.
 This does not block F2 input/export implementation.
 
@@ -107,9 +107,37 @@ check current upstream/PRs, decide intended heuristic behavior, and implement an
 selected fix with direct selector regressions and bounded/widened arithmetic.
 Compare original/corrected baseline identities explicitly; a heuristic change is
 not evidence that the observation exporter or a learned pilot improved play.
-Evidence currently establishes the source path, not an upstream reproduction or
-fix. [PR candidate PR-007](../Upstream-PR-Candidates.md#pr-007-optionaldraw-hand-limit-heuristic)
+[Validation](../assessments/F4-E1-T2/validation.json) records four failures in
+11 native cases before the fix and 471 selected cases passing afterward. Unlimited
+requests ignore the inactive maximum; widened arithmetic clamps before narrowing.
+Request minimum/library cap and Laboratory Maniac behavior are retained. Pinned
+upstream master has the same defective branch; scoped PR search/patch review
+found no superseding fix. Upstream runtime was not executed. [PR candidate PR-007](../Upstream-PR-Candidates.md#pr-007-optionaldraw-hand-limit-heuristic)
 tracks possible upstream submission; no PR is created here.
+
+#### F4-E1-T3: Audit adjacent repeat-count and draw-policy hand-limit handling
+
+Status: **Planned; source finding from F4-E1-T2 review.** Prioritize before a
+benchmark includes these affected policy paths. This is not part of the completed
+OptionalDraw numeric fix and does not block F3's coverage inventory.
+
+Problem/evidence: AiController's separate RepeatDraw branch still uses int hand
+headroom plus engine RNG without the unlimited flag; Trade Secrets supplies
+AILogic RepeatDraw through ChooseNumberEffect (default range 0..99). DrawAi's
+play/target assessment also reads a finite computerMaxHandSize in several branches.
+Those are distinct questions from the current draw-request count. Do not blindly
+apply the OptionalDraw formula to number of repeats, two-sided draw effects,
+life costs or playability.
+
+Deliverable/acceptance: inventory actual callers/units and existing engine guards,
+reproduce relevant unlimited/overflow/library cases through the real policy
+modules, check current upstream/PR overlap (including PR #12677), settle intended
+heuristics, and propose/implement only the demonstrated corrections with focused
+regressions. Preserve actual request bounds and engine RNG use, or explicitly
+version any intentional change. Record original/corrected baseline identities.
+This item currently records source concerns; it claims no reproduction or fix.
+Dependencies: F2 request/unit distinctions, F4 comparator scope, and actual script
+call paths. No learner, coverage recording or benchmark campaign is authorized.
 
 ### F4-E2: Held-out corpus and seat design
 

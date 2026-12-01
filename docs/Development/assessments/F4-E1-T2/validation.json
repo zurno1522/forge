@@ -1,0 +1,59 @@
+{
+  "task": "F4-E1-T2",
+  "sourceBaseRevision": "2229df9b1a0",
+  "files": [
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiController.java",
+      "sha256": "761971470cdf8c5789fb6af88871859ddbbca84157a6adf1a3d3f8d9b9b899a1"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/OptionalDrawNumberTest.java",
+      "sha256": "0c70e07a859c0cfaf98ab37197ef79822df7143f45eb2dc8c31be1c87729682c"
+    }
+  ],
+  "nativeRegressionBefore": {
+    "log": "/workspace/work/f4-optional-draw/native-red.log",
+    "sha256": "303a88fc57e90fcbc340468c3d91393213e3ac20f6d36e37d4ad101a5b50fabf",
+    "tests": 11,
+    "failures": 4,
+    "errors": 0
+  },
+  "nativeRegressionAfter": {
+    "log": "/workspace/work/f4-optional-draw/native-green.log",
+    "sha256": "d1f577cf855103edaa705aee1930f58e8a2c8e0856c6f39a52550203faeb66c8",
+    "selectedTests": 471,
+    "newOptionalDrawCases": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "upstream": {
+    "revision": "517475bb4b374a3c3419cf644ddb03d28078ded3",
+    "fileBlob": "19b43862ce29447e0be7c0ea166ba61b5632de36",
+    "sameDefectiveBranch": true,
+    "patchesReviewed": [
+      12677,
+      12713,
+      11493,
+      11448
+    ],
+    "supersedingFixIdentified": false,
+    "scope": "Pinned master file plus scoped PR text searches/top results and four potentially relevant patches; not an exhaustive search of every open branch."
+  },
+  "review": {
+    "currentScopeDefectsRemaining": [],
+    "newOwnedFinding": "F4-E1-T3: actual RepeatDraw/Trade Secrets caller and broader DrawAi hand-limit assumptions; audit separately before affected benchmark.",
+    "preserved": [
+      "Existing finite heuristic within normal range",
+      "Request minimum and library cap",
+      "Laboratory Maniac branch",
+      "No new RNG, events, callbacks or identifiers"
+    ]
+  },
+  "limits": [
+    "Local native selector runtime was tested; upstream source matches the defective branch but upstream runtime/reactor was not executed.",
+    "No additional game, benchmark campaign, playing-strength or timing claim.",
+    "F2 source example games retain their original f8bb84f6065 producer provenance; this is a distinct corrected baseline revision.",
+    "No PR was created."
+  ]
+}

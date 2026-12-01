@@ -1,0 +1,422 @@
+{
+  "commit": "517475bb4b374a3c3419cf644ddb03d28078ded3",
+  "fileBlob": "19b43862ce29447e0be7c0ea166ba61b5632de36",
+  "queries": {
+    "prs_optional": [],
+    "prs_hand": [
+      {
+        "number": 11740,
+        "title": "Implement Rulebreaker (+Partial implementation of DeckRule)",
+        "url": "https://github.com/Card-Forge/forge/pull/11740"
+      }
+    ],
+    "prs_overflow": [
+      {
+        "number": 10376,
+        "title": "fix(ui): scale auto-icons by min(w,h) to prevent overflow in narrow panels",
+        "url": "https://github.com/Card-Forge/forge/pull/10376"
+      },
+      {
+        "number": 10514,
+        "title": "Improve multiplayer AI interaction decisions",
+        "url": "https://github.com/Card-Forge/forge/pull/10514"
+      },
+      {
+        "number": 9421,
+        "title": "Added flying animation for flying creatures",
+        "url": "https://github.com/Card-Forge/forge/pull/9421"
+      },
+      {
+        "number": 12454,
+        "title": "TRK cards (26th October)",
+        "url": "https://github.com/Card-Forge/forge/pull/12454"
+      },
+      {
+        "number": 10061,
+        "title": "Old Border Shandalar: Complete reward system overhaul with card tiers",
+        "url": "https://github.com/Card-Forge/forge/pull/10061"
+      },
+      {
+        "number": 9642,
+        "title": "Network multiplayer optimization (delta sync + testing)",
+        "url": "https://github.com/Card-Forge/forge/pull/9642"
+      },
+      {
+        "number": 8601,
+        "title": "CountersPutAi: prevent AI from going overflow with Hero's Bane",
+        "url": "https://github.com/Card-Forge/forge/pull/8601"
+      }
+    ],
+    "open_draw": [
+      {
+        "number": 12677,
+        "title": "AI planeswalker and wheel logic improvements",
+        "url": "https://github.com/Card-Forge/forge/pull/12677"
+      },
+      {
+        "number": 12713,
+        "title": "AI mulligan: stop counting tucked cards twice",
+        "url": "https://github.com/Card-Forge/forge/pull/12713"
+      },
+      {
+        "number": 11493,
+        "title": "Improve hybrid AI evaluation of costs and delayed effects",
+        "url": "https://github.com/Card-Forge/forge/pull/11493"
+      },
+      {
+        "number": 12251,
+        "title": "Allow eight more Fallen Empires cards in authored AI decks",
+        "url": "https://github.com/Card-Forge/forge/pull/12251"
+      },
+      {
+        "number": 12253,
+        "title": "Offer a draw instead of auto-ending the game on a suspected loop",
+        "url": "https://github.com/Card-Forge/forge/pull/12253"
+      },
+      {
+        "number": 12367,
+        "title": "Let an item manager choose its price symbol in the image view",
+        "url": "https://github.com/Card-Forge/forge/pull/12367"
+      },
+      {
+        "number": 11448,
+        "title": "Stop the AI seeking a card its library cannot supply",
+        "url": "https://github.com/Card-Forge/forge/pull/11448"
+      },
+      {
+        "number": 13069,
+        "title": "Improve optional and mixed-permanent sacrifice choices",
+        "url": "https://github.com/Card-Forge/forge/pull/13069"
+      },
+      {
+        "number": 12976,
+        "title": "Unknown Event Philadelphia 23: Poison Tolerance (6 Cards)",
+        "url": "https://github.com/Card-Forge/forge/pull/12976"
+      },
+      {
+        "number": 12120,
+        "title": "Enable Always Yes/No auto-yields for mandatory triggers",
+        "url": "https://github.com/Card-Forge/forge/pull/12120"
+      },
+      {
+        "number": 13036,
+        "title": "Add per-output UI scaling and native Wayland window support",
+        "url": "https://github.com/Card-Forge/forge/pull/13036"
+      },
+      {
+        "number": 7831,
+        "title": "Cleanup: Delayed cantrips",
+        "url": "https://github.com/Card-Forge/forge/pull/7831"
+      },
+      {
+        "number": 12577,
+        "title": "Fix TDM and FRA booster odds and add seeded prerelease and echoed pair support",
+        "url": "https://github.com/Card-Forge/forge/pull/12577"
+      },
+      {
+        "number": 12906,
+        "title": "forge-gui-web: MVP",
+        "url": "https://github.com/Card-Forge/forge/pull/12906"
+      },
+      {
+        "number": 12218,
+        "title": "Garruk, Veiled Butcher: fix the Beast token and the discard (and twelve other cards)",
+        "url": "https://github.com/Card-Forge/forge/pull/12218"
+      },
+      {
+        "number": 9863,
+        "title": "feat: make \"Auto\" mulligan button smarter",
+        "url": "https://github.com/Card-Forge/forge/pull/9863"
+      },
+      {
+        "number": 10952,
+        "title": "Improve lobby sleeve icon downscaling",
+        "url": "https://github.com/Card-Forge/forge/pull/10952"
+      },
+      {
+        "number": 11879,
+        "title": "Make Conspiracy draft network compatible",
+        "url": "https://github.com/Card-Forge/forge/pull/11879"
+      },
+      {
+        "number": 10232,
+        "title": "DanDan Variant",
+        "url": "https://github.com/Card-Forge/forge/pull/10232"
+      },
+      {
+        "number": 12110,
+        "title": "Separate priority questions from input handling in human controller",
+        "url": "https://github.com/Card-Forge/forge/pull/12110"
+      }
+    ],
+    "hand_size": [
+      {
+        "number": 12713,
+        "title": "AI mulligan: stop counting tucked cards twice",
+        "url": "https://github.com/Card-Forge/forge/pull/12713"
+      },
+      {
+        "number": 12677,
+        "title": "AI planeswalker and wheel logic improvements",
+        "url": "https://github.com/Card-Forge/forge/pull/12677"
+      },
+      {
+        "number": 12741,
+        "title": "Adventure: items can start cards in hand and raise maximum hand size",
+        "url": "https://github.com/Card-Forge/forge/pull/12741"
+      },
+      {
+        "number": 9863,
+        "title": "feat: make \"Auto\" mulligan button smarter",
+        "url": "https://github.com/Card-Forge/forge/pull/9863"
+      },
+      {
+        "number": 12755,
+        "title": "Adventure: effects run card-script lines at battle start",
+        "url": "https://github.com/Card-Forge/forge/pull/12755"
+      },
+      {
+        "number": 9325,
+        "title": "Create illusory_thoughts.txt",
+        "url": "https://github.com/Card-Forge/forge/pull/9325"
+      },
+      {
+        "number": 12823,
+        "title": "Adventure: global and biome level effects",
+        "url": "https://github.com/Card-Forge/forge/pull/12823"
+      },
+      {
+        "number": 9638,
+        "title": "YECL: Aquatic Subtlety",
+        "url": "https://github.com/Card-Forge/forge/pull/9638"
+      },
+      {
+        "number": 12230,
+        "title": "Fixes to lobby, deck generation, and netplay",
+        "url": "https://github.com/Card-Forge/forge/pull/12230"
+      },
+      {
+        "number": 11845,
+        "title": "AI: prevent hangs when choosing a damage source",
+        "url": "https://github.com/Card-Forge/forge/pull/11845"
+      },
+      {
+        "number": 11474,
+        "title": "Some Card Updates/Fixes",
+        "url": "https://github.com/Card-Forge/forge/pull/11474"
+      },
+      {
+        "number": 13053,
+        "title": "Don't rescale card images below 3x3 after aspect fit",
+        "url": "https://github.com/Card-Forge/forge/pull/13053"
+      },
+      {
+        "number": 12467,
+        "title": "Expand DeckPlan, AI Sideboard Advisor",
+        "url": "https://github.com/Card-Forge/forge/pull/12467"
+      },
+      {
+        "number": 9978,
+        "title": "Added Psychic Frog AI logic for blocking and attacking",
+        "url": "https://github.com/Card-Forge/forge/pull/9978"
+      },
+      {
+        "number": 10660,
+        "title": "Route opponent-hand reveal and discard through FloatingZone on desktop",
+        "url": "https://github.com/Card-Forge/forge/pull/10660"
+      },
+      {
+        "number": 10615,
+        "title": "Route libgdx-port checks through the target GUI",
+        "url": "https://github.com/Card-Forge/forge/pull/10615"
+      },
+      {
+        "number": 10461,
+        "title": "Fix mobile network-client freeze on blocking dialog prompts",
+        "url": "https://github.com/Card-Forge/forge/pull/10461"
+      },
+      {
+        "number": 9050,
+        "title": "Houston mulligan feature",
+        "url": "https://github.com/Card-Forge/forge/pull/9050"
+      },
+      {
+        "number": 10061,
+        "title": "Old Border Shandalar: Complete reward system overhaul with card tiers",
+        "url": "https://github.com/Card-Forge/forge/pull/10061"
+      },
+      {
+        "number": 10676,
+        "title": "Add Ctrl+0 select-min hotkey for FloatingZone",
+        "url": "https://github.com/Card-Forge/forge/pull/10676"
+      }
+    ],
+    "unlimited_method": [],
+    "max_method": [
+      {
+        "number": 12713,
+        "title": "AI mulligan: stop counting tucked cards twice",
+        "url": "https://github.com/Card-Forge/forge/pull/12713"
+      }
+    ]
+  },
+  "review": [
+    {
+      "pr": 12677,
+      "url": "https://github.com/Card-Forge/forge/pull/12677",
+      "files": [
+        {
+          "filename": "forge-ai/src/main/java/forge/ai/ComputerUtilAbility.java",
+          "mentionsOptionalDraw": false,
+          "mentionsNumber": false
+        },
+        {
+          "filename": "forge-ai/src/main/java/forge/ai/ComputerUtilCost.java",
+          "mentionsOptionalDraw": false,
+          "mentionsNumber": false
+        },
+        {
+          "filename": "forge-ai/src/main/java/forge/ai/SpecialCardAi.java",
+          "mentionsOptionalDraw": false,
+          "mentionsNumber": false
+        },
+        {
+          "filename": "forge-ai/src/main/java/forge/ai/ability/DiscardAi.java",
+          "mentionsOptionalDraw": false,
+          "mentionsNumber": false
+        },
+        {
+          "filename": "forge-gui/res/cardsfolder/r/reforge_the_soul.txt",
+          "mentionsOptionalDraw": false,
+          "mentionsNumber": false
+        },
+        {
+          "filename": "forge-gui/res/cardsfolder/w/wheel_of_fortune.txt",
+          "mentionsOptionalDraw": false,
+          "mentionsNumber": false
+        }
+      ],
+      "optionalDrawMatches": []
+    },
+    {
+      "pr": 12713,
+      "url": "https://github.com/Card-Forge/forge/pull/12713",
+      "files": [
+        {
+          "filename": "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java",
+          "mentionsOptionalDraw": false,
+          "mentionsNumber": false
+        },
+        {
+          "filename": "forge-ai/src/main/java/forge/ai/simulation/ComboPlan.java",
+          "mentionsOptionalDraw": false,
+          "mentionsNumber": false
+        },
+        {
+          "filename": "forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloStormTest.java",
+          "mentionsOptionalDraw": false,
+          "mentionsNumber": false
+        },
+        {
+          "filename": "forge-gui-desktop/src/test/java/forge/ai/simulation/OpeningHandTest.java",
+          "mentionsOptionalDraw": false,
+          "mentionsNumber": false
+        }
+      ],
+      "optionalDrawMatches": []
+    },
+    {
+      "pr": 11493,
+      "url": "https://github.com/Card-Forge/forge/pull/11493",
+      "files": [
+        {
+          "filename": "forge-ai/src/main/java/forge/ai/simulation/OnePlaySafetyChecker.java",
+          "mentionsOptionalDraw": false,
+          "mentionsNumber": false
+        },
+        {
+          "filename": "forge-game/src/main/java/forge/game/ability/effects/DelayedTriggerEffect.java",
+          "mentionsOptionalDraw": false,
+          "mentionsNumber": false
+        },
+        {
+          "filename": "forge-game/src/main/java/forge/game/trigger/TriggerHandler.java",
+          "mentionsOptionalDraw": false,
+          "mentionsNumber": false
+        },
+        {
+          "filename": "forge-gui-desktop/src/test/java/forge/ai/simulation/OnePlaySafetyCheckerTest.java",
+          "mentionsOptionalDraw": false,
+          "mentionsNumber": false
+        }
+      ],
+      "optionalDrawMatches": []
+    },
+    {
+      "pr": 11448,
+      "url": "https://github.com/Card-Forge/forge/pull/11448",
+      "files": [
+        {
+          "filename": "forge-ai/src/main/java/forge/ai/SpellApiToAi.java",
+          "mentionsOptionalDraw": false,
+          "mentionsNumber": false
+        },
+        {
+          "filename": "forge-ai/src/main/java/forge/ai/ability/SeekAi.java",
+          "mentionsOptionalDraw": false,
+          "mentionsNumber": false
+        },
+        {
+          "filename": "forge-gui-desktop/src/test/java/forge/ai/ability/SeekAiTest.java",
+          "mentionsOptionalDraw": false,
+          "mentionsNumber": false
+        }
+      ],
+      "optionalDrawMatches": []
+    }
+  ],
+  "querySpecifications": [
+    {
+      "key": "prs_optional",
+      "query": "\"OptionalDraw\"",
+      "state": "all",
+      "topn": 10
+    },
+    {
+      "key": "prs_hand",
+      "query": "\"unlimited\" \"draw\"",
+      "state": "all",
+      "topn": 10
+    },
+    {
+      "key": "prs_overflow",
+      "query": "\"overflow\" \"hand\"",
+      "state": "all",
+      "topn": 10
+    },
+    {
+      "key": "open_draw",
+      "query": "draw AI",
+      "state": "open",
+      "topn": 20
+    },
+    {
+      "key": "hand_size",
+      "query": "\"hand size\"",
+      "state": "all",
+      "topn": 20
+    },
+    {
+      "key": "unlimited_method",
+      "query": "isUnlimitedHandSize",
+      "state": "all",
+      "topn": 20
+    },
+    {
+      "key": "max_method",
+      "query": "getMaxHandSize",
+      "state": "all",
+      "topn": 20
+    }
+  ]
+}

@@ -30,7 +30,7 @@ checks each epic against the initial DRAW_COUNT_REQUEST_V1 contract; generic
 readiness remains false and broader families are outside this completed scope.
 
 The user's instruction to continue through the list includes bug/gap review and
-reprioritization after each item. Current next work is **F4-E1-T2**, the newly
+reprioritization after each item. **F4-E1-T2 is Complete (scoped)**, the newly
 identified existing OptionalDraw heuristic audit, before freezing that baseline:
 reproduce native unlimited-hand/overflow behavior, check current upstream/PRs,
 and make any confirmed, unsuperseded correction with actual selector tests in
@@ -70,7 +70,8 @@ implementation or user acceptance of every unresolved design choice.
 | --- | --- | --- | --- |
 | Completed implementation batch | F2-E3-T2-ST2 / F2-E3-T2-ST3 in [Feature 2](Feature-2-Training-Contract.md) | Implement compatible V30 native draw witness and reader/report support, with own gap review and separate commits. | Complete (scoped). Producer/reader compatibility validated before publication. No new streams consumed by an old reader. Follow the completed ST1 API/wire/dispatch contract. |
 | Completed initial-family batch | F2-E1-T3, then F2-E4-T3 in [Feature 2](Feature-2-Training-Contract.md) | V31 chooser hand-limit capture/reader, then opt-in scoped eligibility/derived export with actual tuple validation. | Both Complete (scoped); required inputs, tuple validation and actual family artifacts pass. Separate owners/commits. No global readiness flip, learner or benchmark campaign. |
-| Newly prioritized baseline audit, after F2 export | F4-E1-T2 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Reproduce/audit OptionalDraw unlimited-hand and arithmetic behavior; check upstream before selecting a policy fix. | Planned source finding; precedes freezing the draw baseline/charter, does not block current F2 input/export. |
+| Newly prioritized baseline audit, after F2 export | F4-E1-T2 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Reproduce/audit OptionalDraw unlimited-hand and arithmetic behavior; check upstream before selecting a policy fix. | Complete (scoped): native policy fixed, 471 Java cases pass, scoped upstream/PR review found no superseding branch. Keep corrected baseline identity distinct. |
+| New adjacent-policy audit, before affected baseline | F4-E1-T3 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Audit RepeatDraw and DrawAi finite-hand assumptions with actual caller/unit tests before selecting a correction. | Planned source concerns, separate from OptionalDraw. Does not block F3 inventory. |
 | Parallel design candidate | F4-E1-T1 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Versioned benchmark-charter proposal: comparison arms, corpus/budgets, dependencies and open decisions. | Design only; seeded test evidence can be reused, but no experiment campaign or hold-out data selection is silently finalized. |
 | Later | F3-E1-T2 and family design tasks in [Feature 3](Feature-3-Decision-Coverage.md) | Complete branch/entry inventories and combat/reactive/mulligan contracts informed by F2. | Coverage implementation gets its own selected stories/tasks after contracts and dependencies are resolved. |
 | Last | F5-E1-T1 in [Feature 5](Feature-5-Narrow-Learned-Pilot.md) | Bounded pilot/objective proposal once prerequisites are available. | Blocked/planned; no learner, neural framework or model authority is selected now. |
@@ -437,3 +438,21 @@ complete opportunity count or learner is claimed.
 Reprioritized next: F4-E1-T2 existing OptionalDraw baseline audit, then F3-E1-T2
 branch/decision coverage inventory. F4 charter design can proceed in parallel;
 benchmark campaigns and F5 runtime work remain behind their design/dependency gates.
+
+## F4-E1-T2 native OptionalDraw correction and review
+
+Pinned master `517475bb4b3` still has the defective OptionalDraw formula. Scoped
+PR searches and four relevant patches did not supersede it. Native selector
+regressions fail 4 of 11 cases before correction; all 471 selected Java cases
+pass after ignoring inactive maxima for unlimited players and using wide finite
+arithmetic until the final clamp. Existing min/library and Laboratory Maniac
+behavior is retained; no new RNG, events or recording paths.
+[Source/test/upstream evidence](../assessments/F4-E1-T2/validation.json); PR-007
+is updated, not submitted. No upstream runtime or strength/game result is claimed.
+
+Review found adjacent RepeatDraw/DrawAi hand-limit assumptions with different
+actual units/callers. Added **F4-E1-T3**, prioritized before any benchmark using
+those paths. Do not apply a count formula to repeat/assessment decisions without
+reproduction and current upstream review. No remaining OptionalDraw numeric
+scope defect was established. Next selected design: **F3-E1-T2**, branch/entry
+inventory; F4 charter and adjacent audit retain their separate design gates.

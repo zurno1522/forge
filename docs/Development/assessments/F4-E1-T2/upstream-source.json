@@ -1,0 +1,9 @@
+{
+  "repository": "Card-Forge/forge",
+  "revision": "517475bb4b374a3c3419cf644ddb03d28078ded3",
+  "file": "forge-ai/src/main/java/forge/ai/AiController.java",
+  "gitBlob": "19b43862ce29447e0be7c0ea166ba61b5632de36",
+  "url": "https://github.com/Card-Forge/forge/blob/517475bb4b374a3c3419cf644ddb03d28078ded3/forge-ai/src/main/java/forge/ai/AiController.java",
+  "excerpt": "        } else if (\"OptionalDraw\".equals(logic)) {\n            int cardsInLib = player.getCardsIn(ZoneType.Library).size();\n            if (cardsInLib >= max && player.isCardInPlay(\"Laboratory Maniac\")) {\n                return max;\n            }\n            int cardsInHand = player.getCardsIn(ZoneType.Hand).size();\n            int maxDraw = Math.min(player.getMaxHandSize() + 2 - cardsInHand, max);\n            int maxCheckLib = Math.min(maxDraw, cardsInLib);\n            return Math.max(min, maxCheckLib);\n",
+  "scope": "Pinned upstream source matches the defective local branch; upstream runtime/test-reactor was not executed."
+}

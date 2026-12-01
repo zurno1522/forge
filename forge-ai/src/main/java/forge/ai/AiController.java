@@ -3322,10 +3322,10 @@ public class AiController {
             if (cardsInLib >= max && player.isCardInPlay("Laboratory Maniac")) {
                 return max;
             }
-            int cardsInHand = player.getCardsIn(ZoneType.Hand).size();
-            int maxDraw = Math.min(player.getMaxHandSize() + 2 - cardsInHand, max);
-            int maxCheckLib = Math.min(maxDraw, cardsInLib);
-            return Math.max(min, maxCheckLib);
+            final long handAllowance = player.isUnlimitedHandSize() ? max
+                    : (long) player.getMaxHandSize() + 2 - player.getCardsIn(ZoneType.Hand).size();
+            final long cappedDraw = Math.min(Math.min(handAllowance, max), cardsInLib);
+            return (int) Math.max(min, cappedDraw);
         } else if ("RepeatDraw".equals(logic)) {
             int remaining = player.getMaxHandSize() - player.getCardsIn(ZoneType.Hand).size()
                     + MyRandom.getRandom().nextInt(3);

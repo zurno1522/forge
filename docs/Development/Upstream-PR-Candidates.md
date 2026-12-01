@@ -2,7 +2,7 @@
 
 Review log for changes to consider submitting to [Card-Forge/forge](https://github.com/Card-Forge/forge). Entries are proposals, not published PRs. Recheck upstream master and open PRs before writing them up; shared-file overlap does not necessarily supersede a fix.
 
-Last review and upstream validation: **2026-11-14**, upstream master `eace840dc308de4e385132f9c07fc5bfad3fbfd2` (2.0.17-SNAPSHOT).
+PR-001/002/006 historical review and upstream validation: **2026-11-14**, upstream master `eace840dc308de4e385132f9c07fc5bfad3fbfd2` (2.0.17-SNAPSHOT).
 
 | ID | Proposed change | Status | Suggested submission |
 | --- | --- | --- | --- |
@@ -12,7 +12,7 @@ Last review and upstream validation: **2026-11-14**, upstream master `eace840dc3
 | PR-004 | Widen engine identifiers and dependent lookups to 64 bits | Implemented locally; classification and upstream review pending | Capacity/hardening enhancement candidate; review public API and multiplayer compatibility costs before proposing |
 | PR-005 | Preserve full IDs in multiplayer delta keys | Implemented with PR-004; classification and upstream review pending | Review the packed-key range limitation independently; determine whether it warrants a separate bug-fix PR |
 | PR-006 | Prevent startup stage writes from reviving a completed game | Reproduced locally; same unguarded source on fetched master; no superseding fix identified in scoped open-PR review | Separate engine lifecycle fix; adapt portable regression and rerun current upstream/CI before submission |
-| PR-007 | Respect unlimited hand size and avoid overflow in OptionalDraw number heuristic | Source finding during V31 review; not yet reproduced against upstream or fixed | Audit under F4-E1-T2 before freezing the draw-count baseline; check upstream/PRs first |
+| PR-007 | Respect unlimited hand size and avoid overflow in OptionalDraw number heuristic | Fixed locally; native regressions fail before/pass after; same defective branch on pinned master; no superseding fix identified in scoped PR review | Focused AI policy bug-fix candidate; rerun portable upstream tests/current PR check before submission |
 
 ## PR-001: temporary grants and expiry in copied games
 
@@ -187,14 +187,26 @@ the ordinary producer wire contract. No upstream PR is opened.
 
 ## PR-007: OptionalDraw hand-limit heuristic
 
-Added 2026-12-01, source baseline `fd831e138e7`. AiController.chooseNumber's
-OptionalDraw branch computes `getMaxHandSize() + 2 - cardsInHand` in int arithmetic
-without checking isUnlimitedHandSize. The inactive numeric maximum can influence
-an unlimited-hand heuristic return, and extreme signed maxima can overflow.
-This is an existing native heuristic concern, separate from the V31 recording
-component, which preserves tagged values and leaves the selector unchanged.
+Reviewed 2026-12-01 under F4-E1-T2. AiController.chooseNumber's OptionalDraw
+branch used a stale finite maximum when hand size was unlimited and computed
+finite headroom in int arithmetic. The branch now ignores inactive maxima for
+unlimited players and uses long arithmetic through the final minimum/library/
+request clamps before narrowing. Ordinary finite behavior and Laboratory Maniac
+handling remain unchanged.
 
-Owner: [F4-E1-T2](learning/Feature-4-Learning-Benchmarks.md#f4-e1-t2-audit-the-optionaldraw-heuristics-hand-limit-behavior).
-Planned work: native selector reproductions, upstream/PR check, intended policy
-and arithmetic decision, then a focused implementation/regression commit if
-selected. No upstream equivalence, reproduction result or fix is claimed yet.
+Eleven actual native-selector regressions fail four cases before the fix; 471
+selected Java cases pass afterward. This is a general native AI policy fix,
+separate from the learning/recording additions. The original source is still on
+upstream master `517475bb4b374a3c3419cf644ddb03d28078ded3`, AiController blob
+`19b43862ce29447e0be7c0ea166ba61b5632de36`. Scoped text searches and patches
+#12677, #12713, #11493 and #11448 did not supersede this branch. This is not an
+exhaustive open-branch search or upstream runtime validation.
+
+[Validation/source/PR receipts](assessments/F4-E1-T2/validation.json) and
+[F4-E1-T2](learning/Feature-4-Learning-Benchmarks.md#f4-e1-t2-audit-the-optionaldraw-heuristics-hand-limit-behavior)
+record the scoped repair. Adjacent RepeatDraw/DrawAi policy concerns remain
+[F4-E1-T3](learning/Feature-4-Learning-Benchmarks.md#f4-e1-t3-audit-adjacent-repeat-count-and-draw-policy-hand-limit-handling),
+with their actual callers/units and upstream overlap to audit separately. No PR
+has been created; recheck upstream and adapt/run a portable regression before
+submission. Corrected/original baseline revisions must remain distinct in future
+experiments; this patch is not evidence of learned-policy improvement.
