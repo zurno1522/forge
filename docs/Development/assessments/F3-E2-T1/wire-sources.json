@@ -1,0 +1,76 @@
+{
+  "task": "F3-E2-T1-ST4",
+  "sourceRevision": "92e171a75b701769095c218cf408d8980dcafbe4",
+  "scope": "Design only; strict combat V2 wire, bounded diagnostic work/worker evidence, accounting/export migration and planned implementation tasks",
+  "files": [
+    {
+      "path": "forge-game/src/main/java/forge/game/event/EventEmissionObserver.java",
+      "sha256": "ca990bbbf5b53a2cffaccfa76e7c4954a4d75e21fbddcdb93468796f0818a0da"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/Game.java",
+      "sha256": "19cc1bdaa2a3e64a15b3e7742571a3edb067c5b9d7805456b7651ed19f0cde9c"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/player/PlayerController.java",
+      "sha256": "eae0ec409ee2a77ed7128649310472b5dac644d73ba34cf8a49af95adf7fcc7e"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/phase/PhaseHandler.java",
+      "sha256": "b4c4543c56f2f1f98fe1fc76812e32edd794144d8213d6dca6b41420e5f43fd2"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/combat/Combat.java",
+      "sha256": "b7e4048e8be05e2be710f6b6351af50b7a441e33f5a34b06b9f02540fa5c3508"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiChoiceRecorder.java",
+      "sha256": "9fa991778f8923fe393a713a498dfe33c3c61c60b74208a14787ce67ad0ce46a"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiInputContext.java",
+      "sha256": "3070fa17a6b7fb31eaf23530817f4faebcbef39ae9365479847698e2096e7e4c"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiInputAdmission.java",
+      "sha256": "889bffac978943a8b2410bc7051af4c54574928591027a3a8befb2769801064a"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiObservationAccounting.java",
+      "sha256": "9f3f420871a98cbae97ed3fe32a73519d36c486e2359b08c8a22f4bfd99f2a9e"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiAttackController.java",
+      "sha256": "671168474898eae53c5e4c63744af955ca05a6c5b26c5578dd92ed6cf93d6423"
+    },
+    {
+      "path": "forge-gui-desktop/src/main/java/forge/view/SimulationTraceCollector.java",
+      "sha256": "46338427262cc9d0f3bfe0cbdc5d2ccc66e5d640f162c2ae752c80537ff87538"
+    },
+    {
+      "path": "forge-gui-desktop/src/main/java/forge/view/SimulationTraceRun.java",
+      "sha256": "b9f067390561fd2511b0fc2eb8b711d073eee7f1fb6fe2d38249822fe5d4ee0a"
+    },
+    {
+      "path": "tools/decision-records/export.py",
+      "sha256": "056e062c1699000260c5bff6f067d4ec668c3c4875a798f369122b4402a18d39"
+    },
+    {
+      "path": "tools/decision-records/choice_events.py",
+      "sha256": "7de022dda5c66df61edc278fcd003237db9c6f1b3336ea16799dfa3606fe1337"
+    },
+    {
+      "path": "tools/decision-records/observation_accounting.py",
+      "sha256": "ac1beeef44c19d56b65cd0ed4fa1d2944c2a704f9eb3098cda7231a9f8121e0b"
+    }
+  ],
+  "runtimeValidation": "Not applicable: no implementation or schema activation",
+  "remainingOwners": [
+    "F3-E2-T2",
+    "F3-E2-T3",
+    "F3-E2-T4",
+    "F3-E2-T5",
+    "F3-E2-T6",
+    "F2-E1-T4"
+  ]
+}

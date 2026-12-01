@@ -55,6 +55,19 @@ are features versus diagnostics. Raw engine IDs/timestamps are not model keys.
 | F2-E1-T2: Specify the selected family's model input/perspective contract | Complete (scoped), design only. [Draw-count input contract](Draw-Count-Input-Contract.md) defines exact permitted components, local associations/collection meaning, timing, missingness and tagged LIMITED/UNLIMITED hand-limit semantics. | Source evidence and positive/negative cases distinguish inactive numeric maxima, hidden ordering and unavailable inputs. No new capture or readiness is delivered. E2/E4 own effect sufficiency and eligibility. |
 | F2-E1-T3: Capture the chooser's effective hand-limit input | Complete (scoped); [V31 capture/reader](../Simulation-Chooser-Hand-Limit-Input.md) passes 460 selected Java tests and 480 Python tests with real output/legacy checks. ST1 specifies planned V31 policy.chooserHandLimit / coverage.chooserHandLimit and HAND_LIMIT omissions at admitted native draw requests only. | Acceptance: finite signed values, unlimited with no inactive numeric feature/getter, frozen entry, off/copy/closed bypass, two/three work units, failure isolation and V31 producer/consumer/legacy tests. Preserve callback/result/exception/RNG/order and budgets. [Input design](Draw-Count-Input-Contract.md#hand-limit-meaning-and-capture-design), [wire contract](Draw-Count-Interface-Version-Contract.md#v31-separate-effective-chooser-hand-limit). |
 
+
+**F2-E1-T4 — Define the combat learning-input contract** — **Planned**, later
+family scope. F3-E2's [diagnostic wire contract](Combat-Wire-Implementation-Contract.md)
+deliberately omits inputContext and freezes raw requests/stages only. Specify
+permitted own/public state, local entity bindings, pre-mutation timing, budget
+and version placement; coordinate received-constraint/action-domain/eligibility
+decisions with F2-E2/E3/E4 before implementation. Acceptance: concrete supported
+combat tuple, hidden-world/order invariance, diagnostic-versus-feature allowlist,
+complete/refused example specifications and meaningful producer/reader test plan.
+No V31 draw permission or raw combat ID/order automatically becomes a feature.
+This future contract does not reopen the completed initial draw-family scope or
+block F3's explicitly diagnostic recording delivery.
+
 COV-003 typed-request receipt implementation has its primary home in F2-E2-T1;
 this epic reuses it as a dependency. Privacy/timing-specific repairs remain in
 F2-E1-T1, including
@@ -263,5 +276,5 @@ contract, per [feature-gate review](Draw-Count-Family-Completion-Review.md).
 F2-E4-T3 and its ST1–ST6 increments are complete, including the current-item
 provenance and non-AI repairs. No F2 implementation is active. Broader families
 require their own selected contracts; general trainingReady remains false.
-Next priorities are F4-E1-T2's existing OptionalDraw baseline audit and F3-E1-T2's
-coverage boundary inventory. F4 campaigns and F5 implementation remain gated.
+OptionalDraw audit and F3 source inventory are complete (scoped); F3 family
+design is current. F2-E1-T4 is a later combat learning contract, not active capture. F4 campaigns and F5 implementation remain gated.

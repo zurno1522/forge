@@ -146,7 +146,7 @@ to the new combat operation rather than creating that link from card-ID equality
   timeout completion, invalid/team repair and later committed events. Preserve
   source event order and full/filtered shared fields. Report unobserved branches.
 
-**F3-E2-T1 — Design the first combat recording contract** — **In progress**.
+**F3-E2-T1 — Design the first combat recording contract** — **Complete (scoped), design only**.
 Resolve whole-assignment versus incremental-choice representation, the initial
 formats/roles, available-domain semantics and operation/commit joins using the
 F3-E1 manifest. Specify producer, exporter, compatibility and behavior-based test
@@ -164,13 +164,30 @@ F3-E2-T1's concrete design subtasks, discovered/assigned by the ST1 inventory:
 - **F3-E2-T1-ST3 — Complete (scoped), design:** [ordering/damage contract](Combat-Ordering-Damage-Contract.md),
   received-order freeze, permutation versus insertion, DEFER/MAP/UNAVAILABLE,
   null-key defender, actual actor/step and application-versus-damage meaning.
-- **F3-E2-T1-ST4 — Selected next, required before implementation:** consolidate exact
-  V2 wire/rows, capture/worker evidence bounds, source/consumer migration and
-  independently reviewable implementation stories. This closes the specification
-  gap between the scoped design slices and executable acceptance.
+- **F3-E2-T1-ST4 — Complete (scoped), design:** [wire/limits/implementation contract](Combat-Wire-Implementation-Contract.md),
+  exact V2 sum types, existing choice-row/manifest migration, callback versus
+  evidence receipts, shared allowances, bounded primitive workers and planned
+  implementation tasks. No combat model projection is implied by V31.
 
-These subtasks must settle their contracts before combat recording implementation;
-no new runtime schema or feature-ready claim follows from the inventory.
+These subtasks settle the initial COMBAT_DIAGNOSTICS_V1 proposal. The first
+implementation freezes diagnostic request/result/stages; safe combat model inputs,
+action semantics and eligibility stay under F2-E1-T4. F3-E2 is still Planned:
+no new runtime schema or feature-ready claim follows from completed design.
+
+Concrete implementation tasks from ST4, all **Planned, not selected**:
+
+| Task | Contribution and dependency | Acceptance / evidence |
+| --- | --- | --- |
+| **F3-E2-T2 — Add contextual engine seams without activation** | Engine-owned request/context types, additive controller/observer dispatch; no AI dependency in engine. | Actual virtual dispatch, unchanged native result/mutation/exception, legacy observer once, context-only noop/failure isolation, async payloads and original event ordering. |
+| **F3-E2-T3 — Implement paired source-free V2 recording and consumption** | Recorder/owner frame, strict reader, collector/accounting V2 and transactional diagnostic export; depends T2. | Actual lifecycle, exact shapes, evidence not terminals, request identity/retirement, shared admission/work, legacy bytes, mixed versions, old-reader refusal and rollback; both sides pass before activation. |
+| **F3-E2-T4 — Record declaration stages and explicit engine commitment** | Native assignment/expiry/search, bounded primitive worker evidence, later cost/repair/retry/commit; depends T3. | Real native/helper/PhaseHandler units, zero-versus-expiry, cancelled/interrupted/late workers, unchanged deadlines/RNG/order, source/sink failure, bounded retirement and same-valued distinct requests. |
+| **F3-E2-T5 — Record order/insertion/allocation and application** | Actual Combat typed questions; own subject scope, not delegated banding/noncombat; depends T3. | Pre-sort input, constrained insertion, null sequence/map/empty/defender, first/normal/retry, invalid/partial diagnostics, callback/return identity and no helper pseudo-choice. |
+| **F3-E2-T6 — Validate the initial combat manifest and review epic gaps** | Clean-source actual examples, full/filtered/legacy compatibility and scoped completion; depends T4/T5. | Honest branch/accounting/unknowns, focused rare-path fixtures, censored runs, fixed allowances/retirement and original engine events including shuffles before GAME_STARTED. |
+
+The [implementation contract](Combat-Wire-Implementation-Contract.md#reviewable-implementation-tasks-and-acceptance)
+defines deliverables, exclusions, limits and behavioral acceptance for each.
+Decompose selected tasks further when needed; neither their listing nor completed
+design selects this runtime batch.
 
 ## F3-E3 — Reactive-priority decisions and deliberate passes
 
@@ -286,10 +303,11 @@ silently included in this observation inventory.
 
 F3-E1-T2-ST1–ST5 are Complete (scoped), source/design inventory only.
 [Shared requirements and exit review](Coverage-Shared-Boundary-Requirements.md)
-assign the remaining contracts. Current work is **F3-E2-T1** combat
-design: ST1 origin/actor and ST2 assignment/commit are complete (design). ST3
-order/allocation is also complete; ST4 exact wire/budget/implementation planning follows. Reactive and mulligan
-contracts have concrete Planned subtasks; no F3 runtime instrumentation is active.
+assign the remaining contracts. F3-E2-T1-ST1–ST4 combat design is Complete (scoped). The
+[wire/implementation exit review](Combat-Wire-Implementation-Contract.md#exit-review-and-priorities)
+assigns runtime T2–T6 as Planned and safe combat learning inputs to F2-E1-T4.
+Reactive and mulligan contracts have concrete Planned subtasks; no F3 runtime
+instrumentation is active. Next design candidate is F3-E3-T1-ST1.
 F2's initial draw-family contract remains Complete (scoped). F4 baseline/charter
 work retains its own owners; F5 and benchmark campaigns are not activated here.
 

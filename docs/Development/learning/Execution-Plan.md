@@ -34,10 +34,11 @@ reprioritization after each item. **F4-E1-T2 is Complete (scoped)**, the newly
 identified existing OptionalDraw heuristic audit, before freezing that baseline:
 reproduce native unlimited-hand/overflow behavior, check current upstream/PRs,
 and make any confirmed, unsuperseded correction with actual selector tests in
-its own commit. This is baseline correctness, not a benchmark campaign. F3-E1-T2-ST1–ST4 are Complete (scoped). Next selected design is **F3-E2-T1**,
-with ST1 origin/actor and ST2 assignment/commit design Complete (scoped). ST3
-ordering/allocation is Complete (scoped); ST4 exact wire/budget/story consolidation
-is selected next. F4-E1-T1 charter design may
+its own commit. This is baseline correctness, not a benchmark campaign. F3-E1-T2-ST1–ST5 source
+inventory and **F3-E2-T1-ST1–ST4** combat design are Complete (scoped).
+The [combat wire/implementation contract](Combat-Wire-Implementation-Contract.md)
+defines diagnostic V2, fixed limits and Planned runtime T2–T6; no recording
+implementation is selected. Next design candidate is **F3-E3-T1-ST1**. F4-E1-T1 charter design may
 proceed alongside it. No new coverage family implementation, learner, training
 run, campaign or deferred optimization is selected by this completion.
 
@@ -75,10 +76,12 @@ implementation or user acceptance of every unresolved design choice.
 | Newly prioritized baseline audit, after F2 export | F4-E1-T2 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Reproduce/audit OptionalDraw unlimited-hand and arithmetic behavior; check upstream before selecting a policy fix. | Complete (scoped): native policy fixed, 471 Java cases pass, scoped upstream/PR review found no superseding branch. Keep corrected baseline identity distinct. |
 | New adjacent-policy audit, before affected baseline | F4-E1-T3 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Audit RepeatDraw and DrawAi finite-hand assumptions with actual caller/unit tests before selecting a correction. | Planned source concerns, separate from OptionalDraw. Does not block F3 inventory. |
 | Parallel design candidate | F4-E1-T1 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Versioned benchmark-charter proposal: comparison arms, corpus/budgets, dependencies and open decisions. | Design only; seeded test evidence can be reused, but no experiment campaign or hold-out data selection is silently finalized. |
-| Later | F3-E1-T2 and family design tasks in [Feature 3](Feature-3-Decision-Coverage.md) | Complete branch/entry inventories and combat/reactive/mulligan contracts informed by F2. | Coverage implementation gets its own selected stories/tasks after contracts and dependencies are resolved. |
+| Current design sequence | F3-E3-T1, then F3-E4-T1 in [Feature 3](Feature-3-Decision-Coverage.md) | Reactive and mulligan contracts follow completed source inventories and combat contract. | Design only. F3-E2-T2–T6 runtime tasks remain Planned, not selected. F2-E1-T4 owns later combat learning inputs. |
 | Last | F5-E1-T1 in [Feature 5](Feature-5-Narrow-Learned-Pilot.md) | Bounded pilot/objective proposal once prerequisites are available. | Blocked/planned; no learner, neural framework or model authority is selected now. |
 
-F2's initial family is complete. F4-E1-T2 is next under the user's continued-list authorization; broader coverage design follows its prerequisite review.
+F2's initial family and F4-E1-T2 are complete (scoped). F3 inventory and combat
+design are complete (scoped); reactive/mulligan contracts are next design
+candidates. Runtime coverage implementation remains separately planned.
 Starting a selected task must
 update this file with its ID, scope, dependencies and acceptance/evidence links.
 The user may authorize a bounded group of already specified tasks; that does not
@@ -609,3 +612,32 @@ No remaining ST3 design defect was established. Exact combined record/row shape,
 worker evidence and capture bounds remain **F3-E2-T1-ST4**, selected next before
 implementation stories or coding. Source-wide unique-action counts stay unknown
 without an explicit engine witness; no parent/association is inferred by card ID.
+
+
+## F3-E2-T1-ST4 and combat design exit review
+
+Delivered [combat wire/limits/implementation contract](Combat-Wire-Implementation-Contract.md)
+and [source receipt](../assessments/F3-E2-T1/wire-sources.json). F3-E2-T1 is
+Complete (scoped), design only. Selected COMBAT_DIAGNOSTICS_V1 uses strict V2
+source-free alternatives; native terminal and later evidence are separate.
+Defined per-question/shared work, evidence/item/worker bounds, primitive worker
+freeze/cancellation unknowns, transient observer APIs, and actual existing
+choiceDatasetSchemaVersion/manifest migration. No runtime schema is activated.
+
+Review found current collector treats every non-STARTED record as terminal and
+full/filtered captures skip different engine events. Assigned explicit evidence
+receipt counters/validation and same-emission commit context, not inferred
+index/card links. Reconciled the row proposal with actual choices.jsonl and
+manifest.json: preserve V1 rows, add V2 rows/container declaration only for V2
+sources; no invented standalone choice manifest. Native null ordering results,
+worker in-flight missingness and capped evidence are explicit. Source receipts,
+local links/anchors/hierarchy and whitespace checked; no runtime tests/games
+claimed for this source/design item.
+
+New runtime tasks **F3-E2-T2–T6** are Planned with distinct deliverables,
+dependencies and actual-module acceptance. **F2-E1-T4** owns safe combat learning
+inputs/actions/eligibility; initial combat diagnostics deliberately omit
+inputContext rather than borrowing the draw-only profile. These are newly owned
+gaps, not implemented capabilities. Next design candidates are F3-E3-T1-ST1
+reactive ingress/pass, its remaining subtasks, then F3-E4-T1 mulligans. F4 audits/
+charter remain separate; no learner, runtime batch or campaign is selected.
