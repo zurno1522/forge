@@ -1,0 +1,65 @@
+{
+  "task": "F3-E1-T2-ST5",
+  "sourceRevision": "45dc959d59d",
+  "scope": "Source-only repair: parallel forced-attack worker result/deadline and mutation fence omitted from initial inventory; no runtime bug established",
+  "files": [
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiAttackController.java",
+      "sha256": "671168474898eae53c5e4c63744af955ca05a6c5b26c5578dd92ed6cf93d6423",
+      "anchors": {
+        "withDeadline": [
+          909,
+          1385
+        ],
+        "executor.invokeAll": [
+          974
+        ],
+        "combatClosed.set(true)": [
+          979
+        ],
+        "catch (AITimeoutTracker.Expired": [
+          1390
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiController.java",
+      "sha256": "761971470cdf8c5789fb6af88871859ddbbca84157a6adf1a3d3f8d9b9b899a1",
+      "anchors": {
+        "refineAttackWithFlatMonteCarlo": [
+          1662,
+          1713
+        ],
+        "catch (AITimeoutTracker.Expired": [
+          1627,
+          1714,
+          1780,
+          1800,
+          3108
+        ]
+      }
+    },
+    {
+      "path": "forge-core/src/main/java/forge/util/AITimeoutTracker.java",
+      "sha256": "47e44b339f1b2a19ede340440d0906f73fb4f7537e1d02587243ebeb439f9057",
+      "anchors": {
+        "class Expired": [
+          174
+        ],
+        "remainingNanos": [
+          221,
+          229,
+          231,
+          232
+        ],
+        "arm(": [
+          190,
+          193,
+          204
+        ]
+      }
+    }
+  ],
+  "acceptance": "Worker expiry-to-zero, timed join/interruption, ignored futures and Combat close/shutdown explicitly classified; no new worker emission/root-frame capture.",
+  "remainingOwner": "F3-E2-T1-ST2 explicit observed/unknown worker outcomes and observer lifetime before combat implementation"
+}

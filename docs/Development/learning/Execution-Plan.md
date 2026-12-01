@@ -555,3 +555,17 @@ no runtime tests/games are needed for the documentation-only slice. No remaining
 ST1 design defect was established. ST2 still owns attempt/cost/repair/commit
 witnesses and exact result/association shapes; ST3 owns order/insertion/allocation.
 The carrier is not asynchronous policy authority. Selected next: **F3-E2-T1-ST2**.
+
+## F3-E1-T2-ST5 prior-inventory repair found during ST2 design
+
+Added/prioritized ST5 before continuing the combat stage contract. The original
+inventory missed explicit native parallel forced-attack handling: withDeadline
+catches expiry and returns zero, timed invokeAll results are ignored, interruption
+restores the flag, and Combat's synchronized closed fence prevents late mutation
+before executor shutdown. Updated combat/shared requirements; source is unchanged.
+[Receipt](../assessments/F3-E1-T2/worker-sources.json). No runtime bug/new unit test
+or game is claimed. Observer hooks cannot go inside worker mutation locks or
+capture root/game frames in worker tasks. F3-E2-T1-ST2 must use explicit worker
+outcome facts or declared unknowns, not outer return/elapsed time, and preserve
+the native fence/deadline/wait behavior. Inventory repair Complete (scoped),
+ST2 assignment/commit design resumes with this corrected prerequisite.
