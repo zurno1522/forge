@@ -648,7 +648,7 @@ charter remain separate; no learner, runtime batch or campaign is selected.
 ## F3-E3-T1 selected design batch
 
 Under the user's continued-list instruction, select F3-E3-T1-ST1 → ST2 → ST3
-with gap review and a separate commit for each. ST1 is Complete (scoped), design; current next is ST2 candidate coverage.
+with gap review and a separate commit for each. ST1 is Complete (scoped), design; ST2 candidate design is now complete; current next is ST3 lifecycle/wire.
 ST1 acceptance covered actual engine
 priority ingress, original actor/window, null/empty/timeout/wait/hold semantics,
 unsupported paths and prospective module acceptance. Dependencies are completed
@@ -688,3 +688,23 @@ checks pass; no runtime test/game claimed. ST2 candidate/primitive buffer and ST
 parent/child/close fences own observation work. New F4-E1-T5 owns separate native
 lifecycle reproduction/upstream audit before affected baselines. ST2 resumes;
 this concern does not authorize rewriting native interruption or deadlines.
+
+
+## F3-E3-T1-ST2 candidate/planning design review
+
+Delivered [candidate contract](Reactive-Candidate-Contract.md) and
+[source receipt](../assessments/F3-E3-T1/candidate-sources.json), after ST6 repair.
+Defined observed native source/check/opinion versus legal-domain meaning,
+alternate-cost/target working-state mutation, current search versus fallback,
+scalar-only detached worker prefix and no new reactive root on workers.
+Reactive worker children are explicitly unsupported under a primitive scoped
+planning-suppression marker; legacy main-phase and real execution remain their
+own paths. No additional policy checks/selector calls are permitted.
+
+Review found the final own-stack veto can supersede earlier hold evidence and
+inner evaluation failure may produce outer normal null or a partial play.
+Refined/reconciled ST1 cause enum and exact precedence; retained independent
+native status and intermediate outcomes. No runtime code/test/game or confirmed
+engine defect claimed. Hashes, links/IDs and whitespace checked. ST3 owns exact
+schema/work/closure/action/child/consumer acceptance and concrete implementation
+items, including the separately owned broader worker-child lineage follow-up.

@@ -1,0 +1,28 @@
+{
+  "task": "F3-E3-T1-ST2",
+  "sourceRevision": "204b6bb713810141ccca9d4b55483d5f29f70f78",
+  "scope": "Design only: diagnostic observed candidate checks/planning/fallback, bounded detached worker prefix, explicit unsupported worker children, final pass-cause precedence",
+  "files": [
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiController.java",
+      "sha256": "761971470cdf8c5789fb6af88871859ddbbca84157a6adf1a3d3f8d9b9b899a1"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiDecisionRecorder.java",
+      "sha256": "03ed38d283ccfe29489b0af774f351e31c9a51771fc82ac1fe142fbabaebdaf4"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiChoiceRecorder.java",
+      "sha256": "9fa991778f8923fe393a713a498dfe33c3c61c60b74208a14787ce67ad0ce46a"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiActionTracker.java",
+      "sha256": "2caf8d77672aa59817365437b6c2503f54c4eb1b5847f7102ca7535c7a004994"
+    },
+    {
+      "path": "tools/decision-records/export.py",
+      "sha256": "056e062c1699000260c5bff6f067d4ec668c3c4875a798f369122b4402a18d39"
+    }
+  ],
+  "remainingOwner": "F3-E3-T1-ST3 exact schema/work/lifecycle/consumer and implementation tasks"
+}

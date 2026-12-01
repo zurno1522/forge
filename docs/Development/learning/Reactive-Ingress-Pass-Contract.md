@@ -111,7 +111,10 @@ as a replacement list. Returned object identity and mutation behavior are exact.
 
 Pass causes are observed native branch facts, never recovered by rerunning code:
 WAIT_FOR_MAIN, OWN_STACK_NO_RESPONSE, NO_APPROVED_CANDIDATES, SEARCH_HOLD,
-FALLBACK_NO_PLAY, AI_TIMEOUT or UNKNOWN. NO_APPROVED_CANDIDATES describes an
+FALLBACK_NO_PLAY, AI_TIMEOUT or UNKNOWN. ST2 refines this set with
+OWN_STACK_VETO and EVALUATION_TIMEOUT / EVALUATION_INTERRUPTED /
+EVALUATION_ERROR and [final-cause precedence](Reactive-Candidate-Contract.md#final-cause-and-intermediate-outcomes),
+while retaining intermediate facts separately. NO_APPROVED_CANDIDATES describes an
 exhausted audited heuristic/discovered pool, not all legal actions. SEARCH_HOLD
 requires a current actual search result with hold=true leading to this returned
 null; a stale lastFlatMcResult, configured search or no config cannot prove it.

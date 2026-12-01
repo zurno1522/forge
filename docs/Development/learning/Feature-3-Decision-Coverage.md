@@ -238,9 +238,11 @@ Concrete F3-E3-T1 design gaps from the ST2 inventory; all are design-only prereq
 - **F3-E3-T1-ST1 — Complete (scoped), design:** [priority ingress/pass contract](Reactive-Ingress-Pass-Contract.md),
   additive engine request, actual actor/window, native null versus empty/list,
   wait/hold/timeout cause and explicit unsupported control/copy/simulation paths.
-- **F3-E3-T1-ST2 — Selected next, design:** legality versus heuristic/search/directive candidate coverage,
-  alternate-cost/target planning, result rechecks and truthful fallback.
-- **F3-E3-T1-ST3:** new versioned parent/child/action/execution and repeated-priority
+- **F3-E3-T1-ST2 — Complete (scoped), design:** [candidate/planning contract](Reactive-Candidate-Contract.md),
+  native check versus opinion/heuristic/search coverage, target/alternate-cost
+  mutation, detached bounded worker prefix, unsupported worker children and final
+  null-cause precedence versus outer/inner failure.
+- **F3-E3-T1-ST3 — Selected next, design:** new versioned parent/child/action/execution and repeated-priority
   lifetimes, source closure/accounting and consumer migration; no relabeled
   MAIN_PHASE_PLAY_SELECTION outside its existing contract.
 
@@ -311,8 +313,8 @@ assign the remaining contracts. F3-E2-T1-ST1–ST4 combat design is Complete (sc
 [wire/implementation exit review](Combat-Wire-Implementation-Contract.md#exit-review-and-priorities)
 assigns runtime T2–T6 as Planned and safe combat learning inputs to F2-E1-T4.
 Reactive and mulligan contracts have concrete Planned subtasks; no F3 runtime
-instrumentation is active. ST1 reactive ingress/pass design is complete; ST2 candidate design is next,
-then ST3 lifecycle/wire, with separate review.
+instrumentation is active. ST1 ingress/pass and ST2 candidate design are complete; ST3 lifecycle/wire
+is next with its own review.
 F2's initial draw-family contract remains Complete (scoped). F4 baseline/charter
 work retains its own owners; F5 and benchmark campaigns are not activated here.
 
