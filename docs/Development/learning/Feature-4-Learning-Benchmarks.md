@@ -139,6 +139,25 @@ This item currently records source concerns; it claims no reproduction or fix.
 Dependencies: F2 request/unit distinctions, F4 comparator scope, and actual script
 call paths. No learner, coverage recording or benchmark campaign is authorized.
 
+#### F4-E1-T4: Review the existing London keep-count fix for the baseline
+
+Status: **Planned; known upstream proposal, not a duplicate fix.** Prioritize
+before recording/benchmarking an affected mulligan-policy baseline.
+
+Evidence: [F3's mulligan source audit](Mulligan-Boundary-Inventory.md) shows London
+tucks before keep while passing a total tuck count, and current native keep
+policy can count that removal again. Existing open
+[PR #12713](https://github.com/Card-Forge/forge/pull/12713) proposes a correction;
+its reviewed head is pinned in the [proposal receipt](../assessments/F3-E1-T2/mulligan-upstream-proposal.json).
+
+Deliverable/acceptance: recheck merge/supersession and current patch, reproduce
+with actual keep/rule modules, review London/Houston/Paris/free-count semantics
+and the supplied regressions, then backport the appropriate existing fix with
+provenance if still needed. Do not write a competing PR or silently reinterpret
+old recorded counts. Validate actual policy behavior and unchanged unaffected
+procedures; preserve original/corrected baseline identity. No runtime correction
+or independent reproduction is claimed by the inventory that created this item.
+
 ### F4-E2: Held-out corpus and seat design
 
 Status: **Planned**.

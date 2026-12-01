@@ -34,8 +34,8 @@ reprioritization after each item. **F4-E1-T2 is Complete (scoped)**, the newly
 identified existing OptionalDraw heuristic audit, before freezing that baseline:
 reproduce native unlimited-hand/overflow behavior, check current upstream/PRs,
 and make any confirmed, unsuperseded correction with actual selector tests in
-its own commit. This is baseline correctness, not a benchmark campaign. Current selected design is **F3-E1-T2-ST3**, mulligan branch inventory, after
-completed ST1 combat and ST2 reactive inventories; ST4 shared context/export follows. F4-E1-T1 charter design may
+its own commit. This is baseline correctness, not a benchmark campaign. Current selected design is **F3-E1-T2-ST4**, shared identity/closure/export
+requirements after completed combat, reactive and mulligan inventories. F4-E1-T1 charter design may
 proceed alongside it. No new coverage family implementation, learner, training
 run, campaign or deferred optimization is selected by this completion.
 
@@ -495,3 +495,22 @@ versioned consumer migration), before reactive recording. Source/method/caller,
 links/hierarchy and whitespace checked; no runtime bug or new runtime tests/games
 are claimed. No candidate pool or hint becomes a legal action mask.
 Selected next: **F3-E1-T2-ST3** mulligan inventory, then ST4 shared requirements.
+
+## F3-E1-T2-ST3 mulligan inventory and gap review
+
+Delivered [mulligan procedure/mutation inventory](Mulligan-Boundary-Inventory.md),
+[source receipt](../assessments/F3-E1-T2/mulligan-sources.json) and snapshot of
+existing open PR #12713. Reviewed all five rules, keep/no-ask and smart/fallback,
+batch mutation, total/remaining counts and later movement/finalization.
+
+Fixed a current design assumption now: normal mulligans occur after GAME_STARTED,
+before Play, so start mapping normally exists; phase and source ability can be
+absent. Keep pre-start shuffles and event order. Do not create fake spell/card
+sources to fit current standalone schema. Assigned F3-E4-T1-ST1 counts/procedure,
+ST2 source-free identity/closure, ST3 safe inputs/batch/consumer design.
+
+The known London keep-count concern has an existing upstream fix proposal;
+**F4-E1-T4** owns recheck, actual-module reproduction and appropriate backport
+before that baseline. No duplicate implementation or PR is made here. Validate
+source/methods/links/hierarchy/whitespace; no runtime test/game claim for this
+source-only item. Next selected: **F3-E1-T2-ST4**, shared contract requirements.

@@ -1,0 +1,238 @@
+{
+  "task": "F3-E1-T2-ST3",
+  "sourceRevision": "c94a6a7c133",
+  "scope": "All configured mulligan rules, native policy mutation/fallback, actual startup and consumer source requirements; source-only validation",
+  "files": [
+    {
+      "path": "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java",
+      "sha256": "808270fbbff6a2411ab5308ac2bf46541dbe62de67bf6f6fe8372c35f8b2257b",
+      "anchors": {
+        "mulliganKeepHand": [
+          965
+        ],
+        "tuckCardsViaMulligan": [
+          978
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiController.java",
+      "sha256": "761971470cdf8c5789fb6af88871859ddbbca84157a6adf1a3d3f8d9b9b899a1",
+      "anchors": {
+        "useSmartMulligan": [
+          2685
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/ComputerUtil.java",
+      "sha256": "caeb1c88861f9534ef8b839064222ca7d0c6c35fdb2637b29b9cb4fabb666020",
+      "anchors": {
+        "wantMulligan": [
+          2254
+        ],
+        "scoreHand": [
+          2178,
+          2256
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/simulation/OpeningHand.java",
+      "sha256": "9511d66c6b4cf980e83d83de2240e60c4a977552780708dafc44c76c629641d1",
+      "anchors": {
+        "boolean keep": [
+          110
+        ],
+        "toBottom": [
+          207
+        ],
+        "class Library": [
+          235
+        ]
+      }
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/MulliganService.java",
+      "sha256": "d4ced347709f261e0663edc964ca2e939cf60b0785f13bc2b6bef80724c21c90",
+      "anchors": {
+        "initializeMulligans": [
+          24,
+          29
+        ],
+        "mulliganKeepHand": [
+          80
+        ],
+        "canMulligan": [
+          79
+        ]
+      }
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/AbstractMulligan.java",
+      "sha256": "47c0c86d452936ba0a64677fda29d98a5886d6afe774395304c03e61bd238eef",
+      "anchors": {
+        "void mulligan": [
+          33,
+          61
+        ],
+        "void keep": [
+          51
+        ],
+        "afterMulligan": [
+          65
+        ]
+      }
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/LondonMulligan.java",
+      "sha256": "04e740c94823807958459c799a560ec00ad11664d4524548c251d348b1530316",
+      "anchors": {
+        "mulliganDraw": [
+          24
+        ],
+        "tuckCardsDuringMulligan": [
+          15,
+          26,
+          35
+        ]
+      }
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/HoustonMulligan.java",
+      "sha256": "a00f6ed6d39953728f590868633b9170152708670fa8e2be2dc417a646ae9ce2",
+      "anchors": {
+        "beforeFirstMulligan": [
+          25
+        ],
+        "boolean canMulligan": [
+          39
+        ],
+        "void keep": [
+          30
+        ]
+      }
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/OriginalMulligan.java",
+      "sha256": "9a1574484483f132b3cbe94aef8111c1cf133f4354f278e37e4ecf69742e3073",
+      "anchors": {
+        "canMulligan": [
+          13
+        ],
+        "mulliganDraw": [
+          37
+        ]
+      }
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/ParisMulligan.java",
+      "sha256": "e2cea7ef17999ab2c8b6e0b4746a35e8cb32a3ed4aff169661252ad86de4530a",
+      "anchors": {
+        "canMulligan": [
+          11
+        ],
+        "handSizeAfterNextMulligan": [
+          15
+        ]
+      }
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/VancouverMulligan.java",
+      "sha256": "dbec2adf8a0cf9f14a50c4b5f55d0b7990ed1964f044986e8cca95f53b859ff8",
+      "anchors": {
+        "afterMulligan": [
+          13,
+          14
+        ]
+      }
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/GameAction.java",
+      "sha256": "294caa309202f6fdebceaaa81019426f959672f391434707f53f685ac0dc668d",
+      "anchors": {
+        "GameEventGameStarted": [
+          2395
+        ],
+        "new MulliganService": [
+          2420
+        ],
+        "GameStage.Mulligan": [
+          2403
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiChoiceRecorder.java",
+      "sha256": "9fa991778f8923fe393a713a498dfe33c3c61c60b74208a14787ce67ad0ce46a",
+      "anchors": {
+        "ability != null": [
+          182
+        ]
+      }
+    },
+    {
+      "path": "forge-gui-desktop/src/main/java/forge/view/SimulationTraceCollector.java",
+      "sha256": "46338427262cc9d0f3bfe0cbdc5d2ccc66e5d640f162c2ae752c80537ff87538",
+      "anchors": {
+        "GameEventMulligan": [
+          201,
+          769
+        ],
+        "GAME_STARTED": [
+          381,
+          997
+        ]
+      }
+    },
+    {
+      "path": "tools/decision-records/choice_events.py",
+      "sha256": "7de022dda5c66df61edc278fcd003237db9c6f1b3336ea16799dfa3606fe1337",
+      "anchors": {
+        "abilityId": [
+          337,
+          396,
+          456,
+          610,
+          611,
+          820,
+          841,
+          926,
+          929,
+          948,
+          961,
+          965
+        ],
+        "sourceId": [
+          337,
+          396,
+          456,
+          961,
+          965,
+          1030,
+          1034,
+          1038
+        ]
+      }
+    },
+    {
+      "path": "tools/decision-records/export.py",
+      "sha256": "056e062c1699000260c5bff6f067d4ec668c3c4875a798f369122b4402a18d39",
+      "anchors": {
+        "GAME_STARTED": [
+          653,
+          658,
+          659,
+          730
+        ]
+      }
+    }
+  ],
+  "correction": "Normal mulligans are after GAME_STARTED but before GameStage.Play; preserve initial pre-start shuffles and avoid an invented earlier participant registry.",
+  "gapOwners": [
+    "F3-E4-T1-ST1 procedure/count/forced-choice semantics",
+    "F3-E4-T1-ST2 source-free pre-play identity and closure",
+    "F3-E4-T1-ST3 permitted inputs, batch/commit and schema/export",
+    "F4-E1-T4 review existing upstream PR #12713 before mulligan-policy baseline"
+  ]
+}

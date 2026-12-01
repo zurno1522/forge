@@ -1,0 +1,13 @@
+{
+  "repository": "Card-Forge/forge",
+  "number": 12713,
+  "url": "https://github.com/Card-Forge/forge/pull/12713",
+  "state": "open",
+  "merged": false,
+  "title": "AI mulligan: stop counting tucked cards twice",
+  "head": "fix/ai-mulligan-tucked-cards-counted-twice",
+  "headSha": "02022a35170d0616261e12690e5915e080eef900",
+  "base": "master",
+  "baseSha": "8b1c8546245f4d958dead05c9ea077cf972872ee",
+  "scope": "Existing open proposal for London keep-count normalization; not applied or independently validated here."
+}

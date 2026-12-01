@@ -93,7 +93,7 @@ substitute for auditing delegated calls, retries and nested operations.
 | Task | Status | Result / remaining acceptance |
 | --- | --- | --- |
 | **F3-E1-T1 — Document the existing result/entry baseline** | Complete (scoped) | The source table above identifies the controller methods and committed-event distinction from current repository code. [Decision-record scope](../Simulation-Decision-Records.md) confirms the missing families. This is documentation evidence only: no new instrumentation, runtime validation or full branch audit is claimed. |
-| **F3-E1-T2 — Audit complete branches and propose the initial manifests** | In progress; ST1 combat inventory Complete (scoped), ST2 reactive Complete (scoped), ST3 mulligan selected next | Produce the source-pinned manifest and resolve which operations are selectors, composite choices, applications, repairs or result facts. List unsupported formats/control perspectives and the exact scope proposed for each initial epic. No new recording implementation is included in this task. |
+| **F3-E1-T2 — Audit complete branches and propose the initial manifests** | In progress; ST1 combat inventory Complete (scoped), ST2 reactive Complete (scoped), ST3 mulligan Complete (scoped), ST4 shared contracts selected next | Produce the source-pinned manifest and resolve which operations are selectors, composite choices, applications, repairs or result facts. List unsupported formats/control perspectives and the exact scope proposed for each initial epic. No new recording implementation is included in this task. |
 
 Necessary subtasks of **F3-E1-T2**:
 
@@ -103,8 +103,9 @@ Necessary subtasks of **F3-E1-T2**:
 - **F3-E1-T2-ST2 — Complete (scoped):** [reactive branch inventory](Reactive-Boundary-Inventory.md),
   including engine ingress, early/guarded/timeout passes, policy directives,
   priority windows and heuristic/search/target/execution fallback.
-- **F3-E1-T2-ST3:** inventory keep/mulligan and bottoming entry/return/mutation
-  paths, including smart-policy fallback and repeated opening-hand procedures.
+- **F3-E1-T2-ST3 — Complete (scoped):** [mulligan branch inventory](Mulligan-Boundary-Inventory.md),
+  including all five rules, force/no-ask, actual after-GAME_STARTED pre-play
+  timing, raw/remaining counts, batch mutation, smart/fallback and existing PR #12713.
 - **F3-E1-T2-ST4:** attach actor/perspective, recording/copy guards, deadlines,
   cancellation, repeated calls and proposed versioned exporter behavior to the
   manifests. Identify unresolved decisions instead of selecting hidden defaults.
@@ -241,11 +242,12 @@ infrastructure. F3 owns the family-specific pregame capability change.
 - Use only the chooser's permitted hand and declared knowledge. Deck manifests,
   future draws and other players' private opening hands remain excluded unless
   separately authorized by F2.
-- Design pregame identity and export lifecycle explicitly. The current exporter
-  requires `GAME_STARTED` for games with decisions; setup timeouts without it
-  currently have no decision rows. A new pregame decision capability therefore
-  requires deliberate versioned validation, including cancellation before start.
-  Preserve legacy meanings and actual shuffles before `GAME_STARTED`.
+- Design pre-play identity/export explicitly. Source audit shows ordinary
+  mulligans occur after GAME_STARTED, before GameStage.Play; participant mapping
+  normally exists but phase/source-ability may not. Setup timeout without that
+  event still lacks a start mapping. Do not invent earlier identities or sources
+  or move existing initial shuffles/start events. Version any new source-free
+  decision shape, cancellation and truly earlier-startup support deliberately.
 - Validate repeated mulligans, batch/iterative bottoming, zero/forced returns,
   fallback, timeout/error closure and unchanged game results. Censored pregame
   termination must not become a draw reward or a successful keep label.
@@ -255,12 +257,27 @@ infrastructure. F3 owns the family-specific pregame capability change.
 version/identity proposal and compatibility/closure test matrix. Resolve the
 startup-lifecycle dependency with F2/F1 before creating implementation stories.
 
+Concrete F3-E4-T1 design gaps from ST3, all **Planned** before instrumentation:
+
+- **F3-E4-T1-ST1:** rule/free/round, total-versus-remaining counts, first-player
+  roles and force/no-ask; distinguish keep policy, hypothetical and actual bottom.
+- **F3-E4-T1-ST2:** source-free participant/lifetime after GAME_STARTED but before
+  play, absent phase/ability, repeated procedure, cancellation/setup failure;
+  treat truly earlier-startup choices as separate explicitly approved scope.
+- **F3-E4-T1-ST3:** own-hand snapshot before mutation, safe knowledge permissions,
+  smart/fallback and batch/order/commit meaning, versioned consumers/full-filtered
+  output and prospective F2 eligibility. No fake spell/card or borrowed later view.
+
+Existing London keep-count policy proposal PR #12713 is tracked under F4-E1-T4
+for review/reproduction/backport before the affected policy baseline; it is not
+silently included in this observation inventory.
+
 ## Execution boundary and next review
 
 Only F3-E1-T1 is complete, within its stated documentation scope. All other tasks
 are **Planned**, not **Ready**. The next F3 work is source inventory and contract
 design; current planning does not authorize combat, reactive or mulligan runtime
-changes. F2 remains the current project focus. F4 benchmark design can use these
+changes. F2's initial native draw contract is complete; F3 inventory is current. F4 benchmark design can use these
 planned coverage limits while proceeding in parallel.
 
 After each approved family increment, record what its implementation actually
