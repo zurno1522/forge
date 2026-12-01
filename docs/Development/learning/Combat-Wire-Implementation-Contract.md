@@ -193,11 +193,15 @@ EventBus delivery. Preserve every existing rules-event field and relative order;
 initial shuffles still precede GAME_STARTED. Decision-only output receives the
 same evidence. No adjacency/card-equality inference is needed to invent a link.
 
+The [shared context repair](Engine-Observation-Context-Contract.md) supersedes
+combat-specific hook names: F1-E4-T5 owns the engine seam; this family owns its
+sealed context variants and recorder. No per-family Game hook catalog.
+
 Transient hooks: EventEmissionObserver retains capture(Event) as its sole
-abstract method. Add default capture(Event, CombatObservationContext) delegating
-to it once, plus default captureCombat(CombatObservationContext) doing nothing.
+abstract method. Add default capture(Event, EngineObservationContext) delegating
+to it once, plus default captureObservation(EngineObservationContext) doing nothing.
 Game.fireEvent(Event, context) uses the contextual capture and posts the original
-event once; Game.observeCombat(context) invokes only the context hook. Both use
+event once; Game.observeEngine(context) invokes only the context hook. Both use
 the current failure isolation/removal/close channel. No recursive fireEvent from
 observer capture, null/fake Event, ambient request, AI dependency or live request
 in EventBus payloads. The collector resolves an original-owner frame and prepares
@@ -397,7 +401,7 @@ producer to an old reader. F2-E1-T4 remains a separate later learning contract.
 
 | Task | Deliverable / dependencies | Meaningful unit/module acceptance |
 | --- | --- | --- |
-| F3-E2-T2 | Add engine-owned request/context types and additive controller/observer entries; no recording activation. | Actual base/custom/native virtual dispatch once, unchanged return identity/input mutation/exception; original observer once, context-only default noop, observer failure removal/close, no context on async UI event, copy/close and exact event subsequence. |
+| F3-E2-T2 | Add combat request/context variants and additive controller entries; depend on F1-E4-T5 shared observer seam, no recording activation. | Actual base/custom/native virtual dispatch once, unchanged return identity/input mutation/exception; original observer once, context-only default noop, observer failure removal/close, no context on async UI event, copy/close and exact event subsequence. |
 | F3-E2-T3 | Paired V2 source-free recorder, reader, collector/accounting and transactional export; enable only after both sides pass. Depends T2. | Real recorder/reader lifecycle, omission and admission behavior; exact per-family V2 shapes, mixed V1/V2, old-reader refusal, legacy bytes, evidence not a terminal, malformed/invalid-native distinction, source/sink failure, no fake sources, frame identity/retirement and rollback. |
 | F3-E2-T4 | Native declaration stages, bounded worker evidence and engine cost/repair/commit witnesses. Depends T3. | Real assignment/heuristic/search/expiry paths, worker zero versus expiry, interrupted/cancelled/late workers, prefix cap/no new waits, existing deadline/RNG/callback behavior, actual cost declines/retry, same-valued different request identities, closure/failure at each stage. |
 | F3-E2-T5 | Contextual full ordering/insertion/allocation and application witnesses. Depends T3; preserve T4. | Actual Combat legacy/bypass/helper paths, pre-sort snapshots, insertion constraint, returned null list, map null versus empty/null-key defender, first/normal steps and shared-blocker retry, invalid/partial output, native exception/return identity and no new helper choice. |

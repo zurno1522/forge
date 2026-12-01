@@ -78,6 +78,11 @@ The proposed extension has two distinct paths:
    observation hook. Its default observer method does nothing; it never calls an
    old observer with a null/fake Event and never posts a new rules/UI event.
 
+The later [shared context contract](Engine-Observation-Context-Contract.md)
+consolidates both paths under EngineObservationContext / captureObservation /
+Game.observeEngine; F1-E4-T5 is the primary shared seam owner. Combat-specific
+variants retain this family's meanings.
+
 Both paths reuse existing observer-failure isolation/close semantics. Context
 records contain the request and native stage/outcome values, not an arbitrary
 parameter map, AI class, serialized ID authority or policy command. Native code

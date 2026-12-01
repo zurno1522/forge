@@ -766,3 +766,18 @@ Review assigned a new standard-bottom land accounting source concern to
 or fix claimed; native reproduction/upstream review precedes classification and
 affected baselines. Hashes/links/hierarchy/whitespace checked; no tests/games
 claimed for this design. ST2 source-free lifetime follows before ST3 wire/input.
+
+
+## F1-E4-T5-ST1 shared-context repair before mulligan lifetime design
+
+Mulligan ST2 review found combat-specific observer/Game method names would grow
+with each family. Added/prioritized **F1-E4-T5**, shared typed transient context
+extension, and completed its [ST1 design](Engine-Observation-Context-Contract.md).
+One sealed engine context sum and two default observer hooks preserve legacy
+functional dispatch, null/noop/failure/close and original EventBus delivery.
+Combat contracts now depend on this shared owner instead of implementing another
+family-specific hook. No runtime defect, API or schema change claimed.
+
+Source/hash/link/hierarchy/whitespace checks pass; no documentation-only test/game
+added. ST2 implementation is Planned before dependent recording. F3-E4-T1-ST2
+resumes now; family-specific lifetime/results/consumers remain their owners.

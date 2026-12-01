@@ -1,0 +1,27 @@
+{
+  "task": "F1-E4-T5-ST1",
+  "sourceRevision": "84dff6d6be32547cc9e727508b4c7f7b83d08518",
+  "scope": "Design repair only: one shared typed transient engine observation boundary, preserving original events/observer failure/lifetime; no runtime activation",
+  "files": [
+    {
+      "path": "forge-game/src/main/java/forge/game/Game.java",
+      "sha256": "19cc1bdaa2a3e64a15b3e7742571a3edb067c5b9d7805456b7651ed19f0cde9c"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/event/EventEmissionObserver.java",
+      "sha256": "ca990bbbf5b53a2cffaccfa76e7c4954a4d75e21fbddcdb93468796f0818a0da"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/event/GameEventAttackersDeclared.java",
+      "sha256": "7cbd6bc431dec3e062e966f3f277c1b962323f57db7292adc917a831deb8aafa"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/event/GameEventStartingHandFinalized.java",
+      "sha256": "5bf02330f832391374fe27c893cf5f7142147f531648141e22b808743dab37e7"
+    },
+    {
+      "path": "forge-gui-desktop/src/main/java/forge/view/SimulationTraceCollector.java",
+      "sha256": "46338427262cc9d0f3bfe0cbdc5d2ccc66e5d640f162c2ae752c80537ff87538"
+    }
+  ]
+}
