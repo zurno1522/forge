@@ -99,7 +99,7 @@ COMPLETE has a nonnull T and null reason; PREFIX has a nonnull bounded prefix T
 and a reason; UNAVAILABLE has null value and a reason. Scalar-only projections
 cannot be PREFIX. Reasons are the fixed enum ADMISSION_SAMPLED, BUDGET_EXHAUSTED,
 QUESTION_LIMIT, PREFIX_LIMIT, UNBOUND_REFERENCE, CAPTURE_FAILED, INTERRUPTED,
-CLOSED or UNSUPPORTED. Do not serialize exception text. Unexpected active capture
+CLOSED, COUNTER_OVERFLOW or UNSUPPORTED. Do not serialize exception text. Unexpected active capture
 failures also enter Game's existing observation-health channel.
 
 Lists preserve received/native iteration order as diagnostics. Each captured

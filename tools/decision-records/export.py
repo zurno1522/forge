@@ -24,6 +24,7 @@ Spool = _spool.Spool
 _choice_spec = importlib.util.spec_from_file_location('forge_choice_events', Path(__file__).with_name('choice_events.py'))
 _choices = importlib.util.module_from_spec(_choice_spec)
 _choice_spec.loader.exec_module(_choices)
+_combat = _choices._combat
 
 _audit_spec = importlib.util.spec_from_file_location('forge_coverage_audit', Path(__file__).with_name('coverage_audit.py'))
 _audit = importlib.util.module_from_spec(_audit_spec)
@@ -601,6 +602,7 @@ def load_run(path, *, games=None):
     records = 0
     accounting_starts = 0
     accounting_terminals = 0
+    accounting_evidence = 0
     file_hash = hashlib.sha256()
     with path.open('rb') as source:
         for line_number, raw in enumerate(source, 1):
@@ -615,9 +617,10 @@ def load_run(path, *, games=None):
                     require(kind == 'RUN_STARTED' and record.get('schemaVersion') == 1, 'file must start with supported RUN_STARTED')
                     require(record.get('streamKind') in (None, 'FULL_GAME_TRACE', 'AI_DECISIONS'), 'unsupported stream kind')
                     require(record.get('actionEventSchemaVersion') in (None, 1), 'unsupported action event schema')
-                    require(record.get('choiceEventSchemaVersion') is None or integer(record['choiceEventSchemaVersion']) and record['choiceEventSchemaVersion'] == 1, 'unsupported standalone choice capability')
+                    require(record.get('choiceEventSchemaVersion') is None or integer(record['choiceEventSchemaVersion']) and record['choiceEventSchemaVersion'] in (1, 2), 'unsupported standalone choice capability')
                     require(record.get('observationAccountingSchemaVersion') is None or integer(record['observationAccountingSchemaVersion'])
-                            and record['observationAccountingSchemaVersion'] == 1, 'unsupported observation accounting capability')
+                            and record['observationAccountingSchemaVersion'] in (1, 2), 'unsupported observation accounting capability')
+                    _combat.capabilities(record)
                     require(record.get('eventIndexMode', 'CONTIGUOUS') in ('CONTIGUOUS', 'SHARED_WITH_GAME_TRACE'), 'unsupported event index mode')
                     require(record.get('eventIndexMode') != 'SHARED_WITH_GAME_TRACE' or record.get('streamKind') == 'AI_DECISIONS', 'shared indices require a filtered decision stream')
                     require('runId' not in record or isinstance(record['runId'], str) and record['runId'], 'invalid runId')
@@ -693,9 +696,12 @@ def load_run(path, *, games=None):
                     elif kind == 'AI_ACTION_EXECUTION':
                         accept_execution(record, game)
                     elif kind == 'AI_SUBORDINATE_CHOICE':
-                        require(metadata.get('choiceEventSchemaVersion') == 1, 'undeclared standalone choice event')
+                        require(metadata.get('choiceEventSchemaVersion') in (1, 2), 'undeclared standalone choice event')
+                        if record.get('choice', {}).get('choiceSchemaVersion') == 2:
+                            require(metadata.get('choiceEventSchemaVersion') == 2 and metadata.get('combatChoiceSchemaVersion') == 1, 'undeclared source-free combat choice')
                         _choices.accept(record, game)
                         if record['choice']['status'] == 'STARTED': accounting_starts += 1
+                        elif record['choice']['status'] == 'EVIDENCE': accounting_evidence += 1
                         else: accounting_terminals += 1
                     elif kind in ACTION_EVENT_TYPES:
                         accept_action_event(record, game)
@@ -747,7 +753,8 @@ def load_run(path, *, games=None):
         require(finished.get(key) == expected_count, f'{path}: {key} disagrees with executions')
     metadata['sourceSha256'] = file_hash.hexdigest()
     try:
-        _accounting.validate(metadata, finished, len(games), accounting_starts, accounting_terminals, _choices.BOUNDARIES)
+        _accounting.validate(metadata, finished, len(games), accounting_starts, accounting_terminals, _choices.BOUNDARIES,
+                             accounting_evidence, _combat.BOUNDARIES)
     except ValueError as error:
         raise InvalidData(f'{path}: {error}') from error
     metadata.setdefault('runId', 'legacy-' + file_hash.hexdigest())
@@ -1051,7 +1058,7 @@ def make_coverage(runs, rows, *, spool=None):
     if declared_provenance:
         for name in ('targetChoiceProvenanceSnapshots', 'committedTargetChoiceOrigins'):
             summary[name] = count(name)
-    if any(run['metadata'].get('choiceEventSchemaVersion') == 1 for run in runs):
+    if any(run['metadata'].get('choiceEventSchemaVersion') in (1, 2) for run in runs):
         event_types, stages, statuses = collections.Counter(), collections.Counter(), collections.Counter()
         mode_links, mode_definitions, mode_plans, mode_capture = (collections.Counter() for _ in range(4))
         repeated_mode_refs = 0
@@ -1060,18 +1067,27 @@ def make_coverage(runs, rows, *, spool=None):
         choice_count = censored_count = 0
         history = collections.Counter()
         zone_history = collections.Counter()
+        row_versions = set()
+        combat_types, combat_statuses, combat_tags, combat_issues = (collections.Counter() for _ in range(4))
         for row in _choices.rows(runs):
             choice_count += 1
             start = row['start']; choice = start['choice']
+            row_versions.add(row['choiceDatasetSchemaVersion'])
+            censored_count += row['censored']
+            event_types[choice['choiceType']] += 1
+            statuses[row['status']] += 1
+            if choice['choiceSchemaVersion'] == 2:
+                combat_types[choice['choiceType']] += 1
+                combat_statuses[row['status']] += 1
+                combat_tags.update(event['choice']['tag'] for event in row['evidence'])
+                combat_issues.update(row['diagnosticValidation']['issues'])
+                continue
             audit.observe('CHOICE', choice['boundary'], choice.get('inputContext'), run_id=row['runId'],
                           game=row['game'], turn=start.get('turn'), player=choice['chooserPlayerId'],
                           turn_basis='CHOICE_START_EVENT', entry_location=choice.get('entryLocation'),
                           parameter_receipt=choice['options'].get('callbackParameters'))
             add_input_context(row['start']['choice'].get('inputContext'), 'CHOICE')
-            censored_count += row['censored']
-            event_types[row['start']['choice']['choiceType']] += 1
             stages[row['start']['choice']['stage']] += 1
-            statuses[row['status']] += 1
             zone_progress = choice['options'].get('zoneSelectionProgress')
             if zone_progress is not None:
                 zone_history['records'] += 1
@@ -1133,6 +1149,12 @@ def make_coverage(runs, rows, *, spool=None):
         summary.update(standaloneChoiceRecords=choice_count, censoredStandaloneChoices=censored_count,
                        standaloneChoiceTypes=dict(event_types), standaloneChoiceStages=dict(stages),
                        standaloneChoiceStatuses=dict(statuses))
+        if any(run['metadata'].get('choiceEventSchemaVersion') == 2 for run in runs):
+            summary['choiceDatasetSchemaVersions'] = sorted(row_versions)
+            summary['combatChoiceAudit'] = dict(schemaVersion=1, capability=_combat.CAPABILITY,
+                records=sum(combat_types.values()), byType=dict(combat_types), nativeStatuses=dict(combat_statuses),
+                evidenceTags=dict(combat_tags), diagnosticIssues=dict(combat_issues),
+                unobservedInvocationCount=None, policyProjection='UNSUPPORTED', trainingReady=False)
         if zone_history:
             summary['zoneSelectionProgress'] = dict(schemaVersion=1, scope='PRESENT_PROGRESS_COMPONENTS_ONLY', counts=dict(zone_history),
                 unobservedAttemptCount=None,
@@ -1190,10 +1212,12 @@ def make_coverage(runs, rows, *, spool=None):
     if declared_choices:
         summary['limitations'][0] = 'Main-phase play selection with an empty stack only; additional target-planning pool observations are restricted to these candidate evaluations. No mulligan, combat or reactive-priority decision coverage.'
         summary['limitations'].append('Subordinate target records cover selected heuristic pools during candidate evaluation, not every target chooser or all legal target sets. A candidate action link does not establish execution or a committed target; mode, X, payment and delegated/resolution choices remain outside this coverage.')
-    if any(run['metadata'].get('choiceEventSchemaVersion') == 1 for run in runs):
+    if any(run['metadata'].get('choiceEventSchemaVersion') in (1, 2) for run in runs):
         summary['limitations'][0] = 'Main-phase play selection plus observed subordinate callbacks. No complete mulligan, combat, reactive-priority or legal-choice coverage.'
         summary['limitations'] = [v for v in summary['limitations'] if not v.startswith('Subordinate target records cover')]
         summary['limitations'].append('Standalone choices cover instrumented target, mode, numeric/X and payment boundaries, including execution and resolution callbacks. Unknown parents, copied modes, missing option pools and capped prefixes remain explicit; alternatives are observed inputs, not complete legal plans.')
+        if 'combatChoiceAudit' in summary:
+            summary['limitations'].append('Source-free combat V2 diagnostics retain declared request/result/evidence only. Native completion, engine evidence, missing closure and worker uncertainty remain separate. They supply no model input, exhaustive legal assignment, paid cost, dealt damage, reward or training readiness; unknown source opportunities remain unknown.')
         summary['limitations'].append('Completed payment visitors are proposals, not proof of payment. Mana routine outcomes describe that routine only; finalized engine payment facts remain separate. Type text, counter tables and conversion matrices are marked unrecorded. Mana pool choices without an active ability context are not recorded.')
     if input_records:
         summary['limitations'].append('Inline input contexts cover audited boundaries only. CAPTURED means the named partial profile was captured, not complete Magic knowledge or every AI input. ABSENT means unavailable capability, not an empty view. Only inputContext.policy is the permitted feature projection; diagnostic joins, original option membership/order, manifests, outcomes and legacy observation fields are excluded. Disclosed facts have unresolved current-object associations. Stack coverage is profile-declared and bounded where supported; long-term historical knowledge remains incomplete. trainingReady remains false.')
@@ -1401,6 +1425,10 @@ def report_chunks(summary, runs):
     if 'entitySelectionHistory' in summary:
         yield from counter_line('Scoped entity-selection history: ', 'entitySelectionHistory')
     yield from _audit.markdown(summary['inputCoverageAudit'])
+    if 'combatChoiceAudit' in summary:
+        yield from lines('', '## Combat diagnostics', '',
+                         'Source-free records are diagnostics. Native return, engine commitment and dealt damage are separate; missing evidence is unknown and no policy projection is authorized.')
+        yield from counter_line('Combat: ', 'combatChoiceAudit')
     if 'observationAccounting' in summary:
         yield from lines('', '## Standalone invocation accounting', '')
         yield from counter_line('Accounting: ', 'observationAccounting')
@@ -1437,7 +1465,7 @@ COMPACT_KEYS = ('runs', 'games', 'decisions', 'executionStatuses', 'outcomeEligi
 
 
 def export_names(runs, family=None):
-    return EXPORT_NAMES + (('choices.jsonl',) if any(r['metadata'].get('choiceEventSchemaVersion') == 1 for r in runs) else ()) \
+    return EXPORT_NAMES + (('choices.jsonl',) if any(r['metadata'].get('choiceEventSchemaVersion') in (1, 2) for r in runs) else ()) \
         + (('draw-count-requests.jsonl', 'draw-count-manifest.json') if family == _family.OPTION else ())
 
 
@@ -1513,6 +1541,9 @@ def write_export(out, spool, summary, examples, *, family=None, family_summary=N
     games = spool.sequence('manifest_games', contexts())
     manifest = dict(datasetSchemaVersion=1, inputs=inputs, games=games)
     if 'standaloneChoiceRecords' in summary: manifest['choiceDatasetSchemaVersion'] = 1
+    if any(run['metadata'].get('choiceEventSchemaVersion') == 2 for run in spool.runs):
+        manifest.update(choiceDatasetSchemaVersion=2, choiceDatasetSchemaVersions=summary['choiceDatasetSchemaVersions'],
+                        combatCapabilities=[_combat.CAPABILITY])
     json_file('manifest.json', manifest)
     json_file('coverage.json', summary)
     with (out / 'coverage.md').open('w', encoding='utf-8') as sink:

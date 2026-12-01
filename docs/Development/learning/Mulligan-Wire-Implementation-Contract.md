@@ -70,7 +70,7 @@ P<T> is exactly {coverage,value,reason}: COMPLETE/non-null value/null reason;
 PREFIX/non-null bounded prefix/explicit reason; UNAVAILABLE/null/explicit reason.
 Scalar projections cannot be PREFIX. Reasons are ADMISSION_SAMPLED,
 BUDGET_EXHAUSTED, QUESTION_LIMIT, PREFIX_LIMIT, UNBOUND_REFERENCE, CAPTURE_FAILED,
-INTERRUPTED, CLOSED or UNSUPPORTED. Preserve native empty versus uncaptured.
+INTERRUPTED, CLOSED, COUNTER_OVERFLOW or UNSUPPORTED. Preserve native empty versus uncaptured.
 Unexpected active capture failure is also visible through existing health.
 
 request is exactly {cardsToReturn,countMeaning,hand}. cardsToReturn is the

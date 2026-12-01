@@ -14,6 +14,10 @@ _entry_spec.loader.exec_module(_entries)
 
 validate_entry_location = _entries.validate
 
+_combat_spec = importlib.util.spec_from_file_location('forge_combat_choices', Path(__file__).with_name('combat_choices.py'))
+_combat = importlib.util.module_from_spec(_combat_spec)
+_combat_spec.loader.exec_module(_combat)
+
 STAGES = {'CANDIDATE_EVALUATION', 'EXECUTION', 'RESOLUTION', 'CONTROLLER_CALLBACK',
           'DELEGATED_TARGET_SELECTION', 'TRIGGER_TARGET_SELECTION', 'EFFECT_COPY_TARGET_SELECTION',
           'RETARGET_SELECTION', 'PAYMENT', 'TRIGGER_PREPARATION'}
@@ -949,6 +953,8 @@ def selection(start, terminal):
 
 
 def accept(record, game):
+    if isinstance(record.get('choice'), dict) and record['choice'].get('choiceSchemaVersion') == 2:
+        return _combat.accept(record, game)
     require(set(record) <= {'type', 'game', 'eventIndex', 'turn', 'phase', 'choice'}, 'unexpected standalone choice diagnostics')
     c = record.get('choice')
     require(isinstance(c, dict) and integer(c.get('choiceSchemaVersion')) and c['choiceSchemaVersion'] == 1, 'unsupported standalone choice schema')
@@ -991,6 +997,7 @@ def accept(record, game):
                 and status in ('COMPLETED', 'DECLINED', 'ERROR'), 'invalid standalone choice terminal')
         require(integer(c['elapsedNanos']) and c['elapsedNanos'] >= 0, 'invalid choice duration')
         state = states[cid]
+        require(state['start']['choice']['choiceSchemaVersion'] == 1, 'cross-version choice association')
         require(state['terminal'] is None, 'duplicate standalone choice terminal')
         selection(state['start']['choice'], c)
         state['terminal'] = record
@@ -999,6 +1006,8 @@ def accept(record, game):
 
 
 def context(state, game):
+    if state['start']['choice']['choiceSchemaVersion'] == 2:
+        return None
     c = state['start']['choice']; parent = None
     if 'spellSelectionProgress' in c['options']:
         owner = game['choices'][c['parentChoiceId']]; terminal = owner['terminal']
@@ -1053,6 +1062,9 @@ def rows(runs):
         for number in numbers:
             game = run['games'][number]
             for state in game['choices'].values():
+                if state['start']['choice']['choiceSchemaVersion'] == 2:
+                    yield _combat.row(state, run, number, game)
+                    continue
                 parent = context(state, game)
                 terminal = state['terminal']
                 yield dict(choiceDatasetSchemaVersion=1, runId=run['metadata']['runId'], game=number,

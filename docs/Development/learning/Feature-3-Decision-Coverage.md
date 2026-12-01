@@ -189,7 +189,7 @@ Concrete implementation tasks from ST4; the execution plan selects each bounded 
 | Task | Contribution and dependency | Acceptance / evidence |
 | --- | --- | --- |
 | **F3-E2-T2 — Add contextual engine seams without activation** (Complete, scoped) | Combat request/context variants and additive controller dispatch; depends on F1-E4-T5 shared observer seam, no AI dependency in engine. | Actual virtual dispatch, unchanged native result/mutation/exception, legacy observer once, context-only noop/failure isolation, async payloads and original event ordering. |
-| **F3-E2-T3 — Implement paired source-free V2 recording and consumption** | Recorder/owner frame, strict reader, collector/accounting V2 and transactional diagnostic export; depends T2. | Actual lifecycle, exact shapes, evidence not terminals, request identity/retirement, shared admission/work, legacy bytes, mixed versions, old-reader refusal and rollback; both sides pass before activation. |
+| **F3-E2-T3 — Implement paired source-free V2 recording and consumption** (In progress) | Recorder/owner frame, strict reader, collector/accounting V2 and transactional diagnostic export; depends T2. | Actual lifecycle, exact shapes, evidence not terminals, request identity/retirement, shared admission/work, legacy bytes, mixed versions, old-reader refusal and rollback; both sides pass before activation. |
 | **F3-E2-T4 — Record declaration stages and explicit engine commitment** | Native assignment/expiry/search, bounded primitive worker evidence, later cost/repair/retry/commit; depends T3. | Real native/helper/PhaseHandler units, zero-versus-expiry, cancelled/interrupted/late workers, unchanged deadlines/RNG/order, source/sink failure, bounded retirement and same-valued distinct requests. |
 | **F3-E2-T5 — Record order/insertion/allocation and application** | Actual Combat typed questions; own subject scope, not delegated banding/noncombat; depends T3. | Pre-sort input, constrained insertion, null sequence/map/empty/defender, first/normal/retry, invalid/partial diagnostics, callback/return identity and no helper pseudo-choice. |
 | **F3-E2-T6 — Validate the initial combat manifest and review epic gaps** | Clean-source actual examples, full/filtered/legacy compatibility and scoped completion; depends T4/T5. | Honest branch/accounting/unknowns, focused rare-path fixtures, censored runs, fixed allowances/retirement and original engine events including shuffles before GAME_STARTED. |
@@ -204,6 +204,13 @@ entries; **F3-E2-T2-ST2** phase declaration caller integration and actual native
 compatibility units; **F3-E2-T2-ST3** final regression/source/evidence/gap review.
 ST1–ST3 are Complete (scoped): [155-case validation](../assessments/F3-E2-T2/validation.json).
 No recorder or version activation. Actual ordering/damage callers remain T5.
+
+F3-E2-T3 subtasks: **F3-E2-T3-ST1** strict consumer/receipt/export first;
+**F3-E2-T3-ST2** shared permit/original-owner frame; **F3-E2-T3-ST3** native
+producer/collector/ledger/header activation; **F3-E2-T3-ST4** actual examples/
+compatibility/gap review; **F3-E2-T3-ST5** prior clarification adds explicit
+COUNTER_OVERFLOW projection missingness before the consumer. Each is reviewed
+and committed independently; no new producer is shipped to the old reader.
 
 ## F3-E3 — Reactive-priority decisions and deliberate passes
 
@@ -372,3 +379,8 @@ Review each design/implementation increment against its acceptance, assign and
 reprioritize discovered gaps, and fix current/prior defects before progressing.
 Create new implementation stories only after applicable family contracts are
 concrete; no unseen schema, domain permission or model authority is assumed.
+
+F3-E2-T3-ST1 and ST5 are **Complete (scoped)**: the strict diagnostic consumer
+and counter-overflow clarification pass 515 Python cases and 33-stream/230-file
+legacy byte comparison. See the [consumer receipt](../assessments/F3-E2-T3/consumer-validation.json).
+Production activation remains ST3 after bounded ST2 source/frame acceptance.

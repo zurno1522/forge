@@ -966,3 +966,49 @@ Next **F3-E2-T3** paired source-free V2 support: strict consumer first, then
 bounded original-owner producer/frame/shared work, receipt/collector integration
 and activation only after both sides pass. T4 continuation and T5 other callers
 remain separate items; no planning gap is used as a premature blocker.
+
+
+## F3-E2-T3 selected paired implementation batch
+
+- **F3-E2-T3-ST1 — Complete (scoped):** strict combat V2 reader, finite evidence/
+  receipt validation, spooled mixed-row export/report/manifest and real-module
+  malformed/lifecycle/transaction/legacy compatibility tests. Production remains
+  V1 until later producer activation; consumer lands first.
+- **F3-E2-T3-ST2 — Selected next:** bounded shared-work permit and original-controller
+  source-free frame/lifecycle, with actual unit budget/sampling/closure/dispatch
+  behavior and no retained published engine references.
+- **F3-E2-T3-ST3 — Planned:** exact-native declaration observation, accounting V2,
+  collector receipt/close and header activation after both sides pass.
+- **F3-E2-T3-ST4 — Planned:** real full/filtered examples, old-reader refusal,
+  legacy artifact comparison, final scope/gap review before T4 native evidence.
+- **F3-E2-T3-ST5 — Complete (scoped), design clarification:** a saturated
+  shared admission counter already has COUNTER_OVERFLOW status, but proposed P
+  reasons omitted that cause. Add explicit COUNTER_OVERFLOW missingness (no wrap,
+  relabeled sampling/budget reason or model-profile change). Finish with the
+  first strict consumer acceptance; preserve existing V1 behavior.
+
+Reuse the existing native hash-admission algorithm via a small pure receipt
+module rather than fabricating an inputContext to validate diagnostic admission.
+All protocol/body/state validation must precede all-artifact publication. Existing
+V1 rules/profiles and default artifacts stay unchanged; no optional learned
+input/action projection is introduced.
+
+## F3-E2-T3-ST1 consumer completion and review
+
+Strict source-free combat V2 parsing, admission, six family sums, bounded stage/
+worker/engine evidence, separate evidence receipts, spooled mixed-row export and
+manifest/report support are complete. **515 Python tests pass.** Real historical
+compatibility checks compare 33 streams and **230 artifact files byte-for-byte**
+against the prior committed reader; old-reader V2 refusal is verified before
+publication. [Receipt](../assessments/F3-E2-T3/consumer-validation.json) pins
+sources, logs and artifact hashes. V1-only output remains identical; producer
+still emits V1. ST5 adds explicit counter-overflow diagnostic missingness.
+
+Review found and repaired an introduced consumer acceptance defect: a later
+damage close could contradict a native DEFER/MAP or prior observed consumption.
+A regression failed before the fix and passes for captured/unavailable results.
+Other tests exercise actual exporter rollback/input protection, malformed sums,
+separate evidence delivery, mixed versions, prefixes and worker uncertainty.
+No current consumer defect remains unassigned. Runtime examples and paired
+activation remain ST3/ST4, engine checkpoints T4 and actual order/damage callers
+T5. Next is ST2; no model contract/readiness or campaign is introduced.

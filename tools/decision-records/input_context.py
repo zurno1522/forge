@@ -12,6 +12,10 @@ _parameter_spec = importlib.util.spec_from_file_location('forge_received_paramet
 _parameters = importlib.util.module_from_spec(_parameter_spec)
 _parameter_spec.loader.exec_module(_parameters)
 
+_admission_spec = importlib.util.spec_from_file_location('forge_input_admission_receipts', Path(__file__).with_name('admission_receipts.py'))
+_admissions = importlib.util.module_from_spec(_admission_spec)
+_admission_spec.loader.exec_module(_admissions)
+
 PROFILE = 'PERMITTED_CHOICE_VIEW_V1'
 PROFILES = {1: PROFILE, 2: 'PERMITTED_CHOICE_VIEW_V2', 3: 'PERMITTED_CHOICE_VIEW_V3', 4: 'PERMITTED_CHOICE_VIEW_V4',
             5: 'PERMITTED_CHOICE_VIEW_V5', 6: 'PERMITTED_CHOICE_VIEW_V6', 7: 'PERMITTED_CHOICE_VIEW_V7', 8: 'PERMITTED_CHOICE_VIEW_V8', 9: 'PERMITTED_CHOICE_VIEW_V9', 10: 'PERMITTED_CHOICE_VIEW_V10', 11: 'PERMITTED_CHOICE_VIEW_V11', 12: 'PERMITTED_CHOICE_VIEW_V12', 13: 'PERMITTED_CHOICE_VIEW_V13', 14: 'PERMITTED_CHOICE_VIEW_V14', 15: 'PERMITTED_CHOICE_VIEW_V15', 16: 'PERMITTED_CHOICE_VIEW_V16', 17: 'PERMITTED_CHOICE_VIEW_V17', 18: 'PERMITTED_CHOICE_VIEW_V18', 19: 'PERMITTED_CHOICE_VIEW_V19', 20: 'PERMITTED_CHOICE_VIEW_V20', 21: 'PERMITTED_CHOICE_VIEW_V21', 22: 'PERMITTED_CHOICE_VIEW_V22', 23: 'PERMITTED_CHOICE_VIEW_V23', 24: 'PERMITTED_CHOICE_VIEW_V24', 25: 'PERMITTED_CHOICE_VIEW_V25', 26: 'PERMITTED_CHOICE_VIEW_V26', 27: 'PERMITTED_CHOICE_VIEW_V27', 28: 'PERMITTED_CHOICE_VIEW_V28'}
@@ -51,12 +55,7 @@ def fields(value, expected, message):
 
 
 def admission_hash_selected(seed, chooser, ordinal):
-    mask = (1 << 64) - 1
-    def mix(value):
-        value = ((value ^ (value >> 30)) * 0xbf58476d1ce4e5b9) & mask
-        value = ((value ^ (value >> 27)) * 0x94d049bb133111eb) & mask
-        return value ^ (value >> 31)
-    return (mix(ordinal ^ mix((seed + chooser) & mask)) & 3) == 0
+    return _admissions.hash_selected(seed, chooser, ordinal)
 
 
 def validate_admission(context):
