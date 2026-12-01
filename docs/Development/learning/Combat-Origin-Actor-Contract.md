@@ -5,7 +5,8 @@
 The [combat inventory](Combat-Boundary-Inventory.md) establishes reused callers,
 mutations and bypasses; [shared requirements](Coverage-Shared-Boundary-Requirements.md)
 explain why a spell source cannot be fabricated. No API/schema is implemented by
-this document. ST2 assignment/commit and ST3 ordering/allocation contracts remain.
+this document. ST2 assignment/commit, ST3 ordering/allocation and ST4 exact wire/budget
+consolidation are distinct follow-on owners.
 
 ## Selected first ingress and roles
 
@@ -90,8 +91,8 @@ or main-phase action links. Their exact field set omits inapplicable spell-only
 fields; null, absence and unsupported origin must have declared meanings rather
 than a universal optional-field bag. A live parent choice may be linked only when
 it actually exists; controller return and a later engine declaration are not a
-fabricated open parent. ST2/ST3 finish exact result/association shapes before
-implementation. New generic exported rows/manifest must declare their supported
+fabricated open parent. ST2/ST3 define result/association semantics; ST4 finishes exact wire/row
+shapes and bounds before implementation. New generic exported rows/manifest must declare their supported
 container version; old rows retain old bytes and cannot silently acquire keys.
 
 Alternative rejected for the first implementation: a parallel operation event/

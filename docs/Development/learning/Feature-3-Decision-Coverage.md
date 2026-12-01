@@ -158,10 +158,15 @@ F3-E2-T1's concrete design subtasks, discovered/assigned by the ST1 inventory:
 - **F3-E2-T1-ST1 — Complete (scoped), design:** [origin/actor/source-free contract](Combat-Origin-Actor-Contract.md),
   additive engine context and virtual fallback; own declaration/control gates,
   strict V2 source-free proposal with unchanged V1 and no fake spell IDs.
-- **F3-E2-T1-ST2 — Selected next:** composite assignment/search/timeout/cost/repair and
-  engine-commit links, including exert/enlist children and retries.
-- **F3-E2-T1-ST3 — Planned:** permutation versus incremental insertion and damage
-  allocation result semantics (null/defer, null-key defender, strike steps).
+- **F3-E2-T1-ST2 — Complete (scoped), design:** [assignment/commit contract](Combat-Assignment-Commit-Contract.md),
+  native versus engine attempt, actual stage/worker outcomes, transient emission
+  context instead of live requests on UI events, and bounded original-owner frame.
+- **F3-E2-T1-ST3 — Selected next:** permutation versus incremental insertion and
+  damage allocation result semantics (null/defer, null-key defender, strike steps).
+- **F3-E2-T1-ST4 — Planned, required before implementation:** consolidate exact
+  V2 wire/rows, capture/worker evidence bounds, source/consumer migration and
+  independently reviewable implementation stories. This closes the specification
+  gap between the scoped design slices and executable acceptance.
 
 These subtasks must settle their contracts before combat recording implementation;
 no new runtime schema or feature-ready claim follows from the inventory.
@@ -281,8 +286,8 @@ silently included in this observation inventory.
 F3-E1-T2-ST1–ST5 are Complete (scoped), source/design inventory only.
 [Shared requirements and exit review](Coverage-Shared-Boundary-Requirements.md)
 assign the remaining contracts. Current work is **F3-E2-T1** combat
-design: ST1 origin/actor/source-free is complete (design), and ST2
-assignment/commit and ST3 order/allocation semantics follow. Reactive and mulligan
+design: ST1 origin/actor and ST2 assignment/commit are complete (design). ST3
+order/allocation and ST4 exact wire/budget/implementation planning follow. Reactive and mulligan
 contracts have concrete Planned subtasks; no F3 runtime instrumentation is active.
 F2's initial draw-family contract remains Complete (scoped). F4 baseline/charter
 work retains its own owners; F5 and benchmark campaigns are not activated here.

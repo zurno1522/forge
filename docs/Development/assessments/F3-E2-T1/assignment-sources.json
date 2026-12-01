@@ -1,0 +1,196 @@
+{
+  "task": "F3-E2-T1-ST2",
+  "sourceRevision": "46f2ec89f40",
+  "scope": "Design only: native callback versus engine attempt, typed transient emission context, bounded original-owner frame and explicit worker facts; no runtime hooks/allocators/permissions implemented",
+  "files": [
+    {
+      "path": "forge-game/src/main/java/forge/game/event/EventEmissionObserver.java",
+      "sha256": "ca990bbbf5b53a2cffaccfa76e7c4954a4d75e21fbddcdb93468796f0818a0da",
+      "anchors": {
+        "void capture": [
+          9
+        ],
+        "default void close": [
+          12
+        ]
+      }
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/event/GameEventAttackersDeclared.java",
+      "sha256": "7cbd6bc431dec3e062e966f3f277c1b962323f57db7292adc917a831deb8aafa",
+      "anchors": {
+        "PlayerView player": [
+          15
+        ],
+        "convertMap": [
+          18,
+          21
+        ]
+      }
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/event/GameEventBlockersDeclared.java",
+      "sha256": "3a8b5ebe5aa00234c7721ee904d82ad5bba609ed05dc088cb85bb63346d5001a",
+      "anchors": {
+        "PlayerView defendingPlayer": [
+          20
+        ],
+        "convertMap": [
+          23,
+          26
+        ]
+      }
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/Game.java",
+      "sha256": "19cc1bdaa2a3e64a15b3e7742571a3edb067c5b9d7805456b7651ed19f0cde9c",
+      "anchors": {
+        "public void fireEvent": [
+          1162
+        ],
+        "events.post(event)": [
+          1174
+        ],
+        "closeEventObservations": [
+          1188
+        ]
+      }
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/phase/PhaseHandler.java",
+      "sha256": "b4c4543c56f2f1f98fe1fc76812e32edd794144d8213d6dca6b41420e5f43fd2",
+      "anchors": {
+        "checkPropagandaEffects": [
+          657
+        ],
+        "payRequiredBlockCosts": [
+          801
+        ],
+        "GameEventAttackersDeclared": [
+          703
+        ],
+        "GameEventBlockersDeclared": [
+          853
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiController.java",
+      "sha256": "761971470cdf8c5789fb6af88871859ddbbca84157a6adf1a3d3f8d9b9b899a1",
+      "anchors": {
+        "declareAttackers": [
+          296,
+          314,
+          1697,
+          1710,
+          1742
+        ],
+        "declareBlockersFor": [
+          1615
+        ],
+        "refineAttackWithFlatMonteCarlo": [
+          1662,
+          1713
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiAttackController.java",
+      "sha256": "671168474898eae53c5e4c63744af955ca05a6c5b26c5578dd92ed6cf93d6423",
+      "anchors": {
+        "executor.invokeAll": [
+          974
+        ],
+        "combatClosed.set(true)": [
+          979
+        ],
+        "withDeadline": [
+          909,
+          1385
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiBlockController.java",
+      "sha256": "bc88805d2d4f0417a7ace199dfa8319330687e15165a126dc0168897b36c5495",
+      "anchors": {
+        "completeRequiredBlocks": [
+          1023
+        ],
+        "removeIllegalBlocks": [
+          1026,
+          1057,
+          1061
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiActionTracker.java",
+      "sha256": "2caf8d77672aa59817365437b6c2503f54c4eb1b5847f7102ca7535c7a004994",
+      "anchors": {
+        "prepareSelected": [
+          75
+        ],
+        "retire": [
+          22,
+          25,
+          26,
+          52,
+          68,
+          72,
+          118
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiObservationAccounting.java",
+      "sha256": "9f3f420871a98cbae97ed3fe32a73519d36c486e2359b08c8a22f4bfd99f2a9e",
+      "anchors": {
+        "scopeComplete": [
+          24,
+          42,
+          47,
+          63,
+          69,
+          83,
+          99,
+          101
+        ],
+        "collectorStarts": [
+          25,
+          47,
+          51,
+          65,
+          84
+        ]
+      }
+    },
+    {
+      "path": "forge-gui-desktop/src/main/java/forge/view/SimulationTraceCollector.java",
+      "sha256": "46338427262cc9d0f3bfe0cbdc5d2ccc66e5d640f162c2ae752c80537ff87538",
+      "anchors": {
+        "Resolve tracker identity before": [
+          127
+        ],
+        "synchronized (this) { captureGameEvent": [
+          145
+        ]
+      }
+    },
+    {
+      "path": "tools/decision-records/choice_events.py",
+      "sha256": "7de022dda5c66df61edc278fcd003237db9c6f1b3336ea16799dfa3606fe1337",
+      "anchors": {
+        "choice began after its parent choice finished": [
+          975
+        ],
+        "choice terminal lacks start": [
+          989
+        ]
+      }
+    }
+  ],
+  "fixedPriorGap": "F3-E1-T2-ST5 parallel worker source inventory",
+  "newOwner": "F3-E2-T1-ST4 exact combined wire/budget/worker evidence/migration and implementation stories",
+  "remainingOwner": "F3-E2-T1-ST3 order/insertion/allocation result algebra"
+}

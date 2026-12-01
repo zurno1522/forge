@@ -35,8 +35,8 @@ identified existing OptionalDraw heuristic audit, before freezing that baseline:
 reproduce native unlimited-hand/overflow behavior, check current upstream/PRs,
 and make any confirmed, unsuperseded correction with actual selector tests in
 its own commit. This is baseline correctness, not a benchmark campaign. F3-E1-T2-ST1–ST4 are Complete (scoped). Next selected design is **F3-E2-T1**,
-with ST1 origin/actor/source-free design Complete (scoped); ST2 assignment/commit
-is selected next, then ST3 ordering/allocation. F4-E1-T1 charter design may
+with ST1 origin/actor and ST2 assignment/commit design Complete (scoped). ST3
+ordering/allocation is selected next, then ST4 exact wire/budget/story consolidation. F4-E1-T1 charter design may
 proceed alongside it. No new coverage family implementation, learner, training
 run, campaign or deferred optimization is selected by this completion.
 
@@ -569,3 +569,25 @@ capture root/game frames in worker tasks. F3-E2-T1-ST2 must use explicit worker
 outcome facts or declared unknowns, not outer return/elapsed time, and preserve
 the native fence/deadline/wait behavior. Inventory repair Complete (scoped),
 ST2 assignment/commit design resumes with this corrected prerequisite.
+
+## F3-E2-T1-ST2 staged assignment/commit design review
+
+Delivered [assignment and commitment contract](Combat-Assignment-Commit-Contract.md)
+and [source receipt](../assessments/F3-E2-T1/assignment-sources.json), after ST5's
+parallel inventory repair. Native callback terminal is separate from later
+cost/repair/retry/commit. Worker outcomes need actual primitive source facts,
+not outer return/zero/elapsed-time guesses; preserve native join/closed fences.
+
+Selected transient typed emission context and default observer hooks, never a
+live Combat/Player request on asynchronous view-only UI events. Existing EventBus
+events/order stay unchanged. An original-owner single pending frame binds exact
+request identity, resolves before collector locks and retires at attempt/game
+close; it is not a global registry or future policy authority. Stage admission,
+work, callback accounting and engine evidence retain distinct scopes/unknowns.
+No runtime APIs, fields, versions, tests or games are implemented/claimed.
+
+Review found a combined-specification gap: scoped source/result proposals do not
+by themselves define exact wire/budget/worker evidence/implementation acceptance.
+Added **F3-E2-T1-ST4**, required before code, after ST3 order/allocation. No
+remaining ST2 staging/lifetime design defect was established. Source/caller/event
+payload, hash, links/hierarchy and whitespace checked. Selected next ST3.
