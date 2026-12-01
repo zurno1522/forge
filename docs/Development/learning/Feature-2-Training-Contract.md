@@ -68,6 +68,19 @@ No V31 draw permission or raw combat ID/order automatically becomes a feature.
 This future contract does not reopen the completed initial draw-family scope or
 block F3's explicitly diagnostic recording delivery.
 
+
+**F2-E1-T5 — Define the reactive learning-input contract** — **Planned**, later
+family scope. The [reactive lifecycle contract](Reactive-Lifecycle-Wire-Contract.md)
+records diagnostic source/check/result facts while omitting observation and
+inputContext. Specify permitted own/public stack/priority state, pre-planning
+timing, local ability/action bindings, partial-history/alternative-cost semantics
+and versioned inputs with F2-E2/E3/E4 constraint/domain/eligibility owners.
+Acceptance: concrete supported tuple and allowlist, hidden-world/target-planning
+invariance, positive/refused examples and meaningful producer/reader tests before
+model eligibility. Raw IDs/opinions, final targets and outcome metadata are not
+features by default. This does not reopen the completed draw-family scope or
+block the explicitly diagnostic F3 implementation proposal.
+
 COV-003 typed-request receipt implementation has its primary home in F2-E2-T1;
 this epic reuses it as a dependency. Privacy/timing-specific repairs remain in
 F2-E1-T1, including

@@ -227,7 +227,7 @@ not proof that reactive alternatives are known.
   and original return/exception/RNG behavior. Do not require deterministic
   Monte Carlo replay from a matching game seed.
 
-**F3-E3-T1 — Design reactive selection/pass ownership** — **In progress, design only**.
+**F3-E3-T1 — Design reactive selection/pass ownership** — **Complete (scoped), design only**.
 Define the scope matrix, parent/child ownership, pass/error vocabulary, required
 view components and schema/export compatibility. List real source fixtures that
 will distinguish pass, attempted response, changed stack, timeout and unsupported
@@ -242,9 +242,28 @@ Concrete F3-E3-T1 design gaps from the ST2 inventory; all are design-only prereq
   native check versus opinion/heuristic/search coverage, target/alternate-cost
   mutation, detached bounded worker prefix, unsupported worker children and final
   null-cause precedence versus outer/inner failure.
-- **F3-E3-T1-ST3 — Selected next, design:** new versioned parent/child/action/execution and repeated-priority
-  lifetimes, source closure/accounting and consumer migration; no relabeled
-  MAIN_PHASE_PLAY_SELECTION outside its existing contract.
+- **F3-E3-T1-ST3 — Complete (scoped), design:** [parent/lifecycle/wire contract](Reactive-Lifecycle-Wire-Contract.md),
+  strict reactive V2/native return/candidate/worker shapes, bounded all-or-none
+  action aliases, explicit unsupported planning children, root ledger and mixed
+  legacy dataset migration; no relabeled MAIN_PHASE_PLAY_SELECTION.
+
+
+The first proposed delivery is REACTIVE_PRIORITY_DIAGNOSTICS_V1: no combat/draw
+input profile borrowing, no reactive training projection, and no planning-child
+lineage claim. F2-E1-T5 owns future safe learning inputs/actions/eligibility.
+Concrete runtime tasks from ST3 are all **Planned, not selected**:
+
+| Task | Contribution / dependency | Acceptance / evidence |
+| --- | --- | --- |
+| **F3-E3-T2 — Add contextual priority ingress without activation** | Pure engine-owned request and additive virtual dispatch. | Actual PhaseHandler/base/custom/native dispatch once, return/exception identity and original event/stash/copy/control behavior. |
+| **F3-E3-T3 — Implement paired reactive V2 parent and consumption** | Bounded recorder, strict reader/collector/root ledger/export, narrow existing action-tracker prepared input; depends T2. | Native null/empty/list/prefix, early/armed timeout/error, all-or-none complete aliases, unknown target origins, source/sink failure and generation/claim/rollback/retirement; old bytes, old-reader refusal, mixed sources and transactions. |
+| **F3-E3-T4 — Record actual reactive source/worker evidence** | Candidate/check/stage/worker probes and scoped primitive planning-child suppression; depends T3. | Real shortcut/alternate-cost/target/recheck/veto paths, inner versus outer failure, bounded detached worker/late close, finally marker cleanup and unchanged native/legacy behavior. |
+| **F3-E3-T5 — Validate the initial reactive manifest and review gaps** | Actual full/filtered examples, branch/source ledger/compatibility/resource/retirement evidence; depends T4. | Clean-source games plus rare native fixtures, honest unsupported children/unknowns, timeout handling and original engine order including pre-start shuffles. |
+| **F3-E3-T6 — Design broader reactive planning-child lineage** | Later scope after T5; actual parent/assessment/worker authority and safe inputs. | Separate concrete design before lifting suppression; no borrowed root or widened legacy ThreadLocal. |
+
+The [lifecycle contract](Reactive-Lifecycle-Wire-Contract.md#implementation-items-and-exit-review)
+specifies exact delivery limits and module acceptance. Design completion does not
+activate these runtime tasks or close F3-E3's implementation acceptance.
 
 ## F3-E4 — Pregame keep/mulligan and bottoming choices
 
@@ -313,8 +332,8 @@ assign the remaining contracts. F3-E2-T1-ST1–ST4 combat design is Complete (sc
 [wire/implementation exit review](Combat-Wire-Implementation-Contract.md#exit-review-and-priorities)
 assigns runtime T2–T6 as Planned and safe combat learning inputs to F2-E1-T4.
 Reactive and mulligan contracts have concrete Planned subtasks; no F3 runtime
-instrumentation is active. ST1 ingress/pass and ST2 candidate design are complete; ST3 lifecycle/wire
-is next with its own review.
+instrumentation is active. F3-E3-T1-ST1–ST3 reactive design is also Complete (scoped), with runtime
+T2–T6 Planned. Next design candidate is F3-E4-T1 mulligans.
 F2's initial draw-family contract remains Complete (scoped). F4 baseline/charter
 work retains its own owners; F5 and benchmark campaigns are not activated here.
 

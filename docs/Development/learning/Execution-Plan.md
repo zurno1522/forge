@@ -38,9 +38,10 @@ its own commit. This is baseline correctness, not a benchmark campaign. F3-E1-T2
 inventory and **F3-E2-T1-ST1–ST4** combat design are Complete (scoped).
 The [combat wire/implementation contract](Combat-Wire-Implementation-Contract.md)
 defines diagnostic V2, fixed limits and Planned runtime T2–T6; no recording
-implementation is selected. The continued-list instruction selects **F3-E3-T1**, starting **ST1**
-priority ingress/actor/pass semantics, followed by ST2 candidate coverage and ST3
-versioned lifecycle design with separate review/commits. This is design only. F4-E1-T1 charter design may
+implementation is selected. **F3-E3-T1-ST1–ST3** reactive design is now Complete
+(scoped), including ST6's prior-inventory repair. The [reactive lifecycle contract](Reactive-Lifecycle-Wire-Contract.md)
+defines Planned runtime tasks and later F2-E1-T5 learning inputs. Next design
+candidate is **F3-E4-T1** mulligans. F4-E1-T1 charter design may
 proceed alongside it. No new coverage family implementation, learner, training
 run, campaign or deferred optimization is selected by this completion.
 
@@ -648,7 +649,7 @@ charter remain separate; no learner, runtime batch or campaign is selected.
 ## F3-E3-T1 selected design batch
 
 Under the user's continued-list instruction, select F3-E3-T1-ST1 → ST2 → ST3
-with gap review and a separate commit for each. ST1 is Complete (scoped), design; ST2 candidate design is now complete; current next is ST3 lifecycle/wire.
+with gap review and a separate commit for each. ST1–ST3 are Complete (scoped), design only; see the completion records below.
 ST1 acceptance covered actual engine
 priority ingress, original actor/window, null/empty/timeout/wait/hold semantics,
 unsupported paths and prospective module acceptance. Dependencies are completed
@@ -708,3 +709,30 @@ native status and intermediate outcomes. No runtime code/test/game or confirmed
 engine defect claimed. Hashes, links/IDs and whitespace checked. ST3 owns exact
 schema/work/closure/action/child/consumer acceptance and concrete implementation
 items, including the separately owned broader worker-child lineage follow-up.
+
+
+## F3-E3-T1-ST3 and reactive design exit review
+
+Delivered [reactive parent/lifecycle contract](Reactive-Lifecycle-Wire-Contract.md)
+and [source receipt](../assessments/F3-E3-T1/lifecycle-sources.json). F3-E3-T1 is
+Complete (scoped), design only. Strict reactive decisionSchemaVersion=2 keeps
+legacy own-main V1 unchanged, preserves native null/non-null/empty/prefix and
+outer/inner status distinctions, and uses bounded detached evidence. Existing
+action tracker receives a narrow prepared input with all-or-none complete aliases
+and unknown target origins, not a second registry or worker root. Defined exact
+caps/shared admission, scoped unsupported planning children, separate fixed root
+ledger, known-header old-reader refusal and mixed legacy dataset migration.
+
+Review resolved concrete legacy assumptions (empty list as pass, full List.copyOf,
+recorder-coupled action preparation, worker children without a truthful owner,
+legacy exporter field access and publication versus receipt). No runtime source,
+API, schema, test or game is changed/claimed. Source hashes, links/IDs and
+whitespace checked; remaining implementation is owned by Planned **F3-E3-T2–T5**;
+**T6** owns broader planning-child lineage. **F2-E1-T5** owns safe reactive learning
+inputs/action semantics/eligibility; **F4-E1-T5** owns native worker lifecycle audit
+before affected baselines. All preserve completed draw-family scope.
+
+The selected reactive design batch is complete with separate reviews/commits.
+Next design candidate: **F3-E4-T1** mulligan procedure, identity and input/consumer
+contracts. Combat/reactive runtime batches, learning-input expansions, learner
+and benchmark campaign remain separately planned, not silently activated.
