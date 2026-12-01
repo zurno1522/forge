@@ -312,7 +312,7 @@ infrastructure. F3 owns the family-specific pregame capability change.
   termination must not become a draw reward or a successful keep label.
 
 **F3-E4-T1 — Design pregame decision envelopes and keep/bottom semantics** —
-**In progress, design only**. Produce the procedure/domain inventory, timing and mutation contract,
+**Complete (scoped), design only**. Produce the procedure/domain inventory, timing and mutation contract,
 version/identity proposal and compatibility/closure test matrix. Resolve the
 startup-lifecycle dependency with F2/F1 before creating implementation stories.
 
@@ -324,9 +324,24 @@ Concrete F3-E4-T1 design gaps from ST3, all **Planned** before instrumentation:
 - **F3-E4-T1-ST2 — Complete (scoped), design:** [source-free lifetime contract](Mulligan-Lifetime-Contract.md),
   post-start pre-play identity, independent callback/engine close, no fake
   forced parent, one pending frame and real post-outcome/authoritative cutoff.
-- **F3-E4-T1-ST3 — Selected next, design:** own-hand snapshot before mutation, safe knowledge permissions,
-  smart/fallback and batch/order/commit meaning, versioned consumers/full-filtered
-  output and prospective F2 eligibility. No fake spell/card or borrowed later view.
+- **F3-E4-T1-ST3 — Complete (scoped), design:** [wire/implementation contract](Mulligan-Wire-Implementation-Contract.md),
+  bounded diagnostic hand refs before mutation, native batch/path/engine facts,
+  strict V2/shared receipts, transactional procedure artifacts and F2-E1-T6
+  future learning permission; no fake spell/card or borrowed later view.
+
+Concrete runtime work from ST3, all **Planned, not selected**:
+
+| Task | Contribution / dependencies | Acceptance / evidence |
+| --- | --- | --- |
+| **F3-E4-T2 — Add contextual built-in mulligan ingress** | Native rule/request metadata, additive controller entries/shared context variants; depends F1-E4-T5 seam. | Real all-rule/default/custom dispatch once, short-circuit/no extra getters, London/Houston roles/counts and native view/exception/order. |
+| **F3-E4-T3 — Implement paired source-free mulligan recording/consumption** | Bounded recorder/frame, strict V2 collector/reader/shared receipt/artifact migration; depends T2. | Pre-mutation hand, real keep/null/empty/prefix/batch, no forced parent, exact identity/retirement, source/sink failure, legacy bytes, old-reader refusal and all-file rollback. |
+| **F3-E4-T4 — Record actual native paths and procedure evidence** | Smart/fallback/planning marker, actual engine close/move routine and scalar forced/final facts; depends T3 and reusable F3-E3-T4 marker. | Actual native fallback isolated from observer error, no planning pseudo-choices or rechecks, post-outcome/cutoff and final fact without live hand traversal. |
+| **F3-E4-T5 — Validate initial mulligan manifest and epic gaps** | Real source-pinned examples plus all-rule/rare lifecycle fixtures; depends T4. | Full/filtered/legacy and source counts/unknowns, bounds/retirement, no-start/cancelled setup and preserved pre-start shuffle order. |
+| **F3-E4-T6 — Design broader mulligan transaction/planning-child lineage** | Later explicitly scoped redraw cause, true planning authority and movement success links. | Separate concrete design before extending initial diagnostics; no guessed source/parent or card/phase equality. |
+
+The [wire contract](Mulligan-Wire-Implementation-Contract.md#implementation-tasks-and-exit-review)
+defines limits, dependencies and module acceptance. F2-E1-T6 owns later safe
+learning inputs/action/eligibility; initial scope is MULLIGAN_DIAGNOSTICS_V1.
 
 Existing London keep-count policy proposal PR #12713 is tracked under F4-E1-T4
 for review/reproduction/backport before the affected policy baseline; it is not
@@ -339,9 +354,10 @@ F3-E1-T2-ST1–ST7 are Complete (scoped), source/design inventory only.
 assign the remaining contracts. F3-E2-T1-ST1–ST5 combat design is Complete (scoped). The
 [wire/implementation exit review](Combat-Wire-Implementation-Contract.md#exit-review-and-priorities)
 assigns runtime T2–T6 as Planned and safe combat learning inputs to F2-E1-T4.
-Reactive and mulligan contracts have concrete Planned subtasks; no F3 runtime
-instrumentation is active. F3-E3-T1-ST1–ST3 reactive design is also Complete (scoped), with runtime
-T2–T6 Planned. Next design candidate is F3-E4-T1 mulligans.
+F3-E3-T1-ST1–ST3 reactive and F3-E4-T1-ST1–ST3 mulligan designs are also
+Complete (scoped). Shared seam F1-E4-T5 and each family's T2–T6 runtime work
+remain Planned. No F3 runtime instrumentation is active; next concrete work
+selection belongs in the execution plan, not inferred from design completion.
 F2's initial draw-family contract remains Complete (scoped). F4 baseline/charter
 work retains its own owners; F5 and benchmark campaigns are not activated here.
 

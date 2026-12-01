@@ -81,6 +81,17 @@ model eligibility. Raw IDs/opinions, final targets and outcome metadata are not
 features by default. This does not reopen the completed draw-family scope or
 block the explicitly diagnostic F3 implementation proposal.
 
+**F2-E1-T6 — Define the mulligan learning-input contract** — **Planned**, later
+family scope. The [mulligan diagnostic contract](Mulligan-Wire-Implementation-Contract.md)
+omits inputContext; raw hand IDs/order, native hidden-library scoring and full
+trace manifests gain no model permission. Specify own-hand representation,
+known-deck derivation (if justified), rule/count semantics, pre-mutation timing,
+local batch actions and F2-E2/E3/E4 eligibility/version decisions. Acceptance:
+concrete supported tuple/allowlist, hidden-order/opponent-hand invariance,
+positive/refused examples and behavior-based producer/reader validation plan.
+No earlier/later hand reconstruction, default draw-profile permission or global
+readiness flip. Separate future scope beyond completed DRAW_COUNT_REQUEST_V1.
+
 COV-003 typed-request receipt implementation has its primary home in F2-E2-T1;
 this epic reuses it as a dependency. Privacy/timing-specific repairs remain in
 F2-E1-T1, including

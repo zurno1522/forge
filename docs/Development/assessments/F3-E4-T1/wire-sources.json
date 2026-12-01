@@ -1,0 +1,73 @@
+{
+  "task": "F3-E4-T1-ST3",
+  "sourceRevision": "fefb0c975e4df5c3619f96da55f3595c3a28c7fa",
+  "scope": "Design only: strict mulligan diagnostics V2, bounded pre-mutation own-hand refs, native batch/keep and procedure facts, shared receipts, transactional consumer migration and planned implementation",
+  "files": [
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/MulliganService.java",
+      "sha256": "d4ced347709f261e0663edc964ca2e939cf60b0785f13bc2b6bef80724c21c90"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/AbstractMulligan.java",
+      "sha256": "47c0c86d452936ba0a64677fda29d98a5886d6afe774395304c03e61bd238eef"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/LondonMulligan.java",
+      "sha256": "04e740c94823807958459c799a560ec00ad11664d4524548c251d348b1530316"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/HoustonMulligan.java",
+      "sha256": "a00f6ed6d39953728f590868633b9170152708670fa8e2be2dc417a646ae9ce2"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiChoiceRecorder.java",
+      "sha256": "9fa991778f8923fe393a713a498dfe33c3c61c60b74208a14787ce67ad0ce46a"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java",
+      "sha256": "808270fbbff6a2411ab5308ac2bf46541dbe62de67bf6f6fe8372c35f8b2257b"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/simulation/OpeningHand.java",
+      "sha256": "9511d66c6b4cf980e83d83de2240e60c4a977552780708dafc44c76c629641d1"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiInputContext.java",
+      "sha256": "3070fa17a6b7fb31eaf23530817f4faebcbef39ae9365479847698e2096e7e4c"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiObservationAccounting.java",
+      "sha256": "9f3f420871a98cbae97ed3fe32a73519d36c486e2359b08c8a22f4bfd99f2a9e"
+    },
+    {
+      "path": "forge-gui-desktop/src/main/java/forge/view/SimulationTraceCollector.java",
+      "sha256": "46338427262cc9d0f3bfe0cbdc5d2ccc66e5d640f162c2ae752c80537ff87538"
+    },
+    {
+      "path": "forge-gui-desktop/src/main/java/forge/view/SimulationTraceRun.java",
+      "sha256": "b9f067390561fd2511b0fc2eb8b711d073eee7f1fb6fe2d38249822fe5d4ee0a"
+    },
+    {
+      "path": "tools/decision-records/export.py",
+      "sha256": "056e062c1699000260c5bff6f067d4ec668c3c4875a798f369122b4402a18d39"
+    },
+    {
+      "path": "tools/decision-records/choice_events.py",
+      "sha256": "7de022dda5c66df61edc278fcd003237db9c6f1b3336ea16799dfa3606fe1337"
+    },
+    {
+      "path": "tools/decision-records/observation_accounting.py",
+      "sha256": "ac1beeef44c19d56b65cd0ed4fa1d2944c2a704f9eb3098cda7231a9f8121e0b"
+    }
+  ],
+  "remainingOwners": [
+    "F3-E4-T2",
+    "F3-E4-T3",
+    "F3-E4-T4",
+    "F3-E4-T5",
+    "F3-E4-T6",
+    "F2-E1-T6",
+    "F4-E1-T4",
+    "F4-E1-T6"
+  ]
+}

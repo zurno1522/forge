@@ -40,9 +40,11 @@ The [combat wire/implementation contract](Combat-Wire-Implementation-Contract.md
 defines diagnostic V2, fixed limits and Planned runtime T2–T6; no recording
 implementation is selected. **F3-E3-T1-ST1–ST3** reactive design is now Complete
 (scoped), including ST6's prior-inventory repair. The [reactive lifecycle contract](Reactive-Lifecycle-Wire-Contract.md)
-defines Planned runtime tasks and later F2-E1-T5 learning inputs. The latest continuation selects **F3-E4-T1-ST1 → ST2 → ST3**, mulligan
-procedure/count, source-free lifetime, then inputs/results/consumer design.
-Review and commit each separately; repair current/prior design defects first. F4-E1-T1 charter design may
+defines Planned runtime tasks and later F2-E1-T5 learning inputs. **F3-E4-T1-ST1–ST3** mulligan design is now Complete (scoped), after the
+shared context, cancellation inventory and receipt/count design repairs.
+All three F3 diagnostic family contracts now have bounded implementation tasks.
+F1-E4-T5-ST2 is the shared engine-seam prerequisite before combat/mulligan runtime
+work; runtime batches remain Planned until selected below. F4-E1-T1 charter design may
 proceed alongside it. No new coverage family implementation, learner, training
 run, campaign or deferred optimization is selected by this completion.
 
@@ -80,11 +82,12 @@ implementation or user acceptance of every unresolved design choice.
 | Newly prioritized baseline audit, after F2 export | F4-E1-T2 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Reproduce/audit OptionalDraw unlimited-hand and arithmetic behavior; check upstream before selecting a policy fix. | Complete (scoped): native policy fixed, 471 Java cases pass, scoped upstream/PR review found no superseding branch. Keep corrected baseline identity distinct. |
 | New adjacent-policy audit, before affected baseline | F4-E1-T3 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Audit RepeatDraw and DrawAi finite-hand assumptions with actual caller/unit tests before selecting a correction. | Planned source concerns, separate from OptionalDraw. Does not block F3 inventory. |
 | Parallel design candidate | F4-E1-T1 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Versioned benchmark-charter proposal: comparison arms, corpus/budgets, dependencies and open decisions. | Design only; seeded test evidence can be reused, but no experiment campaign or hold-out data selection is silently finalized. |
-| Current design sequence | F3-E4-T1 in [Feature 3](Feature-3-Decision-Coverage.md) | Reactive and mulligan contracts follow completed source inventories and combat contract. | Design only. F3-E2-T2–T6 runtime tasks remain Planned, not selected. F2-E1-T4 owns later combat learning inputs. |
+| Completed family designs | F3-E2-T1 / F3-E3-T1 / F3-E4-T1 in [Feature 3](Feature-3-Decision-Coverage.md) | Combat, reactive and mulligan diagnostic contracts, each with bounded runtime tasks and owned broader gaps. | Design complete (scoped). Shared engine seam is the next implementation prerequisite; family recording activation is separate. |
 | Last | F5-E1-T1 in [Feature 5](Feature-5-Narrow-Learned-Pilot.md) | Bounded pilot/objective proposal once prerequisites are available. | Blocked/planned; no learner, neural framework or model authority is selected now. |
 
 F2's initial family and F4-E1-T2 are complete (scoped). F3 inventory and combat
-and reactive design are complete (scoped); the mulligan contract is selected. Runtime coverage implementation remains separately planned.
+and reactive/mulligan designs are complete (scoped). Runtime family recording
+remains separately planned; shared engine-seam implementation is next.
 Starting a selected task must
 update this file with its ID, scope, dependencies and acceptance/evidence links.
 The user may authorize a bounded group of already specified tasks; that does not
@@ -748,7 +751,8 @@ native questions, short-circuiting, count arguments, mutation and events.
 Runtime instrumentation and policy fixes remain separately owned. Dependencies:
 completed F3 inventories and combat/reactive common ownership findings. Evidence
 will pin actual source, validate links/hierarchy and review executable acceptance;
-no documentation-only runtime test is required. Current: ST1.
+no documentation-only runtime test is required. ST1–ST3 are now complete
+(scoped), as recorded below.
 
 
 ## F3-E4-T1-ST1 procedure/count/force design review
@@ -827,3 +831,28 @@ separate combat and mulligan callbacks. Forced/final procedure facts remain
 outside callback/evidence receipts. Existing runtime V1 is unchanged. Link/ID/
 source/hash/whitespace checks pass; no tests/games needed for these design fixes.
 Mulligan ST3 resumes; future paired implementation owns real reconciliation tests.
+
+
+## F3-E4-T1-ST3 and mulligan design exit review
+
+Delivered [mulligan wire/implementation contract](Mulligan-Wire-Implementation-Contract.md)
+and [source receipt](../assessments/F3-E4-T1/wire-sources.json). F3-E4-T1 is
+Complete (scoped), design only. Strict V2 keep/bottom records retain raw argument,
+effective rule/native counter roles, pre-mutation diagnostic hand references,
+boolean/null/empty/prefix/batch return and actual smart/fallback path. Engine
+routine returns do not become destination success; forced/final scalar facts
+have no fake choice ID, callback count or training label. Explicit shared work,
+evidence cap/receipt, post-outcome censoring and transactional artifacts preserve
+native/legacy behavior and keep final mirror out of privileged live-hand capture.
+
+Prior defects repaired first: shared API naming, post-cancellation finalization,
+native counter timing and cross-family evidence ledger. Remaining runtime tasks
+are **F3-E4-T2–T5** Planned; **T6** owns broader transaction/planning children;
+**F2-E1-T6** owns safe model inputs/actions/eligibility; **F4-E1-T4/T6** own native
+policy audits before affected baselines. Source/hash/link/hierarchy/whitespace
+checks pass; no runtime tests/games, new capability or readiness change claimed.
+
+All three F3 family designs are now complete scoped proposals. Next prerequisite
+for concrete coverage implementation is shared seam **F1-E4-T5-ST2**, followed by
+the separately bounded family ingress/producer-consumer stories; a F4 charter
+remains an independent design item. No learner or campaign is active.
