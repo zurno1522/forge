@@ -1,0 +1,23 @@
+{
+  "task": "F3-E1-T2-ST7",
+  "sourceRevision": "966bf058f5f564968c1a3b2cdbe49cf6ab8e0850",
+  "scope": "Source inventory repair: actual post-mulligan finalization after cancelled ask does not prove startup success; no native changes",
+  "files": [
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/MulliganService.java",
+      "sha256": "d4ced347709f261e0663edc964ca2e939cf60b0785f13bc2b6bef80724c21c90"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/AbstractMulligan.java",
+      "sha256": "47c0c86d452936ba0a64677fda29d98a5886d6afe774395304c03e61bd238eef"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/VancouverMulligan.java",
+      "sha256": "dbec2adf8a0cf9f14a50c4b5f55d0b7990ed1964f044986e8cca95f53b859ff8"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/GameAction.java",
+      "sha256": "294caa309202f6fdebceaaa81019426f959672f391434707f53f685ac0dc668d"
+    }
+  ]
+}

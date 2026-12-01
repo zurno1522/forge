@@ -73,9 +73,11 @@ crosschecks and link/hierarchy/whitespace validation are the evidence here.
 
 ## Parent exit review and priorities
 
-F3-E1-T2-ST1–ST6 are Complete (scoped), including the parallel-worker repair: the known controller/engine branches,
+F3-E1-T2-ST1–ST7 are Complete (scoped), including the parallel-worker repair: the known controller/engine branches,
 mutations, bypasses, actors, planning/copy paths, deadline/fallback and consumer
 constraints have source-pinned manifests. No runtime recording is claimed.
+Mulligan ST7 additionally qualifies final-hand/scry facts emitted after a
+cancelled keep question: they do not certify a successful startup.
 Current design assumption corrected: ordinary mulligans are after GAME_STARTED,
 not before it. No remaining inventory-scope defect was established.
 

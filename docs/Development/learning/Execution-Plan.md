@@ -34,7 +34,7 @@ reprioritization after each item. **F4-E1-T2 is Complete (scoped)**, the newly
 identified existing OptionalDraw heuristic audit, before freezing that baseline:
 reproduce native unlimited-hand/overflow behavior, check current upstream/PRs,
 and make any confirmed, unsuperseded correction with actual selector tests in
-its own commit. This is baseline correctness, not a benchmark campaign. F3-E1-T2-ST1–ST6 source
+its own commit. This is baseline correctness, not a benchmark campaign. F3-E1-T2-ST1–ST7 source
 inventory and **F3-E2-T1-ST1–ST4** combat design are Complete (scoped).
 The [combat wire/implementation contract](Combat-Wire-Implementation-Contract.md)
 defines diagnostic V2, fixed limits and Planned runtime T2–T6; no recording
@@ -781,3 +781,14 @@ family-specific hook. No runtime defect, API or schema change claimed.
 Source/hash/link/hierarchy/whitespace checks pass; no documentation-only test/game
 added. ST2 implementation is Planned before dependent recording. F3-E4-T1-ST2
 resumes now; family-specific lifetime/results/consumers remain their owners.
+
+
+## F3-E1-T2-ST7 prior-inventory repair before mulligan lifetime design
+
+Added and prioritized [ST7](Mulligan-Boundary-Inventory.md#st7-inventory-repair-post-mulligan-finalization-after-cancellation):
+perform runs post-mulligan routines even after runPlayerMulligans returns for
+game-over. Final-hand/scry facts can therefore follow outcome; GameAction still
+guards the transition to Play. This is a source qualification, not a demonstrated
+engine defect or permission to change native order. ST2 lifetime and ST3 consumer
+censoring own handling. Source/hash/link/ID/whitespace checks pass; no runtime
+test/game claimed. ST2 resumes with the corrected premise.

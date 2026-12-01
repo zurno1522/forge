@@ -3,7 +3,8 @@
 Source baseline: `c94a6a7c133`. **Complete (scoped), source/design only.**
 [Source manifest](../assessments/F3-E1-T2/mulligan-sources.json) pins rules,
 controller, policy and trace/export paths. No mulligan decision records or model
-permissions are implemented here. The parent inventory still needs ST4.
+permissions are implemented here. Shared inventory ST4 and later repairs are recorded in the
+current execution plan.
 
 ## Actual startup and rule boundaries
 
@@ -112,3 +113,27 @@ controller/capture/consumer units through London repeated draws, Houston forced
 keep, zero/batch mutation, smart failure fallback, cancellation and exact events.
 The startup-order design assumption is corrected now; remaining new-family
 contracts stay with F3-E4-T1, and the existing policy fix with F4-E1-T4.
+
+
+## ST7 inventory repair: post-mulligan finalization after cancellation
+
+Source baseline `966bf058f5f`; [receipt](../assessments/F3-E1-T2/mulligan-cancel-sources.json).
+F3-E4-T1-ST2 review found a cancellation qualification missing from the original
+manifest. runPlayerMulligans returns after a game-over check, but perform then
+unconditionally calls runPostMulligans. afterMulligan can therefore emit
+starting-hand-finalized and Vancouver scry after an administrative game outcome.
+GameAction's later guard prevents transition to Play; it does not retroactively
+mean those native finalization routines were skipped.
+
+Record real event positions and post-outcome qualification. A final-hand fact is
+not proof of completed startup, voluntary keep, actual uncensored hand or reward.
+Do not move GAME_STARTED/initial shuffles, suppress/reorder native routines or
+revive GameStage to simplify recording. Cancellation close is distinct from a
+later native fact; closed recorders perform no new snapshots/publication.
+
+Added F3-E1-T2-ST7 as a prior-inventory repair before lifetime design. No native
+bug/fix is claimed here: the contract must handle the existing source behavior.
+F3-E4-T1-ST2 owns cutoff/identity, ST3 consumer censoring. Validation is actual
+caller/guard/source hashes plus links/hierarchy/whitespace; no runtime test/game
+claimed. Future tests must cancel during a real keep ask and retain actual
+post-finalization order without treating a final-hand fact as successful play.
