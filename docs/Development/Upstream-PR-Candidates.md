@@ -12,6 +12,7 @@ Last review and upstream validation: **2026-11-14**, upstream master `eace840dc3
 | PR-004 | Widen engine identifiers and dependent lookups to 64 bits | Implemented locally; classification and upstream review pending | Capacity/hardening enhancement candidate; review public API and multiplayer compatibility costs before proposing |
 | PR-005 | Preserve full IDs in multiplayer delta keys | Implemented with PR-004; classification and upstream review pending | Review the packed-key range limitation independently; determine whether it warrants a separate bug-fix PR |
 | PR-006 | Prevent startup stage writes from reviving a completed game | Reproduced locally; same unguarded source on fetched master; no superseding fix identified in scoped open-PR review | Separate engine lifecycle fix; adapt portable regression and rerun current upstream/CI before submission |
+| PR-007 | Respect unlimited hand size and avoid overflow in OptionalDraw number heuristic | Source finding during V31 review; not yet reproduced against upstream or fixed | Audit under F4-E1-T2 before freezing the draw-count baseline; check upstream/PRs first |
 
 ## PR-001: temporary grants and expiry in copied games
 
@@ -183,3 +184,17 @@ explicit Java concrete-type/identity change; nonfinite/invalid numeric values
 fail visibly. This is PR-003 branch observation hardening and API compatibility
 work, not an upstream engine/card defect. Native output/order/RNG checks retain
 the ordinary producer wire contract. No upstream PR is opened.
+
+## PR-007: OptionalDraw hand-limit heuristic
+
+Added 2026-12-01, source baseline `fd831e138e7`. AiController.chooseNumber's
+OptionalDraw branch computes `getMaxHandSize() + 2 - cardsInHand` in int arithmetic
+without checking isUnlimitedHandSize. The inactive numeric maximum can influence
+an unlimited-hand heuristic return, and extreme signed maxima can overflow.
+This is an existing native heuristic concern, separate from the V31 recording
+component, which preserves tagged values and leaves the selector unchanged.
+
+Owner: [F4-E1-T2](learning/Feature-4-Learning-Benchmarks.md#f4-e1-t2-audit-the-optionaldraw-heuristics-hand-limit-behavior).
+Planned work: native selector reproductions, upstream/PR check, intended policy
+and arithmetic decision, then a focused implementation/regression commit if
+selected. No upstream equivalence, reproduction result or fix is claimed yet.

@@ -5,9 +5,11 @@ order and purpose. Epics explain the capability each feature needs; stories or
 engineering/design tasks are created when there is concrete work, with subtasks
 only where useful. These are repository design records, not external tickets.
 
-The bounded V30 native draw-request producer/reader batch is complete (scoped);
-[its runtime contract](Simulation-Native-Draw-Request-Input.md) records evidence.
-No later work is automatically selected. The linked design hierarchy
+The bounded V30 native draw-request batch and V31 chooser hand-limit input
+are complete (scoped); [V30](Simulation-Native-Draw-Request-Input.md) and
+[V31](Simulation-Chooser-Hand-Limit-Input.md) record their evidence.
+The current continuation selects F2-E4-T3 scoped eligibility/export next, after
+V31 review. The linked design hierarchy
 does not authorize implementing every planned epic. Use the
 [current execution plan](learning/Execution-Plan.md) to identify selected work,
 then follow the [planning and gap-review rules](learning/Plan-Governance.md).
@@ -17,7 +19,7 @@ then follow the [planning and gap-review rules](learning/Plan-Governance.md).
 | Feature / priority | Outcome | Status and current boundary |
 | --- | --- | --- |
 | [F1 — Record subordinate choices](learning/Feature-1-Subordinate-Choices.md) | Observe who chose, actual offered diagnostic alternatives/returns and supported commitment/execution links. | **Complete (scoped)** for audited target/entity/mode/numeric/X/payment families and recording integrity. This is not every Forge choice or a legal-action mask. |
-| [F2 — Define the training input/action contract](learning/Feature-2-Training-Contract.md) | Specify permitted model inputs, action meaning/domains/bindings and scoped example validity. | **In progress.** Bounded observations and supporting validation/availability/cost work are delivered. The native draw-request domain/binding is implemented; required hand-limit input and family certification remain pending. Exports remain trainingReady=false. |
+| [F2 — Define the training input/action contract](learning/Feature-2-Training-Contract.md) | Specify permitted model inputs, action meaning/domains/bindings and scoped example validity. | **In progress.** Bounded observations and supporting validation/availability/cost work are delivered. The native draw-request domain/binding is implemented; V31 hand-limit input is delivered; scoped family certification/export remain pending. Exports remain trainingReady=false. |
 | [F3 — Expand decision coverage](learning/Feature-3-Decision-Coverage.md) | Observe combat, reactive-priority and mulligan decisions rather than only their final engine facts. | **Planned.** A narrow source-baseline documentation task is complete; new family implementations are not. |
 | [F4 — Establish learning benchmarks](learning/Feature-4-Learning-Benchmarks.md) | Define reproducible, fair baseline/held-out comparisons with seat/budget/status/uncertainty rules. | **Planned.** Historical seeded games/resources are supporting evidence, not a completed learning benchmark. Design can proceed alongside F2/F3. |
 | [F5 — Build a narrow learned pilot](learning/Feature-5-Narrow-Learned-Pilot.md) | Train/version/run one supported policy component with engine legality and heuristic fallback, then evaluate it. | **Planned; prerequisite work blocked.** No learner or trained policy has been built. This remains the last feature. |
@@ -77,8 +79,8 @@ F2-E3-T2-ST1's [interface/version contract](learning/Draw-Count-Interface-Versio
 is complete (scoped): typed request V30, chooser hand-limit V31 and opt-in
 derived exports have explicit seams/ownership. The V30 ST2/ST3 implementation
 batch is now complete (scoped), with typed native requests and strict reader
-support. Next candidate is F2-E1-T3 V31 hand-limit capture/reader. Family
-certification and training readiness remain pending.
+support. V31 hand-limit capture/reader is now complete; F2-E4-T3 scoped eligibility/export
+is selected next. Family certification and training readiness remain pending.
 
 The [legacy work map](learning/Legacy-Work-Map.md) assigns existing COV/HARD/OPT
 capabilities to primary work items. Technical contracts and measured evidence

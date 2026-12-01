@@ -1,0 +1,129 @@
+{
+  "task": "F2-E1-T3",
+  "sourceManifest": "smoke-command.json",
+  "gamesNormal": 1,
+  "initialTypes": [
+    "RUN_STARTED",
+    "SHUFFLE",
+    "SHUFFLE",
+    "GAME_STARTED"
+  ],
+  "engineFactsEqualToV30Control": true,
+  "normalizedEngineRecords": 1630,
+  "engineNormalization": "Exclude AI/RUN/administrative execution events and eventIndex/elapsed fields; preserve remaining facts and order",
+  "observedCallbackCountsEqualToControl": true,
+  "recordedCallbackObservationFailures": 0,
+  "summaries": {
+    "full": {
+      "status": {
+        "NORMAL": 1
+      },
+      "decisions": 124,
+      "trainingReady": false,
+      "handLimitAudit": {
+        "schemaVersion": 1,
+        "scope": "OBSERVED_V31_CONTEXT_REFERENCES_ONLY",
+        "records": 996,
+        "coverage": {
+          "UNSUPPORTED": 984,
+          "CURRENT_CHOOSER_HAND_LIMIT_V1": 12
+        },
+        "kinds": {
+          "LIMITED": 12
+        },
+        "unobservedRequestCount": null,
+        "trainingReady": false
+      },
+      "drawRequests": {
+        "schemaVersion": 1,
+        "scope": "OBSERVED_COMPLETE_DRAW_RECEIPTS_ONLY",
+        "completeReceivedRequests": 12,
+        "withPermittedParameters": 12,
+        "withoutPermittedParameters": 0,
+        "unobservedRequestCount": null,
+        "trainingReady": false
+      }
+    },
+    "decisions": {
+      "status": {
+        "NORMAL": 1
+      },
+      "decisions": 124,
+      "trainingReady": false,
+      "handLimitAudit": {
+        "schemaVersion": 1,
+        "scope": "OBSERVED_V31_CONTEXT_REFERENCES_ONLY",
+        "records": 996,
+        "coverage": {
+          "UNSUPPORTED": 984,
+          "CURRENT_CHOOSER_HAND_LIMIT_V1": 12
+        },
+        "kinds": {
+          "LIMITED": 12
+        },
+        "unobservedRequestCount": null,
+        "trainingReady": false
+      },
+      "drawRequests": {
+        "schemaVersion": 1,
+        "scope": "OBSERVED_COMPLETE_DRAW_RECEIPTS_ONLY",
+        "completeReceivedRequests": 12,
+        "withPermittedParameters": 12,
+        "withoutPermittedParameters": 0,
+        "unobservedRequestCount": null,
+        "trainingReady": false
+      }
+    }
+  },
+  "fullFilteredArtifactHashEqual": {
+    "manifest.json": false,
+    "coverage.md": false,
+    "coverage.json": false,
+    "examples.jsonl": true,
+    "validation.json": true,
+    "dataset.jsonl": true,
+    "choices.jsonl": true
+  },
+  "artifactHashes": {
+    "full": {
+      "manifest.json": "23176c0b9d5cf85803c97df51c64602226c2cba79ae15a675dff368160168e6b",
+      "coverage.md": "4e94b8af7ed3c8abc249efc6d219b5aab335a40f876685a403c87ade8bbfe13e",
+      "coverage.json": "f8358a32db712fac4e073f0543bd3547a9551b94daa4c322079670e55a134c7b",
+      "examples.jsonl": "f60f065f62c89b79660aad895c1c4300e2d28cc0fab61c50e52a4459dfd051c8",
+      "validation.json": "12c7e71393397513f113ad8cc3313b2f003e652c04ecf8b3be5eea6aa559f20c",
+      "dataset.jsonl": "0fac5fb593fb1d0e57e24980f7424e30192090fa216b050686b5ab3cbb221df1",
+      "choices.jsonl": "35f4a48613640aac903401f04fb6c71108b88bcd42f9c4361910583ddc2f3f58"
+    },
+    "decisions": {
+      "manifest.json": "87c4cb4e25e6026b1af1999f814f9df8f251649ab18ca3780c413898155d7eb8",
+      "coverage.md": "dbc7ac45127f8446d8549087d6d714c75b5068070306654ceecf177cdca5a221",
+      "coverage.json": "330fc23a23c4d5a027d6b7aa724311b69e14f6e40b61fbb4beb1a6a195b51727",
+      "examples.jsonl": "f60f065f62c89b79660aad895c1c4300e2d28cc0fab61c50e52a4459dfd051c8",
+      "validation.json": "12c7e71393397513f113ad8cc3313b2f003e652c04ecf8b3be5eea6aa559f20c",
+      "dataset.jsonl": "0fac5fb593fb1d0e57e24980f7424e30192090fa216b050686b5ab3cbb221df1",
+      "choices.jsonl": "35f4a48613640aac903401f04fb6c71108b88bcd42f9c4361910583ddc2f3f58"
+    }
+  },
+  "archives": [
+    {
+      "original": "draw-full.jsonl",
+      "bytes": 17405322,
+      "sha256": "b4d83f390118320e8066988533a79aa78ca505209ffac030ee112e857806347c",
+      "archive": "draw-full.jsonl.gz",
+      "archiveBytes": 505099
+    },
+    {
+      "original": "draw-decisions.jsonl",
+      "bytes": 16988401,
+      "sha256": "2927e8a11e948fb2c65feaf810b440bd7a8ec0093a2a5a3728a793dcf636d552",
+      "archive": "draw-decisions.jsonl.gz",
+      "archiveBytes": 428128
+    }
+  ],
+  "limitations": [
+    "One repeated-seed correctness game, not a strength/resource or timing-neutrality benchmark.",
+    "Reported source counters cover original-controller callbacks, not unknown uninstrumented opportunities.",
+    "Dirty producer provenance is pinned by the exact production Java override manifest; it does not certify family eligibility.",
+    "No scoped family export or learner is activated."
+  ]
+}

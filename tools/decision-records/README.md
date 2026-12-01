@@ -10,10 +10,11 @@ Optional inline choice contexts are documented in [the implemented partial-view 
 V30 adds [native conditional draw-count request receipts](../../docs/Development/Simulation-Native-Draw-Request-Input.md)
 with exact drawer/range and rules/resolution permission checks. Planning and
 nonresolution receipts remain diagnostic. Existing V1–V29 streams retain their
-meaning; older readers refuse V30. Hand-limit input and the optional derived
-family export remain planned, so all current exports stay trainingReady=false.
+meaning; older readers refuse V30/V31. V31 adds the effective chooser hand limit
+at permitted native requests; the optional derived family export remains next.
+General exports stay trainingReady=false.
 
-V30 retains V29 prefix admission by default. Opt in to deterministic thinning with
+V30/V31 retain V29 prefix admission by default. Opt in to deterministic thinning with
 `-input-policy hash4 -observation-seed 7` alongside `-log-decisions` and/or
 `-log-game`. The observation seed is separate from `-s`; sampled views remain
 explicit unavailable records with unchanged callbacks. See the
@@ -21,6 +22,8 @@ explicit unavailable records with unchanged callbacks. See the
 Older readers reject hash receipts; all exports remain trainingReady=false.
 
 Historical schema/profile version 10 added [ordinary zone-selector progress and bounded prior returns](../../docs/Development/Simulation-Zone-Pick-Progress-Contract.md). Attempt ordinals, non-null returns and retained counts stay distinct; private/stale current identities stay null and incomplete histories make the prompt unavailable. The conditional `zoneSelectionProgress` report counts observed overlapping vectors, with unobserved attempts unknown. V10 retains V9 for the [ordinary engine-owned zone selection operation](../../docs/Development/Simulation-Zone-Operation-Contract.md): received iterations, zones and source/decider roles, with an independent entry before the loop/reveal. Its terminal describes retained cards before later processing, not returns or movement. Children gain no history permission from parent links. V9 retains V8 for the [received single zone-change request](../../docs/Development/Simulation-Zone-Request-Contract.md): destination, ordered origins, optionality and current decider role. These arguments do not predict actual movement or establish outer repetition/history. V8 retains V7 [bounded prior entity selections](../../docs/Development/Simulation-Entity-Selection-History.md), V6 [outer repeated-entity bounds/role](../../docs/Development/Simulation-Multi-Entity-Operation.md), V5 [received mode bounds](../../docs/Development/Simulation-Mode-Request-Contract.md), and V4 [option/disclosure associations](../../docs/Development/Simulation-Context-Bindings.md), typed requests and bounded stack metadata. Versions 1–9 remain accepted unchanged. `ENTITY_PICK_SEQUENCE` preserves successful-return count/order and projects only proved current public references; unresolved identities remain null. Incomplete receipt history produces an unavailable prompt. The conditional `entitySelectionHistory` report counts observed, overlapping vectors, not unique returns or unobserved sequences. Received bounds/history do not authorize current offered membership/order, complete legal domains or effect semantics. Other hypothetical prompt families remain unsupported. Option links stay diagnostic-only. No profile certifies complete learning examples.
+
+V31 adds [effective chooser hand-limit input](../../docs/Development/Simulation-Chooser-Hand-Limit-Input.md) only at permitted native draw-count requests, with exact LIMITED/UNLIMITED tags and observed-scope coverage. Old versions stay unchanged; family certification/export remains separate.
 
 Coverage reports include a versioned `inputCoverageAudit`, even for legacy inputs: observed-record denominators, component coverage, omission reasons and boundary/turn groups. Unobserved choices and complete learning-example counts remain unknown. See [definitions and limits](../../docs/Development/Simulation-Coverage-Reporting.md). Dataset schemas and capture budgets are unchanged.
 

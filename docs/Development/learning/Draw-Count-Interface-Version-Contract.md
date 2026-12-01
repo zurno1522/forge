@@ -10,7 +10,8 @@ This specifies the next implementation slices for
 [eligibility rules](Draw-Count-Eligibility.md). No runtime fields, API, profile,
 derived artifact or certification are implemented by this document. Subsequent
 [V30 ST2/ST3 implementation](../Simulation-Native-Draw-Request-Input.md) now emits
-and reads the typed request; V31/derived artifacts remain planned.
+and reads the typed request; [V31 hand-limit capture/reader](../Simulation-Chooser-Hand-Limit-Input.md)
+is also implemented. Derived family artifacts remain F2-E4-T3.
 
 ## Decisions and ownership
 
@@ -24,7 +25,7 @@ and reads the typed request; V31/derived artifacts remain planned.
 
 Profile numbers 30 and 31 were **planned allocations** after the V29 baseline. They
 were not emitted at design delivery. V30 is now implemented by ST2/ST3; V31
-is not emitted. Recheck the remaining allocation before implementation; if another
+is now implemented by F2-E1-T3. Recheck future allocations before implementation; if another
 selected change consumes them, update this contract/consumer tests rather than
 reuse a number for different semantics. No unrelated schema or budget change is
 included. Choice schema, action/decision IDs, lifecycle and engine ordering stay

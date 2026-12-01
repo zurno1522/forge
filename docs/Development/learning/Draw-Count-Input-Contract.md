@@ -12,7 +12,8 @@ native request, not every possible consequence of its draw operation.
 The later [interface/wire contract](Draw-Count-Interface-Version-Contract.md#v31-separate-effective-chooser-hand-limit)
 places this hand limit in a separate chooser-only V31 component after V30
 native request support. [V30 is implemented](../Simulation-Native-Draw-Request-Input.md);
-V31 hand-limit input remains the next unselected task.
+[V31 hand-limit capture/reader is implemented](../Simulation-Chooser-Hand-Limit-Input.md);
+scoped family eligibility remains F2-E4-T3.
 
 ## Boundary and permission
 
@@ -26,8 +27,8 @@ this document specifies observation permissions, not how to infer a family.
 
 Only values authorized at this boundary can be features. A complete, valid
 future family example requires this allowlist plus the semantic/domain and
-eligibility contracts. Current V30 implements the typed native witness but lacks
-the new hand-limit input and family certification. Keep all existing exports `trainingReady=false`.
+eligibility contracts. V30 implements the typed native witness and V31 the hand-limit input; scoped
+family certification/export remains pending. Keep all existing exports `trainingReady=false`.
 
 ## Feature allowlist
 
@@ -41,7 +42,7 @@ flattening of the record, `policy`, request diagnostics or trace is allowed.
 | Chooser / turn-player relations | Local player references identify relationships within this view only. Do not encode raw ID, local-reference suffix, array position or a persistent participant identity as a numerical feature. Missing chooser/turn-player proof rejects the initial family. | Existing policy chooser/turnPlayer and current player bindings; F2-E4-T2 specifies validation. |
 | Current players | For represented current players: life, handCount and libraryCount. These are current totals, not identities/order within hidden zones or original deck composition. Require all current players within the existing capture bound. | Existing `policy.players`; no new hidden-card reads. |
 | Floating mana | Existing per-player floatingManaColors, treated as a multiset of colors rather than an ordered payment plan. Unknown/truncated required context fails initial eligibility. No spending/restriction semantics inferred. | Existing bounded mana projection; not a mana-source domain grant. |
-| Chooser hand limit | Required tagged value: `LIMITED(maximum:int32)` or `UNLIMITED`. Finite signed values are preserved, including negative values; never clamp to zero or default seven. Missing is unavailable, distinct from unlimited. | **Missing capture.** [Player.getMaxHandSize / isUnlimitedHandSize](../../../forge-game/src/main/java/forge/game/player/Player.java); [PlayerView](../../../forge-game/src/main/java/forge/game/player/PlayerView.java) exposes both values. Owned by F2-E1-T3. |
+| Chooser hand limit | Required tagged value: `LIMITED(maximum:int32)` or `UNLIMITED`. Finite signed values are preserved, including negative values; never clamp to zero or default seven. Missing is unavailable, distinct from unlimited. | **Implemented in V31.** [Player.getMaxHandSize / isUnlimitedHandSize](../../../forge-game/src/main/java/forge/game/player/Player.java); [PlayerView](../../../forge-game/src/main/java/forge/game/player/PlayerView.java) exposes both values. Owned by F2-E1-T3. |
 | Current card presentations | Existing policy.cards fields only: owner/controller local relations, zone, tapped, faceDown, identityKnown, nullable name, current types/manaCost, nullable power/toughness and counters. Do not infer an unseen identity from a face-down presentation or a null field. | Existing `permittedCard` requires chooser visibility; private/opponent/library identities are not granted by this family. Current card data does not include a complete rule/keyword/ability description. |
 | Card collections | Treat permitted presentations as a multiset with local relational references. Preserve multiplicity; do not break indistinguishable-card ties using IDs, engine iteration order, private library/hand positions or diagnostic bindings. References cannot carry memory across views. | Existing capture canonicalizes hidden-order presentations; the family encoder must not turn collection offsets into hidden ordering features. Broader durable knowledge remains outside this design. |
 | Public active root stack | Existing policy.stack entries in their declared top-first order, kind/controller/source, public rootX and root target/dividedAmount fields, plus resolving/isResolving metadata. Only already proved local associations may be used. | Existing bounded root stack projection. A root target list is not a subability graph. Required unresolved/truncated stack or operation association rejects the initial family. |

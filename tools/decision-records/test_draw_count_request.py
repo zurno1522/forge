@@ -94,7 +94,7 @@ class DrawCountRequestTests(unittest.TestCase):
             c['inputContext']['coverage']['prompt'] = 'UNSUPPORTED'
         mutations = {
             'old-version': lambda c: c['inputContext'].update(schemaVersion=29, profile='PERMITTED_CHOICE_VIEW_V29'),
-            'future-version': lambda c: c['inputContext'].update(schemaVersion=31, profile='PERMITTED_CHOICE_VIEW_V31'),
+            'future-version': lambda c: c['inputContext'].update(schemaVersion=32, profile='PERMITTED_CHOICE_VIEW_V32'),
             'profile': lambda c: c['inputContext'].update(profile='PERMITTED_CHOICE_VIEW_V29'),
             'raw-actor': lambda c: c['options']['callbackParameters']['values']['drawer'].update(id=0),
             'projected-actor': lambda c: c['inputContext']['policy']['receivedParameters'].update(drawer='p0'),

@@ -36,7 +36,7 @@ public class AiInputAdmissionTest extends AITest {
         final Player first = game.getPlayers().get(0), second = game.getPlayers().get(1);
         final long rng = MyRandom.callCount();
         final var before = capture(first); final var after = capture(first); final var other = capture(second);
-        Assert.assertEquals(before.get("schemaVersion"), 30);
+        Assert.assertEquals(before.get("schemaVersion"), 31);
         Assert.assertEquals(receipt(before).get("ordinal"), 1L);
         Assert.assertEquals(receipt(after).get("ordinal"), 2L);
         Assert.assertEquals(receipt(other).get("ordinal"), 1L);

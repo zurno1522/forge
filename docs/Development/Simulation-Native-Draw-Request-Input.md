@@ -1,11 +1,13 @@
 # V30: native conditional draw-count request inputs
 
-**Implementation: F2-E3-T2-ST2/ST3, Complete (scoped).** Producers now emit
+**Implementation: F2-E3-T2-ST2/ST3, Complete (scoped).** At this checkpoint producers emitted
 `PERMITTED_CHOICE_VIEW_V30`, schema 30, including hidden/unavailable and unrelated
 contexts. The [interface/version contract](learning/Draw-Count-Interface-Version-Contract.md)
 specifies the API and permissions; the [request-only decision](learning/Draw-Count-Request-Scope-Decision.md)
-defines the limited guarantee. V31 hand-limit input and scoped family eligibility/
-derived export are not implemented. All current exports remain trainingReady=false.
+defines the limited guarantee. [V31 hand-limit input](Simulation-Chooser-Hand-Limit-Input.md)
+is subsequently implemented; the evidence below retains its original V30 scope.
+Scoped family eligibility/derived export remains F2-E4-T3. General exports remain
+trainingReady=false.
 
 ## Actual seam and wire
 

@@ -1,0 +1,120 @@
+{
+  "task": "F2-E1-T3",
+  "sourceBaseRevision": "fd831e138e7fb19d248370481b2e99ff5e32358e",
+  "files": [
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiInputContext.java",
+      "sha256": "3070fa17a6b7fb31eaf23530817f4faebcbef39ae9365479847698e2096e7e4c"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiCopyTargetInputTest.java",
+      "sha256": "87ad3ad70069a7ac640e098961c3c93d2497e57d8179be1d2703778a4c331aba"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiDrawCountRequestTest.java",
+      "sha256": "858c8e85a07b10c399740ced767689cb95edf5742de60e5512dd1f3d5cae26a9"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiEntitySelectionHistoryTest.java",
+      "sha256": "c7b53ecac97b5dade3f2c7be824d12b8d7c1b9248bce2b4ce672ae54df4da4e8"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiInputAdmissionTest.java",
+      "sha256": "3e36b9a7cfa4bd6c5e555f137dad3c38f8e65d99e792ca30bc0f3d565310294c"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiModeInputContextTest.java",
+      "sha256": "0bb2dfbd49301a8953731544ab8aea9c987acbeeaf073993909c9cf2ac3be0a3"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiModePromptInputTest.java",
+      "sha256": "d5e121da407392c01e433d353d2a04950b587e369e569acd19f8e80b236fbecb"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiMultiEntityChoiceRecorderTest.java",
+      "sha256": "32ea412b1883d68d7487a696f7a130d6dab7abf5bae8c1f4f02741ed81e02548"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiStackInputContextTest.java",
+      "sha256": "d4dd8c6d201dde0a915828c6c805606f731a9d738785a308a5568f094fce8f61"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiZoneOperationRecorderTest.java",
+      "sha256": "2020d41392e5847838f192dbd6889b1fdfd355012818fa9913d3fc9a1ef81a32"
+    },
+    {
+      "path": "tools/decision-records/coverage_audit.py",
+      "sha256": "ba2f21eef67c87a21889ed4eee642bca1a0ec5603f6b9dc37bb2b5b81e57bb17"
+    },
+    {
+      "path": "tools/decision-records/export.py",
+      "sha256": "b9649b532b6cd7a4a904a482e370c8326d82a23913e779055ff925f7ee214dd9"
+    },
+    {
+      "path": "tools/decision-records/input_context.py",
+      "sha256": "45720aac89fd40eb1f8f6c84e68247c8c11f3eff0d44b9d029efbcc526e4bb18"
+    },
+    {
+      "path": "tools/decision-records/test_draw_count_request.py",
+      "sha256": "f5b5756e29a21d2f75bf017bc7d0941111df5de95c457bfeddd21c381d037f8b"
+    },
+    {
+      "path": "tools/decision-records/test_game_admission.py",
+      "sha256": "8bb9109b1dc50389682616ec7f22de466bb10c1a0b76bf95745da1a4ca4cf31d"
+    },
+    {
+      "path": "forge-gui-desktop/src/test/java/forge/ai/AiChooserHandLimitInputTest.java",
+      "sha256": "fecd2d443041b16477a7379ff5e370bba7223cbdf20f67c62089dd70d9d43a49"
+    },
+    {
+      "path": "tools/decision-records/test_chooser_hand_limit.py",
+      "sha256": "9651dd30a03519b485777f6869475269a6d65cb6e93d33c1dfb7e1292b13074f"
+    }
+  ],
+  "java": {
+    "log": "/workspace/work/v31/java-final.log",
+    "sha256": "8ceacdb824c54190e5e44d32730e15bb2da3cd71f12b0584f063c686ec7febdf",
+    "selectedTests": 460,
+    "newHandLimitCases": 19,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "python": {
+    "log": "/workspace/work/v31/python-all.log",
+    "sha256": "dc2df64e74efa02fb404b3448ff59c7a67ff5a4bce61ad80e6acbc7fcc0de5ec",
+    "tests": 480,
+    "newMethods": 4,
+    "failures": 0,
+    "errors": 0
+  },
+  "legacy": {
+    "streams": 32,
+    "artifactFilesByteIdentical": 223
+  },
+  "preV31ReaderRejectsV31": true,
+  "gamesNormal": 1,
+  "nativeHandLimits": 12,
+  "normalizedEngineFactsEqualToV30": 1630,
+  "initialTypes": [
+    "RUN_STARTED",
+    "SHUFFLE",
+    "SHUFFLE",
+    "GAME_STARTED"
+  ],
+  "observedCallbackCountsEqualToControl": true,
+  "recordedCallbackObservationFailures": 0,
+  "gapReview": {
+    "currentScopeDefectsRemaining": [],
+    "testFixtureRepairs": [
+      "Use real Player construction inside Mockito so zones reference the registered object; do not shallow-spy an already constructed player.",
+      "Real OptionalDraw behavior can choose zero at a negative limit; the native drawing assertion uses a normal positive maximum and exact signed values are tested at the capture/recorder unit."
+    ],
+    "newOwnedFinding": "F4-E1-T2 / PR-007: source audit of OptionalDraw unlimited-hand/integer arithmetic; prioritized before freezing comparator, not fixed by capture."
+  },
+  "limits": [
+    "Selected tests only, not a full test-reactor claim.",
+    "One repeated-seed game is correctness evidence, not a timing/resource/strength benchmark.",
+    "V31 alone does not certify family input/action eligibility; generic trainingReady stays false."
+  ]
+}

@@ -45,6 +45,8 @@ class CoverageAudit:
         self.admission_configs = {} if admission_groups is None else admission_groups
         self.owners = Counter()
         self.has_v30 = False
+        self.hand_limits = Counter()
+        self.hand_limit_kinds = Counter()
         self.draw_requests = Counter()
         self.entry_inventory = entry_inventory or {}
         self.entries = {key: Counter() for key in ('statuses', 'kinds', 'timings', 'stateBases', 'reasons')}
@@ -54,6 +56,10 @@ class CoverageAudit:
 
     def observe(self, owner, boundary, context, *, run_id, game, turn, player, turn_basis, parent_omissions=None, entry_location=None, parameter_receipt=None):
         self.has_v30 |= context is not None and context['schemaVersion'] >= 30
+        if context is not None and context['schemaVersion'] >= 31:
+            self.hand_limits[context['coverage']['chooserHandLimit']] += 1
+            hand_limit = ((context or {}).get('policy') or {}).get('chooserHandLimit')
+            if hand_limit is not None: self.hand_limit_kinds[hand_limit['kind']] += 1
         if owner == 'CHOICE' and boundary == 'CONTROLLER_NUMBER_RANGE' and parameter_receipt is not None and parameter_receipt.get('kind') == 'DRAW_COUNT_REQUEST':
             self.draw_requests['completeReceivedRequests'] += 1
             projected = ((context or {}).get('policy') or {}).get('receivedParameters')
@@ -121,6 +127,10 @@ class CoverageAudit:
             result['drawCountRequestAudit'] = dict(schemaVersion=1, scope='OBSERVED_COMPLETE_DRAW_RECEIPTS_ONLY',
                 **{key:self.draw_requests[key] for key in ('completeReceivedRequests','withPermittedParameters','withoutPermittedParameters')},
                 unobservedRequestCount=None, trainingReady=False)
+        if self.hand_limits:
+            result['chooserHandLimitAudit'] = dict(schemaVersion=1, scope='OBSERVED_V31_CONTEXT_REFERENCES_ONLY',
+                records=sum(self.hand_limits.values()), coverage=dict(self.hand_limits), kinds=dict(self.hand_limit_kinds),
+                unobservedRequestCount=None, trainingReady=False)
         if 'admissionStatuses' in self.total:
             result['admissionAudit'] = dict(schemaVersion=1, scope='OBSERVED_V29_PLUS_CONTEXT_REFERENCES_ONLY' if self.has_v30 else 'OBSERVED_V29_CONTEXT_REFERENCES_ONLY',
                                           records=sum(self.total['admissionStatuses'].values()),
@@ -148,6 +158,8 @@ def markdown(audit):
         for configuration in admission.get('byConfiguration', ()):
             yield 'Observed configuration: ' + json.dumps(configuration, sort_keys=True) + '\n\n'
         yield audit['definitions']['admission'] + '\n\n'
+    if 'chooserHandLimitAudit' in audit:
+        yield 'Chooser hand-limit components (observed references only): ' + json.dumps(audit['chooserHandLimitAudit'], sort_keys=True) + '\n\n'
     if 'drawCountRequestAudit' in audit:
         yield 'Native draw-count receipts (not complete learning examples): ' + json.dumps(audit['drawCountRequestAudit'], sort_keys=True) + '\n\n'
     yield (f"Denominator: {audit['totals']['records']} observed records across parent decisions, standalone starts, "

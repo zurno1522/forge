@@ -89,6 +89,28 @@ Subtasks:
 Done means the charter is reviewable and unresolved decisions are assigned. It
 does not mean those decisions are resolved, a campaign ran, or F4 is complete.
 
+#### F4-E1-T2: Audit the OptionalDraw heuristic's hand-limit behavior
+
+Status: **Planned; source finding from F2-E1-T3 review.** Prioritize before
+freezing a draw-count heuristic baseline or finalizing that comparator's charter.
+This does not block F2 input/export implementation.
+
+Problem: [AiController.chooseNumber](../../../forge-ai/src/main/java/forge/ai/AiController.java)
+uses `getMaxHandSize() + 2 - cardsInHand` for OptionalDraw without checking
+isUnlimitedHandSize. Inactive stored maxima can therefore affect the heuristic
+in unlimited states; signed-int32 addition can also overflow at large finite
+maxima. F2 capture correctly records UNLIMITED without its inactive integer and
+must preserve original policy behavior rather than repair the teacher implicitly.
+
+Deliverable/acceptance: reproduce both cases through the actual native selector,
+check current upstream/PRs, decide intended heuristic behavior, and implement any
+selected fix with direct selector regressions and bounded/widened arithmetic.
+Compare original/corrected baseline identities explicitly; a heuristic change is
+not evidence that the observation exporter or a learned pilot improved play.
+Evidence currently establishes the source path, not an upstream reproduction or
+fix. [PR candidate PR-007](../Upstream-PR-Candidates.md#pr-007-optionaldraw-hand-limit-heuristic)
+tracks possible upstream submission; no PR is created here.
+
 ### F4-E2: Held-out corpus and seat design
 
 Status: **Planned**.

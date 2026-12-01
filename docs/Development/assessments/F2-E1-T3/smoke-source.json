@@ -1,0 +1,18 @@
+{
+  "sourceBase": "fd831e138e7fb19d248370481b2e99ff5e32358e",
+  "dirty": true,
+  "productionJavaOverrides": [
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiInputContext.java",
+      "sha256": "3070fa17a6b7fb31eaf23530817f4faebcbef39ae9365479847698e2096e7e4c"
+    }
+  ],
+  "seed": 12111,
+  "decks": [
+    "choice-draw-count.dck",
+    "choice-draw-count.dck"
+  ],
+  "monteCarlo": "off",
+  "timeoutSeconds": 90,
+  "workspaceCommandFile": "/workspace/work/v31/smoke-command.json"
+}

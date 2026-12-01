@@ -2,7 +2,7 @@
 
 **Status: In progress.** V30 and its supporting COV/HARD work implement substantial
 observation infrastructure and a scoped native draw-request domain/binding.
-Required hand-limit input and per-family training readiness certification remain
+V31 hand-limit input is delivered; scoped per-family certification/export remain
 pending; current exports remain
 `trainingReady=false`.
 
@@ -52,7 +52,7 @@ are features versus diagnostics. Raw engine IDs/timestamps are not model keys.
 | --- | --- | --- |
 | F2-E1-T1: Implement the bounded permitted-view foundation | Complete (scoped). COV-002/004 foundations and audited timing/visibility hardening provide partial own/public views, stack/resolving inputs, delivered facts and current diagnostic associations. V29 retains their bounded semantics. | [Observation contract](../Simulation-Observation-Contract.md), [initial implementation](../Simulation-Input-Context.md), [stack inputs](../Simulation-Stack-Input-Context.md), [bindings](../Simulation-Context-Bindings.md), [independent target entry](../Simulation-Target-Entry-Context.md), [nested planning inputs](../Simulation-Nested-Target-Context.md), [search entry/view](../Simulation-Search-Input-Context.md), [mode entry/view](../Simulation-Mode-Input-Context.md). |
 | F2-E1-T2: Specify the selected family's model input/perspective contract | Complete (scoped), design only. [Draw-count input contract](Draw-Count-Input-Contract.md) defines exact permitted components, local associations/collection meaning, timing, missingness and tagged LIMITED/UNLIMITED hand-limit semantics. | Source evidence and positive/negative cases distinguish inactive numeric maxima, hidden ordering and unavailable inputs. No new capture or readiness is delivered. E2/E4 own effect sufficiency and eligibility. |
-| F2-E1-T3: Capture the chooser's effective hand-limit input | Ready, not selected; compatible V30 request support is implemented and validated. ST1 specifies planned V31 policy.chooserHandLimit / coverage.chooserHandLimit and HAND_LIMIT omissions at admitted native draw requests only. | Acceptance: finite signed values, unlimited with no inactive numeric feature/getter, frozen entry, off/copy/closed bypass, two/three work units, failure isolation and V31 producer/consumer/legacy tests. Preserve callback/result/exception/RNG/order and budgets. [Input design](Draw-Count-Input-Contract.md#hand-limit-meaning-and-capture-design), [wire contract](Draw-Count-Interface-Version-Contract.md#v31-separate-effective-chooser-hand-limit). |
+| F2-E1-T3: Capture the chooser's effective hand-limit input | Complete (scoped); [V31 capture/reader](../Simulation-Chooser-Hand-Limit-Input.md) passes 460 selected Java tests and 480 Python tests with real output/legacy checks. ST1 specifies planned V31 policy.chooserHandLimit / coverage.chooserHandLimit and HAND_LIMIT omissions at admitted native draw requests only. | Acceptance: finite signed values, unlimited with no inactive numeric feature/getter, frozen entry, off/copy/closed bypass, two/three work units, failure isolation and V31 producer/consumer/legacy tests. Preserve callback/result/exception/RNG/order and budgets. [Input design](Draw-Count-Input-Contract.md#hand-limit-meaning-and-capture-design), [wire contract](Draw-Count-Interface-Version-Contract.md#v31-separate-effective-chooser-hand-limit). |
 
 COV-003 typed-request receipt implementation has its primary home in F2-E2-T1;
 this epic reuses it as a dependency. Privacy/timing-specific repairs remain in
@@ -135,8 +135,8 @@ V30 native request/domain binding.** ST1 design and ST2/ST3 producer/reader are
 complete. [Runtime validation](../Simulation-Native-Draw-Request-Input.md) records
 441 selected Java cases, 476 Python tests, legacy bytes
 and actual controlled smoke output. This is not full-family certification.
-F2-E1-T2 and F2-E4-T2 designs are complete; F2-E1-T3's missing hand-limit capture
-remains a dependency for complete family examples. No task is currently active.
+F2-E1-T2 and F2-E4-T2 designs are complete; F2-E1-T3's hand-limit capture is complete; scoped eligibility/capability
+validation remains necessary for complete family examples. No task is currently active.
 The [request-scope decision](Draw-Count-Request-Scope-Decision.md) defines the
 typed native caller witness and value binding. Acceptance includes producer/consumer compatibility,
 exact bounds, invalid-return retention, permission/binding tests and unchanged
@@ -168,8 +168,8 @@ and version rather than inferred from record presence or the eventual winner.
 | Work item | Status and scope | Evidence / dependency |
 | --- | --- | --- |
 | F2-E4-T1: Validate schema, lifecycle and export compatibility | Complete (scoped). Existing readers validate supported versions, identity consistency, lifecycle/censoring and legacy bytes while preserving trainingReady=false. This is not a certified learning dataset. General exporter hardening/spooling is owned by F1-E4-T2. | [Export/eligibility behavior](../../../tools/decision-records/README.md), [context schema](../Simulation-Input-Context.md), [completeness requirements](../Simulation-Context-Bindings.md#per-family-completeness-contract). |
-| F2-E4-T2: Design versioned family eligibility | Complete (scoped), revised design. [Draw-count eligibility](Draw-Count-Eligibility.md) specifies capability/version gates, native caller-witness refusals, compatibility, value/lifecycle checks and optional outcome association under request-only semantics. | Conditional positive/negative specifications reuse actual reader invariants. V30 supplies the native witness; missing required hand-limit input and certified capability still refuse all current rows. Replacements/linked consequences alone are not rejection criteria; no runtime readiness changes. |
-| F2-E4-T3: Implement scoped eligibility and derived family export | Planned; not selected, dependent on V30/V31 producer/consumer components and actual tuple validation. ST1 specifies optional --family draw-count-request-v1 with schema-1 draw-count-requests.jsonl / draw-count-manifest.json; reuse the existing spool. | Follow [eligibility gates](Draw-Count-Eligibility.md) and [exact output/migration contract](Draw-Count-Interface-Version-Contract.md#reader-migration-and-optional-derived-output): real-unit gates, reason counts, actual chooser, invalid-return retention, legacy/default compatibility, strict version refusal and all-artifact transactional preflight/publication. No global readiness flip or mandatory outcome label. |
+| F2-E4-T2: Design versioned family eligibility | Complete (scoped), revised design. [Draw-count eligibility](Draw-Count-Eligibility.md) specifies capability/version gates, native caller-witness refusals, compatibility, value/lifecycle checks and optional outcome association under request-only semantics. | Conditional positive/negative specifications reuse actual reader invariants. V30 supplies the native witness and V31 the hand limit; scoped capability/export validation still follows in F2-E4-T3. Replacements/linked consequences alone are not rejection criteria; no runtime readiness changes. |
+| F2-E4-T3: Implement scoped eligibility and derived family export | Selected next after F2-E1-T3, dependent on V30/V31 producer/consumer components and actual tuple validation. ST1 specifies optional --family draw-count-request-v1 with schema-1 draw-count-requests.jsonl / draw-count-manifest.json; reuse the existing spool. | Follow [eligibility gates](Draw-Count-Eligibility.md) and [exact output/migration contract](Draw-Count-Interface-Version-Contract.md#reader-migration-and-optional-derived-output): real-unit gates, reason counts, actual chooser, invalid-return retention, legacy/default compatibility, strict version refusal and all-artifact transactional preflight/publication. No global readiness flip or mandatory outcome label. |
 
 ## F2-E5: Coverage, invocation accounting and sustained availability
 
@@ -248,8 +248,9 @@ Completed subtasks of F2-E6-T4:
 
 F2-E1-T2, F2-E2-T2 and F2-E4-T2 designs, and F2-E3-T2's V30 native producer/reader
 binding, are complete (scoped). The [runtime contract](../Simulation-Native-Draw-Request-Input.md)
-records validation and remaining limits. No task is active. Next candidate is
-Ready F2-E1-T3 V31 hand-limit capture/reader; F2-E4-T3 derived eligibility follows
-required inputs/tuple validation. Neither is automatically selected. F5 and
+records validation and remaining limits. The latest user instruction selects
+F2-E1-T3 V31 hand-limit capture/reader (Complete scoped), then F2-E4-T3 derived
+eligibility (selected next) after required inputs/tuple validation, with gap review
+after each. F5 and
 benchmark campaigns remain outside the completed batch.
 Preserve separate commits and review current/prior defects before later work.

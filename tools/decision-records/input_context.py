@@ -18,6 +18,7 @@ PROFILES = {1: PROFILE, 2: 'PERMITTED_CHOICE_VIEW_V2', 3: 'PERMITTED_CHOICE_VIEW
 ZONE_BRANCHES = {'ORDINARY_HIDDEN_ORIGIN', 'SAME_NAME_HIDDEN_ORIGIN', 'EACH_TYPE_HIDDEN_ORIGIN', 'HEIST', 'DRAFT'}
 PROFILES[29] = 'PERMITTED_CHOICE_VIEW_V29'
 PROFILES[30] = 'PERMITTED_CHOICE_VIEW_V30'
+PROFILES[31] = 'PERMITTED_CHOICE_VIEW_V31'
 TIMINGS = {'BEFORE_SELECTOR', 'BEFORE_OPERATION', 'AFTER_SELECTION_BEFORE_APPLICATION', 'UNESTABLISHED'}
 STATE_BASES = {'RULES_STATE', 'PLANNING_WORKING_STATE', 'UNESTABLISHED'}
 REASONS = {'HIDDEN', 'UNSUPPORTED', 'OUTSIDE_CAPTURED_PREFIX', 'UNRESOLVED_BINDING',
@@ -117,7 +118,7 @@ def validate(value, chooser_id, known_players=None, *, parameters_allowed=False)
     if known_players is not None:
         require(all(perspective[k] in known_players for k in perspective), 'unknown perspective player')
     coverage = value['coverage']
-    fields(coverage, 'playerView stack disclosures history options' + (' prompt' if version >= 3 else '') + (' receivedParameters' if version >= 16 else ''), 'invalid coverage fields')
+    fields(coverage, 'playerView stack disclosures history options' + (' prompt' if version >= 3 else '') + (' receivedParameters' if version >= 16 else '') + (' chooserHandLimit' if version >= 31 else ''), 'invalid coverage fields')
     require(coverage['playerView'] in ('PERMITTED_CURRENT_FIELDS_V1', 'UNAVAILABLE'), 'unknown player-view coverage')
     require(coverage['stack'] in ({'UNSUPPORTED'} if version == 1 else {'PUBLIC_ROOT_STACK_V1', 'UNAVAILABLE'}) and coverage['history'] == 'INCOMPLETE'
             and coverage['options'] == 'DIAGNOSTIC_ONLY', 'unsupported coverage claim')
@@ -127,7 +128,7 @@ def validate(value, chooser_id, known_players=None, *, parameters_allowed=False)
     require(isinstance(omissions, list) and len(omissions) <= 16, 'invalid omissions')
     for omission in omissions:
         fields(omission, 'component reason', 'invalid omission fields')
-        require(omission['component'] in COMPONENTS | ({'STACK'} if version >= 2 else set()) | ({'PROMPT'} if version >= 3 else set()) | ({'PARAMETERS'} if version >= 16 else set())
+        require(omission['component'] in COMPONENTS | ({'STACK'} if version >= 2 else set()) | ({'PROMPT'} if version >= 3 else set()) | ({'PARAMETERS'} if version >= 16 else set()) | ({'HAND_LIMIT'} if version >= 31 else set())
                 and omission['reason'] in (REASONS | ({'COUNTER_OVERFLOW'} if version >= 10 else set())
                     | ({'ADMISSION_SAMPLED'} if version >= 29 else set())), 'unknown omission')
     require(bool(omissions) == (value['status'] != 'CAPTURED'), 'capture status/omission mismatch')
@@ -147,13 +148,14 @@ def validate(value, chooser_id, known_players=None, *, parameters_allowed=False)
             require(coverage['stack'] == 'UNAVAILABLE' and diagnostic['stackBindings'] == [], 'unavailable stack has bindings')
         if version >= 3: require(coverage['prompt'] == 'UNAVAILABLE', 'unavailable prompt claims coverage')
         if version >= 16: require(coverage['receivedParameters'] == 'UNAVAILABLE', 'unavailable parameters claim coverage')
+        if version >= 31: require(coverage['chooserHandLimit'] == 'UNAVAILABLE', 'unavailable hand limit claims coverage')
         if version >= 4:
             require(diagnostic['optionBindings'] == dict(coverage='UNAVAILABLE', items=[], truncated=True), 'unavailable option links have data')
         return
     if version >= 2: require(coverage['stack'] == 'PUBLIC_ROOT_STACK_V1', 'stack coverage/policy mismatch')
     require(perspective['controllingPlayerId'] == chooser_id, 'unsupported controlled perspective has policy')
     fields(policy, 'turn phase turnPlayer chooser players cards disclosedFacts' + (' stack' if version >= 2 else '')
-           + (' prompt' if version >= 3 else '') + (' receivedParameters' if version >= 16 else ''), 'invalid policy fields')
+           + (' prompt' if version >= 3 else '') + (' receivedParameters' if version >= 16 else '') + (' chooserHandLimit' if version >= 31 else ''), 'invalid policy fields')
     require(integer(policy['turn']) and policy['turn'] >= 0 and text(policy['phase']), 'invalid turn/phase')
     players = policy['players']
     require(isinstance(players, list) and 0 < len(players) <= 16, 'invalid player prefix')
@@ -241,8 +243,30 @@ def validate(value, chooser_id, known_players=None, *, parameters_allowed=False)
     if version >= 16:
         _parameters.projection(policy['receivedParameters'], coverage['receivedParameters'], refs, cards, omissions, parameters_allowed, version, policy['chooser'],
                                state_basis=value['stateBasis'], resolving=policy['stack']['isResolving'])
+    if version >= 31: validate_hand_limit(value)
     if version >= 4:
         validate_option_links(diagnostic['optionBindings'], refs, cards)
+
+
+def validate_hand_limit(context):
+    policy = context['policy']; value = policy['chooserHandLimit']; coverage = context['coverage']['chooserHandLimit']
+    require(coverage in ('CURRENT_CHOOSER_HAND_LIMIT_V1', 'UNSUPPORTED', 'UNAVAILABLE'), 'unknown hand-limit coverage')
+    reasons = {o['reason'] for o in context['omissions'] if o['component'] == 'HAND_LIMIT'}
+    native = (policy['receivedParameters'] or {}).get('kind') == 'DRAW_COUNT_REQUEST'
+    if not native:
+        require(coverage == 'UNSUPPORTED' and value is None and not reasons, 'hand limit outside permitted native request')
+        return
+    require(context['stateBasis'] == 'RULES_STATE' and context['timing'] == 'BEFORE_SELECTOR'
+            and policy['stack']['isResolving'] is True, 'hand limit outside rules/resolution input')
+    if coverage == 'UNAVAILABLE':
+        require(value is None and reasons and reasons <= {'HIDDEN','UNSUPPORTED','UNRESOLVED_BINDING','OUTSIDE_CAPTURED_PREFIX'},
+                'hand-limit refusal lacks matching component omission')
+        return
+    require(coverage == 'CURRENT_CHOOSER_HAND_LIMIT_V1' and not reasons, 'permitted native request lacks hand-limit capability')
+    fields(value, 'kind maximum', 'invalid hand-limit fields')
+    require(value['kind'] in ('LIMITED','UNLIMITED'), 'unknown hand-limit kind')
+    require(integer(value['maximum']) and -(1 << 31) <= value['maximum'] < 1 << 31 if value['kind'] == 'LIMITED'
+            else value['maximum'] is None, 'invalid hand-limit maximum')
 
 
 def validate_option_links(links, players, cards):

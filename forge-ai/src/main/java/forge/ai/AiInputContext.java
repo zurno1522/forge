@@ -34,7 +34,7 @@ final class AiInputContext {
     static final int MAX_TEXT = 256;
     static final int MAX_REQUEST_ZONES = ZoneType.values().length;
     static final long MAX_GAME_WORK = 256_000;
-    static final String PROFILE = "PERMITTED_CHOICE_VIEW_V30";
+    static final String PROFILE = "PERMITTED_CHOICE_VIEW_V31";
     private static final List<ZoneType> ZONES = List.of(ZoneType.Battlefield, ZoneType.Command,
             ZoneType.Graveyard, ZoneType.Exile, ZoneType.Hand, ZoneType.Library);
 
@@ -140,7 +140,7 @@ final class AiInputContext {
             final String stateBasis, final String reason, final Map<String, Object> admission) {
         final Map<String, Object> result = envelope(chooser, timing, stateBasis, admission);
         result.put("status", "UNAVAILABLE");
-        result.put("coverage", coverage("UNAVAILABLE", "UNAVAILABLE", "UNAVAILABLE", "UNAVAILABLE"));
+        result.put("coverage", coverage("UNAVAILABLE", "UNAVAILABLE", "UNAVAILABLE", "UNAVAILABLE", "UNAVAILABLE"));
         result.put("policy", null);
         result.put("diagnostics", Map.of("playerBindings", List.of(), "cardBindings", List.of(), "stackBindings", List.of(),
                 "optionBindings", Map.of("coverage", "UNAVAILABLE", "items", List.of(), "truncated", true)));
@@ -151,7 +151,7 @@ final class AiInputContext {
     private static Map<String, Object> envelope(final Player chooser, final String timing, final String stateBasis,
             final Map<String, Object> admission) {
         final Map<String, Object> result = new LinkedHashMap<>();
-        result.put("schemaVersion", 30);
+        result.put("schemaVersion", 31);
         result.put("profile", PROFILE);
         result.put("timing", timing);
         result.put("stateBasis", stateBasis);
@@ -162,9 +162,9 @@ final class AiInputContext {
         return result;
     }
 
-    private static Map<String, Object> coverage(final String view, final String disclosures, final String prompt, final String parameters) {
+    private static Map<String, Object> coverage(final String view, final String disclosures, final String prompt, final String parameters, final String handLimit) {
         return Map.of("playerView", view, "stack", "UNAVAILABLE".equals(view) ? "UNAVAILABLE" : "PUBLIC_ROOT_STACK_V1", "disclosures", disclosures,
-                "history", "INCOMPLETE", "options", "DIAGNOSTIC_ONLY", "prompt", prompt, "receivedParameters", parameters);
+                "history", "INCOMPLETE", "options", "DIAGNOSTIC_ONLY", "prompt", prompt, "receivedParameters", parameters, "chooserHandLimit", handLimit);
     }
 
     private record CardSnapshot(Map<String, Object> permitted, Card card, long id, long timestamp) { }
@@ -182,6 +182,7 @@ final class AiInputContext {
         private final AiReceivedParameters.Carrier parameterInput;
         private final String choiceStage;
         private String parameterCoverage = "UNSUPPORTED";
+        private String handLimitCoverage = "UNSUPPORTED";
         private final List<Map<String, Object>> omissions = new ArrayList<>();
         private final List<Map<String, Object>> players = new ArrayList<>();
         private final List<Map<String, Object>> playerBindings = new ArrayList<>();
@@ -526,6 +527,20 @@ final class AiInputContext {
             return result;
         }
 
+        private Map<String, Object> chooserHandLimit(final Map<String, Object> parameters) {
+            // A permitted native request already proves the current chooser and rules/resolution entry.
+            if (parameters == null || !"DRAW_COUNT_REQUEST".equals(parameters.get("kind"))) { return null; }
+            handLimitCoverage = "UNAVAILABLE";
+            if (!work("HAND_LIMIT") || !work("HAND_LIMIT")) { return null; }
+            final boolean unlimited = chooser.isUnlimitedHandSize();
+            final Map<String, Object> result = new LinkedHashMap<>();
+            result.put("kind", unlimited ? "UNLIMITED" : "LIMITED");
+            if (!unlimited && !work("HAND_LIMIT")) { return null; }
+            result.put("maximum", unlimited ? null : chooser.getMaxHandSize());
+            handLimitCoverage = "CURRENT_CHOOSER_HAND_LIMIT_V1";
+            return result;
+        }
+
         private Map<String, Object> receivedParameters() {
             if (parameterInput == null) { return null; }
             parameterCoverage = "UNAVAILABLE";
@@ -670,6 +685,7 @@ final class AiInputContext {
             final Map<String, Object> prompt = prompt();
             final Map<String, Object> optionBindings = optionBindings();
             final Map<String, Object> parameters = receivedParameters();
+            final Map<String, Object> handLimit = chooserHandLimit(parameters);
             if (state.remainingWork() <= 0) { return unavailable(chooser, timing, stateBasis, "BUDGET_EXHAUSTED", admission); }
             final AiContextDisclosures.Snapshot disclosed = state.disclosures().snapshot();
             final List<Map<String, Object>> facts = new ArrayList<>();
@@ -698,10 +714,11 @@ final class AiInputContext {
             policy.put("stack", stack);
             policy.put("prompt", prompt);
             policy.put("receivedParameters", parameters);
+            policy.put("chooserHandLimit", handLimit);
             policy.put("disclosedFacts", facts);
             final Map<String, Object> result = envelope(chooser, timing, stateBasis, admission);
             result.put("status", omissions.isEmpty() ? "CAPTURED" : "PARTIAL");
-            result.put("coverage", coverage("PERMITTED_CURRENT_FIELDS_V1", disclosed.coverage(), promptCoverage, parameterCoverage));
+            result.put("coverage", coverage("PERMITTED_CURRENT_FIELDS_V1", disclosed.coverage(), promptCoverage, parameterCoverage, handLimitCoverage));
             result.put("policy", policy);
             result.put("diagnostics", Map.of("playerBindings", playerBindings, "cardBindings", cardBindings, "stackBindings", stackBindings,
                     "optionBindings", optionBindings));

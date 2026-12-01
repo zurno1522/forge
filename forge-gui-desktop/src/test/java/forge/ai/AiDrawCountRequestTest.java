@@ -79,7 +79,7 @@ public class AiDrawCountRequestTest extends AITest {
         Assert.assertEquals(parameters(start), Map.of("kind", "DRAW_COUNT_REQUEST", "drawer", "p" + drawerIndex, "minimum", 0, "maximum", 3));
         Assert.assertEquals(receipt(start).get("coverage"), "COMPLETE");
         final var context = (Map<?, ?>) start.get("inputContext");
-        Assert.assertEquals(context.get("schemaVersion"), 30);
+        Assert.assertEquals(context.get("schemaVersion"), 31);
         final var players = (List<?>) ((Map<?, ?>) context.get("policy")).get("players");
         Assert.assertEquals(((Map<?, ?>) players.get(drawerIndex)).get("libraryCount"), 20);
         Assert.assertEquals(start.get("chooserPlayerId"), drawer.getId());
@@ -220,7 +220,7 @@ public class AiDrawCountRequestTest extends AITest {
     }
 
     @Test(groups = {"UnitTest", "fast"})
-    public void typedProjectionChargesItsThreeFieldsAndPreservesActualReturnsAndErrors() {
+    public void typedProjectionChargesRequestAndHandLimitFieldsAndPreservesActualReturnsAndErrors() {
         final var f = fixture(); f.game.getStack().setResolving(true);
         final var state = ((PlayerControllerAi) f.ai.getController()).inputContextState();
         long before = state.remainingWork();
@@ -229,7 +229,7 @@ public class AiDrawCountRequestTest extends AITest {
         final var calls = new AtomicInteger();
         Assert.assertEquals(AiNumberChoiceRecorder.controllerRangeWithContext((PlayerControllerAi) f.ai.getController(), f.ai, f.draw, 0, 3, request(f),
                 () -> { calls.incrementAndGet(); return 4; }), 4);
-        Assert.assertEquals(before - state.remainingWork() - genericWork, 3L);
+        Assert.assertEquals(before - state.remainingWork() - genericWork, 6L);
         Assert.assertEquals(calls.get(), 1);
         Assert.assertEquals(((Map<?, ?>) f.events.get(3).get("selection")).get("domainMatch"), "OUTSIDE_OBSERVED_DOMAIN");
         final var failure = new IllegalStateException("original callback");
