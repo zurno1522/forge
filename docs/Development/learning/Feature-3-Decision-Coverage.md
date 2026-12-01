@@ -224,17 +224,18 @@ not proof that reactive alternatives are known.
   and original return/exception/RNG behavior. Do not require deterministic
   Monte Carlo replay from a matching game seed.
 
-**F3-E3-T1 — Design reactive selection/pass ownership** — **Planned**.
+**F3-E3-T1 — Design reactive selection/pass ownership** — **In progress, design only**.
 Define the scope matrix, parent/child ownership, pass/error vocabulary, required
 view components and schema/export compatibility. List real source fixtures that
 will distinguish pass, attempted response, changed stack, timeout and unsupported
 perspective. Leave training eligibility with F2 and policy replacement with F5.
 
-Concrete F3-E3-T1 design gaps from ST2, all **Planned** before instrumentation:
+Concrete F3-E3-T1 design gaps from the ST2 inventory; all are design-only prerequisites before instrumentation:
 
-- **F3-E3-T1-ST1:** priority ingress, actual actor/window/origin and null/empty/
-  timeout/wait/hold pass semantics, with explicit unsupported control/copy paths.
-- **F3-E3-T1-ST2:** legality versus heuristic/search/directive candidate coverage,
+- **F3-E3-T1-ST1 — Complete (scoped), design:** [priority ingress/pass contract](Reactive-Ingress-Pass-Contract.md),
+  additive engine request, actual actor/window, native null versus empty/list,
+  wait/hold/timeout cause and explicit unsupported control/copy/simulation paths.
+- **F3-E3-T1-ST2 — Selected next, design:** legality versus heuristic/search/directive candidate coverage,
   alternate-cost/target planning, result rechecks and truthful fallback.
 - **F3-E3-T1-ST3:** new versioned parent/child/action/execution and repeated-priority
   lifetimes, source closure/accounting and consumer migration; no relabeled
@@ -307,7 +308,8 @@ assign the remaining contracts. F3-E2-T1-ST1–ST4 combat design is Complete (sc
 [wire/implementation exit review](Combat-Wire-Implementation-Contract.md#exit-review-and-priorities)
 assigns runtime T2–T6 as Planned and safe combat learning inputs to F2-E1-T4.
 Reactive and mulligan contracts have concrete Planned subtasks; no F3 runtime
-instrumentation is active. Next design candidate is F3-E3-T1-ST1.
+instrumentation is active. ST1 reactive ingress/pass design is complete; ST2 candidate design is next,
+then ST3 lifecycle/wire, with separate review.
 F2's initial draw-family contract remains Complete (scoped). F4 baseline/charter
 work retains its own owners; F5 and benchmark campaigns are not activated here.
 

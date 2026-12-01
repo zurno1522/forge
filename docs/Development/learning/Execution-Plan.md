@@ -38,7 +38,9 @@ its own commit. This is baseline correctness, not a benchmark campaign. F3-E1-T2
 inventory and **F3-E2-T1-ST1–ST4** combat design are Complete (scoped).
 The [combat wire/implementation contract](Combat-Wire-Implementation-Contract.md)
 defines diagnostic V2, fixed limits and Planned runtime T2–T6; no recording
-implementation is selected. Next design candidate is **F3-E3-T1-ST1**. F4-E1-T1 charter design may
+implementation is selected. The continued-list instruction selects **F3-E3-T1**, starting **ST1**
+priority ingress/actor/pass semantics, followed by ST2 candidate coverage and ST3
+versioned lifecycle design with separate review/commits. This is design only. F4-E1-T1 charter design may
 proceed alongside it. No new coverage family implementation, learner, training
 run, campaign or deferred optimization is selected by this completion.
 
@@ -641,3 +643,35 @@ inputContext rather than borrowing the draw-only profile. These are newly owned
 gaps, not implemented capabilities. Next design candidates are F3-E3-T1-ST1
 reactive ingress/pass, its remaining subtasks, then F3-E4-T1 mulligans. F4 audits/
 charter remain separate; no learner, runtime batch or campaign is selected.
+
+
+## F3-E3-T1 selected design batch
+
+Under the user's continued-list instruction, select F3-E3-T1-ST1 → ST2 → ST3
+with gap review and a separate commit for each. ST1 is Complete (scoped), design; current next is ST2 candidate coverage.
+ST1 acceptance covered actual engine
+priority ingress, original actor/window, null/empty/timeout/wait/hold semantics,
+unsupported paths and prospective module acceptance. Dependencies are completed
+F3 inventory and common ownership/transport findings from F3-E2-T1; these do not
+force a combat wire shape onto a reactive parent. ST2 owns candidate provenance
+and planning; ST3 owns versioned parent/child/action/lifecycle/consumer design.
+No reactive recording implementation, learned policy or campaign is selected.
+
+
+## F3-E3-T1-ST1 ingress/pass design review
+
+Delivered [reactive ingress/pass contract](Reactive-Ingress-Pass-Contract.md)
+and [source receipt](../assessments/F3-E3-T1/ingress-sources.json). Defined actual
+post-state-based/event/stash ingress and one additive typed callback, original
+actor/window separate from turn/search mode, legacy own-main empty-stack
+coexistence and unsupported simulation/control/copy scope. Native null pass,
+complete empty list, nonempty/prefix list, early/armed timeout, exception and
+engine exits have distinct meanings. Causes require actual branch evidence;
+stale search/config is not SEARCH_HOLD. No new wire/API is implemented.
+
+Reviewed real caller/list iteration, native early/armed paths, ownership/clock
+and future module acceptance; hashes/links/hierarchy/whitespace checked. No
+runtime tests/games claimed or remaining ST1 design defect established. ST2
+candidate/planning/cause evidence remains next; ST3 owns exact parent/action/
+child/work/consumer contract and implementation tasks. Existing legacy capture
+is not widened or relabeled by this design.

@@ -1,0 +1,32 @@
+{
+  "task": "F3-E3-T1-ST1",
+  "sourceRevision": "91ae464cc74a3a2792e4942011d851bb5082d008",
+  "scope": "Design only: engine priority ingress/actor/window, typed additive dispatch, native null/empty/timeout/hold semantics and unsupported paths",
+  "files": [
+    {
+      "path": "forge-game/src/main/java/forge/game/phase/PhaseHandler.java",
+      "sha256": "b4c4543c56f2f1f98fe1fc76812e32edd794144d8213d6dca6b41420e5f43fd2"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/player/PlayerController.java",
+      "sha256": "eae0ec409ee2a77ed7128649310472b5dac644d73ba34cf8a49af95adf7fcc7e"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java",
+      "sha256": "808270fbbff6a2411ab5308ac2bf46541dbe62de67bf6f6fe8372c35f8b2257b"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiController.java",
+      "sha256": "761971470cdf8c5789fb6af88871859ddbbca84157a6adf1a3d3f8d9b9b899a1"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiDecisionRecorder.java",
+      "sha256": "03ed38d283ccfe29489b0af774f351e31c9a51771fc82ac1fe142fbabaebdaf4"
+    },
+    {
+      "path": "tools/decision-records/export.py",
+      "sha256": "056e062c1699000260c5bff6f067d4ec668c3c4875a798f369122b4402a18d39"
+    }
+  ],
+  "runtimeValidation": "Not applicable: source/design increment"
+}
