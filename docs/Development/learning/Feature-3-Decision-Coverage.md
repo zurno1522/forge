@@ -93,15 +93,16 @@ substitute for auditing delegated calls, retries and nested operations.
 | Task | Status | Result / remaining acceptance |
 | --- | --- | --- |
 | **F3-E1-T1 — Document the existing result/entry baseline** | Complete (scoped) | The source table above identifies the controller methods and committed-event distinction from current repository code. [Decision-record scope](../Simulation-Decision-Records.md) confirms the missing families. This is documentation evidence only: no new instrumentation, runtime validation or full branch audit is claimed. |
-| **F3-E1-T2 — Audit complete branches and propose the initial manifests** | In progress; ST1 combat inventory Complete (scoped), ST2 reactive selected next | Produce the source-pinned manifest and resolve which operations are selectors, composite choices, applications, repairs or result facts. List unsupported formats/control perspectives and the exact scope proposed for each initial epic. No new recording implementation is included in this task. |
+| **F3-E1-T2 — Audit complete branches and propose the initial manifests** | In progress; ST1 combat inventory Complete (scoped), ST2 reactive Complete (scoped), ST3 mulligan selected next | Produce the source-pinned manifest and resolve which operations are selectors, composite choices, applications, repairs or result facts. List unsupported formats/control perspectives and the exact scope proposed for each initial epic. No new recording implementation is included in this task. |
 
 Necessary subtasks of **F3-E1-T2**:
 
 - **F3-E1-T2-ST1 — Complete (scoped):** [combat branch inventory](Combat-Boundary-Inventory.md),
   including predicted combat, overrides, search, deadlines/costs/repair,
   incremental ordering, exert/enlist and effect/noncombat reuse. Source-only validation.
-- **F3-E1-T2-ST2:** inventory response/pass branches, forced/mandatory behavior,
-  opponent-turn/end-step/combat windows and heuristic/search fallbacks.
+- **F3-E1-T2-ST2 — Complete (scoped):** [reactive branch inventory](Reactive-Boundary-Inventory.md),
+  including engine ingress, early/guarded/timeout passes, policy directives,
+  priority windows and heuristic/search/target/execution fallback.
 - **F3-E1-T2-ST3:** inventory keep/mulligan and bottoming entry/return/mutation
   paths, including smart-policy fallback and repeated opening-hand procedures.
 - **F3-E1-T2-ST4:** attach actor/perspective, recording/copy guards, deadlines,
@@ -200,6 +201,16 @@ Define the scope matrix, parent/child ownership, pass/error vocabulary, required
 view components and schema/export compatibility. List real source fixtures that
 will distinguish pass, attempted response, changed stack, timeout and unsupported
 perspective. Leave training eligibility with F2 and policy replacement with F5.
+
+Concrete F3-E3-T1 design gaps from ST2, all **Planned** before instrumentation:
+
+- **F3-E3-T1-ST1:** priority ingress, actual actor/window/origin and null/empty/
+  timeout/wait/hold pass semantics, with explicit unsupported control/copy paths.
+- **F3-E3-T1-ST2:** legality versus heuristic/search/directive candidate coverage,
+  alternate-cost/target planning, result rechecks and truthful fallback.
+- **F3-E3-T1-ST3:** new versioned parent/child/action/execution and repeated-priority
+  lifetimes, source closure/accounting and consumer migration; no relabeled
+  MAIN_PHASE_PLAY_SELECTION outside its existing contract.
 
 ## F3-E4 — Pregame keep/mulligan and bottoming choices
 

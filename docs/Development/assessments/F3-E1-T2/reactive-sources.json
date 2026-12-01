@@ -1,0 +1,156 @@
+{
+  "task": "F3-E1-T2-ST2",
+  "sourceRevision": "4dbaa47138e",
+  "scope": "Response/pass source and engine lifecycle inventory; no runtime/recording changes",
+  "files": [
+    {
+      "path": "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java",
+      "sha256": "808270fbbff6a2411ab5308ac2bf46541dbe62de67bf6f6fe8372c35f8b2257b",
+      "anchors": {
+        "chooseSpellAbilityToPlay": [
+          1047,
+          1048
+        ],
+        "playChosenSpellAbility": [
+          1052
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiController.java",
+      "sha256": "761971470cdf8c5789fb6af88871859ddbbca84157a6adf1a3d3f8d9b9b899a1",
+      "anchors": {
+        "beginDecisionCapture": [
+          235,
+          1779
+        ],
+        "chooseSpellAbilityToPlay": [
+          1775,
+          1791,
+          1877,
+          1893,
+          1900,
+          2168,
+          2311,
+          2321,
+          2383,
+          2968
+        ],
+        "chooseSpellAbilityToPlayImpl": [
+          1791,
+          1877
+        ],
+        "waitsForMainPhase": [
+          1888,
+          1938
+        ],
+        "getSpellAbilityToPlay": [
+          1928,
+          1949,
+          2097
+        ],
+        "reactiveMonteCarloMode": [
+          2161,
+          2336
+        ],
+        "chooseReactively": [
+          2287,
+          2379
+        ],
+        "refineWithFlatMonteCarlo": [
+          2301,
+          2461,
+          2533
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiDecisionRecorder.java",
+      "sha256": "03ed38d283ccfe29489b0af774f351e31c9a51771fc82ac1fe142fbabaebdaf4",
+      "anchors": {
+        "MAIN_PHASE_PLAY_SELECTION": [
+          474
+        ],
+        "PASS_PRIORITY": [
+          650
+        ]
+      }
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/phase/PhaseHandler.java",
+      "sha256": "b4c4543c56f2f1f98fe1fc76812e32edd794144d8213d6dca6b41420e5f43fd2",
+      "anchors": {
+        "chooseSpellAbilityToPlay": [
+          1189
+        ],
+        "playChosenSpellAbility": [
+          1211
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java",
+      "sha256": "73ba54c3834d3b56851149863b7502ba97dc50b0e60f069573e6202f1bc0bef5",
+      "anchors": {
+        "chooseSpellAbilityToPlay": [
+          2380,
+          2398
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/simulation/SpellAbilityPicker.java",
+      "sha256": "db14ae88ce8b4385bf5ff5fa17b005aceb67f968bcb783114d2bd68a76e0df4b",
+      "anchors": {
+        "chooseSpellAbilityToPlay": [
+          102,
+          115,
+          129,
+          184
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/simulation/GameSimulator.java",
+      "sha256": "b2da80630175dd696048b3656c58d77e5666ea0040528ebada7166c25845a247",
+      "anchors": {
+        "chooseSpellAbilityToPlay": [
+          321
+        ]
+      }
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/AiActionTracker.java",
+      "sha256": "2caf8d77672aa59817365437b6c2503f54c4eb1b5847f7102ca7535c7a004994",
+      "anchors": {
+        "abandonPending": [
+          223
+        ],
+        "selectionGeneration": [
+          23,
+          68,
+          72,
+          107,
+          224
+        ]
+      }
+    },
+    {
+      "path": "tools/decision-records/export.py",
+      "sha256": "056e062c1699000260c5bff6f067d4ec668c3c4875a798f369122b4402a18d39",
+      "anchors": {
+        "MAIN_PHASE_PLAY_SELECTION": [
+          265
+        ],
+        "AI_TIMEOUT": [
+          281
+        ]
+      }
+    }
+  ],
+  "gapOwners": [
+    "F3-E3-T1-ST1 priority ingress/actor/window/pass semantics",
+    "F3-E3-T1-ST2 candidate/legality/planning/search/fallback coverage",
+    "F3-E3-T1-ST3 parent/child/execution lifecycle and versioned consumer migration"
+  ]
+}

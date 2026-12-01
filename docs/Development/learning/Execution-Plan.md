@@ -34,8 +34,8 @@ reprioritization after each item. **F4-E1-T2 is Complete (scoped)**, the newly
 identified existing OptionalDraw heuristic audit, before freezing that baseline:
 reproduce native unlimited-hand/overflow behavior, check current upstream/PRs,
 and make any confirmed, unsuperseded correction with actual selector tests in
-its own commit. This is baseline correctness, not a benchmark campaign. Current selected design is **F3-E1-T2-ST2**, reactive branch inventory, after
-completed ST1 combat inventory; ST3 mulligan and ST4 shared context/export follow. F4-E1-T1 charter design may
+its own commit. This is baseline correctness, not a benchmark campaign. Current selected design is **F3-E1-T2-ST3**, mulligan branch inventory, after
+completed ST1 combat and ST2 reactive inventories; ST4 shared context/export follows. F4-E1-T1 charter design may
 proceed alongside it. No new coverage family implementation, learner, training
 run, campaign or deferred optimization is selected by this completion.
 
@@ -478,3 +478,20 @@ those designs are not implemented by inventory work. Selected next is
 **F3-E1-T2-ST2**, response/pass branch inventory, then ST3 mulligans and ST4 shared
 identity/closure/export requirements. Parent F3-E1-T2 remains In progress; F3
 runtime implementation remains Planned.
+
+## F3-E1-T2-ST2 reactive inventory review
+
+Delivered [reactive branch inventory](Reactive-Boundary-Inventory.md) and pinned
+[source receipt](../assessments/F3-E1-T2/reactive-sources.json). Classified actual
+priority ingress and null/list execution, guarded/early/own-stack/combo passes,
+policy directives, full-simulation/heuristic/reactive MC modes, opponent/combat/
+end-step windows, candidate targeting/filters, searched hold, failure/timeout and
+later execution. Existing recorder/reader accept only the main-phase parent type;
+widening that guard alone would mislabel reactive data.
+
+Assigned design gaps to F3-E3-T1-ST1 (ingress/actor/window/pass algebra), ST2
+(candidate legality/planning/search/fallback), ST3 (parent/child/execution IDs and
+versioned consumer migration), before reactive recording. Source/method/caller,
+links/hierarchy and whitespace checked; no runtime bug or new runtime tests/games
+are claimed. No candidate pool or hint becomes a legal action mask.
+Selected next: **F3-E1-T2-ST3** mulligan inventory, then ST4 shared requirements.
