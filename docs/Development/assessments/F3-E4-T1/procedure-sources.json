@@ -1,0 +1,51 @@
+{
+  "task": "F3-E4-T1-ST1",
+  "sourceRevision": "9e8e1e192eddb9569332da36198dc2c0241ff83b",
+  "scope": "Design only: actual built-in procedure/count/force semantics and additive caller witness; no policy normalization or instrumentation",
+  "files": [
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/MulliganService.java",
+      "sha256": "d4ced347709f261e0663edc964ca2e939cf60b0785f13bc2b6bef80724c21c90"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/AbstractMulligan.java",
+      "sha256": "47c0c86d452936ba0a64677fda29d98a5886d6afe774395304c03e61bd238eef"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/OriginalMulligan.java",
+      "sha256": "9a1574484483f132b3cbe94aef8111c1cf133f4354f278e37e4ecf69742e3073"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/ParisMulligan.java",
+      "sha256": "e2cea7ef17999ab2c8b6e0b4746a35e8cb32a3ed4aff169661252ad86de4530a"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/VancouverMulligan.java",
+      "sha256": "dbec2adf8a0cf9f14a50c4b5f55d0b7990ed1964f044986e8cca95f53b859ff8"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/LondonMulligan.java",
+      "sha256": "04e740c94823807958459c799a560ec00ad11664d4524548c251d348b1530316"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/mulligan/HoustonMulligan.java",
+      "sha256": "a00f6ed6d39953728f590868633b9170152708670fa8e2be2dc417a646ae9ce2"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/GameAction.java",
+      "sha256": "294caa309202f6fdebceaaa81019426f959672f391434707f53f685ac0dc668d"
+    },
+    {
+      "path": "forge-game/src/main/java/forge/game/player/PlayerController.java",
+      "sha256": "eae0ec409ee2a77ed7128649310472b5dac644d73ba34cf8a49af95adf7fcc7e"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java",
+      "sha256": "808270fbbff6a2411ab5308ac2bf46541dbe62de67bf6f6fe8372c35f8b2257b"
+    },
+    {
+      "path": "forge-ai/src/main/java/forge/ai/simulation/OpeningHand.java",
+      "sha256": "9511d66c6b4cf980e83d83de2240e60c4a977552780708dafc44c76c629641d1"
+    }
+  ]
+}

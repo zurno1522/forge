@@ -170,6 +170,19 @@ baseline applicability and a separately selected regression-backed patch if
 needed. Do not add waits/change policy/deadlines inside an unrelated recorder
 patch. This audit precedes affected benchmark claims, not reactive design.
 
+#### F4-E1-T6: Audit standard mulligan-bottom land accounting
+
+**Planned, source concern.** The native standard bottom loop removes prior
+selections from its received hand, then computes landsInHand.size minus selected
+lands again. Reproduce actual batch choices/current-hand mutation with controlled
+native hands and smart policy disabled; inspect upstream/current PRs before
+classifying the arithmetic as a defect or choosing a fix. Cover multiple land
+removals, mixed hands, zero/large counts and exact returned identities; do not
+alter policy in a recording patch. Separate from London keep-count PR #12713.
+Acceptance: source-pinned native reproduction or explicit nondefect disposition,
+supersession review and own regression-backed fix only if confirmed. Prioritized
+before affected mulligan baselines; does not block truthful diagnostic design.
+
 ### F4-E2: Held-out corpus and seat design
 
 Status: **Planned**.

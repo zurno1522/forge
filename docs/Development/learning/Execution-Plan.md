@@ -40,8 +40,9 @@ The [combat wire/implementation contract](Combat-Wire-Implementation-Contract.md
 defines diagnostic V2, fixed limits and Planned runtime T2–T6; no recording
 implementation is selected. **F3-E3-T1-ST1–ST3** reactive design is now Complete
 (scoped), including ST6's prior-inventory repair. The [reactive lifecycle contract](Reactive-Lifecycle-Wire-Contract.md)
-defines Planned runtime tasks and later F2-E1-T5 learning inputs. Next design
-candidate is **F3-E4-T1** mulligans. F4-E1-T1 charter design may
+defines Planned runtime tasks and later F2-E1-T5 learning inputs. The latest continuation selects **F3-E4-T1-ST1 → ST2 → ST3**, mulligan
+procedure/count, source-free lifetime, then inputs/results/consumer design.
+Review and commit each separately; repair current/prior design defects first. F4-E1-T1 charter design may
 proceed alongside it. No new coverage family implementation, learner, training
 run, campaign or deferred optimization is selected by this completion.
 
@@ -79,12 +80,11 @@ implementation or user acceptance of every unresolved design choice.
 | Newly prioritized baseline audit, after F2 export | F4-E1-T2 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Reproduce/audit OptionalDraw unlimited-hand and arithmetic behavior; check upstream before selecting a policy fix. | Complete (scoped): native policy fixed, 471 Java cases pass, scoped upstream/PR review found no superseding branch. Keep corrected baseline identity distinct. |
 | New adjacent-policy audit, before affected baseline | F4-E1-T3 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Audit RepeatDraw and DrawAi finite-hand assumptions with actual caller/unit tests before selecting a correction. | Planned source concerns, separate from OptionalDraw. Does not block F3 inventory. |
 | Parallel design candidate | F4-E1-T1 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Versioned benchmark-charter proposal: comparison arms, corpus/budgets, dependencies and open decisions. | Design only; seeded test evidence can be reused, but no experiment campaign or hold-out data selection is silently finalized. |
-| Current design sequence | F3-E3-T1, then F3-E4-T1 in [Feature 3](Feature-3-Decision-Coverage.md) | Reactive and mulligan contracts follow completed source inventories and combat contract. | Design only. F3-E2-T2–T6 runtime tasks remain Planned, not selected. F2-E1-T4 owns later combat learning inputs. |
+| Current design sequence | F3-E4-T1 in [Feature 3](Feature-3-Decision-Coverage.md) | Reactive and mulligan contracts follow completed source inventories and combat contract. | Design only. F3-E2-T2–T6 runtime tasks remain Planned, not selected. F2-E1-T4 owns later combat learning inputs. |
 | Last | F5-E1-T1 in [Feature 5](Feature-5-Narrow-Learned-Pilot.md) | Bounded pilot/objective proposal once prerequisites are available. | Blocked/planned; no learner, neural framework or model authority is selected now. |
 
 F2's initial family and F4-E1-T2 are complete (scoped). F3 inventory and combat
-design are complete (scoped); reactive/mulligan contracts are next design
-candidates. Runtime coverage implementation remains separately planned.
+and reactive design are complete (scoped); the mulligan contract is selected. Runtime coverage implementation remains separately planned.
 Starting a selected task must
 update this file with its ID, scope, dependencies and acceptance/evidence links.
 The user may authorize a bounded group of already specified tasks; that does not
@@ -736,3 +736,33 @@ The selected reactive design batch is complete with separate reviews/commits.
 Next design candidate: **F3-E4-T1** mulligan procedure, identity and input/consumer
 contracts. Combat/reactive runtime batches, learning-input expansions, learner
 and benchmark campaign remain separately planned, not silently activated.
+
+
+## F3-E4-T1 selected design batch
+
+The user's continuation selects ST1 procedure/count/force semantics, ST2
+source-free pre-play identity/lifetime, then ST3 diagnostic inputs/results and
+strict consumer migration. Scope is ordinary original native own-controller
+Constructed/Commander under the actual configured built-in rule. Preserve
+native questions, short-circuiting, count arguments, mutation and events.
+Runtime instrumentation and policy fixes remain separately owned. Dependencies:
+completed F3 inventories and combat/reactive common ownership findings. Evidence
+will pin actual source, validate links/hierarchy and review executable acceptance;
+no documentation-only runtime test is required. Current: ST1.
+
+
+## F3-E4-T1-ST1 procedure/count/force design review
+
+Delivered [mulligan procedure contract](Mulligan-Procedure-Contract.md) and
+[source receipt](../assessments/F3-E4-T1/procedure-sources.json). All five native
+rules, actual effective rule/free/redraw/first-player roles, single existing
+short-circuit check, raw count timing, London post-bottom keep and Houston
+no-keep-question batch are explicit. No extra rule/count getter is permitted to
+fill forced metadata. Native return and later redraw/movement/finalization stay
+separate. Additive provenance preserves original dispatch/mutation.
+
+Review assigned a new standard-bottom land accounting source concern to
+**F4-E1-T6**, separate from existing F4-E1-T4 London keep-count PR. No runtime bug
+or fix claimed; native reproduction/upstream review precedes classification and
+affected baselines. Hashes/links/hierarchy/whitespace checked; no tests/games
+claimed for this design. ST2 source-free lifetime follows before ST3 wire/input.

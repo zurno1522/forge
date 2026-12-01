@@ -305,15 +305,16 @@ infrastructure. F3 owns the family-specific pregame capability change.
   termination must not become a draw reward or a successful keep label.
 
 **F3-E4-T1 — Design pregame decision envelopes and keep/bottom semantics** —
-**Planned**. Produce the procedure/domain inventory, timing and mutation contract,
+**In progress, design only**. Produce the procedure/domain inventory, timing and mutation contract,
 version/identity proposal and compatibility/closure test matrix. Resolve the
 startup-lifecycle dependency with F2/F1 before creating implementation stories.
 
 Concrete F3-E4-T1 design gaps from ST3, all **Planned** before instrumentation:
 
-- **F3-E4-T1-ST1:** rule/free/round, total-versus-remaining counts, first-player
-  roles and force/no-ask; distinguish keep policy, hypothetical and actual bottom.
-- **F3-E4-T1-ST2:** source-free participant/lifetime after GAME_STARTED but before
+- **F3-E4-T1-ST1 — Complete (scoped), design:** [procedure/count/force contract](Mulligan-Procedure-Contract.md),
+  actual rule/free/redraw roles, raw London count after bottom stage, short-circuit
+  forced/no-ask, Houston batch and additive pure provenance.
+- **F3-E4-T1-ST2 — Selected next, design:** source-free participant/lifetime after GAME_STARTED but before
   play, absent phase/ability, repeated procedure, cancellation/setup failure;
   treat truly earlier-startup choices as separate explicitly approved scope.
 - **F3-E4-T1-ST3:** own-hand snapshot before mutation, safe knowledge permissions,
