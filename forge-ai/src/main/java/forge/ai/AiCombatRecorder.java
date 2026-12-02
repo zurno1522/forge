@@ -25,6 +25,8 @@ final class AiCombatRecorder {
     private boolean engineClosed;
     private final long nativeThread = Thread.currentThread().getId();
     private volatile boolean nativeActive;
+    private AiCombatWorkers activeWorkers;
+    private final AiObservationAccounting sourceAccounting;
 
     enum Point {
         HEURISTIC_RETURNED, BANDING_RETURNED, SEARCH_REPLACED, SEARCH_NOT_REPLACED,
@@ -32,15 +34,21 @@ final class AiCombatRecorder {
         NATIVE_LEGALITY_REPAIRED, TEAM_BLOCKS_ROLLED_BACK
     }
 
-    AiCombatRecorder(final Game game, final AiCombatCapture capture, final CombatDeclarationRequest request) {
+    AiCombatRecorder(final Game game, final AiCombatCapture capture, final CombatDeclarationRequest request,
+            final AiObservationAccounting sourceAccounting) {
         this.game = game;
         this.capture = capture;
+        this.sourceAccounting = sourceAccounting;
         attack = request.origin() == CombatDeclarationRequest.Origin.PHASE_ATTACK_DECLARATION;
         chooserId = request.chooser().getId();
     }
 
     boolean nativeFinished() { return capture.nativeFinished(); }
-    void retire() { nativeActive = false; capture.retire(); game = null; }
+    void retire() {
+        nativeActive = false;
+        synchronized (this) { if (activeWorkers != null) { activeWorkers.close(); activeWorkers = null; } }
+        capture.retire(); game = null;
+    }
     private boolean open() { return game != null && capture.open(); }
 
     /** A nested unowned invocation suppresses stage hooks until the original callback resumes. */
@@ -78,6 +86,45 @@ final class AiCombatRecorder {
         }
     }
 
+    AiCombatWorkers.Builder beginWorkers(final Player subject, final Combat combat) {
+        if (Thread.currentThread().getId() != nativeThread || !nativeActive || !startReturned || nativeFinished()
+                || !attack || !capture.matchesDeclaration(subject, combat, CombatDeclarationRequest.Origin.PHASE_ATTACK_DECLARATION)) { return null; }
+        if (!capture.admitted()) { omitEvidence(sourceAccounting); return null; }
+        if (!admitEvidence(sourceAccounting)) { return null; }
+        return new AiCombatWorkers.Builder(this);
+    }
+    boolean reserveWorker(final AiCombatWorkers expectedSink) {
+        synchronized (this) { if (activeWorkers != expectedSink) { return false; } }
+        return canFreezeWorkers() && capture.reserveWorker();
+    }
+    String workerStopReason() { return capture.workerStopReason(); }
+    synchronized boolean registerWorkers(final AiCombatWorkers sink) {
+        if (!open() || activeWorkers != null) { sink.close(); return false; }
+        activeWorkers = sink;
+        return true;
+    }
+    synchronized void releaseWorkers(final AiCombatWorkers sink) { if (activeWorkers == sink) { activeWorkers = null; } }
+    private boolean nativeWorkerOwner() { return Thread.currentThread().getId() == nativeThread && nativeActive && !nativeFinished() && open(); }
+    boolean canFreezeWorkers() { return nativeWorkerOwner() && evidenceCount < 16; }
+    void omitWorkers() { if (nativeWorkerOwner()) { omitEvidence(sourceAccounting); } }
+    void workersFailed(final RuntimeException failure) {
+        final Game current = game;
+        if (current == null || !open()) { return; }
+        omitEvidence(sourceAccounting);
+        if (sourceAccounting != null) { sourceAccounting.evidenceIncomplete(); }
+        current.recordEventObservationFailure(failure);
+    }
+    void publishWorkers(final Map<String, Object> body) {
+        if (!nativeWorkerOwner() || !admitEvidence(sourceAccounting)) { return; }
+        final Game current = game;
+        final AiChoiceEvent event = evidence("WORKERS", body);
+        if (current != null && open()) {
+            final AiObservationAccounting ledger = sourceAccounting;
+            if (ledger != null) { ledger.evidenceAttempt(); }
+            current.fireEvent(event);
+            if (ledger != null) { ledger.evidenceReturned(); }
+        }
+    }
     boolean matches(final forge.game.combat.CombatRequest request) { return capture.matches(request); }
 
     /** Detached before collector locking. No event emission or publication callback here. */

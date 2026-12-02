@@ -428,3 +428,8 @@ primitive callback/thread ownership pass [262 Java cases](../assessments/F3-E2-T
 An interruption/lifecycle defect is repaired. The independently reproduced
 native winning-attack payload is owned by F4-E1-T7 and prioritized next in its
 own correction commit; then resume worker ST3 and actual artifact ST4.
+
+F3-E2-T4-ST3 is **Complete (scoped)**: bounded primitive worker receipts,
+existing fence/interrupt semantics and no task/observer/frame reachability pass
+[295 unique Java cases](../assessments/F3-E2-T4/worker-validation.json).
+ST4 actual clean-source artifacts are selected next; ordering/damage remains T5.

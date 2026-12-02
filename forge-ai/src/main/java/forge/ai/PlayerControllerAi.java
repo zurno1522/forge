@@ -128,7 +128,7 @@ public class PlayerControllerAi extends PlayerController {
         if (capture == null) { return null; }
         if (pendingCombat != null) { pendingCombat.retire(); }
         combatNativeThread = Thread.currentThread().getId();
-        pendingCombat = new AiCombatRecorder(player.getGame(), capture, request);
+        pendingCombat = new AiCombatRecorder(player.getGame(), capture, request, observationAccounting);
         return pendingCombat;
     }
 
@@ -145,6 +145,13 @@ public class PlayerControllerAi extends PlayerController {
         final AiCombatRecorder current;
         synchronized (this) { current = pendingCombat; }
         if (current != null) { current.nativeStage(subject, combat, origin, point, observationAccounting); }
+    }
+
+    AiCombatWorkers.Builder beginCombatWorkers(final Player subject, final Combat combat) {
+        if (Thread.currentThread().getId() != combatNativeThread) { return null; }
+        final AiCombatRecorder current;
+        synchronized (this) { current = pendingCombat; }
+        return current == null ? null : current.beginWorkers(subject, combat);
     }
 
     /** Authoritative observation/controller retirement. No event, snapshot or engine getter. */

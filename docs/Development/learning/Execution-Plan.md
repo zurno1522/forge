@@ -1142,11 +1142,11 @@ T5 and initial combat-manifest review T6. Continue T4 next under current authori
 - **F3-E2-T4-ST2 — Complete (scoped):** actual native declaration stage/expiry/search/
   repair checkpoints, scoped to the original engine-thread frame; no heuristic
   rerun or added rule computation. Test real native branches and bounded stages.
-- **F3-E2-T4-ST3 — Planned:** primitive first-64 worker prefix with five shared
+- **F3-E2-T4-ST3 — Complete (scoped):** primitive first-64 worker prefix with five shared
   units reserved per slot; actual withDeadline RETURNED/EXPIRED/THREW updates,
   existing join/fence freeze/cancellation receipt, no new waits/worker Game or
   root references, late-update guards and existing deadline/RNG behavior.
-- **F3-E2-T4-ST4 — Planned:** final real-game full/filtered validation and task
+- **F3-E2-T4-ST4 — Selected next:** final real-game full/filtered validation and task
   review, including intentional partial/unknown coverage and stage/worker cases.
 
 ST1 supports declaration continuations only; actual ordering/damage application
@@ -1292,3 +1292,68 @@ F4-E1-T7 is **Complete (scoped)**. PR-008 remains a potential submission, not
 a published PR. Corrected/unfixed baseline source identities must remain distinct.
 No current correction defect remains unassigned. Resume selected
 **F3-E2-T4-ST3** primitive worker evidence next, then ST4 actual artifacts/T5.
+
+## F3-E2-T4-ST3 selected implementation acceptance
+
+Keep an engine-thread enrollment builder separate from the primitive-only sink
+and slots. Only the builder may temporarily borrow the existing frame/permit;
+slots cannot reach it. Lazily allocate the sink after the first atomic five-unit
+reservation from both the existing game share and question allowance. At most
+64 actual submission-order slots; no new ticket/budget/refund. A failed five-unit
+reservation does not discard capacity still usable by smaller graph reads.
+The recorder may retain one primitive sink solely to close it on retirement.
+
+The actual withDeadline wrapper records start and final RETURNED/EXPIRED/THREW
+outside Combat locks, preserving original integer return, arm/disarm/exception
+and interrupt behavior. Unenrolled tasks receive no slot/sink/frame reference.
+After existing invokeAll, combatClosed fence and shutdown, freeze primitive
+slots and close them before cancellation reads; inspect at most the enrolled
+returned-list prefix with isCancelled, outside the primitive monitor. No get,
+new wait, join, executor, task, RNG or mutation fence. Builder references release
+after freeze/retirement and no Future/task is retained by recorder/sink/slot.
+
+Interrupted invokeAll has no returned list: cancellation is null, waitInterrupted
+true and coverage PREFIX/INTERRUPTED, even if every observed slot is terminal.
+For native invocation failure with no returned list and no caught interrupt,
+close the sink and omit optional receipt rather than invent cancellation or an
+in-flight reason; native ERROR remains unchanged. An unexpected cancellation
+getter failure closes/omits the receipt and becomes visible observation health.
+Zero enrolled slots omit WORKERS and retain unknown worker coverage. Prefix
+reason BUDGET_EXHAUSTED covers either question or game allowance; exact native
+task count comes from the already-built task list. Fixed/prepaid receipts and
+terminals can publish under interrupt while optional graph reads remain blocked.
+
+Tests must exercise actual deadline wrapper zero-versus-expiry/throw/interrupt
+behavior, enrollment/shared bounds, late/retired slots, cancellation overlap,
+interrupted/null-list freeze, source health, primitive-only reachability and
+actual forced-attack integration. Full/filtered actual artifacts remain ST4.
+
+## F3-E2-T4-ST3 worker completion and review
+
+Native forced-attack submission now enrolls the first affordable 64-slot prefix,
+charging five existing shared/question units atomically per slot. A distinct
+engine-stack builder may borrow the frame; worker slots reach only primitive
+sink state. The actual withDeadline wrapper records returned/expired/threw
+outcomes outside Combat locks, preserving native return/exception/interrupt and
+deadline restoration. Existing invokeAll, combatClosed fence and shutdown order
+are unchanged. Primitive state freezes/closes after that fence; only enrolled
+returned futures' isCancelled values are read, outside the primitive lock.
+
+**294 broad Java cases pass**. The final worker unit was independently compiled/
+run **19/19**, adding one sampling boundary for **295 unique cases**.
+[Receipt](../assessments/F3-E2-T4/worker-validation.json) pins exact final sources
+and both logs. Tests exercise real wrapper return-zero versus expiry/errors,
+cancellation overlap, interrupted real invokeAll with null cancellation, native
+terminal under interrupt, five-unit/global/question boundaries, no unenrolled
+future reads, no Future.get, source health, retirement/late updates, primitive
+reachability and actual native forced-attack integration. No new test is a
+coverage-only mirror of the implementation.
+
+Review fixed overlapping enrollment replacing the sole retirement sink, partial
+chunk reservations wasting usable work, and unnecessary player traversal for
+receipt counters. Sampling/off/unowned paths keep no sink or new ticket/work.
+Unknown native invoke results omit the optional receipt; observer getter failure
+is visible health. Native worker return/cancellation does not certify strategic
+quality or that every engine mutation finished. No current ST3 defect remains
+unassigned. Next **ST4** validates clean-source actual full/filtered artifacts
+and closes T4's scoped gate; order/damage stays T5, final combat manifest T6.

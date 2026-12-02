@@ -117,6 +117,19 @@ final class AiCombatCapture {
         return true;
     }
 
+    boolean admitted() { return "ADMITTED".equals(admission.get("status")); }
+
+    /** Atomic slot reservation, without consuming a new admission or poisoning smaller reads. */
+    boolean reserveWorker() {
+        final AiInputContext.State current = state;
+        if (!open() || Thread.currentThread().isInterrupted() || stopReason != null
+                || remaining < 5 || current == null || !current.acquireWork(5)) { return false; }
+        remaining -= 5;
+        return true;
+    }
+
+    String workerStopReason() { return Thread.currentThread().isInterrupted() ? "INTERRUPTED" : "BUDGET_EXHAUSTED"; }
+
     private <T> T read(final Supplier<T> getter) {
         if (!work()) { throw new Missing(reason()); }
         return getter.get();

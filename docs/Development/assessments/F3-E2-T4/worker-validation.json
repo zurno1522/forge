@@ -1,0 +1,46 @@
+{
+  "task": "F3-E2-T4-ST3",
+  "sourceBase": "d6c6689f79e7e68d3f42ba3b1072a738938fccfa",
+  "validation": {
+    "broadJavaCases": 294,
+    "finalWorkerUnitCases": 19,
+    "additionalSampledBoundaryCase": 1,
+    "uniqueCases": 295,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "files": {
+    "forge-ai/src/main/java/forge/ai/AiAttackController.java": "4274ba9c6d80d643f650b701f714d3665f853bb4a7e471c45053b98502c213df",
+    "forge-ai/src/main/java/forge/ai/AiCombatCapture.java": "c88cea5545be99b15aabc92f968cbf0accc34798834affdc34dfe460e86cec6f",
+    "forge-ai/src/main/java/forge/ai/AiCombatRecorder.java": "8baff8cc453f1bfb365e6bd593d36874ac5946c32196994eb450376cf9242548",
+    "forge-ai/src/main/java/forge/ai/AiInputContext.java": "90fc1e2a5ec8d7d1e47b12830be572fff9035cf920ea04c87afddddd5e6f56df",
+    "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java": "c6867ad28d8de19412abba1ec653c9b2f336d93119580942b70369863befd127",
+    "forge-ai/src/main/java/forge/ai/AiCombatWorkers.java": "267fd40de62bf5f03a2af3b67c55b218f7b4e89ef5873cabb017f28295cb8621",
+    "forge-gui-desktop/src/test/java/forge/ai/AiCombatWorkersTest.java": "e5e85b5a4218aeaa2cf48ce963e026fda11dc5abfd3ecd412901d19e39c9a20a"
+  },
+  "logs": {
+    "/workspace/work/combat-ingress/worker-final.log": "ecfcd6734ba63b1e81058a948648c3fb2275734919a7173674d3afc75248e14a",
+    "/workspace/work/combat-worker-final-unit/validation.log": "3e7ec5ba32505a8702952dcfa1ed0ee9a8a30d8bc4c22a1b4102cb607e8c7a6e"
+  },
+  "acceptance": [
+    "Actual withDeadline return-zero/expiry/runtime/Error/checked-exception/interrupt behavior and restored deadline; native integer/error identity retained.",
+    "Cancellation overlaps state partition; no Future.get or extra native wait.",
+    "Shared atomic five-unit enrollment, 64-slot prefix, partial/exhausted question/game allowances, sampler/unowned no allocation/ticket/work.",
+    "Existing invokeAll result/caught-interrupt, combatClosed fence and shutdown order preserved; receipt after fence.",
+    "Interrupted freeze preserves cancellation unknown and emits fixed receipt/native terminal under interrupt.",
+    "Primitive-only slot/sink reachability, closed late updates, source retirement releases builder frame.",
+    "Unexpected cancellation getter failure visible without changing native return; unknown native invoke result omits receipt.",
+    "Actual forced-attack path emits three enrolled/returned workers before native terminal."
+  ],
+  "reviewRepairs": [
+    "Single active retirement sink cannot be clobbered by overlapping enrollment; unsupported overlap spends no extra slot budget.",
+    "Failed five-unit reservation does not consume partial global capacity or poison smaller optional reads.",
+    "Recorder retains original counter ledger directly for bookkeeping; receipt freezing does not traverse players to find counters."
+  ],
+  "limits": [
+    "Slots describe observed native wrapper outcomes, not strategic success or all engine mutation completion.",
+    "No model input/action projection or readiness; prefixes/cancellation/unknown workers remain explicit.",
+    "Full/filtered clean-source actual artifacts remain ST4; ordering/damage T5."
+  ]
+}

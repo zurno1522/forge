@@ -903,8 +903,11 @@ public class AiAttackController {
                 List<Callable<Integer>> tasks = new ArrayList<>();
                 final long deadline = AITimeoutTracker.deadlineNanos(id, timeoutNanos);
                 final AtomicBoolean combatClosed = new AtomicBoolean(false);
+                final AiCombatWorkers.Builder workerObservation = ai.getController() instanceof PlayerControllerAi owner
+                        ? owner.beginCombatWorkers(ai, combat) : null;
 
                 for (final Card attacker : this.attackers) {
+                    final AiCombatWorkers.Slot slot = workerObservation == null ? null : workerObservation.enroll();
                     final GameEntity finalDefender = defender;
                     tasks.add(withDeadline(deadline, () -> {
                         GameEntity mustAttackDef = null;
@@ -967,18 +970,22 @@ public class AiAttackController {
                             }
                         }
                         return 0;
-                    }));
+                    }, slot));
                 }
 
+                List<Future<Integer>> observedFutures = null;
+                boolean waitInterrupted = false;
                 try {
-                    executor.invokeAll(tasks, Math.max(1L, AITimeoutTracker.remainingNanos(id, timeoutNanos)), TimeUnit.NANOSECONDS);
+                    observedFutures = executor.invokeAll(tasks, Math.max(1L, AITimeoutTracker.remainingNanos(id, timeoutNanos)), TimeUnit.NANOSECONDS);
                 } catch (InterruptedException e) {
+                    waitInterrupted = true;
                     Thread.currentThread().interrupt();
                 } finally {
                     synchronized (combat) {
                         combatClosed.set(true); // late workers must not add attackers after we move on
                     }
                     executor.shutdownNow();
+                    if (workerObservation != null) { workerObservation.freeze(tasks.size(), observedFutures, waitInterrupted); }
                 }
 
                 if (attackersLeft.isEmpty()) {
@@ -1382,15 +1389,29 @@ public class AiAttackController {
     }
 
     /** Runs a worker task armed with the AI deadline (and interrupt), so pool threads stop instead of running on as zombies. */
-    private static Callable<Integer> withDeadline(final long deadlineNanos, final Callable<Integer> task) {
+    static Callable<Integer> withDeadline(final long deadlineNanos, final Callable<Integer> task,
+            final AiCombatWorkers.Slot slot) {
         return () -> {
-            final Object limit = AITimeoutTracker.arm(deadlineNanos, true);
+            if (slot != null) { slot.start(); }
+            final Object limit;
+            try { limit = AITimeoutTracker.arm(deadlineNanos, true); }
+            catch (RuntimeException | Error failure) {
+                if (slot != null) { slot.terminal(AiCombatWorkers.THREW); }
+                throw failure;
+            }
+            byte outcome = AiCombatWorkers.RETURNED;
             try {
                 return task.call();
             } catch (AITimeoutTracker.Expired e) {
+                outcome = AiCombatWorkers.EXPIRED;
                 return 0;
+            } catch (Exception | Error failure) {
+                outcome = AiCombatWorkers.THREW;
+                throw failure;
             } finally {
-                AITimeoutTracker.disarm(limit); // pooled threads must not inherit the limit
+                try { AITimeoutTracker.disarm(limit); } // pooled threads must not inherit the limit
+                catch (RuntimeException | Error failure) { outcome = AiCombatWorkers.THREW; throw failure; }
+                finally { if (slot != null) { slot.terminal(outcome); } }
             }
         };
     }

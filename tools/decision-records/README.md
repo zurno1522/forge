@@ -158,8 +158,9 @@ evidence without assigning a reward or treating evidence as another terminal.
 
 The current producer captures phase-driven own-control native attack/block
 declaration starts/returns and explicit engine cost/repair/retry/commit/close.
-Native stage/expiry/search checkpoints are implemented; primitive worker
-evidence remains the next F3-E2 item. A missing close is censored. The reader
+Native stage/expiry/search and bounded primitive worker evidence are implemented.
+Cancellation overlaps observed worker states; interrupted waits have unknown
+cancellation, and complete receipt coverage does not imply policy success. A missing close is censored. The reader
 already validates all six planned combat family shapes; this does not claim
 the producer observes ordering/damage callbacks yet. Combat rows have no
 `inputContext`/learned projection, and general `trainingReady` remains false.

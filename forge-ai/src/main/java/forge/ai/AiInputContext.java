@@ -60,10 +60,13 @@ final class AiInputContext {
         long remainingWork() { return remaining.get(); }
         Map<String, Object> nextAdmission() { return admission.next(); }
 
-        boolean acquireWork() {
+        boolean acquireWork() { return acquireWork(1); }
+
+        boolean acquireWork(final int units) {
+            if (units <= 0) { throw new IllegalArgumentException("Work reservation must be positive"); }
             long available = remaining.get();
-            while (available > 0) {
-                if (remaining.compareAndSet(available, available - 1)) { return true; }
+            while (available >= units) {
+                if (remaining.compareAndSet(available, available - units)) { return true; }
                 available = remaining.get();
             }
             return false;
