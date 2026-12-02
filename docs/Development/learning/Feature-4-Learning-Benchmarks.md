@@ -211,7 +211,7 @@ original/corrected baseline identities. Do not fold this policy-result repair
 into a recording commit or broaden it to upstream's newer win-confirmation policy.
 
 F4-E1-T7 completion: all three real new regressions failed before/pass after;
-[39 selected Java cases](../assessments/F4-E1-T7/validation.json) pass, including
+[32 selected Java cases](../assessments/F4-E1-T7/validation.json) pass, including
 existing winning-spell/target and native attack behavior. Early winning Result
 now copies its selected attacker map just as the ordinary return does. Native
 refinement applies it with tracing disabled. Preserve pre/post source identity

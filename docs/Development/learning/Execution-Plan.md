@@ -1280,7 +1280,7 @@ The native early winning return retains candidate.attackers, matching ordinary
 result transport. Three new real regressions failed before and pass after: empty/
 nonempty picker input returns exact original-card/defender mapping without
 mutating combat, and actual native refinement applies its winning attack with
-recording disabled. **39 selected Java cases pass**, including existing native
+recording disabled. **32 selected Java cases pass**, including existing native
 attack/target/winning-spell and combat-stage/continuation checks.
 [Validation](../assessments/F4-E1-T7/validation.json) and
 [scoped supersession review](../assessments/F4-E1-T7/supersession-review.json)

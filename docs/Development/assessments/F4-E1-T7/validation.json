@@ -13,7 +13,7 @@
       "failures": 0
     }
   },
-  "selectedJavaCases": 39,
+  "selectedJavaCases": 32,
   "failures": 0,
   "errors": 0,
   "skips": 0,
@@ -37,5 +37,6 @@
     "Local branch regression/native runtime only; upstream source/PR checks are scoped and upstream runtime was not executed.",
     "No external issue/PR created; PR-008 remains a potential submission.",
     "No trained policy, new model permission or benchmark claim."
-  ]
+  ],
+  "countSource": "Final selected-suite Maven summary: Tests run: 32, Failures: 0, Errors: 0, Skipped: 0"
 }
