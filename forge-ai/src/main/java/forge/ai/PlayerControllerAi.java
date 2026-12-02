@@ -132,6 +132,16 @@ public class PlayerControllerAi extends PlayerController {
         return pendingCombat;
     }
 
+    synchronized AiCombatRecorder prepareCombatQuestion(final forge.game.combat.CombatRequest request) {
+        if (!combatCaptureConfigured || pendingCombat != null && !pendingCombat.nativeFinished()) { return null; }
+        final AiCombatCapture capture = AiCombatCapture.beginQuestion(this, request);
+        if (capture == null) { return null; }
+        if (pendingCombat != null) { pendingCombat.retire(); }
+        combatNativeThread = Thread.currentThread().getId();
+        pendingCombat = new AiCombatRecorder(player.getGame(), capture, request, observationAccounting);
+        return pendingCombat;
+    }
+
     <T> T runCombatNative(final AiCombatRecorder owner, final java.util.function.Supplier<T> callback) {
         if (Thread.currentThread().getId() != combatNativeThread) { return callback.get(); }
         final AiCombatRecorder current;
@@ -438,6 +448,17 @@ public class PlayerControllerAi extends PlayerController {
     }
 
     @Override
+    public Map<Card, Integer> assignCombatDamageWithContext(Card attacker, CardCollectionView blockers,
+            CardCollectionView remaining, int damageDealt, GameEntity defender, boolean overrideOrder,
+            forge.game.combat.CombatDamageRequest request) {
+        final boolean matches = request != null && request.subject() == attacker && request.opposition() == blockers
+                && request.remaining() == remaining && request.damage() == damageDealt && request.defender() == defender
+                && request.overrideOrder() == overrideOrder;
+        return AiCombatRecorder.observeQuestion(this, request, "DAMAGE_ALLOCATION", matches,
+                () -> assignCombatDamage(attacker, blockers, remaining, damageDealt, defender, overrideOrder));
+    }
+
+    @Override
     public Map<GameEntity, Integer> divideShield(Card effectSource, Map<GameEntity, Integer> affected, int shieldAmount) {
         // TODO: AI currently can't use this so this is not implemented.
         return new HashMap<>();
@@ -709,6 +730,37 @@ public class PlayerControllerAi extends PlayerController {
         }
         // TODO check if not needed as defender
         return chosenAttackers;
+    }
+
+    @Override
+    public CardCollection orderBlockersWithContext(Card attacker, CardCollection blockers,
+            forge.game.combat.CombatOrderingRequest request) {
+        return AiCombatRecorder.observeQuestion(this, request, "BLOCKER_ORDER",
+                matchesOrder(request, attacker, blockers, null, forge.game.combat.CombatOrderingRequest.Origin.PHASE_BLOCKER_ORDER),
+                () -> orderBlockers(attacker, blockers));
+    }
+
+    @Override
+    public CardCollection orderBlockerWithContext(Card attacker, Card blocker, CardCollection oldBlockers,
+            forge.game.combat.CombatOrderingRequest request) {
+        return AiCombatRecorder.observeQuestion(this, request, "BLOCKER_INSERTION",
+                matchesOrder(request, attacker, oldBlockers, blocker, forge.game.combat.CombatOrderingRequest.Origin.PHASE_BLOCKER_INSERTION),
+                () -> orderBlocker(attacker, blocker, oldBlockers));
+    }
+
+    @Override
+    public CardCollection orderAttackersWithContext(Card blocker, CardCollection attackers,
+            forge.game.combat.CombatOrderingRequest request) {
+        return AiCombatRecorder.observeQuestion(this, request, "ATTACKER_ORDER",
+                matchesOrder(request, blocker, attackers, null, forge.game.combat.CombatOrderingRequest.Origin.PHASE_ATTACKER_ORDER),
+                () -> orderAttackers(blocker, attackers));
+    }
+
+    private static boolean matchesOrder(final forge.game.combat.CombatOrderingRequest request,
+            final Card subject, final CardCollection received, final Card added,
+            final forge.game.combat.CombatOrderingRequest.Origin origin) {
+        return request != null && request.subject() == subject && request.receivedOrder() == received
+                && request.newBlocker() == added && request.origin() == origin;
     }
 
     @Override

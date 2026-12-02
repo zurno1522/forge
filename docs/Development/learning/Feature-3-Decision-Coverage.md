@@ -445,3 +445,11 @@ preserves all fields/order of 661 native events after eventIndex projection.
 One game does not establish general determinism, CPU cost or policy strength.
 **F3-E2-T5** ordering/damage recording is selected next, followed by T6's final
 manifest/epic review. No combat training projection/readiness is delivered.
+
+F3-E2-T5 selected subtasks: **F3-E2-T5-ST1** bounded return-aware capture and
+contextual controller wrappers; **F3-E2-T5-ST2** actual Combat questions and
+application/close; **F3-E2-T5-ST3** actual artifacts and scoped exit review.
+The execution plan defines each deliverable and acceptance. ST1 is Complete
+(scoped), with [367 Java cases](../assessments/F3-E2-T5/capture-validation.json);
+ST2 is selected next and ST3 Planned, preserving completed T4 behavior and the existing six-family
+V2 schema. Final combat manifest remains T6; model-facing contract stays F2.

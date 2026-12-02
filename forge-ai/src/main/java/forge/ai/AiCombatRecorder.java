@@ -3,6 +3,9 @@ package forge.ai;
 import forge.game.Game;
 import forge.game.combat.Combat;
 import forge.game.combat.CombatDeclarationRequest;
+import forge.game.combat.CombatRequest;
+import forge.game.combat.CombatOrderingRequest;
+import forge.game.combat.CombatDamageRequest;
 import forge.game.player.Player;
 
 import java.util.LinkedHashMap;
@@ -17,6 +20,9 @@ final class AiCombatRecorder {
     private final long started = System.nanoTime();
     private final boolean attack;
     private final long chooserId;
+    private final String choiceType;
+    private final String origin;
+    private final Map<String, Object> subject;
     private boolean startReturned;
     private boolean terminalReturned;
     private String nativeStatus;
@@ -34,13 +40,29 @@ final class AiCombatRecorder {
         NATIVE_LEGALITY_REPAIRED, TEAM_BLOCKS_ROLLED_BACK
     }
 
-    AiCombatRecorder(final Game game, final AiCombatCapture capture, final CombatDeclarationRequest request,
+    AiCombatRecorder(final Game game, final AiCombatCapture capture, final CombatRequest request,
             final AiObservationAccounting sourceAccounting) {
         this.game = game;
         this.capture = capture;
         this.sourceAccounting = sourceAccounting;
-        attack = request.origin() == CombatDeclarationRequest.Origin.PHASE_ATTACK_DECLARATION;
-        chooserId = request.chooser().getId();
+        if (request instanceof CombatDeclarationRequest declaration) {
+            attack = declaration.origin() == CombatDeclarationRequest.Origin.PHASE_ATTACK_DECLARATION;
+            choiceType = attack ? "ATTACK_DECLARATION" : "BLOCK_DECLARATION";
+            origin = declaration.origin().name(); chooserId = declaration.chooser().getId();
+            subject = Map.of("type", "PLAYER", "id", chooserId);
+        } else if (request instanceof CombatOrderingRequest order) {
+            attack = false; origin = order.origin().name(); chooserId = order.chooser().getId();
+            choiceType = switch (order.origin()) {
+                case PHASE_BLOCKER_ORDER -> "BLOCKER_ORDER";
+                case PHASE_ATTACKER_ORDER -> "ATTACKER_ORDER";
+                case PHASE_BLOCKER_INSERTION -> "BLOCKER_INSERTION";
+            };
+            subject = Map.of("type", "CARD", "id", order.subject().getId());
+        } else {
+            final CombatDamageRequest damage = (CombatDamageRequest) request;
+            attack = false; choiceType = "DAMAGE_ALLOCATION"; origin = damage.origin().name();
+            chooserId = damage.chooser().getId(); subject = Map.of("type", "CARD", "id", damage.subject().getId());
+        }
     }
 
     boolean nativeFinished() { return capture.nativeFinished(); }
@@ -198,16 +220,27 @@ final class AiCombatRecorder {
 
     static <T> T observeDeclaration(final PlayerControllerAi owner, final Player subject, final Combat combat,
             final CombatDeclarationRequest request, final CombatDeclarationRequest.Origin origin, final Supplier<T> callback) {
+        final String family = origin == CombatDeclarationRequest.Origin.PHASE_ATTACK_DECLARATION ? "ATTACK_DECLARATION" : "BLOCK_DECLARATION";
+        return observe(owner, family, () -> request != null && request.origin() == origin
+                ? owner.prepareCombatDeclaration(subject, combat, request) : null, callback);
+    }
+
+    static <T> T observeQuestion(final PlayerControllerAi owner, final CombatRequest request,
+            final String family, final boolean receivedMatches, final Supplier<T> callback) {
+        return observe(owner, family, () -> receivedMatches ? owner.prepareCombatQuestion(request) : null, callback);
+    }
+
+    private static <T> T observe(final PlayerControllerAi owner, final String family,
+            final Supplier<AiCombatRecorder> prepare, final Supplier<T> callback) {
         final Game game = owner.getPlayer().getGame();
         if (!owner.combatCaptureConfigured() || !game.isRecordingAiDecisions()) { return callback.get(); }
         final AiObservationAccounting ledger = owner.observationAccounting();
         final AiObservationAccounting.Scope accounting = ledger == null ? null : ledger.enter();
         AiCombatRecorder recorder = null;
         try {
-            if (accounting != null) { accounting.classify(origin == CombatDeclarationRequest.Origin.PHASE_ATTACK_DECLARATION
-                    ? "COMBAT_ATTACK_DECLARATION" : "COMBAT_BLOCK_DECLARATION"); }
+            if (accounting != null) { accounting.classify("COMBAT_" + family); }
             try {
-                if (request != null && request.origin() == origin) { recorder = owner.prepareCombatDeclaration(subject, combat, request); }
+                recorder = prepare.get();
                 if (recorder == null) {
                     if (accounting != null) {
                         if (!game.isRecordingAiDecisions() || Thread.currentThread().isInterrupted()) { accounting.admissionClosed(); }
@@ -225,7 +258,7 @@ final class AiCombatRecorder {
                 if (accounting != null) { accounting.callbackThrew(); }
                 if (recorder != null) {
                     // An observation failure must not replace the original native exception object.
-                    try { recorder.finish("ERROR", accounting); }
+                    try { recorder.finish("ERROR", null, accounting); }
                     catch (RuntimeException | Error observationFailure) {
                         if (observationFailure != nativeFailure) { nativeFailure.addSuppressed(observationFailure); }
                     }
@@ -233,7 +266,7 @@ final class AiCombatRecorder {
                 throw nativeFailure;
             }
             if (accounting != null) { accounting.callbackReturned(); }
-            if (recorder != null) { recorder.finish("COMPLETED", accounting); }
+            if (recorder != null) { recorder.finish("COMPLETED", result, accounting); }
             return result;
         } finally { if (accounting != null) { accounting.exit(); } }
     }
@@ -254,13 +287,13 @@ final class AiCombatRecorder {
     private void start(final AiObservationAccounting.Scope accounting) {
         if (accounting != null) { accounting.prepared(); }
         final Map<String, Object> record = record("STARTED");
-        record.put("choiceType", attack ? "ATTACK_DECLARATION" : "BLOCK_DECLARATION");
-        record.put("boundary", attack ? "COMBAT_ATTACK_DECLARATION" : "COMBAT_BLOCK_DECLARATION");
+        record.put("choiceType", choiceType);
+        record.put("boundary", "COMBAT_" + choiceType);
         record.put("chooserPlayerId", chooserId); record.put("chooserKind", "AI");
-        record.put("subject", Map.of("type", "PLAYER", "id", chooserId));
-        record.put("origin", attack ? "PHASE_ATTACK_DECLARATION" : "PHASE_BLOCK_DECLARATION");
+        record.put("subject", subject);
+        record.put("origin", origin);
         record.put("parentChoiceId", null);
-        final var entry = capture.entry(); final var request = capture.declarationRequest();
+        final var entry = capture.entry(); final var request = capture.requestProjection();
         record.put("entry", entry); record.put("admission", capture.admission()); record.put("request", request);
         if (accounting != null && ("UNAVAILABLE".equals(entry.get("coverage")) || "UNAVAILABLE".equals(request.get("coverage")))) { accounting.unavailable(); }
         if (accounting != null && ("CAPTURE_FAILED".equals(entry.get("reason")) || "CAPTURE_FAILED".equals(request.get("reason")))) { accounting.failure(); }
@@ -273,11 +306,11 @@ final class AiCombatRecorder {
         if (accounting != null) { accounting.startReturned(); }
     }
 
-    private void finish(final String status, final AiObservationAccounting.Scope accounting) {
+    private void finish(final String status, final Object nativeResult, final AiObservationAccounting.Scope accounting) {
         try {
             if (!startReturned || !open()) { return; }
             final Map<String, Object> record = record(status);
-            final Map<String, Object> result = status.equals("ERROR") ? null : capture.declarationResult();
+            final Map<String, Object> result = status.equals("ERROR") ? null : capture.resultProjection(nativeResult);
             record.put("result", result); record.put("elapsedNanos", Math.max(0L, System.nanoTime() - started));
             if (accounting != null && result != null && "CAPTURE_FAILED".equals(result.get("reason"))) { accounting.failure(); }
             final AiChoiceEvent event = new AiChoiceEvent(record);

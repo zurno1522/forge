@@ -1,0 +1,41 @@
+{
+  "task": "F3-E2-T5-ST1",
+  "sourceBase": "3673b9c7b8c520fe8ddf8172b66ac036b409fd2a",
+  "validation": {
+    "engineCases": 11,
+    "desktopCases": 356,
+    "newOrderDamageCases": 36,
+    "totalCases": 367,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "files": {
+    "forge-ai/src/main/java/forge/ai/AiCombatCapture.java": "7286198ed7000fbf873afba21b715bd313b3c5656a3a399e3ee19c27b331903e",
+    "forge-ai/src/main/java/forge/ai/AiCombatRecorder.java": "f32852e4d3b9692ab95cff9b6e491fdf8564b30bdf57bd9927160d0682677f54",
+    "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java": "1912b013a8b46d8769d53ae99afaa19977a19121b39d69c939133f0310e5231b",
+    "forge-gui-desktop/src/test/java/forge/ai/AiCombatOrderDamageTest.java": "840e04ff96cbc97e25bd33ead3d7d4d542ac0c5d45c6baffc7a79a8c1a8eecd4"
+  },
+  "logs": {
+    "/workspace/work/combat-ingress/order-capture-final.log": "d5a30f674c8136c8e015e6778e1e914681d873dc074cad0472908a9a242e681f"
+  },
+  "acceptance": [
+    "Detached request before actual native in-place sort; original native return and mutation retained.",
+    "Sequence/null order, map/defer/empty map, actual null-key defender and negative/zero values remain distinct. Null Integer amount is an explicit unsupported prefix.",
+    "Original budget/sampler/question accounting; charged iterator creation/probe/advance/ref/append; no size/copy/sort scan and no traversal at exhausted/sampled/closed boundary.",
+    "Actual native ordering/insertion/allocation helpers; no internal helper pseudo-roots.",
+    "Unknown subclasses original virtual callback once, exact return/exception identity, 10 unsupported fixed-metadata bypasses.",
+    "Late-combat insertion and own-control first-strike blocker allocation retain independent turn/subject/chooser roles.",
+    "Unexpected active iterator failure visible as observation health, preserving native returned object."
+  ],
+  "review": [
+    "Corrected two fixture prerequisites: native attacker registration and phase transition without clearing current Combat. No native policy behavior changed.",
+    "Ordering scope includes actual combat phases for late effect-driven ordering, while noncombat and delegated allocation stay unsupported.",
+    "Existing declaration/stage/worker/engine/shared choice regression selection passes."
+  ],
+  "limits": [
+    "Actual Combat callers/application/close remain ST2; clean-source artifacts ST3 and broader manifest T6.",
+    "Fixed diagnostic bounds, no legal mask/model projection/readiness.",
+    "Import ordering only was tidied after this successful build; executable statements unchanged."
+  ]
+}

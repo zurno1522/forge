@@ -1386,3 +1386,65 @@ determinism, CPU or strength result. No training readiness/model input is added.
 Review found no unassigned T4 defect. Actual order/insertion/damage callers and
 application remain **F3-E2-T5**, selected next; final combat branch manifest and
 exit review remain **F3-E2-T6**. Broader model eligibility stays F2-E1-T4.
+
+## F3-E2-T5 selected decomposition and acceptance
+
+Selected under F3 → F3-E2, after completed T3/T4; delivers diagnostic choices
+and their actual consumption, not a combat policy/input/action contract.
+
+- **F3-E2-T5-ST1 — Complete (scoped):** original-controller finite-family admission,
+  bounded pre-mutation order/insertion/damage request snapshots and return-aware
+  sequence/null/map/defer capture. Add contextual exact-native wrappers sharing
+  the existing helpers; unknown subclasses call their original virtual once.
+  Validate actual units for received aliases, mutations/return identity,
+  null/empty/null-key/negative/unencodable amounts, prefixes and charged iterator
+  boundaries, sampling/off/copy/delegated/replacement bypass, exception identity
+  and retirement. No actual Combat caller migration in this increment.
+- **F3-E2-T5-ST2 — Selected next:** migrate actual Combat order/insertion/damage
+  questions, preserving bypasses and internal helper calls; capture exact
+  request Application/Close through the collector. Validate legacy/direct paths,
+  actual stored order/map and defer/requeue, first/normal step, source failures,
+  request identity, and original engine behavior. No new retry grouping inferred.
+- **F3-E2-T5-ST3 — Planned:** clean-source actual full/filtered artifacts plus
+  focused rare-path fixtures, strict consumer/old-reader checks, gap/exit review.
+  Final broader branch manifest remains T6.
+
+Use the existing six-family V2 wire and fixed 512-unit/128-item bounds. A native
+map entry whose Integer amount is null cannot be encoded as int32: represent
+that capture conservatively as UNSUPPORTED (a retained prefix may precede it),
+never fabricate zero or replace the native map/its later native behavior. This
+is a projection limit within the existing result algebra, not a schema change.
+Scalar binding failure refuses the whole projection; partial list coverage is
+explicit. No late traversal, list size/copy/sort to establish completeness,
+new registry, admission budget, legal mask, model permission or training readiness.
+
+
+ST1 pre-commit review clarified that Combat ordering helpers also serve late
+combat effects (including insertion after damage starts). Own-control ordering
+therefore accepts actual combat phases, not only DECLARE_BLOCKERS; noncombat
+phases still refuse capture. Damage keeps the exact caller step/phase gate.
+This follows the existing actual-Combat question scope, with no effect-resolution
+allocation or delegated-control expansion. Verify late ordering explicitly.
+
+
+## F3-E2-T5-ST1 capture completion and review
+
+The finite-family recorder now captures actual received ordering/insertion and
+damage arguments, before mutation, and freezes the actual returned sequence/
+null/map/defer value before returning the original object. It reuses the native
+methods, shared admission/work state, one pending original-controller frame and
+source-free V2 shapes. Collection traversal charges before iterator creation,
+probe, advance, binding and append; no size scan/copy/sort proves completeness.
+Unencodable null Integer amounts become an explicit unsupported prefix, while
+native invalid representable amounts remain unchanged. No Combat caller changed.
+
+[Receipt](../assessments/F3-E2-T5/capture-validation.json): **367 Java cases
+pass** (11 engine, 356 desktop), including 36 new actual module/unit cases.
+Fixtures exercise native helpers, sentinels/invalid returns, exact dispatch and
+exception/return identity, capture failure health, prefix/budget/sampling/closure
+and unsupported metadata, late insertion and first-strike/blocker roles.
+Review fixed fixture prerequisites rather than changing native allocation, and
+clarified late-combat ordering scope. Existing declaration/stage/worker/engine
+regressions pass. No current ST1 defect remains unassigned. Actual Combat caller
+migration/application/close is **ST2**, selected next; actual artifacts remain
+ST3, broader combat manifest T6, and model-facing permission remains F2-E1-T4.
