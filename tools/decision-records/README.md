@@ -165,5 +165,8 @@ already validates all six planned combat family shapes; this does not claim
 the producer observes ordering/damage callbacks yet. Combat rows have no
 `inputContext`/learned projection, and general `trainingReady` remains false.
 V1-only historical exports preserve their exact existing shapes and bytes.
+The [actual declaration receipt](../../docs/Development/assessments/F3-E2-T4/actual-artifact-validation.json)
+records 18 actual closes and 34 returned workers in one game; two fixed-budget
+partial questions remain explicit.
 See [the combat contract](../../docs/Development/learning/Combat-Wire-Implementation-Contract.md)
 and [execution plan](../../docs/Development/learning/Execution-Plan.md).

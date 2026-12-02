@@ -194,7 +194,7 @@ Concrete implementation tasks from ST4; the execution plan selects each bounded 
 | --- | --- | --- |
 | **F3-E2-T2 — Add contextual engine seams without activation** (Complete, scoped) | Combat request/context variants and additive controller dispatch; depends on F1-E4-T5 shared observer seam, no AI dependency in engine. | Actual virtual dispatch, unchanged native result/mutation/exception, legacy observer once, context-only noop/failure isolation, async payloads and original event ordering. |
 | **F3-E2-T3 — Implement paired source-free V2 recording and consumption** (Complete, scoped) | Recorder/owner frame, strict reader, collector/accounting V2 and transactional diagnostic export; depends T2. | Actual lifecycle, exact shapes, evidence not terminals, request identity/retirement, shared admission/work, legacy bytes, mixed versions, old-reader refusal and rollback; both sides pass before activation. |
-| **F3-E2-T4 — Record declaration stages and explicit engine commitment** (In progress) | Native assignment/expiry/search, bounded primitive worker evidence, later cost/repair/retry/commit; depends T3. | Real native/helper/PhaseHandler units, zero-versus-expiry, cancelled/interrupted/late workers, unchanged deadlines/RNG/order, source/sink failure, bounded retirement and same-valued distinct requests. |
+| **F3-E2-T4 — Record declaration stages and explicit engine commitment** (Complete, scoped) | Native assignment/expiry/search, bounded primitive worker evidence, later cost/repair/retry/commit; depends T3. | Real native/helper/PhaseHandler units, zero-versus-expiry, cancelled/interrupted/late workers, unchanged deadlines/RNG/order, source/sink failure, bounded retirement and same-valued distinct requests. |
 | **F3-E2-T5 — Record order/insertion/allocation and application** | Actual Combat typed questions; own subject scope, not delegated banding/noncombat; depends T3. | Pre-sort input, constrained insertion, null sequence/map/empty/defender, first/normal/retry, invalid/partial diagnostics, callback/return identity and no helper pseudo-choice. |
 | **F3-E2-T6 — Validate the initial combat manifest and review epic gaps** | Clean-source actual examples, full/filtered/legacy compatibility and scoped completion; depends T4/T5. | Honest branch/accounting/unknowns, focused rare-path fixtures, censored runs, fixed allowances/retirement and original engine events including shuffles before GAME_STARTED. |
 
@@ -433,3 +433,15 @@ F3-E2-T4-ST3 is **Complete (scoped)**: bounded primitive worker receipts,
 existing fence/interrupt semantics and no task/observer/frame reachability pass
 [295 unique Java cases](../assessments/F3-E2-T4/worker-validation.json).
 ST4 actual clean-source artifacts are selected next; ordering/damage remains T5.
+
+
+F3-E2-T4-ST4 and overall T4 are **Complete (scoped)**: the clean-source
+[actual artifact receipt](../assessments/F3-E2-T4/actual-artifact-validation.json)
+and [examples](../assessments/F3-E2-T4/actual-examples.json) show 18 observed
+committed declaration closes, 126 reconciled evidence records and 34 returned
+workers. Two question-budget partials remain explicit; no close is inferred.
+Full/filtered data agree, old-reader refusal holds, and the same-case comparison
+preserves all fields/order of 661 native events after eventIndex projection.
+One game does not establish general determinism, CPU cost or policy strength.
+**F3-E2-T5** ordering/damage recording is selected next, followed by T6's final
+manifest/epic review. No combat training projection/readiness is delivered.

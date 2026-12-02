@@ -1,0 +1,546 @@
+{
+  "task": "F3-E2-T4-ST4",
+  "producer": "db9c2f4875c7e87f144b80059e8c830c69f56407",
+  "nativeGames": 1,
+  "seed": 12111,
+  "status": "NORMAL",
+  "results": {
+    "full": {
+      "combatRoots": 18,
+      "byType": {
+        "ATTACK_DECLARATION": 13,
+        "BLOCK_DECLARATION": 5
+      },
+      "censored": 0,
+      "evidenceTags": {
+        "WORKERS": 13,
+        "NATIVE_STAGE": 44,
+        "ENGINE_REPAIR": 13,
+        "ENGINE_COST": 20,
+        "ENGINE_COMMIT": 18,
+        "ENGINE_CLOSE": 18
+      },
+      "workerBatches": 13,
+      "workersEnrolled": 34,
+      "workerStates": {
+        "RETURNED": 34,
+        "EXPIRED": 0,
+        "THREW": 0,
+        "NOT_STARTED": 0,
+        "RUNNING": 0
+      },
+      "observedCloses": 18,
+      "intentionallyPartialQuestions": 2,
+      "partialProjectionReasons": [
+        {
+          "path": "choice:210[4].choice.body.assignment",
+          "coverage": "PREFIX",
+          "reason": "QUESTION_LIMIT"
+        },
+        {
+          "path": "choice:210[5].choice.body.assignment",
+          "coverage": "UNAVAILABLE",
+          "reason": "QUESTION_LIMIT"
+        },
+        {
+          "path": "choice:225[9].choice.body.assignment",
+          "coverage": "PREFIX",
+          "reason": "QUESTION_LIMIT"
+        }
+      ],
+      "sourceObservationFailures": 0,
+      "accounting": {
+        "schemaVersion": 2,
+        "scope": "ORIGINAL_AI_STANDALONE_CALLBACKS",
+        "runsPresent": 1,
+        "runsAbsent": 0,
+        "scopeComplete": true,
+        "overflowed": false,
+        "counts": {
+          "entered": 226,
+          "prepared": 226,
+          "omitted": 0,
+          "callbackStarted": 226,
+          "callbackReturned": 226,
+          "callbackThrew": 0,
+          "inputUnavailable": 0,
+          "startAttempts": 226,
+          "startReturned": 226,
+          "terminalAttempts": 226,
+          "terminalReturned": 226,
+          "finished": 226,
+          "observationFailures": 0,
+          "omittedUnsupported": 0,
+          "omittedClosed": 0,
+          "omittedFailure": 0
+        },
+        "collector": {
+          "collectorStarts": 226,
+          "collectorTerminals": 226
+        },
+        "byBoundary": {
+          "AUTO_MANA_PAYMENT": {
+            "entered": 54,
+            "prepared": 54,
+            "omitted": 0,
+            "callbackStarted": 54,
+            "callbackReturned": 54,
+            "callbackThrew": 0,
+            "inputUnavailable": 0,
+            "startAttempts": 54,
+            "startReturned": 54,
+            "terminalAttempts": 54,
+            "terminalReturned": 54,
+            "finished": 54,
+            "observationFailures": 0,
+            "omittedUnsupported": 0,
+            "omittedClosed": 0,
+            "omittedFailure": 0
+          },
+          "COST_VISITOR": {
+            "entered": 91,
+            "prepared": 91,
+            "omitted": 0,
+            "callbackStarted": 91,
+            "callbackReturned": 91,
+            "callbackThrew": 0,
+            "inputUnavailable": 0,
+            "startAttempts": 91,
+            "startReturned": 91,
+            "terminalAttempts": 91,
+            "terminalReturned": 91,
+            "finished": 91,
+            "observationFailures": 0,
+            "omittedUnsupported": 0,
+            "omittedClosed": 0,
+            "omittedFailure": 0
+          },
+          "DAMAGE_CAN_PLAY_POLICY": {
+            "entered": 24,
+            "prepared": 24,
+            "omitted": 0,
+            "callbackStarted": 24,
+            "callbackReturned": 24,
+            "callbackThrew": 0,
+            "inputUnavailable": 0,
+            "startAttempts": 24,
+            "startReturned": 24,
+            "terminalAttempts": 24,
+            "terminalReturned": 24,
+            "finished": 24,
+            "observationFailures": 0,
+            "omittedUnsupported": 0,
+            "omittedClosed": 0,
+            "omittedFailure": 0
+          },
+          "DAMAGE_KILLABLES": {
+            "entered": 1,
+            "prepared": 1,
+            "omitted": 0,
+            "callbackStarted": 1,
+            "callbackReturned": 1,
+            "callbackThrew": 0,
+            "inputUnavailable": 0,
+            "startAttempts": 1,
+            "startReturned": 1,
+            "terminalAttempts": 1,
+            "terminalReturned": 1,
+            "finished": 1,
+            "observationFailures": 0,
+            "omittedUnsupported": 0,
+            "omittedClosed": 0,
+            "omittedFailure": 0
+          },
+          "DAMAGE_OPPONENT_POOL": {
+            "entered": 1,
+            "prepared": 1,
+            "omitted": 0,
+            "callbackStarted": 1,
+            "callbackReturned": 1,
+            "callbackThrew": 0,
+            "inputUnavailable": 0,
+            "startAttempts": 1,
+            "startReturned": 1,
+            "terminalAttempts": 1,
+            "terminalReturned": 1,
+            "finished": 1,
+            "observationFailures": 0,
+            "omittedUnsupported": 0,
+            "omittedClosed": 0,
+            "omittedFailure": 0
+          },
+          "MANA_SOURCE_OPTIONS": {
+            "entered": 37,
+            "prepared": 37,
+            "omitted": 0,
+            "callbackStarted": 37,
+            "callbackReturned": 37,
+            "callbackThrew": 0,
+            "inputUnavailable": 0,
+            "startAttempts": 37,
+            "startReturned": 37,
+            "terminalAttempts": 37,
+            "terminalReturned": 37,
+            "finished": 37,
+            "observationFailures": 0,
+            "omittedUnsupported": 0,
+            "omittedClosed": 0,
+            "omittedFailure": 0
+          },
+          "COMBAT_ATTACK_DECLARATION": {
+            "entered": 13,
+            "prepared": 13,
+            "omitted": 0,
+            "callbackStarted": 13,
+            "callbackReturned": 13,
+            "callbackThrew": 0,
+            "inputUnavailable": 0,
+            "startAttempts": 13,
+            "startReturned": 13,
+            "terminalAttempts": 13,
+            "terminalReturned": 13,
+            "finished": 13,
+            "observationFailures": 0,
+            "omittedUnsupported": 0,
+            "omittedClosed": 0,
+            "omittedFailure": 0
+          },
+          "COMBAT_BLOCK_DECLARATION": {
+            "entered": 5,
+            "prepared": 5,
+            "omitted": 0,
+            "callbackStarted": 5,
+            "callbackReturned": 5,
+            "callbackThrew": 0,
+            "inputUnavailable": 0,
+            "startAttempts": 5,
+            "startReturned": 5,
+            "terminalAttempts": 5,
+            "terminalReturned": 5,
+            "finished": 5,
+            "observationFailures": 0,
+            "omittedUnsupported": 0,
+            "omittedClosed": 0,
+            "omittedFailure": 0
+          }
+        },
+        "invocationsInFlightAtCutoffs": 0,
+        "callbacksInFlightAtCutoffs": 0,
+        "startsMissingAtCutoffs": 0,
+        "startRecordMissingFractionAtCutoffs": 0.0,
+        "nestedInvocationCount": null,
+        "uninstrumentedDecisionCount": null,
+        "choiceEvidence": {
+          "scope": "DECLARED_V2_SOURCES_ONLY",
+          "counts": {
+            "attempts": 126,
+            "returned": 126,
+            "collectorReceived": 126
+          },
+          "runsPresent": 1,
+          "runsUnsupported": 0,
+          "scopeComplete": true,
+          "overflowed": false,
+          "publicationsMissingAtCutoffs": 0
+        }
+      }
+    },
+    "decisions": {
+      "combatRoots": 18,
+      "byType": {
+        "ATTACK_DECLARATION": 13,
+        "BLOCK_DECLARATION": 5
+      },
+      "censored": 0,
+      "evidenceTags": {
+        "WORKERS": 13,
+        "NATIVE_STAGE": 44,
+        "ENGINE_REPAIR": 13,
+        "ENGINE_COST": 20,
+        "ENGINE_COMMIT": 18,
+        "ENGINE_CLOSE": 18
+      },
+      "workerBatches": 13,
+      "workersEnrolled": 34,
+      "workerStates": {
+        "RETURNED": 34,
+        "EXPIRED": 0,
+        "THREW": 0,
+        "NOT_STARTED": 0,
+        "RUNNING": 0
+      },
+      "observedCloses": 18,
+      "intentionallyPartialQuestions": 2,
+      "partialProjectionReasons": [
+        {
+          "path": "choice:210[4].choice.body.assignment",
+          "coverage": "PREFIX",
+          "reason": "QUESTION_LIMIT"
+        },
+        {
+          "path": "choice:210[5].choice.body.assignment",
+          "coverage": "UNAVAILABLE",
+          "reason": "QUESTION_LIMIT"
+        },
+        {
+          "path": "choice:225[9].choice.body.assignment",
+          "coverage": "PREFIX",
+          "reason": "QUESTION_LIMIT"
+        }
+      ],
+      "sourceObservationFailures": 0,
+      "accounting": {
+        "schemaVersion": 2,
+        "scope": "ORIGINAL_AI_STANDALONE_CALLBACKS",
+        "runsPresent": 1,
+        "runsAbsent": 0,
+        "scopeComplete": true,
+        "overflowed": false,
+        "counts": {
+          "entered": 226,
+          "prepared": 226,
+          "omitted": 0,
+          "callbackStarted": 226,
+          "callbackReturned": 226,
+          "callbackThrew": 0,
+          "inputUnavailable": 0,
+          "startAttempts": 226,
+          "startReturned": 226,
+          "terminalAttempts": 226,
+          "terminalReturned": 226,
+          "finished": 226,
+          "observationFailures": 0,
+          "omittedUnsupported": 0,
+          "omittedClosed": 0,
+          "omittedFailure": 0
+        },
+        "collector": {
+          "collectorStarts": 226,
+          "collectorTerminals": 226
+        },
+        "byBoundary": {
+          "AUTO_MANA_PAYMENT": {
+            "entered": 54,
+            "prepared": 54,
+            "omitted": 0,
+            "callbackStarted": 54,
+            "callbackReturned": 54,
+            "callbackThrew": 0,
+            "inputUnavailable": 0,
+            "startAttempts": 54,
+            "startReturned": 54,
+            "terminalAttempts": 54,
+            "terminalReturned": 54,
+            "finished": 54,
+            "observationFailures": 0,
+            "omittedUnsupported": 0,
+            "omittedClosed": 0,
+            "omittedFailure": 0
+          },
+          "COST_VISITOR": {
+            "entered": 91,
+            "prepared": 91,
+            "omitted": 0,
+            "callbackStarted": 91,
+            "callbackReturned": 91,
+            "callbackThrew": 0,
+            "inputUnavailable": 0,
+            "startAttempts": 91,
+            "startReturned": 91,
+            "terminalAttempts": 91,
+            "terminalReturned": 91,
+            "finished": 91,
+            "observationFailures": 0,
+            "omittedUnsupported": 0,
+            "omittedClosed": 0,
+            "omittedFailure": 0
+          },
+          "DAMAGE_CAN_PLAY_POLICY": {
+            "entered": 24,
+            "prepared": 24,
+            "omitted": 0,
+            "callbackStarted": 24,
+            "callbackReturned": 24,
+            "callbackThrew": 0,
+            "inputUnavailable": 0,
+            "startAttempts": 24,
+            "startReturned": 24,
+            "terminalAttempts": 24,
+            "terminalReturned": 24,
+            "finished": 24,
+            "observationFailures": 0,
+            "omittedUnsupported": 0,
+            "omittedClosed": 0,
+            "omittedFailure": 0
+          },
+          "DAMAGE_KILLABLES": {
+            "entered": 1,
+            "prepared": 1,
+            "omitted": 0,
+            "callbackStarted": 1,
+            "callbackReturned": 1,
+            "callbackThrew": 0,
+            "inputUnavailable": 0,
+            "startAttempts": 1,
+            "startReturned": 1,
+            "terminalAttempts": 1,
+            "terminalReturned": 1,
+            "finished": 1,
+            "observationFailures": 0,
+            "omittedUnsupported": 0,
+            "omittedClosed": 0,
+            "omittedFailure": 0
+          },
+          "DAMAGE_OPPONENT_POOL": {
+            "entered": 1,
+            "prepared": 1,
+            "omitted": 0,
+            "callbackStarted": 1,
+            "callbackReturned": 1,
+            "callbackThrew": 0,
+            "inputUnavailable": 0,
+            "startAttempts": 1,
+            "startReturned": 1,
+            "terminalAttempts": 1,
+            "terminalReturned": 1,
+            "finished": 1,
+            "observationFailures": 0,
+            "omittedUnsupported": 0,
+            "omittedClosed": 0,
+            "omittedFailure": 0
+          },
+          "MANA_SOURCE_OPTIONS": {
+            "entered": 37,
+            "prepared": 37,
+            "omitted": 0,
+            "callbackStarted": 37,
+            "callbackReturned": 37,
+            "callbackThrew": 0,
+            "inputUnavailable": 0,
+            "startAttempts": 37,
+            "startReturned": 37,
+            "terminalAttempts": 37,
+            "terminalReturned": 37,
+            "finished": 37,
+            "observationFailures": 0,
+            "omittedUnsupported": 0,
+            "omittedClosed": 0,
+            "omittedFailure": 0
+          },
+          "COMBAT_ATTACK_DECLARATION": {
+            "entered": 13,
+            "prepared": 13,
+            "omitted": 0,
+            "callbackStarted": 13,
+            "callbackReturned": 13,
+            "callbackThrew": 0,
+            "inputUnavailable": 0,
+            "startAttempts": 13,
+            "startReturned": 13,
+            "terminalAttempts": 13,
+            "terminalReturned": 13,
+            "finished": 13,
+            "observationFailures": 0,
+            "omittedUnsupported": 0,
+            "omittedClosed": 0,
+            "omittedFailure": 0
+          },
+          "COMBAT_BLOCK_DECLARATION": {
+            "entered": 5,
+            "prepared": 5,
+            "omitted": 0,
+            "callbackStarted": 5,
+            "callbackReturned": 5,
+            "callbackThrew": 0,
+            "inputUnavailable": 0,
+            "startAttempts": 5,
+            "startReturned": 5,
+            "terminalAttempts": 5,
+            "terminalReturned": 5,
+            "finished": 5,
+            "observationFailures": 0,
+            "omittedUnsupported": 0,
+            "omittedClosed": 0,
+            "omittedFailure": 0
+          }
+        },
+        "invocationsInFlightAtCutoffs": 0,
+        "callbacksInFlightAtCutoffs": 0,
+        "startsMissingAtCutoffs": 0,
+        "startRecordMissingFractionAtCutoffs": 0.0,
+        "nestedInvocationCount": null,
+        "uninstrumentedDecisionCount": null,
+        "choiceEvidence": {
+          "scope": "DECLARED_V2_SOURCES_ONLY",
+          "counts": {
+            "attempts": 126,
+            "returned": 126,
+            "collectorReceived": 126
+          },
+          "runsPresent": 1,
+          "runsUnsupported": 0,
+          "scopeComplete": true,
+          "overflowed": false,
+          "publicationsMissingAtCutoffs": 0
+        }
+      }
+    }
+  },
+  "artifactHashes": {
+    "full": {
+      "manifest.json": "f58eb1c0054b667dcc2c04dc37b9fe518355a768a77e49f97f9d9afdc416d133",
+      "coverage.md": "eda7c165eab970bd58bf4aa86c1f5c7be679bd1069be3b5ba3e4f601c09138fe",
+      "coverage.json": "0b76897a59fb78d719cc474bddec98711a5b249ef1153c446abb2184dfc31881",
+      "examples.jsonl": "c92b0e49f116bcc11fabfc2e14dd29cfba6d6194d490023cc4006292941eb4f8",
+      "validation.json": "f9d78722fa985cfcacc61e40a6ef73feab6820fb6210d96fa9451a9ed74dd835",
+      "dataset.jsonl": "48b622a6a2e5f60ebd495d4a0e8581354736066953adee0b2a73395921431297",
+      "choices.jsonl": "5dc2178fbdf426096983ed00bb3785e66fc0220ef02b5a05ebdb50be640e3a85"
+    },
+    "decisions": {
+      "manifest.json": "e2789922c4b703f1005c4c6511def1981c000530d3c1611a06f48d39c47663c5",
+      "coverage.md": "da8c3f8b9fb9a2325b30d9550980a90756b2036a3aa1adc73346d2a3f775511e",
+      "coverage.json": "8da730f5c13cfe307047a6d0f5cd03f4b05e45ac2661a8170585bed836e987bc",
+      "examples.jsonl": "c92b0e49f116bcc11fabfc2e14dd29cfba6d6194d490023cc4006292941eb4f8",
+      "validation.json": "f9d78722fa985cfcacc61e40a6ef73feab6820fb6210d96fa9451a9ed74dd835",
+      "dataset.jsonl": "48b622a6a2e5f60ebd495d4a0e8581354736066953adee0b2a73395921431297",
+      "choices.jsonl": "5dc2178fbdf426096983ed00bb3785e66fc0220ef02b5a05ebdb50be640e3a85"
+    }
+  },
+  "archives": [
+    {
+      "archive": "/workspace/work/combat-declaration-complete/native-full.jsonl.gz",
+      "sha256": "9949de5ea40822ce85d5a372967dee6ff444b90701855382e38be695d0832f85",
+      "uncompressedBytes": 2699941,
+      "compressedBytes": 105993
+    },
+    {
+      "archive": "/workspace/work/combat-declaration-complete/native-decisions.jsonl.gz",
+      "sha256": "15bf9ba4a167ff0642891d7d1068253b6e6cce4b47f21f2ad18af6a03f1ef38b",
+      "uncompressedBytes": 2562263,
+      "compressedBytes": 85809
+    }
+  ],
+  "fullFilteredDataBytesEqual": true,
+  "oldReaderRefusesBeforeArtifacts": true,
+  "historicalConsumerSourcesStillMatch33Stream230FileReceipt": true,
+  "priorEngineComparison": {
+    "producer": "3c6f598f4a4",
+    "archive": "/workspace/work/combat-producer/native-full.jsonl.gz",
+    "nativeEventCount": 661,
+    "allFieldsAndRelativeOrderEqualExceptAddedEventIndex": true,
+    "initialShufflesBeforeGameStarted": true
+  },
+  "limits": [
+    "One seeded native game in two representations, not two samples or a strength/CPU comparison.",
+    "Engine subsequence equality is observed for this case, not a general seeded determinism claim.",
+    "Two late diagnostic snapshots hit the fixed question allowance; known actual closes remain captured.",
+    "Rare expiry/cancel/error/interruption/search-replacement cases are actual-unit evidence, not claimed in this heuristic game.",
+    "No combat model projection or training readiness; ordering/damage recording remains T5."
+  ],
+  "evidenceFiles": {
+    "/workspace/work/combat-declaration-complete/command.json": "fae073fe20feeac6ed2999eec71309981cd2c311e9f9b3309fd2b59043e0d9e6",
+    "/workspace/work/combat-declaration-complete/validation.log": "bc457e2ce98087b859dec69509f4f3e6280151981a675b2d076c94fd873084fd",
+    "/workspace/work/combat-declaration-complete/old-reader-refusal.log": "5968a93f0e77d23309dab6c3848ab37bdc62bc6f90465ae2a95bad6fe2e25ca5",
+    "/workspace/work/combat-declaration-complete/validate.py": "19a89e3b9229d382f42240086bafc8403c95e73e6954bd605dda2a58921b3421"
+  }
+}

@@ -11,9 +11,9 @@ The latest user instruction authorizes continuing through the documented list
 until work cannot proceed, with a separate review/commit per item, repairs of
 current/prior-scope defects before progressing, and new gaps owned/reprioritized.
 **F3-E2-T2** is now Complete (scoped) after completed F1-E4-T5.
-Current selection is **F3-E2-T3**; consumer/capture/native declaration activation
-and actual artifact validation are complete; F3-E2-T4 native stage/worker evidence is next after completed ST1 engine continuation. Follow F3-E2-T3
-paired recorder/reader, T4 declaration evidence, T5 ordering/damage witnesses,
+**F3-E2-T3 and T4** are Complete (scoped), including clean-source actual
+full/filtered artifacts. Current selection is **F3-E2-T5**, ordering/damage
+recording and application witnesses,
 and T6 actual-manifest validation in dependency order. Then apply the same process
 to the concrete reactive/mulligan tasks. Select/decompose each before editing;
 this instruction removes the need to pause merely for routine item review.
@@ -1146,7 +1146,7 @@ T5 and initial combat-manifest review T6. Continue T4 next under current authori
   units reserved per slot; actual withDeadline RETURNED/EXPIRED/THREW updates,
   existing join/fence freeze/cancellation receipt, no new waits/worker Game or
   root references, late-update guards and existing deadline/RNG behavior.
-- **F3-E2-T4-ST4 — Selected next:** final real-game full/filtered validation and task
+- **F3-E2-T4-ST4 — Complete (scoped):** final real-game full/filtered validation and task
   review, including intentional partial/unknown coverage and stage/worker cases.
 
 ST1 supports declaration continuations only; actual ordering/damage application
@@ -1357,3 +1357,32 @@ is visible health. Native worker return/cancellation does not certify strategic
 quality or that every engine mutation finished. No current ST3 defect remains
 unassigned. Next **ST4** validates clean-source actual full/filtered artifacts
 and closes T4's scoped gate; order/damage stays T5, final combat manifest T6.
+
+
+## F3-E2-T4-ST4 actual validation and task completion
+
+T4 is **Complete (scoped)**. Clean producer `db9c2f4875c` ran one native
+Constructed green/red game, seed 12111, heuristic AI, normal completion.
+[Receipt](../assessments/F3-E2-T4/actual-artifact-validation.json) and
+[actual examples](../assessments/F3-E2-T4/actual-examples.json) preserve hashes,
+counts, source accounting and full/filtered validation. All 18 declaration roots
+have actual committed closes; 126 evidence records reconcile with source and
+collector, and 13 worker batches contain 34 returned workers. There are no
+missing publications or observer failures. Data/choices/examples/validation
+bytes agree across full and filtered exports. The pre-V2 reader refuses the
+capability before artifact publication; unchanged consumer source hashes still
+match the historical 33-stream/230-file compatibility receipt.
+
+Two diagnostic roots truthfully have QUESTION_LIMIT stage snapshots under the
+unchanged 512-unit allowance; neither loses its known actual close. This is a
+bounded-capture limitation, not a reason to expand the budget. Rare expiry,
+interruption, cancellation, failure and changed-search cases are covered by
+actual-unit fixtures, not claimed in this heuristic game. After removing only
+new observation rows and eventIndex, all fields and relative order of 661 native
+engine events equal the earlier producer's same-case recording, including
+shuffles before GAME_STARTED. This is one observed case, not a general seeded
+determinism, CPU or strength result. No training readiness/model input is added.
+
+Review found no unassigned T4 defect. Actual order/insertion/damage callers and
+application remain **F3-E2-T5**, selected next; final combat branch manifest and
+exit review remain **F3-E2-T6**. Broader model eligibility stays F2-E1-T4.
