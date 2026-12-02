@@ -11,10 +11,11 @@ The latest user instruction authorizes continuing through the documented list
 until work cannot proceed, with a separate review/commit per item, repairs of
 current/prior-scope defects before progressing, and new gaps owned/reprioritized.
 **F3-E2-T2** is now Complete (scoped) after completed F1-E4-T5.
-**F3-E2-T3, T4 and T5** are Complete (scoped), including clean-source actual
-full/filtered artifacts. Current selection is **F3-E2-T6**, final combat branch
-manifest and epic exit validation. Then apply the same process
-to the concrete reactive/mulligan tasks. Select/decompose each before editing;
+**F3-E2-T2–T6** and the initial combat diagnostic epic are Complete (scoped),
+including clean-source actual full/filtered artifacts and the final manifest.
+Current selection is **F3-E3-T2**, contextual reactive priority ingress without
+activation, then paired reactive recording/source evidence/manifest T3–T5 and
+the concrete mulligan tasks in dependency order. Select/decompose each before editing;
 this instruction removes the need to pause merely for routine item review.
 Model authority, training objective and benchmark campaigns still require their
 named prerequisite designs; no unsupported domain/permission is inferred.
@@ -1535,7 +1536,7 @@ Selected under F3 → F3-E2 after complete T3/T4/T5, to close the initial combat
   actual status/accounting/closures and refusal/eligibility behavior without a
   strength claim; combine existing Constructed/controlled/rare-unit evidence,
   not an invented large campaign. No Planechase, learned pilot or benchmark arm.
-- **F3-E2-T6-ST3 — Selected next:** resolve manifested current-scope gaps, publish final
+- **F3-E2-T6-ST3 — Complete (scoped):** resolve manifested current-scope gaps, publish final
   combat scoped exit/limitations, reconcile hierarchy/docs, and select/decompose
   F3-E3-T2 next. Broader reactive/mulligan children remain their named tasks.
 
@@ -1584,3 +1585,25 @@ by existing F2-E5-T2. They are not combat omissions or observer failures; reveal
 hidden boundary names to classify them would violate that contract. No new
 current-scope defect was established. This is one diagnostic game, not a policy,
 CPU, fairness or win-rate conclusion. Final **ST3** reconciles scoped combat exit.
+
+
+## F3-E2-T6-ST3 and initial combat epic exit
+
+T6 and F3-E2 are **Complete (scoped), initial COMBAT_DIAGNOSTICS_V1**.
+The [final manifest](Combat-Diagnostic-Completion-Manifest.md) reconciles six
+native families, actual stages/consumption, fixed admission/work/evidence/worker
+bounds, exact identity/retirement, source and subscriber/sink failures, separate
+receipts, historical/strict consumer behavior and actual Constructed/Commander/
+controlled-cutoff artifacts. No current-scope defect remains unassigned.
+Completion retains all documented unexercised/unsupported/partial branches;
+it grants no model projection, comprehensive legal mask or benchmark/policy
+claim. F2-E1-T4, F4 and F5 retain those outcomes. Source/test/artifact review is
+sufficient for this documentation exit; no coverage-only test was created.
+
+Selected next **F3-E3-T2**: read/reconcile its current source and completed
+reactive ingress/candidate/lifecycle contracts, define the bounded contextual
+request/default/native/caller increment and behavior tests before editing. No
+reactive capability/header or recorder activation until paired T3 acceptance.
+Then follow T4 actual evidence and T5 manifest, and the named mulligan runtime
+items. Existing user authorization removes routine review pauses, not the need
+for concrete scope, meaningful tests and per-item gap/commit review.

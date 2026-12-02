@@ -122,9 +122,11 @@ Necessary subtasks of **F3-E1-T2**:
 
 ## F3-E2 — Combat choices and declaration provenance
 
-Status: **In progress**; engine ingress, native declaration recording and paired
-V2 consumption, stages/workers, engine continuation and order/damage recording
-are complete (scoped). T6 final manifest/epic validation remains.
+Status: **Complete (scoped), initial COMBAT_DIAGNOSTICS_V1**. Engine ingress,
+all six diagnostic families, stages/workers, engine continuation/application and
+final actual-manifest validation pass the scoped exit. See the
+[delivery manifest](Combat-Diagnostic-Completion-Manifest.md) for evidence and
+explicit unsupported/unexercised branches; no combat model projection is granted.
 
 **Contribution:** explain the choices that produce attacks, blocks, ordering and
 damage allocations, including when later validation changes the proposed plan.
@@ -196,7 +198,7 @@ Concrete implementation tasks from ST4; the execution plan selects each bounded 
 | **F3-E2-T3 — Implement paired source-free V2 recording and consumption** (Complete, scoped) | Recorder/owner frame, strict reader, collector/accounting V2 and transactional diagnostic export; depends T2. | Actual lifecycle, exact shapes, evidence not terminals, request identity/retirement, shared admission/work, legacy bytes, mixed versions, old-reader refusal and rollback; both sides pass before activation. |
 | **F3-E2-T4 — Record declaration stages and explicit engine commitment** (Complete, scoped) | Native assignment/expiry/search, bounded primitive worker evidence, later cost/repair/retry/commit; depends T3. | Real native/helper/PhaseHandler units, zero-versus-expiry, cancelled/interrupted/late workers, unchanged deadlines/RNG/order, source/sink failure, bounded retirement and same-valued distinct requests. |
 | **F3-E2-T5 — Record order/insertion/allocation and application** (Complete, scoped) | Actual Combat typed questions; own subject scope, not delegated banding/noncombat; depends T3. | Pre-sort input, constrained insertion, null sequence/map/empty/defender, first/normal/retry, invalid/partial diagnostics, callback/return identity and no helper pseudo-choice. |
-| **F3-E2-T6 — Validate the initial combat manifest and review epic gaps** | Clean-source actual examples, full/filtered/legacy compatibility and scoped completion; depends T4/T5. | Honest branch/accounting/unknowns, focused rare-path fixtures, censored runs, fixed allowances/retirement and original engine events including shuffles before GAME_STARTED. |
+| **F3-E2-T6 — Validate the initial combat manifest and review epic gaps** (Complete, scoped) | Clean-source actual examples, full/filtered/legacy compatibility and scoped completion; depends T4/T5. | Honest branch/accounting/unknowns, focused rare-path fixtures, censored runs, fixed allowances/retirement and original engine events including shuffles before GAME_STARTED. |
 
 The [implementation contract](Combat-Wire-Implementation-Contract.md#reviewable-implementation-tasks-and-acceptance)
 defines deliverables, exclusions, limits and behavioral acceptance for each.
@@ -277,7 +279,8 @@ Concrete F3-E3-T1 design gaps from the ST2 inventory; all are design-only prereq
 The first proposed delivery is REACTIVE_PRIORITY_DIAGNOSTICS_V1: no combat/draw
 input profile borrowing, no reactive training projection, and no planning-child
 lineage claim. F2-E1-T5 owns future safe learning inputs/actions/eligibility.
-Concrete runtime tasks from ST3 are all **Planned, not selected**:
+Concrete runtime tasks from ST3: **T2 is selected next**, T3–T5 remain Planned
+until their prerequisites; T6 broader planning lineage is a separate later design:
 
 | Task | Contribution / dependency | Acceptance / evidence |
 | --- | --- | --- |
@@ -465,7 +468,7 @@ Commander/unsupported/cutoff review is selected **F3-E2-T6**, not a readiness fl
 
 F3-E2-T6 selected subtasks: **F3-E2-T6-ST1** source/test/artifact and gap manifest
 (Complete, scoped); **F3-E2-T6-ST2** bounded actual regular Commander diagnostics
-(Complete, scoped); **F3-E2-T6-ST3** final scoped combat exit/hierarchy review (Selected next).
+(Complete, scoped); **F3-E2-T6-ST3** final scoped combat exit/hierarchy review (Complete, scoped).
 The execution plan pins acceptance and retains model inputs/actions under F2.
 
 The [combat diagnostic manifest](Combat-Diagnostic-Completion-Manifest.md) and
@@ -476,3 +479,10 @@ T6-ST2's [regular Commander receipt](../assessments/F3-E2-T6/commander-validatio
 records one normal game, ten actual attack roots, 80 reconciled evidence records,
 fixed-budget partials and explicit unexercised Commander block/damage branches.
 ST3 final scoped exit is selected next; this is no benchmark or training approval.
+
+
+T6-ST3 and the initial F3-E2 combat diagnostic epic are **Complete (scoped)**;
+the [final manifest](Combat-Diagnostic-Completion-Manifest.md) owns the exit and
+limitations. Selected next **F3-E3-T2** adds contextual priority ingress without
+recording activation, following the existing reactive contracts. F3 as a whole
+remains In progress: reactive and mulligan runtime are still outstanding.

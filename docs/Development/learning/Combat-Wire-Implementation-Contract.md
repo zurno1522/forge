@@ -8,8 +8,9 @@ This consolidates the [origin/actor](Combat-Origin-Actor-Contract.md),
 below define the selected diagnostic implementation contract. F3-E2-T3 now
 implements the strict V2 consumer and native declaration starts/returns. T4-ST1–ST3 implement engine continuation, native stages and primitive workers.
 T4 actual-artifact validation is complete; T5 ordering/damage callers and application
-and their T5-ST3 actual-artifact gate are complete; T6 final manifest is next;
-capability availability must follow the current execution plan.
+and their T5-ST3 actual-artifact gate are complete. T6
+[final manifest](Combat-Diagnostic-Completion-Manifest.md) completes the initial
+combat diagnostic epic; capability scope follows that manifest and the execution plan.
 
 ## First delivery and permission boundary
 

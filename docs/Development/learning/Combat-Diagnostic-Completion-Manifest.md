@@ -1,9 +1,11 @@
 # F3-E2-T6: initial combat diagnostic delivery manifest
 
-Status: **In progress**. Parent F3 → F3-E2. ST1 is a Complete (scoped) source/test/artifact audit;
-ST2 actual Commander validation is complete; ST3 scoped exit review remains. Source baseline
-`ee7b82072d7`; the [wire contract](Combat-Wire-Implementation-Contract.md) defines
-this delivery. This manifest does not grant model permission or prove AI strength.
+Status: **Complete (scoped), initial COMBAT_DIAGNOSTICS_V1 delivery**.
+Parent F3 → F3-E2. ST1 source/test/artifact audit, ST2 actual Commander diagnostics
+and ST3 scoped exit review are complete. Source audit baseline `ee7b82072d7`;
+Commander producer `20056acc1d5`. The [wire contract](Combat-Wire-Implementation-Contract.md)
+defines this delivery. This manifest does not grant model permission or prove AI
+strength. Reactive and mulligan recording remain separate F3 epics.
 
 ## Implemented boundary and branch evidence
 
@@ -84,7 +86,7 @@ No number of passing cases certifies general seeded replay, CPU cost or strength
 | Owner/status | Remaining work or limitation | Completion/resumption condition |
 | --- | --- | --- |
 | F3-E2-T6-ST2 — Complete (scoped) | [Actual regular Commander smoke](../assessments/F3-E2-T6/commander-validation.json): normal game, ten attack roots/80 evidence, fixed-question partials, no missing closes/failures. | Full/filtered agree; actual block/damage callbacks did not enter, so those Commander branches are not game-tested by this sample. |
-| F3-E2-T6-ST3 — Selected next | Final resource/lifetime/compatibility gap reconciliation and epic status. | Close current-scope defects, reconcile all manifest claims with evidence, preserve exclusions. |
+| F3-E2-T6-ST3 — Complete (scoped) | Final resource/lifetime/compatibility gap reconciliation and epic status. No current-scope defect remains unassigned. | Existing fixed allowances/primitive retention, 386-case runtime regression, 515 strict consumer cases and separate 58 health-boundary cases support the scoped exit; deliberate exclusions remain. |
 | F2-E1-T4 — Planned | Safe combat inputs/actions/eligibility. Current references/order are diagnostic. | Separate model contract; no retrospective training-ready relabeling. |
 | F4-E1 — Planned baseline/charter tasks | Policy quality and statistical/CPU comparisons. | Named benchmark design and affected baseline corrections; these traces are not a campaign. |
 | F3-E3-T2–T5 / F3-E4-T2–T5 — Planned | Reactive and mulligan runtime coverage. | Concrete selected implementation after combat exit; their designs do not activate them automatically. |
@@ -106,4 +108,27 @@ unsupported entries stay UNCLASSIFIED before source visibility under
 reconstructed. A separate 58-case health/sink/status selection passes; it overlaps
 prior selections and is not added to their unique totals. Snapshot prefixes do
 not certify strategic quality or complete late-game inputs. No current-scope
-defect was established by this smoke; ST3 still owns final scoped exit.
+defect was established by this smoke; ST3 completes the scoped exit; the exclusions above remain.
+
+
+## Scoped exit and next dependency
+
+T3–T6 satisfy the initial diagnostic acceptance: six distinct native question
+shapes, actual declaration/source/engine stages, faithful order/damage returns
+and consumption, bounded ownership/retirement, visible failures, separately
+reconciled evidence and native terminals, strict mixed-version export and
+source-pinned actual examples. Review repaired the identified cross-game event,
+interrupt-lifecycle, worker reservation/overlap and unpublished-defer retirement
+defects in their own owning increments. The independently identified native
+winning-attack mapping defect is owned/completed F4-E1-T7, with PR-008 logged.
+No current-scope bug remains unassigned. No extra coverage-only tests were added
+for this exit review; it reconciles the actual existing evidence.
+
+Completion is scoped to the first manifest, not every combat choice/control
+perspective, a legal-action mask, complete resource bound on the engine itself,
+or a learned policy. Unsupported source branches remain explicit omissions;
+partial results remain diagnostic, and known closes cannot prove actual dealt
+damage or strategic success. Future model work stays F2-E1-T4, benchmark/campaign
+claims F4, and policy authority F5. Selected next is contextual priority ingress
+F3-E3-T2, following its already completed reactive design, before paired reactive
+recording and source evidence. Pregame runtime follows its named dependencies.

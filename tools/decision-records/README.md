@@ -176,3 +176,5 @@ records 18 actual closes and 34 returned workers in one game; two fixed-budget
 partial questions remain explicit.
 See [the combat contract](../../docs/Development/learning/Combat-Wire-Implementation-Contract.md)
 and [execution plan](../../docs/Development/learning/Execution-Plan.md).
+The [completed initial manifest](../../docs/Development/learning/Combat-Diagnostic-Completion-Manifest.md)
+records actual coverage, fixed-budget partials and unsupported branches.
