@@ -628,8 +628,10 @@ public final class FlatMonteCarloPicker {
                     count[c]++;
                     if (value == WIN_VALUE && !cand.isHold()) {
                         // This line wins the game outright: nothing needs comparing, and waiting only wastes time.
-                        return new Result(cand.sa, false, true, Math.max(evaluated, c + 1), rollouts,
+                        final Result winning = new Result(cand.sa, false, true, Math.max(evaluated, c + 1), rollouts,
                                 System.nanoTime() - start, "wins", prunedCount, cand.target);
+                        winning.attackers = cand.attackers;
+                        return winning;
                     }
                 }
                 if (r == 0) {

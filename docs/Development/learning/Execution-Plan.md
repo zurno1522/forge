@@ -1261,3 +1261,34 @@ separate from this recording commit, with
 and PR-008; no superseding fix was found in the scoped current source/PR review.
 Then resume ST3 primitive worker receipts and ST4 actual artifacts. No current
 recording defect remains unassigned; no policy/readiness/benchmark claim.
+
+## F4-E1-T7 selected implementation
+
+In progress after completed combat stage ST2. Scoped upstream/source review is
+complete; current pinned master still omits the early winning attack mapping.
+Add real public chooseAttack regressions for empty/nonempty starting mappings
+and actual refinement applying the chosen original-card/defender map, all with
+recording disabled. First reproduce against the unchanged native picker, then
+copy the candidate mapping on that one early return just as the ordinary return
+already does. Reuse native target/winning-spell and attack suites for regression;
+keep win confirmation, rollout count, budgets, RNG and policy rules unchanged.
+Commit this native result fix separately; then resume worker ST3.
+
+## F4-E1-T7 correction completion and review
+
+The native early winning return retains candidate.attackers, matching ordinary
+result transport. Three new real regressions failed before and pass after: empty/
+nonempty picker input returns exact original-card/defender mapping without
+mutating combat, and actual native refinement applies its winning attack with
+recording disabled. **39 selected Java cases pass**, including existing native
+attack/target/winning-spell and combat-stage/continuation checks.
+[Validation](../assessments/F4-E1-T7/validation.json) and
+[scoped supersession review](../assessments/F4-E1-T7/supersession-review.json)
+pin sources, logs and limits. The policy algorithm, win confirmation, RNG,
+samples, budgets and legality/fallback computations are unchanged; native
+behavior is corrected because its selected mapping now reaches its caller.
+
+F4-E1-T7 is **Complete (scoped)**. PR-008 remains a potential submission, not
+a published PR. Corrected/unfixed baseline source identities must remain distinct.
+No current correction defect remains unassigned. Resume selected
+**F3-E2-T4-ST3** primitive worker evidence next, then ST4 actual artifacts/T5.

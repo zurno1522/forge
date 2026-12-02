@@ -185,7 +185,8 @@ before affected mulligan baselines; does not block truthful diagnostic design.
 
 #### F4-E1-T7: Preserve a winning Monte Carlo attack result
 
-**Ready; prioritized immediately after F3-E2-T4-ST2, before ST3/affected baselines.**
+**Complete (scoped), native result correction.** Delivered immediately after
+F3-E2-T4-ST2, before worker ST3/affected baselines.
 The new actual-search stage fixture exposed an existing native defect with
 recording disabled: a lethal attack produces reason `wins`, decidedByRollouts
 true and attackers null, so AiController's refinement applies no attackers.
@@ -208,6 +209,14 @@ and that an actual native refinement can apply it; include non-attack winning
 result preservation where applicable. Pin source/test/review evidence and
 original/corrected baseline identities. Do not fold this policy-result repair
 into a recording commit or broaden it to upstream's newer win-confirmation policy.
+
+F4-E1-T7 completion: all three real new regressions failed before/pass after;
+[39 selected Java cases](../assessments/F4-E1-T7/validation.json) pass, including
+existing winning-spell/target and native attack behavior. Early winning Result
+now copies its selected attacker map just as the ordinary return does. Native
+refinement applies it with tracing disabled. Preserve pre/post source identity
+in future baselines. No current defect remains unassigned; no external PR or
+benchmark campaign was created. Resume F3-E2-T4-ST3.
 
 ### F4-E2: Held-out corpus and seat design
 

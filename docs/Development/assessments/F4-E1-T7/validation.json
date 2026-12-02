@@ -1,0 +1,41 @@
+{
+  "task": "F4-E1-T7",
+  "sourceBase": "f0dd17041eac5f98e0d038416945cbb05d74c770",
+  "newRegressions": {
+    "before": {
+      "tests": 3,
+      "passes": 0,
+      "failures": 3
+    },
+    "after": {
+      "tests": 3,
+      "passes": 3,
+      "failures": 0
+    }
+  },
+  "selectedJavaCases": 39,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "files": {
+    "forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java": "41051cd2139a1fbbb92b1997e9a34c0f3f2e28cede08ec3ed91979d7d6d0b1b0",
+    "forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloWinningAttackTest.java": "04ac7aafca33dd2beb7a8aa809f89a800b515b3ed7aa63a2e3e5dbccc31e5709"
+  },
+  "logs": {
+    "/workspace/work/combat-ingress/winning-attack-fixed.log": "e3f26c830c72ed0a51f6480641936b9836e024bddf16c77b0f97d91f5d742fb9",
+    "/workspace/work/winning-attack-red/red.log": "1b57409c0df752af9adc524c27fe1336220bb6772149db8c5cb5b53e7b1be21f"
+  },
+  "supersession": "supersession-review.json",
+  "review": [
+    "Early winning return now retains the exact native candidate attacker mapping, matching the ordinary selected return.",
+    "Empty/nonempty proposed attacks return original card/player references; picker does not mutate original combat.",
+    "Actual native refinement applies the winning map, with recording disabled.",
+    "Existing winning-spell/target, attack, stage and continuation tests pass; no new RNG, rule query, rollout, wait or deadline change."
+  ],
+  "baselineChange": "The corrected native Monte Carlo pilot can now apply winning attack maps that the former early return dropped; keep source identities distinct in future baseline comparisons.",
+  "limits": [
+    "Local branch regression/native runtime only; upstream source/PR checks are scoped and upstream runtime was not executed.",
+    "No external issue/PR created; PR-008 remains a potential submission.",
+    "No trained policy, new model permission or benchmark claim."
+  ]
+}

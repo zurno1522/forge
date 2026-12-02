@@ -13,7 +13,7 @@ PR-001/002/006 historical review and upstream validation: **2026-11-14**, upstre
 | PR-005 | Preserve full IDs in multiplayer delta keys | Implemented with PR-004; classification and upstream review pending | Review the packed-key range limitation independently; determine whether it warrants a separate bug-fix PR |
 | PR-006 | Prevent startup stage writes from reviving a completed game | Reproduced locally; same unguarded source on fetched master; no superseding fix identified in scoped open-PR review | Separate engine lifecycle fix; adapt portable regression and rerun current upstream/CI before submission |
 | PR-007 | Respect unlimited hand size and avoid overflow in OptionalDraw number heuristic | Fixed locally; native regressions fail before/pass after; same defective branch on pinned master; no superseding fix identified in scoped PR review | Focused AI policy bug-fix candidate; rerun portable upstream tests/current PR check before submission |
-| PR-008 | Preserve selected attacker mapping on an immediate Monte Carlo winning return | Native bug reproduced with recording off; same omitted field in current upstream blob; scoped PR review found no superseding fix | Separate native result-transport fix; F4-E1-T7, before affected baselines; no PR published |
+| PR-008 | Preserve selected attacker mapping on an immediate Monte Carlo winning return | Fixed locally; 3 native regressions fail before/pass after, 39 selected Java cases pass; same omitted field on pinned upstream blob | Focused native result-transport fix; refresh upstream review/portable tests before submission; no PR published |
 
 ## PR-001: temporary grants and expiry in copied games
 
@@ -229,3 +229,9 @@ identified. This is a scoped source/metadata check; upstream runtime and every
 open branch were not tested. Recheck before any submission. No external PR or
 issue is created by this log. Local reproduction and exact source/PR receipt
 are retained in `/workspace/work/attack-search-wins-gap`.
+
+PR-008 local correction is complete: three native regressions fail before/pass
+after, with 39 selected Java cases passing. See
+[validation](assessments/F4-E1-T7/validation.json). Winning spells retain their
+existing choice/target and null attack map; winning attacks now retain the exact
+native mapping. No change to win-confirmation policy, RNG or sampling.
