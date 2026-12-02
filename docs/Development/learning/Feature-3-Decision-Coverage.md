@@ -195,7 +195,7 @@ Concrete implementation tasks from ST4; the execution plan selects each bounded 
 | **F3-E2-T2 — Add contextual engine seams without activation** (Complete, scoped) | Combat request/context variants and additive controller dispatch; depends on F1-E4-T5 shared observer seam, no AI dependency in engine. | Actual virtual dispatch, unchanged native result/mutation/exception, legacy observer once, context-only noop/failure isolation, async payloads and original event ordering. |
 | **F3-E2-T3 — Implement paired source-free V2 recording and consumption** (Complete, scoped) | Recorder/owner frame, strict reader, collector/accounting V2 and transactional diagnostic export; depends T2. | Actual lifecycle, exact shapes, evidence not terminals, request identity/retirement, shared admission/work, legacy bytes, mixed versions, old-reader refusal and rollback; both sides pass before activation. |
 | **F3-E2-T4 — Record declaration stages and explicit engine commitment** (Complete, scoped) | Native assignment/expiry/search, bounded primitive worker evidence, later cost/repair/retry/commit; depends T3. | Real native/helper/PhaseHandler units, zero-versus-expiry, cancelled/interrupted/late workers, unchanged deadlines/RNG/order, source/sink failure, bounded retirement and same-valued distinct requests. |
-| **F3-E2-T5 — Record order/insertion/allocation and application** | Actual Combat typed questions; own subject scope, not delegated banding/noncombat; depends T3. | Pre-sort input, constrained insertion, null sequence/map/empty/defender, first/normal/retry, invalid/partial diagnostics, callback/return identity and no helper pseudo-choice. |
+| **F3-E2-T5 — Record order/insertion/allocation and application** (In progress) | Actual Combat typed questions; own subject scope, not delegated banding/noncombat; depends T3. | Pre-sort input, constrained insertion, null sequence/map/empty/defender, first/normal/retry, invalid/partial diagnostics, callback/return identity and no helper pseudo-choice. |
 | **F3-E2-T6 — Validate the initial combat manifest and review epic gaps** | Clean-source actual examples, full/filtered/legacy compatibility and scoped completion; depends T4/T5. | Honest branch/accounting/unknowns, focused rare-path fixtures, censored runs, fixed allowances/retirement and original engine events including shuffles before GAME_STARTED. |
 
 The [implementation contract](Combat-Wire-Implementation-Contract.md#reviewable-implementation-tasks-and-acceptance)
@@ -451,5 +451,6 @@ contextual controller wrappers; **F3-E2-T5-ST2** actual Combat questions and
 application/close; **F3-E2-T5-ST3** actual artifacts and scoped exit review.
 The execution plan defines each deliverable and acceptance. ST1 is Complete
 (scoped), with [367 Java cases](../assessments/F3-E2-T5/capture-validation.json);
-ST2 is selected next and ST3 Planned, preserving completed T4 behavior and the existing six-family
+ST2 is Complete (scoped), with [386 Java cases](../assessments/F3-E2-T5/application-validation.json),
+and ST3 actual artifacts are selected next, preserving completed T4 behavior and the existing six-family
 V2 schema. Final combat manifest remains T6; model-facing contract stays F2.

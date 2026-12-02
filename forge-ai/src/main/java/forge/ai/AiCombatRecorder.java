@@ -19,6 +19,7 @@ final class AiCombatRecorder {
     private final String id = AiChoiceRecorder.nextChoiceId();
     private final long started = System.nanoTime();
     private final boolean attack;
+    private final boolean declaration;
     private final long chooserId;
     private final String choiceType;
     private final String origin;
@@ -26,6 +27,8 @@ final class AiCombatRecorder {
     private boolean startReturned;
     private boolean terminalReturned;
     private String nativeStatus;
+    private String nativeResultKind;
+    private String applicationOutcome;
     private int evidenceCount;
     private long omittedEvidence;
     private boolean engineClosed;
@@ -45,6 +48,7 @@ final class AiCombatRecorder {
         this.game = game;
         this.capture = capture;
         this.sourceAccounting = sourceAccounting;
+        declaration = request instanceof CombatDeclarationRequest;
         if (request instanceof CombatDeclarationRequest declaration) {
             attack = declaration.origin() == CombatDeclarationRequest.Origin.PHASE_ATTACK_DECLARATION;
             choiceType = attack ? "ATTACK_DECLARATION" : "BLOCK_DECLARATION";
@@ -162,7 +166,16 @@ final class AiCombatRecorder {
             engineClosed = true;
         } else {
             if ("ERROR".equals(nativeStatus)) { return null; }
-            if (fact instanceof forge.game.event.CombatObservationContext.Commit commit) {
+            if (fact instanceof forge.game.event.CombatObservationContext.Application application) {
+                if (event != null || application.outcome() == null || applicationOutcome != null) { return null; }
+                final String outcome = application.outcome().name();
+                final boolean compatible = choiceType.equals("DAMAGE_ALLOCATION")
+                        ? outcome.equals(nativeResultKind.equals("DEFER") ? "DAMAGE_DEFERRED" : "DAMAGE_MAP_APPLIED")
+                        : !declaration && outcome.equals("ORDER_APPLIED");
+                if (!compatible || !admitEvidence(ledger)) { return null; }
+                applicationOutcome = outcome;
+                tag = "ENGINE_APPLICATION"; body = Map.of("outcome", outcome);
+            } else if (fact instanceof forge.game.event.CombatObservationContext.Commit commit) {
                 final var request = (CombatDeclarationRequest) fact.request();
                 final boolean paired = attack
                         ? event instanceof forge.game.event.GameEventAttackersDeclared attackDeclared && attackDeclared.player() == request.subject().getView()
@@ -194,11 +207,22 @@ final class AiCombatRecorder {
         if (event != null || !(fact instanceof forge.game.event.CombatObservationContext.Close close)
                 || close.outcome() == null) { return false; }
         final var outcome = close.outcome();
-        return (outcome == forge.game.event.CombatObservationContext.CloseOutcome.COMMITTED
-                || outcome == forge.game.event.CombatObservationContext.CloseOutcome.RETRY
+        if ("ERROR".equals(nativeStatus)) { return outcome == forge.game.event.CombatObservationContext.CloseOutcome.ERROR; }
+        if (outcome == forge.game.event.CombatObservationContext.CloseOutcome.RETRY
                 || outcome == forge.game.event.CombatObservationContext.CloseOutcome.CANCELLED
-                || outcome == forge.game.event.CombatObservationContext.CloseOutcome.ERROR)
-                && (!"ERROR".equals(nativeStatus) || outcome == forge.game.event.CombatObservationContext.CloseOutcome.ERROR);
+                || outcome == forge.game.event.CombatObservationContext.CloseOutcome.ERROR) { return true; }
+        if (declaration) { return outcome == forge.game.event.CombatObservationContext.CloseOutcome.COMMITTED; }
+        if (choiceType.equals("DAMAGE_ALLOCATION")) {
+            // A lost start/terminal must still release the borrowed request on an actual compatible close.
+            if (nativeResultKind == null) {
+                return outcome == forge.game.event.CombatObservationContext.CloseOutcome.DEFERRED
+                        || outcome == forge.game.event.CombatObservationContext.CloseOutcome.APPLIED;
+            }
+            return outcome == ("DEFER".equals(nativeResultKind)
+                    ? forge.game.event.CombatObservationContext.CloseOutcome.DEFERRED
+                    : forge.game.event.CombatObservationContext.CloseOutcome.APPLIED);
+        }
+        return outcome == forge.game.event.CombatObservationContext.CloseOutcome.APPLIED;
     }
 
     private boolean admitEvidence(final AiObservationAccounting ledger) {
@@ -309,6 +333,9 @@ final class AiCombatRecorder {
     private void finish(final String status, final Object nativeResult, final AiObservationAccounting.Scope accounting) {
         try {
             if (!startReturned || !open()) { return; }
+            nativeResultKind = status.equals("ERROR") ? null : declaration ? "ASSIGNMENT"
+                    : choiceType.equals("DAMAGE_ALLOCATION") ? nativeResult == null ? "DEFER" : "MAP"
+                    : nativeResult == null ? "NULL" : "SEQUENCE";
             final Map<String, Object> record = record(status);
             final Map<String, Object> result = status.equals("ERROR") ? null : capture.resultProjection(nativeResult);
             record.put("result", result); record.put("elapsedNanos", Math.max(0L, System.nanoTime() - started));

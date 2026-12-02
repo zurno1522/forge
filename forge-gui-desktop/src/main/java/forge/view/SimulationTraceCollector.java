@@ -130,10 +130,13 @@ final class SimulationTraceCollector {
 
     /** Capture borrowed graphs outside our publication monitor, without recursive Game.fireEvent. */
     private PreparedCombatEvidence prepareCombatEvidence(final EngineObservationContext context, final forge.game.event.Event event) {
-        if (closed || failure != null || !(context instanceof CombatObservationContext combat)
-                || !(combat.request() instanceof forge.game.combat.CombatDeclarationRequest request)) { return null; }
+        if (closed || failure != null || !(context instanceof CombatObservationContext combat)) { return null; }
         try {
-            final Player chooser = request.chooser();
+            final Player chooser;
+            if (combat.request() instanceof forge.game.combat.CombatDeclarationRequest request) { chooser = request.chooser(); }
+            else if (combat.request() instanceof forge.game.combat.CombatOrderingRequest request) { chooser = request.chooser(); }
+            else if (combat.request() instanceof forge.game.combat.CombatDamageRequest request) { chooser = request.chooser(); }
+            else { return null; }
             if (chooser == null) { return null; }
             final PlayerControllerAi source = accountingPlayers.get(chooser.getId());
             if (source == null) { return null; }

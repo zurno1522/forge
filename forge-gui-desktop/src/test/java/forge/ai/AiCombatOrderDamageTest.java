@@ -294,4 +294,44 @@ public class AiCombatOrderDamageTest extends AITest {
         Assert.assertEquals(value(blocker.entry()).get("turnPlayerId"),s.chooser.getId()); blocker.retire(); close(s);
     }
 
+
+    @DataProvider public Object[][] applications() {return new Object[][] {{"NULL"},{"SEQUENCE"},{"DEFER"},{"MAP"}};}
+    @Test(dataProvider="applications",groups={"UnitTest","fast"})
+    public void engineApplicationRequiresExactRequestCompatibleNativeKindAndThenRetires(String kind)throws Exception {
+        final boolean ordering=kind.equals("NULL")||kind.equals("SEQUENCE");final Setup s=setup(!ordering);
+        final CombatRequest request=ordering?order(s,new CardCollection(s.a),CombatOrderingRequest.Origin.PHASE_BLOCKER_ORDER):damage(s,new CardCollection(s.a),null);
+        final Object returned=kind.equals("NULL")||kind.equals("DEFER")?null:kind.equals("MAP")?Map.of(s.a,2):new CardCollection(s.a);
+        final var outcome=ordering?forge.game.event.CombatObservationContext.ApplicationOutcome.ORDER_APPLIED:kind.equals("DEFER")
+                ?forge.game.event.CombatObservationContext.ApplicationOutcome.DAMAGE_DEFERRED:forge.game.event.CombatObservationContext.ApplicationOutcome.DAMAGE_MAP_APPLIED;
+        AiCombatRecorder.observeQuestion(s.ai,request,ordering?"BLOCKER_ORDER":"DAMAGE_ALLOCATION",true,() -> {
+            Assert.assertNull(s.ai.captureCombatEvidence(new forge.game.event.CombatObservationContext.Application(request,outcome),null));return returned;
+        });
+        final long remaining=s.ai.inputContextState().remainingWork();
+        final CombatRequest equal=ordering?order(s,((CombatOrderingRequest)request).receivedOrder(),CombatOrderingRequest.Origin.PHASE_BLOCKER_ORDER)
+                :damage(s,((CombatDamageRequest)request).opposition(),null);
+        Assert.assertEquals(equal,request);Assert.assertNotSame(equal,request);
+        Assert.assertNull(s.ai.captureCombatEvidence(new forge.game.event.CombatObservationContext.Application(equal,outcome),null));
+        final var wrong=ordering?forge.game.event.CombatObservationContext.ApplicationOutcome.DAMAGE_MAP_APPLIED
+                :kind.equals("DEFER")?forge.game.event.CombatObservationContext.ApplicationOutcome.DAMAGE_MAP_APPLIED:forge.game.event.CombatObservationContext.ApplicationOutcome.DAMAGE_DEFERRED;
+        Assert.assertNull(s.ai.captureCombatEvidence(new forge.game.event.CombatObservationContext.Application(request,wrong),null));
+        final var evidence=s.ai.captureCombatEvidence(new forge.game.event.CombatObservationContext.Application(request,outcome),null);
+        Assert.assertNotNull(evidence);Assert.assertEquals(evidence.data().get("ordinal"),1);Assert.assertEquals(evidence.data().get("tag"),"ENGINE_APPLICATION");
+        s.ai.combatEvidencePublicationReturned();
+        Assert.assertNull(s.ai.captureCombatEvidence(new forge.game.event.CombatObservationContext.Application(request,outcome),null));
+        final var end=s.ai.captureCombatEvidence(new forge.game.event.CombatObservationContext.Close(request,kind.equals("DEFER")
+                ?forge.game.event.CombatObservationContext.CloseOutcome.DEFERRED:forge.game.event.CombatObservationContext.CloseOutcome.APPLIED),null);
+        Assert.assertNotNull(end);s.ai.combatEvidencePublicationReturned();
+        Assert.assertNull(field(s.ai,"pendingCombat"));Assert.assertEquals(s.ai.inputContextState().remainingWork(),remaining);
+        Assert.assertEquals(s.events.size(),2,"Engine evidence is not recursively emitted on EventBus");close(s);
+    }
+
+    @Test(groups={"UnitTest","fast"})
+    public void lostStartStillRetiresAnActuallyDeferredDamageRequest()throws Exception {
+        final Setup s=setup(true);final var request=damage(s,new CardCollection(s.a),null);
+        final var recorder=s.ai.prepareCombatQuestion(request);final var capture=(AiCombatCapture)field(recorder,"capture");
+        capture.finishNative();
+        Assert.assertNull(s.ai.captureCombatEvidence(new forge.game.event.CombatObservationContext.Close(request,forge.game.event.CombatObservationContext.CloseOutcome.DEFERRED),null));
+        Assert.assertNull(field(s.ai,"pendingCombat"));Assert.assertNull(field(capture,"request"));Assert.assertNull(field(recorder,"game"));close(s);
+    }
+
 }

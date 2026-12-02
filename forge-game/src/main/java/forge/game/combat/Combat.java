@@ -28,6 +28,7 @@ import com.google.common.collect.Table;
 import forge.game.*;
 import forge.game.ability.AbilityKey;
 import forge.game.event.GameEventAddLog;
+import forge.game.event.CombatObservationContext;
 import forge.game.ability.ApiType;
 import forge.game.card.*;
 import forge.game.keyword.Keyword;
@@ -559,6 +560,14 @@ public class Combat {
     }
 
     /** If there are multiple blockers, the Attacker declares the Assignment Order */
+    /** Failure observation preserves the native throwable and consumes no further engine work. */
+    private void closeCombatQuestionOnFailure(final CombatRequest request, final Throwable failure) {
+        try { playerWhoAttacks.getGame().observeEngine(new CombatObservationContext.Close(request, CombatObservationContext.CloseOutcome.ERROR)); }
+        catch (RuntimeException | Error observationFailure) {
+            if (observationFailure != failure) { failure.addSuppressed(observationFailure); }
+        }
+    }
+
     public void orderBlockersForDamageAssignment() { // this method performs controller's role
         List<Pair<Card, CardCollection>> blockersNeedManualOrdering = new ArrayList<>();
         for (AttackingBand band : attackedByBands.get().values()) {
@@ -593,8 +602,20 @@ public class Combat {
         }
 
         // Damage Ordering needs to take cards like Melee into account, is that happening?
-        CardCollection orderedBlockers = playerWhoAttacks.getController().orderBlockers(attacker, blockers); // we know there's a list
-        blockersOrderedForDamageAssignment.get().put(attacker, orderedBlockers);
+        final CombatOrderingRequest request = new CombatOrderingRequest(CombatOrderingRequest.Origin.PHASE_BLOCKER_ORDER,
+                playerWhoAttacks, attacker, this, blockers, null);
+        final CardCollection orderedBlockers;
+        boolean observationClosed = false;
+        try {
+            orderedBlockers = playerWhoAttacks.getController().orderBlockersWithContext(attacker, blockers, request);
+            blockersOrderedForDamageAssignment.get().put(attacker, orderedBlockers);
+            playerWhoAttacks.getGame().observeEngine(new CombatObservationContext.Application(request, CombatObservationContext.ApplicationOutcome.ORDER_APPLIED));
+            observationClosed = true;
+            playerWhoAttacks.getGame().observeEngine(new CombatObservationContext.Close(request, CombatObservationContext.CloseOutcome.APPLIED));
+        } catch (RuntimeException | Error failure) {
+            if (!observationClosed) { closeCombatQuestionOnFailure(request, failure); }
+            throw failure;
+        }
 
         // Display the chosen order of blockers in the log
         // TODO: this is best done via a combat panel update
@@ -625,8 +646,19 @@ public class Combat {
         if (oldBlockers == null || oldBlockers.isEmpty()) {
             blockersOrderedForDamageAssignment.get().put(attacker, new CardCollection(blocker));
         } else if (this.legacyOrderCombatants) {
-            CardCollection orderedBlockers = playerWhoAttacks.getController().orderBlocker(attacker, blocker, oldBlockers);
-            blockersOrderedForDamageAssignment.get().put(attacker, orderedBlockers);
+            final CombatOrderingRequest request = new CombatOrderingRequest(CombatOrderingRequest.Origin.PHASE_BLOCKER_INSERTION,
+                    playerWhoAttacks, attacker, this, oldBlockers, blocker);
+            boolean observationClosed = false;
+            try {
+                CardCollection orderedBlockers = playerWhoAttacks.getController().orderBlockerWithContext(attacker, blocker, oldBlockers, request);
+                blockersOrderedForDamageAssignment.get().put(attacker, orderedBlockers);
+                playerWhoAttacks.getGame().observeEngine(new CombatObservationContext.Application(request, CombatObservationContext.ApplicationOutcome.ORDER_APPLIED));
+                observationClosed = true;
+                playerWhoAttacks.getGame().observeEngine(new CombatObservationContext.Close(request, CombatObservationContext.CloseOutcome.APPLIED));
+            } catch (RuntimeException | Error failure) {
+                if (!observationClosed) { closeCombatQuestionOnFailure(request, failure); }
+                throw failure;
+            }
         } else {
             oldBlockers.add(blocker);
             blockersOrderedForDamageAssignment.get().put(attacker, oldBlockers);
@@ -645,10 +677,24 @@ public class Combat {
         // They need a reverse map here: Blocker => List<Attacker>
 
         Player blockerCtrl = blocker.getController();
-        CardCollection orderedAttacker = attackers.size() <= 1 || !this.legacyOrderCombatants ? attackers : blockerCtrl.getController().orderAttackers(blocker, attackers);
-
-        // Damage Ordering needs to take cards like Melee into account, is that happening?
-        attackersOrderedForDamageAssignment.get().put(blocker, orderedAttacker);
+        if (attackers.size() <= 1 || !this.legacyOrderCombatants) {
+            attackersOrderedForDamageAssignment.get().put(blocker, attackers);
+        } else {
+            final CombatOrderingRequest request = new CombatOrderingRequest(CombatOrderingRequest.Origin.PHASE_ATTACKER_ORDER,
+                    blockerCtrl, blocker, this, attackers, null);
+            boolean observationClosed = false;
+            try {
+                CardCollection orderedAttacker = blockerCtrl.getController().orderAttackersWithContext(blocker, attackers, request);
+                // Damage Ordering needs to take cards like Melee into account, is that happening?
+                attackersOrderedForDamageAssignment.get().put(blocker, orderedAttacker);
+                playerWhoAttacks.getGame().observeEngine(new CombatObservationContext.Application(request, CombatObservationContext.ApplicationOutcome.ORDER_APPLIED));
+                observationClosed = true;
+                playerWhoAttacks.getGame().observeEngine(new CombatObservationContext.Close(request, CombatObservationContext.CloseOutcome.APPLIED));
+            } catch (RuntimeException | Error failure) {
+                if (!observationClosed) { closeCombatQuestionOnFailure(request, failure); }
+                throw failure;
+            }
+        }
     }
 
     // removes references to this attacker from all indices and orders
@@ -839,15 +885,29 @@ public class Combat {
                     assigningPlayer = attackingPlayer;
 
                 assignedDamage = true;
-                Map<Card, Integer> map = assigningPlayer.getController().assignCombatDamage(blocker, attackers, null, damage, defender, divideCombatDamageAsChoose || assigningPlayer != blocker.getController() || !this.legacyOrderCombatants);
-                for (Entry<Card, Integer> dt : map.entrySet()) {
-                    // Butcher Orgg
-                    if (dt.getKey() == null && dt.getValue() > 0) {
-                        damageMap.get().put(blocker, defender, dt.getValue());
-                    } else {
-                        dt.getKey().addAssignedDamage(dt.getValue(), blocker);
-                        damageMap.get().put(blocker, dt.getKey(), dt.getValue());
+                final CombatDamageRequest request = new CombatDamageRequest(CombatDamageRequest.Origin.PHASE_BLOCKER_DAMAGE,
+                        assigningPlayer, blocker, this, attackers, null, damage, defender,
+                        divideCombatDamageAsChoose || assigningPlayer != blocker.getController() || !this.legacyOrderCombatants,
+                        firstStrikeDamage ? CombatDamageRequest.Step.FIRST_STRIKE : CombatDamageRequest.Step.NORMAL);
+                boolean observationClosed = false;
+                try {
+                    Map<Card, Integer> map = assigningPlayer.getController().assignCombatDamageWithContext(blocker, attackers, null,
+                            damage, defender, request.overrideOrder(), request);
+                    for (Entry<Card, Integer> dt : map.entrySet()) {
+                        // Butcher Orgg
+                        if (dt.getKey() == null && dt.getValue() > 0) {
+                            damageMap.get().put(blocker, defender, dt.getValue());
+                        } else {
+                            dt.getKey().addAssignedDamage(dt.getValue(), blocker);
+                            damageMap.get().put(blocker, dt.getKey(), dt.getValue());
+                        }
                     }
+                    playerWhoAttacks.getGame().observeEngine(new CombatObservationContext.Application(request, CombatObservationContext.ApplicationOutcome.DAMAGE_MAP_APPLIED));
+                    observationClosed = true;
+                    playerWhoAttacks.getGame().observeEngine(new CombatObservationContext.Close(request, CombatObservationContext.CloseOutcome.APPLIED));
+                } catch (RuntimeException | Error failure) {
+                    if (!observationClosed) { closeCombatQuestionOnFailure(request, failure); }
+                    throw failure;
                 }
             }
         }
@@ -970,29 +1030,45 @@ public class Combat {
                     damageMap.get().put(attacker, defender, damageDealt);
                 } // No damage happens if blocked but no blockers left
             } else {
-                Map<Card, Integer> map = assigningPlayer.getController().assignCombatDamage(attacker, orderedBlockers, attackers,
-                        damageDealt, defender, divideCombatDamageAsChoose || attacker.getController() != assigningPlayer || !this.legacyOrderCombatants);
+                final CombatDamageRequest request = new CombatDamageRequest(CombatDamageRequest.Origin.PHASE_ATTACKER_DAMAGE,
+                        assigningPlayer, attacker, this, orderedBlockers, attackers, damageDealt, defender,
+                        divideCombatDamageAsChoose || attacker.getController() != assigningPlayer || !this.legacyOrderCombatants,
+                        firstStrikeDamage ? CombatDamageRequest.Step.FIRST_STRIKE : CombatDamageRequest.Step.NORMAL);
+                boolean observationClosed = false;
+                try {
+                    Map<Card, Integer> map = assigningPlayer.getController().assignCombatDamageWithContext(attacker, orderedBlockers, attackers,
+                            damageDealt, defender, request.overrideOrder(), request);
 
-                attackers.remove(attacker);
-                // player wants to assign another first
-                if (map == null) {
-                    // add to end
-                    attackers.add(attacker);
-                    continue;
-                }
-
-                for (Entry<Card, Integer> dt : map.entrySet()) {
-                    if (dt.getKey() == null) {
-                        if (dt.getValue() > 0) {
-                            if (defender instanceof Card) {
-                                ((Card) defender).addAssignedDamage(dt.getValue(), attacker);
-                            }
-                            damageMap.get().put(attacker, defender, dt.getValue());
-                        }
-                    } else {
-                        dt.getKey().addAssignedDamage(dt.getValue(), attacker);
-                        damageMap.get().put(attacker, dt.getKey(), dt.getValue());
+                    attackers.remove(attacker);
+                    // player wants to assign another first
+                    if (map == null) {
+                        // add to end
+                        attackers.add(attacker);
+                        playerWhoAttacks.getGame().observeEngine(new CombatObservationContext.Application(request, CombatObservationContext.ApplicationOutcome.DAMAGE_DEFERRED));
+                        observationClosed = true;
+                        playerWhoAttacks.getGame().observeEngine(new CombatObservationContext.Close(request, CombatObservationContext.CloseOutcome.DEFERRED));
+                        continue;
                     }
+
+                    for (Entry<Card, Integer> dt : map.entrySet()) {
+                        if (dt.getKey() == null) {
+                            if (dt.getValue() > 0) {
+                                if (defender instanceof Card) {
+                                    ((Card) defender).addAssignedDamage(dt.getValue(), attacker);
+                                }
+                                damageMap.get().put(attacker, defender, dt.getValue());
+                            }
+                        } else {
+                            dt.getKey().addAssignedDamage(dt.getValue(), attacker);
+                            damageMap.get().put(attacker, dt.getKey(), dt.getValue());
+                        }
+                    }
+                    playerWhoAttacks.getGame().observeEngine(new CombatObservationContext.Application(request, CombatObservationContext.ApplicationOutcome.DAMAGE_MAP_APPLIED));
+                    observationClosed = true;
+                    playerWhoAttacks.getGame().observeEngine(new CombatObservationContext.Close(request, CombatObservationContext.CloseOutcome.APPLIED));
+                } catch (RuntimeException | Error failure) {
+                    if (!observationClosed) { closeCombatQuestionOnFailure(request, failure); }
+                    throw failure;
                 }
             } // if !hasFirstStrike ...
         } // for

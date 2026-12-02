@@ -7,7 +7,8 @@ This consolidates the [origin/actor](Combat-Origin-Actor-Contract.md),
 [ordering/damage](Combat-Ordering-Damage-Contract.md) decisions. Names and limits
 below define the selected diagnostic implementation contract. F3-E2-T3 now
 implements the strict V2 consumer and native declaration starts/returns. T4-ST1–ST3 implement engine continuation, native stages and primitive workers.
-T4 actual-artifact validation is complete; T5 ordering/damage callers remain next;
+T4 actual-artifact validation is complete; T5 ordering/damage callers and application
+are implemented, with the T5-ST3 actual-artifact gate next;
 capability availability must follow the current execution plan.
 
 ## First delivery and permission boundary

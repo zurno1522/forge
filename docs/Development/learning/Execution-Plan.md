@@ -1400,12 +1400,12 @@ and their actual consumption, not a combat policy/input/action contract.
   null/empty/null-key/negative/unencodable amounts, prefixes and charged iterator
   boundaries, sampling/off/copy/delegated/replacement bypass, exception identity
   and retirement. No actual Combat caller migration in this increment.
-- **F3-E2-T5-ST2 — Selected next:** migrate actual Combat order/insertion/damage
+- **F3-E2-T5-ST2 — Complete (scoped):** migrate actual Combat order/insertion/damage
   questions, preserving bypasses and internal helper calls; capture exact
   request Application/Close through the collector. Validate legacy/direct paths,
   actual stored order/map and defer/requeue, first/normal step, source failures,
   request identity, and original engine behavior. No new retry grouping inferred.
-- **F3-E2-T5-ST3 — Planned:** clean-source actual full/filtered artifacts plus
+- **F3-E2-T5-ST3 — Selected next:** clean-source actual full/filtered artifacts plus
   focused rare-path fixtures, strict consumer/old-reader checks, gap/exit review.
   Final broader branch manifest remains T6.
 
@@ -1448,3 +1448,39 @@ clarified late-combat ordering scope. Existing declaration/stage/worker/engine
 regressions pass. No current ST1 defect remains unassigned. Actual Combat caller
 migration/application/close is **ST2**, selected next; actual artifacts remain
 ST3, broader combat manifest T6, and model-facing permission remains F2-E1-T4.
+
+
+## F3-E2-T5-ST2 engine application completion and review
+
+Actual Combat full orders, insertion and attacker/blocker damage questions now
+supply exact typed requests. Local request/close flags cover native consumption;
+no new persistent engine registry exists. Existing direct/small/nonlegacy paths
+and plain allocation helper/effect calls stay as before. Application follows
+actual order storage, complete map consumption or attacker removal/requeue;
+first/normal and attacker/blocker roles are explicit. Native failure closes ERROR
+without replacing the throwable; consuming a close before publication prevents
+an observer Error from fabricating a second close. The collector accepts the
+finite request family and writes detached evidence without recursive EventBus.
+
+[Receipt](../assessments/F3-E2-T5/application-validation.json): **386 Java cases
+pass** (11 engine, 375 desktop). Actual engine fixtures cover bypasses, insertion,
+multiple-attacker ownership, first/normal map application, defer/requeue, invalid
+null ordering/map consumption, native error identity and close failures. The
+native-AI collector fixture has nine roots across all three order kinds and
+damage, each with application/close; full/filtered choices agree and all 18
+engine evidence receipts reconcile. Source units reject equal-but-distinct
+requests, incompatible/duplicate or pre-return application and preserve return
+identity without new graph reads.
+
+Review reproduced and repaired the unknown-result cleanup gap: a prepared native
+frame with no published start could remain on a DEFERRED close. The red unit
+passed 40/41 before the repair; the final run passes it and releases all borrowed
+references without publishing an orphan. Synthetic null-order/blocker-null-map
+fixtures preserve native failures; they are not an established native AI defect
+or a new upstream PR candidate. No current ST2 defect remains unassigned.
+
+Selected next **ST3** actual clean-source exports/compatibility. Final combat
+manifest, censored cutoffs and explicitly unsupported nested/delegated/copy/effect
+branches remain T6; existing reentrancy refuses a second frame and never replaces
+an active native owner. That is an explicit diagnostic limitation to report,
+not authority for another registry or implicit child joins. Model scope remains F2.

@@ -1,0 +1,48 @@
+{
+  "task": "F3-E2-T5-ST2",
+  "sourceBase": "49cd1c2b100",
+  "validation": {
+    "totalCases": 386,
+    "engineCases": 11,
+    "desktopCases": 375,
+    "orderDamageUnitCases": 41,
+    "nativeContinuationCases": 13,
+    "collectorIntegrationCases": 1,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "files": {
+    "forge-game/src/main/java/forge/game/combat/Combat.java": "202eb0f58d7868744554b15a8286c08e344f236968bd7e3a53655d1122160ec7",
+    "forge-ai/src/main/java/forge/ai/AiCombatRecorder.java": "7d9aee6037af08a0eed99fe2294a526f3dba90cf71ad707c9ccc66226d4a3fa8",
+    "forge-gui-desktop/src/main/java/forge/view/SimulationTraceCollector.java": "35df54dd547af77f86df34b77ae147a67efc233f04ea9fcf9cc74060efa212f8",
+    "forge-gui-desktop/src/test/java/forge/ai/AiCombatOrderDamageTest.java": "f477e2fe34b5243c26f4ceca3f0390b12536b6cf605ae27a2deb3207e3af4528",
+    "forge-gui-desktop/src/test/java/forge/ai/CombatOrderDamageContinuationTest.java": "49d22c4641e549818d8d0e05795a6ddfe9ebea1c42fb37c3737c6b5f0e81aaae",
+    "forge-gui-desktop/src/test/java/forge/view/SimulationCombatApplicationTest.java": "f8240fcb2e21c5ed646890198a5b872db6add7b86bb98898c510bc2974f8d16b"
+  },
+  "logs": {
+    "/workspace/work/combat-ingress/order-engine-final.log": "e53c9e06700aa0fe1c9e0bba8cb743d5c5591e8e237b7cc73d2354145bf39149",
+    "/workspace/work/combat-order-engine-unit/validation.log": "9f5593caa924b1037966fe6d5a0a0bcd9a6e8811785d767708008d1e5c8996a2",
+    "/workspace/work/combat-order-unit/lost-start-red.log": "c5d2925745ed7e1aa71268c8ba5715b084bb83b485359b4de873dfa35ea9de97"
+  },
+  "redRegression": {
+    "log": "/workspace/work/combat-order-unit/lost-start-red.log",
+    "tests": 41,
+    "passes": 40,
+    "failures": 1,
+    "case": "lostStartStillRetiresAnActuallyDeferredDamageRequest"
+  },
+  "acceptance": [
+    "Actual Combat full blocker/attacker ordering, constrained insertion, and both-side first/normal damage calls use exact typed requests, preserving direct/small/nonlegacy bypasses.",
+    "Existing result storage, assigned damage/map iteration, attacker removal/requeue, and original rules events remain ordered as before. No internal helper or noncombat DamageDealEffect migration.",
+    "Application follows actual successful storage/consumption/requeue; null ordering is genuinely stored before original logging failure. Null blocker map retains original native consumption failure, without applied witness.",
+    "Failure close preserves native RuntimeException/Error identity and suppresses secondary observation failure; consumed close cannot produce a second ERROR close.",
+    "Source requires exact request identity and compatible native result kind; wrong/duplicate application and pre-return evidence do not publish or spend work. Missing start still releases request on actual compatible close.",
+    "Actual native collector fixture emits 9 complete roots, each with application and close, covering all three ordering types and allocation in both damage steps. Full/filtered choice records agree, 18 evidence receipts reconcile, engine evidence never posted recursively to EventBus."
+  ],
+  "review": [
+    "Fixed unpublished damage request retained on DEFERRED close; reproduced against previous compiled source before repair.",
+    "Diagnostic NULL ordering and blocker-null-map fixtures exercise invalid native returns; no claim that normal native AI produces them.",
+    "Remaining actual artifact gate ST3 and final branch/reentrancy/unsupported manifest T6; no new model projection/readiness or broader authority."
+  ]
+}

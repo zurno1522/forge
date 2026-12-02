@@ -161,8 +161,11 @@ declaration starts/returns and explicit engine cost/repair/retry/commit/close.
 Native stage/expiry/search and bounded primitive worker evidence are implemented.
 Cancellation overlaps observed worker states; interrupted waits have unknown
 cancellation, and complete receipt coverage does not imply policy success. A missing close is censored. The reader
-already validates all six planned combat family shapes; this does not claim
-the producer observes ordering/damage callbacks yet. Combat rows have no
+validates all six combat family shapes. The producer now observes actual Combat
+full orders/insertion and both-side damage callbacks plus applied/deferred/close
+evidence; direct/nonlegacy/helper/effect and delegated-control bypasses stay
+explicit. [Application validation](../../docs/Development/assessments/F3-E2-T5/application-validation.json)
+records actual engine and full/filtered collector fixtures. Combat rows have no
 `inputContext`/learned projection, and general `trainingReady` remains false.
 V1-only historical exports preserve their exact existing shapes and bytes.
 The [actual declaration receipt](../../docs/Development/assessments/F3-E2-T4/actual-artifact-validation.json)
