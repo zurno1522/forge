@@ -462,3 +462,12 @@ F3-E2-T5 is **Complete (scoped)**, including its
 evidence cover all six types. Full/filtered data agree, original same-case native
 engine events remain unchanged, and 515 Python cases pass. Final combat manifest/
 Commander/unsupported/cutoff review is selected **F3-E2-T6**, not a readiness flip.
+
+F3-E2-T6 selected subtasks: **F3-E2-T6-ST1** source/test/artifact and gap manifest
+(Complete, scoped); **F3-E2-T6-ST2** bounded actual regular Commander diagnostics
+(Selected next); **F3-E2-T6-ST3** final scoped combat exit/hierarchy review (Planned).
+The execution plan pins acceptance and retains model inputs/actions under F2.
+
+The [combat diagnostic manifest](Combat-Diagnostic-Completion-Manifest.md) and
+[review receipt](../assessments/F3-E2-T6/manifest-review.json) complete T6-ST1's
+source/test/artifact audit; Commander validation and final exit remain ST2/ST3.

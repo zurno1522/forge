@@ -1,0 +1,49 @@
+{
+  "task": "F3-E2-T6-ST1",
+  "sourceBase": "ee7b82072d7",
+  "kind": "Source/test/artifact review; no new runtime test or performance claim.",
+  "files": {
+    "forge-ai/src/main/java/forge/ai/AiCombatCapture.java": "7286198ed7000fbf873afba21b715bd313b3c5656a3a399e3ee19c27b331903e",
+    "forge-ai/src/main/java/forge/ai/AiCombatRecorder.java": "7d9aee6037af08a0eed99fe2294a526f3dba90cf71ad707c9ccc66226d4a3fa8",
+    "forge-ai/src/main/java/forge/ai/AiCombatWorkers.java": "267fd40de62bf5f03a2af3b67c55b218f7b4e89ef5873cabb017f28295cb8621",
+    "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java": "1912b013a8b46d8769d53ae99afaa19977a19121b39d69c939133f0310e5231b",
+    "forge-ai/src/main/java/forge/ai/AiAttackController.java": "4274ba9c6d80d643f650b701f714d3665f853bb4a7e471c45053b98502c213df",
+    "forge-ai/src/main/java/forge/ai/AiController.java": "3c9a31350c313a89e13323326da28d757e81a93a825e84068efa6ca93e05da6f",
+    "forge-game/src/main/java/forge/game/combat/Combat.java": "202eb0f58d7868744554b15a8286c08e344f236968bd7e3a53655d1122160ec7",
+    "forge-game/src/main/java/forge/game/phase/PhaseHandler.java": "7e1f23563ec86c0bdc3a5ab9e1a057cc1970068be8c1c955fea46cf158a2533f",
+    "forge-gui-desktop/src/main/java/forge/view/SimulationTraceCollector.java": "35df54dd547af77f86df34b77ae147a67efc233f04ea9fcf9cc74060efa212f8",
+    "forge-gui-desktop/src/test/java/forge/ai/AiCombatCaptureTest.java": "85bda2f19ba8605af41f6d1edcb6b0a38b634ba026d817feb501556d216822ef",
+    "forge-gui-desktop/src/test/java/forge/ai/AiCombatRecorderTest.java": "68f79c79597c5ce448a61a292fad06560e9a05dd07d72d5a607e920cf5d4656d",
+    "forge-gui-desktop/src/test/java/forge/ai/AiCombatEngineEvidenceTest.java": "e19344987f9620dae1c3c1327aec1b304f28c57acf6af64fc530813235efbb21",
+    "forge-gui-desktop/src/test/java/forge/ai/AiCombatStageTest.java": "2f86d8a3637e5de97a9eed1268c956c95f2d0e749d820130a6008d2cf4800b51",
+    "forge-gui-desktop/src/test/java/forge/ai/AiCombatWorkersTest.java": "e5e85b5a4218aeaa2cf48ce963e026fda11dc5abfd3ecd412901d19e39c9a20a",
+    "forge-gui-desktop/src/test/java/forge/ai/AiCombatOrderDamageTest.java": "f477e2fe34b5243c26f4ceca3f0390b12536b6cf605ae27a2deb3207e3af4528",
+    "forge-gui-desktop/src/test/java/forge/ai/CombatEngineContinuationTest.java": "d2b7c36412fd7154ee530654913e0f09b571d0c6e09cf9d91949b7eb72e0851f",
+    "forge-gui-desktop/src/test/java/forge/ai/CombatOrderDamageContinuationTest.java": "49d22c4641e549818d8d0e05795a6ddfe9ebea1c42fb37c3737c6b5f0e81aaae",
+    "forge-gui-desktop/src/test/java/forge/ai/CombatContextIngressTest.java": "bafb3b7f09f7caef01992324ebac342237261f8f1fb6f261bb06bae66524d34a",
+    "forge-gui-desktop/src/test/java/forge/view/SimulationCombatApplicationTest.java": "f8240fcb2e21c5ed646890198a5b872db6add7b86bb98898c510bc2974f8d16b",
+    "forge-gui-desktop/src/test/java/forge/view/SimulationCombatEngineEvidenceTest.java": "fc06a874d3dd66be2973b7075a818426b69e0fb648bae52eba0ca606c5acd036"
+  },
+  "evidence": [
+    "F3-E2-T4/engine-evidence-validation.json",
+    "F3-E2-T4/native-stage-validation.json",
+    "F3-E2-T4/worker-validation.json",
+    "F3-E2-T4/actual-artifact-validation.json",
+    "F3-E2-T5/capture-validation.json",
+    "F3-E2-T5/application-validation.json",
+    "F3-E2-T5/actual-artifact-validation.json"
+  ],
+  "review": {
+    "newCurrentScopeDefectsEstablished": 0,
+    "commanderSmoke": "F3-E2-T6-ST2",
+    "finalExit": "F3-E2-T6-ST3",
+    "modelProjection": "F2-E1-T4",
+    "strengthAndCampaign": "F4-E1"
+  },
+  "checks": [
+    "Six-family received/return algebra, original caller consumption and unsupported bypasses reconciled against actual code/tests.",
+    "Exact request identity, current owner, bounded charged traversal/retirement, primitive worker reachability and no new native waits/RNG reviewed.",
+    "Publication/source/collector health, missing close/censored behavior and historical/current reader compatibility tied to declared evidence.",
+    "Deliberate exclusions are not claimed as recorded branches or legal masks; existing narrower test evidence not generalized."
+  ]
+}

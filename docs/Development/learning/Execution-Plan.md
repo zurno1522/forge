@@ -1517,3 +1517,44 @@ representations each, not four games, a strength result or CPU benchmark.
 Review found no unassigned current T5 defect. Final broader combat manifest,
 unsupported/reentrant branches, Commander and cutoff/lifetime exit review remain
 **F3-E2-T6**, selected next. No combat training eligibility or model authority.
+
+## F3-E2-T6 selected decomposition and acceptance
+
+Selected under F3 → F3-E2 after complete T3/T4/T5, to close the initial combat
+**diagnostic** epic against its declared branch/resource/lifetime contract.
+
+- **F3-E2-T6-ST1 — Complete (scoped):** reconcile a source/test/artifact manifest for
+  each six-family branch and shared ownership/bounds/error/retirement seam.
+  State actual coverage, refused paths, partial/unknown evidence and owned gaps;
+  repair any current/prior-scope defect before progressing. This is an audit,
+  not another capability or model projection. Source hashes and actual test
+  method/receipt links must support conclusions.
+- **F3-E2-T6-ST2 — Selected next:** clean-source regular Commander Doctor Who/Ur-Dragon
+  diagnostic smoke, one seed, full/filtered, existing heuristic baseline and a
+  bounded game timeout. Preserve deck files and recording settings. Validate
+  actual status/accounting/closures and refusal/eligibility behavior without a
+  strength claim; combine existing Constructed/controlled/rare-unit evidence,
+  not an invented large campaign. No Planechase, learned pilot or benchmark arm.
+- **F3-E2-T6-ST3 — Planned:** resolve manifested current-scope gaps, publish final
+  combat scoped exit/limitations, reconcile hierarchy/docs, and select/decompose
+  F3-E3-T2 next. Broader reactive/mulligan children remain their named tasks.
+
+Initial unknowns include actual Commander shape/termination, coverage of rare
+native branches outside focused fixtures and explicitly unsupported nested
+questions/delegated control/copies/plain effect reuse. They cannot be promoted
+into legal masks, absence-of-choice, learning rows or performance conclusions.
+
+
+## F3-E2-T6-ST1 manifest audit completion and review
+
+The [initial combat manifest](Combat-Diagnostic-Completion-Manifest.md) reconciles
+all six actual boundaries, native stages/engine continuations, source-free sums,
+current/unsupported perspectives, exact identity, bounds and retirement, worker
+primitive ownership, failure visibility, original events and reader/export
+compatibility. [Source receipt](../assessments/F3-E2-T6/manifest-review.json) pins
+reviewed production and meaningful actual-unit fixtures. Existing scoped receipts
+remain evidence; no new runtime test or CPU/strength result is claimed here.
+No unassigned current-scope defect was established. Wider model permissions,
+quality/campaign claims and reactive/mulligan runtime retain their named owners.
+Selected next **ST2** is the bounded actual regular Commander smoke; ST3 then
+reconciles final exit, including any new current-scope gaps revealed by that run.
