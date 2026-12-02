@@ -49,11 +49,12 @@ public class SimulationCombatChoiceTest extends AITest {
             Assert.assertEquals(header.get("combatChoiceSchemaVersion").getAsInt(),1);
             Assert.assertEquals(header.get("observationAccountingSchemaVersion").getAsInt(),2);
             final var choices=filtered.stream().filter(r -> "AI_SUBORDINATE_CHOICE".equals(r.get("type").getAsString())).toList();
-            Assert.assertEquals(choices.size(),2);Assert.assertEquals(choices.get(0).getAsJsonObject("choice").get("choiceSchemaVersion").getAsInt(),2);
+            Assert.assertEquals(choices.stream().filter(r -> !"EVIDENCE".equals(r.getAsJsonObject("choice").get("status").getAsString())).count(),2L);Assert.assertEquals(choices.get(0).getAsJsonObject("choice").get("choiceSchemaVersion").getAsInt(),2);
             final var accounting=filtered.get(filtered.size()-1).getAsJsonObject("observationAccounting");
             Assert.assertEquals(accounting.get("schemaVersion").getAsInt(),2);
             final var counts=accounting.getAsJsonObject("counts");Assert.assertEquals(counts.get("collectorStarts").getAsInt(),1);Assert.assertEquals(counts.get("collectorTerminals").getAsInt(),1);
-            Assert.assertEquals(counts.getAsJsonObject("choiceEvidence").get("collectorReceived").getAsInt(),0);
+            Assert.assertEquals(counts.getAsJsonObject("choiceEvidence").get("collectorReceived").getAsInt(),
+                    choices.stream().filter(r -> "EVIDENCE".equals(r.getAsJsonObject("choice").get("status").getAsString())).count());
             Assert.assertTrue(counts.get("closed").getAsBoolean());
             if(full) {
                 final var raw=read(trace);Assert.assertEquals(raw.get(1).get("type").getAsString(),"SHUFFLE");Assert.assertEquals(raw.get(2).get("type").getAsString(),"GAME_STARTED");
@@ -78,7 +79,8 @@ public class SimulationCombatChoiceTest extends AITest {
             Assert.assertNull(field(ai,"pendingCombat"));
             for(String name:List.of("game","owner","request","state")){Assert.assertNull(field(capture,name));}
             Assert.assertNull(field(recorder,"game"));collector.executionFinished("TIMEOUT",null);
-            Assert.assertFalse(read(output).stream().anyMatch(r -> r.has("choice") && "EVIDENCE".equals(r.getAsJsonObject("choice").get("status").getAsString())));
+            Assert.assertFalse(read(output).stream().anyMatch(r -> r.has("choice") && "EVIDENCE".equals(r.getAsJsonObject("choice").get("status").getAsString())
+                    && "ENGINE_CLOSE".equals(r.getAsJsonObject("choice").get("tag").getAsString())));
         } finally {game.closeEventObservations();Files.deleteIfExists(output);}
     }
 

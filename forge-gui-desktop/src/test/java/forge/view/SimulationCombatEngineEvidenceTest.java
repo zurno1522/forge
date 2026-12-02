@@ -77,7 +77,7 @@ public class SimulationCombatEngineEvidenceTest extends AITest {
             }
             Assert.assertEquals(bus.events.stream().filter(e -> e instanceof GameEventAttackersDeclared || e instanceof GameEventBlockersDeclared).map(Object::getClass).toList(),
                     List.of(GameEventAttackersDeclared.class,GameEventBlockersDeclared.class,GameEventBlockersDeclared.class));
-            Assert.assertFalse(bus.events.stream().anyMatch(e -> e instanceof AiChoiceEvent c && "EVIDENCE".equals(c.data().get("status"))),"Borrowed engine evidence must not be recursively posted to EventBus");
+            Assert.assertFalse(bus.events.stream().anyMatch(e -> e instanceof AiChoiceEvent c && "EVIDENCE".equals(c.data().get("status")) && ((String)c.data().get("tag")).startsWith("ENGINE_")),"Borrowed engine evidence must not be recursively posted to EventBus");
             Assert.assertEquals(raw.get(1).get("type").getAsString(),"SHUFFLE");Assert.assertEquals(raw.get(2).get("type").getAsString(),"GAME_STARTED");
         }finally{game.closeEventObservations();Files.deleteIfExists(full);Files.deleteIfExists(filtered);Files.deleteIfExists(dir);}
     }

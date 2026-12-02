@@ -75,11 +75,17 @@ final class AiCombatCapture {
     void finishNative() { nativeFinished = true; }
     boolean matches(final CombatRequest value) { return !retired && request == value && open(); }
 
+    boolean matchesDeclaration(final Player subject, final Combat combat, final CombatDeclarationRequest.Origin origin) {
+        final CombatRequest current = request;
+        return current instanceof CombatDeclarationRequest declaration && declaration.subject() == subject
+                && declaration.combat() == combat && declaration.origin() == origin && open();
+    }
+
     boolean open() {
         final PlayerControllerAi currentOwner = owner;
         final Game currentGame = game;
         return !retired && currentOwner != null && currentGame != null && currentGame.isRecordingAiDecisions()
-                && !Thread.currentThread().isInterrupted() && currentOwner.ownsInputContext();
+                && currentOwner.ownsInputContext();
     }
 
     /** Release live references even when no final engine continuation was observed. No engine reads. */
@@ -102,7 +108,7 @@ final class AiCombatCapture {
 
     /** Charge before every optional operation, never resetting/refunding either allowance. */
     private boolean work() {
-        if (!open() || stopReason != null) { return false; }
+        if (!open() || Thread.currentThread().isInterrupted() || stopReason != null) { return false; }
         if (remaining == 0) { stopReason = "QUESTION_LIMIT"; return false; }
         final AiInputContext.State currentState = state;
         if (currentState == null || retired) { return false; }
@@ -148,7 +154,7 @@ final class AiCombatCapture {
         try {
             if (!work()) { return unavailable(reason()); }
             final Map<String, Object> result = body.get();
-            return open() ? result : unavailable(reason());
+            return open() && !Thread.currentThread().isInterrupted() ? result : unavailable(reason());
         } catch (Missing missing) { return unavailable(missing.reason); }
         catch (RuntimeException failure) {
             final Game currentGame = game;

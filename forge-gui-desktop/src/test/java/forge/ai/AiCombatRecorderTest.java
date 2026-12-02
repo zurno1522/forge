@@ -58,7 +58,7 @@ public class AiCombatRecorderTest extends AITest {
             final Card attacker=addCardToZone("Grizzly Bears",s.chooser,ZoneType.Battlefield); attacker.setSickness(false);
         }
         nativeCall(s,attack);
-        final List<AiChoiceEvent> roots=s.choices.stream().filter(c -> Integer.valueOf(2).equals(c.data().get("choiceSchemaVersion"))).toList();
+        final List<AiChoiceEvent> roots=s.choices.stream().filter(c -> Integer.valueOf(2).equals(c.data().get("choiceSchemaVersion")) && !"EVIDENCE".equals(c.data().get("status"))).toList();
         Assert.assertEquals(roots.size(),2);
         final var start=roots.get(0).data(); final var terminal=roots.get(1).data();
         Assert.assertEquals(start.keySet(),java.util.Set.of("choiceSchemaVersion","choiceId","status","choiceType","boundary","chooserPlayerId",
@@ -207,6 +207,24 @@ public class AiCombatRecorderTest extends AITest {
         Assert.assertEquals(((Map<?,?>)legacy.get(0).data().get("inputContext")).get("stateBasis"),"PLANNING_WORKING_STATE");
         Assert.assertEquals(((Map<?,?>)legacy.get(1).data().get("inputContext")).get("stateBasis"),"RULES_STATE");
         Assert.assertNull(legacy.get(0).data().get("parentChoiceId"),"No implicit V1 child association is invented");close(s);
+    }
+
+    @Test(groups={"UnitTest","fast"})
+    public void interruptStopsOptionalReadsButKeepsTheNativeTerminalAndActualClose(){
+        final Setup s=setup(true);final long[] work={0};
+        try {
+            AiCombatRecorder.observeDeclaration(s.ai,s.chooser,s.combat,s.request,s.request.origin(),() -> {
+                work[0]=s.ai.inputContextState().remainingWork();Thread.currentThread().interrupt();return null;
+            });
+            Assert.assertEquals(s.choices.size(),2,"The already observed native callback still returned");
+            final var terminal=s.choices.get(1).data();Assert.assertEquals(terminal.get("status"),"COMPLETED");
+            Assert.assertEquals(((Map<?,?>)terminal.get("result")).get("reason"),"INTERRUPTED");
+            Assert.assertEquals(s.ai.inputContextState().remainingWork(),work[0]);
+            final var end=s.ai.captureCombatEvidence(new forge.game.event.CombatObservationContext.Close(s.request,
+                    forge.game.event.CombatObservationContext.CloseOutcome.COMMITTED),null);
+            Assert.assertNotNull(end);Assert.assertEquals(end.data().get("tag"),"ENGINE_CLOSE");
+            Assert.assertNull(s.game.getEventObservationFailure());
+        } finally {Thread.interrupted();close(s);}
     }
 
     @Test(groups={"UnitTest","fast"})

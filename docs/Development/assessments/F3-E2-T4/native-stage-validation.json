@@ -1,0 +1,35 @@
+{
+  "task": "F3-E2-T4-ST2",
+  "sourceBase": "9f01bb64156c4dc5f151443240a03a8109742283",
+  "selectedJavaCases": 262,
+  "newStageCases": 9,
+  "additionalInterruptCase": 1,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "files": {
+    "forge-ai/src/main/java/forge/ai/AiCombatCapture.java": "edc310aa0382f5d63f16aab3f7da726626e633bd4c67845be7368aa7a7783086",
+    "forge-ai/src/main/java/forge/ai/AiCombatRecorder.java": "91c25b222ea37a0b8b7888f14d1ca286dd9a9ab618d319ade5de68b3df806ac9",
+    "forge-ai/src/main/java/forge/ai/AiController.java": "3c9a31350c313a89e13323326da28d757e81a93a825e84068efa6ca93e05da6f",
+    "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java": "1d4dc7eb83ab40a4c4600f1cdd345d401b58e0bccdd3bde419b3f167118dc131",
+    "forge-gui-desktop/src/test/java/forge/ai/AiCombatStageTest.java": "2f86d8a3637e5de97a9eed1268c956c95f2d0e749d820130a6008d2cf4800b51",
+    "forge-gui-desktop/src/test/java/forge/ai/AiCombatRecorderTest.java": "68f79c79597c5ce448a61a292fad06560e9a05dd07d72d5a607e920cf5d4656d",
+    "forge-gui-desktop/src/test/java/forge/view/SimulationCombatChoiceTest.java": "d9a624e76691c247884aa35991d229d195c726f5ad11488fe0dac238a916a3c4",
+    "forge-gui-desktop/src/test/java/forge/view/SimulationCombatEngineEvidenceTest.java": "fc06a874d3dd66be2973b7075a818426b69e0fb648bae52eba0ca606c5acd036"
+  },
+  "logs": {
+    "/workspace/work/combat-ingress/native-stage-final-reviewed.log": "ec15bf38bdbada31c108ae05523f917be84f2dadb8ebbc95c04783c7a0b4c5f6",
+    "/workspace/work/combat-interrupt-red/red.log": "332329e995b8149ab91ed1959bd16e99032894568c21015978ac8dceebfa718b"
+  },
+  "review": [
+    "Native procedure checkpoints only; search not entered does not claim unchanged search, replacement snapshot follows actual application.",
+    "One pending frame plus primitive callback/thread ownership, save/restore around nested unsupported calls, no worker frame lookup before rejecting foreign thread.",
+    "Prior interrupt/lifecycle conflation reproduced then fixed: interrupt stops optional work, not fixed native terminal/actual-close publication on an admitted open question.",
+    "Native stages share existing evidence/admission/work bounds; no input projection or new policy rule calculation."
+  ],
+  "limits": [
+    "Primitive worker evidence remains ST3; final actual game artifacts ST4.",
+    "Team/delegated/copy/legacy/predicted origins remain unsupported; no training readiness.",
+    "Native immediate-win mapping bug independently reproduced with recording disabled; F4-E1-T7 selected next in a separate correction commit."
+  ]
+}

@@ -422,3 +422,9 @@ evidence, bounded collector integration and canonical event identity pass
 [252 unique Java cases](../assessments/F3-E2-T4/engine-evidence-validation.json).
 ST2 native stage checkpoints are selected next; ST3 workers and ST4 final actual
 artifacts remain Planned. No current-scope defect is unassigned.
+
+F3-E2-T4-ST2 is **Complete (scoped)**: native stage/expiry/search capture and
+primitive callback/thread ownership pass [262 Java cases](../assessments/F3-E2-T4/native-stage-validation.json).
+An interruption/lifecycle defect is repaired. The independently reproduced
+native winning-attack payload is owned by F4-E1-T7 and prioritized next in its
+own correction commit; then resume worker ST3 and actual artifact ST4.

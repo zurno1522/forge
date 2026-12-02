@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-02",
+  "repository": "Card-Forge/forge",
+  "file": "forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java",
+  "blob": "4e6dd9b9dbb48f037eb069c946c4ed45ce8b7257",
+  "searches": [
+    {
+      "query": "FlatMC",
+      "state": "all",
+      "topn": 20,
+      "rows": [
+        {
+          "number": 12906,
+          "title": "forge-gui-web: MVP",
+          "url": "https://github.com/Card-Forge/forge/pull/12906"
+        },
+        {
+          "number": 13087,
+          "title": "FlatMC: Rollout Fixes",
+          "url": "https://github.com/Card-Forge/forge/pull/13087"
+        },
+        {
+          "number": 13050,
+          "title": "Improve Sacrifice, Aristocrats, and Devour AI",
+          "url": "https://github.com/Card-Forge/forge/pull/13050"
+        },
+        {
+          "number": 13018,
+          "title": "AI: Some Fixes",
+          "url": "https://github.com/Card-Forge/forge/pull/13018"
+        },
+        {
+          "number": 12999,
+          "title": "BUGFIX : TapCost should check if tap goes through before reporting the cost as paid",
+          "url": "https://github.com/Card-Forge/forge/pull/12999"
+        },
+        {
+          "number": 13003,
+          "title": "FlatMC Fix Runaway activations, Discovered abilities revalidated",
+          "url": "https://github.com/Card-Forge/forge/pull/13003"
+        },
+        {
+          "number": 12932,
+          "title": "update FlatMC Attack",
+          "url": "https://github.com/Card-Forge/forge/pull/12932"
+        },
+        {
+          "number": 12912,
+          "title": "FlatMC: High Tide, Splinter Twin",
+          "url": "https://github.com/Card-Forge/forge/pull/12912"
+        },
+        {
+          "number": 12905,
+          "title": "FlatMC Evasion and other fixes",
+          "url": "https://github.com/Card-Forge/forge/pull/12905"
+        },
+        {
+          "number": 12897,
+          "title": "Fix FlatMC block-enabling keywords",
+          "url": "https://github.com/Card-Forge/forge/pull/12897"
+        },
+        {
+          "number": 12891,
+          "title": "fix FlatMC regen shield, prevent AI wasting a wipe or removal",
+          "url": "https://github.com/Card-Forge/forge/pull/12891"
+        },
+        {
+          "number": 12850,
+          "title": "Fix FlatMC Misplays",
+          "url": "https://github.com/Card-Forge/forge/pull/12850"
+        },
+        {
+          "number": 12809,
+          "title": "FlatMC Fixes",
+          "url": "https://github.com/Card-Forge/forge/pull/12809"
+        },
+        {
+          "number": 12758,
+          "title": "FlatMC: Activated Abilities & Timing Fixes",
+          "url": "https://github.com/Card-Forge/forge/pull/12758"
+        },
+        {
+          "number": 12721,
+          "title": "FlatMC ComboAssembly",
+          "url": "https://github.com/Card-Forge/forge/pull/12721"
+        },
+        {
+          "number": 12742,
+          "title": "FlatMC: PW Loyalty",
+          "url": "https://github.com/Card-Forge/forge/pull/12742"
+        },
+        {
+          "number": 12716,
+          "title": "FlatMC Trix and Channel update",
+          "url": "https://github.com/Card-Forge/forge/pull/12716"
+        },
+        {
+          "number": 12718,
+          "title": "FlatMC DigAI with DeckPlan, ScryAI, SurveilAi selection",
+          "url": "https://github.com/Card-Forge/forge/pull/12718"
+        },
+        {
+          "number": 12717,
+          "title": "FlatMC Discovery checks hidden-origin ChangeZone abilities",
+          "url": "https://github.com/Card-Forge/forge/pull/12717"
+        },
+        {
+          "number": 12707,
+          "title": "Improve FlatMC hold valuation for flash ETB stack interaction",
+          "url": "https://github.com/Card-Forge/forge/pull/12707"
+        }
+      ]
+    },
+    {
+      "query": "\"attack\" \"wins\"",
+      "state": "all",
+      "topn": 10,
+      "rows": [
+        {
+          "number": 12606,
+          "title": "FlatMC: Vintage Meta ComboPlan",
+          "url": "https://github.com/Card-Forge/forge/pull/12606"
+        },
+        {
+          "number": 12241,
+          "title": "AI: cast a damage sweeper when its targets are about to kill it",
+          "url": "https://github.com/Card-Forge/forge/pull/12241"
+        },
+        {
+          "number": 10507,
+          "title": "Release interchangeable blockers as a group in notNeededAsBlockers",
+          "url": "https://github.com/Card-Forge/forge/pull/10507"
+        },
+        {
+          "number": 9429,
+          "title": "ImageKeys: Fix image loading for sets with modern folder names",
+          "url": "https://github.com/Card-Forge/forge/pull/9429"
+        },
+        {
+          "number": 11396,
+          "title": "Let the AI use Venser, the Sojourner (and two other mass-unblockable cards)",
+          "url": "https://github.com/Card-Forge/forge/pull/11396"
+        },
+        {
+          "number": 11337,
+          "title": "Fix AI implementation of Toxic Deluge and Flowstone Slide",
+          "url": "https://github.com/Card-Forge/forge/pull/11337"
+        },
+        {
+          "number": 9642,
+          "title": "Network multiplayer optimization (delta sync + testing)",
+          "url": "https://github.com/Card-Forge/forge/pull/9642"
+        },
+        {
+          "number": 1647,
+          "title": "Adventure: Add a few new enemies",
+          "url": "https://github.com/Card-Forge/forge/pull/1647"
+        }
+      ]
+    }
+  ],
+  "openFlatMC": [
+    {
+      "number": 12906,
+      "title": "forge-gui-web: MVP",
+      "url": "https://github.com/Card-Forge/forge/pull/12906"
+    }
+  ],
+  "checkedMergedPRs": [
+    {
+      "number": 13087,
+      "title": "FlatMC: Rollout Fixes",
+      "state": "closed",
+      "merged": true,
+      "head_sha": "f7c609550a2ca67c49b7db91c8e61ebd467a1be1",
+      "merge_commit_sha": "6f2cdae3d9a6a317029af392b549ee5e7fad6b26"
+    },
+    {
+      "number": 12932,
+      "title": "update FlatMC Attack",
+      "state": "closed",
+      "merged": true,
+      "head_sha": "840f08fcf5eba915609a43a3582f06c29a49f53a",
+      "merge_commit_sha": "c330927e6b8491363d313c54fed663c31407a0f3"
+    },
+    {
+      "number": 12850,
+      "title": "Fix FlatMC Misplays",
+      "state": "closed",
+      "merged": true,
+      "head_sha": "35736714199a3c530dcb36030a835652bd211510",
+      "merge_commit_sha": "a2643644cd1a4bf06d06813d82e89533fbebd7ec"
+    },
+    {
+      "number": 12809,
+      "title": "FlatMC Fixes",
+      "state": "closed",
+      "merged": true,
+      "head_sha": "114199a193df96f6e0532a90687982cfd04138cf",
+      "merge_commit_sha": "4772bbf95e8ff060ba4ea9cec75cb3d9a591461e"
+    }
+  ],
+  "limits": [
+    "Scoped metadata/source supersession check; upstream native runtime not executed.",
+    "No external issue or PR created."
+  ],
+  "sha256": "4aea8269c96b7ca59176c9185cc4019e18048f7d7fb3178b7d672bfe2578d4ec",
+  "task": "F4-E1-T7",
+  "localSourceBase": "9f01bb64156c4dc5f151443240a03a8109742283",
+  "localPickerSha256": "73ba54c3834d3b56851149863b7502ba97dc50b0e60f069573e6202f1bc0bef5",
+  "reproduction": "recording=false reason=wins decided=true chosenAttack=null appliedAttackCount=0",
+  "diagnosticJavaSha256": "254855c16f8f6dd13c4e9ce4b916e7043ed642b7df5f46d5d1c45b3eee2cbc38",
+  "diagnosticLogSha256": "2a258d89670b7b1bc7527fe7dff83f83807ad4648d310b092bb971f8b798ac7b"
+}

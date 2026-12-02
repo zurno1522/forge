@@ -183,6 +183,32 @@ Acceptance: source-pinned native reproduction or explicit nondefect disposition,
 supersession review and own regression-backed fix only if confirmed. Prioritized
 before affected mulligan baselines; does not block truthful diagnostic design.
 
+#### F4-E1-T7: Preserve a winning Monte Carlo attack result
+
+**Ready; prioritized immediately after F3-E2-T4-ST2, before ST3/affected baselines.**
+The new actual-search stage fixture exposed an existing native defect with
+recording disabled: a lethal attack produces reason `wins`, decidedByRollouts
+true and attackers null, so AiController's refinement applies no attackers.
+The immediate-win Result construction omits the candidate attacker mapping;
+the ordinary selected-result return copies it. This is native result transport,
+not missing trace metadata, a card script or learned policy.
+
+Reproduction and diagnostic live in `/workspace/work/attack-search-wins-gap`.
+Current upstream blob `4e6dd9b9dbb48f037eb069c946c4ed45ce8b7257` still omits
+the mapping in its newer confirmed-win return. Scoped PR/source supersession
+review is recorded with the task; no upstream runtime or exhaustive absence
+claim is made. [PR-008](../Upstream-PR-Candidates.md#pr-008-winning-monte-carlo-attack-mapping)
+tracks potential upstream submission; none is published.
+
+Deliver a separately committed minimal correction: retain the selected attack
+mapping on the early winning return, preserving chosen spell/target, win-detection,
+RNG, deadlines, samples, legality/fallback and normal-return behavior. Use real
+public picker/engine regressions proving exact original-card/defender mapping
+and that an actual native refinement can apply it; include non-attack winning
+result preservation where applicable. Pin source/test/review evidence and
+original/corrected baseline identities. Do not fold this policy-result repair
+into a recording commit or broaden it to upstream's newer win-confirmation policy.
+
 ### F4-E2: Held-out corpus and seat design
 
 Status: **Planned**.

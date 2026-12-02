@@ -1611,6 +1611,15 @@ public class AiController {
         return saSideEffects(spell.getHostCard(), abilityToCheck);
     }
 
+    private void observeCombatStage(final Player subject, final Combat combat, final boolean attack,
+            final AiCombatRecorder.Point point) {
+        if (player.getController() instanceof PlayerControllerAi owner && owner.getAi() == this) {
+            owner.observeCombatStage(subject, combat, attack
+                    ? forge.game.combat.CombatDeclarationRequest.Origin.PHASE_ATTACK_DECLARATION
+                    : forge.game.combat.CombatDeclarationRequest.Origin.PHASE_BLOCK_DECLARATION, point);
+        }
+    }
+
     // declares blockers for given defender in a given combat
     public void declareBlockersFor(Player defender, Combat combat) {
         final AITimeoutTracker.SessionKey id = AITimeoutTracker.key(game.getId(), player.getId());
@@ -1624,11 +1633,14 @@ public class AiController {
             try {
                 // When player != defender, AI should declare blockers for its benefit.
                 block.assignBlockersForCombat(combat);
+                observeCombatStage(defender, combat, false, AiCombatRecorder.Point.HEURISTIC_RETURNED);
             } catch (AITimeoutTracker.Expired e) {
                 // out of time: keep the blocks decided so far (each block is added atomically, so combat stays consistent)
                 AITimeoutTracker.disarm(limit); // the fallback below must not be cut short again
                 limit = null;
+                observeCombatStage(defender, combat, false, AiCombatRecorder.Point.OUTER_EXPIRED);
                 block.completeRequiredBlocks(combat); // creatures that must block still do
+                observeCombatStage(defender, combat, false, AiCombatRecorder.Point.REQUIRED_BLOCKS_COMPLETED);
             }
         } finally {
             if (limit != null) {
@@ -1684,6 +1696,7 @@ public class AiController {
         final boolean changed = result.decidedByRollouts && result.attackers != null && !result.attackers.equals(before);
         FlatMonteCarloStats.noteAttackResult(result, changed);
         if (!changed) {
+            observeCombatStage(attacker, combat, true, AiCombatRecorder.Point.SEARCH_NOT_REPLACED);
             return;
         }
         combat.clearAttackers();
@@ -1692,6 +1705,7 @@ public class AiController {
                 combat.addAttacker(e.getKey(), e.getValue());
             }
         }
+        observeCombatStage(attacker, combat, true, AiCombatRecorder.Point.SEARCH_REPLACED);
     }
 
     public void declareAttackers(Player attacker, Combat combat) {
@@ -1708,11 +1722,14 @@ public class AiController {
         try {
             limit = AITimeoutTracker.arm(AITimeoutTracker.deadlineNanos(id, timeoutNanos), false);
             lastAttackAggression = aiAtk.declareAttackers(combat);
+            observeCombatStage(attacker, combat, true, AiCombatRecorder.Point.HEURISTIC_RETURNED);
 
             aiAtk.reinforceWithBanding(combat);
+            observeCombatStage(attacker, combat, true, AiCombatRecorder.Point.BANDING_RETURNED);
             refineAttackWithFlatMonteCarlo(attacker, combat);
         } catch (AITimeoutTracker.Expired e) {
             // out of time: attack with what was decided so far; the validity check below repairs an illegal declaration
+            observeCombatStage(attacker, combat, true, AiCombatRecorder.Point.OUTER_EXPIRED);
         } finally {
             if (limit != null) {
                 AITimeoutTracker.disarm(limit);
@@ -1724,6 +1741,7 @@ public class AiController {
         // is made at declaration time. Remove attackers the AI can't pay for.
         // Correctness-critical and cheap, so it also runs when the deadline fired (outside the armed region).
         removeUnpayableAttackers(attacker, combat);
+        observeCombatStage(attacker, combat, true, AiCombatRecorder.Point.FEASIBILITY_FILTERED);
 
         // if invalid: just try an attack declaration that we know to be legal
         if (!CombatUtil.validateAttackers(combat)) {
@@ -1741,6 +1759,7 @@ public class AiController {
             if (!CombatUtil.validateAttackers(combat)) {
                 aiAtk.declareAttackers(combat);
             }
+            observeCombatStage(attacker, combat, true, AiCombatRecorder.Point.NATIVE_LEGALITY_REPAIRED);
         }
     }
 

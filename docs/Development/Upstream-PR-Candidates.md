@@ -13,6 +13,7 @@ PR-001/002/006 historical review and upstream validation: **2026-11-14**, upstre
 | PR-005 | Preserve full IDs in multiplayer delta keys | Implemented with PR-004; classification and upstream review pending | Review the packed-key range limitation independently; determine whether it warrants a separate bug-fix PR |
 | PR-006 | Prevent startup stage writes from reviving a completed game | Reproduced locally; same unguarded source on fetched master; no superseding fix identified in scoped open-PR review | Separate engine lifecycle fix; adapt portable regression and rerun current upstream/CI before submission |
 | PR-007 | Respect unlimited hand size and avoid overflow in OptionalDraw number heuristic | Fixed locally; native regressions fail before/pass after; same defective branch on pinned master; no superseding fix identified in scoped PR review | Focused AI policy bug-fix candidate; rerun portable upstream tests/current PR check before submission |
+| PR-008 | Preserve selected attacker mapping on an immediate Monte Carlo winning return | Native bug reproduced with recording off; same omitted field in current upstream blob; scoped PR review found no superseding fix | Separate native result-transport fix; F4-E1-T7, before affected baselines; no PR published |
 
 ## PR-001: temporary grants and expiry in copied games
 
@@ -210,3 +211,21 @@ with their actual callers/units and upstream overlap to audit separately. No PR
 has been created; recheck upstream and adapt/run a portable regression before
 submission. Corrected/original baseline revisions must remain distinct in future
 experiments; this patch is not evidence of learned-policy improvement.
+
+## PR-008: winning Monte Carlo attack mapping
+
+The early `wins` return in FlatMonteCarloPicker.chooseImpl constructs a Result
+without `candidate.attackers`; the ordinary result return assigns it. A real
+recording-disabled lethal-bear fixture returns `wins`, decided=true, attack=null
+and applies zero attackers. AiController requires a nonnull map to refine the
+attack. This belongs to [F4-E1-T7](learning/Feature-4-Learning-Benchmarks.md#f4-e1-t7-preserve-a-winning-monte-carlo-attack-result).
+
+2026-12-02 scoped supersession review: current master blob
+`4e6dd9b9dbb48f037eb069c946c4ed45ce8b7257` still omits the mapping in its newer
+confirmed-win branch. Recent FlatMC PR metadata, including merged #13087,
+#12932, #12850 and #12809, and open FlatMC search were checked. The only
+matching open PR was #12906 (web MVP), with no matching native correction
+identified. This is a scoped source/metadata check; upstream runtime and every
+open branch were not tested. Recheck before any submission. No external PR or
+issue is created by this log. Local reproduction and exact source/PR receipt
+are retained in `/workspace/work/attack-search-wins-gap`.

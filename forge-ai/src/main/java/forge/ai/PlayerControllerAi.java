@@ -70,6 +70,7 @@ public class PlayerControllerAi extends PlayerController {
     private volatile AiObservationAccounting observationAccounting;
     private boolean combatCaptureConfigured;
     private AiCombatRecorder pendingCombat;
+    private volatile long combatNativeThread;
     private final Game inputContextGame;
     private final boolean originalInputContextOwner;
 
@@ -126,14 +127,30 @@ public class PlayerControllerAi extends PlayerController {
         final AiCombatCapture capture = AiCombatCapture.beginDeclaration(this, subject, combat, request);
         if (capture == null) { return null; }
         if (pendingCombat != null) { pendingCombat.retire(); }
+        combatNativeThread = Thread.currentThread().getId();
         pendingCombat = new AiCombatRecorder(player.getGame(), capture, request);
         return pendingCombat;
+    }
+
+    <T> T runCombatNative(final AiCombatRecorder owner, final java.util.function.Supplier<T> callback) {
+        if (Thread.currentThread().getId() != combatNativeThread) { return callback.get(); }
+        final AiCombatRecorder current;
+        synchronized (this) { current = pendingCombat; }
+        return current == null ? callback.get() : current.nativeScope(current == owner, callback);
+    }
+
+    void observeCombatStage(final Player subject, final Combat combat,
+            final forge.game.combat.CombatDeclarationRequest.Origin origin, final AiCombatRecorder.Point point) {
+        if (Thread.currentThread().getId() != combatNativeThread) { return; }
+        final AiCombatRecorder current;
+        synchronized (this) { current = pendingCombat; }
+        if (current != null) { current.nativeStage(subject, combat, origin, point, observationAccounting); }
     }
 
     /** Authoritative observation/controller retirement. No event, snapshot or engine getter. */
     public void retireCombatCapture() {
         final AiCombatRecorder previous;
-        synchronized (this) { previous = pendingCombat; pendingCombat = null; }
+        synchronized (this) { previous = pendingCombat; pendingCombat = null; combatNativeThread = 0; }
         if (previous != null) { previous.retire(); }
     }
 
@@ -147,7 +164,7 @@ public class PlayerControllerAi extends PlayerController {
         try { return current.engineEvidence(context, event, observationAccounting); }
         finally {
             if (current.nativeFinished() && current.observedClose(context, event)) {
-                synchronized (this) { if (pendingCombat == current) { pendingCombat = null; } }
+                synchronized (this) { if (pendingCombat == current) { pendingCombat = null; combatNativeThread = 0; } }
                 current.retire();
             }
         }
@@ -1118,6 +1135,8 @@ public class PlayerControllerAi extends PlayerController {
             for (final Card blocker : CardLists.filterControlledBy(combat.getAllBlockers(), defender)) {
                 combat.undoBlockingAssignment(blocker);
             }
+            observeCombatStage(defender, combat, forge.game.combat.CombatDeclarationRequest.Origin.PHASE_BLOCK_DECLARATION,
+                    AiCombatRecorder.Point.TEAM_BLOCKS_ROLLED_BACK);
         }
     }
 

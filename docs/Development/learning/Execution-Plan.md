@@ -1139,7 +1139,7 @@ T5 and initial combat-manifest review T6. Continue T4 next under current authori
   exceptions even if error-close observation also throws. Test real phase,
   multi-opponent actors, same-valued distinct requests, wrong-event/foreign
   contexts, caps/budget, source failure and exact original event ordering.
-- **F3-E2-T4-ST2 — Selected next:** actual native declaration stage/expiry/search/
+- **F3-E2-T4-ST2 — Complete (scoped):** actual native declaration stage/expiry/search/
   repair checkpoints, scoped to the original engine-thread frame; no heuristic
   rerun or added rule computation. Test real native branches and bounded stages.
 - **F3-E2-T4-ST3 — Planned:** primitive first-64 worker prefix with five shared
@@ -1182,3 +1182,82 @@ identity and exact request both match. Native exceptions retain identity even
 if error-close observation throws. No current ST1 defect is unassigned.
 Next **ST2** adds actual native stages, with worker observations still ST3 and
 final real-game artifacts ST4. Ordering/damage stays T5; no model/readiness flip.
+
+### F3-E2-T4-ST2 ownership clarification before hooks
+
+Native helpers must match pending request subject, Combat identity and attack/
+block origin, on the original native thread while its actual callback is active.
+A nested unsupported typed invocation cannot borrow the outer frame's stage
+owner. Reuse the one pending frame with a temporary engine-thread-only primitive
+active flag, saved/restored around each original callback (including suppressed
+nested calls). No additional pending frame, ThreadLocal root, engine Game field
+or worker frame is introduced; retirement prevents restoring stale ownership.
+
+SEARCH_NOT_REPLACED is emitted only after actual entered search computes its
+existing unchanged branch; SEARCH_REPLACED snapshots only after the native
+changed-branch application returns. Expiry before that remains OUTER_EXPIRED,
+not successful replacement. Other points describe actual procedure checkpoints,
+not a new claim that an assignment is legal or changed. Unsupported team
+rollback and copied/predicted combat remain outside current family coverage.
+Test actual normal/expired attack/block paths, shared cap, wrong-thread/helper/
+nested suppression, restoration and native branch outcomes; do not rerun search
+to produce a diagnostic. Worker receipts remain ST3.
+
+ST2 review also found a prior capture guard conflation: interrupt prevented
+fixed native terminals/closes and would hide ST3's interrupted-worker receipt.
+The demonstrated regression emitted a start but lost the native return. Repair
+within ST2: interrupt stops optional work/graph freezing, with INTERRUPTED
+missingness, while an admitted open question can still publish fixed lifecycle
+facts. Closed/retired ownership still prevents publication; an already interrupted
+new question remains unadmitted and spends no ticket/work. This is diagnostic
+lifecycle correctness, not a new model permission or cleared native interrupt.
+
+Native-stage ownership also keeps one primitive native-thread ID on the original
+controller, reset on retirement. Foreign threads reject before taking its monitor
+or reading the pending frame; a test holds that monitor while a foreign helper
+returns. The frame's own thread/subject/origin/Combat checks remain the final
+guard. No Thread object, worker task, Game or frame is newly retained by workers.
+
+### New native result gap and priority update
+
+**F4-E1-T7** is Ready and selected immediately after current ST2, before worker
+ST3, in its own commit. A real lethal-attack fixture (recording=false) returns
+`wins`, decided=true, attackers=null and applies zero attackers. Current
+upstream's pinned picker blob still drops that mapping even after newer
+win-confirmation changes; recent/open FlatMC PR checks found no superseding
+fix in that scoped review. The [feature task](Feature-4-Learning-Benchmarks.md#f4-e1-t7-preserve-a-winning-monte-carlo-attack-result)
+defines exact native correction/meaningful tests and unchanged algorithm bounds;
+[PR-008](../Upstream-PR-Candidates.md#pr-008-winning-monte-carlo-attack-mapping)
+records later submission review. This is a native baseline bug; do not label the
+recording layer defective or hide it by manufacturing SEARCH_REPLACED evidence.
+ST2 now uses a separate nonlethal native improvement to validate replacement
+checkpoint timing. The lethal result gets its own native regression/fix.
+
+## F3-E2-T4-ST2 native stage completion and review
+
+Actual heuristic/banding/search/outer expiry, feasibility, required-block fallback
+and native legality-repair checkpoints now emit bounded detached assignment
+facts. Search unchanged is observed only after entered search; replacement is
+frozen after native application. Original callback, timeout arm/disarm, policy
+branches and rule evaluation are unchanged. Scope uses original thread, subject,
+origin/Combat identity and a saved primitive native-active flag; nested
+unowned callbacks cannot borrow it. Foreign threads reject before locking or
+reading the pending frame. Retirement prevents stale restoration.
+
+**262 selected Java cases pass**, zero failures/errors/skips, including nine
+new stage cases: real normal/expired attack/block, actual entered unchanged and
+nonlethal replacement search, nested restoration, foreign-thread/working-combat
+rejection and shared stage/engine cap.
+[Receipt](../assessments/F3-E2-T4/native-stage-validation.json) pins final sources.
+An additional failed-before/pass-after interruption regression repairs prior
+lifecycle suppression while preserving no optional reads or cleared interrupts.
+The existing bus assertion now specifically rejects recursively posted ENGINE
+evidence; detached native stage events use the source's existing choice path.
+
+A lethal search fixture independently exposed the native missing winning-attack
+payload, reproduced with recording disabled. **F4-E1-T7 is selected next**,
+separate from this recording commit, with
+[pinned upstream/source review](../assessments/F4-E1-T7/supersession-review.json)
+and PR-008; no superseding fix was found in the scoped current source/PR review.
+Then resume ST3 primitive worker receipts and ST4 actual artifacts. No current
+recording defect remains unassigned; no policy/readiness/benchmark claim.

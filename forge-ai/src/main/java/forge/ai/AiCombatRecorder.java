@@ -23,6 +23,14 @@ final class AiCombatRecorder {
     private int evidenceCount;
     private long omittedEvidence;
     private boolean engineClosed;
+    private final long nativeThread = Thread.currentThread().getId();
+    private volatile boolean nativeActive;
+
+    enum Point {
+        HEURISTIC_RETURNED, BANDING_RETURNED, SEARCH_REPLACED, SEARCH_NOT_REPLACED,
+        OUTER_EXPIRED, FEASIBILITY_FILTERED, REQUIRED_BLOCKS_COMPLETED,
+        NATIVE_LEGALITY_REPAIRED, TEAM_BLOCKS_ROLLED_BACK
+    }
 
     AiCombatRecorder(final Game game, final AiCombatCapture capture, final CombatDeclarationRequest request) {
         this.game = game;
@@ -32,8 +40,43 @@ final class AiCombatRecorder {
     }
 
     boolean nativeFinished() { return capture.nativeFinished(); }
-    void retire() { capture.retire(); game = null; }
+    void retire() { nativeActive = false; capture.retire(); game = null; }
     private boolean open() { return game != null && capture.open(); }
+
+    /** A nested unowned invocation suppresses stage hooks until the original callback resumes. */
+    <T> T nativeScope(final boolean owned, final Supplier<T> callback) {
+        if (Thread.currentThread().getId() != nativeThread) { return callback.get(); }
+        final boolean previous = nativeActive;
+        nativeActive = owned && !nativeFinished() && open();
+        try { return callback.get(); }
+        finally { nativeActive = previous && !nativeFinished() && open(); }
+    }
+
+    void nativeStage(final Player subject, final Combat combat, final CombatDeclarationRequest.Origin origin,
+            final Point point, final AiObservationAccounting ledger) {
+        if (Thread.currentThread().getId() != nativeThread || !nativeActive || !startReturned || nativeFinished()
+                || point == null || !capture.matchesDeclaration(subject, combat, origin)) { return; }
+        final boolean supported = switch (point) {
+            case HEURISTIC_RETURNED, OUTER_EXPIRED -> true;
+            case REQUIRED_BLOCKS_COMPLETED, TEAM_BLOCKS_ROLLED_BACK -> !attack;
+            default -> attack;
+        };
+        if (!supported || !admitEvidence(ledger)) { return; }
+        try {
+            final var value = evidence("NATIVE_STAGE", Map.of("point", point.name(), "assignment", capture.assignment()));
+            final Game current = game;
+            if (current == null || !open()) { return; }
+            if (ledger != null) { ledger.evidenceAttempt(); }
+            current.fireEvent(value);
+            if (ledger != null) { ledger.evidenceReturned(); }
+        } catch (RuntimeException failure) {
+            final Game current = game;
+            if (current != null && open()) {
+                if (ledger != null) { ledger.evidenceIncomplete(); }
+                current.recordEventObservationFailure(failure);
+            }
+        }
+    }
 
     boolean matches(final forge.game.combat.CombatRequest request) { return capture.matches(request); }
 
@@ -128,7 +171,9 @@ final class AiCombatRecorder {
             if (accounting != null) { accounting.callbackStarted(); }
             final T result;
             try {
-                result = recorder == null ? callback.get() : AiChoiceRecorder.planning(owner.getPlayer(), callback);
+                final AiCombatRecorder actual = recorder;
+                result = recorder == null ? owner.runCombatNative(null, callback)
+                        : AiChoiceRecorder.planning(owner.getPlayer(), () -> owner.runCombatNative(actual, callback));
             } catch (RuntimeException | Error nativeFailure) {
                 if (accounting != null) { accounting.callbackThrew(); }
                 if (recorder != null) {
