@@ -377,9 +377,8 @@ COMPLETED void callback records its returned assignment; native ERROR preserves
 the original exception and supplies no result. Native return alone is not engine
 commitment, actual damage, teacher quality or a learning reward.
 
-The strict reader also supports the designed evidence/order/damage sums; native
-stage/worker and engine continuation hooks, then actual ordering/damage callers,
-remain subsequent F3-E2 implementation items. Missing close remains censored.
+The strict reader also supports the designed evidence/order/damage sums; engine continuation hooks are now implemented; native stage/worker checkpoints
+and actual ordering/damage callers remain subsequent F3-E2 implementation items. Missing close remains censored.
 Both full and filtered output use detached choice values and original relative
 engine event ordering, including shuffles before GAME_STARTED. See the
 [wire/implementation contract](learning/Combat-Wire-Implementation-Contract.md).

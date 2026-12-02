@@ -114,8 +114,42 @@ final class SimulationTraceCollector {
                 else if (event instanceof AiActionExecutionEvent e) { onAiActionExecution(e); }
                 else if (event instanceof AiChoiceEvent e) { onAiChoice(e); }
             }
+            @Override public void capture(final forge.game.event.Event event, final EngineObservationContext context) {
+                final PreparedCombatEvidence prepared = prepareCombatEvidence(context, event);
+                capture(event); // Original rules event first; no context or invented join enters EventBus.
+                writeCombatEvidence(prepared);
+            }
+            @Override public void captureObservation(final EngineObservationContext context) {
+                writeCombatEvidence(prepareCombatEvidence(context, null));
+            }
             @Override public void close() { retireCombatCaptures(); }
         });
+    }
+
+    private record PreparedCombatEvidence(PlayerControllerAi source, AiChoiceEvent value) { }
+
+    /** Capture borrowed graphs outside our publication monitor, without recursive Game.fireEvent. */
+    private PreparedCombatEvidence prepareCombatEvidence(final EngineObservationContext context, final forge.game.event.Event event) {
+        if (closed || failure != null || !(context instanceof CombatObservationContext combat)
+                || !(combat.request() instanceof forge.game.combat.CombatDeclarationRequest request)) { return null; }
+        try {
+            final Player chooser = request.chooser();
+            if (chooser == null) { return null; }
+            final PlayerControllerAi source = accountingPlayers.get(chooser.getId());
+            if (source == null) { return null; }
+            final AiChoiceEvent value = source.captureCombatEvidence(combat, event);
+            return value == null ? null : new PreparedCombatEvidence(source, value);
+        } catch (RuntimeException error) {
+            // Optional metadata failure never suppresses capture of the original rules event.
+            game.recordEventObservationFailure(error);
+            return null;
+        }
+    }
+
+    private void writeCombatEvidence(final PreparedCombatEvidence prepared) {
+        if (prepared == null) { return; }
+        onAiChoice(prepared.value());
+        prepared.source().combatEvidencePublicationReturned();
     }
 
     private void retireCombatCaptures() {

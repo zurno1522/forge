@@ -157,8 +157,9 @@ ordered evidence. `combatChoiceAudit` reports native return/missingness and
 evidence without assigning a reward or treating evidence as another terminal.
 
 The current producer captures phase-driven own-control native attack/block
-declaration starts and returns. Engine commit/close and native stage/worker
-checkpoints are subsequent F3-E2 tasks; a missing close is censored. The reader
+declaration starts/returns and explicit engine cost/repair/retry/commit/close.
+Native stage/worker checkpoints remain subsequent F3-E2 tasks; a missing close
+is censored. The reader
 already validates all six planned combat family shapes; this does not claim
 the producer observes ordering/damage callbacks yet. Combat rows have no
 `inputContext`/learned projection, and general `trainingReady` remains false.

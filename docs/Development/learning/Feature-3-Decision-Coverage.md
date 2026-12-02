@@ -2,7 +2,7 @@
 
 Status: **In progress**. The source-pinned inventory and three family diagnostic
 contracts are complete (scoped). Combat native declarations and the paired V2
-consumer are implemented; stages/engine evidence and order/damage remain next.
+consumer are implemented; native stages/workers and order/damage remain next.
 
 ## Feature outcome
 
@@ -123,7 +123,8 @@ Necessary subtasks of **F3-E1-T2**:
 ## F3-E2 — Combat choices and declaration provenance
 
 Status: **In progress**; engine ingress, native declaration recording and paired
-V2 consumption are complete (scoped). T4/T5 evidence/other callbacks remain.
+V2 consumption and explicit engine continuations are complete (scoped).
+T4 native stages/workers and T5 other callbacks remain.
 
 **Contribution:** explain the choices that produce attacks, blocks, ordering and
 damage allocations, including when later validation changes the proposed plan.
@@ -193,7 +194,7 @@ Concrete implementation tasks from ST4; the execution plan selects each bounded 
 | --- | --- | --- |
 | **F3-E2-T2 — Add contextual engine seams without activation** (Complete, scoped) | Combat request/context variants and additive controller dispatch; depends on F1-E4-T5 shared observer seam, no AI dependency in engine. | Actual virtual dispatch, unchanged native result/mutation/exception, legacy observer once, context-only noop/failure isolation, async payloads and original event ordering. |
 | **F3-E2-T3 — Implement paired source-free V2 recording and consumption** (Complete, scoped) | Recorder/owner frame, strict reader, collector/accounting V2 and transactional diagnostic export; depends T2. | Actual lifecycle, exact shapes, evidence not terminals, request identity/retirement, shared admission/work, legacy bytes, mixed versions, old-reader refusal and rollback; both sides pass before activation. |
-| **F3-E2-T4 — Record declaration stages and explicit engine commitment** | Native assignment/expiry/search, bounded primitive worker evidence, later cost/repair/retry/commit; depends T3. | Real native/helper/PhaseHandler units, zero-versus-expiry, cancelled/interrupted/late workers, unchanged deadlines/RNG/order, source/sink failure, bounded retirement and same-valued distinct requests. |
+| **F3-E2-T4 — Record declaration stages and explicit engine commitment** (In progress) | Native assignment/expiry/search, bounded primitive worker evidence, later cost/repair/retry/commit; depends T3. | Real native/helper/PhaseHandler units, zero-versus-expiry, cancelled/interrupted/late workers, unchanged deadlines/RNG/order, source/sink failure, bounded retirement and same-valued distinct requests. |
 | **F3-E2-T5 — Record order/insertion/allocation and application** | Actual Combat typed questions; own subject scope, not delegated banding/noncombat; depends T3. | Pre-sort input, constrained insertion, null sequence/map/empty/defender, first/normal/retry, invalid/partial diagnostics, callback/return identity and no helper pseudo-choice. |
 | **F3-E2-T6 — Validate the initial combat manifest and review epic gaps** | Clean-source actual examples, full/filtered/legacy compatibility and scoped completion; depends T4/T5. | Honest branch/accounting/unknowns, focused rare-path fixtures, censored runs, fixed allowances/retirement and original engine events including shuffles before GAME_STARTED. |
 
@@ -410,3 +411,14 @@ retain both families. All 18 roots honestly remain censored without engine close
 The exact consumer sources still match the 33-stream/230-file legacy receipt.
 Remaining stages/worker/engine continuation are T4, order/damage T5, final combat
 manifest/epic review T6. No learning projection/readiness or benchmark claim.
+
+F3-E2-T4 selected subtasks: **F3-E2-T4-ST1** engine continuation/collector
+identity and bounded close receipts; **F3-E2-T4-ST2** native stages/expiry/search;
+**F3-E2-T4-ST3** primitive worker prefix/fence evidence; **F3-E2-T4-ST4** actual
+artifacts and final task gap review. Each receives its own reviewable commit.
+
+F3-E2-T4-ST1 is **Complete (scoped)**: exact native cost/repair/retry/commit/close
+evidence, bounded collector integration and canonical event identity pass
+[252 unique Java cases](../assessments/F3-E2-T4/engine-evidence-validation.json).
+ST2 native stage checkpoints are selected next; ST3 workers and ST4 final actual
+artifacts remain Planned. No current-scope defect is unassigned.

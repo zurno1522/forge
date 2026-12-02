@@ -157,6 +157,10 @@ final class AiCombatCapture {
         }
     }
 
+    Map<String, Object> entity(final GameEntity value) {
+        return capture(() -> projection("COMPLETE", ref(value), null));
+    }
+
     Map<String, Object> entry() {
         return capture(() -> {
             final var phase = read(game::getPhaseHandler);

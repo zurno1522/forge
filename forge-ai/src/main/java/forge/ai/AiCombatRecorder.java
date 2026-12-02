@@ -18,6 +18,11 @@ final class AiCombatRecorder {
     private final boolean attack;
     private final long chooserId;
     private boolean startReturned;
+    private boolean terminalReturned;
+    private String nativeStatus;
+    private int evidenceCount;
+    private long omittedEvidence;
+    private boolean engineClosed;
 
     AiCombatRecorder(final Game game, final AiCombatCapture capture, final CombatDeclarationRequest request) {
         this.game = game;
@@ -29,6 +34,77 @@ final class AiCombatRecorder {
     boolean nativeFinished() { return capture.nativeFinished(); }
     void retire() { capture.retire(); game = null; }
     private boolean open() { return game != null && capture.open(); }
+
+    boolean matches(final forge.game.combat.CombatRequest request) { return capture.matches(request); }
+
+    /** Detached before collector locking. No event emission or publication callback here. */
+    AiChoiceEvent engineEvidence(final forge.game.event.CombatObservationContext fact,
+            final forge.game.event.Event event, final AiObservationAccounting ledger) {
+        if (!matches(fact.request()) || !capture.nativeFinished() || !terminalReturned || engineClosed) { return null; }
+        final String tag;
+        final Map<String, Object> body;
+        if (fact instanceof forge.game.event.CombatObservationContext.Close close) {
+            if (!observedClose(fact, event)) { return null; }
+            tag = "ENGINE_CLOSE";
+            body = Map.of("outcome", close.outcome().name(), "omittedEvidence", omittedEvidence);
+            engineClosed = true;
+        } else {
+            if ("ERROR".equals(nativeStatus)) { return null; }
+            if (fact instanceof forge.game.event.CombatObservationContext.Commit commit) {
+                final var request = (CombatDeclarationRequest) fact.request();
+                final boolean paired = attack
+                        ? event instanceof forge.game.event.GameEventAttackersDeclared attackDeclared && attackDeclared.player() == request.subject().getView()
+                        : event instanceof forge.game.event.GameEventBlockersDeclared blockDeclared && blockDeclared.defendingPlayer() == request.subject().getView();
+                if (!paired || commit.combat() != request.combat()) { return null; }
+                if (!admitEvidence(ledger)) { return null; }
+                tag = "ENGINE_COMMIT";
+                body = Map.of("eventType", attack ? "ATTACKERS_DECLARED" : "BLOCKERS_DECLARED", "assignment", capture.assignment());
+            } else if (fact instanceof forge.game.event.CombatObservationContext.Repair repair) {
+                if (event != null || repair.combat() != ((CombatDeclarationRequest) fact.request()).combat()) { return null; }
+                if (!admitEvidence(ledger)) { return null; }
+                tag = "ENGINE_REPAIR"; body = Map.of("assignment", capture.assignment());
+            } else if (fact instanceof forge.game.event.CombatObservationContext.Cost cost) {
+                if (event != null) { return null; }
+                if (!admitEvidence(ledger)) { return null; }
+                final var entity = capture.entity(cost.card());
+                if (!"COMPLETE".equals(entity.get("coverage"))) { omitEvidence(ledger); return null; }
+                tag = "ENGINE_COST";
+                body = Map.of("entity", entity.get("value"), "outcome", cost.accepted() ? "ACCEPTED" : "DECLINED");
+            } else { return null; }
+        }
+        final AiChoiceEvent value = evidence(tag, body);
+        if (!open()) { return null; }
+        if (ledger != null) { ledger.evidenceAttempt(); }
+        return value;
+    }
+
+    boolean observedClose(final forge.game.event.CombatObservationContext fact, final forge.game.event.Event event) {
+        if (event != null || !(fact instanceof forge.game.event.CombatObservationContext.Close close)
+                || close.outcome() == null) { return false; }
+        final var outcome = close.outcome();
+        return (outcome == forge.game.event.CombatObservationContext.CloseOutcome.COMMITTED
+                || outcome == forge.game.event.CombatObservationContext.CloseOutcome.RETRY
+                || outcome == forge.game.event.CombatObservationContext.CloseOutcome.CANCELLED
+                || outcome == forge.game.event.CombatObservationContext.CloseOutcome.ERROR)
+                && (!"ERROR".equals(nativeStatus) || outcome == forge.game.event.CombatObservationContext.CloseOutcome.ERROR);
+    }
+
+    private boolean admitEvidence(final AiObservationAccounting ledger) {
+        if (evidenceCount < 16) { return true; }
+        omitEvidence(ledger); return false;
+    }
+
+    private void omitEvidence(final AiObservationAccounting ledger) {
+        if (omittedEvidence == Long.MAX_VALUE) {
+            if (ledger != null) { ledger.incomplete(); }
+        } else { omittedEvidence++; }
+    }
+
+    private AiChoiceEvent evidence(final String tag, final Map<String, Object> body) {
+        final var record = record("EVIDENCE");
+        record.put("ordinal", ++evidenceCount); record.put("tag", tag); record.put("body", body);
+        return new AiChoiceEvent(record);
+    }
 
     static <T> T observeDeclaration(final PlayerControllerAi owner, final Player subject, final Combat combat,
             final CombatDeclarationRequest request, final CombatDeclarationRequest.Origin origin, final Supplier<T> callback) {
@@ -117,6 +193,8 @@ final class AiCombatRecorder {
             if (current == null || !open()) { return; }
             if (accounting != null) { accounting.terminalAttempt(); }
             current.fireEvent(event);
+            terminalReturned = true;
+            nativeStatus = status;
             if (accounting != null) { accounting.terminalReturned(); }
         } catch (RuntimeException failure) {
             final Game current = game;

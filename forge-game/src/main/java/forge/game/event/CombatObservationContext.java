@@ -7,6 +7,7 @@ import forge.game.combat.CombatRequest;
 
 /** Borrowed synchronous engine facts, never EventBus payloads or commands. */
 public sealed interface CombatObservationContext extends EngineObservationContext {
+    CombatRequest request();
     record Cost(CombatDeclarationRequest request, Card card, boolean accepted) implements CombatObservationContext { }
     record Repair(CombatDeclarationRequest request, Combat combat) implements CombatObservationContext { }
     record Commit(CombatDeclarationRequest request, Combat combat) implements CombatObservationContext { }

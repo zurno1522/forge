@@ -598,160 +598,198 @@ public class PhaseHandler implements IHasForgeLog {
         }
     }
 
-    private void declareAttackersTurnBasedAction() {
-        if (getActivePlayers().anyMatch(CombatUtil::canAttack)) {
-            boolean success = false;
-            do {
-                if (game.isGameOver()) { // they just like to close window at any moment
-                    return;
-                }
-
-                // each member of an attacking team adds their own creatures to the one attack (CR 805.10b)
-                for (final Player attacker : getActivePlayers()) {
-                    if (!CombatUtil.canAttack(attacker)) {
-                        continue;
-                    }
-                    final Player declarer = Objects.requireNonNullElse(attacker.getDeclaresAttackers(), attacker);
-                    if (!game.getUndoManager().isOwner(declarer)) {
-                        game.getUndoManager().barrier("Opponent declared attackers");
-                    }
-                    declarer.getController().declareAttackersWithContext(attacker, combat,
-                            new CombatDeclarationRequest(CombatDeclarationRequest.Origin.PHASE_ATTACK_DECLARATION,
-                                    declarer, attacker, combat));
-                }
-                combat.removeAbsentCombatants();
-
-                success = CombatUtil.validateAttackers(combat);
-                if (!success) {
-                    for (final Player attacker : getActivePlayers()) {
-                        Objects.requireNonNullElse(attacker.getDeclaresAttackers(), attacker).getController().notifyOfValue(null, null, "Attack declaration invalid");
-                    }
-                    continue;
-                }
-
-                final CardCollection untapFromCancel = new CardCollection();
-                // do a full loop first so attackers can't be used to pay for Propaganda
-                for (final Card attacker : combat.getAttackers()) {
-                    if (!attacker.attackVigilance()) {
-                        // set tapped to true without firing triggers because it may affect propaganda costs
-                        attacker.setTapped(true);
-                        untapFromCancel.add(attacker);
-                    }
-                }
-
-                // CR 508.1g, where each attacking player of a team chooses for their own creatures
-                final List<Card> possibleExerters = new ArrayList<>();
-                for (final Player attacker : getActivePlayers()) {
-                    final Player declarer = Objects.requireNonNullElse(attacker.getDeclaresAttackers(), attacker);
-                    final CardCollection own = CardLists.filterControlledBy(combat.getAttackers(), attacker);
-                    final List<Card> exerters = CombatUtil.getOptionalAttackCostCreatures(own, CostExert.class);
-                    if (!exerters.isEmpty()) {
-                        possibleExerters.addAll(declarer.getController().exertAttackers(exerters));
-                    }
-                    final List<Card> enlisters = CombatUtil.getOptionalAttackCostCreatures(own, CostEnlist.class);
-                    if (!enlisters.isEmpty()) {
-                        // TODO might want to skip if can't be paid
-                        possibleExerters.addAll(declarer.getController().enlistAttackers(enlisters));
-                    }
-                }
-
-                for (final Card attacker : combat.getAttackers()) {
-                    // TODO currently doesn't refund previous attackers (can really only happen if you cancel paying for a creature with an attack requirement that could be satisfied without a tax)
-                    final boolean canAttack = CombatUtil.checkPropagandaEffects(game, attacker, combat, possibleExerters);
-
-                    if (!canAttack) {
-                        combat.removeFromCombat(attacker);
-                        if (untapFromCancel.contains(attacker)) {
-                            attacker.setTapped(false);
-                        }
-                        success = CombatUtil.validateAttackers(combat);
-                        if (!success) {
-                            for (Card c : untapFromCancel) {
-                                c.setTapped(false);
-                            }
-                            // might have been sacrificed while paying
-                            combat.removeAbsentCombatants();
-                            combat.initConstraints();
-                            break;
-                        }
-                    }
-                }
-            } while (!success);
-
-            CardCollection tapped = new CardCollection();
-            for (final Card attacker : combat.getAttackers()) {
-                if (!attacker.attackVigilance()) {
-                    attacker.setTapped(false);
-                    if (attacker.tap(true, null, null)) tapped.add(attacker);
-                }
-            }
-            if (!tapped.isEmpty()) {
-                final Map<AbilityKey, Object> runParams = AbilityKey.newMap();
-                runParams.put(AbilityKey.Cards, tapped);
-                game.getTriggerHandler().runTrigger(TriggerType.TapAll, runParams, false);
-            }
+    /** Observing an error-close must not replace the native failure already in flight. */
+    private void closeCombatOnFailure(final CombatDeclarationRequest request, final Throwable failure) {
+        if (request == null) { return; }
+        try { game.observeEngine(new CombatObservationContext.Close(request, CombatObservationContext.CloseOutcome.ERROR)); }
+        catch (RuntimeException | Error observationFailure) {
+            if (observationFailure != failure) { failure.addSuppressed(observationFailure); }
         }
-
-        if (game.isGameOver()) { // they just like to close window at any moment
-            return;
-        }
-
-        game.getTriggerHandler().resetActiveTriggers();
-
-        // Prepare and fire event 'attackers declared'
-        Multimap<GameEntity, Card> attackersMap = ArrayListMultimap.create();
-        for (GameEntity ge : combat.getDefenders()) {
-            attackersMap.putAll(ge, combat.getAttackersOf(ge));
-        }
-        game.fireEvent(new GameEventAttackersDeclared(playerTurn, attackersMap));
-
-        // CR 805.10c: with several attacking players, a trigger keyed to an attacking player runs once for each of them,
-        // and any other trigger runs once for the whole attack
-        final PlayerCollection attackingPlayers = game.getPlayersInTurnOrder(playerTurn).filter(p -> combat.getAttackers().anyMatch(c -> p.equals(c.getController())));
-        final boolean team = attackingPlayers.size() > 1;
-        // a null run stands for the whole attack
-        final List<Player> runs = new ArrayList<>();
-        if (team) {
-            runs.add(null);
-        }
-        runs.addAll(attackingPlayers);
-        for (final Player attacker : runs) {
-            final CardCollection attackers = attacker == null ? combat.getAttackers() : CardLists.filterControlledBy(combat.getAttackers(), attacker);
-            List<GameEntity> attackedTarget = new ArrayList<>();
-            for (GameEntity ge : combat.getDefenders()) {
-                final CardCollection attackersOf = attacker == null ? combat.getAttackersOf(ge) : CardLists.filterControlledBy(combat.getAttackersOf(ge), attacker);
-                if (!attackersOf.isEmpty()) {
-                    final Map<AbilityKey, Object> runParams = AbilityKey.newMap();
-                    runParams.put(AbilityKey.Attackers, attackersOf);
-                    runParams.put(AbilityKey.AttackingPlayer, attacker == null ? playerTurn : attacker);
-                    if (team) {
-                        runParams.put(AbilityKey.OneOfAttackingTeam, attacker != null);
-                    }
-                    runParams.put(AbilityKey.AttackedTarget, Collections.singletonList(ge));
-                    attackedTarget.add(ge);
-                    game.getTriggerHandler().runTrigger(TriggerType.AttackersDeclaredOneTarget, runParams, false);
-                }
-            }
-            final Map<AbilityKey, Object> runParams = AbilityKey.newMap();
-            runParams.put(AbilityKey.Attackers, attackers);
-            runParams.put(AbilityKey.AttackingPlayer, attacker == null ? playerTurn : attacker);
-            runParams.put(AbilityKey.AttackedTarget, attackedTarget);
-            if (team) {
-                runParams.put(AbilityKey.OneOfAttackingTeam, attacker != null);
-            }
-            game.getTriggerHandler().runTrigger(TriggerType.AttackersDeclared, runParams, false);
-        }
-
-        for (final Card c : combat.getAttackers()) {
-            CombatUtil.checkDeclaredAttacker(game, c, combat, true);
-        }
-
-        game.getTriggerHandler().resetActiveTriggers();
-        game.updateCombatForView();
-        game.fireEvent(new GameEventCombatChanged());
     }
 
-    private void declareBlockersFor(final Player p) {
+    private void declareAttackersTurnBasedAction() {
+        CombatDeclarationRequest request = null;
+        try {
+            if (getActivePlayers().anyMatch(CombatUtil::canAttack)) {
+                boolean success = false;
+                do {
+                    if (game.isGameOver()) { // they just like to close window at any moment
+                        return;
+                    }
+
+                    // each member of an attacking team adds their own creatures to the one attack (CR 805.10b)
+                    for (final Player attacker : getActivePlayers()) {
+                        if (!CombatUtil.canAttack(attacker)) {
+                            continue;
+                        }
+                        final Player declarer = Objects.requireNonNullElse(attacker.getDeclaresAttackers(), attacker);
+                        if (!game.getUndoManager().isOwner(declarer)) {
+                            game.getUndoManager().barrier("Opponent declared attackers");
+                        }
+                        final CombatDeclarationRequest received = new CombatDeclarationRequest(
+                                CombatDeclarationRequest.Origin.PHASE_ATTACK_DECLARATION, declarer, attacker, combat);
+                        if (attacker == playerTurn) { request = received; }
+                        declarer.getController().declareAttackersWithContext(attacker, combat, received);
+                    }
+                    combat.removeAbsentCombatants();
+                    if (request != null) { game.observeEngine(new CombatObservationContext.Repair(request, combat)); }
+
+                    success = CombatUtil.validateAttackers(combat);
+                    if (!success) {
+                        for (final Player attacker : getActivePlayers()) {
+                            Objects.requireNonNullElse(attacker.getDeclaresAttackers(), attacker).getController().notifyOfValue(null, null, "Attack declaration invalid");
+                        }
+                        if (request != null) {
+                            final CombatDeclarationRequest closing = request;
+                            request = null;
+                            game.observeEngine(new CombatObservationContext.Close(closing, CombatObservationContext.CloseOutcome.RETRY));
+                        }
+                        continue;
+                    }
+
+                    final CardCollection untapFromCancel = new CardCollection();
+                    // do a full loop first so attackers can't be used to pay for Propaganda
+                    for (final Card attacker : combat.getAttackers()) {
+                        if (!attacker.attackVigilance()) {
+                            // set tapped to true without firing triggers because it may affect propaganda costs
+                            attacker.setTapped(true);
+                            untapFromCancel.add(attacker);
+                        }
+                    }
+
+                    // CR 508.1g, where each attacking player of a team chooses for their own creatures
+                    final List<Card> possibleExerters = new ArrayList<>();
+                    for (final Player attacker : getActivePlayers()) {
+                        final Player declarer = Objects.requireNonNullElse(attacker.getDeclaresAttackers(), attacker);
+                        final CardCollection own = CardLists.filterControlledBy(combat.getAttackers(), attacker);
+                        final List<Card> exerters = CombatUtil.getOptionalAttackCostCreatures(own, CostExert.class);
+                        if (!exerters.isEmpty()) {
+                            possibleExerters.addAll(declarer.getController().exertAttackers(exerters));
+                        }
+                        final List<Card> enlisters = CombatUtil.getOptionalAttackCostCreatures(own, CostEnlist.class);
+                        if (!enlisters.isEmpty()) {
+                            // TODO might want to skip if can't be paid
+                            possibleExerters.addAll(declarer.getController().enlistAttackers(enlisters));
+                        }
+                    }
+
+                    for (final Card attacker : combat.getAttackers()) {
+                        // TODO currently doesn't refund previous attackers (can really only happen if you cancel paying for a creature with an attack requirement that could be satisfied without a tax)
+                        final boolean canAttack = CombatUtil.checkPropagandaEffects(game, attacker, combat, possibleExerters);
+                        if (request != null) { game.observeEngine(new CombatObservationContext.Cost(request, attacker, canAttack)); }
+
+                        if (!canAttack) {
+                            combat.removeFromCombat(attacker);
+                            if (request != null) { game.observeEngine(new CombatObservationContext.Repair(request, combat)); }
+                            if (untapFromCancel.contains(attacker)) {
+                                attacker.setTapped(false);
+                            }
+                            success = CombatUtil.validateAttackers(combat);
+                            if (!success) {
+                                for (Card c : untapFromCancel) {
+                                    c.setTapped(false);
+                                }
+                                // might have been sacrificed while paying
+                                combat.removeAbsentCombatants();
+                                combat.initConstraints();
+                                break;
+                            }
+                        }
+                    }
+                    if (!success && request != null) {
+                        final CombatDeclarationRequest closing = request;
+                        request = null;
+                        game.observeEngine(new CombatObservationContext.Close(closing, CombatObservationContext.CloseOutcome.RETRY));
+                    }
+                } while (!success);
+
+                CardCollection tapped = new CardCollection();
+                for (final Card attacker : combat.getAttackers()) {
+                    if (!attacker.attackVigilance()) {
+                        attacker.setTapped(false);
+                        if (attacker.tap(true, null, null)) tapped.add(attacker);
+                    }
+                }
+                if (!tapped.isEmpty()) {
+                    final Map<AbilityKey, Object> runParams = AbilityKey.newMap();
+                    runParams.put(AbilityKey.Cards, tapped);
+                    game.getTriggerHandler().runTrigger(TriggerType.TapAll, runParams, false);
+                }
+            }
+
+            if (game.isGameOver()) { // they just like to close window at any moment
+                return;
+            }
+
+            game.getTriggerHandler().resetActiveTriggers();
+
+            // Prepare and fire event 'attackers declared'
+            Multimap<GameEntity, Card> attackersMap = ArrayListMultimap.create();
+            for (GameEntity ge : combat.getDefenders()) {
+                attackersMap.putAll(ge, combat.getAttackersOf(ge));
+            }
+            game.fireEvent(new GameEventAttackersDeclared(playerTurn, attackersMap),
+                    request == null ? null : new CombatObservationContext.Commit(request, combat));
+            if (request != null) {
+                final CombatDeclarationRequest closing = request;
+                request = null;
+                game.observeEngine(new CombatObservationContext.Close(closing, CombatObservationContext.CloseOutcome.COMMITTED));
+            }
+
+            // CR 805.10c: with several attacking players, a trigger keyed to an attacking player runs once for each of them,
+            // and any other trigger runs once for the whole attack
+            final PlayerCollection attackingPlayers = game.getPlayersInTurnOrder(playerTurn).filter(p -> combat.getAttackers().anyMatch(c -> p.equals(c.getController())));
+            final boolean team = attackingPlayers.size() > 1;
+            // a null run stands for the whole attack
+            final List<Player> runs = new ArrayList<>();
+            if (team) {
+                runs.add(null);
+            }
+            runs.addAll(attackingPlayers);
+            for (final Player attacker : runs) {
+                final CardCollection attackers = attacker == null ? combat.getAttackers() : CardLists.filterControlledBy(combat.getAttackers(), attacker);
+                List<GameEntity> attackedTarget = new ArrayList<>();
+                for (GameEntity ge : combat.getDefenders()) {
+                    final CardCollection attackersOf = attacker == null ? combat.getAttackersOf(ge) : CardLists.filterControlledBy(combat.getAttackersOf(ge), attacker);
+                    if (!attackersOf.isEmpty()) {
+                        final Map<AbilityKey, Object> runParams = AbilityKey.newMap();
+                        runParams.put(AbilityKey.Attackers, attackersOf);
+                        runParams.put(AbilityKey.AttackingPlayer, attacker == null ? playerTurn : attacker);
+                        if (team) {
+                            runParams.put(AbilityKey.OneOfAttackingTeam, attacker != null);
+                        }
+                        runParams.put(AbilityKey.AttackedTarget, Collections.singletonList(ge));
+                        attackedTarget.add(ge);
+                        game.getTriggerHandler().runTrigger(TriggerType.AttackersDeclaredOneTarget, runParams, false);
+                    }
+                }
+                final Map<AbilityKey, Object> runParams = AbilityKey.newMap();
+                runParams.put(AbilityKey.Attackers, attackers);
+                runParams.put(AbilityKey.AttackingPlayer, attacker == null ? playerTurn : attacker);
+                runParams.put(AbilityKey.AttackedTarget, attackedTarget);
+                if (team) {
+                    runParams.put(AbilityKey.OneOfAttackingTeam, attacker != null);
+                }
+                game.getTriggerHandler().runTrigger(TriggerType.AttackersDeclared, runParams, false);
+            }
+
+            for (final Card c : combat.getAttackers()) {
+                CombatUtil.checkDeclaredAttacker(game, c, combat, true);
+            }
+
+            game.getTriggerHandler().resetActiveTriggers();
+            game.updateCombatForView();
+            game.fireEvent(new GameEventCombatChanged());
+        } catch (RuntimeException | Error failure) {
+            closeCombatOnFailure(request, failure);
+            request = null;
+            throw failure;
+        } finally {
+            if (request != null) { game.observeEngine(new CombatObservationContext.Close(request, CombatObservationContext.CloseOutcome.CANCELLED)); }
+        }
+    }
+
+    private CombatDeclarationRequest declareBlockersFor(final Player p) {
         // Apply Odric's effect here
         Player whoDeclaresBlockers = Objects.requireNonNullElse(p.getDeclaresBlockers(), p);
         if (CombatUtil.canBlock(p, combat)) {
@@ -764,186 +802,214 @@ public class PhaseHandler implements IHasForgeLog {
                     game.getUndoManager().barrier("Opponent declared blockers");
                 }
                 // If not replaced, run normal declare blockers
-                whoDeclaresBlockers.getController().declareBlockersWithContext(p, combat,
-                        new CombatDeclarationRequest(CombatDeclarationRequest.Origin.PHASE_BLOCK_DECLARATION,
-                                whoDeclaresBlockers, p, combat));
+                final CombatDeclarationRequest request = new CombatDeclarationRequest(
+                        CombatDeclarationRequest.Origin.PHASE_BLOCK_DECLARATION, whoDeclaresBlockers, p, combat);
+                try { whoDeclaresBlockers.getController().declareBlockersWithContext(p, combat, request); }
+                catch (RuntimeException | Error failure) { closeCombatOnFailure(request, failure); throw failure; }
+                return request;
             }
         }
+        return null;
     }
 
     private void declareBlockersTurnBasedAction() {
-        Player p = playerTurn;
-        final PlayerCollection declared = new PlayerCollection();
+        CombatDeclarationRequest request = null;
+        try {
+            Player p = playerTurn;
+            final PlayerCollection declared = new PlayerCollection();
 
-        do {
-            p = game.getNextPlayerAfter(p);
-            if (!combat.isPlayerAttacked(p) || declared.contains(p)) {
-                continue;
-            }
-            // CR 805.10d: a defending team declares one combined block, and declares again until it is legal as a whole
-            final PlayerCollection defendingTeam = p.getSharedTeam();
-            declared.addAll(defendingTeam);
-            String teamError;
             do {
-                for (final Player defender : defendingTeam) {
-                    declareBlockersFor(defender);
-                    if (game.isGameOver()) { // they just like to close window at any moment
-                        return;
-                    }
+                p = game.getNextPlayerAfter(p);
+                if (!combat.isPlayerAttacked(p) || declared.contains(p)) {
+                    continue;
                 }
-                teamError = defendingTeam.size() > 1 ? CombatUtil.validateTeamBlock(combat, p) : null;
-                if (teamError != null) {
+                // CR 805.10d: a defending team declares one combined block, and declares again until it is legal as a whole
+                final PlayerCollection defendingTeam = p.getSharedTeam();
+                declared.addAll(defendingTeam);
+                String teamError;
+                do {
                     for (final Player defender : defendingTeam) {
-                        Objects.requireNonNullElse(defender.getDeclaresBlockers(), defender).getController().notifyOfValue(null, null, teamError);
-                    }
-                }
-            } while (teamError != null);
-
-            // Handles removing cards like Mogg Flunkies from combat if group block didn't occur
-            for (Card blocker : CardLists.filterControlledBy(combat.getAllBlockers(), defendingTeam)) {
-                final List<Card> attackers = combat.getAttackersBlockedBy(blocker);
-                for (Card attacker : attackers) {
-                    boolean hasPaid = CombatUtil.payRequiredBlockCosts(game, blocker, attacker);
-
-                    if (!hasPaid) {
-                        combat.removeBlockAssignment(attacker, blocker);
-                    }
-                }
-            }
-
-            // We may need to do multiple iterations removing blockers, since removing one may invalidate
-            // others. The loop below is structured so that if no blockers were removed, no extra passes
-            // are needed.
-            boolean reachedSteadyState;
-            do {
-                reachedSteadyState = true;
-                List<Card> remainingBlockers = CardLists.filterControlledBy(combat.getAllBlockers(), defendingTeam);
-                for (Card c : remainingBlockers) {
-                    boolean removeBlocker = false;
-                    boolean cantBlockAlone = c.hasKeyword("CARDNAME can't attack or block alone.") || c.hasKeyword("CARDNAME can't block alone.");
-                    if (remainingBlockers.size() < 2 && cantBlockAlone) {
-                        removeBlocker = true;
-                    } else if (remainingBlockers.size() < 3 && c.hasKeyword("CARDNAME can't block unless at least two other creatures block.")) {
-                        removeBlocker = true;
-                    } else if (c.hasKeyword("CARDNAME can't block unless a creature with greater power also blocks.")) {
-                        removeBlocker = true;
-                        int power = c.getNetPower();
-                        // Note: This is O(n^2), but there shouldn't generally be many creatures with the above keyword.
-                        for (Card c2 : remainingBlockers) {
-                            if (c2.getNetPower() > power) {
-                                removeBlocker = false;
-                                break;
-                            }
+                        final CombatDeclarationRequest received = declareBlockersFor(defender);
+                        if (defender == p) { request = received; }
+                        if (game.isGameOver()) { // they just like to close window at any moment
+                            return;
                         }
                     }
-                    if (removeBlocker) {
-                        combat.undoBlockingAssignment(c);
-                        reachedSteadyState = false;
+                    teamError = defendingTeam.size() > 1 ? CombatUtil.validateTeamBlock(combat, p) : null;
+                    if (teamError != null) {
+                        if (request != null) {
+                            final CombatDeclarationRequest closing = request;
+                            request = null;
+                            game.observeEngine(new CombatObservationContext.Close(closing, CombatObservationContext.CloseOutcome.RETRY));
+                        }
+                        for (final Player defender : defendingTeam) {
+                            Objects.requireNonNullElse(defender.getDeclaresBlockers(), defender).getController().notifyOfValue(null, null, teamError);
+                        }
+                    }
+                } while (teamError != null);
+
+                // Handles removing cards like Mogg Flunkies from combat if group block didn't occur
+                for (Card blocker : CardLists.filterControlledBy(combat.getAllBlockers(), defendingTeam)) {
+                    final List<Card> attackers = combat.getAttackersBlockedBy(blocker);
+                    for (Card attacker : attackers) {
+                        boolean hasPaid = CombatUtil.payRequiredBlockCosts(game, blocker, attacker);
+                        if (request != null) { game.observeEngine(new CombatObservationContext.Cost(request, blocker, hasPaid)); }
+
+                        if (!hasPaid) {
+                            combat.removeBlockAssignment(attacker, blocker);
+                            if (request != null) { game.observeEngine(new CombatObservationContext.Repair(request, combat)); }
+                        }
                     }
                 }
-            } while (!reachedSteadyState);
 
-            // Team is done declaring blockers - redraw UI at this point
-
-            for (final Player defender : defendingTeam) {
-                // map: defender => (many) attacker => (many) blocker
-                Map<GameEntity, Multimap<Card, Card>> blockers = Maps.newHashMap();
-                for (GameEntity ge : combat.getDefendersControlledBy(defender)) {
-                    Multimap<Card, Card> protectThisDefender = MultimapBuilder.hashKeys().arrayListValues().build();
-                    for (Card att : combat.getAttackersOf(ge)) {
-                        protectThisDefender.putAll(att, combat.getBlockers(att).isEmpty() ? List.of(att) : combat.getBlockers(att));
+                // We may need to do multiple iterations removing blockers, since removing one may invalidate
+                // others. The loop below is structured so that if no blockers were removed, no extra passes
+                // are needed.
+                boolean reachedSteadyState;
+                do {
+                    reachedSteadyState = true;
+                    List<Card> remainingBlockers = CardLists.filterControlledBy(combat.getAllBlockers(), defendingTeam);
+                    for (Card c : remainingBlockers) {
+                        boolean removeBlocker = false;
+                        boolean cantBlockAlone = c.hasKeyword("CARDNAME can't attack or block alone.") || c.hasKeyword("CARDNAME can't block alone.");
+                        if (remainingBlockers.size() < 2 && cantBlockAlone) {
+                            removeBlocker = true;
+                        } else if (remainingBlockers.size() < 3 && c.hasKeyword("CARDNAME can't block unless at least two other creatures block.")) {
+                            removeBlocker = true;
+                        } else if (c.hasKeyword("CARDNAME can't block unless a creature with greater power also blocks.")) {
+                            removeBlocker = true;
+                            int power = c.getNetPower();
+                            // Note: This is O(n^2), but there shouldn't generally be many creatures with the above keyword.
+                            for (Card c2 : remainingBlockers) {
+                                if (c2.getNetPower() > power) {
+                                    removeBlocker = false;
+                                    break;
+                                }
+                            }
+                        }
+                        if (removeBlocker) {
+                            combat.undoBlockingAssignment(c);
+                            if (request != null) { game.observeEngine(new CombatObservationContext.Repair(request, combat)); }
+                            reachedSteadyState = false;
+                        }
                     }
-                    blockers.put(ge, protectThisDefender);
-                }
-                game.fireEvent(new GameEventBlockersDeclared(defender, blockers));
-            }
-        } while (p != playerTurn);
+                } while (!reachedSteadyState);
 
-        // CR 509.2
-        combat.orderBlockersForDamageAssignment();
-        // CR 509.3
-        combat.orderAttackersForDamageAssignment();
+                // Team is done declaring blockers - redraw UI at this point
 
-        combat.removeAbsentCombatants();
-
-        combat.fireTriggersForUnblockedAttackers(game);
-
-        final List<Card> declaredBlockers = combat.getAllBlockers();
-        if (!declaredBlockers.isEmpty()) {
-            final List<Card> blockedAttackers = Lists.newArrayList();
-            for (final Card blocker : declaredBlockers) {
-                for (final Card blockedAttacker : combat.getAttackersBlockedBy(blocker)) {
-                    if (!blockedAttackers.contains(blockedAttacker)) {
-                        blockedAttackers.add(blockedAttacker);
+                for (final Player defender : defendingTeam) {
+                    // map: defender => (many) attacker => (many) blocker
+                    Map<GameEntity, Multimap<Card, Card>> blockers = Maps.newHashMap();
+                    for (GameEntity ge : combat.getDefendersControlledBy(defender)) {
+                        Multimap<Card, Card> protectThisDefender = MultimapBuilder.hashKeys().arrayListValues().build();
+                        for (Card att : combat.getAttackersOf(ge)) {
+                            protectThisDefender.putAll(att, combat.getBlockers(att).isEmpty() ? List.of(att) : combat.getBlockers(att));
+                        }
+                        blockers.put(ge, protectThisDefender);
+                    }
+                    final boolean matching = request != null && request.subject() == defender;
+                    game.fireEvent(new GameEventBlockersDeclared(defender, blockers),
+                            matching ? new CombatObservationContext.Commit(request, combat) : null);
+                    if (matching) {
+                        final CombatDeclarationRequest closing = request;
+                        request = null;
+                        game.observeEngine(new CombatObservationContext.Close(closing, CombatObservationContext.CloseOutcome.COMMITTED));
                     }
                 }
-            }
-            final Map<AbilityKey, Object> bdRunParams = AbilityKey.newMap();
-            bdRunParams.put(AbilityKey.Blockers, declaredBlockers);
-            bdRunParams.put(AbilityKey.Attackers, blockedAttackers);
-            game.getTriggerHandler().runTrigger(TriggerType.BlockersDeclared, bdRunParams, false);
-        }
+            } while (p != playerTurn);
 
-        for (final Card c1 : combat.getAllBlockers()) {
-            if (c1.getDamageHistory().getCreatureBlockedThisCombat()) {
-                continue;
-            }
+            // CR 509.2
+            combat.orderBlockersForDamageAssignment();
+            // CR 509.3
+            combat.orderAttackersForDamageAssignment();
 
-            final Map<AbilityKey, Object> runParams = AbilityKey.newMap();
-            runParams.put(AbilityKey.Blocker, c1);
-            runParams.put(AbilityKey.Attackers, combat.getAttackersBlockedBy(c1));
-            game.getTriggerHandler().runTrigger(TriggerType.Blocks, runParams, false);
+            combat.removeAbsentCombatants();
 
-            c1.getDamageHistory().setCreatureBlockedThisCombat(true);
-            c1.getDamageHistory().clearNotBlockedSinceLastUpkeepOf();
-        }
+            combat.fireTriggersForUnblockedAttackers(game);
 
-        List<Card> blocked = Lists.newArrayList();
-        Map<Long, Card> lkiCache = Maps.newHashMap();
-
-        for (final Card a : combat.getAttackers()) {
-            if (combat.isBlocked(a)) {
-                a.getDamageHistory().clearNotBeenBlockedSinceLastUpkeepOf();
+            final List<Card> declaredBlockers = combat.getAllBlockers();
+            if (!declaredBlockers.isEmpty()) {
+                final List<Card> blockedAttackers = Lists.newArrayList();
+                for (final Card blocker : declaredBlockers) {
+                    for (final Card blockedAttacker : combat.getAttackersBlockedBy(blocker)) {
+                        if (!blockedAttackers.contains(blockedAttacker)) {
+                            blockedAttackers.add(blockedAttacker);
+                        }
+                    }
+                }
+                final Map<AbilityKey, Object> bdRunParams = AbilityKey.newMap();
+                bdRunParams.put(AbilityKey.Blockers, declaredBlockers);
+                bdRunParams.put(AbilityKey.Attackers, blockedAttackers);
+                game.getTriggerHandler().runTrigger(TriggerType.BlockersDeclared, bdRunParams, false);
             }
 
-            final List<Card> blockers = combat.getBlockers(a);
-            if (blockers.isEmpty()) {
-                continue;
-            }
+            for (final Card c1 : combat.getAllBlockers()) {
+                if (c1.getDamageHistory().getCreatureBlockedThisCombat()) {
+                    continue;
+                }
 
-            blocked.add(a);
-
-            {
                 final Map<AbilityKey, Object> runParams = AbilityKey.newMap();
-                runParams.put(AbilityKey.Attacker, a);
-                runParams.put(AbilityKey.Blockers, blockers);
-                runParams.put(AbilityKey.Defender, combat.getDefenderByAttacker(a));
-                runParams.put(AbilityKey.DefendingPlayer, combat.getDefenderPlayerByAttacker(a));
-                game.getTriggerHandler().runTrigger(TriggerType.AttackerBlocked, runParams, false);
+                runParams.put(AbilityKey.Blocker, c1);
+                runParams.put(AbilityKey.Attackers, combat.getAttackersBlockedBy(c1));
+                game.getTriggerHandler().runTrigger(TriggerType.Blocks, runParams, false);
+
+                c1.getDamageHistory().setCreatureBlockedThisCombat(true);
+                c1.getDamageHistory().clearNotBlockedSinceLastUpkeepOf();
             }
 
-            // Run this trigger once for each blocker
-            for (final Card b : blockers) {
-                b.addBlockedThisTurn(CardCopyService.getLKICopy(a, lkiCache));
-                a.addBlockedByThisTurn(CardCopyService.getLKICopy(b, lkiCache));
+            List<Card> blocked = Lists.newArrayList();
+            Map<Long, Card> lkiCache = Maps.newHashMap();
 
-            	final Map<AbilityKey, Object> runParams = AbilityKey.newMap();
-                runParams.put(AbilityKey.Attacker, a);
-                runParams.put(AbilityKey.Blocker, b);
-            	game.getTriggerHandler().runTrigger(TriggerType.AttackerBlockedByCreature, runParams, false);
+            for (final Card a : combat.getAttackers()) {
+                if (combat.isBlocked(a)) {
+                    a.getDamageHistory().clearNotBeenBlockedSinceLastUpkeepOf();
+                }
+
+                final List<Card> blockers = combat.getBlockers(a);
+                if (blockers.isEmpty()) {
+                    continue;
+                }
+
+                blocked.add(a);
+
+                {
+                    final Map<AbilityKey, Object> runParams = AbilityKey.newMap();
+                    runParams.put(AbilityKey.Attacker, a);
+                    runParams.put(AbilityKey.Blockers, blockers);
+                    runParams.put(AbilityKey.Defender, combat.getDefenderByAttacker(a));
+                    runParams.put(AbilityKey.DefendingPlayer, combat.getDefenderPlayerByAttacker(a));
+                    game.getTriggerHandler().runTrigger(TriggerType.AttackerBlocked, runParams, false);
+                }
+
+                // Run this trigger once for each blocker
+                for (final Card b : blockers) {
+                    b.addBlockedThisTurn(CardCopyService.getLKICopy(a, lkiCache));
+                    a.addBlockedByThisTurn(CardCopyService.getLKICopy(b, lkiCache));
+
+                    final Map<AbilityKey, Object> runParams = AbilityKey.newMap();
+                    runParams.put(AbilityKey.Attacker, a);
+                    runParams.put(AbilityKey.Blocker, b);
+                    game.getTriggerHandler().runTrigger(TriggerType.AttackerBlockedByCreature, runParams, false);
+                }
+
+                a.getDamageHistory().setCreatureGotBlockedThisCombat(true);
             }
 
-            a.getDamageHistory().setCreatureGotBlockedThisCombat(true);
-        }
+            if (!blocked.isEmpty()) {
+                final Map<AbilityKey, Object> runParams = AbilityKey.newMap();
+                runParams.put(AbilityKey.Attackers, blocked);
+                game.getTriggerHandler().runTrigger(TriggerType.AttackerBlockedOnce, runParams, false);
+            }
 
-        if (!blocked.isEmpty()) {
-            final Map<AbilityKey, Object> runParams = AbilityKey.newMap();
-            runParams.put(AbilityKey.Attackers, blocked);
-            game.getTriggerHandler().runTrigger(TriggerType.AttackerBlockedOnce, runParams, false);
+            game.updateCombatForView();
+            game.fireEvent(new GameEventCombatChanged());
+        } catch (RuntimeException | Error failure) {
+            closeCombatOnFailure(request, failure);
+            request = null;
+            throw failure;
+        } finally {
+            if (request != null) { game.observeEngine(new CombatObservationContext.Close(request, CombatObservationContext.CloseOutcome.CANCELLED)); }
         }
-
-        game.updateCombatForView();
-        game.fireEvent(new GameEventCombatChanged());
     }
 
     public void restart() {

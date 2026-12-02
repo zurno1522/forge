@@ -12,7 +12,7 @@ until work cannot proceed, with a separate review/commit per item, repairs of
 current/prior-scope defects before progressing, and new gaps owned/reprioritized.
 **F3-E2-T2** is now Complete (scoped) after completed F1-E4-T5.
 Current selection is **F3-E2-T3**; consumer/capture/native declaration activation
-and actual artifact validation are complete; F3-E2-T4 declaration evidence is next. Follow F3-E2-T3
+and actual artifact validation are complete; F3-E2-T4 native stage/worker evidence is next after completed ST1 engine continuation. Follow F3-E2-T3
 paired recorder/reader, T4 declaration evidence, T5 ordering/damage witnesses,
 and T6 actual-manifest validation in dependency order. Then apply the same process
 to the concrete reactive/mulligan tasks. Select/decompose each before editing;
@@ -1126,3 +1126,59 @@ actual game; reconciled stale feature-index status and producer availability
 prose. Missing stage/worker/engine continuation evidence is the already selected
 **F3-E2-T4**, not a reason to fabricate closes. Actual order/damage callers remain
 T5 and initial combat-manifest review T6. Continue T4 next under current authority.
+
+## F3-E2-T4 selected decomposition
+
+- **F3-E2-T4-ST1 — Complete (scoped):** retain the exact declaration request only
+  through its native engine attempt; emit cost/repair/retry/commit/close contexts
+  at actual continuation points. The collector prepares bounded detached facts
+  before its monitor, writes an existing declared event first, then its evidence
+  before original bus delivery. Separate receipt accounting; no event recursion.
+  Match request identity/current owner and actual event family/subject, cap all
+  nonclosing evidence at 16 and reserve the observed close. Preserve native
+  exceptions even if error-close observation also throws. Test real phase,
+  multi-opponent actors, same-valued distinct requests, wrong-event/foreign
+  contexts, caps/budget, source failure and exact original event ordering.
+- **F3-E2-T4-ST2 — Selected next:** actual native declaration stage/expiry/search/
+  repair checkpoints, scoped to the original engine-thread frame; no heuristic
+  rerun or added rule computation. Test real native branches and bounded stages.
+- **F3-E2-T4-ST3 — Planned:** primitive first-64 worker prefix with five shared
+  units reserved per slot; actual withDeadline RETURNED/EXPIRED/THREW updates,
+  existing join/fence freeze/cancellation receipt, no new waits/worker Game or
+  root references, late-update guards and existing deadline/RNG behavior.
+- **F3-E2-T4-ST4 — Planned:** final real-game full/filtered validation and task
+  review, including intentional partial/unknown coverage and stage/worker cases.
+
+ST1 supports declaration continuations only; actual ordering/damage application
+remains T5. Model inputs, legal-action generation and teacher-quality labels stay
+unsupported. A close is emitted only at an observed native path, never inferred
+from a terminal or fabricated on retirement. Ordinary nonteam phases retain one
+request locally; unsupported team/override/effect paths must never borrow it.
+
+## F3-E2-T4-ST1 engine continuation completion and review
+
+Native PhaseHandler cost, repair, retry/cancel/error and paired commit/close
+contexts now keep exact local request provenance through the actual attempt.
+Collector freezes bounded detached facts before its monitor, captures the
+original declared event first and writes evidence before original bus delivery,
+without recursively firing an event. The source shares the 16-plus-actual-close
+prefix with later native stages, counts separate receipts, and retires live
+fields at the actual close even if start publication was unavailable.
+
+Validation: **217 main Java cases + 34 additional native regressions** pass;
+the continuation unit was then recompiled/run independently (6/6), adding the
+real Propaganda decline case, for **252 unique cases**.
+[Receipt](../assessments/F3-E2-T4/engine-evidence-validation.json) pins final
+sources and the exact runs. No coverage-percentage claim is made. Actual
+phase tests cover multi-opponent actor separation, retry with same-valued fresh
+requests, cancel/error paths, cost decline/repair to an empty committed attack,
+original event order and no bus-posted evidence. Tests also cover bounded/
+sampled/exhausted snapshots, source failure, omission saturation and retirement.
+
+Review repaired duplicate error-close after observed committed-close failure,
+retention when no start could publish, and a demonstrated cross-game metadata
+collision: equal player IDs alone no longer pair events; native PlayerView
+identity and exact request both match. Native exceptions retain identity even
+if error-close observation throws. No current ST1 defect is unassigned.
+Next **ST2** adds actual native stages, with worker observations still ST3 and
+final real-game artifacts ST4. Ordering/damage stays T5; no model/readiness flip.

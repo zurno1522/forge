@@ -1,0 +1,50 @@
+{
+  "task": "F3-E2-T4-ST1",
+  "sourceBase": "17fca21fdb7d68cd74a4cf2df56b3dbaf84fe911",
+  "validation": {
+    "mainJavaCases": 217,
+    "nativeRegressionCases": 34,
+    "subsequentContinuationCasesRechecked": 6,
+    "additionalUniqueCostCase": 1,
+    "uniqueCases": 252,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "files": {
+    "forge-ai/src/main/java/forge/ai/AiCombatCapture.java": "3fa6aa42094191593457fb80a82e05b28c168da4a1fe630ce08679b31424ad40",
+    "forge-ai/src/main/java/forge/ai/AiCombatRecorder.java": "46a631e5c22d6b0504694717e2951ce5c28a6bd389026df4ba21fa57238e9c4c",
+    "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java": "f4695af00f24a779b201e7311514739398f2a26e7b03fae687b1ed391587a99c",
+    "forge-game/src/main/java/forge/game/event/CombatObservationContext.java": "009580b74c5e52f17753ebab25b1d66271990256b400f8fba54e32b075683fd8",
+    "forge-game/src/main/java/forge/game/phase/PhaseHandler.java": "7e1f23563ec86c0bdc3a5ab9e1a057cc1970068be8c1c955fea46cf158a2533f",
+    "forge-gui-desktop/src/main/java/forge/view/SimulationTraceCollector.java": "c2fca4c8b1ebe9d9cb7e4f04d7783e18d7860bf61e6dd3d4f0e1e8f883c4f207",
+    "forge-gui-desktop/src/test/java/forge/ai/AiCombatEngineEvidenceTest.java": "e19344987f9620dae1c3c1327aec1b304f28c57acf6af64fc530813235efbb21",
+    "forge-gui-desktop/src/test/java/forge/ai/CombatEngineContinuationTest.java": "d2b7c36412fd7154ee530654913e0f09b571d0c6e09cf9d91949b7eb72e0851f",
+    "forge-gui-desktop/src/test/java/forge/view/SimulationCombatEngineEvidenceTest.java": "8708efb46934320be35237f5b99096b6334472c00cb4d7775b0be2e74cccc7b7"
+  },
+  "logs": {
+    "/workspace/work/combat-ingress/engine-context-final-reviewed.log": "6637bf3aea444effb5b83fda875560e337a21822534413b5c0172174435d661c",
+    "/workspace/work/combat-ingress/engine-context-native-regressions.log": "c48ead4de346ad580989de8b9c3dc5ac0c0945d8fd1b41def422f7321daeb474",
+    "/workspace/work/combat-crossgame-red/red.log": "b2304ba478e437df24f0923b77681e37c78376110686e18c7e9a06f20ff95aef",
+    "/workspace/work/combat-cost-unit/validation.log": "52ebef48dfab57283900d66c5fae3c797fe2d79b97388cdd8e011b27237be3b4"
+  },
+  "reviewRepairs": [
+    "Exact request plus canonical native PlayerView identity rejects a foreign game event with equal player ID; standalone regression failed before fix.",
+    "Consume local request before observed close to avoid duplicate error-close on observer Error.",
+    "Observed close retires references even when no start/terminal could publish.",
+    "Native failure identity survives secondary close-observer Error with suppression."
+  ],
+  "acceptance": [
+    "Real multi-opponent attack/block actors, separate commits/closes, full/filtered choices identical, evidence never recursively posted to EventBus.",
+    "Real invalid-declaration retry creates fresh equal requests; cancellation/error/committed close paths.",
+    "Real Propaganda cost refusal repairs proposed attack to the committed empty attack, native procedure called once.",
+    "Optional projection failure remains visible without dropping the original declared event.",
+    "Bounded evidence, sampling/shared-budget exhaustion, mandatory actual close, saturating omitted count and retirement.",
+    "Original pre-start shuffles, team combat, required attackers and native timeout validity regressions."
+  ],
+  "limits": [
+    "Declarations only; actual ordering/damage questions/application remain T5.",
+    "Native stages/expiry/search remain ST2; primitive worker evidence ST3; final real artifacts ST4.",
+    "No combat input/action projection or training readiness; no performance or strength claim."
+  ]
+}

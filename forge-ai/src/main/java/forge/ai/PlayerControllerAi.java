@@ -137,6 +137,28 @@ public class PlayerControllerAi extends PlayerController {
         if (previous != null) { previous.retire(); }
     }
 
+    /** Synchronous borrowed engine metadata; only the exact pending native request can match. */
+    public AiChoiceEvent captureCombatEvidence(final forge.game.event.CombatObservationContext context,
+            final forge.game.event.Event event) {
+        if (context == null) { return null; }
+        final AiCombatRecorder current;
+        synchronized (this) { current = pendingCombat; }
+        if (current == null || !current.matches(context.request())) { return null; }
+        try { return current.engineEvidence(context, event, observationAccounting); }
+        finally {
+            if (current.nativeFinished() && current.observedClose(context, event)) {
+                synchronized (this) { if (pendingCombat == current) { pendingCombat = null; } }
+                current.retire();
+            }
+        }
+    }
+
+    /** Publication returned is separate from the collector's successful-write receipt. */
+    public void combatEvidencePublicationReturned() {
+        final AiObservationAccounting ledger = observationAccounting;
+        if (ledger != null) { ledger.evidenceReturned(); }
+    }
+
     AiObservationAccounting observationAccounting() { return observationAccounting; }
 
     /** Allocated only on an enabled observation path, never by copied-game policy. */
