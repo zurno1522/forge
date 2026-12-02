@@ -11,10 +11,9 @@ The latest user instruction authorizes continuing through the documented list
 until work cannot proceed, with a separate review/commit per item, repairs of
 current/prior-scope defects before progressing, and new gaps owned/reprioritized.
 **F3-E2-T2** is now Complete (scoped) after completed F1-E4-T5.
-**F3-E2-T3 and T4** are Complete (scoped), including clean-source actual
-full/filtered artifacts. Current selection is **F3-E2-T5**, ordering/damage
-recording and application witnesses,
-and T6 actual-manifest validation in dependency order. Then apply the same process
+**F3-E2-T3, T4 and T5** are Complete (scoped), including clean-source actual
+full/filtered artifacts. Current selection is **F3-E2-T6**, final combat branch
+manifest and epic exit validation. Then apply the same process
 to the concrete reactive/mulligan tasks. Select/decompose each before editing;
 this instruction removes the need to pause merely for routine item review.
 Model authority, training objective and benchmark campaigns still require their
@@ -1405,7 +1404,7 @@ and their actual consumption, not a combat policy/input/action contract.
   request Application/Close through the collector. Validate legacy/direct paths,
   actual stored order/map and defer/requeue, first/normal step, source failures,
   request identity, and original engine behavior. No new retry grouping inferred.
-- **F3-E2-T5-ST3 — Selected next:** clean-source actual full/filtered artifacts plus
+- **F3-E2-T5-ST3 — Complete (scoped):** clean-source actual full/filtered artifacts plus
   focused rare-path fixtures, strict consumer/old-reader checks, gap/exit review.
   Final broader branch manifest remains T6.
 
@@ -1484,3 +1483,37 @@ manifest, censored cutoffs and explicitly unsupported nested/delegated/copy/effe
 branches remain T6; existing reentrancy refuses a second frame and never replaces
 an active native owner. That is an explicit diagnostic limitation to report,
 not authority for another registry or implicit child joins. Model scope remains F2.
+
+
+## F3-E2-T5-ST3 actual artifacts and task completion
+
+T5 is **Complete (scoped)**. Clean producer `ff2db0ee596` ran the same seeded
+native green/red game, normal completion: 32 combat roots (18 declarations,
+14 allocations), 154 reconciled evidence records, zero missing closes or source
+failures. Its two fixed-question stage prefixes remain explicit. All original
+661 engine-event fields/order equal T4's same-case trace after eventIndex
+projection. This observed equality does not establish general determinism.
+
+A separate [controlled native fixture](../assessments/F3-E2-T5/NativeCombatArtifact.java)
+produces nine roots: full blocker/attacker order, late insertion and six actual
+allocations across both sides and first/normal steps. All have native terminals
+and observed applied closes. The harness deliberately ends at that diagnostic
+cutoff, invokes the existing administrative draw finalizer and game-finished
+event, and records TIMEOUT, without a wall-clock expiry or winner claim. All nine
+rows stay censored. Initial attempts correctly refused missing fixture deck names
+and missing administrative completion; the final fixture supplies truthful
+metadata/events rather than relaxing validation. Production finishNormal already
+aggregates TIMEOUT correctly; no reporting fix was necessary.
+
+[Receipt](../assessments/F3-E2-T5/actual-artifact-validation.json) and
+[actual examples](../assessments/F3-E2-T5/actual-examples.json) pin producer,
+commands, source, archives and hashes. Full/filtered data/choices/examples/
+validation bytes agree within each case. Both old-reader refusals happen before
+artifacts; unchanged consumer sources retain the historical 33-stream/230-file
+byte receipt. **515 Python tests pass**; preceding 386 Java cases remain the
+runtime evidence. These are one normal game and one diagnostic fixture in two
+representations each, not four games, a strength result or CPU benchmark.
+
+Review found no unassigned current T5 defect. Final broader combat manifest,
+unsupported/reentrant branches, Commander and cutoff/lifetime exit review remain
+**F3-E2-T6**, selected next. No combat training eligibility or model authority.

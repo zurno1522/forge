@@ -165,7 +165,10 @@ validates all six combat family shapes. The producer now observes actual Combat
 full orders/insertion and both-side damage callbacks plus applied/deferred/close
 evidence; direct/nonlegacy/helper/effect and delegated-control bypasses stay
 explicit. [Application validation](../../docs/Development/assessments/F3-E2-T5/application-validation.json)
-records actual engine and full/filtered collector fixtures. Combat rows have no
+records actual engine and full/filtered collector fixtures. The
+[actual artifact gate](../../docs/Development/assessments/F3-E2-T5/actual-artifact-validation.json)
+covers one normally completed game and a separate nine-root controlled cutoff;
+the cutoff rows remain censored. Combat rows have no
 `inputContext`/learned projection, and general `trainingReady` remains false.
 V1-only historical exports preserve their exact existing shapes and bytes.
 The [actual declaration receipt](../../docs/Development/assessments/F3-E2-T4/actual-artifact-validation.json)
