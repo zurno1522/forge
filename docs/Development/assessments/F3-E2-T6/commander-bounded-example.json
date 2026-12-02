@@ -1,0 +1,487 @@
+{
+  "choiceDatasetSchemaVersion": 2,
+  "runId": "75bfebb8-f619-4f73-9e02-318d41d4baed",
+  "game": 1,
+  "choiceId": "choice:235",
+  "start": {
+    "type": "AI_SUBORDINATE_CHOICE",
+    "game": 1,
+    "eventIndex": 1098,
+    "turn": 13,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "choice": {
+      "choiceSchemaVersion": 2,
+      "choiceId": "choice:235",
+      "status": "STARTED",
+      "choiceType": "ATTACK_DECLARATION",
+      "boundary": "COMBAT_ATTACK_DECLARATION",
+      "chooserPlayerId": 0,
+      "chooserKind": "AI",
+      "subject": {
+        "id": 0,
+        "type": "PLAYER"
+      },
+      "origin": "PHASE_ATTACK_DECLARATION",
+      "parentChoiceId": null,
+      "entry": {
+        "coverage": "COMPLETE",
+        "value": {
+          "phase": "COMBAT_DECLARE_ATTACKERS",
+          "turn": 13,
+          "turnPlayerId": 0
+        },
+        "reason": null
+      },
+      "admission": {
+        "schemaVersion": 1,
+        "policy": "FIXED_SHARE_PREFIX_V1",
+        "denominator": 1,
+        "observationSeed": null,
+        "ordinal": 166,
+        "status": "ADMITTED"
+      },
+      "request": {
+        "coverage": "COMPLETE",
+        "value": {
+          "assignment": {
+            "coverage": "COMPLETE",
+            "value": [],
+            "reason": null
+          }
+        },
+        "reason": null
+      }
+    }
+  },
+  "terminal": {
+    "type": "AI_SUBORDINATE_CHOICE",
+    "game": 1,
+    "eventIndex": 1103,
+    "turn": 13,
+    "phase": "COMBAT_DECLARE_ATTACKERS",
+    "choice": {
+      "choiceSchemaVersion": 2,
+      "choiceId": "choice:235",
+      "status": "COMPLETED",
+      "result": {
+        "coverage": "PREFIX",
+        "value": {
+          "kind": "ASSIGNMENT",
+          "assignment": {
+            "coverage": "PREFIX",
+            "value": [
+              {
+                "attacker": {
+                  "id": 101,
+                  "type": "CARD"
+                },
+                "defender": {
+                  "id": 1,
+                  "type": "PLAYER"
+                }
+              },
+              {
+                "attacker": {
+                  "id": 61,
+                  "type": "CARD"
+                },
+                "defender": {
+                  "id": 1,
+                  "type": "PLAYER"
+                }
+              },
+              {
+                "attacker": {
+                  "id": 204,
+                  "type": "CARD"
+                },
+                "defender": {
+                  "id": 1,
+                  "type": "PLAYER"
+                }
+              },
+              {
+                "attacker": {
+                  "id": 206,
+                  "type": "CARD"
+                },
+                "defender": {
+                  "id": 1,
+                  "type": "PLAYER"
+                }
+              },
+              {
+                "attacker": {
+                  "id": 99,
+                  "type": "CARD"
+                },
+                "defender": {
+                  "id": 1,
+                  "type": "PLAYER"
+                }
+              }
+            ],
+            "reason": "QUESTION_LIMIT"
+          }
+        },
+        "reason": "QUESTION_LIMIT"
+      },
+      "elapsedNanos": 40601392
+    }
+  },
+  "status": "COMPLETED",
+  "gameExecutionStatus": "NORMAL",
+  "postOutcome": false,
+  "censored": false,
+  "trainingReady": false,
+  "capability": "COMBAT_DIAGNOSTICS_V1",
+  "evidence": [
+    {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 1099,
+      "turn": 13,
+      "phase": "COMBAT_DECLARE_ATTACKERS",
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:235",
+        "status": "EVIDENCE",
+        "ordinal": 1,
+        "tag": "WORKERS",
+        "body": {
+          "coverage": "COMPLETE",
+          "totalTasks": 6,
+          "enrolled": 6,
+          "states": {
+            "NOT_STARTED": 0,
+            "RUNNING": 0,
+            "RETURNED": 6,
+            "EXPIRED": 0,
+            "THREW": 0
+          },
+          "futureCancelled": 0,
+          "waitInterrupted": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 1100,
+      "turn": 13,
+      "phase": "COMBAT_DECLARE_ATTACKERS",
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:235",
+        "status": "EVIDENCE",
+        "ordinal": 2,
+        "tag": "NATIVE_STAGE",
+        "body": {
+          "assignment": {
+            "coverage": "COMPLETE",
+            "value": [
+              {
+                "attacker": {
+                  "id": 101,
+                  "type": "CARD"
+                },
+                "defender": {
+                  "id": 1,
+                  "type": "PLAYER"
+                }
+              },
+              {
+                "attacker": {
+                  "id": 61,
+                  "type": "CARD"
+                },
+                "defender": {
+                  "id": 1,
+                  "type": "PLAYER"
+                }
+              },
+              {
+                "attacker": {
+                  "id": 204,
+                  "type": "CARD"
+                },
+                "defender": {
+                  "id": 1,
+                  "type": "PLAYER"
+                }
+              },
+              {
+                "attacker": {
+                  "id": 206,
+                  "type": "CARD"
+                },
+                "defender": {
+                  "id": 1,
+                  "type": "PLAYER"
+                }
+              },
+              {
+                "attacker": {
+                  "id": 99,
+                  "type": "CARD"
+                },
+                "defender": {
+                  "id": 1,
+                  "type": "PLAYER"
+                }
+              },
+              {
+                "attacker": {
+                  "id": 16,
+                  "type": "CARD"
+                },
+                "defender": {
+                  "id": 1,
+                  "type": "PLAYER"
+                }
+              }
+            ],
+            "reason": null
+          },
+          "point": "HEURISTIC_RETURNED"
+        }
+      }
+    },
+    {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 1101,
+      "turn": 13,
+      "phase": "COMBAT_DECLARE_ATTACKERS",
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:235",
+        "status": "EVIDENCE",
+        "ordinal": 3,
+        "tag": "NATIVE_STAGE",
+        "body": {
+          "assignment": {
+            "coverage": "COMPLETE",
+            "value": [
+              {
+                "attacker": {
+                  "id": 101,
+                  "type": "CARD"
+                },
+                "defender": {
+                  "id": 1,
+                  "type": "PLAYER"
+                }
+              },
+              {
+                "attacker": {
+                  "id": 61,
+                  "type": "CARD"
+                },
+                "defender": {
+                  "id": 1,
+                  "type": "PLAYER"
+                }
+              },
+              {
+                "attacker": {
+                  "id": 204,
+                  "type": "CARD"
+                },
+                "defender": {
+                  "id": 1,
+                  "type": "PLAYER"
+                }
+              },
+              {
+                "attacker": {
+                  "id": 206,
+                  "type": "CARD"
+                },
+                "defender": {
+                  "id": 1,
+                  "type": "PLAYER"
+                }
+              },
+              {
+                "attacker": {
+                  "id": 99,
+                  "type": "CARD"
+                },
+                "defender": {
+                  "id": 1,
+                  "type": "PLAYER"
+                }
+              },
+              {
+                "attacker": {
+                  "id": 16,
+                  "type": "CARD"
+                },
+                "defender": {
+                  "id": 1,
+                  "type": "PLAYER"
+                }
+              }
+            ],
+            "reason": null
+          },
+          "point": "BANDING_RETURNED"
+        }
+      }
+    },
+    {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 1102,
+      "turn": 13,
+      "phase": "COMBAT_DECLARE_ATTACKERS",
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:235",
+        "status": "EVIDENCE",
+        "ordinal": 4,
+        "tag": "NATIVE_STAGE",
+        "body": {
+          "assignment": {
+            "coverage": "COMPLETE",
+            "value": [
+              {
+                "attacker": {
+                  "id": 101,
+                  "type": "CARD"
+                },
+                "defender": {
+                  "id": 1,
+                  "type": "PLAYER"
+                }
+              },
+              {
+                "attacker": {
+                  "id": 61,
+                  "type": "CARD"
+                },
+                "defender": {
+                  "id": 1,
+                  "type": "PLAYER"
+                }
+              },
+              {
+                "attacker": {
+                  "id": 204,
+                  "type": "CARD"
+                },
+                "defender": {
+                  "id": 1,
+                  "type": "PLAYER"
+                }
+              },
+              {
+                "attacker": {
+                  "id": 206,
+                  "type": "CARD"
+                },
+                "defender": {
+                  "id": 1,
+                  "type": "PLAYER"
+                }
+              },
+              {
+                "attacker": {
+                  "id": 99,
+                  "type": "CARD"
+                },
+                "defender": {
+                  "id": 1,
+                  "type": "PLAYER"
+                }
+              },
+              {
+                "attacker": {
+                  "id": 16,
+                  "type": "CARD"
+                },
+                "defender": {
+                  "id": 1,
+                  "type": "PLAYER"
+                }
+              }
+            ],
+            "reason": null
+          },
+          "point": "FEASIBILITY_FILTERED"
+        }
+      }
+    },
+    {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 1104,
+      "turn": 13,
+      "phase": "COMBAT_DECLARE_ATTACKERS",
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:235",
+        "status": "EVIDENCE",
+        "ordinal": 5,
+        "tag": "ENGINE_REPAIR",
+        "body": {
+          "assignment": {
+            "coverage": "UNAVAILABLE",
+            "value": null,
+            "reason": "QUESTION_LIMIT"
+          }
+        }
+      }
+    },
+    {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 1112,
+      "turn": 13,
+      "phase": "COMBAT_DECLARE_ATTACKERS",
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:235",
+        "status": "EVIDENCE",
+        "ordinal": 6,
+        "tag": "ENGINE_COMMIT",
+        "body": {
+          "assignment": {
+            "coverage": "UNAVAILABLE",
+            "value": null,
+            "reason": "QUESTION_LIMIT"
+          },
+          "eventType": "ATTACKERS_DECLARED"
+        }
+      }
+    },
+    {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 1113,
+      "turn": 13,
+      "phase": "COMBAT_DECLARE_ATTACKERS",
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:235",
+        "status": "EVIDENCE",
+        "ordinal": 7,
+        "tag": "ENGINE_CLOSE",
+        "body": {
+          "omittedEvidence": 6,
+          "outcome": "COMMITTED"
+        }
+      }
+    }
+  ],
+  "diagnosticValidation": {
+    "orderCheck": "NOT_APPLICABLE",
+    "allocationCheck": "NOT_APPLICABLE",
+    "issues": [
+      "INCOMPLETE_RESULT",
+      "STAGE_EVIDENCE_PREFIX"
+    ]
+  }
+}

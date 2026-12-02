@@ -1,7 +1,7 @@
 # F3-E2-T6: initial combat diagnostic delivery manifest
 
 Status: **In progress**. Parent F3 → F3-E2. ST1 is a Complete (scoped) source/test/artifact audit;
-ST2 actual Commander validation and ST3 scoped exit review remain. Source baseline
+ST2 actual Commander validation is complete; ST3 scoped exit review remains. Source baseline
 `ee7b82072d7`; the [wire contract](Combat-Wire-Implementation-Contract.md) defines
 this delivery. This manifest does not grant model permission or prove AI strength.
 
@@ -29,7 +29,7 @@ helpers and failures, rather than asserting only that a line executed.
   wrong origin/argument aliases, foreign/LKI subjects, copied games, replacement,
   team/variant/delegated perspectives and noncombat phases refuse optional work.
   Ordinary Constructed and Commander are the declared formats; Commander actual
-  smoke is ST2, not yet claimed here.
+  smoke is evidenced by ST2 below.
 - [Capture lifetime tests](../../../forge-gui-desktop/src/test/java/forge/ai/AiCombatCaptureTest.java)
   cover sampling, counter overflow, shared global work, per-question exhaustion,
   active getter failure, interruption, concurrent retirement and late-read fences.
@@ -83,8 +83,8 @@ No number of passing cases certifies general seeded replay, CPU cost or strength
 
 | Owner/status | Remaining work or limitation | Completion/resumption condition |
 | --- | --- | --- |
-| F3-E2-T6-ST2 — Selected next | Actual regular Commander deck smoke and source/status/accounting review. | Clean-source Doctor Who/Ur-Dragon bounded game, strict full/filtered checks and truthful cutoff/error handling. |
-| F3-E2-T6-ST3 — Planned | Final resource/lifetime/compatibility gap reconciliation and epic status. | Close current-scope defects, reconcile all manifest claims with evidence, preserve exclusions. |
+| F3-E2-T6-ST2 — Complete (scoped) | [Actual regular Commander smoke](../assessments/F3-E2-T6/commander-validation.json): normal game, ten attack roots/80 evidence, fixed-question partials, no missing closes/failures. | Full/filtered agree; actual block/damage callbacks did not enter, so those Commander branches are not game-tested by this sample. |
+| F3-E2-T6-ST3 — Selected next | Final resource/lifetime/compatibility gap reconciliation and epic status. | Close current-scope defects, reconcile all manifest claims with evidence, preserve exclusions. |
 | F2-E1-T4 — Planned | Safe combat inputs/actions/eligibility. Current references/order are diagnostic. | Separate model contract; no retrospective training-ready relabeling. |
 | F4-E1 — Planned baseline/charter tasks | Policy quality and statistical/CPU comparisons. | Named benchmark design and affected baseline corrections; these traces are not a campaign. |
 | F3-E3-T2–T5 / F3-E4-T2–T5 — Planned | Reactive and mulligan runtime coverage. | Concrete selected implementation after combat exit; their designs do not activate them automatically. |
@@ -97,3 +97,13 @@ missing root choices. Partial/omitted records never establish exhaustive legal
 alternatives or absence of a decision. Exert/enlist/payment children retain their
 existing F1 limits. Wider coverage requires its own explicit contract and scope;
 there is no unowned defect established merely by these deliberate exclusions.
+
+
+The Commander smoke completed normally under the existing heuristic baseline,
+with original deck files, no Planechase and no model authority. Five legacy
+unsupported entries stay UNCLASSIFIED before source visibility under
+[F2-E5-T2](../Simulation-Invocation-Accounting.md); no hidden family name is
+reconstructed. A separate 58-case health/sink/status selection passes; it overlaps
+prior selections and is not added to their unique totals. Snapshot prefixes do
+not certify strategic quality or complete late-game inputs. No current-scope
+defect was established by this smoke; ST3 still owns final scoped exit.

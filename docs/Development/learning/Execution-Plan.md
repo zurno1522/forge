@@ -1529,13 +1529,13 @@ Selected under F3 → F3-E2 after complete T3/T4/T5, to close the initial combat
   repair any current/prior-scope defect before progressing. This is an audit,
   not another capability or model projection. Source hashes and actual test
   method/receipt links must support conclusions.
-- **F3-E2-T6-ST2 — Selected next:** clean-source regular Commander Doctor Who/Ur-Dragon
+- **F3-E2-T6-ST2 — Complete (scoped):** clean-source regular Commander Doctor Who/Ur-Dragon
   diagnostic smoke, one seed, full/filtered, existing heuristic baseline and a
   bounded game timeout. Preserve deck files and recording settings. Validate
   actual status/accounting/closures and refusal/eligibility behavior without a
   strength claim; combine existing Constructed/controlled/rare-unit evidence,
   not an invented large campaign. No Planechase, learned pilot or benchmark arm.
-- **F3-E2-T6-ST3 — Planned:** resolve manifested current-scope gaps, publish final
+- **F3-E2-T6-ST3 — Selected next:** resolve manifested current-scope gaps, publish final
   combat scoped exit/limitations, reconcile hierarchy/docs, and select/decompose
   F3-E3-T2 next. Broader reactive/mulligan children remain their named tasks.
 
@@ -1558,3 +1558,29 @@ No unassigned current-scope defect was established. Wider model permissions,
 quality/campaign claims and reactive/mulligan runtime retain their named owners.
 Selected next **ST2** is the bounded actual regular Commander smoke; ST3 then
 reconciles final exit, including any new current-scope gaps revealed by that run.
+
+
+## F3-E2-T6-ST2 Commander completion and review
+
+Clean producer `20056acc1d5` ran one regular two-player Commander game, seed 12112,
+Doctor Who versus Ur-Dragon, heuristic AI and 90-second cap; it completed normally.
+Deck files/hashes are unchanged. Source/command review confirms ordinary Commander
+registration/rules rather than Planechase; the Doctor deck's stored planes do not
+activate that variant. [Receipt](../assessments/F3-E2-T6/commander-validation.json)
+and [bounded example](../assessments/F3-E2-T6/commander-bounded-example.json) retain
+actual evidence. Ten attack roots have 80 reconciled evidence records and actual
+committed closes, zero source failures/missing publications, and no censored roots.
+One result and two stage evidence groups hit QUESTION_LIMIT; completeness remains
+explicit and trainingReady remains false. Full/filtered data agree and both old
+readers refuse before publication. **58 health/sink/run-status Java cases pass**
+in a separate focused selection; do not add overlapping cases to the earlier
+386 as a new unique total.
+
+No block/damage callbacks entered in this game. Their absence is not actual
+Commander coverage of those branches; the manifest retains the other actual
+engine/controller fixtures and shared-source audit. Five legacy adapter entries
+are known UNCLASSIFIED/UNSUPPORTED omissions before source visibility, as required
+by existing F2-E5-T2. They are not combat omissions or observer failures; revealing
+hidden boundary names to classify them would violate that contract. No new
+current-scope defect was established. This is one diagnostic game, not a policy,
+CPU, fairness or win-rate conclusion. Final **ST3** reconciles scoped combat exit.
