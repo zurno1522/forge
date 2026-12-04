@@ -1,0 +1,42 @@
+{
+  "task": "F3-E3-T3-ST3",
+  "increment": "Inactive reactive parent publication coordinator",
+  "sourceBase": "1ee3afa165899aa3faca8ed7e65508df215733ee",
+  "producerActivation": false,
+  "validation": {
+    "broadJavaCases": 137,
+    "broadPublicationCases": 16,
+    "finalPublicationCases": 17,
+    "uniqueCases": 138,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "files": {
+    "forge-ai/src/main/java/forge/ai/AiPriorityDecisionRecorder.java": "624c118353abacd7102229b52df2f6b57585b9a5003e74c4c8c4aa7aa5bc8a56",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPriorityDecisionRecorderTest.java": "7ea7220666bddcce241e8746a5444adc25c1b4555555dfe8103efc1617d588f4"
+  },
+  "logs": {
+    "/workspace/work/priority-publication-tests.log": "bc6c446a6b1ecefcf9100f191df7f7cb2b5abc628eda87fcf5671ae76db1ce41",
+    "/workspace/work/priority-publication-unit/validation.log": "9239d5b8cd3c0fcce6103bac230e856ab84eedc207ecb54b53450c0860d1fa30",
+    "/workspace/work/priority-publication-unit/run.py": "16619b619b9bcd48e0cfc5a596099524f7b18ffe6d0968e3caebbfe9e9a4df25"
+  },
+  "acceptance": [
+    "V2-only diagnostic parent keeps NULL_LIST, NONNULL_LIST empty/prefix/full and NOT_RETURNED/status independent; unobserved cause UNKNOWN, source-point diagnostics UNAVAILABLE/UNSUPPORTED, no model observation/inputContext.",
+    "Original tracker generation captured before entry projection, separate selection-capture closure/publication claim, no callback or native list retained in attempts.",
+    "Full bounded input registered before synchronous delivery, registration failure uses an already detached UNAVAILABLE variant with no aliases; no fallback advertises a subset.",
+    "Actual synchronous spell execution and resolution retains parent/action identity and explicit unknown target origins.",
+    "Source emission/collector receipt/native outcome remain independent; real subscriber RuntimeException stays visible on Game health and does not block original action ownership.",
+    "Fatal emission Error retains original identity, rolls back only unstarted siblings, and releases Game/tracker/capture references; stale generation and closure during getter refuse late publication/alias reads.",
+    "Other-thread/reentrant/duplicate publication cannot retire or replace the legitimate current parent; sampling publishes native scalar tags without optional getters/work/aliases."
+  ],
+  "review": [
+    "Initial failing execution assertion queried started-only action references before starting execution. The fixture was corrected to assert actual linked STARTED/SUCCEEDED execution during synchronous delivery; this is not claimed as a production red regression.",
+    "Coordinator guards distinguish reentrant/foreign-thread attempts before finally-retirement; no current publication defect remains unassigned.",
+    "Final unit run recompiles actual final production/test sources. 137 broad plus one new sampled-parent unit equals 138 unique cases."
+  ],
+  "remaining": [
+    "No native call site, collector receipt/header/run activation yet. ST3 next integrates original native callback/early expiry/error and ownership/cutoff lifetimes, then paired collector/run capability activation.",
+    "ST4 actual artifact validation and T4 candidate/stage/worker/planning-child integration remain required; this coordinator is diagnostic only."
+  ]
+}

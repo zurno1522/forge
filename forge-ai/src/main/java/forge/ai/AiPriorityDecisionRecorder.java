@@ -1,0 +1,151 @@
+package forge.ai;
+
+import forge.game.Game;
+import forge.game.spellability.SpellAbility;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/** One original reactive parent. No callback/provider is retained by an action attempt. */
+final class AiPriorityDecisionRecorder {
+    enum Status { COMPLETED, AI_TIMEOUT, ERROR }
+
+    private volatile Game game;
+    private volatile AiActionTracker tracker;
+    private final Object selectionScope;
+    private final AiPriorityCapture capture;
+    private final AiPriorityObservationAccounting.Scope accounting;
+    private final String decisionId;
+    private final long playerId;
+    private final long nativeThread = Thread.currentThread().getId();
+    private final long started = System.nanoTime();
+    private final Map<String, Object> entry;
+    private boolean preparing;
+    private boolean claimed;
+    private boolean retired;
+
+    AiPriorityDecisionRecorder(final Game game, final long playerId, final long sequence,
+            final AiPriorityCapture capture, final AiActionTracker tracker,
+            final AiPriorityObservationAccounting.Scope accounting) {
+        this.game = game; this.playerId = playerId; this.decisionId = playerId + ":" + sequence;
+        this.capture = capture; this.tracker = tracker; this.accounting = accounting;
+        selectionScope = tracker == null ? null : tracker.selectionScope();
+        entry = capture.entry();
+    }
+
+    void retire() {
+        synchronized (this) { retired = true; }
+        capture.retire(); game = null; tracker = null;
+    }
+
+    private boolean current(final AiActionTracker source) {
+        if (Thread.currentThread().getId() != nativeThread || !capture.open()) { return false; }
+        synchronized (this) { if (retired || claimed) { return false; } }
+        return source == null || selectionScope != null && source.selectionScope() == selectionScope;
+    }
+
+    private boolean claim(final AiActionTracker source) {
+        if (!current(source)) { return false; }
+        synchronized (this) {
+            if (retired || claimed) { return false; }
+            claimed = true; return true;
+        }
+    }
+
+    private void failed(final RuntimeException failure) {
+        final Game current = game;
+        if (current != null && capture.open()) {
+            if (accounting != null) { accounting.failure(); }
+            current.recordEventObservationFailure(failure);
+        }
+    }
+
+    private record Publication(AiDecisionEvent linked, AiDecisionEvent unavailable, AiPreparedActions actions) { }
+
+    private Publication prepare(final List<SpellAbility> chosen, final Status status, final AiActionTracker source) {
+        if (!current(source)) {
+            if (accounting != null) { accounting.omission(AiPriorityObservationAccounting.Omission.CLOSED); }
+            return null;
+        }
+        synchronized (this) {
+            if (preparing || retired || claimed) { return null; }
+            preparing = true;
+        }
+        try {
+            if (status != Status.COMPLETED && chosen != null) { throw new IllegalArgumentException("Unreturned native actions"); }
+            final long elapsed = Math.max(0, System.nanoTime() - started);
+            final var result = status == Status.ERROR ? null : capture.returned(chosen, decisionId, playerId);
+            final var diagnostics = capture.unsupportedDiagnostics();
+            final Map<String, Object> value = new LinkedHashMap<>();
+            value.put("decisionSchemaVersion", 2); value.put("decisionType", "REACTIVE_PRIORITY_SELECTION");
+            value.put("decisionId", decisionId); value.put("playerId", playerId); value.put("origin", "ENGINE_PRIORITY");
+            value.put("actionExecutionSchemaVersion", 1); value.put("targetChoiceProvenanceSchemaVersion", 1);
+            value.put("status", status.name()); value.put("elapsedNanos", elapsed); value.put("admission", capture.admission());
+            value.put("entry", entry);
+            value.put("nativeReturn", status == Status.ERROR ? "NOT_RETURNED" : chosen == null ? "NULL_LIST" : "NONNULL_LIST");
+            value.put("passCause", status == Status.ERROR || chosen != null ? null : status == Status.AI_TIMEOUT ? "AI_TIMEOUT" : "UNKNOWN");
+            value.put("returnedActions", result == null ? null : result.projection());
+            value.put("selectedActions", List.of()); value.put("actionLinkCoverage", "UNAVAILABLE");
+            value.put("candidateCoverage", "OBSERVED_REACTIVE_POLICY_WORK_V1");
+            value.put("candidates", diagnostics); value.put("stages", diagnostics); value.put("workerProcedures", diagnostics);
+            final var unavailable = new AiDecisionEvent(value);
+            final AiPreparedActions actions = result == null ? null : result.actions();
+            if (actions != null || status != Status.ERROR && chosen == null) {
+                value.put("selectedActions", actions == null ? List.of() : actions.selectedActions());
+                value.put("actionLinkCoverage", "COMPLETE");
+            }
+            final var linked = new AiDecisionEvent(value);
+            if (!current(source)) {
+                if (accounting != null) { accounting.omission(AiPriorityObservationAccounting.Omission.CLOSED); }
+                return null;
+            }
+            if (accounting != null) { accounting.prepared(); }
+            return new Publication(linked, unavailable, actions);
+        } finally { capture.closeCapture(); }
+    }
+
+    /** All-or-none registration before synchronous delivery, with detached refusal prepared in advance. */
+    void publish(final List<SpellAbility> chosen, final Status status) {
+        if (Thread.currentThread().getId() != nativeThread) { return; }
+        synchronized (this) { if (retired || preparing || claimed) { return; } }
+        final AiActionTracker source = tracker;
+        AiActionTracker.Registration registration = null;
+        try {
+            final Publication publication = prepare(chosen, status, source);
+            if (publication == null) { return; }
+            AiActionTracker.PreparedSelection prepared = null;
+            try {
+                if (source != null && publication.actions != null) {
+                    prepared = source.prepareSelected(selectionScope, publication.actions);
+                }
+            } catch (RuntimeException failure) { failed(failure); }
+            if (!claim(source)) { return; }
+            AiDecisionEvent event = publication.linked;
+            if (publication.actions != null) {
+                try { if (source != null) { registration = source.commitSelected(prepared); } }
+                catch (RuntimeException failure) { failed(failure); }
+                if (registration == null) {
+                    if (source != null && source.selectionScope() != selectionScope) { return; }
+                    event = publication.unavailable;
+                }
+            }
+            if (registration == null && source != null && source.selectionScope() != selectionScope) { return; }
+            final Game current = game;
+            if (current == null || !capture.open()) {
+                if (source != null) { source.rollbackSelected(registration); }
+                return;
+            }
+            if (accounting != null) { accounting.publicationAttempt(); }
+            current.fireEvent(event);
+            if (accounting != null) { accounting.publicationReturned(); }
+        } catch (RuntimeException failure) {
+            if (source != null) { source.rollbackSelected(registration); }
+            failed(failure);
+        } catch (Error failure) {
+            if (source != null) { source.rollbackSelected(registration); }
+            if (accounting != null) { accounting.failure(); }
+            throw failure;
+        } finally { retire(); }
+    }
+}

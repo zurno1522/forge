@@ -1868,3 +1868,29 @@ remains after review. Native callback/frame/all-or-none publication and paired
 collector activation remain ST3; source probes/planning-child suppression remain
 T4. Next within ST3 is the independently testable inactive parent-publication
 coordinator, then its native lifetime and collector/run integration.
+
+
+## F3-E3-T3-ST3 parent-publication increment review
+
+The inactive V2 publication coordinator freezes native return/status and bounded
+metadata, closes selection capture, claims publication separately, and uses the
+existing tracker generation/prepare/commit/rollback protocol. Failed full
+registration emits an already detached unavailable-link parent; partial captures
+never enroll aliases. Null/empty/error/prefix remain distinct, missing causes and
+source probes stay unknown/unavailable, and no model observation is created.
+
+[Receipt](../assessments/F3-E3-T3/publication-validation.json): 137 selected Java
+cases pass; final 17 actual coordinator units add a sampled-parent test and
+reference-release assertions, for **138 unique cases**. Real synchronous spell
+execution/resolution and unknown target provenance, runtime/fatal observers,
+registration failure/refusal, stale generation, close during getter and duplicate/
+reentrant/foreign-thread publication are tested. An initial assertion about
+started-only references was a fixture error and is not a production regression.
+Review leaves no current coordinator defect unassigned.
+
+**ST3 remains In progress.** Next integrate the original native callback lifetime
+(including early legacy-capture expiry, native/error identity, single active
+original-owner frame and retirement), with setup disabled by default until paired
+collector/run integration activates the new capabilities. Keep original arm/
+disarm/session boundaries and native event ordering. Actual source probes and
+planning-child suppression stay T4; actual artifacts stay ST4.
