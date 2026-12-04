@@ -229,6 +229,9 @@ public class AiController {
         } catch (RuntimeException failure) {
             if (tracker != null) { tracker.rollbackSelected(registration); }
             decisionObservationFailed(recorder, failure, true);
+        } catch (Error failure) {
+            if (tracker != null) { tracker.rollbackSelected(registration); }
+            throw failure;
         }
     }
 

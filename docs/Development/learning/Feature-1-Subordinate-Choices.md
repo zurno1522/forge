@@ -156,3 +156,15 @@ and campaign validity; F5 owns the learned policy and training objective.
 No new F1 implementation task is selected merely because additional coverage is
 possible. A proposed extension needs a concrete missing behavior, named owner,
 scope and acceptance evidence before it enters the active execution plan.
+
+**F1-E1-T2-ST1 — Complete (scoped), prioritized follow-up:** preserve the existing
+unstarted-only rollback when parent emission throws Error, while rethrowing the
+exact Error and retaining synchronously started ownership. Discovered during
+F3-E3-T3-ST2 review; the execution plan selects actual publisher/tracker red/fixed
+regressions before resuming the new adapter. No native decision/schema change.
+
+[Publication-Error validation](../assessments/F1-E1-T2/emitter-error-validation.json)
+reproduces both stale-unstarted cases and verifies 27 publication cases plus 93
+relevant regression cases after repair. Original Error propagation and started
+ownership remain intact. No current follow-up defect remains unassigned; resume
+F3-E3-T3-ST2's separate bounded adapter increment.

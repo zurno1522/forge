@@ -187,6 +187,29 @@ public class AiDecisionPublicationTest extends AITest {
         } else { Assert.assertNull(brain.actionTracker().begin(f.first)); }
     }
 
+    @Test(dataProvider = "lateFailures", groups = {"UnitTest", "fast"})
+    public void emitterErrorPreservesStartedOwnershipButRemovesAllUnstartedAliases(final boolean started) {
+        final Fixture f = fixture(); final var game = org.mockito.Mockito.spy(f.game);
+        final var brain = new AiController(f.ai, game); final Error failure = new AssertionError("fatal emitter");
+        final AtomicReference<AiActionTracker.Attempt> attempt = new AtomicReference<>();
+        org.mockito.Mockito.doAnswer(invocation -> {
+            if (invocation.getArgument(0) instanceof AiDecisionEvent) {
+                if (started) { attempt.set(brain.actionTracker().begin(f.first)); }
+                throw failure;
+            }
+            return invocation.callRealMethod();
+        }).when(game).fireEvent(org.mockito.ArgumentMatchers.any(Event.class));
+        try {
+            Assert.assertSame(Assert.expectThrows(Error.class, () -> brain.publishDecision(f.recorder,
+                    List.of(f.first, f.second), "COMPLETED", null)), failure);
+            if (started) {
+                Assert.assertNotNull(attempt.get()); Assert.assertNotNull(brain.getActionReference(f.first));
+                brain.actionTracker().finish(attempt.get(), "FAILED", "TEST_FINISHED");
+            } else { Assert.assertNull(brain.actionTracker().begin(f.first)); }
+            Assert.assertNull(brain.actionTracker().begin(f.second), "An unstarted alias must not survive failed emission");
+        } finally { brain.retireRecordedActions(); game.closeEventObservations(); }
+    }
+
     @Test(groups = {"UnitTest", "fast"})
     public void failedParentConstructionDoesNotReplaceTheRealLandChoice() {
         final Game game = initAndCreateGame(); final Player ai = game.getPlayers().get(1);

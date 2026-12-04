@@ -37,3 +37,12 @@ The full run passes 2,685 desktop tests (six existing skips), 23 game tests and 
 The parent-boundary review found no remaining reproduced fault within this inventory after the corrections above. Modes and remaining family inputs are the next COV-006 increment. Broader legal-domain/effect semantics, unknown whole-parent delivery, sustained availability and updated cost measurement remain with their named owners; this hardening does not certify learning examples.
 
 Evidence: [tests and review corrections](assessments/COV-006-publication/tests.json), [fresh-game/export checks](assessments/COV-006-publication/validation.json), [commands](assessments/COV-006-publication/commands.json) and [source hashes](assessments/COV-006-publication/implementation-sources.json).
+
+
+F1-E1-T2-ST1 later found and repaired emitter Error cleanup: the exact original
+Error still propagates, while only the failed batch's unstarted aliases are
+removed and synchronous started ownership survives. The
+[red/fixed publication evidence](assessments/F1-E1-T2/emitter-error-validation.json)
+is separate from the historical validation above; native decisions and schemas
+remain unchanged. An ordinary RuntimeException subscriber fault remains isolated
+by Game and does not roll back a normally returned publication.

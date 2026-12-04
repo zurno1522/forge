@@ -1,0 +1,28 @@
+{
+  "task": "F1-E1-T2-ST1",
+  "sourceBase": "49f4fee14769dc64c6ed91f6e3f0a4698f427938",
+  "validation": {
+    "redPublicationCases": 27,
+    "redFailures": 2,
+    "fixedPublicationCases": 27,
+    "fixedFailures": 0,
+    "relevantRegressionCases": 120,
+    "broaderRunCases": 133,
+    "adapterCasesNotPartOfThisCommit": 13
+  },
+  "files": {
+    "forge-ai/src/main/java/forge/ai/AiController.java": "562f23340bae896961e6cad4cf137dc9a580f7c4b1c631cd2397024045f84a86",
+    "forge-gui-desktop/src/test/java/forge/ai/AiDecisionPublicationTest.java": "ac5656c13a46df14251478724881c781119948a411735f06b9866f97e22854b7"
+  },
+  "logs": {
+    "/workspace/work/publication-error-red.log": "2c406220fba69cf2e2e643e6d01dca8b6d732c06edaa1c741ab84261853fab9b",
+    "/workspace/work/prepared-actions-first.log": "97547124c8d656d6050f952531ce06878107dcf15a8d517312f321e860a1292c"
+  },
+  "acceptance": [
+    "Actual legacy publisher/tracker red regression reproduces retained unstarted aliases both before any synchronous action start and after the first action starts.",
+    "Emitter Error removes only this registration batch unstarted aliases, preserves started action reference, rethrows exact original Error.",
+    "Normal and RuntimeException publication behavior, native selection and data schema unchanged.",
+    "27 publication and 93 other relevant priority/legacy/action/output regressions pass. Additional 13 adapter cases in the same run belong to the pending separate ST2 commit, not this repair."
+  ],
+  "classification": "Local trace-publication lifecycle defect; no upstream gameplay bug or external PR created."
+}

@@ -1737,3 +1737,46 @@ unassigned. New-family fixtures are synthetic protocol evidence, not actual
 reactive game output. Selected next **ST2** is the narrow existing tracker input;
 ST3 owns paired native/collector activation, T4 actual source/worker/planning-child
 integration and T5 the broader manifest. General learning permissions stay with F2.
+
+## F3-E3-T3-ST2 selected adapter acceptance
+
+Add a package-private immutable prepared-action input, built by a bounded
+coordinator-only builder from already captured primitive identity/kind fields and
+actual alias instances. It generates parent:index action IDs, holds at most 64
+bindings and explicit fresh empty target provenance per binding, and refuses the
+whole input on invalid/null/over-cap enrollment. It accepts no native return list,
+recorder, callback/provider, Game, task or Future argument. Source capture owns
+its existing budget and lifetime; builder/adapter adds no engine identity/target/
+view getters to recover missing fields.
+
+A narrow overload on the existing tracker consumes this input into its existing
+PreparedSelection/Registration protocol. Preserve legacy prepareSelected exactly,
+original scope generation and lock order, commit-before-publication, immediate-
+original alias matching, started-only ownership, unstarted-only rollback and
+retirement. Tests must use the actual tracker and native execution/stack/target
+behavior, plus bounded builder immutability/refusal, mutable native-list isolation,
+stale/competing prepare/commit, synchronous observer start and mixed V1/new-input
+supersession. No reactive recorder/header activation in this increment; ST3 owns
+all-or-none publication and unavailable-link fallback when preparation is refused.
+
+## F1-E1-T2-ST1 prioritized publication-Error repair
+
+During selected F3-E3-T3-ST2 adapter review, the existing V1 publisher was found
+to roll back unstarted registrations only for RuntimeException. Its publication
+contract also requires cleanup when an emitter Error escapes. Prioritize this
+bounded follow-up under completed F1 → F1-E1 → F1-E1-T2, before continuing ST2.
+Reproduce with the actual publisher/tracker, both wholly unstarted and a batch
+whose first action was synchronously started. Preserve exact original Error
+identity/propagation and started ownership, remove only the failed batch's
+unstarted aliases, and leave normal/RuntimeException publication unchanged.
+This is observational lifecycle repair, not a native policy or schema change.
+
+
+F1-E1-T2-ST1 is **Complete (scoped)**. The actual publisher regression reproduced
+both retained-alias cases (25/27 passed before repair). A minimal Error cleanup
+branch now removes only unstarted registrations and rethrows the exact Error;
+started ownership remains. [Receipt](../assessments/F1-E1-T2/emitter-error-validation.json)
+records 27 fixed publication plus 93 relevant selection/action/output cases.
+The same 133-case run includes 13 pending adapter cases, deliberately excluded
+from this repair's 120-case total and separate commit. No native policy/schema
+changes or upstream gameplay defect is claimed. Resume selected F3-E3-T3-ST2.
