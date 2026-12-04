@@ -1847,3 +1847,24 @@ No current ledger defect remains after review. Native/collector/header activatio
 is still absent. ST3's bounded capture foundation is next, followed by native
 publication and paired collector activation; ST4/T4 retain their artifact/probe
 gates. This increment does not close ST3 or expand model permissions.
+
+
+## F3-E3-T3-ST3 capture-foundation increment review
+
+The inactive bounded borrowed capture is delivered with strict original ingress/
+authority checks, immutable entry facts, one shared State ticket/share, charged
+512-unit question work and bounded native iteration. It keeps null, observed
+empty, full ordered, unknown first member and partial prefixes distinct; partial
+returns refuse all aliases. Retirement/control/interrupt/other-thread fences stop
+optional getters and retirement clears all borrowed engine/State references.
+Unexpected getter expiry is an observation-health failure, not native AI_TIMEOUT.
+
+[Receipt](../assessments/F3-E3-T3/capture-validation.json): 112 selected Java cases
+pass; the final 42 capture cases recompile/run actual final source and add three
+invalid-first-member checks, for **115 unique cases**. Native stack, land/spell/
+ability binding, long identity, an infinite native list, shared budget/sampling
+and retirement/ownership behavior are exercised. No current capture defect
+remains after review. Native callback/frame/all-or-none publication and paired
+collector activation remain ST3; source probes/planning-child suppression remain
+T4. Next within ST3 is the independently testable inactive parent-publication
+coordinator, then its native lifetime and collector/run integration.

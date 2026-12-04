@@ -1,0 +1,36 @@
+{
+  "task": "F3-E3-T3-ST3",
+  "increment": "Disabled bounded borrowed capture",
+  "sourceBase": "664c2b3748b949c7bbcf2f8e82d52b1287021d56",
+  "producerActivation": false,
+  "validation": {
+    "broadJavaCases": 112,
+    "broadCaptureCases": 39,
+    "finalCaptureCases": 42,
+    "uniqueCases": 115,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "files": {
+    "forge-ai/src/main/java/forge/ai/AiPriorityCapture.java": "ecd3bfbaa342d752c0e647f65910ade3783aa91448104100d581a2b1c7c73032",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPriorityCaptureTest.java": "1e40416793bae9610d807609d2cc60864a79c3df268c1a0b872e6ffb7952b598"
+  },
+  "logs": {
+    "/workspace/work/priority-capture-tests.log": "f778d22c49b061845d5281900691fb49fa55bf75efde8583a4c784d8468e357e",
+    "/workspace/work/priority-capture-unit/validation.log": "2076fd61062e5b99751431bc70f13807c71b82d9020e440ce8ed9ea0a3709af5",
+    "/workspace/work/priority-capture-unit/run.py": "822c8b32dbffc695c4b36e2387ffaa7681c1834fc8aeab770f1e99074f5e39c3"
+  },
+  "acceptance": [
+    "Original exact native uncontrolled post-start ordinary Constructed/Commander gate; legacy own-main empty stack stays excluded, full/hybrid unsupported, no State/ticket allocation for rejected ingress.",
+    "Entry scalar/window capture is immutable and charged before native mutation; other-player actor/turn distinction and own-main nonempty native stack exercised.",
+    "One shared admission and fixed game share; 512 question work, charged iterator/getter/row/binding operations, no whole native copy/size/read past the bound.",
+    "Null, captured empty, full ordered, invalid first member and nonempty prefix remain distinct; partial/question-limited returns enroll no aliases; native land/spell/ability and long IDs retained.",
+    "Sampling/counter overflow do no optional reads/work, wrong thread and lifetime/interrupt fences prevent getters, retirement clears owner/Game/request/State; optional getter Expired reports health/failure without becoming a native timeout."
+  ],
+  "review": [
+    "Two initial fixture errors (untargeted stack spell and land filtered as unplayable on another turn) were corrected; neither is claimed as a production red regression.",
+    "Final 42 capture cases compile and run the actual final main/test sources; broad 112 plus three added invalid-first-member cases equals 115 unique cases, not 154.",
+    "No current capture-foundation defect remains after review. No runtime hook or header activation; native frame/publication, collector closure and paired activation remain ST3."
+  ]
+}
