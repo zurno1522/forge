@@ -47,6 +47,11 @@ public final class AiPriorityObservationAccounting {
     /** Called only after the collector has actually written a reactive parent, independently of source return. */
     public synchronized void collectorWrite() { if (!closed) { increment(11); } }
 
+    /** Failed fixed ingress classification cannot honestly be assigned to an eligible question. */
+    synchronized void unclassifiedFailure() {
+        if (!closed) { increment(12); scopeComplete = false; }
+    }
+
     public synchronized Snapshot snapshot() {
         final Map<String, Object> values = new LinkedHashMap<>();
         for (int i = 0; i < counts.length; i++) { values.put(FIELDS.get(i), counts[i]); }

@@ -513,3 +513,11 @@ F3-E3-T3-ST2 is **Complete (scoped)**: the
 records 133 passing Java cases, native execution/unknown origins and unchanged
 tracker lifetime/alias rules. Prior publication Error cleanup was repaired under
 F1-E1-T2-ST1 first. ST3 source/collector/paired activation is selected next.
+
+
+F3-E3-T3-ST3 remains **In progress**. Its disabled root ledger, bounded capture,
+prepared-alias publication and explicitly configured native lifetime increments
+are delivered. [Native review](../assessments/F3-E3-T3/native-validation.json)
+records 169 unique Java cases and repaired ownership/timing gaps. Trace adapter
+setup/collector/run receipt/headers are selected next before paired activation;
+ST4 actual artifacts and T4 source/worker/planning-child evidence remain separate.

@@ -1,0 +1,51 @@
+{
+  "task": "F3-E3-T3-ST3",
+  "increment": "Explicitly configured native priority lifetime, CLI activation still absent",
+  "sourceBase": "d65dcbadcd991090a9c99d464683fa6f1eb10699",
+  "cliProducerActivation": false,
+  "validation": {
+    "broadJavaCases": 168,
+    "broadNativeCases": 29,
+    "finalNativeCases": 30,
+    "uniqueCases": 169,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "files": {
+    "forge-ai/src/main/java/forge/ai/AiController.java": "045da3b378a50c2291eae60d2411a031d345a177bd5ba42a344da14999215d67",
+    "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java": "d2198269d6804cd9c218a2dc151d3cab73ace944a3fa60761adddf87a19391ed",
+    "forge-ai/src/main/java/forge/ai/AiPriorityObservation.java": "ac8267249665fe107904f24e5e828ff72309baa5d258f29f1199248f0a200099",
+    "forge-ai/src/main/java/forge/ai/AiPriorityObservationAccounting.java": "d2857526551736a9599eed84cd47429d4d8e9f627ad38f60f8ed030693c32120",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPriorityCaptureTest.java": "b0bbcc08f4b165bdc1c6526dce1dd717572cc19eb73ef365c386c04aefe5475e",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPriorityNativeRecordingTest.java": "d2f77b5f9138652783b4637676ec2cdb59fae1504c966b66f0ac3aa4788ec162"
+  },
+  "logs": {
+    "/workspace/work/priority-native-final-tests.log": "aab8220dc7622a5ffac37f2c87db616578385190d738484e775d04608354a5e6",
+    "/workspace/work/priority-native-unit/validation.log": "2f882c88bf3d952945701578afeda55d6ad9085adaee6d779986f694c84a958b",
+    "/workspace/work/priority-native-unit/run.py": "2cab386fdbc183ec41350ac3163b66bc6a6c5989965d8e1537fa47198b07b977",
+    "/workspace/work/priority-native-unit/brain-replacement-red.log": "226f57746d1925bb955cd402f1432257aae975f7b3446917d53863225e81863d",
+    "/workspace/work/priority-native-unit/publication-timing-red.log": "f65920283b9203bc583b9fa4f0ffac32061886b0807014b4e276feb9a6961f03"
+  },
+  "acceptance": [
+    "Explicit idempotent original-controller setup, no default capture/State/admission for unconfigured/off/copied/plain/untyped calls; original own-main empty-stack V1 land selection remains unchanged and outside root accounting.",
+    "One active original native frame, pre-selector entry capture, exact controller/brain ownership, shared ticket/work, no retained callback, ambient request or worker lineage. Native selector return list identity and original virtual subclass dispatch remain unchanged.",
+    "Actual native null and reactive Lightning Bolt selection/execution, unsupported full/hybrid/perspective/request/subclass callbacks accounted without fake parents; source omissions partition once.",
+    "Native RuntimeException/Error retain identity and ERROR/NOT_RETURNED; actual outer Expired returns null with AI_TIMEOUT while unexpected optional getter Expired reports health and leaves native COMPLETED.",
+    "Native terminal publication stays before original session disarm/end; early legacy-capture expiry remains outside arm. Secondary publication Error cannot replace native Error or create a second ERROR parent after completed return.",
+    "Authoritative closure never waits for blocked native policy or entry getters; clears borrowed frame/capture/brain/State/request references and freezes source cutoff against late returns.",
+    "Nested native callback gets no second capture/ticket, executes its actual callback, and invalidated outer generation cannot publish stale aliases. Failed fixed window classification leaves scope incomplete rather than claiming zero eligible questions."
+  ],
+  "review": [
+    "Exact-brain capture fence repair was committed separately in d65dcbadcd9 before native completion; native source also binds that exact original brain before admission.",
+    "Publication-timing regression tests fail for both actual native RuntimeException and Error before the fix (72 cases, 70 pass, two fail), then pass with timing/identity assertions outside subscriber callbacks.",
+    "An initial subclass fixture attempted a null controller through the production view-updating setter; fixture construction was corrected to represent the original-construction state. No production gameplay bug is claimed.",
+    "The final 30-case native module run recompiles actual final source/test and adds a nested callback case after the 168-case broad run: 169 unique cases, not 198.",
+    "No current native-lifetime defect remains unassigned; explicit setup is not yet called by trace adapter, and no reactive headers are declared."
+  ],
+  "remaining": [
+    "ST3 collector receipts/run aggregate, game/control/observer closure pairing and header activation are selected next.",
+    "ST4 actual full/filtered artifact validation and gap review; T4 candidate/stage/worker probes and primitive planning-child suppression; T5 final reactive manifest.",
+    "No model input/action permission, learning readiness, training run, benchmark campaign, native worker policy or shuffle/rules-event ordering changes."
+  ]
+}

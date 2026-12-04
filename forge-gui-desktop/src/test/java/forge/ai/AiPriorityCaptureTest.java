@@ -235,7 +235,7 @@ public class AiPriorityCaptureTest extends AITest {
             org.mockito.Mockito.verifyNoInteractions(spy);
             if (cause.equals("CAPTURE_CLOSE")) { Assert.assertTrue(capture.open(), "Publication remains separately open"); }
         } finally { Thread.interrupted(); capture.retire(); }
-        for (final String key : List.of("owner", "game", "request", "state")) { Assert.assertNull(field(capture, key)); }
+        for (final String key : List.of("owner", "brain", "game", "request", "state")) { Assert.assertNull(field(capture, key)); }
         f.game.closeEventObservations();
     }
 

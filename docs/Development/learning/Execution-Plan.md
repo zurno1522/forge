@@ -1908,3 +1908,38 @@ Both pass with **168 selected Java cases**, including 43 capture units. This
 repair is committed separately before completing native integration. The native
 frame's own active-source brain gate and publication-timing review remain with
 the following ST3 increment; no collector/header activation is implied.
+
+
+## F3-E3-T3-ST3 native-lifetime increment review
+
+Explicitly configured native reactive lifetime is delivered; trace/CLI setup and
+headers remain inactive. The original session preserves abandonment, original
+legacy capture, begin/arm, native callback/publication and disarm/end ordering.
+One original-owner/brain frame borrows entry before selector mutation. Eligible
+unsupported calls still execute once and retain their actual virtual return/
+exception. Normal null/list, early/armed expiry and native RuntimeException/Error
+remain distinct; observation failures use health, preserve native throwable
+identity, and cannot emit a second native-error parent after a completed return.
+
+[Receipt](../assessments/F3-E3-T3/native-validation.json): **168 selected Java cases
+pass**, and the final **30 native units** add an actual nested callback after that
+run, for **169 unique cases**. Native spell selection/execution, unchanged V1
+land selection, both subclass dispatches, unsupported scope accounting, exact
+identity, early expiry, optional expiry, fatal publication, nested generations
+and blocked-policy/blocked-entry closure are exercised. Cutoff release is checked
+before unblocking the borrowed getter; worker-thread native timer cleanup is
+asserted on that thread.
+
+Review repaired exact-brain capture ownership first in separate `d65dcbadcd9`. It
+also reproduced native RuntimeException/Error publication occurring after timer
+cleanup (70/72 red cases passed); publication now occurs at the original armed
+terminal point. Assertions inspect captured timing outside subscriber callbacks,
+so suppression of a secondary observation error cannot hide a failed assertion.
+Final source/units pass; no current native defect remains unassigned.
+
+**ST3 remains In progress. Selected next is collector/run pairing:** bounded
+original ledgers and independent actual-written-parent receipt, normal/control/
+observer cutoff, closed-snapshot run aggregation, V2/reactive/root capability
+headers and real collector/run tests. Activate the new producer only with those
+sides ready. ST4 owns actual full/filtered artifacts/reader compatibility; T4
+owns candidate/stage/worker probes and planning-child suppression, then T5 exit.

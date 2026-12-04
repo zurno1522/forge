@@ -121,6 +121,14 @@ public class PlayerControllerAi extends PlayerController {
 
     synchronized boolean combatCaptureConfigured() { return combatCaptureConfigured; }
 
+    /** Explicit trace setup; native reactive recording stays disabled until this is called. */
+    public synchronized AiPriorityObservationAccounting configurePriorityCapture() {
+        return brains.configurePriorityCapture(this);
+    }
+
+    /** Authoritative observation/controller cutoff; no native callback, snapshot or wait. */
+    public void retirePriorityCapture() { brains.retirePriorityCapture(); }
+
     synchronized AiCombatRecorder prepareCombatDeclaration(final Player subject, final Combat combat,
             final forge.game.combat.CombatDeclarationRequest request) {
         if (!combatCaptureConfigured || pendingCombat != null && !pendingCombat.nativeFinished()) { return null; }
@@ -1206,7 +1214,7 @@ public class PlayerControllerAi extends PlayerController {
 
     @Override
     public List<SpellAbility> chooseSpellAbilityToPlayWithContext(forge.game.phase.PriorityDecisionRequest request) {
-        if (getClass() != PlayerControllerAi.class) { return chooseSpellAbilityToPlay(); }
+        if (getClass() != PlayerControllerAi.class) { return brains.unsupportedPriority(request, this::chooseSpellAbilityToPlay); }
         return brains.chooseSpellAbilityToPlayWithContext(request);
     }
 

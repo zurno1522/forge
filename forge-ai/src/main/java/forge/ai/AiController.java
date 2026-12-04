@@ -186,9 +186,39 @@ public class AiController {
         if (actionTracker != null) { actionTracker.alias(original, transformed); }
     }
 
-    private synchronized AiActionTracker recordedActionTracker() {
+    synchronized AiActionTracker recordedActionTracker() {
         if (actionTracker == null) { actionTracker = new AiActionTracker(game); }
         return actionTracker;
+    }
+
+    private volatile AiPriorityObservation priorityObservation;
+
+    synchronized AiPriorityObservationAccounting configurePriorityCapture(final PlayerControllerAi owner) {
+        if (owner.getAi() != this || !owner.ownsInputContext() || game.isSimulationCopy() || game.isRecordingAiDecisions()) {
+            throw new IllegalStateException("Priority capture must be configured on the original controller before recording");
+        }
+        if (priorityObservation == null) { priorityObservation = new AiPriorityObservation(owner); }
+        return priorityObservation.accounting();
+    }
+
+    void retirePriorityCapture() {
+        final var observation = priorityObservation;
+        if (observation != null) { observation.retireCapture(); }
+    }
+
+    List<SpellAbility> unsupportedPriority(final forge.game.phase.PriorityDecisionRequest request,
+            final java.util.function.Supplier<List<SpellAbility>> callback) {
+        final var observation = priorityObservation;
+        if (observation == null) { return callback.get(); }
+        final var invocation = observation.begin(request, game.getPhaseHandler(), false);
+        try {
+            final var chosen = callback.get();
+            if (invocation != null) { invocation.returned(chosen, AiPriorityDecisionRecorder.Status.COMPLETED); }
+            return chosen;
+        } catch (RuntimeException | Error failure) {
+            if (invocation != null) { invocation.threw(failure); }
+            throw failure;
+        } finally { observation.end(invocation); }
     }
 
     private void decisionObservationFailed(final AiDecisionRecorder recorder, final RuntimeException failure,
@@ -1800,16 +1830,31 @@ public class AiController {
 
     /** Received provenance only; paired reactive recording is a separate activation. */
     public List<SpellAbility> chooseSpellAbilityToPlayWithContext(final forge.game.phase.PriorityDecisionRequest request) {
-        if (getClass() != AiController.class) { return chooseSpellAbilityToPlay(); }
+        if (getClass() != AiController.class) { return unsupportedPriority(request, this::chooseSpellAbilityToPlay); }
         return chooseSpellAbilityToPlayNative(request);
     }
 
     private List<SpellAbility> chooseSpellAbilityToPlayNative(final forge.game.phase.PriorityDecisionRequest request) {
         if (actionTracker != null) { actionTracker.abandonPending("SUPERSEDED_BY_NEXT_SELECTION"); }
         final PhaseHandler phase = game.getPhaseHandler();
+        final var observation = priorityObservation;
+        final var invocation = observation == null ? null : observation.begin(request, phase, true);
+        try {
+            return chooseSpellAbilityToPlaySession(phase, invocation);
+        } catch (RuntimeException | Error failure) {
+            if (invocation != null) { invocation.threw(failure); }
+            throw failure;
+        } finally { if (observation != null) { observation.end(invocation); } }
+    }
+
+    private List<SpellAbility> chooseSpellAbilityToPlaySession(final PhaseHandler phase,
+            final AiPriorityObservation.Invocation invocation) {
         final AiDecisionRecorder decision;
         try { decision = beginDecisionCapture(phase); }
-        catch (AITimeoutTracker.Expired expired) { return null; }
+        catch (AITimeoutTracker.Expired expired) {
+            if (invocation != null) { invocation.returned(null, AiPriorityDecisionRecorder.Status.AI_TIMEOUT); }
+            return null;
+        }
         final FlatMonteCarloPicker.Result previousSearch = lastFlatMcResult;
         decisionRecorder = decision;
         final AITimeoutTracker.SessionKey id = AITimeoutTracker.key(game.getId(), player.getId());
@@ -1828,16 +1873,22 @@ public class AiController {
                 publishDecision(decision, chosen, "COMPLETED",
                         lastFlatMcResult == previousSearch ? null : lastFlatMcResult);
             }
+            if (invocation != null) { invocation.returned(chosen, AiPriorityDecisionRecorder.Status.COMPLETED); }
             return chosen;
         } catch (AITimeoutTracker.Expired e) {
             if (decision != null) {
                 publishDecision(decision, null, "AI_TIMEOUT", null);
             }
+            if (invocation != null) { invocation.returned(null, AiPriorityDecisionRecorder.Status.AI_TIMEOUT); }
             return null; // out of time: pass priority
         } catch (RuntimeException e) {
             if (decision != null) {
                 publishDecision(decision, null, "ERROR", null);
             }
+            if (invocation != null) { invocation.threw(e); }
+            throw e;
+        } catch (Error e) {
+            if (invocation != null) { invocation.threw(e); }
             throw e;
         } finally {
             decisionRecorder = null;
