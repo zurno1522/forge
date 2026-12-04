@@ -1811,3 +1811,39 @@ proof of native completeness or permission to register a prefix. Selected next
 **ST3** owns bounded source capture/lifetime, all-or-none refused-link fallback,
 root/collector closure and paired headers; source-point/worker/planning-child
 integration remains T4, actual broad manifest T5. No model permission is added.
+
+
+## F3-E3-T3-ST3 selected implementation increments
+
+ST3 is **In progress**. Complete separately reviewed increments under this same
+subtask: (1) disabled fixed-size reactive source/root ledger, (2) bounded borrowed capture
+foundations, (3) original native callback/frame/all-or-none publication lifetime,
+(4) collector/run closure and paired capability activation. No header or native
+reactive recording activates before all three sides are ready. ST4 still owns
+actual full/filtered artifacts and the scoped exit review; T4 owns native
+candidate/stage/worker probes and planning-child suppression.
+
+The first increment must distinguish eligible entry, native callback outcome,
+prepared parent, publication attempt/return and actual collector receipt. It must
+partition omissions exactly once, saturate longs visibly, freeze detached
+snapshots, reject updates after close and expose in-flight/replaced/unaccounted
+scopes without retaining Game/controller/request/parent history. Actual unit tests
+exercise these lifecycle/aggregation/cutoff behaviors and independent receipt
+failure cases. Capture foundations must share the existing State admission/work,
+charge optional getters/containers, refuse partial aliases, and release borrowed
+references on retirement. They remain inactive until the native/collector increment.
+
+
+## F3-E3-T3-ST3 root-ledger increment review
+
+The inactive fixed-size reactive ledger is delivered. Its source scope partitions
+prepared versus unsupported/closed/failure omissions once, keeps native outcome,
+publication return and actual collector receipt independent, and freezes late
+updates at closure. Detached snapshots aggregate without engine reads; open,
+in-flight and explicitly replaced scopes remain incomplete; counters saturate
+with a visible flag. [Validation receipt](../assessments/F3-E3-T3/root-ledger-validation.json):
+88 selected Java cases pass, including 11 new ledger lifecycle/aggregation units.
+No current ledger defect remains after review. Native/collector/header activation
+is still absent. ST3's bounded capture foundation is next, followed by native
+publication and paired collector activation; ST4/T4 retain their artifact/probe
+gates. This increment does not close ST3 or expand model permissions.

@@ -497,7 +497,7 @@ reader/action/collector support; no reactive header or recording is active yet.
 F3-E3-T3 selected subtasks: **F3-E3-T3-ST1** strict V2 reader/root ledger/mixed
 artifact migration (Complete, scoped); **F3-E3-T3-ST2** narrow existing tracker input
 (Complete, scoped); **F3-E3-T3-ST3** bounded native parent/collector/paired activation
-(Selected next); **F3-E3-T3-ST4** actual validation and scoped gap review (Planned).
+(In progress); **F3-E3-T3-ST4** actual validation and scoped gap review (Planned).
 The execution plan pins acceptance/current-version reconciliation. Native
 candidate/stage/worker and planning-child evidence remains T4, manifest T5.
 

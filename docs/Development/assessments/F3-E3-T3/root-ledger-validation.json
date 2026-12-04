@@ -1,0 +1,30 @@
+{
+  "task": "F3-E3-T3-ST3",
+  "increment": "Disabled fixed-size root ledger",
+  "sourceBase": "85ca643d577cff7a9e4f17dc8b6dece93cef78f3",
+  "producerActivation": false,
+  "validation": {
+    "javaCases": 88,
+    "newLedgerCases": 11,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "files": {
+    "forge-ai/src/main/java/forge/ai/AiPriorityObservationAccounting.java": "ac42b61315a0da499427d75a60764dc59a137f58ebdd35fa2390a9f4682631fe",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPriorityObservationAccountingTest.java": "2ac77f92802b92665c349469995989e55238086cf7e7e84cc4227c49464f6f47"
+  },
+  "logs": {
+    "/workspace/work/priority-ledger-tests.log": "48e35ed06581a3cf58f2c985228abdb1085e4921795035f3aff47b1bc5cd4a43"
+  },
+  "review": [
+    "Exact-once prepared/omission partition and native/publication transition guards.",
+    "Collector receipt remains separate from source emission return, including a later observer failure.",
+    "Immutable detached snapshots, fixed counters only, source and aggregate saturation, explicit incomplete open/cutoff/replacement scope.",
+    "No native callback, header, capture State, worker, engine event ordering or model authority changes."
+  ],
+  "remaining": [
+    "ST3 bounded capture and native/collector/paired activation remain in progress.",
+    "ST4 actual artifacts, T4 native candidate/stage/worker probes and planning-child suppression retain their ownership."
+  ]
+}
