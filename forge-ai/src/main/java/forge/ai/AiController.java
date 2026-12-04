@@ -1792,6 +1792,16 @@ public class AiController {
      * (= the AI passes priority) the moment the timer runs out.
      */
     public List<SpellAbility> chooseSpellAbilityToPlay() {
+        return chooseSpellAbilityToPlayNative(null);
+    }
+
+    /** Received provenance only; paired reactive recording is a separate activation. */
+    public List<SpellAbility> chooseSpellAbilityToPlayWithContext(final forge.game.phase.PriorityDecisionRequest request) {
+        if (getClass() != AiController.class) { return chooseSpellAbilityToPlay(); }
+        return chooseSpellAbilityToPlayNative(request);
+    }
+
+    private List<SpellAbility> chooseSpellAbilityToPlayNative(final forge.game.phase.PriorityDecisionRequest request) {
         if (actionTracker != null) { actionTracker.abandonPending("SUPERSEDED_BY_NEXT_SELECTION"); }
         final PhaseHandler phase = game.getPhaseHandler();
         final AiDecisionRecorder decision;

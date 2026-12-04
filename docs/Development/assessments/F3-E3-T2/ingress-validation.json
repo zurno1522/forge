@@ -1,0 +1,40 @@
+{
+  "task": "F3-E3-T2",
+  "sourceBase": "d8efc58acb1",
+  "validation": {
+    "broadEngineCases": 11,
+    "broadDesktopCases": 117,
+    "broadTotal": 128,
+    "broadIngressCases": 27,
+    "finalIngressUnitCases": 28,
+    "additionalNativePremainCase": 1,
+    "uniqueCases": 129,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "files": {
+    "forge-game/src/main/java/forge/game/phase/PriorityDecisionRequest.java": "d6f94215bcb2223f115ae8e4239010f4c10547d1c1e2a2f016bcbd7a835075db",
+    "forge-game/src/main/java/forge/game/phase/PhaseHandler.java": "68de5f331642de8552fa65b23d7cdf698a2445c68b354bdfc071d5ac3b1e9bfd",
+    "forge-game/src/main/java/forge/game/player/PlayerController.java": "811166c2a8849cef12e1e24231e8ad54b5fc1726d723d05198d6332dbfa74eb6",
+    "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java": "30cb2089ef16d6a1af7a117887c11268ee5179879a29840c547c9502202cd628",
+    "forge-ai/src/main/java/forge/ai/AiController.java": "03bb2a844c6b6c6fa0b2d7bbb42cb62fcc4d9f4a3f81ff96d3cfc00aea003ca5",
+    "forge-gui-desktop/src/test/java/forge/ai/PriorityContextIngressTest.java": "924d5e9a4d2a913dfcb9632500c8e415c5751772377aa034db6c548185f6e573"
+  },
+  "logs": {
+    "/workspace/work/priority-ingress-final.log": "52d174b0f5fb7d55a7dc8d25ffa4b2c60e51a3b92c01529dd719fdb415c3e3f8",
+    "/workspace/work/priority-ingress-unit/validation.log": "0b67fd80592d428f524042ae33cccd0fff6461c38d744d9aea2dcd08267df933"
+  },
+  "acceptance": [
+    "Pure borrowed engine PriorityDecisionRequest; construction dereferences no supplied metadata and allows mismatched/null values without changing native behavior.",
+    "Actual PhaseHandler state checks, priority event, stash, callback and list execution/repetition order preserved. Actual chooser versus turn captured, each repeated question fresh identity.",
+    "Null/empty/multiple list semantics, exact default/unknown controller and brain virtual dispatch/return/RuntimeException/Error identity, no synthetic callback at native 999-iteration limit or unasked/game-over branch.",
+    "Exact native land selection keeps existing main-phase V1 recording/action behavior with matching/null/mismatched/foreign/copied/plain entries; actual native premain wait remains null with no reactive recording.",
+    "Existing selection publication/action/execution/output/observer regression selection passes; no new recording capability, deadline, RNG, ambient request or registry."
+  ],
+  "review": [
+    "Fixed test-only final-getter override and explicitly made test policy an AI for the actual 999-iteration boundary.",
+    "Preserved unknown AiController subclass original virtual fallback as well as PlayerControllerAi subclass fallback.",
+    "No unassigned current ingress defect remains. Actual reactive capture, eligibility, root accounting, aliases, strict reader/header and source/worker evidence stay T3/T4/T5."
+  ]
+}

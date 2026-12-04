@@ -1205,6 +1205,12 @@ public class PlayerControllerAi extends PlayerController {
     }
 
     @Override
+    public List<SpellAbility> chooseSpellAbilityToPlayWithContext(forge.game.phase.PriorityDecisionRequest request) {
+        if (getClass() != PlayerControllerAi.class) { return chooseSpellAbilityToPlay(); }
+        return brains.chooseSpellAbilityToPlayWithContext(request);
+    }
+
+    @Override
     public boolean playChosenSpellAbility(SpellAbility sa) {
         final AiActionTracker tracker = brains.actionTracker();
         final AiActionTracker.Attempt attempt = tracker == null ? null : tracker.begin(sa);

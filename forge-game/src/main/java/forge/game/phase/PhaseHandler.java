@@ -1257,7 +1257,9 @@ public class PhaseHandler implements IHasForgeLog {
                 game.fireEvent(new GameEventPlayerPriority(PlayerView.get(playerTurn), phase, PlayerView.get(getPriorityPlayer())));
                 game.stashGameState();
 
-                chosenSa = pPlayerPriority.getController().chooseSpellAbilityToPlay();
+                final PriorityDecisionRequest request = new PriorityDecisionRequest(PriorityDecisionRequest.Origin.ENGINE_PRIORITY,
+                        game, this, pPlayerPriority, playerTurn, phase);
+                chosenSa = pPlayerPriority.getController().chooseSpellAbilityToPlayWithContext(request);
 
                 if (chosenSa == null) {
                     break; // that means 'I pass'

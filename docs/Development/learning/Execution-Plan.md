@@ -13,8 +13,9 @@ current/prior-scope defects before progressing, and new gaps owned/reprioritized
 **F3-E2-T2** is now Complete (scoped) after completed F1-E4-T5.
 **F3-E2-T2–T6** and the initial combat diagnostic epic are Complete (scoped),
 including clean-source actual full/filtered artifacts and the final manifest.
-Current selection is **F3-E3-T2**, contextual reactive priority ingress without
-activation, then paired reactive recording/source evidence/manifest T3–T5 and
+**F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
+activation. Current selection is **F3-E3-T3**, paired bounded reactive
+recording/reader/action/collector support, followed by T4/T5 evidence/manifest and
 the concrete mulligan tasks in dependency order. Select/decompose each before editing;
 this instruction removes the need to pause merely for routine item review.
 Model authority, training objective and benchmark campaigns still require their
@@ -1607,3 +1608,60 @@ reactive capability/header or recorder activation until paired T3 acceptance.
 Then follow T4 actual evidence and T5 manifest, and the named mulligan runtime
 items. Existing user authorization removes routine review pauses, not the need
 for concrete scope, meaningful tests and per-item gap/commit review.
+
+## F3-E3-T2 selected implementation acceptance
+
+Owner F3 → F3-E3, after complete reactive ingress/candidate/lifecycle designs and
+initial combat exit. Deliver one bounded additive ingress increment, without
+reactive recording/header/ledger or policy activation:
+
+- Engine-owned pure PriorityDecisionRequest in the phase package, with fixed
+  ENGINE_PRIORITY origin and received Game/PhaseHandler/chooser/turn/phase refs.
+  Constructor performs no getters, validation, iteration or copies; each actual
+  mainLoopStep callback gets a fresh identity at its original call point.
+- Base contextual controller entry calls the original virtual once; unknown AI
+  subclasses preserve that fallback. Exact native AI forwards the carrier to
+  one shared native AiController implementation; old plain entries keep behavior.
+  No ambient context, global registry, extra decision record, deadline or RNG.
+- Preserve state checks → priority event → stash → selection → original execution
+  and repeat/rollback/priority behavior. Null and empty/nonempty lists retain exact
+  object/element semantics; native RuntimeException/Error retain identity.
+- Meaningful real PhaseHandler/base/custom/native units cover actor versus turn,
+  repeated questions, mutations, list sentinels/members, original event/stash and
+  no-priority/game-over bypasses. Mismatched/null/foreign/copy metadata remains an
+  inert carrier for now; later T3 validates scope before optional capture.
+- Recheck existing own-main selection/action behavior with focused native/action
+  units. Source receipt and post-change gap review precede the separate commit.
+  Paired reactive producer/consumer/action support is T3; source evidence T4,
+  manifest T5, broader planning lineage the separate later T6 design.
+
+
+## F3-E3-T2 ingress completion and review
+
+The engine-owned PriorityDecisionRequest is pure borrowed synchronous metadata.
+Actual mainLoopStep passes a fresh request after its original priority event and
+stash. Base/custom controller dispatch and unknown AI/controller-brain subclasses
+call the original virtual once. Exact native entry shares the original selector
+body, preserving abandonment/capture/deadline/publish/finally order; the request
+is inert until paired reactive recording is implemented. No request registry,
+ThreadLocal, family header, ledger, policy or input permission was activated.
+
+[Receipt](../assessments/F3-E3-T2/ingress-validation.json): **128 broad Java cases
+pass** (11 engine, 117 desktop). The final ingress unit independently passes
+28/28, adding one real native premain-wait case for **129 unique cases**. Tests
+run actual PhaseHandler event/stash/callback/returned-list iteration, repeated
+fresh identities, current chooser versus turn, empty/null/multiple lists,
+exceptions, native 999/no-priority/game-over boundaries, original controller and
+brain subclass dispatch, native land/main-phase V1 recording and copied/foreign/
+mismatched/plain metadata. The native wait returns null without a reactive record.
+Review corrected fixture-only final-method/AI-role assumptions and added the
+unknown brain fallback. Existing publication/action/execution/output behavior
+passes. No current T2 defect remains unassigned.
+
+Selected next **F3-E3-T3** must be decomposed before implementation: strict V2
+reader/ledger/artifacts first, narrow existing action preparation input, bounded
+native parent/lifetime and paired collector/header activation, then actual
+compatibility/closure review. Preserve every V1 path/byte shape. Exact versions
+must be reconciled with now-deployed combat container/accounting V2; source-point
+candidate/stage/worker and planning-child integration remain T4. No model inputs,
+learner, campaign or broader planning-child lineage is authorized by this seam.

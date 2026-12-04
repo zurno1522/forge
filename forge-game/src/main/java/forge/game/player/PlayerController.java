@@ -349,6 +349,12 @@ public abstract class PlayerController {
     public abstract CardCollectionView tuckCardsViaMulligan(CardCollectionView hand, int cardsToReturn);
 
     public abstract List<SpellAbility> chooseSpellAbilityToPlay();
+
+    /** Additive ingress; preserve original virtual dispatch, result aliases and exceptions. */
+    public List<SpellAbility> chooseSpellAbilityToPlayWithContext(forge.game.phase.PriorityDecisionRequest request) {
+        return chooseSpellAbilityToPlay();
+    }
+
     public abstract boolean playChosenSpellAbility(SpellAbility sa);
 
     public abstract List<AbilitySub> chooseModeForAbility(SpellAbility sa, List<AbilitySub> possible, int min, int num, boolean allowRepeat);

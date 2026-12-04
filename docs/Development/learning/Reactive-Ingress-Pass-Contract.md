@@ -160,3 +160,10 @@ No runtime change or test/game result is claimed. No remaining ST1 ingress/resul
 semantic gap was established. ST2 still owns candidate legality/heuristic/search/
 mutation/cause evidence; ST3 owns exact versioned parent/lifecycle/consumer/work
 contract and implementation tasks. Those remain required before instrumentation.
+
+
+F3-E3-T2 now implements this additive engine/controller ingress without reactive
+activation. [Validation](../assessments/F3-E3-T2/ingress-validation.json) records
+actual native/default/PhaseHandler behavior and explicit next ownership. Paired
+parent/action/consumer support remains T3, actual source/worker evidence T4 and
+final manifest T5; this historical design does not itself activate those tasks.

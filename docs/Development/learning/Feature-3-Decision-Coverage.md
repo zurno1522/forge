@@ -222,7 +222,8 @@ and committed independently; no new producer is shipped to the old reader.
 
 ## F3-E3 — Reactive-priority decisions and deliberate passes
 
-Status: **Planned**.
+Status: **In progress**. Contextual priority ingress is Complete (scoped); paired
+reactive recording/consumption is next. No reactive recorder/capability is active.
 
 **Contribution:** expose what the AI decided when given priority outside the
 existing empty-stack main-phase parent scope, including a deliberate pass.
@@ -279,12 +280,12 @@ Concrete F3-E3-T1 design gaps from the ST2 inventory; all are design-only prereq
 The first proposed delivery is REACTIVE_PRIORITY_DIAGNOSTICS_V1: no combat/draw
 input profile borrowing, no reactive training projection, and no planning-child
 lineage claim. F2-E1-T5 owns future safe learning inputs/actions/eligibility.
-Concrete runtime tasks from ST3: **T2 is selected next**, T3–T5 remain Planned
+Concrete runtime tasks from ST3: **T2 is Complete (scoped)**, T3 is selected next and T4/T5 remain Planned
 until their prerequisites; T6 broader planning lineage is a separate later design:
 
 | Task | Contribution / dependency | Acceptance / evidence |
 | --- | --- | --- |
-| **F3-E3-T2 — Add contextual priority ingress without activation** | Pure engine-owned request and additive virtual dispatch. | Actual PhaseHandler/base/custom/native dispatch once, return/exception identity and original event/stash/copy/control behavior. |
+| **F3-E3-T2 — Add contextual priority ingress without activation** (Complete, scoped) | Pure engine-owned request and additive virtual dispatch. | Actual PhaseHandler/base/custom/native dispatch once, return/exception identity and original event/stash/copy/control behavior. |
 | **F3-E3-T3 — Implement paired reactive V2 parent and consumption** | Bounded recorder, strict reader/collector/root ledger/export, narrow existing action-tracker prepared input; depends T2. | Native null/empty/list/prefix, early/armed timeout/error, all-or-none complete aliases, unknown target origins, source/sink failure and generation/claim/rollback/retirement; old bytes, old-reader refusal, mixed sources and transactions. |
 | **F3-E3-T4 — Record actual reactive source/worker evidence** | Candidate/check/stage/worker probes and scoped primitive planning-child suppression; depends T3. | Real shortcut/alternate-cost/target/recheck/veto paths, inner versus outer failure, bounded detached worker/late close, finally marker cleanup and unchanged native/legacy behavior. |
 | **F3-E3-T5 — Validate the initial reactive manifest and review gaps** | Actual full/filtered examples, branch/source ledger/compatibility/resource/retirement evidence; depends T4. | Clean-source games plus rare native fixtures, honest unsupported children/unknowns, timeout handling and original engine order including pre-start shuffles. |
@@ -486,3 +487,9 @@ the [final manifest](Combat-Diagnostic-Completion-Manifest.md) owns the exit and
 limitations. Selected next **F3-E3-T2** adds contextual priority ingress without
 recording activation, following the existing reactive contracts. F3 as a whole
 remains In progress: reactive and mulligan runtime are still outstanding.
+
+
+F3-E3-T2 is **Complete (scoped)**: [129 unique Java cases](../assessments/F3-E3-T2/ingress-validation.json)
+verify actual priority ingress/native/default dispatch, ordering and unchanged
+legacy behavior. Selected next **F3-E3-T3** is paired bounded reactive parent/
+reader/action/collector support; no reactive header or recording is active yet.
