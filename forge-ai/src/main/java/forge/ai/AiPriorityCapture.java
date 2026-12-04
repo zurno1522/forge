@@ -19,6 +19,7 @@ import java.util.function.Supplier;
 final class AiPriorityCapture {
     static final int MAX_WORK = 512;
     private volatile PlayerControllerAi owner;
+    private volatile AiController brain;
     private volatile Game game;
     private volatile PriorityDecisionRequest request;
     private volatile AiInputContext.State state;
@@ -32,7 +33,7 @@ final class AiPriorityCapture {
 
     private AiPriorityCapture(final PlayerControllerAi owner, final PriorityDecisionRequest request,
             final AiPriorityObservationAccounting.Scope accounting) {
-        this.owner = owner; this.game = request.game(); this.request = request; this.accounting = accounting;
+        this.owner = owner; this.brain = owner.getAi(); this.game = request.game(); this.request = request; this.accounting = accounting;
         state = owner.inputContextState();
         admission = state.nextAdmission();
         stopReason = switch ((String) admission.get("status")) {
@@ -85,13 +86,13 @@ final class AiPriorityCapture {
     boolean open() {
         final PlayerControllerAi currentOwner = owner; final Game currentGame = game;
         return !retired && currentOwner != null && currentGame != null && currentGame.isRecordingAiDecisions()
-                && !currentGame.isSimulationCopy() && currentOwner.ownsInputContext();
+                && !currentGame.isSimulationCopy() && currentOwner.ownsInputContext() && currentOwner.getAi() == brain;
     }
 
     void closeCapture() { captureClosed = true; request = null; state = null; }
 
     /** No engine getters, callbacks or waits; safe at control/game cutoff. */
-    void retire() { retired = true; closeCapture(); owner = null; game = null; }
+    void retire() { retired = true; closeCapture(); owner = null; brain = null; game = null; }
 
     private String reason() {
         if (!open() || captureClosed) { return "CLOSED"; }

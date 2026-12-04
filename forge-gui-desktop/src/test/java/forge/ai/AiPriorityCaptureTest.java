@@ -212,7 +212,7 @@ public class AiPriorityCaptureTest extends AITest {
         org.mockito.Mockito.verifyNoInteractions(spy); Assert.assertEquals(state.remainingWork(), before); close(f, overflow);
     }
 
-    @DataProvider public Object[][] fences() { return new Object[][] {{"RETIRE"}, {"CAPTURE_CLOSE"}, {"REPLACE"}, {"OFF"}, {"INTERRUPTED"}}; }
+    @DataProvider public Object[][] fences() { return new Object[][] {{"RETIRE"}, {"CAPTURE_CLOSE"}, {"REPLACE"}, {"BRAIN"}, {"OFF"}, {"INTERRUPTED"}}; }
     @Test(dataProvider = "fences", groups = {"UnitTest", "fast"})
     public void lifetimeAndInterruptFencesReadNoFurtherAliasesAndRetirementDropsBorrowedReferences(String cause) throws Exception {
         final Fixture f = fixture(); f.game.setRecordAiDecisions(true); final var capture = begin(f);
@@ -221,6 +221,10 @@ public class AiPriorityCaptureTest extends AITest {
             case "RETIRE" -> capture.retire();
             case "CAPTURE_CLOSE" -> capture.closeCapture();
             case "REPLACE" -> f.player.dangerouslySetController(new PlayerControllerAi(f.game, f.player, f.player.getLobbyPlayer()));
+            case "BRAIN" -> {
+                final var brains = PlayerControllerAi.class.getDeclaredField("brains"); brains.setAccessible(true);
+                brains.set(f.owner, new AiController(f.player, f.game));
+            }
             case "OFF" -> f.game.setRecordAiDecisions(false);
             case "INTERRUPTED" -> Thread.currentThread().interrupt();
             default -> throw new AssertionError(cause);

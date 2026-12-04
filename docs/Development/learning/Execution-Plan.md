@@ -1894,3 +1894,17 @@ original-owner frame and retirement), with setup disabled by default until paire
 collector/run integration activates the new capabilities. Keep original arm/
 disarm/session boundaries and native event ordering. Actual source probes and
 planning-child suppression stay T4; actual artifacts stay ST4.
+
+
+## F3-E3-T3-ST3 prioritized exact-brain capture repair
+
+Native integration review reproduced a prior capture-foundation ownership gap:
+replacing the AiController behind the same PlayerControllerAi still allowed
+optional reads. The capture now binds that exact brain identity and clears it
+on retirement. [Receipt](../assessments/F3-E3-T3/brain-ownership-validation.json):
+the BRAIN lifetime fence fails against the previous compiled capture; a separate
+source integration case also failed against the then-uncommitted native hook.
+Both pass with **168 selected Java cases**, including 43 capture units. This
+repair is committed separately before completing native integration. The native
+frame's own active-source brain gate and publication-timing review remain with
+the following ST3 increment; no collector/header activation is implied.

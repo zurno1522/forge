@@ -1,0 +1,30 @@
+{
+  "task": "F3-E3-T3-ST3",
+  "increment": "Prior capture exact-brain ownership repair",
+  "sourceBase": "213b3d272da18888654cf7cfeb26e59e738d845f",
+  "producerActivation": false,
+  "validation": {
+    "broadJavaCases": 168,
+    "captureCases": 43,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "redCases": 72,
+    "redFailures": 2
+  },
+  "files": {
+    "forge-ai/src/main/java/forge/ai/AiPriorityCapture.java": "eb5e2aa093b7386dbd2d1e476a113a8769d78b67c949c0c6e59b996ac67e565b",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPriorityCaptureTest.java": "55f5d370aaea1d97b1121fa6e19453360fe3e95621e85fb2489f0ddaac1b7de6"
+  },
+  "logs": {
+    "/workspace/work/priority-native-tests.log": "4e719d13f5783b09993761abcdd3162f8619f1ea96f9d71d772000a3ada2933b",
+    "/workspace/work/priority-native-unit/brain-replacement-red.log": "226f57746d1925bb955cd402f1432257aae975f7b3446917d53863225e81863d",
+    "/workspace/work/priority-native-unit/red.py": "c4a6427d59dd9d76fe62f100ff79a5bcb56021d9007dc43918d60729ec5d83e2"
+  },
+  "review": [
+    "Capture must bind the exact original AiController instance as well as the PlayerControllerAi instance; replacement behind the same controller closes optional work and publication.",
+    "The BRAIN capture fence fails against the previous compiled foundation. A second failing native-source integration case belongs to the still-in-progress native frame increment, not a previously shipped source hook. Both pass in the 168-case run.",
+    "Retirement clears the extra borrowed brain reference; no new controller registry, model permission, native event or trace header.",
+    "Native frame integration remains uncommitted and in progress; its separate publication-timing review is not covered/closed by this capture repair."
+  ]
+}
