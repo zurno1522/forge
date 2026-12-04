@@ -1,0 +1,40 @@
+{
+  "task": "F3-E3-T3-ST2",
+  "sourceBase": "35fe80f60ab4eeebcbba0f5ffe6d20b9c87f887d",
+  "producerActivation": false,
+  "validation": {
+    "broadJavaCases": 133,
+    "adapterCases": 13,
+    "finalAdapterCases": 13,
+    "uniqueCases": 133,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "files": {
+    "forge-ai/src/main/java/forge/ai/AiPreparedActions.java": "5e6dd30bc50af5672681295355d50edd4e058b37277e1c65be3dc1d8e12dcce3",
+    "forge-ai/src/main/java/forge/ai/AiActionTracker.java": "1ab33bffac102accb45ea756d037e8d95330b8ff83aa383327de4c0bac73b068",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPreparedActionsTest.java": "2c7a1f19140dd154b7391bbeaf337e155e3cf92d424663b40ab75198bce3d86c"
+  },
+  "logs": {
+    "/workspace/work/prepared-actions-first.log": "97547124c8d656d6050f952531ce06878107dcf15a8d517312f321e860a1292c",
+    "/workspace/work/prepared-actions-unit/validation.log": "8ea157ee8dcf693c3fe48031e8dd6cd71f4c285f1e78b03e8e5efe85b3221741"
+  },
+  "acceptance": [
+    "Coordinator-only bounded builder, immutable typed identity/selected metadata, actual aliases and fresh empty target provenance; no native list/recorder/provider/Game/task/Future argument.",
+    "Whole-batch refusal for invalid/null/over-cap enrollment, one-shot finish/refusal releases builder aliases, no engine getters during prepare/commit and no false int truncation.",
+    "Existing tracker generation/prepare/commit/rollback/retirement protocol reused, stale/competing preparations refused, synchronous observer can start registered ownership while rollback removes only unstarted siblings.",
+    "Actual native spell stacks/resolves with prepared identity and explicit unknown target origins; attempted borrowed provenance in a returned snapshot cannot contaminate the input/attempt.",
+    "Immediate-original execution mapping still refuses unselected sibling grants/copies; mutable native return list cannot move frozen identity; legacy/new input use the same tracker and supersession."
+  ],
+  "review": [
+    "Prior V1 emission-Error rollback defect was reproduced/fixed first in separate F1-E1-T2-ST1 commit 35fe80f60ab.",
+    "Prepared input owns empty provenance privately and supplies independent snapshots; attempts cannot borrow recorder-owned mutable origins.",
+    "No current adapter defect remains unassigned; source registration-refusal publication, frame lifetime, native callback/root ledger and paired headers remain ST3."
+  ],
+  "limits": [
+    "No reactive recorder/header activation or model permission.",
+    "64 bindings is an upper bound, not a claim that an arbitrary native return is complete; the source must prove full bounded capture before constructing/committing input.",
+    "Prepared input is transient metadata plus necessary live aliases; source lifecycle must release it, and actual control/entry eligibility stays with the source frame."
+  ]
+}

@@ -496,8 +496,8 @@ reader/action/collector support; no reactive header or recording is active yet.
 
 F3-E3-T3 selected subtasks: **F3-E3-T3-ST1** strict V2 reader/root ledger/mixed
 artifact migration (Complete, scoped); **F3-E3-T3-ST2** narrow existing tracker input
-(Selected next); **F3-E3-T3-ST3** bounded native parent/collector/paired activation
-(Planned); **F3-E3-T3-ST4** actual validation and scoped gap review (Planned).
+(Complete, scoped); **F3-E3-T3-ST3** bounded native parent/collector/paired activation
+(Selected next); **F3-E3-T3-ST4** actual validation and scoped gap review (Planned).
 The execution plan pins acceptance/current-version reconciliation. Native
 candidate/stage/worker and planning-child evidence remains T4, manifest T5.
 
@@ -507,3 +507,9 @@ F3-E3-T3-ST1 is **Complete (scoped), reader only**:
 Actual started execution links are distinct from unsupported planning children;
 reactive rows remain diagnostic/outcome-ineligible and examples remain legacy-only.
 ST2 existing-tracker preparation is selected next; producer activation stays ST3.
+
+F3-E3-T3-ST2 is **Complete (scoped)**: the
+[prepared-action input receipt](../assessments/F3-E3-T3/prepared-actions-validation.json)
+records 133 passing Java cases, native execution/unknown origins and unchanged
+tracker lifetime/alias rules. Prior publication Error cleanup was repaired under
+F1-E1-T2-ST1 first. ST3 source/collector/paired activation is selected next.

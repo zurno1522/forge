@@ -1685,12 +1685,12 @@ reactive-only choice-2/accounting-1 combination without claiming combat support.
   native/inner outcomes, real action association, accounting/saturation/cutoffs,
   malformed mixed inputs/transaction refusal, old-reader refusal and historical
   compatibility. Producer/header remain unactivated in this increment.
-- **F3-E3-T3-ST2 — Selected next:** narrow immutable prepared-action input to the existing
+- **F3-E3-T3-ST2 — Complete (scoped):** narrow immutable prepared-action input to the existing
   tracker, bounded actual alias list and explicit empty target provenance for
   reactive actions; preserve generation/prepare/claim/commit/rollback/retirement,
   exact immediate-original mappings and legacy preparation. Test actual tracker/
   execution behavior, including synchronous observers and unstarted-only rollback.
-- **F3-E3-T3-ST3 — Planned:** bounded original native reactive capture/frame,
+- **F3-E3-T3-ST3 — Selected next:** bounded original native reactive capture/frame,
   pre-mutation entry, exact null/non-null/exception/outer-expiry publication and
   all-or-none aliases; separate root ledger and collector/run closure/receipts.
   Activate paired headers only after reader and action support pass. Reuse the
@@ -1780,3 +1780,34 @@ records 27 fixed publication plus 93 relevant selection/action/output cases.
 The same 133-case run includes 13 pending adapter cases, deliberately excluded
 from this repair's 120-case total and separate commit. No native policy/schema
 changes or upstream gameplay defect is claimed. Resume selected F3-E3-T3-ST2.
+
+
+## F3-E3-T3-ST2 bounded tracker input completion and review
+
+AiPreparedActions is a coordinator-built, immutable bounded metadata/alias input;
+it accepts no native return list or recorder/provider. At most 64 bindings have
+fixed captured long identities/kinds, generated parent:index IDs and private
+fresh empty provenance. Invalid/null/over-cap enrollment refuses the whole batch;
+finish/refusal releases builder refs. The existing tracker's narrow overload
+builds its ordinary attempts without extra engine getters, then uses unchanged
+scope generation/commit/rollback/retirement and immediate-original matching.
+Legacy preparation remains unchanged. No new tracker or runtime activation.
+
+[Receipt](../assessments/F3-E3-T3/prepared-actions-validation.json): **133 selected
+Java cases pass**, including 13 adapter cases. The latest adapter class separately
+passes 13/13 with an additional assertion that an externally seeded provenance
+snapshot cannot contaminate an input/attempt; this is the same 133 unique cases.
+Actual native spell execution stacks/resolves with the prepared identity and
+unknown target origins. Other tests verify immutable/capped whole-batch refusal,
+no prepare-time getters, long metadata, native-list mutation isolation, stale and
+competing generations, empty claims, synchronous started ownership/rollback,
+sibling-grant/copy refusal and shared legacy/new-input supersession.
+
+Review fixed the prior publication-Error defect first in separate F1-E1-T2-ST1
+commit `35fe80f60ab`, then resumed this increment. Private empty provenance is
+snapshotted for each prepared attempt; no recorder callback/root frame is retained
+by the new API. No current ST2 defect remains unassigned. The 64 bound is not
+proof of native completeness or permission to register a prefix. Selected next
+**ST3** owns bounded source capture/lifetime, all-or-none refused-link fallback,
+root/collector closure and paired headers; source-point/worker/planning-child
+integration remains T4, actual broad manifest T5. No model permission is added.

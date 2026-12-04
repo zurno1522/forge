@@ -101,6 +101,19 @@ public final class AiActionTracker implements EventEmissionObserver {
         return new PreparedSelection(scope, prepared);
     }
 
+    /** Consume an already bounded/frozen input without a recorder/provider or new engine getters. */
+    PreparedSelection prepareSelected(final Object scope, final AiPreparedActions input) {
+        synchronized (this) { if (!currentScope(scope) || input == null) { return null; } }
+        final List<Attempt> prepared = new ArrayList<>();
+        for (final AiPreparedActions.Binding binding : input.bindings()) {
+            final Attempt attempt = new Attempt(binding.identity());
+            attempt.aliases.add(binding.alias());
+            attempt.targetProvenance = binding.provenance();
+            prepared.add(attempt);
+        }
+        return new PreparedSelection(scope, prepared);
+    }
+
     synchronized Registration commitSelected(final PreparedSelection prepared) {
         if (prepared == null || !currentScope(prepared.scope)) { return null; }
         actions.addAll(prepared.attempts);
