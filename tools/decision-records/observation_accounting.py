@@ -23,7 +23,9 @@ def validate(metadata, finished, game_count, starts, terminals, boundaries, evid
         require(value is None, 'undeclared capability')
         return
     require(integer(declared) and declared in (1, 2), 'unsupported capability')
-    require(metadata.get('choiceEventSchemaVersion') == declared, 'standalone protocol is not declared')
+    require(metadata.get('choiceEventSchemaVersion') == declared or declared == 1
+            and metadata.get('choiceEventSchemaVersion') == 2 and metadata.get('reactivePrioritySchemaVersion') == 1
+            and metadata.get('combatChoiceSchemaVersion') is None, 'standalone protocol is not declared')
     require(isinstance(value, dict) and set(value) == {'schemaVersion', 'scope', 'cutoff', 'gamesAccounted', 'counts'}, 'invalid envelope')
     require(integer(value['schemaVersion']) and value['schemaVersion'] == declared and value['scope'] == SCOPE
             and value['cutoff'] == 'GAME_CAPTURE_CLOSED', 'unsupported scope or version')

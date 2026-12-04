@@ -1665,3 +1665,75 @@ compatibility/closure review. Preserve every V1 path/byte shape. Exact versions
 must be reconciled with now-deployed combat container/accounting V2; source-point
 candidate/stage/worker and planning-child integration remain T4. No model inputs,
 learner, campaign or broader planning-child lineage is authorized by this seam.
+
+## F3-E3-T3 selected decomposition and current version reconciliation
+
+Owner F3 → F3-E3. T2 is complete; use the completed reactive ingress/candidate/
+lifecycle contract and initial diagnostic permission only. The deployed producer
+currently declares choice container 2, combat capability 1 and observation
+accounting 2; decisionEventSchemaVersion is 1. Paired reactive activation will
+add decisionEventSchemaVersion=2, reactivePrioritySchemaVersion=1 and separate
+priorityObservationAccountingSchemaVersion=1. Existing header/row versions stay
+unchanged for legacy-only sources. The strict reader must also permit the designed
+reactive-only choice-2/accounting-1 combination without claiming combat support.
+
+- **F3-E3-T3-ST1 — Complete (scoped):** strict reactive V2 parent/projection/native-return/
+  stage/worker/action-link validation, separate root-ledger validation/reporting,
+  mixed decision dataset/manifest migration and legacy-only example handling.
+  Preserve legacy validation/rows/bytes. Validate actual parser/export modules
+  for null/empty/prefix/nonempty returns, unknown data, mismatched aliases and
+  native/inner outcomes, real action association, accounting/saturation/cutoffs,
+  malformed mixed inputs/transaction refusal, old-reader refusal and historical
+  compatibility. Producer/header remain unactivated in this increment.
+- **F3-E3-T3-ST2 — Selected next:** narrow immutable prepared-action input to the existing
+  tracker, bounded actual alias list and explicit empty target provenance for
+  reactive actions; preserve generation/prepare/claim/commit/rollback/retirement,
+  exact immediate-original mappings and legacy preparation. Test actual tracker/
+  execution behavior, including synchronous observers and unstarted-only rollback.
+- **F3-E3-T3-ST3 — Planned:** bounded original native reactive capture/frame,
+  pre-mutation entry, exact null/non-null/exception/outer-expiry publication and
+  all-or-none aliases; separate root ledger and collector/run closure/receipts.
+  Activate paired headers only after reader and action support pass. Reuse the
+  shared admission/game budget and fixed reactive limits; no model view. Before
+  T4 probes, unsupported candidate/stage/worker capture remains explicitly
+  unavailable and unobserved null causes UNKNOWN, never fabricated empty work.
+- **F3-E3-T3-ST4 — Planned:** actual clean-source full/filtered/legacy compatibility
+  and publication/lifetime/rollback review, repair current/prior defects, assign
+  remaining source-point/candidate/worker/planning-child work to T4 and final
+  broader manifest to T5. No policy, learner, benchmark or wider lineage authority.
+
+Each increment gets its own reviewable commit. Planning/execution children keep
+current semantics until the scoped T4 integration; no retained recorder callback,
+ambient request, extra deadline/wait/RNG, partial alias registration or implicit
+visibility permission may be introduced to complete this item.
+
+
+## F3-E3-T3-ST1 strict consumer completion and review
+
+The strict reader now accepts only the declared reactive V2 parent, independent
+native/inner outcomes, bounded diagnostic projections, full-or-unavailable action
+aliases and separate root ledger. Mixed dataset/manifest rows are versioned;
+legacy validation/rows/examples stay intact, reactive examples are excluded and
+outcome eligibility/label always refused. Reactive-only choice container 2 may
+use standalone accounting V1; combined combat retains its own accounting V2.
+No native producer/header or reactive recording is activated by this increment.
+
+[Receipt](../assessments/F3-E3-T3/consumer-validation.json): **530 Python tests
+pass**, including 15 new actual parser/export units. They verify null versus
+empty/partial/unknown, native timeout versus inner failures, binding/alias/Unicode/
+cap/type errors, actual execution and explicit unknown targets, root receipts/
+saturation/cutoffs, no-start cancellation, mixed legacy/capabilities and atomic
+late-input refusal. Full/filtered parent/action/data/receipt comparisons agree.
+**37 prior inputs produce 258 byte-identical artifacts** against `ef3ecf67be2`
+(33 historical plus four actual combat/Commander inputs). Previous readers refuse
+new null/linked/combat-combined fixture headers before artifacts.
+
+Review reproduced a bare reactive parent ID being accepted as unsupported planning
+lineage (12/13 red cases passed); the repaired consumer now requires an actual
+started action and no invented candidate/assessment linkage. Complete alias fields
+also reject bool-as-int identity equality independently. Unknown target origins
+remain unknown rather than borrowing legacy pools. No current ST1 defect remains
+unassigned. New-family fixtures are synthetic protocol evidence, not actual
+reactive game output. Selected next **ST2** is the narrow existing tracker input;
+ST3 owns paired native/collector activation, T4 actual source/worker/planning-child
+integration and T5 the broader manifest. General learning permissions stay with F2.

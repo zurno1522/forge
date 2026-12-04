@@ -493,3 +493,17 @@ F3-E3-T2 is **Complete (scoped)**: [129 unique Java cases](../assessments/F3-E3-
 verify actual priority ingress/native/default dispatch, ordering and unchanged
 legacy behavior. Selected next **F3-E3-T3** is paired bounded reactive parent/
 reader/action/collector support; no reactive header or recording is active yet.
+
+F3-E3-T3 selected subtasks: **F3-E3-T3-ST1** strict V2 reader/root ledger/mixed
+artifact migration (Complete, scoped); **F3-E3-T3-ST2** narrow existing tracker input
+(Selected next); **F3-E3-T3-ST3** bounded native parent/collector/paired activation
+(Planned); **F3-E3-T3-ST4** actual validation and scoped gap review (Planned).
+The execution plan pins acceptance/current-version reconciliation. Native
+candidate/stage/worker and planning-child evidence remains T4, manifest T5.
+
+
+F3-E3-T3-ST1 is **Complete (scoped), reader only**:
+[530 Python cases and 258 historical byte matches](../assessments/F3-E3-T3/consumer-validation.json).
+Actual started execution links are distinct from unsupported planning children;
+reactive rows remain diagnostic/outcome-ineligible and examples remain legacy-only.
+ST2 existing-tracker preparation is selected next; producer activation stays ST3.

@@ -178,3 +178,25 @@ See [the combat contract](../../docs/Development/learning/Combat-Wire-Implementa
 and [execution plan](../../docs/Development/learning/Execution-Plan.md).
 The [completed initial manifest](../../docs/Development/learning/Combat-Diagnostic-Completion-Manifest.md)
 records actual coverage, fixed-budget partials and unsupported branches.
+
+The reader also supports the planned `REACTIVE_PRIORITY_DIAGNOSTICS_V1` parent
+under `decisionEventSchemaVersion:2`, `reactivePrioritySchemaVersion:1` and
+`priorityObservationAccountingSchemaVersion:1`. Producer activation remains a
+separate paired item. These strict V2 decision rows use `datasetSchemaVersion:2`;
+legacy decision rows keep their V1 shape. Mixed manifests list actual decision
+row versions and the declared reactive capability. Reactive-only choice-container
+2 sources do not acquire a combat capability by inference.
+
+Reactive rows distinguish a native null list, a known empty nonnull list, a
+partial/unavailable nonnull return and a native exception. Complete action links
+must match the entire captured native sequence; unavailable links cannot register
+a prefix. Inner worker outcomes remain separate from outer status. Root receipts
+are reported independently of subordinate callbacks and combat evidence. Initial
+reactive parent planning-child lineage is unsupported; actual execution children
+require a started action, while target origins may remain explicitly unknown.
+
+Reactive rows always have `outcomeEligible:false`, `outcomeLabel:null` and
+`trainingReady:false`. `examples.jsonl` remains legacy-only. Selection/assessment/
+deck-group/finalization summaries retain their legacy scope; the separate reactive
+audit reports native return/cardinality, pass cause, projections, aliases, action
+facts and root accounting. Native lifecycle facts do not grant model inputs.

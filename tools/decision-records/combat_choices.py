@@ -52,17 +52,25 @@ def capabilities(metadata):
     version = metadata.get('choiceEventSchemaVersion')
     require(version is None or integer(version) and version in (1, 2), 'unsupported standalone container')
     declared = metadata.get('combatChoiceSchemaVersion')
+    reactive = metadata.get('reactivePrioritySchemaVersion')
+    decision_version = metadata.get('decisionEventSchemaVersion')
+    if reactive is not None:
+        require(integer(reactive) and reactive == 1 and integer(decision_version) and decision_version == 2
+                and version == 2, 'unsupported reactive capability/container')
+        require(integer(metadata.get('priorityObservationAccountingSchemaVersion'))
+                and metadata['priorityObservationAccountingSchemaVersion'] == 1, 'reactive capability requires root accounting')
+    else:
+        require(decision_version is None or integer(decision_version) and decision_version == 1, 'unsupported decision capability')
+        require(metadata.get('priorityObservationAccountingSchemaVersion') is None, 'root accounting without reactive capability')
     if version == 2:
-        require(integer(version) and integer(declared) and declared == 1, 'V2 requires supported combat capability')
+        require(integer(declared) and declared == 1 or reactive == 1, 'V2 requires supported combat capability')
+    else: require(declared is None, 'combat capability without choice container V2')
+    if declared is not None:
+        require(integer(declared) and declared == 1 and version == 2, 'unsupported combat capability/container')
         require(metadata.get('observationAccountingSchemaVersion') == 2
                 and integer(metadata['observationAccountingSchemaVersion']), 'V2 requires accounting V2')
-    else:
-        require(declared is None, 'combat capability without choice container V2')
-    # These future families must not be accepted just because the outer container is known.
-    for key in ('mulliganChoiceSchemaVersion', 'mulliganProcedureSchemaVersion', 'reactivePrioritySchemaVersion'):
+    for key in ('mulliganChoiceSchemaVersion', 'mulliganProcedureSchemaVersion'):
         require(metadata.get(key) is None, 'unsupported declared family: ' + key)
-    decision_version = metadata.get('decisionEventSchemaVersion')
-    require(decision_version is None or integer(decision_version) and decision_version == 1, 'unsupported decision capability')
 
 
 def reference(value, players, kind=None):

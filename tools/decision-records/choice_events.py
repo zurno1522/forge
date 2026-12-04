@@ -1035,6 +1035,9 @@ def context(state, game):
     if c['decisionId'] is not None:
         require(c['decisionId'] in game['decisionContexts'], 'choice lacks parent decision')
         parent = game['decisionContexts'][c['decisionId']]
+        if parent.get('decisionSchemaVersion') == 2:
+            require(c['actionId'] is not None and c['candidateAbilityId'] is None and c['assessmentId'] is None,
+                    'reactive planning-child lineage unsupported without actual execution')
         if c['candidateAbilityId'] is not None:
             matched = (c['decisionId'], c['candidateAbilityId'], c['sourceId']) in game['choiceCandidates']
             require(matched or parent['status'] != 'COMPLETED', 'choice candidate lacks completed assessment')

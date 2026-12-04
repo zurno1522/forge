@@ -327,3 +327,20 @@ anchors/hierarchy and whitespace are checked. Parent design is complete for its
 bounded diagnostic proposal; F3 runtime epics are still Planned. Next design is
 F3-E4-T1 mulligan contracts; runtime batches and F2 learning permissions stay
 separately selected work.
+
+## T3 reader implementation clarification
+
+F3-E3-T3-ST1 reconciles this proposal with the now-deployed combat V2 producer.
+Reactive-only choice-container 2 sources may carry standalone accounting V1;
+combat capability still requires its own accounting V2. Both families can coexist
+without merging root, callback or engine-evidence receipts. Producer activation
+remains after paired action/capture/collector support.
+
+Bounded list projections use the same conservative exhaustion convention as
+combat: reaching the list cap without an exhaustion witness is PREFIX, including
+an exact cap-sized sequence. The stated maxima remain upper bounds, not promised
+complete cardinalities. Native aliases register only a complete returned list.
+Initial V2 parents cannot lend a bare parent ID to a planning child: V1 execution
+children must name an actually started selected action and carry no fabricated
+candidate/assessment lineage. Unknown committed target origins remain unknown.
+This clarification adds no model permission, capture budget or native behavior.

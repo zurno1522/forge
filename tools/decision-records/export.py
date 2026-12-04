@@ -44,6 +44,14 @@ _family = importlib.util.module_from_spec(_family_spec)
 _family_spec.loader.exec_module(_family)
 
 
+_reactive_spec = importlib.util.spec_from_file_location('forge_reactive_decisions', Path(__file__).with_name('reactive_decisions.py'))
+_reactive = importlib.util.module_from_spec(_reactive_spec)
+_reactive_spec.loader.exec_module(_reactive)
+_priority_spec = importlib.util.spec_from_file_location('forge_priority_accounting', Path(__file__).with_name('priority_accounting.py'))
+_priority = importlib.util.module_from_spec(_priority_spec)
+_priority_spec.loader.exec_module(_priority)
+
+
 def ordered_games(games):
     return games.ordered_keys() if isinstance(games, _spool.Games) else sorted(games)
 
@@ -256,10 +264,14 @@ def validate_subordinate_choices(d, masked_ids, known_players=None):
             require(False, 'invalid target choice status')
 
 
-def validate_decision(record, game):
+def validate_decision(record, game, metadata=None):
     d = record.get('decision')
     require(isinstance(d, dict), 'AI_DECISION lacks decision object')
-    require(d.get('decisionSchemaVersion') == 1, 'unsupported decision schema version')
+    require(integer(d.get('decisionSchemaVersion')) and d['decisionSchemaVersion'] in (1, 2), 'unsupported decision schema version')
+    if d['decisionSchemaVersion'] == 2:
+        require(metadata is not None and metadata.get('decisionEventSchemaVersion') == 2
+                and metadata.get('reactivePrioritySchemaVersion') == 1, 'undeclared reactive decision')
+        return _reactive.validate(record, game)
     require(d.get('actionExecutionSchemaVersion') in (None, 1), 'unsupported action execution schema version')
     require(isinstance(d.get('decisionId'), str) and d['decisionId'], 'missing decisionId')
     require(integer(d.get('playerId')), 'invalid decision playerId')
@@ -603,6 +615,7 @@ def load_run(path, *, games=None):
     accounting_starts = 0
     accounting_terminals = 0
     accounting_evidence = 0
+    priority_parents = 0
     file_hash = hashlib.sha256()
     with path.open('rb') as source:
         for line_number, raw in enumerate(source, 1):
@@ -671,17 +684,19 @@ def load_run(path, *, games=None):
                         # Cancellation sets the outcome before an in-flight thinking session returns.
                         # Retain its actual position in the stream; never give such a choice an outcome label.
                         record['postOutcome'] = game['outcome'] is not None
-                        d = validate_decision(record, game)
+                        d = validate_decision(record, game, metadata)
+                        priority_parents += d['decisionSchemaVersion'] == 2
                         require(d['decisionId'] not in game['decisionIds'], 'duplicate decision id')
                         game['decisionIds'].add(d['decisionId'])
                         require(d['playerId'] in game['players'], 'unknown deciding player')
                         game['decisions'].append(record)
-                        game['decisionContexts'][d['decisionId']] = dict(status=d['status'])
-                        for candidate in d['candidates']:
-                            identity = (d['decisionId'], candidate.get('abilityId'), candidate['sourceId'])
-                            game['choiceCandidates'].add(identity)
-                            if 'assessmentId' in candidate:
-                                game['choiceAssessments'][(d['decisionId'], candidate['assessmentId'])] = list(identity[1:])
+                        game['decisionContexts'][d['decisionId']] = dict(status=d['status'], **({'decisionSchemaVersion': 2} if d['decisionSchemaVersion'] == 2 else {}))
+                        if d['decisionSchemaVersion'] == 1:
+                            for candidate in d['candidates']:
+                                identity = (d['decisionId'], candidate.get('abilityId'), candidate['sourceId'])
+                                game['choiceCandidates'].add(identity)
+                                if 'assessmentId' in candidate:
+                                    game['choiceAssessments'][(d['decisionId'], candidate['assessmentId'])] = list(identity[1:])
                         if d.get('actionExecutionSchemaVersion') == 1:
                             for selected in d['selectedActions']:
                                 action_id = selected['actionId']
@@ -755,6 +770,7 @@ def load_run(path, *, games=None):
     try:
         _accounting.validate(metadata, finished, len(games), accounting_starts, accounting_terminals, _choices.BOUNDARIES,
                              accounting_evidence, _combat.BOUNDARIES)
+        _priority.validate(metadata, finished, len(games), priority_parents)
     except ValueError as error:
         raise InvalidData(f'{path}: {error}') from error
     metadata.setdefault('runId', 'legacy-' + file_hash.hexdigest())
@@ -789,13 +805,17 @@ def dataset_rows(run):
             outcome = game['outcome']
             winners = [p['participantId'] for p in outcome['winners']] if outcome else []
             label = ('DRAW' if outcome['draw'] else 'WIN' if participant_id in winners else 'LOSS') if eligible else None
-            yield dict(datasetSchemaVersion=1, runId=meta['runId'], game=number, decisionId=d['decisionId'],
+            reactive = d['decisionSchemaVersion'] == 2
+            if reactive: eligible = False; label = None
+            row = dict(datasetSchemaVersion=2 if reactive else 1, runId=meta['runId'], game=number, decisionId=d['decisionId'],
                        sourceEventIndex=record['eventIndex'], postOutcome=record.get('postOutcome', False), participantId=participant_id,
                        deckName=participant.get('deckName'), deckSha256=participant['deckSha256'],
                        aiProfile=participant.get('aiProfile'), pilotMode=meta['pilotMode'], seed=meta.get('seed'),
                        forgeVersion=meta.get('forgeVersion'), engineRevision=meta['engineRevision'], engineDirty=meta['engineDirty'],
                        executionStatus=game['execution']['status'], outcomeEligible=eligible,
                        outcomeLabel=label, trainingReady=False, actionExecutions=linked, decision=d)
+            if reactive: row['capability'] = _reactive.CAPABILITY
+            yield row
 
 
 def matches_selected(action, candidate):
@@ -835,6 +855,8 @@ def make_coverage(runs, rows, *, spool=None):
                   decisionsWithAssessments=0, selectedActionsWithoutAssessment=0,
                   unrecognizedCardPaymentGroups=0, searchRecords=0, searchDecidedByRollouts=0)
     grouped = {}
+    reactive_audit = _reactive.Audit()
+    row_versions = set()
     declared_choices = False
     declared_provenance = False
     search_operations, search_statuses = collections.Counter(), collections.Counter()
@@ -889,6 +911,15 @@ def make_coverage(runs, rows, *, spool=None):
             add('executionStatuses', game['execution']['status'])
     for row in rows:
         d = row['decision']
+        row_versions.add(row['datasetSchemaVersion'])
+        if row['datasetSchemaVersion'] == 2:
+            reactive_audit.observe(row)
+            totals['censoredDecisions'] += 1
+            totals['decisionsAfterOutcome'] += row['postOutcome']
+            add('outcomeLabels', 'CENSORED')
+            add('decisionStatuses', d['status']); add('pilotModes', row['pilotMode'])
+            add('phases', d['entry']['value']['phase'] if d['entry']['coverage'] == 'COMPLETE' else 'UNAVAILABLE')
+            continue
         capture_accounting.observe(d)
         search_capture_accounting.observe(d)
         location = dict(run_id=row['runId'], game=row['game'], turn=d['observation'].get('turn'), player=d['playerId'])
@@ -1029,6 +1060,10 @@ def make_coverage(runs, rows, *, spool=None):
             group['censored'] += not row['outcomeEligible']
     summary = dict(runs=len(runs), games=sum(len(r['games']) for r in runs), decisions=len(rows),
                    sourceRecords=sum(r['records'] for r in runs), trainingReady=False)
+    if any(run['metadata'].get('reactivePrioritySchemaVersion') == 1 for run in runs):
+        summary.update(datasetSchemaVersions=sorted(row_versions), reactiveCapabilities=[_reactive.CAPABILITY],
+                       legacyDecisionRecords=len(rows)-reactive_audit.parents, reactiveDecisionAudit=reactive_audit.snapshot())
+        summary['priorityObservationAccounting'] = _priority.summarize(runs)
     summary['executionStatuses'] = count('executionStatuses')
     for name in common:
         summary[name] = count(name)
@@ -1151,6 +1186,7 @@ def make_coverage(runs, rows, *, spool=None):
                        standaloneChoiceStatuses=dict(statuses))
         if any(run['metadata'].get('choiceEventSchemaVersion') == 2 for run in runs):
             summary['choiceDatasetSchemaVersions'] = sorted(row_versions)
+        if any(run['metadata'].get('combatChoiceSchemaVersion') == 1 for run in runs):
             summary['combatChoiceAudit'] = dict(schemaVersion=1, capability=_combat.CAPABILITY,
                 records=sum(combat_types.values()), byType=dict(combat_types), nativeStatuses=dict(combat_statuses),
                 evidenceTags=dict(combat_tags), diagnosticIssues=dict(combat_issues),
@@ -1219,6 +1255,9 @@ def make_coverage(runs, rows, *, spool=None):
         if 'combatChoiceAudit' in summary:
             summary['limitations'].append('Source-free combat V2 diagnostics retain declared request/result/evidence only. Native completion, engine evidence, missing closure and worker uncertainty remain separate. They supply no model input, exhaustive legal assignment, paid cost, dealt damage, reward or training readiness; unknown source opportunities remain unknown.')
         summary['limitations'].append('Completed payment visitors are proposals, not proof of payment. Mana routine outcomes describe that routine only; finalized engine payment facts remain separate. Type text, counter tables and conversion matrices are marked unrecorded. Mana pool choices without an active ability context are not recorded.')
+    if 'reactiveDecisionAudit' in summary:
+        summary['limitations'][0] = 'Mixed legacy and reactive diagnostic parents; combat/standalone families retain their own scopes. No complete legal domain or learning eligibility.'
+        summary['limitations'].append('Reactive V2 parents separate native null/non-null returns, pass causes, inner outcomes, alias availability and root receipts. Their inputs/outcome labels are not authorized and examples.jsonl remains legacy-only. Legacy selection/assessment/deck-group/finalization summaries exclude reactive rows; reactive action and native-return facts are reported separately. Known non-null empty lists are not passes and unknown sequences are not empty.')
     if input_records:
         summary['limitations'].append('Inline input contexts cover audited boundaries only. CAPTURED means the named partial profile was captured, not complete Magic knowledge or every AI input. ABSENT means unavailable capability, not an empty view. Only inputContext.policy is the permitted feature projection; diagnostic joins, original option membership/order, manifests, outcomes and legacy observation fields are excluded. Disclosed facts have unresolved current-object associations. Stack coverage is profile-declared and bounded where supported; long-term historical knowledge remains incomplete. trainingReady remains false.')
     if 'PERMITTED_CHOICE_VIEW_V3' in input_profiles:
@@ -1429,6 +1468,11 @@ def report_chunks(summary, runs):
         yield from lines('', '## Combat diagnostics', '',
                          'Source-free records are diagnostics. Native return, engine commitment and dealt damage are separate; missing evidence is unknown and no policy projection is authorized.')
         yield from counter_line('Combat: ', 'combatChoiceAudit')
+    if 'reactiveDecisionAudit' in summary:
+        yield from lines('', '## Reactive priority diagnostics', '',
+                         'Separate native return, inner evaluation and alias facts; no model inputs or outcome labels. examples.jsonl contains legacy decisions only. Legacy selection/assessment/deck-group/finalization summaries exclude these parents.')
+        yield from counter_line('Reactive parents: ', 'reactiveDecisionAudit')
+        yield from counter_line('Root accounting: ', 'priorityObservationAccounting')
     if 'observationAccounting' in summary:
         yield from lines('', '## Standalone invocation accounting', '')
         yield from counter_line('Accounting: ', 'observationAccounting')
@@ -1486,6 +1530,7 @@ def write_export(out, spool, summary, examples, *, family=None, family_summary=N
     sample, selected_indices, seen = [], set(), set()
     if examples:
         for index, row in enumerate(spool.rows):
+            if row['datasetSchemaVersion'] != 1: continue
             key = (row['pilotMode'], row['decision']['selection'], row['outcomeEligible'], bool(row['decision'].get('search')),
                    tuple(a['status'] for a in row['actionExecutions']))
             if row['decision'].get('subordinateChoiceSchemaVersion') == 1:
@@ -1522,7 +1567,7 @@ def write_export(out, spool, summary, examples, *, family=None, family_summary=N
                     break
         if len(sample) < examples:
             for index, row in enumerate(spool.rows):
-                if index not in selected_indices:
+                if row['datasetSchemaVersion'] == 1 and index not in selected_indices:
                     sample.append(row)
                     if len(sample) == examples:
                         break
@@ -1540,10 +1585,13 @@ def write_export(out, spool, summary, examples, *, family=None, family_summary=N
     inputs = spool.sequence('manifest_inputs', (run['metadata'] for run in spool.runs))
     games = spool.sequence('manifest_games', contexts())
     manifest = dict(datasetSchemaVersion=1, inputs=inputs, games=games)
+    if 'reactiveCapabilities' in summary:
+        manifest.update(datasetSchemaVersion=2, datasetSchemaVersions=summary['datasetSchemaVersions'],
+                        reactiveCapabilities=summary['reactiveCapabilities'])
     if 'standaloneChoiceRecords' in summary: manifest['choiceDatasetSchemaVersion'] = 1
     if any(run['metadata'].get('choiceEventSchemaVersion') == 2 for run in spool.runs):
         manifest.update(choiceDatasetSchemaVersion=2, choiceDatasetSchemaVersions=summary['choiceDatasetSchemaVersions'],
-                        combatCapabilities=[_combat.CAPABILITY])
+                        **(dict(combatCapabilities=[_combat.CAPABILITY]) if 'combatChoiceAudit' in summary else {}))
     json_file('manifest.json', manifest)
     json_file('coverage.json', summary)
     with (out / 'coverage.md').open('w', encoding='utf-8') as sink:

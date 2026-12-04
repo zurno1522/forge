@@ -1,0 +1,542 @@
+{
+  "task": "F3-E3-T3-ST1",
+  "sourceBase": "ef3ecf67be2da8c8a73e47543cd3a2f863fa9fd0",
+  "producerActivation": false,
+  "pythonTests": 530,
+  "newReactiveUnitTests": 15,
+  "failures": 0,
+  "compatibility": {
+    "task": "F3-E3-T3-ST1",
+    "baselineRevision": "ef3ecf67be2",
+    "historicalStreams": 33,
+    "additionalCombatStreams": 4,
+    "byteIdenticalFiles": 258,
+    "oldReaderRefusesReactiveBeforeArtifacts": true,
+    "streams": [
+      {
+        "source": "/workspace/work/v30-compat/v0.jsonl",
+        "sourceSha256": "61d8fc8005e66c0cc1a6864c1c75342f62225c81d20f73742885f4ece02250c7",
+        "artifacts": {
+          "manifest.json": "afb03dcb01712a7e7bab84a06d1b592497a676ba625c1147594deda55c6f9e5c",
+          "coverage.md": "815080ca1119287b27963973b6836b66b77bdb91b75f3856774365b096a2c9d0",
+          "coverage.json": "eb6130c9547d8edd457eb0d92bf5ba055d2b043fbce623cc92a243a91e743674",
+          "examples.jsonl": "2c066b7e549a4207dd0bf6fbf5477bb75de1d6ed65826272b108ec4529bfd129",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "2c066b7e549a4207dd0bf6fbf5477bb75de1d6ed65826272b108ec4529bfd129"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v1.jsonl",
+        "sourceSha256": "b836baeb1a6453a18760d41a2e96f4870f4189618373af603835be43be5591f8",
+        "artifacts": {
+          "manifest.json": "ce03a167670fbcea5b732e2c088fb1adb50b55509ccfd41903bd46996f2b1219",
+          "coverage.md": "3a3e61314353a4bcfb371a877b4717fa15d41a7c89e9369e8cc37278329e26f4",
+          "coverage.json": "1ca925a99d708ffbacf37af5a2e19716e26524ed2697095adaca58d5682a0d14",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "c54deca0bc725cdbada9e1ab2de7bce13789ea5cd240685626621fd88e89b634"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v2.jsonl",
+        "sourceSha256": "f3dbe6c19a4613a76c69c4db4774866f00ebdead73f256b55a17170b85ca19ef",
+        "artifacts": {
+          "manifest.json": "402c97cab9abf8f4420369c482e6ded72ba818645a7120c0747a311c56b33343",
+          "coverage.md": "8ae60f5fd21a70258d45cb336843914747654cb40f08f200b790d5c63700bf9e",
+          "coverage.json": "9aa88cb3caf59c36106644a0a786d44de2a2c6d09ec863d25b3fe1a0185c9d07",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "52a9f7f0c47057d5ee1ea1a048f27fc38d37396ab759449d5899233ac91dcbe5"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v3.jsonl",
+        "sourceSha256": "fa28aa5e238fa21c20878c6f1c674c07ed9c0a29934b2236114ddaaf5758c643",
+        "artifacts": {
+          "manifest.json": "c75fa5ad61292983a20a89f7c573a902376ada7caf69997e2d91ea77c5c7e144",
+          "coverage.md": "c09235915c8612da5971ddf99f3f42e37cb8088f9e3dc4721ebaf8548ee70924",
+          "coverage.json": "7fcf09fee80c211cb9f556f2faf04481055dd27134a6def6d284da12d68c5a56",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "1500361b8d05c06601c11a125bf8689bebda3f91ec99c8967626bfd1c62dcc87"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v4.jsonl",
+        "sourceSha256": "85eb97c4ae8afcc177360071de8276edd3c2e1a231c171569a91314e9d73c1bb",
+        "artifacts": {
+          "manifest.json": "8a88c42bc0175cea40eb74dedf83bbd6b9cb6c4b9f54359474eb05a4652b4aa9",
+          "coverage.md": "29154dcb7bee9e99adfb9781ffea90ef469748522fc9d68e85e281cdf53a0977",
+          "coverage.json": "62797086da17ea591eaead3758a9d43852c69bd234038d1f3a98ef12869eaaf3",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "f8572cd0b0dc88e5ba8dc924339b10822f0e540c626c36e725c824f61a5acd5a"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v5.jsonl",
+        "sourceSha256": "a0a0fd40e818d096ce9edc93e7e5a92c74a603977eae2be7a19c901a03d2eb02",
+        "artifacts": {
+          "manifest.json": "be82085517f7f3e5e23cf0f8e24aa4497a96265b95255f9237b0c136f9f282fb",
+          "coverage.md": "1f5c99bb6158613e11967431ee32adfc0d60ff24e3e49920ce4b42feaa04d40f",
+          "coverage.json": "102665c565774f0669efac1b7801aafb597c7c43a48a2856286f46fa5482b084",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "a0a0519fee0e3e39e1d4ec6420c067cb641b89d79ee17102bf7b9af25b74fa7b"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v6.jsonl",
+        "sourceSha256": "7395681b172180e0bdc0ef29401a7fd22d3c0731c6fd1de882e0185d2222eea4",
+        "artifacts": {
+          "manifest.json": "ee3379317022937516494b4d6bb2600b6bb536d0fbd5e7af54466251435fd076",
+          "coverage.md": "e39f3bca9e9dd73a7ac88e4d79cd0e7b97f83df5c586fc333ddeac25f42a581a",
+          "coverage.json": "f912cbd4d791fc434f11e1cffa5ef8f7b73afaf7eb246f9f2362e2fbe978f5bc",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "78369299928a45fd20c68667a4bf696f60f3da5844e6a0c207ffeff13c91c15a"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v7.jsonl",
+        "sourceSha256": "cbe015fda688e7126de8efca932615fbbbe562c58e113458ea6926152d10ce32",
+        "artifacts": {
+          "manifest.json": "12b113ed2415deeb9b2e6bfbb3befcc693455b16b6177b30d0d303af00da4654",
+          "coverage.md": "f32b7e66df4667d3fa64746ff96f7e52adf4f2455b91574ad83283c45a61dde8",
+          "coverage.json": "0aa8c7c0a3923e7441757f9872e29ad383782fb41440b126c5c0645cb6926d90",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "e4c0e5d7ebd27cc937584fa1698857a396e09abc6d4ae6fa31cfff818095cd3a"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v8.jsonl",
+        "sourceSha256": "d1149da81ad446c107c5016af354a49b7312ec59e1803d52a6962d4173edebcf",
+        "artifacts": {
+          "manifest.json": "e0ebb4c5d1bd5253a3acd1094b6f26adee9256e8562f2f758b47b8eb99c1207c",
+          "coverage.md": "b48e1073d66555c792a21730a2a5ec6fe90a740a3297859ca997da08abb7f6c2",
+          "coverage.json": "261ffe92ccacd6d40647ed2668cc0bd35d0d0d3d1913e7d4051b3a63f2c084ea",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "4a9e6301324d127176ef0c2e4dcd2f0f1bbe2ca90b787b83b9e6498553b9a902"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v9.jsonl",
+        "sourceSha256": "079c48c4d12dadb6c567ab25e7a39db9eef0b506330df773fd358027646552a3",
+        "artifacts": {
+          "manifest.json": "44de2a5f7b5ad7e88b1aae132cb2cfdef56c98dd5d95d1ad369a040573f9fcc2",
+          "coverage.md": "19ad8a81871d9397fd82c9e81465ad6d1464e5defdd71161a77d31a16d047698",
+          "coverage.json": "06c528e8f7f76dd45835c27b9a69c9054325988c795f879e637499e60fa2237d",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "25d3c3aeb06bdca29e4125d986b7fa3c41c94911a8b8f569edd5aa2be6010510"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v10.jsonl",
+        "sourceSha256": "2ce614bfee1be7fae90aad4bc5737143c99b5038764898160b2311777d04823e",
+        "artifacts": {
+          "manifest.json": "8d471d5adb414da725ccb55ae3ef450735b7f6ee7a78575e8ff44951dca28eab",
+          "coverage.md": "298fc0e3d132a48d42e8cbed0ad6de598f4dc12eea6f8f16142ae4e04ca1f2e5",
+          "coverage.json": "7d4dfc637431dd8be18a60e2b1edc4d5ee1e220263cad155a6d5e7728c62d2f6",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "a03818987fd3ec61c05525e2e5187804136f5f98e3ae97843aad5c6e1194ff81"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v11.jsonl",
+        "sourceSha256": "08f9a89ef7d6a713ecd71a620522615d880d6c89880304a58181a2e2b83d2158",
+        "artifacts": {
+          "manifest.json": "d51d28d03c61224f16c25bb05a1621017c16dd013943e46c44cdedba2e39e8dc",
+          "coverage.md": "74ac3cf136a04202c56ff3ac06ce81c273fe04fcc4305a8a4961efabd5333e3d",
+          "coverage.json": "0c4b9e3f579cda630a0d58e5ad8e422dd123829bf6f7a7a170dbe76f4348e70a",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "410963afec3409d59f701555059051dc5a83cce8a488b021709d758454211b55"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v12.jsonl",
+        "sourceSha256": "05da70723647870dadd2a785614de2774af7d699a3369c751c9d7c078a7b0be3",
+        "artifacts": {
+          "manifest.json": "115caf69c1d39c8177dbe5aae4d87c33316da9d57f77d2bfb5e2f76095bcd093",
+          "coverage.md": "c21d57eaaf02e9959888d646a6a1ed8447a3e8232076307e490bb8b7d00d998d",
+          "coverage.json": "7b1ff2401e4d040f7e8116646d5e084094437f9febe6174a0347a29024036acd",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "11e5a834e02248e45590b57f4ff2b603d13def7d2cc2ff6e863667b465df05c4"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v13.jsonl",
+        "sourceSha256": "999c6fa9cec9cac24fd7230e4387bf251fd9fbc79f99a40482f1bb8404d121b5",
+        "artifacts": {
+          "manifest.json": "25e5e4b3f9d1b58415d44c8573dc255194bbb7a30abef7a5305e19c221eff3df",
+          "coverage.md": "e205f68ef1af147e08889031682ff86e0a41fc4c6c0f87a0f8589393dd18a4b0",
+          "coverage.json": "3608d88b60d95e783fd9704dd35e652f7609f1da9fa207e34f209fe6639f3941",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "e4d6054a6ebbc0f84c37c753a643163bed59f8443f058e14b405c069e4d46444"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v14.jsonl",
+        "sourceSha256": "987a8a282f06fc3d3fa7080f87c996a5c79391b13609e0a5b1f5d0e46628cfff",
+        "artifacts": {
+          "manifest.json": "82f1d4f957ea56c03beccf8193ccb95a911c6df89fdd79c57655d9902ece2c84",
+          "coverage.md": "0af07b402109a46f4038ed7fd810b09e3e7a6f1aecc3818e1b56ff06a60f8cee",
+          "coverage.json": "044a1620bd066195f7d9ccd773cde86e651049f06a852260d96e271b8c3e3aa2",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "a3e5a16b8034140e0349bee622e2fc6d119e44ce43a30913e089d09743d8dbd1"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v15.jsonl",
+        "sourceSha256": "0861c5d8039cc7d4322ff17d67897ae63a85949d7353d094058f01ab8542bf74",
+        "artifacts": {
+          "manifest.json": "c78a5c26ce0cb025b7227df332d16968c48938410af91865dcdf031f2aca03d8",
+          "coverage.md": "fa10a962689ce46955adf605c59fb82184de6317e8adaa60be7a0528e58f0b85",
+          "coverage.json": "a08e90d0cd3d8fd3b5a674c3c08239690853fe8913bcd72d0744353f1096ff5f",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "8ded105bd3e09891f1a8294fcffaee770bb75f64a40a601de7e8974e8ec009f1"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v16.jsonl",
+        "sourceSha256": "cddbe5c66c423343829a0caeef808f397040e893c7fe2ff0304d5a4a6216cc46",
+        "artifacts": {
+          "manifest.json": "8fc29fa25139d05a1266d86311b1c3e27aae91341fd24beebf363f91540b7432",
+          "coverage.md": "de6e50865a12d2ed3fa3bb0809585d2335a6efdfc7deb17a67b4cb1368aa3f54",
+          "coverage.json": "2dcc1ef8ffbe225deab7eb8f0b54643b55fc7bd44e7f053192d74833cf56d176",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "a05564326b14a3bd5e4fbffaccb1d6106e355f821d9a8a1498989b28d91ec611"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v17.jsonl",
+        "sourceSha256": "42509790777db7eb0b98a911921f8f405ec80e745cd9d3b0ba8784bcd1e4f02f",
+        "artifacts": {
+          "manifest.json": "49ea22547c5ee8312246b7b4989a7c0c7362ad4848fd0973e6e310f2e12dd771",
+          "coverage.md": "26b16606a61a5202fd609a04842ac62d9282ace4ca9e395ea3cc8da7cf675025",
+          "coverage.json": "5efce341f45e53f37d1a308a47cfdefd2a1f8dcdcec6b789cd43123497be7d64",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "0dfbe72092b9744b71a191a2a6259890b1306a1f9dd846a0054c3c81fdca1959"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v18.jsonl",
+        "sourceSha256": "4ac57f91b9b5c2f63eafbb60f90159f3f6c6a9f8384a16e6a76d1793492d5450",
+        "artifacts": {
+          "manifest.json": "8138b57038a4c39d4fa4be8d42a0560099e45abe3b673305eed9f1c85c9b9c21",
+          "coverage.md": "99d88db840ed462356928d33485a929bb2e25e9efbe6b5df22056b1fbd6def2a",
+          "coverage.json": "545311043e63f3ba68de5e428aae3ee7e490ff250c72c763d38a1a7170f1e526",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "5216127c91dd2b54dc231d70023c88fb6311851f6e0b2159d86ff8a123742274"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v19.jsonl",
+        "sourceSha256": "1eed7f37d2a505fa36f948156b51d07c40ff90044dd36f5abcba01efa869e91d",
+        "artifacts": {
+          "manifest.json": "d1b5005943a329a17a1f3cf64d0c255f4dc9bd61a1096513394beaf4e40ded2b",
+          "coverage.md": "3db8f3a473e069ebf2aa185f84d0a6465b1672db7e1e2b6d41450046c15f212c",
+          "coverage.json": "38a0a592082d7c0b4533b9b47ccd6df4742e47bfe538a98ca7315db143e3a93f",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "f6ebac3bd57eb0d6d8f86394c522bef06ac2e1b12212115885294b595e317833"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v20.jsonl",
+        "sourceSha256": "af1b13f73933b617a5da3a48956ab0564b7ddde9a0be9048685f623d4555dbec",
+        "artifacts": {
+          "manifest.json": "b6a30c7e32bc7b0885691234187574f6705b65b21be1d0f0d89f145b8c9382b7",
+          "coverage.md": "272f326e3ae13b113d76f78e9affd8aeafe9cb0c0a51724c121fedbd12a7c3b7",
+          "coverage.json": "6fd9371dd5454a4a0f85572904b850a83891d2f976cabb9c110f165c8a18b953",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "2d965126f3ec8d44609b638b4487ea0242ef68937e1d04c5f74506945eee6e17"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v21.jsonl",
+        "sourceSha256": "822087529eb530f7a07ed3f8291090a46ea443e058f6949ba7694edeb98c8447",
+        "artifacts": {
+          "manifest.json": "e257ff214f7f88b596a7b6b1568991bbb0bda6e19aab92cf4665f902e1da0f57",
+          "coverage.md": "66cad4523f624e467dd2a3ca3baa6f5b7dc1cdf54099213df3d4546fab65988a",
+          "coverage.json": "d8510c22535ccc87900ab214d9f1e31cd3586b209b3f10a44a61c49b971ba01c",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "8e474fcc1115005409f93d19b9acbe999ab14845c39066381db17114afda8202"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v22.jsonl",
+        "sourceSha256": "468abe711bfd6c9447f58bb2116356207d1e05f6925314cd551ede997857bd70",
+        "artifacts": {
+          "manifest.json": "cf05964b3417f3a271db77d5f4f49089329b5cbdf0d628e716db17856aa29200",
+          "coverage.md": "c9479314cbce7ce1c3fcda38bd9597cb3fa49f8d22f1ed5081336911baf2c1f2",
+          "coverage.json": "a6e1f214b7790bfb7891c3dcb9fa12169131aaee57ede4c770cc4be4ec7ec361",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "81a2ee2200541870216146976cf73ef83fc1488c360ac118003d9ed7a5f0fb57"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v23.jsonl",
+        "sourceSha256": "3d0d7c1d6b8daa0d0c3ba86d84aa23a378891b933c8039dbd903814f1762d17c",
+        "artifacts": {
+          "manifest.json": "51d09409edc1ee996fcc4070217f57e4f379f86f803b011bb54cc2a53dad3b29",
+          "coverage.md": "e3807d7586b2cfd19192f3b26fde5818b1bcd8c887d24a3c633145293814de2a",
+          "coverage.json": "586edf6a49d5eafa939b11bdc298333d26378ced0ef0d8205be359a380d770a8",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "cc2d070b12dd5c1c5469766ed86163e03496dbf34db2dcbb38ef1a3b2812d89b"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v24.jsonl",
+        "sourceSha256": "4fe6adc5d973016b4af404a1c567a12e1701d55f44f7a30ea467feec00bdfa03",
+        "artifacts": {
+          "manifest.json": "6610da67cd522d3751e5f6c7cd9bcf98bb4a70a80752760c19076271fbc29d4b",
+          "coverage.md": "dfccf56bf8d3851c39f7ff2b8a6302f46ae6fe360edb07de5feac577d27bd721",
+          "coverage.json": "30ebc1f66c24c38439a1d7abd9dc30340d17217e4eaae17cd6e53e422754569e",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "579dc569e5eb9611dfc8fc6bc6ddc25f7b8834f5c16c8649fd95a521278569da"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v25.jsonl",
+        "sourceSha256": "8938d85c0e45534e43e4be470ce5c8911659c369b2bfc31c2d6bb531563f37d6",
+        "artifacts": {
+          "manifest.json": "99daf1b3f3dba02e5f16f9cd8ba7eddd83d77d8655a42abe4426d65492007a8b",
+          "coverage.md": "1b376f95382b6956da17ab6c02fc29e38a6467731ec0c85546a6c135a48f5cfe",
+          "coverage.json": "ab6c8f505ddef87a351f2d9d003887497755456045dc1f57f3444b08d908bfff",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "f5bb57f4f8cc529b829e8c4c448c7b50632245d7610535c52df631542b396594"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v26.jsonl",
+        "sourceSha256": "f21145ba611af431ce123f999e3806f8e51b9d726d6ddcb172636b295503c470",
+        "artifacts": {
+          "manifest.json": "3256326e14249f2563403d227b6e5b4a5ec288b386d57f993fee7e1e19dc31ee",
+          "coverage.md": "508d8b1ce13aa53b68b202a15a07f666aaa351382378a6c7e47f5f6ccbeded49",
+          "coverage.json": "9b1fdc879e804509e98a8c5017ed9700a6facd33dc1b30b1e816910705e7f486",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "8db962b581eb26f41caf9f740af9a1d9c00645512f98897bcdd86fb9be00c4a0"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v27.jsonl",
+        "sourceSha256": "8414ec070fc43a7abb06f613cd6b79c167191d0e4253f2f27b0d21fd6c825c8f",
+        "artifacts": {
+          "manifest.json": "4819ccdfbdb3f5f164a230976a8d4145d1798177d29a29fb000a5955c3dab37d",
+          "coverage.md": "fee873f0689a4bb0019d50bda202f4c69aa30356468775b538c4b4452c2bea0e",
+          "coverage.json": "15a696f95b1adaff3862a611b7acea27d0155fcd761908433a7ba5cdf419c0ca",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "cedec751b80c706a13a05c49a89d3e040271f8e5ea11281ed4bf165401025f9a"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v28.jsonl",
+        "sourceSha256": "42a7e4e58ac13974af6cafc11fcedf67e1175e079f7ceb6cfa1599e1b833a555",
+        "artifacts": {
+          "manifest.json": "d8f48bf8802c20e1f1d71c58138894ec2ab6dbc1b0591172adb17ee948b9fedc",
+          "coverage.md": "8b093f620bf23686d3bbec29a3d766c775f42bb2f8b6d44bbe795f5ffe28cb83",
+          "coverage.json": "b53dcc9448eb90aec8305976d83e6a23f9f2b41fff79b1884a9d33d63d570715",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "a70dae656c3bdac78a0115c84d902b37009e1e1cc354c546e2e5f3df9f62f30c"
+        }
+      },
+      {
+        "source": "/workspace/work/v30-compat/v29.jsonl",
+        "sourceSha256": "7e505493ad7ba9316261ad2dc8eb627482829d12ec1d7266f5a9ecd1dec1cbe0",
+        "artifacts": {
+          "manifest.json": "1546da9457f65979f795e11a921304252094bb200f972d7852c49ba81045068c",
+          "coverage.md": "3697c4508bd7970da24da260970b97cd128dbc27408a4a546383afec18776ee3",
+          "coverage.json": "b27accef6dc41bb72104b01ac88a3833784399b02137dc1982604e082a26a26e",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "a95c79d1f3ec5dc36e5b0808f3d9604689fb943fda79e822ef003ddd6a9c5663"
+        }
+      },
+      {
+        "source": "/workspace/work/v31/v30.jsonl",
+        "sourceSha256": "944cd5556018fdfa05d43098d7a8ef6e2ddfa43740acc6521e1c1ff62f6355dd",
+        "artifacts": {
+          "manifest.json": "2b7d0c4b90a6e34b13e2a6645d661ab45cb328b848661e40d60d203afedf52ae",
+          "coverage.md": "d2e25b402fa8aec2981c612019d65cf671a807931075a16203c528832b7358f2",
+          "coverage.json": "1a5ec629415647220f28dabf03256844fd74c6a5fd5a9d5b43e9d9a4d5646578",
+          "examples.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "837a0d60fa5623143731d409c6517671a443f8f2b35bc04f196807d321fb9e30",
+          "choices.jsonl": "b1fa7153d4cb0081439ece06b98bc3672b5861b429a42d4a54985a1e7ce4d3a2"
+        }
+      },
+      {
+        "source": "/workspace/work/combat-consumer-compat/v30-real.jsonl",
+        "sourceSha256": "e92e0c2ffd4d079599847c274de2959f43c8d2d8686cd58ddf23497ee8ffdfac",
+        "artifacts": {
+          "manifest.json": "8df982b3a9586a57bc115bf51411c63572b640d0281b0336e3a85b015ccda661",
+          "coverage.md": "03b5f2e0d6b84a3e01a098060e9abf2d2afdf25eaf3f03bf57ab7cf72ea3eb42",
+          "coverage.json": "665032013b39fa727537e3209c2e6128514bfd392ccdd6130df99d622fa94eda",
+          "examples.jsonl": "5f4e22204ee8db3f2b6afe484e0cd8cf3d0bda99e0f0d878604d38048ba6775b",
+          "validation.json": "12c7e71393397513f113ad8cc3313b2f003e652c04ecf8b3be5eea6aa559f20c",
+          "dataset.jsonl": "cfb85b32f1b98933950460ed3d4a4a5a3c8d0fd2763b80d007b479001efdb195",
+          "choices.jsonl": "b2cb319ac2b7ee03bd3f0e49db019e94393163a66c40e690da0201475440d5f0"
+        }
+      },
+      {
+        "source": "/workspace/work/combat-consumer-compat/v31-real.jsonl",
+        "sourceSha256": "356a2f906996f6aa3e4fbef98da77eb89dde280686012dcfd57d5f37e95a31eb",
+        "artifacts": {
+          "manifest.json": "a4783a0b717e2686c7fed6a5617b273b322688a1c99e6028a9426bb0987e49de",
+          "coverage.md": "29d62c9f7306006d85e9949505af92fa0ac28b462ff37a1233501b61d4db58a8",
+          "coverage.json": "92e37c3ccb60b5c221551fd0d0ec2d22ef1364874e2962963c8079f1ffd2d7c1",
+          "examples.jsonl": "eead0e12df6c74d1fe35a8921f314e692967d14e48d08523e02c7e98d096dc7b",
+          "validation.json": "12c7e71393397513f113ad8cc3313b2f003e652c04ecf8b3be5eea6aa559f20c",
+          "dataset.jsonl": "2125fe46cf24f655883fdc4816c3a1c531b1e9309b86b4fd48ef12f2f84664ef",
+          "choices.jsonl": "c3104378b203449721c729f5c7cfaecc19962ab480df175d2cb6d13f4c751f3e"
+        }
+      },
+      {
+        "source": "/workspace/work/reactive-reader-compat/combat-declaration-complete.jsonl",
+        "sourceSha256": "9949de5ea40822ce85d5a372967dee6ff444b90701855382e38be695d0832f85",
+        "artifacts": {
+          "manifest.json": "e8bb25181af81d5e3a49338d65920988c631c83c1185b11b19601c3ac1ec7c0f",
+          "coverage.md": "eda7c165eab970bd58bf4aa86c1f5c7be679bd1069be3b5ba3e4f601c09138fe",
+          "coverage.json": "0b76897a59fb78d719cc474bddec98711a5b249ef1153c446abb2184dfc31881",
+          "examples.jsonl": "c92b0e49f116bcc11fabfc2e14dd29cfba6d6194d490023cc4006292941eb4f8",
+          "validation.json": "f9d78722fa985cfcacc61e40a6ef73feab6820fb6210d96fa9451a9ed74dd835",
+          "dataset.jsonl": "48b622a6a2e5f60ebd495d4a0e8581354736066953adee0b2a73395921431297",
+          "choices.jsonl": "5dc2178fbdf426096983ed00bb3785e66fc0220ef02b5a05ebdb50be640e3a85"
+        }
+      },
+      {
+        "source": "/workspace/work/reactive-reader-compat/combat-application-artifacts.jsonl",
+        "sourceSha256": "bb4ed06c282defa7e8bb431d6f41c6294c04653af5ee824f6070c5913fd8f28a",
+        "artifacts": {
+          "manifest.json": "8f6cad9be0894370310920a926c5456cc626f867013381b7f4790e119cea55c3",
+          "coverage.md": "25c3d95400bc2b509aa99a420e9b80c6b419ccfc2895b718f3912378680d2d11",
+          "coverage.json": "8f263d3eeccf017a897b3641c8a7224da8b45e4f0eac6cdf2e4a6942b2bc9d76",
+          "examples.jsonl": "e5479ca968c9227e392b3d7f4966cb6eb06e02c428534ed515bf90dfb980e223",
+          "validation.json": "f9d78722fa985cfcacc61e40a6ef73feab6820fb6210d96fa9451a9ed74dd835",
+          "dataset.jsonl": "2367c92a0c399e86e45c286fb9790958f904e7a2651eaf95b196135c5e13c506",
+          "choices.jsonl": "bd18f9f55481dfbaa9a683e7264c6663082ee152685dba09c823f950e8970892"
+        }
+      },
+      {
+        "source": "/workspace/work/reactive-reader-compat/combat-commander-manifest.jsonl",
+        "sourceSha256": "fba3ac88711a451c8114c8408cbe4cf13123b42dea40cdd354cc800f6cee6482",
+        "artifacts": {
+          "manifest.json": "65e1c560a93bfbe1859949a8872f1fb70d5f3efc1414eca2362a7825ccb17d3e",
+          "coverage.md": "354c8cb9d660428eeb3bb1d9bb5da1197a9563d1be7221e0b30f8d42ac895d9a",
+          "coverage.json": "fcf1d4c9d58b892a7003d4a6ca1118818f1793b68105c29a5fe2d1874640cce1",
+          "examples.jsonl": "a8783831e21cbeef8f6d6fb8ef64661a2d466a5d8df838d9cc1e448a8b4894a2",
+          "validation.json": "cbfb29014009777c893ce758a263beff0b2fbe10e96bbfec0b4ae7e3d00c58a2",
+          "dataset.jsonl": "c2ab0f058d63c82ffca7fc4dd47d9dd965c42d3d92af397470b557e6e5a624c0",
+          "choices.jsonl": "e2a007cbb926d2fa8ea473ec25d57e884becdafe9982ac9b0c7c4f20e9379ea5"
+        }
+      },
+      {
+        "source": "/workspace/work/reactive-reader-compat/legacy-combat-fixture.jsonl",
+        "sourceSha256": "333db8a2dd3ae5596602af0543d6afe631cf5a6246fbcd687f67443e6cd7f2bb",
+        "artifacts": {
+          "manifest.json": "a810473845780adb1697843e983da9822700edf5586b15192440c440add5df51",
+          "coverage.md": "f90e1863b53cb72e5abfe96d81895b683ab9bc4640a2d4234d2796b8c7d15a65",
+          "coverage.json": "9edadb9e5d69faca1ece683cae28aeb47a56d9c922ba905f7ee6fbcc0f24cb33",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+          "dataset.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "choices.jsonl": "ba0725d19e1f50645977264e1f470385a87bcb6c03c8509a9f85ffaa0dff822d"
+        }
+      }
+    ]
+  },
+  "redRegression": {
+    "log": "/workspace/work/reactive-reader-planning-red.log",
+    "tests": 13,
+    "passes": 12,
+    "failures": 1,
+    "case": "test_real_action_and_execution_choice_links_do_not_require_main_phase_assessments"
+  },
+  "files": {
+    "tools/decision-records/reactive_decisions.py": "eaa15977ff3c312a8e404bfff4f0d1f8d74d0d118c6418b92ecd69cb415e9920",
+    "tools/decision-records/priority_accounting.py": "b6b85dad3388726e29d212d8cf27c66fe0d693710b0f4e78c184ef09cb032d6f",
+    "tools/decision-records/export.py": "b3c171aff78d18df2ffa7427a58f25d1e7517a3f9aa6bb35b3d826cd8536d6a2",
+    "tools/decision-records/choice_events.py": "379966a90ace34e9418a5f93c6135348ad4def0c9d3fb439957f9740cf81239a",
+    "tools/decision-records/combat_choices.py": "2c9d9795dc60f85dffdea845aeaa2735aad9d2f997ca5e9824d7e1bb70e81b99",
+    "tools/decision-records/observation_accounting.py": "27deaf4ff49ddf84368b250018c9888ff767a0bca2f4bb405845162d435b90f9",
+    "tools/decision-records/admission_receipts.py": "586228c6c4746aaba2f686876ddc61d2091d8876fa30822b5e07cd373376d5c1",
+    "tools/decision-records/decision_spool.py": "8ba3d6fb90f53dad28d00a5990d4c5d85cbefebe41b9dd3a44e84f72cf454335",
+    "tools/decision-records/test_reactive_decisions.py": "880678025f53d19f82d01da08c7efdc6c53014ed1e5b15144b89feac9f3996d9"
+  },
+  "logs": {
+    "/workspace/work/reactive-reader-complete-tests.log": "721f4fe5cd5fc20284818e616575ea7bafcf4d7275c42ec011329d07e7d53afa",
+    "/workspace/work/reactive-reader-planning-red.log": "cff7d8eb296d556bdb3f13461aa92f4f3b6607e6ed652090ee087e46c3c383dc",
+    "/workspace/work/reactive-reader-compat/check.log": "ad740aa9bb95529616331e688a99ec1af17748991543176baf21ae18dac660a7",
+    "/workspace/work/reactive-reader-compat/check.py": "d59c4eff601f9d31392c79427a9879128a2e33a575afe65496c90508d651d0f7",
+    "/workspace/work/reactive-reader-compat/null-refusal.log": "47870269f38768abaa116120cc5081f8f3066a1f2dfedbd969040fbc972be5cf",
+    "/workspace/work/reactive-reader-compat/linked-refusal.log": "a94dc17101fb9d0eaf9888667e2028a04f7814e5586c565ca8f861cc7fec79ce",
+    "/workspace/work/reactive-reader-compat/with-combat-refusal.log": "64aed22c189c684248bce5a89888fab0d302c62828daf23fe8f339eecfe16a7b"
+  },
+  "acceptance": [
+    "Strict exact V2 parent/projection/candidate/stage/worker/return/alias sums with no legacy field assumptions, model inputs, outcome labels or partial registration.",
+    "Actual parser/export units distinguish null/empty/prefix/unknown/error/outer-timeout and inner failure, actor/window/legacy exclusion, invalid identities/bools/caps/UTF16 and unknown evidence.",
+    "Complete actual action links and execution children are accepted without legacy assessments; unknown target origins remain unknown, borrowed legacy origins and unsupported reactive planning-child lineage refused.",
+    "Separate fixed root ledger validates publication/collector/callback/omission/closure/saturation, no-start timeout and known failed publication without fake passes/data loss.",
+    "Reactive-only and combat/reactive combined capabilities coexist with separate ledgers and explicit mixed-row manifests. Legacy examples stay legacy-only; parent/action/receipt data match in full/filtered fixtures.",
+    "Malformed late mixed input preserves existing artifacts. 37 prior inputs produce 258 byte-identical files against the previous reader; old reader refuses all three new fixture shapes at headers."
+  ],
+  "reviewRepairs": [
+    "Selected alias integer fields validated independently, so bool equality cannot impersonate the captured int identity.",
+    "Reproduced and repaired a bare V2 reactive parent ID lending unsupported planning-child lineage; actual started action required with no fabricated candidate/assessment link."
+  ],
+  "limits": [
+    "Synthetic new-family protocol fixtures only; native reactive producer and headers remain inactive until paired ST2/ST3 support.",
+    "Source-point/candidate/worker probes remain T4; actual clean-source reactive examples and closure gate remain ST4/T5.",
+    "Initial diagnostic family has no model projection or eligible outcome labels."
+  ]
+}
