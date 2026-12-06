@@ -1,0 +1,1503 @@
+{
+  "task": "F3-E3-T3-ST4",
+  "producerRevision": "30f329665deeeaaa392e7632fdfc89d4873822a3",
+  "actualCompletedGames": 2,
+  "controlledNativeFixtures": 6,
+  "acceptedFullFilteredPairs": 7,
+  "expectedIncompletePairsRefused": 1,
+  "oldReaderRevision": "ef3ecf67be2",
+  "oldReaderRefusedStreams": 16,
+  "actualGamesNotIndependentRepresentations": true,
+  "results": {
+    "constructed": {
+      "actualGame": true,
+      "parents": 282,
+      "legacyParents": 51,
+      "status": "NORMAL",
+      "ledger": {
+        "entered": 282,
+        "prepared": 282,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0,
+        "callbackStarted": 282,
+        "callbackReturned": 282,
+        "callbackThrew": 0,
+        "finished": 282,
+        "publicationAttempts": 282,
+        "publicationReturned": 282,
+        "collectorReceived": 282,
+        "observationFailures": 0,
+        "overflowed": false,
+        "scopeComplete": true
+      },
+      "reactiveAudit": {
+        "capability": "REACTIVE_PRIORITY_DIAGNOSTICS_V1",
+        "parents": 282,
+        "nativeReturns": {
+          "NULL_LIST": 277,
+          "NONNULL_LIST": 5
+        },
+        "passCauses": {
+          "UNKNOWN": 277
+        },
+        "nativeStatuses": {
+          "COMPLETED": 282
+        },
+        "windows": {
+          "OWN_PREMAIN_EMPTY": 31,
+          "OTHER_EMPTY": 72,
+          "STACK_PRIORITY": 28,
+          "OWN_COMBAT_EMPTY": 69,
+          "OTHER_COMBAT_EMPTY": 68,
+          "OTHER_END_EMPTY": 14
+        },
+        "aliasCoverage": {
+          "COMPLETE": 282
+        },
+        "inputAvailability": {
+          "NOT_AUTHORIZED": 282
+        },
+        "projectionCoverage": {
+          "entry:COMPLETE": 282,
+          "returnedActions:ABSENT_NATIVE_LIST": 277,
+          "candidates:UNAVAILABLE": 282,
+          "stages:UNAVAILABLE": 282,
+          "workerProcedures:UNAVAILABLE": 282,
+          "returnedActions:COMPLETE": 5
+        },
+        "innerGetOutcomes": {},
+        "innerWorkerOutcomes": {},
+        "returnCardinalities": {
+          "ABSENT_NATIVE_LIST": 277,
+          "1": 5
+        },
+        "actionExecutionStatuses": {
+          "SUCCEEDED": 5
+        },
+        "linkedEngineEvents": {
+          "STACK_ADDED": 5,
+          "STACK_RESOLVED": 5,
+          "STACK_REMOVED": 5
+        },
+        "registeredActionKinds": {
+          "SPELL": 5
+        },
+        "capturedReturnedActionKinds": {
+          "SPELL": 5
+        },
+        "targetOriginAvailability": {
+          "SNAPSHOT_OBSERVED": 5,
+          "UNKNOWN": 5
+        },
+        "trainingReady": false,
+        "exampleArtifact": "EXCLUDED_LEGACY_EXAMPLES_ONLY",
+        "outcomeLabels": "NOT_AUTHORIZED"
+      },
+      "actionStatuses": {
+        "SUCCEEDED": 5
+      },
+      "artifactHashes": {
+        "full": {
+          "manifest.json": "f76f47f9dd0b8d7a41ceff8b1c2c052fafd5ea462668fd0aed972ccf767d85be",
+          "coverage.md": "59fb4a6d503af6d9b979a459355828683952ed21449ecd1223214865788b2b15",
+          "coverage.json": "3e38826f71d2891674fb024d1b649576fe164d07919569a76cd4f27348dc2350",
+          "examples.jsonl": "92246cd5c1fa37a47d977dcf7c9c8cd271eb0468973155b288876253ce03be5c",
+          "validation.json": "48769a893f11f41d37369333bd751a9f304aeb6e205d36692b8c413c93ba0a04",
+          "dataset.jsonl": "aa70c6f5fab03a26cf908445de6015bbb7dfae645b6f57852c49ef2006d3a7c5",
+          "choices.jsonl": "dd34d7fd4c56fdb5991f150412a43b9ec0e38adb10da53d7e18d4eb377ed9f15"
+        },
+        "decisions": {
+          "manifest.json": "27fc42fe737f9854368a6ca67c1839ba1bbd5933d79d65035ce51d1cf8b67137",
+          "coverage.md": "6136ec2313574169f24f344bedc9c06037ddb69e24770a87a51eeed18ea2d148",
+          "coverage.json": "9f8d6ff44e0bcefb9615aada6b15420f64fb56d90c5d0fed227e265bd5f7c8ad",
+          "examples.jsonl": "92246cd5c1fa37a47d977dcf7c9c8cd271eb0468973155b288876253ce03be5c",
+          "validation.json": "48769a893f11f41d37369333bd751a9f304aeb6e205d36692b8c413c93ba0a04",
+          "dataset.jsonl": "aa70c6f5fab03a26cf908445de6015bbb7dfae645b6f57852c49ef2006d3a7c5",
+          "choices.jsonl": "dd34d7fd4c56fdb5991f150412a43b9ec0e38adb10da53d7e18d4eb377ed9f15"
+        }
+      },
+      "fullFilteredBytesEqual": true,
+      "commandReceipt": {
+        "task": "F3-E3-T3-ST4",
+        "producerRevision": "30f329665deeeaaa392e7632fdfc89d4873822a3",
+        "dirty": false,
+        "command": [
+          "xvfb-run",
+          "-a",
+          "/workspace/.forge-tools/jdk/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+          "-Xms256m",
+          "-Xmx1g",
+          "-Duser.home=/workspace/.forge-home",
+          "--add-opens=java.base/java.util=ALL-UNNAMED",
+          "--add-opens=java.base/java.lang=ALL-UNNAMED",
+          "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
+          "--add-opens=java.base/java.text=ALL-UNNAMED",
+          "--add-opens=java.base/java.time=ALL-UNNAMED",
+          "-Dforge.simulation.revision=30f329665deeeaaa392e7632fdfc89d4873822a3",
+          "-Dforge.simulation.dirty=false",
+          "-cp",
+          "/workspace/forge/forge-gui-desktop/target/test-classes:/workspace/forge/forge-gui-desktop/target/classes:/workspace/forge/forge-core/target/classes:/workspace/.forge-cache/m2/com/google/guava/guava/33.3.1-android/guava-33.3.1-android.jar:/workspace/.forge-cache/m2/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.jar:/workspace/.forge-cache/m2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/workspace/.forge-cache/m2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar:/workspace/.forge-cache/m2/org/checkerframework/checker-qual/3.43.0/checker-qual-3.43.0.jar:/workspace/.forge-cache/m2/com/google/errorprone/error_prone_annotations/2.28.0/error_prone_annotations-2.28.0.jar:/workspace/.forge-cache/m2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/workspace/.forge-cache/m2/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/workspace/.forge-cache/m2/org/apache/commons/commons-text/1.12.0/commons-text-1.12.0.jar:/workspace/.forge-cache/m2/com/apptasticsoftware/rssreader/3.8.2/rssreader-3.8.2.jar:/workspace/.forge-cache/m2/org/tinylog/slf4j-tinylog/2.7.0/slf4j-tinylog-2.7.0.jar:/workspace/.forge-cache/m2/org/tinylog/tinylog-api/2.7.0/tinylog-api-2.7.0.jar:/workspace/.forge-cache/m2/org/tinylog/tinylog-impl/2.7.0/tinylog-impl-2.7.0.jar:/workspace/forge/forge-game/target/classes:/workspace/.forge-cache/m2/io/sentry/sentry/8.21.1/sentry-8.21.1.jar:/workspace/.forge-cache/m2/org/jgrapht/jgrapht-core/1.5.2/jgrapht-core-1.5.2.jar:/workspace/.forge-cache/m2/org/jheaps/jheaps/0.14/jheaps-0.14.jar:/workspace/.forge-cache/m2/org/apfloat/apfloat/1.10.1/apfloat-1.10.1.jar:/workspace/forge/forge-ai/target/classes:/workspace/.forge-cache/m2/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar:/workspace/forge/forge-gui/target/classes:/workspace/.forge-cache/m2/xmlpull/xmlpull/1.1.3.4a/xmlpull-1.1.3.4a.jar:/workspace/.forge-cache/m2/com/thoughtworks/xstream/xstream/1.4.21/xstream-1.4.21.jar:/workspace/.forge-cache/m2/io/github/x-stream/mxparser/1.2.2/mxparser-1.2.2.jar:/workspace/.forge-cache/m2/io/netty/netty-all/4.1.115.Final/netty-all-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-buffer/4.1.115.Final/netty-buffer-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec/4.1.115.Final/netty-codec-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-dns/4.1.115.Final/netty-codec-dns-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-haproxy/4.1.115.Final/netty-codec-haproxy-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-http/4.1.115.Final/netty-codec-http-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-http2/4.1.115.Final/netty-codec-http2-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-memcache/4.1.115.Final/netty-codec-memcache-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-mqtt/4.1.115.Final/netty-codec-mqtt-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-redis/4.1.115.Final/netty-codec-redis-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-smtp/4.1.115.Final/netty-codec-smtp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-socks/4.1.115.Final/netty-codec-socks-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-stomp/4.1.115.Final/netty-codec-stomp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-xml/4.1.115.Final/netty-codec-xml-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-common/4.1.115.Final/netty-common-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler/4.1.115.Final/netty-handler-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-unix-common/4.1.115.Final/netty-transport-native-unix-common-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler-proxy/4.1.115.Final/netty-handler-proxy-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler-ssl-ocsp/4.1.115.Final/netty-handler-ssl-ocsp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver/4.1.115.Final/netty-resolver-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns/4.1.115.Final/netty-resolver-dns-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport/4.1.115.Final/netty-transport-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-rxtx/4.1.115.Final/netty-transport-rxtx-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-sctp/4.1.115.Final/netty-transport-sctp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-udt/4.1.115.Final/netty-transport-udt-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-classes-epoll/4.1.115.Final/netty-transport-classes-epoll-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-classes-kqueue/4.1.115.Final/netty-transport-classes-kqueue-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-classes-macos/4.1.115.Final/netty-resolver-dns-classes-macos-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-aarch_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-riscv64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-kqueue/4.1.115.Final/netty-transport-native-kqueue-4.1.115.Final-osx-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-kqueue/4.1.115.Final/netty-transport-native-kqueue-4.1.115.Final-osx-aarch_64.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-native-macos/4.1.115.Final/netty-resolver-dns-native-macos-4.1.115.Final-osx-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-native-macos/4.1.115.Final/netty-resolver-dns-native-macos-4.1.115.Final-osx-aarch_64.jar:/workspace/.forge-cache/m2/org/jupnp/org.jupnp/3.0.5/org.jupnp-3.0.5.jar:/workspace/.forge-cache/m2/org/jupnp/org.jupnp.support/3.0.5/org.jupnp.support-3.0.5.jar:/workspace/.forge-cache/m2/at/yawk/lz4/lz4-java/1.10.2/lz4-java-1.10.2.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-client/9.4.57.v20241219/jetty-client-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-http/9.4.57.v20241219/jetty-http-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-util/9.4.57.v20241219/jetty-util-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-io/9.4.57.v20241219/jetty-io-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-server/9.4.57.v20241219/jetty-server-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/javax/servlet/javax.servlet-api/3.1.0/javax.servlet-api-3.1.0.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-servlet/9.4.57.v20241219/jetty-servlet-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-security/9.4.57.v20241219/jetty-security-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-util-ajax/9.4.57.v20241219/jetty-util-ajax-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/com/google/code/gson/gson/2.13.2/gson-2.13.2.jar:/workspace/.forge-cache/m2/com/miglayout/miglayout-swing/4.2/miglayout-swing-4.2.jar:/workspace/.forge-cache/m2/com/miglayout/miglayout-core/4.2/miglayout-core-4.2.jar:/workspace/.forge-cache/m2/com/mortennobel/java-image-scaling/0.8.6/java-image-scaling-0.8.6.jar:/workspace/.forge-cache/m2/com/jhlabs/filters/2.0.235/filters-2.0.235.jar:/workspace/.forge-cache/m2/org/testng/testng/7.10.2/testng-7.10.2.jar:/workspace/.forge-cache/m2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar:/workspace/.forge-cache/m2/org/webjars/jquery/3.7.1/jquery-3.7.1.jar:/workspace/.forge-cache/m2/org/mockito/mockito-core/5.14.2/mockito-core-5.14.2.jar:/workspace/.forge-cache/m2/net/bytebuddy/byte-buddy/1.18.14/byte-buddy-1.18.14.jar:/workspace/.forge-cache/m2/net/bytebuddy/byte-buddy-agent/1.18.14/byte-buddy-agent-1.18.14.jar:/workspace/.forge-cache/m2/org/objenesis/objenesis/3.4/objenesis-3.4.jar:/workspace/.forge-cache/m2/org/freemarker/freemarker/2.3.33/freemarker-2.3.33.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/jlayer/1.0.1.4/jlayer-1.0.1.4.jar:/workspace/.forge-cache/m2/junit/junit/3.8.2/junit-3.8.2.jar:/workspace/.forge-cache/m2/com/beust/jcommander/1.82/jcommander-1.82.jar:/workspace/.forge-cache/m2/com/sipgate/mp3-wav/1.0.4/mp3-wav-1.0.4.jar:/workspace/.forge-cache/m2/javazoom/jlayer/1.0.1/jlayer-1.0.1.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/mp3spi/1.9.5.4/mp3spi-1.9.5.4.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/tritonus-share/0.3.7.4/tritonus-share-0.3.7.4.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-jpeg/3.12.0/imageio-jpeg-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-core/3.12.0/imageio-core-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-metadata/3.12.0/imageio-metadata-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-lang/3.12.0/common-lang-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-io/3.12.0/common-io-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-image/3.12.0/common-image-3.12.0.jar:",
+          "forge.view.Main",
+          "sim",
+          "-f",
+          "constructed",
+          "-mc",
+          "off",
+          "-q",
+          "-D",
+          "/workspace/forge/tools/trace-test-decks",
+          "-d",
+          "trace-green.dck",
+          "trace-red.dck",
+          "-n",
+          "1",
+          "-s",
+          "12121",
+          "-c",
+          "90",
+          "-log-game",
+          "/workspace/work/reactive-native-artifacts/constructed/full.jsonl",
+          "-log-decisions",
+          "/workspace/work/reactive-native-artifacts/constructed/decisions.jsonl"
+        ],
+        "decks": {
+          "trace-green.dck": "84e55f9a2dd8bcfa92a2a56de1143441c8e479ce8bb0c732578d0ff1603527cf",
+          "trace-red.dck": "35713e9081f485c24fdff184030794cd8b85f71aa571df444afd71fe92cb865f"
+        },
+        "scope": "One seeded heuristic diagnostic game; Commander is regular two-player, no Planechase. No benchmark/learning claim.",
+        "exitCode": 0
+      }
+    },
+    "commander": {
+      "actualGame": true,
+      "parents": 288,
+      "legacyParents": 59,
+      "status": "NORMAL",
+      "ledger": {
+        "entered": 288,
+        "prepared": 288,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0,
+        "callbackStarted": 288,
+        "callbackReturned": 288,
+        "callbackThrew": 0,
+        "finished": 288,
+        "publicationAttempts": 288,
+        "publicationReturned": 288,
+        "collectorReceived": 288,
+        "observationFailures": 0,
+        "overflowed": false,
+        "scopeComplete": true
+      },
+      "reactiveAudit": {
+        "capability": "REACTIVE_PRIORITY_DIAGNOSTICS_V1",
+        "parents": 288,
+        "nativeReturns": {
+          "NULL_LIST": 287,
+          "NONNULL_LIST": 1
+        },
+        "passCauses": {
+          "UNKNOWN": 287
+        },
+        "nativeStatuses": {
+          "COMPLETED": 288
+        },
+        "windows": {
+          "OWN_PREMAIN_EMPTY": 30,
+          "OTHER_EMPTY": 72,
+          "OWN_COMBAT_EMPTY": 50,
+          "OTHER_COMBAT_EMPTY": 50,
+          "OTHER_END_EMPTY": 14,
+          "STACK_PRIORITY": 72
+        },
+        "aliasCoverage": {
+          "COMPLETE": 288
+        },
+        "inputAvailability": {
+          "NOT_AUTHORIZED": 288
+        },
+        "projectionCoverage": {
+          "entry:COMPLETE": 288,
+          "returnedActions:ABSENT_NATIVE_LIST": 287,
+          "candidates:UNAVAILABLE": 288,
+          "stages:UNAVAILABLE": 288,
+          "workerProcedures:UNAVAILABLE": 288,
+          "returnedActions:COMPLETE": 1
+        },
+        "innerGetOutcomes": {},
+        "innerWorkerOutcomes": {},
+        "returnCardinalities": {
+          "ABSENT_NATIVE_LIST": 287,
+          "1": 1
+        },
+        "actionExecutionStatuses": {
+          "SUCCEEDED": 1
+        },
+        "linkedEngineEvents": {
+          "STACK_ADDED": 1,
+          "STACK_RESOLVED": 1,
+          "STACK_REMOVED": 1
+        },
+        "registeredActionKinds": {
+          "ABILITY": 1
+        },
+        "capturedReturnedActionKinds": {
+          "ABILITY": 1
+        },
+        "targetOriginAvailability": {
+          "SNAPSHOT_OBSERVED": 1,
+          "UNKNOWN": 1
+        },
+        "trainingReady": false,
+        "exampleArtifact": "EXCLUDED_LEGACY_EXAMPLES_ONLY",
+        "outcomeLabels": "NOT_AUTHORIZED"
+      },
+      "actionStatuses": {
+        "SUCCEEDED": 1
+      },
+      "artifactHashes": {
+        "full": {
+          "manifest.json": "c5e2434d0e99044e7ac451d695a67dbd4b4960c4f0e4071b361bdee051b2fd78",
+          "coverage.md": "682497256f539c734d3285b312a4abb7930510087c0399d6a3d210c39a13831c",
+          "coverage.json": "5937aa9f7a68680e80a26a9effe5b92f9ca7981098657e4f5fa5bd45d05f1536",
+          "examples.jsonl": "c9b403e508254d2e4d30c4f3de0517d88c9268b093c883148374d84f9a71068a",
+          "validation.json": "792ad2ab47a56bf26f93668efa60c80323b7a271025a43fe60d8348248b6cbed",
+          "dataset.jsonl": "5db09ddf73ab29fdfbe2811aaf382dc2b88800bfbc9e6ad26cd38bc5f64f8f24",
+          "choices.jsonl": "5b4b5ecf055c570df013daeb965dab1a5dbdb531edb5354656285b8f8f8d6ec8"
+        },
+        "decisions": {
+          "manifest.json": "d67e943b776abd53104b40f84d064c4578508df0b5100fa0a3fd2a8cd35dde04",
+          "coverage.md": "5a75ae79c7b61173308139b9038a818aa991e8c01f1f1351baab554d254b3d45",
+          "coverage.json": "4fd13fe6cc97412ad17c22966a18a372caafc3b0c8f717dc704f31fb1f4c62db",
+          "examples.jsonl": "c9b403e508254d2e4d30c4f3de0517d88c9268b093c883148374d84f9a71068a",
+          "validation.json": "792ad2ab47a56bf26f93668efa60c80323b7a271025a43fe60d8348248b6cbed",
+          "dataset.jsonl": "5db09ddf73ab29fdfbe2811aaf382dc2b88800bfbc9e6ad26cd38bc5f64f8f24",
+          "choices.jsonl": "5b4b5ecf055c570df013daeb965dab1a5dbdb531edb5354656285b8f8f8d6ec8"
+        }
+      },
+      "fullFilteredBytesEqual": true,
+      "commandReceipt": {
+        "task": "F3-E3-T3-ST4",
+        "producerRevision": "30f329665deeeaaa392e7632fdfc89d4873822a3",
+        "dirty": false,
+        "command": [
+          "xvfb-run",
+          "-a",
+          "/workspace/.forge-tools/jdk/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+          "-Xms256m",
+          "-Xmx1g",
+          "-Duser.home=/workspace/.forge-home",
+          "--add-opens=java.base/java.util=ALL-UNNAMED",
+          "--add-opens=java.base/java.lang=ALL-UNNAMED",
+          "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
+          "--add-opens=java.base/java.text=ALL-UNNAMED",
+          "--add-opens=java.base/java.time=ALL-UNNAMED",
+          "-Dforge.simulation.revision=30f329665deeeaaa392e7632fdfc89d4873822a3",
+          "-Dforge.simulation.dirty=false",
+          "-cp",
+          "/workspace/forge/forge-gui-desktop/target/test-classes:/workspace/forge/forge-gui-desktop/target/classes:/workspace/forge/forge-core/target/classes:/workspace/.forge-cache/m2/com/google/guava/guava/33.3.1-android/guava-33.3.1-android.jar:/workspace/.forge-cache/m2/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.jar:/workspace/.forge-cache/m2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/workspace/.forge-cache/m2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar:/workspace/.forge-cache/m2/org/checkerframework/checker-qual/3.43.0/checker-qual-3.43.0.jar:/workspace/.forge-cache/m2/com/google/errorprone/error_prone_annotations/2.28.0/error_prone_annotations-2.28.0.jar:/workspace/.forge-cache/m2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/workspace/.forge-cache/m2/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/workspace/.forge-cache/m2/org/apache/commons/commons-text/1.12.0/commons-text-1.12.0.jar:/workspace/.forge-cache/m2/com/apptasticsoftware/rssreader/3.8.2/rssreader-3.8.2.jar:/workspace/.forge-cache/m2/org/tinylog/slf4j-tinylog/2.7.0/slf4j-tinylog-2.7.0.jar:/workspace/.forge-cache/m2/org/tinylog/tinylog-api/2.7.0/tinylog-api-2.7.0.jar:/workspace/.forge-cache/m2/org/tinylog/tinylog-impl/2.7.0/tinylog-impl-2.7.0.jar:/workspace/forge/forge-game/target/classes:/workspace/.forge-cache/m2/io/sentry/sentry/8.21.1/sentry-8.21.1.jar:/workspace/.forge-cache/m2/org/jgrapht/jgrapht-core/1.5.2/jgrapht-core-1.5.2.jar:/workspace/.forge-cache/m2/org/jheaps/jheaps/0.14/jheaps-0.14.jar:/workspace/.forge-cache/m2/org/apfloat/apfloat/1.10.1/apfloat-1.10.1.jar:/workspace/forge/forge-ai/target/classes:/workspace/.forge-cache/m2/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar:/workspace/forge/forge-gui/target/classes:/workspace/.forge-cache/m2/xmlpull/xmlpull/1.1.3.4a/xmlpull-1.1.3.4a.jar:/workspace/.forge-cache/m2/com/thoughtworks/xstream/xstream/1.4.21/xstream-1.4.21.jar:/workspace/.forge-cache/m2/io/github/x-stream/mxparser/1.2.2/mxparser-1.2.2.jar:/workspace/.forge-cache/m2/io/netty/netty-all/4.1.115.Final/netty-all-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-buffer/4.1.115.Final/netty-buffer-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec/4.1.115.Final/netty-codec-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-dns/4.1.115.Final/netty-codec-dns-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-haproxy/4.1.115.Final/netty-codec-haproxy-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-http/4.1.115.Final/netty-codec-http-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-http2/4.1.115.Final/netty-codec-http2-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-memcache/4.1.115.Final/netty-codec-memcache-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-mqtt/4.1.115.Final/netty-codec-mqtt-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-redis/4.1.115.Final/netty-codec-redis-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-smtp/4.1.115.Final/netty-codec-smtp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-socks/4.1.115.Final/netty-codec-socks-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-stomp/4.1.115.Final/netty-codec-stomp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-xml/4.1.115.Final/netty-codec-xml-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-common/4.1.115.Final/netty-common-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler/4.1.115.Final/netty-handler-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-unix-common/4.1.115.Final/netty-transport-native-unix-common-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler-proxy/4.1.115.Final/netty-handler-proxy-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler-ssl-ocsp/4.1.115.Final/netty-handler-ssl-ocsp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver/4.1.115.Final/netty-resolver-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns/4.1.115.Final/netty-resolver-dns-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport/4.1.115.Final/netty-transport-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-rxtx/4.1.115.Final/netty-transport-rxtx-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-sctp/4.1.115.Final/netty-transport-sctp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-udt/4.1.115.Final/netty-transport-udt-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-classes-epoll/4.1.115.Final/netty-transport-classes-epoll-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-classes-kqueue/4.1.115.Final/netty-transport-classes-kqueue-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-classes-macos/4.1.115.Final/netty-resolver-dns-classes-macos-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-aarch_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-riscv64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-kqueue/4.1.115.Final/netty-transport-native-kqueue-4.1.115.Final-osx-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-kqueue/4.1.115.Final/netty-transport-native-kqueue-4.1.115.Final-osx-aarch_64.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-native-macos/4.1.115.Final/netty-resolver-dns-native-macos-4.1.115.Final-osx-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-native-macos/4.1.115.Final/netty-resolver-dns-native-macos-4.1.115.Final-osx-aarch_64.jar:/workspace/.forge-cache/m2/org/jupnp/org.jupnp/3.0.5/org.jupnp-3.0.5.jar:/workspace/.forge-cache/m2/org/jupnp/org.jupnp.support/3.0.5/org.jupnp.support-3.0.5.jar:/workspace/.forge-cache/m2/at/yawk/lz4/lz4-java/1.10.2/lz4-java-1.10.2.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-client/9.4.57.v20241219/jetty-client-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-http/9.4.57.v20241219/jetty-http-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-util/9.4.57.v20241219/jetty-util-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-io/9.4.57.v20241219/jetty-io-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-server/9.4.57.v20241219/jetty-server-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/javax/servlet/javax.servlet-api/3.1.0/javax.servlet-api-3.1.0.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-servlet/9.4.57.v20241219/jetty-servlet-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-security/9.4.57.v20241219/jetty-security-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-util-ajax/9.4.57.v20241219/jetty-util-ajax-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/com/google/code/gson/gson/2.13.2/gson-2.13.2.jar:/workspace/.forge-cache/m2/com/miglayout/miglayout-swing/4.2/miglayout-swing-4.2.jar:/workspace/.forge-cache/m2/com/miglayout/miglayout-core/4.2/miglayout-core-4.2.jar:/workspace/.forge-cache/m2/com/mortennobel/java-image-scaling/0.8.6/java-image-scaling-0.8.6.jar:/workspace/.forge-cache/m2/com/jhlabs/filters/2.0.235/filters-2.0.235.jar:/workspace/.forge-cache/m2/org/testng/testng/7.10.2/testng-7.10.2.jar:/workspace/.forge-cache/m2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar:/workspace/.forge-cache/m2/org/webjars/jquery/3.7.1/jquery-3.7.1.jar:/workspace/.forge-cache/m2/org/mockito/mockito-core/5.14.2/mockito-core-5.14.2.jar:/workspace/.forge-cache/m2/net/bytebuddy/byte-buddy/1.18.14/byte-buddy-1.18.14.jar:/workspace/.forge-cache/m2/net/bytebuddy/byte-buddy-agent/1.18.14/byte-buddy-agent-1.18.14.jar:/workspace/.forge-cache/m2/org/objenesis/objenesis/3.4/objenesis-3.4.jar:/workspace/.forge-cache/m2/org/freemarker/freemarker/2.3.33/freemarker-2.3.33.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/jlayer/1.0.1.4/jlayer-1.0.1.4.jar:/workspace/.forge-cache/m2/junit/junit/3.8.2/junit-3.8.2.jar:/workspace/.forge-cache/m2/com/beust/jcommander/1.82/jcommander-1.82.jar:/workspace/.forge-cache/m2/com/sipgate/mp3-wav/1.0.4/mp3-wav-1.0.4.jar:/workspace/.forge-cache/m2/javazoom/jlayer/1.0.1/jlayer-1.0.1.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/mp3spi/1.9.5.4/mp3spi-1.9.5.4.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/tritonus-share/0.3.7.4/tritonus-share-0.3.7.4.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-jpeg/3.12.0/imageio-jpeg-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-core/3.12.0/imageio-core-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-metadata/3.12.0/imageio-metadata-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-lang/3.12.0/common-lang-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-io/3.12.0/common-io-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-image/3.12.0/common-image-3.12.0.jar:",
+          "forge.view.Main",
+          "sim",
+          "-f",
+          "commander",
+          "-mc",
+          "off",
+          "-q",
+          "-D",
+          "/workspace/forge/tools/decision-records/hardening/decks",
+          "-d",
+          "doctor-who.dck",
+          "ur-dragon-draconic-domination.dck",
+          "-n",
+          "1",
+          "-s",
+          "12122",
+          "-c",
+          "90",
+          "-log-game",
+          "/workspace/work/reactive-native-artifacts/commander/full.jsonl",
+          "-log-decisions",
+          "/workspace/work/reactive-native-artifacts/commander/decisions.jsonl"
+        ],
+        "decks": {
+          "doctor-who.dck": "7e53bc5153ad98abc9a0eae4aa2a7c6d35b97b5db64af788c0ad99b6d8537f16",
+          "ur-dragon-draconic-domination.dck": "a50909153f7f07ea9077df668e452408b5762cf8fb9a9d43001282fe6deae86c"
+        },
+        "scope": "One seeded heuristic diagnostic game; Commander is regular two-player, no Planechase. No benchmark/learning claim.",
+        "exitCode": 0
+      }
+    },
+    "budget-prefix": {
+      "actualGame": false,
+      "parents": 1,
+      "legacyParents": 0,
+      "status": "TIMEOUT",
+      "ledger": {
+        "entered": 1,
+        "prepared": 1,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0,
+        "callbackStarted": 1,
+        "callbackReturned": 1,
+        "callbackThrew": 0,
+        "finished": 1,
+        "publicationAttempts": 1,
+        "publicationReturned": 1,
+        "collectorReceived": 1,
+        "observationFailures": 0,
+        "overflowed": false,
+        "scopeComplete": true
+      },
+      "reactiveAudit": {
+        "capability": "REACTIVE_PRIORITY_DIAGNOSTICS_V1",
+        "parents": 1,
+        "nativeReturns": {
+          "NONNULL_LIST": 1
+        },
+        "passCauses": {},
+        "nativeStatuses": {
+          "COMPLETED": 1
+        },
+        "windows": {
+          "OTHER_END_EMPTY": 1
+        },
+        "aliasCoverage": {
+          "UNAVAILABLE": 1
+        },
+        "inputAvailability": {
+          "NOT_AUTHORIZED": 1
+        },
+        "projectionCoverage": {
+          "entry:COMPLETE": 1,
+          "returnedActions:PREFIX": 1,
+          "candidates:UNAVAILABLE": 1,
+          "stages:UNAVAILABLE": 1,
+          "workerProcedures:UNAVAILABLE": 1
+        },
+        "innerGetOutcomes": {},
+        "innerWorkerOutcomes": {},
+        "returnCardinalities": {
+          "PREFIX:0": 1
+        },
+        "actionExecutionStatuses": {},
+        "linkedEngineEvents": {},
+        "registeredActionKinds": {},
+        "capturedReturnedActionKinds": {},
+        "targetOriginAvailability": {},
+        "trainingReady": false,
+        "exampleArtifact": "EXCLUDED_LEGACY_EXAMPLES_ONLY",
+        "outcomeLabels": "NOT_AUTHORIZED"
+      },
+      "actionStatuses": {},
+      "artifactHashes": {
+        "full": {
+          "manifest.json": "b9997beb6186a38abf3aa6ac80520ed1533b4525f4062c954d00a84f8eaf121a",
+          "coverage.md": "d4fde3d9da0090c68708134809a6a52c454a984971909b1675948dab556a6fb2",
+          "coverage.json": "1368e0156208a20a0023cdb66b0e7ed33aeeddad88bb6b6b0951a2fa5a7313b1",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "c5ae33b005a8429780347727f5f4b4576d750a1f6c5494b775c5475bc0052fef",
+          "choices.jsonl": "9b8855698d7f447b4f071f5dffe706c8760e10d2cc5e50aaa1fe48ff9454db57"
+        },
+        "decisions": {
+          "manifest.json": "47bc9509c0e9317db6cf623c83e49014a51cdd995d0ae3a5c9fd768b8c44fa93",
+          "coverage.md": "9afcf20714094d088dfa198b02a2f8231e27710e7d08ba2044b661d4697f2d88",
+          "coverage.json": "0b7800edafa4ee27ba760e27311a915108603e05b331932f24c0508522db1807",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "c5ae33b005a8429780347727f5f4b4576d750a1f6c5494b775c5475bc0052fef",
+          "choices.jsonl": "9b8855698d7f447b4f071f5dffe706c8760e10d2cc5e50aaa1fe48ff9454db57"
+        }
+      },
+      "fullFilteredBytesEqual": true
+    },
+    "native-error": {
+      "actualGame": false,
+      "parents": 1,
+      "legacyParents": 0,
+      "status": "EXCEPTION",
+      "ledger": {
+        "entered": 1,
+        "prepared": 1,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0,
+        "callbackStarted": 1,
+        "callbackReturned": 0,
+        "callbackThrew": 1,
+        "finished": 1,
+        "publicationAttempts": 1,
+        "publicationReturned": 1,
+        "collectorReceived": 1,
+        "observationFailures": 0,
+        "overflowed": false,
+        "scopeComplete": true
+      },
+      "reactiveAudit": {
+        "capability": "REACTIVE_PRIORITY_DIAGNOSTICS_V1",
+        "parents": 1,
+        "nativeReturns": {
+          "NOT_RETURNED": 1
+        },
+        "passCauses": {},
+        "nativeStatuses": {
+          "ERROR": 1
+        },
+        "windows": {
+          "OWN_PREMAIN_EMPTY": 1
+        },
+        "aliasCoverage": {
+          "UNAVAILABLE": 1
+        },
+        "inputAvailability": {
+          "NOT_AUTHORIZED": 1
+        },
+        "projectionCoverage": {
+          "entry:COMPLETE": 1,
+          "returnedActions:ABSENT_NATIVE_LIST": 1,
+          "candidates:UNAVAILABLE": 1,
+          "stages:UNAVAILABLE": 1,
+          "workerProcedures:UNAVAILABLE": 1
+        },
+        "innerGetOutcomes": {},
+        "innerWorkerOutcomes": {},
+        "returnCardinalities": {
+          "ABSENT_NATIVE_LIST": 1
+        },
+        "actionExecutionStatuses": {},
+        "linkedEngineEvents": {},
+        "registeredActionKinds": {},
+        "capturedReturnedActionKinds": {},
+        "targetOriginAvailability": {},
+        "trainingReady": false,
+        "exampleArtifact": "EXCLUDED_LEGACY_EXAMPLES_ONLY",
+        "outcomeLabels": "NOT_AUTHORIZED"
+      },
+      "actionStatuses": {},
+      "artifactHashes": {
+        "full": {
+          "manifest.json": "5d444fed9dcc1a8a7969b2dc82f35a55108d65bfc8e51a809b15a0bcab53fe47",
+          "coverage.md": "c48ef3897a784b56901ac7aa3004787a3356a7f28dfb1df805000de2505b0030",
+          "coverage.json": "64e454d14a4254fda65bc56e77b8ed16762e891b9b365cea878ce987b59e18af",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "e764f0fd55e365155b6981e8c0442b3d53df8659b6bfffe77e8523cec9323314",
+          "choices.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "decisions": {
+          "manifest.json": "3964952f01cba70af5d6b5a756929a9b7a897017a8253cb815d9cbae5b1132b3",
+          "coverage.md": "aa9ca61ade3c90d0f571c64ca3a5b2eb484481790aff3b7d495b5e80db1fbc08",
+          "coverage.json": "af2737b5d05f45713acdb797ba704dcd0ea56d5bd5e15fb34dc76a5c3d152808",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "e764f0fd55e365155b6981e8c0442b3d53df8659b6bfffe77e8523cec9323314",
+          "choices.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "fullFilteredBytesEqual": true
+    },
+    "observation-expiry": {
+      "expectedIncompleteRefusal": true,
+      "parents": 1,
+      "status": "ABORTED",
+      "ledger": {
+        "entered": 1,
+        "prepared": 1,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0,
+        "callbackStarted": 1,
+        "callbackReturned": 1,
+        "callbackThrew": 0,
+        "finished": 1,
+        "publicationAttempts": 1,
+        "publicationReturned": 1,
+        "collectorReceived": 1,
+        "observationFailures": 1,
+        "overflowed": false,
+        "scopeComplete": false
+      },
+      "reason": "Observer health failed finalization before GAME_EXECUTION_FINISHED; strict exporter refuses both before artifacts."
+    },
+    "outer-expiry": {
+      "actualGame": false,
+      "parents": 1,
+      "legacyParents": 0,
+      "status": "TIMEOUT",
+      "ledger": {
+        "entered": 1,
+        "prepared": 1,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0,
+        "callbackStarted": 1,
+        "callbackReturned": 1,
+        "callbackThrew": 0,
+        "finished": 1,
+        "publicationAttempts": 1,
+        "publicationReturned": 1,
+        "collectorReceived": 1,
+        "observationFailures": 0,
+        "overflowed": false,
+        "scopeComplete": true
+      },
+      "reactiveAudit": {
+        "capability": "REACTIVE_PRIORITY_DIAGNOSTICS_V1",
+        "parents": 1,
+        "nativeReturns": {
+          "NULL_LIST": 1
+        },
+        "passCauses": {
+          "AI_TIMEOUT": 1
+        },
+        "nativeStatuses": {
+          "AI_TIMEOUT": 1
+        },
+        "windows": {
+          "OWN_PREMAIN_EMPTY": 1
+        },
+        "aliasCoverage": {
+          "COMPLETE": 1
+        },
+        "inputAvailability": {
+          "NOT_AUTHORIZED": 1
+        },
+        "projectionCoverage": {
+          "entry:COMPLETE": 1,
+          "returnedActions:ABSENT_NATIVE_LIST": 1,
+          "candidates:UNAVAILABLE": 1,
+          "stages:UNAVAILABLE": 1,
+          "workerProcedures:UNAVAILABLE": 1
+        },
+        "innerGetOutcomes": {},
+        "innerWorkerOutcomes": {},
+        "returnCardinalities": {
+          "ABSENT_NATIVE_LIST": 1
+        },
+        "actionExecutionStatuses": {},
+        "linkedEngineEvents": {},
+        "registeredActionKinds": {},
+        "capturedReturnedActionKinds": {},
+        "targetOriginAvailability": {},
+        "trainingReady": false,
+        "exampleArtifact": "EXCLUDED_LEGACY_EXAMPLES_ONLY",
+        "outcomeLabels": "NOT_AUTHORIZED"
+      },
+      "actionStatuses": {},
+      "artifactHashes": {
+        "full": {
+          "manifest.json": "bd4f9a989629dc9fc21a08adb9b845385c9b95c9c75db587be42aae544ae68ab",
+          "coverage.md": "26a203a1914ac7824e294817c760e2467c7532c7355319fb3abe464403acde79",
+          "coverage.json": "41d642f2e3b956e0c5fbaa511f29a8bfe9272af7869a018e888f3529da75585d",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "bf3c3880c24103cb9cf44460bc5176bdd5a49a26ee07c25944d51af830e6fb35",
+          "choices.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "decisions": {
+          "manifest.json": "b4bc98bc3c6178163d5e0c12537fd4609e16a325223d586c93eb32d4f550f112",
+          "coverage.md": "e2905ca42fa0375e3f4a3cfaf714e31f33af2ea595531f6f2738c56f52dd860f",
+          "coverage.json": "dd97eb5aea028b208543c5a67c6fa48e4cdfa106e4195fb93f2f5cb95025c130",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "bf3c3880c24103cb9cf44460bc5176bdd5a49a26ee07c25944d51af830e6fb35",
+          "choices.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "fullFilteredBytesEqual": true
+    },
+    "unsupported": {
+      "actualGame": false,
+      "parents": 0,
+      "legacyParents": 0,
+      "status": "TIMEOUT",
+      "ledger": {
+        "entered": 1,
+        "prepared": 0,
+        "omittedUnsupported": 1,
+        "omittedClosed": 0,
+        "omittedFailure": 0,
+        "callbackStarted": 1,
+        "callbackReturned": 1,
+        "callbackThrew": 0,
+        "finished": 1,
+        "publicationAttempts": 0,
+        "publicationReturned": 0,
+        "collectorReceived": 0,
+        "observationFailures": 0,
+        "overflowed": false,
+        "scopeComplete": true
+      },
+      "reactiveAudit": {
+        "capability": "REACTIVE_PRIORITY_DIAGNOSTICS_V1",
+        "parents": 0,
+        "nativeReturns": {},
+        "passCauses": {},
+        "nativeStatuses": {},
+        "windows": {},
+        "aliasCoverage": {},
+        "inputAvailability": {},
+        "projectionCoverage": {},
+        "innerGetOutcomes": {},
+        "innerWorkerOutcomes": {},
+        "returnCardinalities": {},
+        "actionExecutionStatuses": {},
+        "linkedEngineEvents": {},
+        "registeredActionKinds": {},
+        "capturedReturnedActionKinds": {},
+        "targetOriginAvailability": {},
+        "trainingReady": false,
+        "exampleArtifact": "EXCLUDED_LEGACY_EXAMPLES_ONLY",
+        "outcomeLabels": "NOT_AUTHORIZED"
+      },
+      "actionStatuses": {},
+      "artifactHashes": {
+        "full": {
+          "manifest.json": "8a8f4801dbf27b69b082004f406594be5570d79007871ae3c8871244c415cea3",
+          "coverage.md": "62d51f5ea4abf7190162cbdabe8c2f19f29af5b43cf9a723697c178d68714d5c",
+          "coverage.json": "3243dfc547c43e3e72646ff35f66ebc6756f30f64f36b75cfb540c1d79ec6080",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+          "dataset.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "choices.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "decisions": {
+          "manifest.json": "bffbbad69a4485c18ad87765d4f65a8a2a56f010f4d44ffebf6ae53b618fdd25",
+          "coverage.md": "4730d94bd3f471e0c2dca6af75944725b7d89eb704035bbe61a6499351764eeb",
+          "coverage.json": "6c88e4bfeff0e114299564825b76a69a7470fdb10ad9621fdd6934e9b27004bb",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+          "dataset.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "choices.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "fullFilteredBytesEqual": true
+    },
+    "wait": {
+      "actualGame": false,
+      "parents": 1,
+      "legacyParents": 0,
+      "status": "TIMEOUT",
+      "ledger": {
+        "entered": 1,
+        "prepared": 1,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0,
+        "callbackStarted": 1,
+        "callbackReturned": 1,
+        "callbackThrew": 0,
+        "finished": 1,
+        "publicationAttempts": 1,
+        "publicationReturned": 1,
+        "collectorReceived": 1,
+        "observationFailures": 0,
+        "overflowed": false,
+        "scopeComplete": true
+      },
+      "reactiveAudit": {
+        "capability": "REACTIVE_PRIORITY_DIAGNOSTICS_V1",
+        "parents": 1,
+        "nativeReturns": {
+          "NULL_LIST": 1
+        },
+        "passCauses": {
+          "UNKNOWN": 1
+        },
+        "nativeStatuses": {
+          "COMPLETED": 1
+        },
+        "windows": {
+          "OWN_PREMAIN_EMPTY": 1
+        },
+        "aliasCoverage": {
+          "COMPLETE": 1
+        },
+        "inputAvailability": {
+          "NOT_AUTHORIZED": 1
+        },
+        "projectionCoverage": {
+          "entry:COMPLETE": 1,
+          "returnedActions:ABSENT_NATIVE_LIST": 1,
+          "candidates:UNAVAILABLE": 1,
+          "stages:UNAVAILABLE": 1,
+          "workerProcedures:UNAVAILABLE": 1
+        },
+        "innerGetOutcomes": {},
+        "innerWorkerOutcomes": {},
+        "returnCardinalities": {
+          "ABSENT_NATIVE_LIST": 1
+        },
+        "actionExecutionStatuses": {},
+        "linkedEngineEvents": {},
+        "registeredActionKinds": {},
+        "capturedReturnedActionKinds": {},
+        "targetOriginAvailability": {},
+        "trainingReady": false,
+        "exampleArtifact": "EXCLUDED_LEGACY_EXAMPLES_ONLY",
+        "outcomeLabels": "NOT_AUTHORIZED"
+      },
+      "actionStatuses": {},
+      "artifactHashes": {
+        "full": {
+          "manifest.json": "0e9466ba9141ae921ca4dee25c774cf120dc510c235ccc658054efad89a0807c",
+          "coverage.md": "ceea720b89f055ff637a83c1549f5928c693b6e0d8b88da2205a4cd9488b3369",
+          "coverage.json": "a16848f284ba0d1244405f80ea12598162f0ae17af9bea4f08585ac7991f7b45",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "05dcbd23d924165111c2bd3a438f6cb377e43ec263a0828c67d508a29c885b3f",
+          "choices.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "decisions": {
+          "manifest.json": "0d3b315ba903ce436a82bb7fb9b737ee0272c1014ebe8ebda62bbf1992ab0726",
+          "coverage.md": "c8864803a2670729804dd220fb29ac1fc2e453eab93789975baec7a7031c4739",
+          "coverage.json": "12ad08e3350d6cfe98b7fc0bdcfe3ee97ad0af79ce7b9aad15cb5b9b20fed540",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "05dcbd23d924165111c2bd3a438f6cb377e43ec263a0828c67d508a29c885b3f",
+          "choices.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "fullFilteredBytesEqual": true
+    }
+  },
+  "limits": [
+    "Two seeded normal heuristic games are diagnostic smoke evidence, not strength or CPU benchmarks.",
+    "Six native fixtures use controlled faults/budget/request metadata and administrative draw/timeout finalization; no actual wall-clock timeout claim.",
+    "Null pass causes remain UNKNOWN and candidate/stage/worker diagnostics remain UNAVAILABLE; remaining T4 probes own those gaps.",
+    "No native complete-empty sequence occurred in these sources; protocol/capture/publication units cover empty versus null/prefix, not an invented native branch.",
+    "Observation failure raw parents preserve COMPLETED and actual receipts but strict export rejects missing execution finish; no partial artifacts or learning examples are certified.",
+    "All reactive rows are diagnostic/outcome-ineligible/trainingReady=false, excluded from examples."
+  ],
+  "archives": [
+    {
+      "path": "/workspace/work/reactive-native-artifacts/constructed/full.jsonl.gz",
+      "sha256": "f064045cf541797b27afa5b41f88975407a6d0d930c6ff277c542026a9f46ffb",
+      "uncompressedBytes": 2303011,
+      "compressedBytes": 104104
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/constructed/decisions.jsonl.gz",
+      "sha256": "ed4234da5418bd14f55d651674bbea770afeabcd9c2a2c61ba09ed8a3b53dd82",
+      "uncompressedBytes": 2193374,
+      "compressedBytes": 85954
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/constructed/full-export/manifest.json.gz",
+      "sha256": "f76f47f9dd0b8d7a41ceff8b1c2c052fafd5ea462668fd0aed972ccf767d85be",
+      "uncompressedBytes": 4391,
+      "compressedBytes": 1202
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/constructed/full-export/coverage.md.gz",
+      "sha256": "59fb4a6d503af6d9b979a459355828683952ed21449ecd1223214865788b2b15",
+      "uncompressedBytes": 43558,
+      "compressedBytes": 12609
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/constructed/full-export/coverage.json.gz",
+      "sha256": "3e38826f71d2891674fb024d1b649576fe164d07919569a76cd4f27348dc2350",
+      "uncompressedBytes": 100665,
+      "compressedBytes": 14435
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/constructed/full-export/examples.jsonl.gz",
+      "sha256": "92246cd5c1fa37a47d977dcf7c9c8cd271eb0468973155b288876253ce03be5c",
+      "uncompressedBytes": 178625,
+      "compressedBytes": 9451
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/constructed/full-export/validation.json.gz",
+      "sha256": "48769a893f11f41d37369333bd751a9f304aeb6e205d36692b8c413c93ba0a04",
+      "uncompressedBytes": 273,
+      "compressedBytes": 201
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/constructed/full-export/dataset.jsonl.gz",
+      "sha256": "aa70c6f5fab03a26cf908445de6015bbb7dfae645b6f57852c49ef2006d3a7c5",
+      "uncompressedBytes": 1321408,
+      "compressedBytes": 58278
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/constructed/full-export/choices.jsonl.gz",
+      "sha256": "dd34d7fd4c56fdb5991f150412a43b9ec0e38adb10da53d7e18d4eb377ed9f15",
+      "uncompressedBytes": 1325092,
+      "compressedBytes": 35469
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/constructed/decisions-export/manifest.json.gz",
+      "sha256": "27fc42fe737f9854368a6ca67c1839ba1bbd5933d79d65035ce51d1cf8b67137",
+      "uncompressedBytes": 4405,
+      "compressedBytes": 1207
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/constructed/decisions-export/coverage.md.gz",
+      "sha256": "6136ec2313574169f24f344bedc9c06037ddb69e24770a87a51eeed18ea2d148",
+      "uncompressedBytes": 43558,
+      "compressedBytes": 12610
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/constructed/decisions-export/coverage.json.gz",
+      "sha256": "9f8d6ff44e0bcefb9615aada6b15420f64fb56d90c5d0fed227e265bd5f7c8ad",
+      "uncompressedBytes": 100664,
+      "compressedBytes": 14436
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/constructed/decisions-export/examples.jsonl.gz",
+      "sha256": "92246cd5c1fa37a47d977dcf7c9c8cd271eb0468973155b288876253ce03be5c",
+      "uncompressedBytes": 178625,
+      "compressedBytes": 9451
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/constructed/decisions-export/validation.json.gz",
+      "sha256": "48769a893f11f41d37369333bd751a9f304aeb6e205d36692b8c413c93ba0a04",
+      "uncompressedBytes": 273,
+      "compressedBytes": 201
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/constructed/decisions-export/dataset.jsonl.gz",
+      "sha256": "aa70c6f5fab03a26cf908445de6015bbb7dfae645b6f57852c49ef2006d3a7c5",
+      "uncompressedBytes": 1321408,
+      "compressedBytes": 58278
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/constructed/decisions-export/choices.jsonl.gz",
+      "sha256": "dd34d7fd4c56fdb5991f150412a43b9ec0e38adb10da53d7e18d4eb377ed9f15",
+      "uncompressedBytes": 1325092,
+      "compressedBytes": 35469
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/commander/full.jsonl.gz",
+      "sha256": "b5cbe23875b437363bf4c5270c0f7fa2ee4dfb03fbf7be356a9742ca414085b9",
+      "uncompressedBytes": 6105127,
+      "compressedBytes": 217972
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/commander/decisions.jsonl.gz",
+      "sha256": "7b3b1099b0cc9fcf9737ecac2d1d986bf8c83dead66342238217a27baf5e47bc",
+      "uncompressedBytes": 5891860,
+      "compressedBytes": 181538
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/commander/full-export/manifest.json.gz",
+      "sha256": "c5e2434d0e99044e7ac451d695a67dbd4b4960c4f0e4071b361bdee051b2fd78",
+      "uncompressedBytes": 23594,
+      "compressedBytes": 3269
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/commander/full-export/coverage.md.gz",
+      "sha256": "682497256f539c734d3285b312a4abb7930510087c0399d6a3d210c39a13831c",
+      "uncompressedBytes": 49062,
+      "compressedBytes": 13642
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/commander/full-export/coverage.json.gz",
+      "sha256": "5937aa9f7a68680e80a26a9effe5b92f9ca7981098657e4f5fa5bd45d05f1536",
+      "uncompressedBytes": 122643,
+      "compressedBytes": 17028
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/commander/full-export/examples.jsonl.gz",
+      "sha256": "c9b403e508254d2e4d30c4f3de0517d88c9268b093c883148374d84f9a71068a",
+      "uncompressedBytes": 191784,
+      "compressedBytes": 12105
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/commander/full-export/validation.json.gz",
+      "sha256": "792ad2ab47a56bf26f93668efa60c80323b7a271025a43fe60d8348248b6cbed",
+      "uncompressedBytes": 273,
+      "compressedBytes": 203
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/commander/full-export/dataset.jsonl.gz",
+      "sha256": "5db09ddf73ab29fdfbe2811aaf382dc2b88800bfbc9e6ad26cd38bc5f64f8f24",
+      "uncompressedBytes": 1753961,
+      "compressedBytes": 94540
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/commander/full-export/choices.jsonl.gz",
+      "sha256": "5b4b5ecf055c570df013daeb965dab1a5dbdb531edb5354656285b8f8f8d6ec8",
+      "uncompressedBytes": 5048294,
+      "compressedBytes": 101842
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/commander/decisions-export/manifest.json.gz",
+      "sha256": "d67e943b776abd53104b40f84d064c4578508df0b5100fa0a3fd2a8cd35dde04",
+      "uncompressedBytes": 23608,
+      "compressedBytes": 3278
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/commander/decisions-export/coverage.md.gz",
+      "sha256": "5a75ae79c7b61173308139b9038a818aa991e8c01f1f1351baab554d254b3d45",
+      "uncompressedBytes": 49062,
+      "compressedBytes": 13639
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/commander/decisions-export/coverage.json.gz",
+      "sha256": "4fd13fe6cc97412ad17c22966a18a372caafc3b0c8f717dc704f31fb1f4c62db",
+      "uncompressedBytes": 122643,
+      "compressedBytes": 17029
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/commander/decisions-export/examples.jsonl.gz",
+      "sha256": "c9b403e508254d2e4d30c4f3de0517d88c9268b093c883148374d84f9a71068a",
+      "uncompressedBytes": 191784,
+      "compressedBytes": 12105
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/commander/decisions-export/validation.json.gz",
+      "sha256": "792ad2ab47a56bf26f93668efa60c80323b7a271025a43fe60d8348248b6cbed",
+      "uncompressedBytes": 273,
+      "compressedBytes": 203
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/commander/decisions-export/dataset.jsonl.gz",
+      "sha256": "5db09ddf73ab29fdfbe2811aaf382dc2b88800bfbc9e6ad26cd38bc5f64f8f24",
+      "uncompressedBytes": 1753961,
+      "compressedBytes": 94540
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/commander/decisions-export/choices.jsonl.gz",
+      "sha256": "5b4b5ecf055c570df013daeb965dab1a5dbdb531edb5354656285b8f8f8d6ec8",
+      "uncompressedBytes": 5048294,
+      "compressedBytes": 101842
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/budget-prefix/full.jsonl.gz",
+      "sha256": "cc6bf9c3926388dca1dafa4cf43a65e17664b2b8a16790f53554385ac6a8f4dd",
+      "uncompressedBytes": 18490,
+      "compressedBytes": 3047
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/budget-prefix/decisions.jsonl.gz",
+      "sha256": "4ca4ca368f9b5bf54a0371233a990a1c0a8fa3462a1393f658eb629209ef256e",
+      "uncompressedBytes": 16113,
+      "compressedBytes": 2508
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/budget-prefix/full-export/manifest.json.gz",
+      "sha256": "b9997beb6186a38abf3aa6ac80520ed1533b4525f4062c954d00a84f8eaf121a",
+      "uncompressedBytes": 2724,
+      "compressedBytes": 946
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/budget-prefix/full-export/coverage.md.gz",
+      "sha256": "d4fde3d9da0090c68708134809a6a52c454a984971909b1675948dab556a6fb2",
+      "uncompressedBytes": 31021,
+      "compressedBytes": 10050
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/budget-prefix/full-export/coverage.json.gz",
+      "sha256": "1368e0156208a20a0023cdb66b0e7ed33aeeddad88bb6b6b0951a2fa5a7313b1",
+      "uncompressedBytes": 38893,
+      "compressedBytes": 10251
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/budget-prefix/full-export/examples.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 35
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/budget-prefix/full-export/validation.json.gz",
+      "sha256": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+      "uncompressedBytes": 271,
+      "compressedBytes": 197
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/budget-prefix/full-export/dataset.jsonl.gz",
+      "sha256": "c5ae33b005a8429780347727f5f4b4576d750a1f6c5494b775c5475bc0052fef",
+      "uncompressedBytes": 1773,
+      "compressedBytes": 864
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/budget-prefix/full-export/choices.jsonl.gz",
+      "sha256": "9b8855698d7f447b4f071f5dffe706c8760e10d2cc5e50aaa1fe48ff9454db57",
+      "uncompressedBytes": 14125,
+      "compressedBytes": 1497
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/budget-prefix/decisions-export/manifest.json.gz",
+      "sha256": "47bc9509c0e9317db6cf623c83e49014a51cdd995d0ae3a5c9fd768b8c44fa93",
+      "uncompressedBytes": 2738,
+      "compressedBytes": 953
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/budget-prefix/decisions-export/coverage.md.gz",
+      "sha256": "9afcf20714094d088dfa198b02a2f8231e27710e7d08ba2044b661d4697f2d88",
+      "uncompressedBytes": 31021,
+      "compressedBytes": 10048
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/budget-prefix/decisions-export/coverage.json.gz",
+      "sha256": "0b7800edafa4ee27ba760e27311a915108603e05b331932f24c0508522db1807",
+      "uncompressedBytes": 38893,
+      "compressedBytes": 10250
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/budget-prefix/decisions-export/examples.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 35
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/budget-prefix/decisions-export/validation.json.gz",
+      "sha256": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+      "uncompressedBytes": 271,
+      "compressedBytes": 197
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/budget-prefix/decisions-export/dataset.jsonl.gz",
+      "sha256": "c5ae33b005a8429780347727f5f4b4576d750a1f6c5494b775c5475bc0052fef",
+      "uncompressedBytes": 1773,
+      "compressedBytes": 864
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/budget-prefix/decisions-export/choices.jsonl.gz",
+      "sha256": "9b8855698d7f447b4f071f5dffe706c8760e10d2cc5e50aaa1fe48ff9454db57",
+      "uncompressedBytes": 14125,
+      "compressedBytes": 1497
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/native-error/full.jsonl.gz",
+      "sha256": "1ccad9167fb52fc6198154f99ef45e39c79d6ef1321bc8bf9257a092d2ed5b9d",
+      "uncompressedBytes": 3427,
+      "compressedBytes": 1330
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/native-error/decisions.jsonl.gz",
+      "sha256": "5329e3d850853ebe5931fb35499d544fe1878afe1b5a2bcb6f3285c84876f9ca",
+      "uncompressedBytes": 3337,
+      "compressedBytes": 1323
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/native-error/full-export/manifest.json.gz",
+      "sha256": "5d444fed9dcc1a8a7969b2dc82f35a55108d65bfc8e51a809b15a0bcab53fe47",
+      "uncompressedBytes": 2711,
+      "compressedBytes": 945
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/native-error/full-export/coverage.md.gz",
+      "sha256": "c48ef3897a784b56901ac7aa3004787a3356a7f28dfb1df805000de2505b0030",
+      "uncompressedBytes": 11279,
+      "compressedBytes": 4395
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/native-error/full-export/coverage.json.gz",
+      "sha256": "64e454d14a4254fda65bc56e77b8ed16762e891b9b365cea878ce987b59e18af",
+      "uncompressedBytes": 11769,
+      "compressedBytes": 4216
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/native-error/full-export/examples.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 35
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/native-error/full-export/validation.json.gz",
+      "sha256": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+      "uncompressedBytes": 271,
+      "compressedBytes": 197
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/native-error/full-export/dataset.jsonl.gz",
+      "sha256": "e764f0fd55e365155b6981e8c0442b3d53df8659b6bfffe77e8523cec9323314",
+      "uncompressedBytes": 1686,
+      "compressedBytes": 842
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/native-error/full-export/choices.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 34
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/native-error/decisions-export/manifest.json.gz",
+      "sha256": "3964952f01cba70af5d6b5a756929a9b7a897017a8253cb815d9cbae5b1132b3",
+      "uncompressedBytes": 2725,
+      "compressedBytes": 952
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/native-error/decisions-export/coverage.md.gz",
+      "sha256": "aa9ca61ade3c90d0f571c64ca3a5b2eb484481790aff3b7d495b5e80db1fbc08",
+      "uncompressedBytes": 11279,
+      "compressedBytes": 4387
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/native-error/decisions-export/coverage.json.gz",
+      "sha256": "af2737b5d05f45713acdb797ba704dcd0ea56d5bd5e15fb34dc76a5c3d152808",
+      "uncompressedBytes": 11769,
+      "compressedBytes": 4216
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/native-error/decisions-export/examples.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 35
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/native-error/decisions-export/validation.json.gz",
+      "sha256": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+      "uncompressedBytes": 271,
+      "compressedBytes": 197
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/native-error/decisions-export/dataset.jsonl.gz",
+      "sha256": "e764f0fd55e365155b6981e8c0442b3d53df8659b6bfffe77e8523cec9323314",
+      "uncompressedBytes": 1686,
+      "compressedBytes": 842
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/native-error/decisions-export/choices.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 34
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/observation-expiry/full.jsonl.gz",
+      "sha256": "ffc4327ed1ffa96d703c6f463748c6c382743779232bbd58eeae728e48b016df",
+      "uncompressedBytes": 3202,
+      "compressedBytes": 1229
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/observation-expiry/decisions.jsonl.gz",
+      "sha256": "180b0e86ef85ca7e82528f269d275479f1cf7814988bacd51140cd4b6403a1ea",
+      "uncompressedBytes": 3112,
+      "compressedBytes": 1224
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/outer-expiry/full.jsonl.gz",
+      "sha256": "cfcc4170aa65ddb622fa6851fb6bc1ea261146d18b1740b97da2c126d9b4291c",
+      "uncompressedBytes": 3347,
+      "compressedBytes": 1280
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/outer-expiry/decisions.jsonl.gz",
+      "sha256": "c85e8a5287e676fb2133a16ba8dc71adec7905f770b21c2fe5573952d08cc98e",
+      "uncompressedBytes": 3257,
+      "compressedBytes": 1276
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/outer-expiry/full-export/manifest.json.gz",
+      "sha256": "bd4f9a989629dc9fc21a08adb9b845385c9b95c9c75db587be42aae544ae68ab",
+      "uncompressedBytes": 2709,
+      "compressedBytes": 944
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/outer-expiry/full-export/coverage.md.gz",
+      "sha256": "26a203a1914ac7824e294817c760e2467c7532c7355319fb3abe464403acde79",
+      "uncompressedBytes": 11294,
+      "compressedBytes": 4393
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/outer-expiry/full-export/coverage.json.gz",
+      "sha256": "41d642f2e3b956e0c5fbaa511f29a8bfe9272af7869a018e888f3529da75585d",
+      "uncompressedBytes": 11796,
+      "compressedBytes": 4218
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/outer-expiry/full-export/examples.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 35
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/outer-expiry/full-export/validation.json.gz",
+      "sha256": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+      "uncompressedBytes": 271,
+      "compressedBytes": 197
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/outer-expiry/full-export/dataset.jsonl.gz",
+      "sha256": "bf3c3880c24103cb9cf44460bc5176bdd5a49a26ee07c25944d51af830e6fb35",
+      "uncompressedBytes": 1692,
+      "compressedBytes": 838
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/outer-expiry/full-export/choices.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 34
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/outer-expiry/decisions-export/manifest.json.gz",
+      "sha256": "b4bc98bc3c6178163d5e0c12537fd4609e16a325223d586c93eb32d4f550f112",
+      "uncompressedBytes": 2723,
+      "compressedBytes": 952
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/outer-expiry/decisions-export/coverage.md.gz",
+      "sha256": "e2905ca42fa0375e3f4a3cfaf714e31f33af2ea595531f6f2738c56f52dd860f",
+      "uncompressedBytes": 11294,
+      "compressedBytes": 4391
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/outer-expiry/decisions-export/coverage.json.gz",
+      "sha256": "dd97eb5aea028b208543c5a67c6fa48e4cdfa106e4195fb93f2f5cb95025c130",
+      "uncompressedBytes": 11796,
+      "compressedBytes": 4218
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/outer-expiry/decisions-export/examples.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 35
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/outer-expiry/decisions-export/validation.json.gz",
+      "sha256": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+      "uncompressedBytes": 271,
+      "compressedBytes": 197
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/outer-expiry/decisions-export/dataset.jsonl.gz",
+      "sha256": "bf3c3880c24103cb9cf44460bc5176bdd5a49a26ee07c25944d51af830e6fb35",
+      "uncompressedBytes": 1692,
+      "compressedBytes": 838
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/outer-expiry/decisions-export/choices.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 34
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/unsupported/full.jsonl.gz",
+      "sha256": "92c1172eed40f65f4d84eee64d1786e515ebf41209340f963db2b3613b27e75e",
+      "uncompressedBytes": 2310,
+      "compressedBytes": 922
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/unsupported/decisions.jsonl.gz",
+      "sha256": "013a85a7b76c283f86427c6bfd531677b66f215019817fed95d7a8f13819d426",
+      "uncompressedBytes": 2220,
+      "compressedBytes": 922
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/unsupported/full-export/manifest.json.gz",
+      "sha256": "8a8f4801dbf27b69b082004f406594be5570d79007871ae3c8871244c415cea3",
+      "uncompressedBytes": 2697,
+      "compressedBytes": 940
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/unsupported/full-export/coverage.md.gz",
+      "sha256": "62d51f5ea4abf7190162cbdabe8c2f19f29af5b43cf9a723697c178d68714d5c",
+      "uncompressedBytes": 10996,
+      "compressedBytes": 4264
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/unsupported/full-export/coverage.json.gz",
+      "sha256": "3243dfc547c43e3e72646ff35f66ebc6756f30f64f36b75cfb540c1d79ec6080",
+      "uncompressedBytes": 11312,
+      "compressedBytes": 4070
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/unsupported/full-export/examples.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 35
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/unsupported/full-export/validation.json.gz",
+      "sha256": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+      "uncompressedBytes": 271,
+      "compressedBytes": 199
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/unsupported/full-export/dataset.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 34
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/unsupported/full-export/choices.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 34
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/unsupported/decisions-export/manifest.json.gz",
+      "sha256": "bffbbad69a4485c18ad87765d4f65a8a2a56f010f4d44ffebf6ae53b618fdd25",
+      "uncompressedBytes": 2711,
+      "compressedBytes": 949
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/unsupported/decisions-export/coverage.md.gz",
+      "sha256": "4730d94bd3f471e0c2dca6af75944725b7d89eb704035bbe61a6499351764eeb",
+      "uncompressedBytes": 10996,
+      "compressedBytes": 4266
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/unsupported/decisions-export/coverage.json.gz",
+      "sha256": "6c88e4bfeff0e114299564825b76a69a7470fdb10ad9621fdd6934e9b27004bb",
+      "uncompressedBytes": 11312,
+      "compressedBytes": 4070
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/unsupported/decisions-export/examples.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 35
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/unsupported/decisions-export/validation.json.gz",
+      "sha256": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+      "uncompressedBytes": 271,
+      "compressedBytes": 199
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/unsupported/decisions-export/dataset.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 34
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/unsupported/decisions-export/choices.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 34
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/wait/full.jsonl.gz",
+      "sha256": "e27d5d7b72965d1258f5c36c70ad23ae1fccd294d8399f417866d5f24913d9a0",
+      "uncompressedBytes": 3328,
+      "compressedBytes": 1280
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/wait/decisions.jsonl.gz",
+      "sha256": "f22faa4ce97670a438c66e37d107290e800035628c4160ec8fa5552a8dfadc0c",
+      "uncompressedBytes": 3238,
+      "compressedBytes": 1273
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/wait/full-export/manifest.json.gz",
+      "sha256": "0e9466ba9141ae921ca4dee25c774cf120dc510c235ccc658054efad89a0807c",
+      "uncompressedBytes": 2685,
+      "compressedBytes": 939
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/wait/full-export/coverage.md.gz",
+      "sha256": "ceea720b89f055ff637a83c1549f5928c693b6e0d8b88da2205a4cd9488b3369",
+      "uncompressedBytes": 11273,
+      "compressedBytes": 4392
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/wait/full-export/coverage.json.gz",
+      "sha256": "a16848f284ba0d1244405f80ea12598162f0ae17af9bea4f08585ac7991f7b45",
+      "uncompressedBytes": 11775,
+      "compressedBytes": 4213
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/wait/full-export/examples.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 35
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/wait/full-export/validation.json.gz",
+      "sha256": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+      "uncompressedBytes": 271,
+      "compressedBytes": 197
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/wait/full-export/dataset.jsonl.gz",
+      "sha256": "05dcbd23d924165111c2bd3a438f6cb377e43ec263a0828c67d508a29c885b3f",
+      "uncompressedBytes": 1681,
+      "compressedBytes": 836
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/wait/full-export/choices.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 34
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/wait/decisions-export/manifest.json.gz",
+      "sha256": "0d3b315ba903ce436a82bb7fb9b737ee0272c1014ebe8ebda62bbf1992ab0726",
+      "uncompressedBytes": 2699,
+      "compressedBytes": 947
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/wait/decisions-export/coverage.md.gz",
+      "sha256": "c8864803a2670729804dd220fb29ac1fc2e453eab93789975baec7a7031c4739",
+      "uncompressedBytes": 11273,
+      "compressedBytes": 4391
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/wait/decisions-export/coverage.json.gz",
+      "sha256": "12ad08e3350d6cfe98b7fc0bdcfe3ee97ad0af79ce7b9aad15cb5b9b20fed540",
+      "uncompressedBytes": 11775,
+      "compressedBytes": 4214
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/wait/decisions-export/examples.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 35
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/wait/decisions-export/validation.json.gz",
+      "sha256": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+      "uncompressedBytes": 271,
+      "compressedBytes": 197
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/wait/decisions-export/dataset.jsonl.gz",
+      "sha256": "05dcbd23d924165111c2bd3a438f6cb377e43ec263a0828c67d508a29c885b3f",
+      "uncompressedBytes": 1681,
+      "compressedBytes": 836
+    },
+    {
+      "path": "/workspace/work/reactive-native-artifacts/fixtures/wait/decisions-export/choices.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 34
+    }
+  ],
+  "nativeFixtureCommand": {
+    "task": "F3-E3-T3-ST4",
+    "producerRevision": "30f329665deeeaaa392e7632fdfc89d4873822a3",
+    "dirty": false,
+    "command": [
+      "xvfb-run",
+      "-a",
+      "/workspace/.forge-tools/jdk/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+      "-Xms256m",
+      "-Xmx1g",
+      "-Duser.home=/workspace/.forge-home",
+      "--add-opens=java.base/java.util=ALL-UNNAMED",
+      "--add-opens=java.base/java.lang=ALL-UNNAMED",
+      "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
+      "--add-opens=java.base/java.text=ALL-UNNAMED",
+      "--add-opens=java.base/java.time=ALL-UNNAMED",
+      "-Dforge.simulation.revision=30f329665deeeaaa392e7632fdfc89d4873822a3",
+      "-Dforge.simulation.dirty=false",
+      "-cp",
+      "/workspace/work/reactive-native-artifacts/fixture-classes:/workspace/forge/forge-gui-desktop/target/test-classes:/workspace/forge/forge-gui-desktop/target/classes:/workspace/forge/forge-core/target/classes:/workspace/.forge-cache/m2/com/google/guava/guava/33.3.1-android/guava-33.3.1-android.jar:/workspace/.forge-cache/m2/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.jar:/workspace/.forge-cache/m2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/workspace/.forge-cache/m2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar:/workspace/.forge-cache/m2/org/checkerframework/checker-qual/3.43.0/checker-qual-3.43.0.jar:/workspace/.forge-cache/m2/com/google/errorprone/error_prone_annotations/2.28.0/error_prone_annotations-2.28.0.jar:/workspace/.forge-cache/m2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar:/workspace/.forge-cache/m2/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/workspace/.forge-cache/m2/org/apache/commons/commons-text/1.12.0/commons-text-1.12.0.jar:/workspace/.forge-cache/m2/com/apptasticsoftware/rssreader/3.8.2/rssreader-3.8.2.jar:/workspace/.forge-cache/m2/org/tinylog/slf4j-tinylog/2.7.0/slf4j-tinylog-2.7.0.jar:/workspace/.forge-cache/m2/org/tinylog/tinylog-api/2.7.0/tinylog-api-2.7.0.jar:/workspace/.forge-cache/m2/org/tinylog/tinylog-impl/2.7.0/tinylog-impl-2.7.0.jar:/workspace/forge/forge-game/target/classes:/workspace/.forge-cache/m2/io/sentry/sentry/8.21.1/sentry-8.21.1.jar:/workspace/.forge-cache/m2/org/jgrapht/jgrapht-core/1.5.2/jgrapht-core-1.5.2.jar:/workspace/.forge-cache/m2/org/jheaps/jheaps/0.14/jheaps-0.14.jar:/workspace/.forge-cache/m2/org/apfloat/apfloat/1.10.1/apfloat-1.10.1.jar:/workspace/forge/forge-ai/target/classes:/workspace/.forge-cache/m2/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar:/workspace/forge/forge-gui/target/classes:/workspace/.forge-cache/m2/xmlpull/xmlpull/1.1.3.4a/xmlpull-1.1.3.4a.jar:/workspace/.forge-cache/m2/com/thoughtworks/xstream/xstream/1.4.21/xstream-1.4.21.jar:/workspace/.forge-cache/m2/io/github/x-stream/mxparser/1.2.2/mxparser-1.2.2.jar:/workspace/.forge-cache/m2/io/netty/netty-all/4.1.115.Final/netty-all-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-buffer/4.1.115.Final/netty-buffer-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec/4.1.115.Final/netty-codec-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-dns/4.1.115.Final/netty-codec-dns-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-haproxy/4.1.115.Final/netty-codec-haproxy-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-http/4.1.115.Final/netty-codec-http-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-http2/4.1.115.Final/netty-codec-http2-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-memcache/4.1.115.Final/netty-codec-memcache-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-mqtt/4.1.115.Final/netty-codec-mqtt-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-redis/4.1.115.Final/netty-codec-redis-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-smtp/4.1.115.Final/netty-codec-smtp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-socks/4.1.115.Final/netty-codec-socks-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-stomp/4.1.115.Final/netty-codec-stomp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-codec-xml/4.1.115.Final/netty-codec-xml-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-common/4.1.115.Final/netty-common-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler/4.1.115.Final/netty-handler-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-unix-common/4.1.115.Final/netty-transport-native-unix-common-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler-proxy/4.1.115.Final/netty-handler-proxy-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-handler-ssl-ocsp/4.1.115.Final/netty-handler-ssl-ocsp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver/4.1.115.Final/netty-resolver-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns/4.1.115.Final/netty-resolver-dns-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport/4.1.115.Final/netty-transport-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-rxtx/4.1.115.Final/netty-transport-rxtx-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-sctp/4.1.115.Final/netty-transport-sctp-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-udt/4.1.115.Final/netty-transport-udt-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-classes-epoll/4.1.115.Final/netty-transport-classes-epoll-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-classes-kqueue/4.1.115.Final/netty-transport-classes-kqueue-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-classes-macos/4.1.115.Final/netty-resolver-dns-classes-macos-4.1.115.Final.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-aarch_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-epoll/4.1.115.Final/netty-transport-native-epoll-4.1.115.Final-linux-riscv64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-kqueue/4.1.115.Final/netty-transport-native-kqueue-4.1.115.Final-osx-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-transport-native-kqueue/4.1.115.Final/netty-transport-native-kqueue-4.1.115.Final-osx-aarch_64.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-native-macos/4.1.115.Final/netty-resolver-dns-native-macos-4.1.115.Final-osx-x86_64.jar:/workspace/.forge-cache/m2/io/netty/netty-resolver-dns-native-macos/4.1.115.Final/netty-resolver-dns-native-macos-4.1.115.Final-osx-aarch_64.jar:/workspace/.forge-cache/m2/org/jupnp/org.jupnp/3.0.5/org.jupnp-3.0.5.jar:/workspace/.forge-cache/m2/org/jupnp/org.jupnp.support/3.0.5/org.jupnp.support-3.0.5.jar:/workspace/.forge-cache/m2/at/yawk/lz4/lz4-java/1.10.2/lz4-java-1.10.2.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-client/9.4.57.v20241219/jetty-client-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-http/9.4.57.v20241219/jetty-http-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-util/9.4.57.v20241219/jetty-util-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-io/9.4.57.v20241219/jetty-io-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-server/9.4.57.v20241219/jetty-server-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/javax/servlet/javax.servlet-api/3.1.0/javax.servlet-api-3.1.0.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-servlet/9.4.57.v20241219/jetty-servlet-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-security/9.4.57.v20241219/jetty-security-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/org/eclipse/jetty/jetty-util-ajax/9.4.57.v20241219/jetty-util-ajax-9.4.57.v20241219.jar:/workspace/.forge-cache/m2/com/google/code/gson/gson/2.13.2/gson-2.13.2.jar:/workspace/.forge-cache/m2/com/miglayout/miglayout-swing/4.2/miglayout-swing-4.2.jar:/workspace/.forge-cache/m2/com/miglayout/miglayout-core/4.2/miglayout-core-4.2.jar:/workspace/.forge-cache/m2/com/mortennobel/java-image-scaling/0.8.6/java-image-scaling-0.8.6.jar:/workspace/.forge-cache/m2/com/jhlabs/filters/2.0.235/filters-2.0.235.jar:/workspace/.forge-cache/m2/org/testng/testng/7.10.2/testng-7.10.2.jar:/workspace/.forge-cache/m2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar:/workspace/.forge-cache/m2/org/webjars/jquery/3.7.1/jquery-3.7.1.jar:/workspace/.forge-cache/m2/org/mockito/mockito-core/5.14.2/mockito-core-5.14.2.jar:/workspace/.forge-cache/m2/net/bytebuddy/byte-buddy/1.18.14/byte-buddy-1.18.14.jar:/workspace/.forge-cache/m2/net/bytebuddy/byte-buddy-agent/1.18.14/byte-buddy-agent-1.18.14.jar:/workspace/.forge-cache/m2/org/objenesis/objenesis/3.4/objenesis-3.4.jar:/workspace/.forge-cache/m2/org/freemarker/freemarker/2.3.33/freemarker-2.3.33.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/jlayer/1.0.1.4/jlayer-1.0.1.4.jar:/workspace/.forge-cache/m2/junit/junit/3.8.2/junit-3.8.2.jar:/workspace/.forge-cache/m2/com/beust/jcommander/1.82/jcommander-1.82.jar:/workspace/.forge-cache/m2/com/sipgate/mp3-wav/1.0.4/mp3-wav-1.0.4.jar:/workspace/.forge-cache/m2/javazoom/jlayer/1.0.1/jlayer-1.0.1.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/mp3spi/1.9.5.4/mp3spi-1.9.5.4.jar:/workspace/.forge-cache/m2/com/googlecode/soundlibs/tritonus-share/0.3.7.4/tritonus-share-0.3.7.4.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-jpeg/3.12.0/imageio-jpeg-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-core/3.12.0/imageio-core-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/imageio/imageio-metadata/3.12.0/imageio-metadata-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-lang/3.12.0/common-lang-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-io/3.12.0/common-io-3.12.0.jar:/workspace/.forge-cache/m2/com/twelvemonkeys/common/common-image/3.12.0/common-image-3.12.0.jar:",
+      "forge.view.NativePriorityArtifact",
+      "/workspace/work/reactive-native-artifacts/fixtures"
+    ],
+    "fixtureSha256": "6cb1f9ec34830189c68ba35830297ecf710bdd77265e2de220915ae49c9154b1",
+    "scope": "Six controlled actual native boundary fixtures; injected expiry/error/budget/observer faults, administrative draw/timeout finalization; no actual wall-clock timeout or statistical claim."
+  },
+  "reproduction": {
+    "/workspace/work/reactive-native-artifacts/run.py": "141920ffc30eb3c4742263a086a4a40023ad7ef9f8907d1e61f48086cf810913",
+    "/workspace/work/reactive-native-artifacts/fixture.py": "201e30a249850565747fe8fa2e1fe13c78e7b0d08661910da84627d4dca5de7f",
+    "/workspace/work/reactive-native-artifacts/NativePriorityArtifact.java": "6cb1f9ec34830189c68ba35830297ecf710bdd77265e2de220915ae49c9154b1",
+    "/workspace/work/reactive-native-artifacts/validate.py": "2b6a01466c7e1cd06f172a9781a799743633ad1c26362553963ca114fb64bf01",
+    "/workspace/work/reactive-native-artifacts/archive.py": "4dbfa6402d98effe767592fd06361fd751de38a6d0bbfcd521957c27cae7ff60"
+  },
+  "logs": {
+    "/workspace/work/reactive-native-artifacts/run.log": "58564c31eb0fd97fbbf86c895a47d1a99de7ba497fbd5439bb7b9a3fad3ad55f",
+    "/workspace/work/reactive-native-artifacts/fixture.log": "a69dcc1a4efab6a049bf20f713a0853c0df7f2fe62f639c336b2a0f63281e4d7",
+    "/workspace/work/reactive-native-artifacts/validation.log": "d72a2dcd585a31a2bbfa6b7b66f81216a897a034d77ca235358bdaf93b6ca4a9",
+    "/workspace/work/reactive-native-artifacts/archive.log": "2f01c4a11c87d4ed46fb9599aff1bf35a24bcfc577cb24e2eed6f629dc6ffbcb",
+    "/workspace/work/reactive-native-artifacts/constructed/game.log": "0a7edbd26c1bd8ee9f447f7b7019e14755152fa48d2c0a316464562c821f4719",
+    "/workspace/work/reactive-native-artifacts/commander/game.log": "7a54996890f268fe77b6622a1b8d5ee704ee5d495813be8eb05fd89293a6462a",
+    "/workspace/work/reactive-native-artifacts/fixture-game.log": "7a2c2b89ddef6ddb23f944d945b2460cc9a758bda4cee5e0f4d64edc59500a2d"
+  }
+}

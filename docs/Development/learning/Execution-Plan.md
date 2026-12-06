@@ -14,8 +14,9 @@ current/prior-scope defects before progressing, and new gaps owned/reprioritized
 **F3-E2-T2–T6** and the initial combat diagnostic epic are Complete (scoped),
 including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
-activation. Current selection is **F3-E3-T3-ST4**, actual validation of the paired bounded
-reactive recording/reader/action/collector support, followed by remaining T4/T5 evidence/manifest and
+activation. Current selection is **F3-E3-T4-ST2**, coordinator stage/pass-cause evidence after
+completed paired reactive recording/reader/action/collector actual validation,
+followed by remaining T4/T5 evidence/manifest and
 the concrete mulligan tasks in dependency order. Select/decompose each before editing;
 this instruction removes the need to pause merely for routine item review.
 Model authority, training objective and benchmark campaigns still require their
@@ -2050,3 +2051,39 @@ Distinguish real games from controlled native fixtures and administrative timeou
 finalization from actual wall-clock expiration. Unobserved source checks/stages/
 workers/pass causes stay unavailable/unknown; they remain the subsequent T4 work.
 This does not close T3's artifact gate, reactive epic, F3 or any learning feature.
+
+
+## F3-E3-T3-ST4 actual validation completion and review
+
+ST4 and T3 are **Complete (scoped)**. The
+[artifact review](Reactive-Paired-Artifact-Review.md) and
+[receipt](../assessments/F3-E3-T3/actual-validation.json) pin clean producer
+`30f329665de`, exact commands/decks/hashes, two normal heuristic games (282
+Constructed plus 288 regular Commander reactive parents), six successful linked
+actions with stack resolution and explicit unknown target origins. All reactive
+rows stay diagnostic/outcome-ineligible/trainingReady=false and excluded from
+examples. Existing 51/59 V1 parents remain their family; pre-start shuffle order
+and complete root source/receipt cutoffs agree with actual records.
+
+Six additional controlled native fixtures distinguish wait, outer expiry, native
+error, budget prefix, unsupported request and optional observation failure. Seven
+full/filtered pairs export with four byte-identical core artifacts and matching
+reactive/root audits. The observation-failure pair is deliberately refused before
+artifacts because failed finalization left no execution finish; policy remains
+COMPLETED and the raw receipt still records its one written parent. All sixteen
+streams are refused by the pre-reactive reader at the header. Inputs/outputs are
+losslessly archived after SHA verification. No new implementation defect remains
+unassigned. This is diagnostic smoke/fixture evidence, not a benchmark, actual
+wall-clock timeout, native empty-return witness or broader branch guarantee.
+
+Select **F3-E3-T4-ST2 — coordinator stages/pass causes** next. First recheck actual
+source against the candidate/lifecycle contracts and record the bounded native
+point inventory/acceptance before editing. Deliver charged coordinator-only typed
+stages (32 cap) and actual known null-cause facts on the existing 512-unit/shared
+permit, with no new model input, inferred legal check, re-evaluation, deadline,
+RNG, worker root/provider or native policy change. Preserve sampling/unavailable/
+prefix/retirement and existing all-or-none aliases. Test the actual branches,
+exception/closure/nesting and meaningful recorder units. Candidate/check and
+worker receipts stay later T4 increments, then T5 final branch/coverage manifest.
+T6 lineage, F2 reactive input authority and F4 worker-termination audit remain
+separate; do not expand them while closing this item.

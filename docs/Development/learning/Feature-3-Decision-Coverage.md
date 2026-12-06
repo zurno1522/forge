@@ -222,8 +222,10 @@ and committed independently; no new producer is shipped to the old reader.
 
 ## F3-E3 — Reactive-priority decisions and deliberate passes
 
-Status: **In progress**. Contextual priority ingress is Complete (scoped); paired
-reactive recording/consumption is next. No reactive recorder/capability is active.
+Status: **In progress**. Contextual ingress and paired reactive V2 recording/
+consumption are Complete (scoped), including actual artifact validation. Primitive
+planning suppression is complete; actual coordinator/candidate/worker evidence
+and the final reactive manifest remain.
 
 **Contribution:** expose what the AI decided when given priority outside the
 existing empty-stack main-phase parent scope, including a deliberate pass.
@@ -497,7 +499,7 @@ reader/action/collector support; no reactive header or recording is active yet.
 F3-E3-T3 selected subtasks: **F3-E3-T3-ST1** strict V2 reader/root ledger/mixed
 artifact migration (Complete, scoped); **F3-E3-T3-ST2** narrow existing tracker input
 (Complete, scoped); **F3-E3-T3-ST3** bounded native parent/collector/paired activation
-(Complete, scoped); **F3-E3-T3-ST4** actual validation and scoped gap review (In progress).
+(Complete, scoped); **F3-E3-T3-ST4** actual validation and scoped gap review (Complete, scoped).
 The execution plan pins acceptance/current-version reconciliation. Native
 candidate/stage/worker and planning-child evidence remains T4, manifest T5.
 
@@ -548,3 +550,13 @@ transport, independent receipts/failure cutoffs and pre-start shuffle order pass
 **ST4 is selected next/In progress** for clean-source actual artifacts/strict
 exports/compatibility. Remaining T4 source/stage/worker evidence and T5 final
 manifest are still required; no general model permission or learning is enabled.
+
+
+F3-E3-T3-ST4 and T3 are **Complete (scoped)**; the
+[actual artifact review](Reactive-Paired-Artifact-Review.md) records 570 reactive
+parents and six linked/resolved successful actions in two normal games, seven
+accepted full/filtered pairs, an explicitly refused incomplete observer-failure
+pair and sixteen old-reader header refusals. Unknowns and remaining ownership are
+explicit. **F3-E3-T4-ST2 — selected/In progress:** recheck coordinator source points
+and implement bounded stage/pass-cause evidence; candidate/check/worker receipts
+remain separate subsequent T4 increments. No model or learning authority expands.

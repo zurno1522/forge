@@ -1,0 +1,513 @@
+{
+  "constructed": {
+    "runId": "0eb13da6-6e4c-4eca-852d-466f9ce89580",
+    "game": 1,
+    "decisionId": "1:43",
+    "executionStatus": "NORMAL",
+    "trainingReady": false,
+    "outcomeEligible": false,
+    "outcomeLabel": null,
+    "decision": {
+      "decisionSchemaVersion": 2,
+      "decisionType": "REACTIVE_PRIORITY_SELECTION",
+      "decisionId": "1:43",
+      "playerId": 1,
+      "origin": "ENGINE_PRIORITY",
+      "actionExecutionSchemaVersion": 1,
+      "targetChoiceProvenanceSchemaVersion": 1,
+      "status": "COMPLETED",
+      "elapsedNanos": 11104254,
+      "admission": {
+        "schemaVersion": 1,
+        "policy": "FIXED_SHARE_PREFIX_V1",
+        "denominator": 1,
+        "observationSeed": null,
+        "ordinal": 39,
+        "status": "ADMITTED"
+      },
+      "entry": {
+        "coverage": "COMPLETE",
+        "value": {
+          "stackPresence": "EMPTY",
+          "window": "OWN_PREMAIN_EMPTY",
+          "turn": 3,
+          "turnPlayerId": 1,
+          "phase": "UPKEEP"
+        },
+        "reason": null
+      },
+      "nativeReturn": "NONNULL_LIST",
+      "passCause": null,
+      "returnedActions": {
+        "coverage": "COMPLETE",
+        "value": [
+          {
+            "abilityId": 165,
+            "kind": "SPELL",
+            "sourceId": 50
+          }
+        ],
+        "reason": null
+      },
+      "selectedActions": [
+        {
+          "actionId": "1:43:0",
+          "abilityId": 165,
+          "sourceId": 50,
+          "kind": "SPELL"
+        }
+      ],
+      "actionLinkCoverage": "COMPLETE",
+      "candidateCoverage": "OBSERVED_REACTIVE_POLICY_WORK_V1",
+      "candidates": {
+        "coverage": "UNAVAILABLE",
+        "value": null,
+        "reason": "UNSUPPORTED"
+      },
+      "stages": {
+        "coverage": "UNAVAILABLE",
+        "value": null,
+        "reason": "UNSUPPORTED"
+      },
+      "workerProcedures": {
+        "coverage": "UNAVAILABLE",
+        "value": null,
+        "reason": "UNSUPPORTED"
+      }
+    },
+    "actionExecutions": [
+      {
+        "actionId": "1:43:0",
+        "status": "SUCCEEDED",
+        "events": [
+          {
+            "type": "AI_ACTION_EXECUTION",
+            "game": 1,
+            "eventIndex": 178,
+            "turn": 3,
+            "phase": "UPKEEP",
+            "execution": {
+              "executionSchemaVersion": 1,
+              "decisionId": "1:43",
+              "playerId": 1,
+              "actionId": "1:43:0",
+              "abilityId": 165,
+              "sourceId": 50,
+              "kind": "SPELL",
+              "status": "STARTED",
+              "reason": "EXECUTION_REQUESTED"
+            },
+            "postOutcome": false
+          },
+          {
+            "type": "AI_ACTION_EXECUTION",
+            "game": 1,
+            "eventIndex": 196,
+            "turn": 3,
+            "phase": "UPKEEP",
+            "execution": {
+              "executionSchemaVersion": 1,
+              "decisionId": "1:43",
+              "playerId": 1,
+              "actionId": "1:43:0",
+              "abilityId": 165,
+              "sourceId": 50,
+              "kind": "SPELL",
+              "status": "SUCCEEDED",
+              "reason": "STACKED",
+              "executedAbilityId": 165,
+              "stackId": 6
+            },
+            "postOutcome": false
+          }
+        ],
+        "engineEventCoverage": "LINKED_EVENTS_V1",
+        "engineEvents": [
+          {
+            "type": "STACK_ADDED",
+            "game": 1,
+            "eventIndex": 195,
+            "turn": 3,
+            "phase": "UPKEEP",
+            "decisionId": "1:43",
+            "actionId": "1:43:0",
+            "stackId": 6,
+            "abilityId": 165,
+            "finalizedTargets": {
+              "abilities": [
+                {
+                  "abilityId": 165,
+                  "usesTargeting": true,
+                  "targets": [
+                    {
+                      "type": "CARD",
+                      "id": 18,
+                      "gameTimestamp": 19
+                    }
+                  ]
+                }
+              ],
+              "schemaVersion": 1
+            },
+            "finalizedModes": {
+              "modes": [],
+              "schemaVersion": 1,
+              "modal": false
+            },
+            "finalizedX": {
+              "schemaVersion": 1,
+              "announcedValue": null
+            },
+            "finalizedPayments": {
+              "schemaVersion": 1,
+              "coverage": "ENGINE_PAYMENT_FACTS_V1",
+              "mana": [
+                {
+                  "color": "R",
+                  "playerId": 1,
+                  "source": {
+                    "gameTimestamp": 15,
+                    "id": 70
+                  },
+                  "snow": false
+                }
+              ],
+              "lastLifePayment": 0,
+              "phyrexianLifePaid": 0,
+              "optionalCosts": [],
+              "alternativeCost": null,
+              "keywordAmounts": [],
+              "withoutManaCost": false,
+              "cardPayments": [],
+              "unrecognizedCardPaymentGroups": 0
+            },
+            "targetChoiceProvenance": {
+              "coverage": "EXPLICIT_TARGET_ADDITIONS_V1",
+              "abilities": [
+                {
+                  "abilityId": 165,
+                  "targetChoices": [
+                    null
+                  ],
+                  "targetsTruncated": false
+                }
+              ],
+              "abilitiesTruncated": false,
+              "schemaVersion": 1
+            },
+            "postOutcome": false
+          },
+          {
+            "type": "STACK_RESOLVED",
+            "game": 1,
+            "eventIndex": 200,
+            "turn": 3,
+            "phase": "UPKEEP",
+            "decisionId": "1:43",
+            "actionId": "1:43:0",
+            "stackId": 6,
+            "abilityId": 165,
+            "fizzled": false,
+            "postOutcome": false
+          },
+          {
+            "type": "STACK_REMOVED",
+            "game": 1,
+            "eventIndex": 202,
+            "turn": 3,
+            "phase": "UPKEEP",
+            "decisionId": "1:43",
+            "actionId": "1:43:0",
+            "stackId": 6,
+            "abilityId": 165,
+            "postOutcome": false
+          }
+        ]
+      }
+    ]
+  },
+  "commander": {
+    "runId": "b0ea6ff2-9611-4e51-bb91-a61734277450",
+    "game": 1,
+    "decisionId": "0:309",
+    "executionStatus": "NORMAL",
+    "trainingReady": false,
+    "outcomeEligible": false,
+    "outcomeLabel": null,
+    "decision": {
+      "decisionSchemaVersion": 2,
+      "decisionType": "REACTIVE_PRIORITY_SELECTION",
+      "decisionId": "0:309",
+      "playerId": 0,
+      "origin": "ENGINE_PRIORITY",
+      "actionExecutionSchemaVersion": 1,
+      "targetChoiceProvenanceSchemaVersion": 1,
+      "status": "COMPLETED",
+      "elapsedNanos": 40065506,
+      "admission": {
+        "schemaVersion": 1,
+        "policy": "FIXED_SHARE_PREFIX_V1",
+        "denominator": 1,
+        "observationSeed": null,
+        "ordinal": 352,
+        "status": "ADMITTED"
+      },
+      "entry": {
+        "coverage": "COMPLETE",
+        "value": {
+          "window": "OWN_PREMAIN_EMPTY",
+          "stackPresence": "EMPTY",
+          "phase": "UPKEEP",
+          "turnPlayerId": 0,
+          "turn": 15
+        },
+        "reason": null
+      },
+      "nativeReturn": "NONNULL_LIST",
+      "passCause": null,
+      "returnedActions": {
+        "coverage": "COMPLETE",
+        "value": [
+          {
+            "abilityId": 627,
+            "sourceId": 15,
+            "kind": "ABILITY"
+          }
+        ],
+        "reason": null
+      },
+      "selectedActions": [
+        {
+          "actionId": "0:309:0",
+          "abilityId": 627,
+          "sourceId": 15,
+          "kind": "ABILITY"
+        }
+      ],
+      "actionLinkCoverage": "COMPLETE",
+      "candidateCoverage": "OBSERVED_REACTIVE_POLICY_WORK_V1",
+      "candidates": {
+        "coverage": "UNAVAILABLE",
+        "value": null,
+        "reason": "UNSUPPORTED"
+      },
+      "stages": {
+        "coverage": "UNAVAILABLE",
+        "value": null,
+        "reason": "UNSUPPORTED"
+      },
+      "workerProcedures": {
+        "coverage": "UNAVAILABLE",
+        "value": null,
+        "reason": "UNSUPPORTED"
+      }
+    },
+    "actionExecutions": [
+      {
+        "actionId": "0:309:0",
+        "status": "SUCCEEDED",
+        "events": [
+          {
+            "type": "AI_ACTION_EXECUTION",
+            "game": 1,
+            "eventIndex": 1587,
+            "turn": 15,
+            "phase": "UPKEEP",
+            "execution": {
+              "executionSchemaVersion": 1,
+              "decisionId": "0:309",
+              "playerId": 0,
+              "actionId": "0:309:0",
+              "abilityId": 627,
+              "sourceId": 15,
+              "kind": "ABILITY",
+              "status": "STARTED",
+              "reason": "EXECUTION_REQUESTED"
+            },
+            "postOutcome": false
+          },
+          {
+            "type": "AI_ACTION_EXECUTION",
+            "game": 1,
+            "eventIndex": 1644,
+            "turn": 15,
+            "phase": "UPKEEP",
+            "execution": {
+              "executionSchemaVersion": 1,
+              "decisionId": "0:309",
+              "playerId": 0,
+              "actionId": "0:309:0",
+              "abilityId": 627,
+              "sourceId": 15,
+              "kind": "ABILITY",
+              "status": "SUCCEEDED",
+              "reason": "STACKED",
+              "executedAbilityId": 1594,
+              "stackId": 78
+            },
+            "postOutcome": false
+          }
+        ],
+        "engineEventCoverage": "LINKED_EVENTS_V1",
+        "engineEvents": [
+          {
+            "type": "STACK_ADDED",
+            "game": 1,
+            "eventIndex": 1643,
+            "turn": 15,
+            "phase": "UPKEEP",
+            "decisionId": "0:309",
+            "actionId": "0:309:0",
+            "stackId": 78,
+            "abilityId": 1594,
+            "finalizedTargets": {
+              "abilities": [
+                {
+                  "abilityId": 1594,
+                  "usesTargeting": true,
+                  "targets": [
+                    {
+                      "type": "CARD",
+                      "id": 130,
+                      "gameTimestamp": 175
+                    }
+                  ]
+                }
+              ],
+              "schemaVersion": 1
+            },
+            "finalizedModes": {
+              "modal": false,
+              "schemaVersion": 1,
+              "modes": []
+            },
+            "finalizedX": {
+              "schemaVersion": 1,
+              "announcedValue": null
+            },
+            "finalizedPayments": {
+              "schemaVersion": 1,
+              "coverage": "ENGINE_PAYMENT_FACTS_V1",
+              "mana": [
+                {
+                  "color": "C",
+                  "playerId": 0,
+                  "source": {
+                    "gameTimestamp": 130,
+                    "id": 77
+                  },
+                  "snow": false
+                },
+                {
+                  "color": "C",
+                  "playerId": 0,
+                  "source": {
+                    "gameTimestamp": 130,
+                    "id": 77
+                  },
+                  "snow": false
+                },
+                {
+                  "color": "R",
+                  "playerId": 0,
+                  "source": {
+                    "gameTimestamp": 30,
+                    "id": 97
+                  },
+                  "snow": false
+                },
+                {
+                  "color": "R",
+                  "playerId": 0,
+                  "source": {
+                    "gameTimestamp": 49,
+                    "id": 23
+                  },
+                  "snow": false
+                },
+                {
+                  "color": "G",
+                  "playerId": 0,
+                  "source": {
+                    "gameTimestamp": 53,
+                    "id": 34
+                  },
+                  "snow": false
+                }
+              ],
+              "lastLifePayment": 0,
+              "phyrexianLifePaid": 0,
+              "optionalCosts": [],
+              "alternativeCost": null,
+              "keywordAmounts": [],
+              "withoutManaCost": false,
+              "cardPayments": [
+                {
+                  "type": "Exiled",
+                  "cards": [
+                    {
+                      "gameTimestamp": 35,
+                      "id": 15
+                    }
+                  ],
+                  "intrinsic": true
+                },
+                {
+                  "type": "ExiledCards",
+                  "cards": [
+                    {
+                      "gameTimestamp": 190,
+                      "id": 15
+                    }
+                  ],
+                  "intrinsic": true
+                }
+              ],
+              "unrecognizedCardPaymentGroups": 0
+            },
+            "targetChoiceProvenance": {
+              "abilities": [
+                {
+                  "abilityId": 1594,
+                  "targetChoices": [
+                    null
+                  ],
+                  "targetsTruncated": false
+                }
+              ],
+              "coverage": "EXPLICIT_TARGET_ADDITIONS_V1",
+              "schemaVersion": 1,
+              "abilitiesTruncated": false
+            },
+            "postOutcome": false
+          },
+          {
+            "type": "STACK_RESOLVED",
+            "game": 1,
+            "eventIndex": 1649,
+            "turn": 15,
+            "phase": "UPKEEP",
+            "decisionId": "0:309",
+            "actionId": "0:309:0",
+            "stackId": 78,
+            "abilityId": 1594,
+            "fizzled": false,
+            "postOutcome": false
+          },
+          {
+            "type": "STACK_REMOVED",
+            "game": 1,
+            "eventIndex": 1650,
+            "turn": 15,
+            "phase": "UPKEEP",
+            "decisionId": "0:309",
+            "actionId": "0:309:0",
+            "stackId": 78,
+            "abilityId": 1594,
+            "postOutcome": false
+          }
+        ]
+      }
+    ]
+  }
+}
