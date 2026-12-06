@@ -211,3 +211,14 @@ health, unused reservation without refund, repeated drain and legacy behavior.
 Controlled native timeout/stop tests must not claim cancel killed the worker.
 ST6 still owns exact helper-to-final-null relationships and raw assessments,
 then T5 the final manifest. The repair adds no wire field, policy or model view.
+
+ST5's inactive storage increment is delivered with
+[278 Java cases, including eighteen worker-storage cases](../assessments/F3-E3-T4/worker-storage-validation.json).
+The actual retained sink graph is root/provider/Throwable-free, close never waits
+for a native getter, and real FutureTask/latch tests preserve their controlled
+result despite optional RuntimeException/expiry and late cutoff. Precharged
+32/12/16/192/8 bounds, no refund/new ticket, typed independent flags, immutable
+pre-mutation long identity, wrong-owner/double-drain and failure-prefix behavior
+are exercised. Native evaluator/parent activation is still absent. Next wire
+procedure-only source scope and actual helper/get/cleanup paths with zero scalar
+slots, then actual paired artifacts; ST6 assessment/check/causal wiring follows.

@@ -1,0 +1,45 @@
+{
+  "task": "F3-E3-T4-ST5",
+  "increment": "Inactive detached worker reservation/sink/pool storage",
+  "baseRevision": "9a06b3517ba",
+  "javaCases": 278,
+  "javaLog": "/workspace/work/priority-worker-storage-reviewed-tests.log",
+  "focusedCases": 18,
+  "focusedLog": "/workspace/work/priority-worker-storage-unit/validation.log",
+  "activation": "None. Existing native helper/tasks/parent workerProcedures remain unchanged and unsupported.",
+  "bounds": {
+    "questionWork": 512,
+    "procedureBanks": 8,
+    "scalarSlotsAcrossBanks": 16,
+    "scalarSlotWork": 12,
+    "maximumScalarWork": 192,
+    "controlWorkPerBank": 32,
+    "poolAllocationWork": 3,
+    "finalSnapshotWork": 1,
+    "unusedSlotsRecycled": false
+  },
+  "evidence": [
+    "Procedure-only reservation charges 32 and allocates zero scalar slots; no optional identity getter occurs.",
+    "Shared atomic reservation chooses largest fitting prefix; 80 units admit four slots, no fifth identity read, refund, recycled unused slot or extra admission ticket.",
+    "Worker-local slots preserve pre-mutation native long IDs, distinct explicit checks and fixed opinion; rows are immutable after commit and cannot commit twice.",
+    "Real FutureTask/latch test proves cutoff returns while a getter is blocked; late getter failure/commit/health is discarded and the controlled task result object is preserved.",
+    "Open worker getter RuntimeException/injected Expired sets a primitive failure flag without changing the real FutureTask result; only coordinator drain reports fixed Game health. Original Throwable is not retained.",
+    "Actual retained sink graph is walked after failure/drain and contains no Game/Player/ability/capture/root/Throwable/callback/provider.",
+    "Native get/terminal/cancel/join/alive/stop facts are preserved as independent typed module inputs; cancellation does not manufacture worker death. These are module tests, not native get-timeout/stop witnesses.",
+    "Bank eight cap, ordinal order, wrong-pool/double drain, foreign thread, missing-get refusal, snapshot work and sticky capture exhaustion are tested."
+  ],
+  "reviewRepairs": [
+    "Snapshot containers use existing work even for a complete empty audited procedure history.",
+    "A control observation failure closes sinks and stops new banks, retaining CAPTURE_FAILED when a later get outcome is missing.",
+    "A failed test attempted to refill an exhausted capture; final tests use separate fresh captures, preserving the production no-reset invariant."
+  ],
+  "remaining": [
+    "Wire actual native procedure-only scope/helper paths with zero scalar slots, preserve native Future/task/cleanup/get/cancel/join/stop/RNG/return/throwable behavior and test actual native paths.",
+    "Then perform clean-source paired actual gate and scoped gap review before completing ST5.",
+    "ST6 owns direct counter and worker heuristic assessment/check/causal integration; T5 owns final source/resource manifest."
+  ],
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/AiPriorityWorkers.java": "b27c5898f49cdf987ceac36947aa02c7a374c5f9683f5583e7f55dd4c8058f06",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPriorityWorkersTest.java": "09c8f4a289758aa334f9e217f535ad8a811457352ec655de087be2ec0882d395"
+  }
+}

@@ -2281,3 +2281,25 @@ Select **F3-E3-T4-ST5** now under that repaired plan. Implement/review/commit it
 inactive bounded detached storage and lifecycle units first, then native
 procedure wiring and actual gate separately. ST6 remains the later raw
 assessment/check/causal integration; T5/T6/F2/F4 ownership is unchanged.
+
+
+## F3-E3-T4-ST5 inactive worker storage increment completion/review
+
+Inactive bounded pool/bank/sink storage is delivered with
+[278 passing Java cases](../assessments/F3-E3-T4/worker-storage-validation.json),
+including eighteen actual module cases and real FutureTask/latch collaborators.
+The primitive/detached sink retains no native graph, root, State, Throwable or
+provider; cutoff finishes during a blocked getter, and late optional failure
+cannot commit/report health. Open optional RuntimeException/expiry is a separate
+flag: the controlled task result and native terminal fact remain intact until
+coordinator health reporting. These storage cases do not claim native evaluator
+timeout/stop/cleanup branch witnesses.
+
+Review fixed final snapshot work charging and preserved the original capture-
+failure reason when get is missing. Tests preserve the existing sticky/no-reset
+capture invariant. Shared reservations retain 32 control plus twelve per scalar,
+16/192 total scalar and eight bank bounds, with zero scalar reservation in the
+procedure-only mode, no refund/recycling and no extra admission. No current
+storage defect remains unassigned. Existing native code/parent messages are
+unmodified; ST5 stays In progress for its next separate native procedure-only
+wiring/test increment and clean-source actual gate. ST6/T5 scope is unchanged.
