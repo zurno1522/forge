@@ -100,11 +100,12 @@ final class AiPriorityObservation {
         private boolean retired;
         private boolean nativeFinished;
         private boolean omissionAssigned;
+        private boolean planning;
 
         private Invocation(final AiPriorityObservationAccounting.Scope scope) { this.scope = scope; }
 
         private boolean bind(final AiPriorityCapture value) {
-            synchronized (this) { if (!retired) { capture = value; return true; } }
+            synchronized (this) { if (!retired) { capture = value; planning = true; return true; } }
             value.retire(); return false;
         }
 
@@ -114,6 +115,8 @@ final class AiPriorityObservation {
         }
 
         private synchronized boolean retired() { return retired; }
+
+        synchronized boolean suppressesPlanning() { return !retired && planning; }
 
         private synchronized void omit(final AiPriorityObservationAccounting.Omission reason) {
             if (!omissionAssigned) { omissionAssigned = true; scope.omission(reason); }

@@ -521,3 +521,20 @@ are delivered. [Native review](../assessments/F3-E3-T3/native-validation.json)
 records 169 unique Java cases and repaired ownership/timing gaps. Trace adapter
 setup/collector/run receipt/headers are selected next before paired activation;
 ST4 actual artifacts and T4 source/worker/planning-child evidence remain separate.
+
+
+**F3-E3-T4-ST1 — Complete (scoped), activation prerequisite:** primitive planning-child
+suppression on the supported reactive coordinator and actual evaluation worker,
+with finally restoration and entered/omittedUnsupported child accounting. Selected
+before ST3 paired activation because the initial family must not label planning
+callbacks as rules-state standalone choices. Depends on delivered inactive native
+lifetime; remaining T4 source/stage/worker receipts still follow T3. This supplies
+the reusable primitive marker needed by F3-E4-T4 and grants no child lineage/model
+input permission. Actual callback/native-worker/exception/nesting/unmarked behavior
+are acceptance; see the current execution plan for the bounded gate.
+
+The [ST1 suppression receipt](../assessments/F3-E3-T4/planning-suppression-validation.json)
+records 167 passing Java cases and a nine-failure/one-unmarked-control red check.
+Actual coordinator/evaluation-thread callbacks, exception identity and cleanup
+are covered. Resume paired ST3 activation; remaining T4 probes/worker receipts and
+T6 lineage retain their ownership.

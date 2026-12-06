@@ -182,7 +182,9 @@ public final class AiChoiceRecorder {
             final BiFunction<Capture, Supplier<T>, T> ownedCallback) {
         final Game game = chooser.getGame();
         Observation observation = null;
-        if (game.isRecordingAiDecisions() && ability != null) {
+        if (game.isRecordingAiDecisions() && AiPlanningSuppression.active()) {
+            if (accounting != null) { accounting.unsupported(); }
+        } else if (game.isRecordingAiDecisions() && ability != null) {
             AiController chooserBrain = null;
             AiController abilityBrain = null;
             try {

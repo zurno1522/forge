@@ -1943,3 +1943,58 @@ observer cutoff, closed-snapshot run aggregation, V2/reactive/root capability
 headers and real collector/run tests. Activate the new producer only with those
 sides ready. ST4 owns actual full/filtered artifacts/reader compatibility; T4
 owns candidate/stage/worker probes and planning-child suppression, then T5 exit.
+
+
+## F3-E3-T4-ST1 prerequisite selected before paired activation
+
+Paired ST3 collector/run code and five new actual-module cases pass within 111
+selected Java cases; all 530 Python cases pass. Review identified an activation
+dependency: without primitive suppression, reactive original/evaluation-worker
+planning callbacks may fall through the legacy standalone recorder as RULES_STATE.
+The lifecycle/candidate contracts explicitly prohibit that initial-family claim.
+
+Select **F3-E3-T4-ST1 — primitive planning-child suppression** now, before shipping
+ST3 paired activation. It depends on the completed inactive native lifetime, not
+the remaining activated collector. T4's later source/candidate/stage/worker-receipt
+probes still depend on completed T3 and remain separate work. This repairs the
+implementation ordering; no broader planning-child authority is selected.
+
+Deliver a coordinator/finally and actual evaluation-worker/finally primitive
+marker, with no Game/request/ID/recorder/provider on the marker or new worker
+capture. AiChoiceRecorder must count entered/omittedUnsupported and call the
+original callback once, with no optional ability/options/input/selection getters
+or new child parent. Restore nesting, native RuntimeException/Error identity,
+ordinary execution/resolution and legacy main-phase recording. Preserve native
+arm/get/cancel/join/stop/deadline/RNG behavior exactly. Tests must exercise real
+choice callbacks, actual native main/evaluation-worker paths, exceptions/nesting/
+cleanup and unchanged unmarked capture, not just the flag accessor. Commit and
+review this prerequisite separately, then resume ST3 collector/run activation.
+
+The current ST3 collector review also repaired failed-finalization root receipt
+loss: closed source/receipt snapshots are merged even when a subscriber/finish
+failure is raised, keeping actual-written-parent counts honest while retaining
+the primary failure and incomplete scope. Standalone accounting semantics stay
+unchanged; actual artifact validation remains ST4.
+
+
+## F3-E3-T4-ST1 completion and review
+
+The primitive suppression prerequisite is **Complete (scoped)**. Supported reactive
+native planning and its actual evaluation worker carry only a boolean restriction;
+finally restores nesting/removes it before publication or later execution. The
+standalone recorder counts unsupported planning callbacks and their actual outcome
+once without ability/options/input/selection projection or a guessed parent.
+
+[Receipt](../assessments/F3-E3-T4/planning-suppression-validation.json): **167 Java
+cases pass**, including ten actual-module units for native coordinator/evaluator,
+exceptions/nesting, pooled-thread cleanup and ordinary capture. Against actual
+HEAD coordinator/recorder source, **nine of ten fail**; the unmarked worker control
+passes. Review of the whitespace-independent evaluator diff confirms original
+arm/get/cancel/join/stop/deadline/RNG operations and native loop order unchanged.
+No current suppression gap remains unassigned. Runtime T4 candidate/stage/worker
+receipts and T6 broader planning-child lineage remain separate; no model input
+authority or learner is added.
+
+Resume **F3-E3-T3-ST3 collector/run activation**, then ST4 actual native artifacts.
+Collector/run worktree checks are supporting evidence in the combined test run,
+not part of this prerequisite commit or a claim of activation.

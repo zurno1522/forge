@@ -1,0 +1,39 @@
+{
+  "task": "F3-E3-T4-ST1",
+  "sourceBase": "72bdbf33263d85e81543e85d2cb3f9bac13c87ba",
+  "pairedActivationCommitted": false,
+  "validation": {
+    "javaCases": 167,
+    "markerCases": 10,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "redCases": 10,
+    "redFailures": 9,
+    "redUnmarkedWorkerControlPasses": 1
+  },
+  "files": {
+    "forge-ai/src/main/java/forge/ai/AiPlanningSuppression.java": "10539b9ad3e88fcdca9beccb392b0a848b915ec19ffa96604a6ef60357ad3d01",
+    "forge-ai/src/main/java/forge/ai/AiChoiceRecorder.java": "5a5b77ddf5bf6a1c471cfb1500ea8d50260709d7885c7fcd8de4537690aa001a",
+    "forge-ai/src/main/java/forge/ai/AiController.java": "53bae2bbaf3dbe6898ec16ae7dff685fc6675219066ce2216176fde8377ef1a2",
+    "forge-ai/src/main/java/forge/ai/AiPriorityObservation.java": "b15925b9af3ca4a48c873d92bb58cfc9f8bcceb0d98514da6d76b986bdab9b70",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPlanningSuppressionTest.java": "1afe51caf9640e0cabd9554364b4ccfef90ebe969b9004263bfbe3533bf73753"
+  },
+  "logs": {
+    "/workspace/work/planning-suppression-tests.log": "239bf1815cedb2b564d1047e85b7d6deeb2c456e227bc7145f267a118ab7dd39",
+    "/workspace/work/planning-suppression-unit/red.log": "284ed2200ccc8072f775cfd39951d72851ff78642bf6c98e386f74f19e6f5594",
+    "/workspace/work/planning-suppression-unit/red.py": "bc13c030dc5666e43d247811352280a47afb04a6818509f1e2953676b730d920"
+  },
+  "acceptance": [
+    "Boolean-only thread classification; no request, Game, parent ID, recorder/provider or worker Task/Future reference in marker. Actual evaluator captures one boolean and restores its previous restriction in finally.",
+    "Supported reactive native implementation is scoped independently of final publication; parent delivery and later ordinary callbacks see restored context. Nested unmarked work cannot lift an enclosing restriction.",
+    "AiChoiceRecorder accounts entered/omittedUnsupported and original callback outcome once, without optional ability/options/input/selection getters or planning child parent.",
+    "Actual native main callback and actual Game AI Eval thread, normal/runtime/error identity, nesting, pooled-thread exception cleanup and unmarked ordinary recording exercised.",
+    "Native evaluator body, ordering, original arm/get/cancel/join/stop/deadline/RNG operations unchanged, confirmed by whitespace-independent diff; legacy recorder/accounting/target/entity/mode/payment suites pass."
+  ],
+  "review": [
+    "Nine behavior cases fail against actual HEAD AiController/AiChoiceRecorder source with only the primitive marker API supplied; the unmarked native-worker control passes. All ten pass with implementation.",
+    "The 167-case combined worktree run includes pending collector/run tests as supporting checks, not a claim that paired activation is committed.",
+    "No current marker gap remains unassigned. Candidate/stage/worker scalar receipts, rare source paths and broader planning-child lineage remain T4/T6; this prerequisite grants no model permission."
+  ]
+}
