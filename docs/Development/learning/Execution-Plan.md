@@ -14,8 +14,9 @@ current/prior-scope defects before progressing, and new gaps owned/reprioritized
 **F3-E2-T2–T6** and the initial combat diagnostic epic are Complete (scoped),
 including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
-activation. Current selection is **F3-E3-T4-ST4**, coordinator candidate storage/source points after completed candidate/worker implementation design, coordinator stage/pass-cause evidence and
-completed paired reactive recording/reader/action/collector actual validation,
+activation. Current selection is **F3-E3-T4-ST4**, coordinator candidate storage
+and source points, after completed candidate/worker implementation design,
+coordinator stage/pass-cause evidence and paired reactive recording/reader/action/collector actual validation,
 followed by remaining T4/T5 evidence/manifest and
 the concrete mulligan tasks in dependency order. Select/decompose each before editing;
 this instruction removes the need to pause merely for routine item review.
@@ -2190,3 +2191,9 @@ Each gets independently reviewed commits, with current/prior defects repaired
 before advancing. Select **F3-E3-T4-ST4** now under that plan. Its initial candidate
 projection remains explicitly partial/unsupported across unwired worker points;
 no false full-scope claim or new model/native policy authority is allowed.
+
+
+ST3 documentation review repaired missing feature-file entries for its new ST4,
+ST5 and ST6 subtask IDs. The feature hierarchy now owns each full ID before
+runtime implementation; link/anchor/parent-ID validation passes. This is a plan
+consistency repair under ST3, without changing its runtime or authority boundaries.

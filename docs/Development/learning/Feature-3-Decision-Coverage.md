@@ -584,3 +584,13 @@ procedures, and ST6 worker assessments/causal integration/actual gate. ST4 is
 selected next; full candidate coverage stays unavailable/partial until the
 complete source scope and worker integration are reviewed. T5 final manifest
 and T6 lineage retain separate ownership.
+
+| Remaining T4 subtask | Contribution / current status |
+| --- | --- |
+| **F3-E3-T4-ST4** | Coordinator candidate storage/source points; selected/In progress, with unwired worker scope explicitly partial. |
+| **F3-E3-T4-ST5** | Reserved detached worker bank, close/drain lifetime and actual native procedure receipts; Planned after ST4. |
+| **F3-E3-T4-ST6** | Actual worker assessments/checks and exact final-null relationships plus clean-source gate; Planned after ST5. |
+
+Acceptance, boundaries and required meaningful tests for each are defined in the
+[implementation plan](Reactive-Candidate-Worker-Implementation-Plan.md). These
+subtasks belong to T4; they do not rename T5's manifest or T6's lineage task.
