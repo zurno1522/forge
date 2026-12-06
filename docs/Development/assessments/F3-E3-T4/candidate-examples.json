@@ -1,0 +1,223 @@
+{
+  "mc-constructed": {
+    "decisionSchemaVersion": 2,
+    "decisionType": "REACTIVE_PRIORITY_SELECTION",
+    "decisionId": "0:67",
+    "playerId": 0,
+    "origin": "ENGINE_PRIORITY",
+    "actionExecutionSchemaVersion": 1,
+    "targetChoiceProvenanceSchemaVersion": 1,
+    "status": "COMPLETED",
+    "elapsedNanos": 417303946,
+    "admission": {
+      "schemaVersion": 1,
+      "policy": "FIXED_SHARE_PREFIX_V1",
+      "denominator": 1,
+      "observationSeed": null,
+      "ordinal": 42,
+      "status": "ADMITTED"
+    },
+    "entry": {
+      "coverage": "COMPLETE",
+      "value": {
+        "window": "OWN_COMBAT_EMPTY",
+        "stackPresence": "EMPTY",
+        "phase": "COMBAT_DECLARE_BLOCKERS",
+        "turnPlayerId": 0,
+        "turn": 4
+      },
+      "reason": null
+    },
+    "nativeReturn": "NONNULL_LIST",
+    "passCause": null,
+    "returnedActions": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "kind": "SPELL",
+          "abilityId": 154,
+          "sourceId": 14
+        }
+      ],
+      "reason": null
+    },
+    "selectedActions": [
+      {
+        "actionId": "0:67:0",
+        "abilityId": 154,
+        "sourceId": 14,
+        "kind": "SPELL"
+      }
+    ],
+    "actionLinkCoverage": "COMPLETE",
+    "candidateCoverage": "OBSERVED_REACTIVE_POLICY_WORK_V1",
+    "candidates": {
+      "coverage": "PREFIX",
+      "value": [
+        {
+          "ordinal": 1,
+          "abilityId": 154,
+          "sourceId": 14,
+          "point": "SEARCH_OFFERED",
+          "opinion": null,
+          "checks": {
+            "canTarget": "UNKNOWN",
+            "canPay": "UNKNOWN",
+            "canPlay": "UNKNOWN"
+          }
+        }
+      ],
+      "reason": "UNSUPPORTED"
+    },
+    "stages": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "body": {
+            "value": false
+          },
+          "point": "MUST_RESPOND"
+        },
+        {
+          "body": {
+            "mode": "BLOCKED"
+          },
+          "point": "SEARCH_MODE"
+        },
+        {
+          "body": {
+            "branch": "REACTIVE_SEARCH"
+          },
+          "point": "POLICY_BRANCH"
+        },
+        {
+          "body": {
+            "hold": false,
+            "reason": "target-override",
+            "decidedByRollouts": true
+          },
+          "point": "SEARCH_RESULT"
+        },
+        {
+          "body": {
+            "outcome": "ACCEPTED"
+          },
+          "point": "TARGET_APPLICATION"
+        }
+      ],
+      "reason": null
+    },
+    "workerProcedures": {
+      "coverage": "UNAVAILABLE",
+      "value": null,
+      "reason": "UNSUPPORTED"
+    }
+  },
+  "commander": {
+    "decisionSchemaVersion": 2,
+    "decisionType": "REACTIVE_PRIORITY_SELECTION",
+    "decisionId": "1:23",
+    "playerId": 1,
+    "origin": "ENGINE_PRIORITY",
+    "actionExecutionSchemaVersion": 1,
+    "targetChoiceProvenanceSchemaVersion": 1,
+    "status": "COMPLETED",
+    "elapsedNanos": 3972258,
+    "admission": {
+      "schemaVersion": 1,
+      "policy": "FIXED_SHARE_PREFIX_V1",
+      "denominator": 1,
+      "observationSeed": null,
+      "ordinal": 13,
+      "status": "ADMITTED"
+    },
+    "entry": {
+      "coverage": "COMPLETE",
+      "value": {
+        "stackPresence": "EMPTY",
+        "window": "OWN_COMBAT_EMPTY",
+        "turn": 2,
+        "turnPlayerId": 1,
+        "phase": "COMBAT_BEGIN"
+      },
+      "reason": null
+    },
+    "nativeReturn": "NULL_LIST",
+    "passCause": "UNKNOWN",
+    "returnedActions": null,
+    "selectedActions": [],
+    "actionLinkCoverage": "COMPLETE",
+    "candidateCoverage": "OBSERVED_REACTIVE_POLICY_WORK_V1",
+    "candidates": {
+      "coverage": "PREFIX",
+      "value": [
+        {
+          "ordinal": 1,
+          "abilityId": 676,
+          "sourceId": 151,
+          "point": "PRE_FILTER",
+          "opinion": null,
+          "checks": {
+            "canPay": "UNKNOWN",
+            "canTarget": "UNKNOWN",
+            "canPlay": "UNKNOWN"
+          }
+        },
+        {
+          "ordinal": 2,
+          "abilityId": 677,
+          "sourceId": 151,
+          "point": "PRE_FILTER",
+          "opinion": null,
+          "checks": {
+            "canPay": "UNKNOWN",
+            "canTarget": "UNKNOWN",
+            "canPlay": "UNKNOWN"
+          }
+        },
+        {
+          "ordinal": 3,
+          "abilityId": 678,
+          "sourceId": 151,
+          "point": "PRE_FILTER",
+          "opinion": null,
+          "checks": {
+            "canPay": "UNKNOWN",
+            "canTarget": "UNKNOWN",
+            "canPlay": "UNKNOWN"
+          }
+        }
+      ],
+      "reason": "UNSUPPORTED"
+    },
+    "stages": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "point": "MUST_RESPOND",
+          "body": {
+            "value": false
+          }
+        },
+        {
+          "point": "POLICY_BRANCH",
+          "body": {
+            "branch": "HEURISTIC"
+          }
+        },
+        {
+          "point": "FALLBACK",
+          "body": {
+            "reason": "HEURISTIC_ONLY"
+          }
+        }
+      ],
+      "reason": null
+    },
+    "workerProcedures": {
+      "coverage": "UNAVAILABLE",
+      "value": null,
+      "reason": "UNSUPPORTED"
+    }
+  }
+}

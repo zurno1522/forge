@@ -594,3 +594,13 @@ and T6 lineage retain separate ownership.
 Acceptance, boundaries and required meaningful tests for each are defined in the
 [implementation plan](Reactive-Candidate-Worker-Implementation-Plan.md). These
 subtasks belong to T4; they do not rename T5's manifest or T6's lineage task.
+
+
+**F3-E3-T4-ST4 is Complete (scoped)** after its
+[actual coordinator candidate gate](Reactive-Candidate-Artifact-Review.md).
+392 natural rows in three normal games remain explicitly partial across missing
+heuristic/worker scope; native return/event ordering and strict paired exports
+pass. A prior ST3 design omission is selected for repair before ST5: include
+direct coordinator counterspell HEURISTIC assessments, assign their final
+pre-bound/check wiring to ST6 and keep partial-coverage disclosures accurate.
+ST5 and ST6 runtime remain Planned until this design repair completes.

@@ -14,8 +14,9 @@ current/prior-scope defects before progressing, and new gaps owned/reprioritized
 **F3-E2-T2–T6** and the initial combat diagnostic epic are Complete (scoped),
 including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
-activation. Current selection is **F3-E3-T4-ST4**, coordinator candidate storage
-and source points, after completed candidate/worker implementation design,
+activation. Current selection is **F3-E3-T4-ST3**, a bounded follow-up repair
+of the direct coordinator counter-assessment design before ST5, after completed
+ST4 coordinator candidate storage/source points and their actual gate,
 coordinator stage/pass-cause evidence and paired reactive recording/reader/action/collector actual validation,
 followed by remaining T4/T5 evidence/manifest and
 the concrete mulligan tasks in dependency order. Select/decompose each before editing;
@@ -2238,3 +2239,23 @@ remains unassigned. Candidate coverage stays partial/UNSUPPORTED across unwired
 HEURISTIC workers. ST4 remains In progress for its final clean-source actual
 paired smoke/export/ordering gate. ST5/ST6 and final T5 manifest retain their
 existing responsibilities; do not claim a complete observed candidate scope yet.
+
+
+## F3-E3-T4-ST4 actual gate completion and prior-design repair priority
+
+ST4 is **Complete (scoped)**. The [actual candidate review](Reactive-Candidate-Artifact-Review.md)
+records 392 natural candidate rows (390 Commander policy exclusions, two MC
+offered rows), 842 reactive parents/eight successful linked actions, eight
+accepted full/filtered pairs, one intentionally refused incomplete pair and
+eighteen old-reader refusals. Repeated heuristic return metadata and native
+event-type ordering match the prior coordinator producer. Candidate projections
+stay explicitly partial/unavailable across remaining heuristic/worker scope.
+No current coordinator runtime bug remains unassigned.
+
+Before ST5, repair **F3-E3-T4-ST3**: its HEURISTIC inventory omitted direct
+coordinator chooseCounterSpell alternate-cost/opinion work. Recheck callers,
+bind the omitted source to ST6 and define its pre-bound identity/check scope.
+Reconcile partial-coverage disclosures and the procedure-only ST5 activation
+phase; no raw scalar slots should be reserved for still-unwired assessments.
+This is a prior design repair inside selected T4, with no new schema/model or
+native policy. Complete/review/commit the repair before selecting ST5 runtime.
