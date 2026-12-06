@@ -1,0 +1,18 @@
+{
+  "task": "F3-E3-T4-ST2",
+  "kind": "Design/source recheck only",
+  "sourceBase": "bd901fd7d70364eb85a4354a1643d98dcded35f5",
+  "files": {
+    "forge-ai/src/main/java/forge/ai/AiController.java": "53bae2bbaf3dbe6898ec16ae7dff685fc6675219066ce2216176fde8377ef1a2",
+    "forge-ai/src/main/java/forge/ai/AiPriorityObservation.java": "b15925b9af3ca4a48c873d92bb58cfc9f8bcceb0d98514da6d76b986bdab9b70",
+    "forge-ai/src/main/java/forge/ai/AiPriorityCapture.java": "eb5e2aa093b7386dbd2d1e476a113a8769d78b67c949c0c6e59b996ac67e565b",
+    "forge-ai/src/main/java/forge/ai/AiPriorityDecisionRecorder.java": "624c118353abacd7102229b52df2f6b57585b9a5003e74c4c8c4aa7aa5bc8a56",
+    "forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java": "41051cd2139a1fbbb92b1997e9a34c0f3f2e28cede08ec3ed91979d7d6d0b1b0"
+  },
+  "review": [
+    "Audited direct return/branch/mode/config/hold/recheck/target/guard points against existing stage and null-cause contracts.",
+    "Optional Invocation must be explicit on coordinator helpers and absent from worker/rollout captures; preserve existing signatures as null-context wrappers where needed.",
+    "No exhausted/null heuristic inference until actual inner worker relationship is observed; partial wiring cannot claim complete stages.",
+    "Bounded storage, native wiring and actual artifact validation remain implementation increments under this selected subtask."
+  ]
+}

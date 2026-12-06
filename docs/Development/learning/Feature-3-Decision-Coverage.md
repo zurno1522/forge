@@ -560,3 +560,8 @@ pair and sixteen old-reader header refusals. Unknowns and remaining ownership ar
 explicit. **F3-E3-T4-ST2 — selected/In progress:** recheck coordinator source points
 and implement bounded stage/pass-cause evidence; candidate/check/worker receipts
 remain separate subsequent T4 increments. No model or learning authority expands.
+
+The selected [T4-ST2 coordinator plan](Reactive-Coordinator-Stage-Plan.md) fixes
+source points, explicit ownership, bounded typed storage and null-cause discipline
+before code. Implementation proceeds in separate storage, native-wiring and
+actual-validation increments; no worker/root propagation or model permission.

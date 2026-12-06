@@ -2087,3 +2087,21 @@ exception/closure/nesting and meaningful recorder units. Candidate/check and
 worker receipts stay later T4 increments, then T5 final branch/coverage manifest.
 T6 lineage, F2 reactive input authority and F4 worker-termination audit remain
 separate; do not expand them while closing this item.
+
+
+## F3-E3-T4-ST2 source recheck / bounded implementation plan
+
+The [coordinator stage plan](Reactive-Coordinator-Stage-Plan.md) and
+[source inventory](../assessments/F3-E3-T4/coordinator-source-inventory.json) recheck
+actual native wait/shortcut/config/search/target/recheck/veto points. Explicit
+coordinator Invocation arguments avoid nested attribution and worker root/provider
+capture. The planned 512/32 bounds, partial-wiring missingness, current-result
+reason limit and final null-cause precedence are fixed before implementation.
+No source/worker legality check is repeated or inferred.
+
+Execute the plan's three separately reviewed increments: typed bounded storage
+and units; native coordinator wiring; actual branch/artifact validation and gap
+review. Candidate/check/worker receipts remain subsequent T4 work, with broader
+input/lineage/worker-policy owners unchanged. Design review found no need to widen
+the V2 schema, model authority, engine API or native policy. Implementation begins
+with the bounded storage increment.
