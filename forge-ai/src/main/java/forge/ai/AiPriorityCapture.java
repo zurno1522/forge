@@ -28,6 +28,7 @@ final class AiPriorityCapture {
     private final Map<String, Object> admission;
     private int remaining = MAX_WORK;
     private String stopReason;
+    private String reservationFailure;
     private volatile boolean retired;
     private volatile boolean captureClosed;
 
@@ -75,6 +76,11 @@ final class AiPriorityCapture {
 
     Map<String, Object> admission() { return admission; }
     int remainingWork() { return remaining; }
+    boolean coordinatorThread() { return Thread.currentThread().getId() == nativeThread; }
+    String unavailableReason() {
+        return !coordinatorThread() || !open() || captureClosed || Thread.currentThread().isInterrupted()
+                ? reason() : reservationFailure == null ? reason() : reservationFailure;
+    }
 
     /** Source-point probes are a later increment; missing diagnostics cannot imply an empty observed pool. */
     Map<String, Object> unsupportedDiagnostics() {
@@ -102,13 +108,28 @@ final class AiPriorityCapture {
     }
 
     private boolean work() {
+        return reserveWork(1);
+    }
+
+    /** Coordinator-only reservation for fixed, bounded typed scalar/container work. */
+    boolean reserveWork(final int units) {
+        if (units <= 0) { throw new IllegalArgumentException("Work reservation must be positive"); }
+        if (!coordinatorThread()) { return false; }
         if (!open() || captureClosed || Thread.currentThread().isInterrupted()
-                || Thread.currentThread().getId() != nativeThread || stopReason != null) { return false; }
-        if (remaining == 0) { stopReason = "QUESTION_LIMIT"; return false; }
+                || stopReason != null) { reservationFailure = reason(); return false; }
+        if (remaining < units) {
+            reservationFailure = "QUESTION_LIMIT";
+            if (units == 1) { stopReason = reservationFailure; }
+            return false;
+        }
         final AiInputContext.State current = state;
-        if (current == null || retired) { return false; }
-        if (!current.acquireWork()) { stopReason = "BUDGET_EXHAUSTED"; return false; }
-        remaining--; return true;
+        if (current == null || retired) { reservationFailure = "CLOSED"; return false; }
+        if (!current.acquireWork(units)) {
+            reservationFailure = "BUDGET_EXHAUSTED";
+            if (units == 1) { stopReason = reservationFailure; }
+            return false;
+        }
+        remaining -= units; reservationFailure = null; return true;
     }
 
     private <T> T read(final Supplier<T> getter) {

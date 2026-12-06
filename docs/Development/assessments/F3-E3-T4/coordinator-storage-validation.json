@@ -1,0 +1,35 @@
+{
+  "task": "F3-E3-T4-ST2",
+  "increment": "Typed bounded coordinator storage; native source wiring absent",
+  "sourceBase": "3ca594a63234420b9ab3b81404d280a4292a274a",
+  "nativeStageActivation": false,
+  "validation": {
+    "broadJavaCases": 128,
+    "broadStorageCases": 11,
+    "finalStorageCases": 15,
+    "uniqueCases": 132,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "files": {
+    "forge-ai/src/main/java/forge/ai/AiPriorityStages.java": "cf3e465ed6f0a7b699f051148cb73ce7f61b337905729fb908d35efc51062f58",
+    "forge-ai/src/main/java/forge/ai/AiPriorityCapture.java": "3d1f9173a673080cf82cbc32ec8ab1743c65b1115d5a82bf2c5e2dfcf8de1609",
+    "forge-ai/src/main/java/forge/ai/AiPriorityDecisionRecorder.java": "815e2270b54b75101548b8b0e320bbc65f833fccb05bfce2fc7fd015eeb64712",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPriorityStagesTest.java": "c5f5678d8e620fdffbd12f720bc0c20343bae69f6027684f4da43ddfd321813d"
+  },
+  "logs": {
+    "/workspace/work/priority-stage-storage-tests.log": "3f4551c4a7d77ecf13d1e856652611b55ed100488c835e2bd5edfc38b2aaf478",
+    "/workspace/work/priority-stage-storage-unit/validation.log": "d887d654698ea5228b231b7fd396b35d13ec0c8eb826cb4e9bf5d6aca72ef84b",
+    "/workspace/work/priority-stage-storage-unit/run.py": "d1eb1236e880c4f7c9589cfe19f91f38d4d10e844522813556938823b4a9a089"
+  },
+  "review": [
+    "Typed exact point/body builders, 32-row cap, shared/local charged scalar/container/string work, no native list/callback/provider retention. Partial/unwired scope cannot claim complete stages.",
+    "Native result reason preserved exactly or bounded/refused, including supplementary/unpaired Unicode; no truncation, stale result lookup, exception/card stringify or model permission.",
+    "Failed larger reservations retain smaller remaining capture capacity without refunds; row cap does not poison returned-action capture. Wrong threads cannot append/seal or spend coordinator work.",
+    "Final native cause is a separate fixed scalar that can survive sampling; native timeout overrides it and error/nonnull results carry no pass cause.",
+    "Review repaired sealing of even an empty unsupported snapshot; final units confirm immutable projection and no late append.",
+    "Final fifteen units compile actual final stage source/test. Broad 128 plus four added sampled/status cases equals 132 unique, not 143.",
+    "No current storage defect remains unassigned; no native hooks or complete-stage claims activated. Explicit coordinator wiring and actual artifact validation remain within ST2."
+  ]
+}

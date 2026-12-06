@@ -86,3 +86,10 @@ legal masks, exhaustive candidate sets, executed plans or training-ready example
 Broader reactive inputs remain F2-E1-T5; worker mutation/termination remains
 F4-E1-T5; planning-child lineage remains F3-E3-T6. No policy correction, training
 run, benchmark campaign or optimization is selected by this item.
+
+
+The first increment is delivered with
+[132 unique Java cases](../assessments/F3-E3-T4/coordinator-storage-validation.json).
+Larger atomic reservations that cannot fit do not poison later smaller optional
+reads; already charged work is not refunded. Unsupported empty snapshots seal
+just like populated snapshots. Native point wiring remains the next increment.

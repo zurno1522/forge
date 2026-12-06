@@ -2105,3 +2105,23 @@ review. Candidate/check/worker receipts remain subsequent T4 work, with broader
 input/lineage/worker-policy owners unchanged. Design review found no need to widen
 the V2 schema, model authority, engine API or native policy. Implementation begins
 with the bounded storage increment.
+
+
+## F3-E3-T4-ST2 bounded storage increment completion/review
+
+Typed coordinator stage storage and fixed native-cause metadata are delivered;
+native source wiring is still absent. The
+[receipt](../assessments/F3-E3-T4/coordinator-storage-validation.json) records
+128 broad Java cases plus fifteen final storage cases (four additional sampled/
+status cases), **132 unique cases**. Actual capture/parent units exercise exact
+point/body order, immutable sealing, partial wiring, exact row cap, Unicode reason
+limits, shared/question work, thread/retirement fences, known sampled causes and
+native status overrides. No model input or schema field changes.
+
+Review ensured empty unsupported snapshots also seal, and a refused larger
+reservation leaves smaller remaining capacity usable by returned-action capture.
+No budget is refunded/reset; row limits remain local and source/worker/root
+references are not added to native workers. No current storage defect remains
+unassigned. The next independent ST2 increment is explicit native coordinator
+wiring, followed by actual artifacts/gap review. Unwired/default projections stay
+unsupported; do not interpret the storage delivery as complete source coverage.
