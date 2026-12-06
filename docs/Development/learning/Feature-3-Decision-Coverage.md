@@ -604,3 +604,12 @@ pass. A prior ST3 design omission is selected for repair before ST5: include
 direct coordinator counterspell HEURISTIC assessments, assign their final
 pre-bound/check wiring to ST6 and keep partial-coverage disclosures accurate.
 ST5 and ST6 runtime remain Planned until this design repair completes.
+
+
+ST3's [direct-counter/worker-phase design repair](Reactive-Candidate-Worker-Implementation-Plan.md#st3-prior-design-repair-direct-counter-source-and-staged-worker-activation)
+is **Complete (scoped)**. ST6 owns direct coordinator plus worker HEURISTIC
+assessments/checks/causality. **F3-E3-T4-ST5 is now selected/In progress**, first
+inactive detached bank/pool storage, then procedure-only native activation with
+zero unwired scalar slots, then its clean-source paired gate. Fixed control/slot
+work, whole-lambda outcome and failure/late-close acceptance are specified before
+code; no model/native policy or worker-termination scope is widened.

@@ -14,9 +14,9 @@ current/prior-scope defects before progressing, and new gaps owned/reprioritized
 **F3-E2-T2–T6** and the initial combat diagnostic epic are Complete (scoped),
 including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
-activation. Current selection is **F3-E3-T4-ST3**, a bounded follow-up repair
-of the direct coordinator counter-assessment design before ST5, after completed
-ST4 coordinator candidate storage/source points and their actual gate,
+activation. Current selection is **F3-E3-T4-ST5**, detached worker storage/lifetime
+and native procedure evidence after completed ST3 direct-counter/phase design
+repair, ST4 coordinator candidate storage/source points and their actual gate,
 coordinator stage/pass-cause evidence and paired reactive recording/reader/action/collector actual validation,
 followed by remaining T4/T5 evidence/manifest and
 the concrete mulligan tasks in dependency order. Select/decompose each before editing;
@@ -2259,3 +2259,25 @@ Reconcile partial-coverage disclosures and the procedure-only ST5 activation
 phase; no raw scalar slots should be reserved for still-unwired assessments.
 This is a prior design repair inside selected T4, with no new schema/model or
 native policy. Complete/review/commit the repair before selecting ST5 runtime.
+
+
+## F3-E3-T4-ST3 prior-design repair completion / ST5 selection
+
+The [source/phase repair](Reactive-Candidate-Worker-Implementation-Plan.md#st3-prior-design-repair-direct-counter-source-and-staged-worker-activation)
+is Complete (scoped), design only. Direct chooseCounterSpell HEURISTIC work is
+explicitly assigned to ST6 with pre-bound coordinator identity and shared explicit
+root-free check state. Existing prediction/unowned calls stay unobserved. The
+actual evaluation-helper caller inventory is pinned before ST5 wiring.
+
+The repair fixes procedure-only ST5 staging: inactive bank/pool first, native
+procedure activation with zero unwired scalar slots second, then clean-source
+paired gate/review. It fixes 32 per-bank control units and future twelve-unit
+scalar reservations inside the existing 512/share, with no unused-slot refund or
+new quota. Whole-lambda outcome includes original cleanup; no receipt guesses
+get ERROR before get, and worker observation failure stays separate. Link/ID/
+source/ownership review passes. No current design defect remains unassigned.
+
+Select **F3-E3-T4-ST5** now under that repaired plan. Implement/review/commit its
+inactive bounded detached storage and lifecycle units first, then native
+procedure wiring and actual gate separately. ST6 remains the later raw
+assessment/check/causal integration; T5/T6/F2/F4 ownership is unchanged.

@@ -1,0 +1,26 @@
+{
+  "task": "F3-E3-T4-ST3",
+  "increment": "Prior-design source/phase repair",
+  "sourceRevision": "d703e18e426",
+  "files": {
+    "forge-ai/src/main/java/forge/ai/AiController.java": "e9a669581ecac81784886a15ef455ffe185661f996f5aeb5368e5926fa5decc8",
+    "forge-ai/src/main/java/forge/ai/AiPriorityCandidates.java": "98cba1bdc56da3ab2ec1c361774ceb1a984c2040c160ecdac58ea097fedc1ade",
+    "forge-ai/src/main/java/forge/ai/AiPriorityCapture.java": "3209ad594e45a6c11307a04fc2d88e628be0684ec34156e49c712b6add2e66c0",
+    "forge-ai/src/main/java/forge/ai/AiPriorityObservation.java": "6d2842ec09c7e56a368469e30ca7277cf58c374d334144e9f70765772e05be7b",
+    "forge-ai/src/main/java/forge/ai/AiPriorityDecisionRecorder.java": "154b20a8b3e843207db5c46a5e4c74bc501ef9eb0b80170f06fd780966be83d2"
+  },
+  "sourceFacts": [
+    "chooseCounterSpell performs coordinator-side original/alternative-cost expansion and canPlayAndPayFor; it creates no FutureTask.",
+    "The reactive native call chain reaches FutureTask evaluation through before-land, ETB, ordinary heuristic, reactive config fallback and reactive approved-list helpers.",
+    "Worker outcome must describe the whole native lambda including original timeout/marker cleanup; a return expression before finally is not the completed worker outcome.",
+    "Procedure-only activation must reserve zero scalar assessment slots while their source probes are unwired."
+  ],
+  "ownership": {
+    "directCounterHeuristic": "F3-E3-T4-ST6",
+    "genericWorkerAssessmentsAndChecks": "F3-E3-T4-ST6",
+    "procedureOnlyScopeAndLifetime": "F3-E3-T4-ST5",
+    "finalBranchManifest": "F3-E3-T5",
+    "nativeWorkerTermination": "F4-E1-T5"
+  },
+  "review": "No wire/model/native policy expansion. Existing typed coordinator slots bind direct counter identity before mutation; no worker borrows those scoped slots or their owner tag."
+}

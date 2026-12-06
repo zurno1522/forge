@@ -11,7 +11,7 @@ No additional schema, legal mask, model view or worker-policy change is selected
 | Point / current source | Selected evidence and excluded inference |
 | --- | --- |
 | PRE_FILTER in getSpellAbilityToPlay | A reached native exclusion (land, compound policy filter or skipped list), after its predicate; no predicate replay or rejected-as-illegal label. Presence means an exclusion was observed at that scope; absent rows say nothing about unobserved abilities. No unavailable reason is encoded as an opinion. |
-| HEURISTIC in chooseSpellAbilitiesToPlayFromList | Each actual original/alternative-cost worker assessment; fixed native AiPlayDecision only when actually computed. Skips before an opinion keep opinion null. Repeated instances retain separate rows; no cost/description-based identity merge. |
+| HEURISTIC in chooseCounterSpell and chooseSpellAbilitiesToPlayFromList | Each actual original/alternative-cost direct counter or worker assessment; fixed native AiPlayDecision only when actually computed. Skips before an opinion keep opinion null. Repeated instances retain separate rows; no cost/description-based identity merge. |
 | COUNTER_EXTRA in chooseReactively | Current counter-extra check attempt, preserving existing canPlay && canTargetSpellAbility short circuit, then target setup before affordability. Record each actual PASS/FAIL and NOT_REACHED tail at this attempt; exceptions leave the interrupted check UNKNOWN, without changing existing cleanup/catch. |
 | SEARCH_OFFERED in refineWithFlatMonteCarlo | Only the actual approved-then-extras arguments that reach the picker after guard/config/singleton exits. A bounded traversal, not a whole-list copy, reports offered order and stops without scanning the rest. It does not claim all candidates were rolled out. |
 | FINAL_RECHECK in revalidateSearchTarget | Actual main-thread stable heuristic result, at its existing return point. The stable operation can ask up to four times; do not collapse its repeated internal checks into invented canPlay/canPay facts. Initial aggregate check fields remain UNKNOWN. Record its actual final native opinion if carried explicitly from that computation; never translate the existing boolean into a guessed enum. |
@@ -115,7 +115,7 @@ AI_TIMEOUT, nonnull/error cause rules and final own-stack-veto precedence.
 | --- | --- |
 | F3-E3-T4-ST4 — coordinator candidate storage and points | Typed 64-row storage, charged identity/missingness, source order and audited coordinator points above. Keep worker scope explicitly unsupported. Actual module tests exercise exclusion/short-circuit counter checks, offered-prefix bounds, stable recheck semantics, native identity and no repeated checks/RNG; commit/review before worker work. |
 | F3-E3-T4-ST5 — detached worker storage/lifetime and receipts | Precharged 16/192 slot bank, eight receipt cap, nonblocking close/drain, primitive failure flag and actual procedure points. Test real FutureTask/latches for normal/expiry/error/get timeout/interruption, late reads/commits, slot exhaustion, no retained roots/provider and health versus native failures. Preserve existing native joins/stops and main-phase behavior. Separate storage and wiring commits where useful. |
-| F3-E3-T4-ST6 — worker assessments, causal integration and actual gate | Wire explicit detached assessment tokens through native alternate-cost/opinion/check paths; combine bounded rows in native order, actual get/worker outcomes and exact null relationships. Test actual repeated/alternative-cost identities, bypassed/short-circuit checks, partial approvals versus timed-get discard, nested scope and return/exception identity. Validate fresh clean-source full/filtered artifacts and old-reader refusal, review/repair and close T4 only to evidenced scope. |
+| F3-E3-T4-ST6 — remaining heuristic/worker assessments, causal integration and actual gate | Wire explicit detached assessment tokens through native alternate-cost/opinion/check paths; combine bounded rows in native order, actual get/worker outcomes and exact null relationships. Test actual repeated/alternative-cost identities, bypassed/short-circuit checks, partial approvals versus timed-get discard, nested scope and return/exception identity. Validate fresh clean-source full/filtered artifacts and old-reader refusal, review/repair and close T4 only to evidenced scope. |
 
 After each increment, repair current/prior-scope defects before continuing. T5
 retains final natural/controlled branch-witness and resource/retirement manifest;
@@ -141,3 +141,73 @@ UNKNOWN checks because internal helper checks are not observed; only actual
 explicit short-circuit tails justify NOT_REACHED. All candidate projections
 remain partial across unwired workers. Clean-source actual smoke/export review
 is the final ST4 increment before detached worker implementation.
+
+
+## ST3 prior-design repair: direct counter source and staged worker activation
+
+**Complete (scoped), follow-up design repair.** The
+[source receipt](../assessments/F3-E3-T4/candidate-worker-design-repair.json) pins
+`d703e18e426`. chooseCounterSpell itself expands original/alternative-cost
+abilities, skips held Stifle work and obtains canPlayAndPayFor opinions on the
+coordinator. It creates no evaluation worker. The earlier table's worker-only
+HEURISTIC description omitted this source. ST6 must pass an explicit optional
+Invocation to this actual caller, preserving a null-context wrapper, and bind
+its coordinator identity slot before each native assessment. Record reached
+fixed opinions (or null for native skips), scoped direct check facts and no
+re-evaluation of Stifle/cost/restriction/sorting decisions. Counter selection
+restriction ranking is native policy, not legality or a new model feature.
+
+ST6's canPlayAndPayFor/Face check instrumentation must support both the direct
+coordinator assessment and the detached worker assessment through explicit
+root-free typed scalar state; never look up the current root on a worker.
+Spell.canPlayFromHost and compound opinions still cannot manufacture a direct
+canPlay result. Native prediction/unowned helper calls retain null observation
+context; they cannot borrow the enclosing priority just because it is active.
+Overall candidate scope stays partial across these missing HEURISTIC sources.
+
+For ST5, propagate the coordinator context only through the actual before-land,
+ETB, ordinary heuristic, reactive config-fallback and reactive approved-list
+helper calls. Existing main-phase/unowned wrapper calls keep their legacy
+recorder/native behavior. Extract only the detached bank before constructing the
+FutureTask: the lambda must capture no new Invocation, pool, coordinator slot,
+root/State/provider or Throwable. Direct counter work creates no procedure receipt.
+
+Stage ST5 as (1) inactive reserved bank/pool plus actual module tests; (2) native
+procedure-only activation and real FutureTask/latch tests; (3) clean-source paired
+actual gate/review. Procedure-only activation reserves **zero scalar assessment
+slots**, because those source probes are still unwired. It reserves its fixed
+control/storage/receipt work and records only actual procedure/terminal flags.
+The native body may begin a fully audited procedure scope, so a reached early
+wait can truthfully have a complete empty procedure list. A native early return
+before that scope begins stays unavailable, as for stages.
+
+Fix bank reservation policy before code: at most eight banks/receipts; request
+the remaining parent-wide scalar capacity only when ST6 enables assessment
+capture, bounded by sixteen total and 192 slot units. Choose the largest prefix
+that fits its fixed control charge plus twelve per slot. Reserve **32 control
+units per bank**, covering bounded bank storage/guards, receipt scalar copies,
+ordinal mapping and drain; all comes from the existing 512/shared allowance.
+Failed larger atomic reservations do not consume/refund work; a lower prefix may
+fit. Reserved unused slots are not recycled into another helper. In ST5 the
+requested scalar count is zero; the sixteen-slot allowance remains untouched.
+Partial source/cap/budget/closure makes the affected projection prefix/unavailable
+without changing the native callback or its list. No new allowance or deadline
+is introduced by this conservative initial allocation policy.
+
+A procedure receipt exists only when the actual get outcome was observed; worker
+start/scheduling failure before get cannot be invented as get ERROR. Observe
+RETURNED/EXPIRED/THREW for the **whole native worker lambda**, including its
+existing timeout and planning-marker cleanup. An assigned return expression
+before finally is insufficient: a native cleanup failure still makes the future
+fail. Preserve the original Throwable and cleanup order while recording fixed
+terminal flags. A recording RuntimeException/optional expiry remains a separate
+primitive failure flag, reported by the coordinator while open; it cannot turn
+into native worker THREW or get ERROR. No Throwable is retained in the bank.
+
+Review acceptance for ST5 includes actual partial/unseen worker outcome, get
+return/error/interruption/timeout and existing cancel/join/alive/stop branches,
+nonblocking game cutoff during a blocked optional getter, no late publication/
+health, unused reservation without refund, repeated drain and legacy behavior.
+Controlled native timeout/stop tests must not claim cancel killed the worker.
+ST6 still owns exact helper-to-final-null relationships and raw assessments,
+then T5 the final manifest. The repair adds no wire field, policy or model view.
