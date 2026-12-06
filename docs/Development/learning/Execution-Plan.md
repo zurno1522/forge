@@ -14,7 +14,7 @@ current/prior-scope defects before progressing, and new gaps owned/reprioritized
 **F3-E2-T2–T6** and the initial combat diagnostic epic are Complete (scoped),
 including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
-activation. Current selection is **F3-E3-T4-ST3**, remaining candidate/check and detached-worker implementation design after completed coordinator stage/pass-cause evidence and
+activation. Current selection is **F3-E3-T4-ST4**, coordinator candidate storage/source points after completed candidate/worker implementation design, coordinator stage/pass-cause evidence and
 completed paired reactive recording/reader/action/collector actual validation,
 followed by remaining T4/T5 evidence/manifest and
 the concrete mulligan tasks in dependency order. Select/decompose each before editing;
@@ -2170,3 +2170,23 @@ late-close and observation-failure handling before implementation. No ambient
 root/worker provider, extra native check, join, wait, cancellation, RNG, deadline
 or model view is authorized. This design is within the remaining selected T4
 envelope; it does not activate training, broader lineage or worker-policy repair.
+
+
+## F3-E3-T4-ST3 design completion/review and ST4 selection
+
+The [remaining candidate/worker plan](Reactive-Candidate-Worker-Implementation-Plan.md)
+rechecks actual exclusion, counter check, offered-list, stable recheck, spell-face,
+late affordability and native FutureTask/get/cancel/join/stop source behavior.
+ST3 is **Complete (scoped), design only**. It preserves V2 exact shapes and
+512/64/32/8/16/192 bounds, explicit coordinator ownership, root-free reserved worker
+sinks, no locks over getters, late-close rejection and fixed worker health flags.
+The design distinguishes direct check facts from compound opinions and binds
+final-null causes to the exact helper result, never an ambient last error.
+
+The review assigned three bounded remaining runtime increments: ST4 coordinator
+candidate storage/points; ST5 detached worker bank/lifetime/procedure receipts;
+ST6 worker assessments/checks/exact causality plus clean-source actual gate.
+Each gets independently reviewed commits, with current/prior defects repaired
+before advancing. Select **F3-E3-T4-ST4** now under that plan. Its initial candidate
+projection remains explicitly partial/unsupported across unwired worker points;
+no false full-scope claim or new model/native policy authority is allowed.

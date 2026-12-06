@@ -1,0 +1,124 @@
+# F3-E3-T4-ST3: remaining candidate and worker implementation design
+
+**Complete (scoped), design only.** Rechecked producer `0444717738c`, whose native
+source also underlies the completed coordinator artifact gate. This decomposes
+the remaining [T4 candidate contract](Reactive-Candidate-Contract.md) against the
+[existing V2 wire/lifetime/work contract](Reactive-Lifecycle-Wire-Contract.md).
+No additional schema, legal mask, model view or worker-policy change is selected.
+
+## Native source points and precise meanings
+
+| Point / current source | Selected evidence and excluded inference |
+| --- | --- |
+| PRE_FILTER in getSpellAbilityToPlay | A reached native exclusion (land, compound policy filter or skipped list), after its predicate; no predicate replay or rejected-as-illegal label. Presence means an exclusion was observed at that scope; absent rows say nothing about unobserved abilities. No unavailable reason is encoded as an opinion. |
+| HEURISTIC in chooseSpellAbilitiesToPlayFromList | Each actual original/alternative-cost worker assessment; fixed native AiPlayDecision only when actually computed. Skips before an opinion keep opinion null. Repeated instances retain separate rows; no cost/description-based identity merge. |
+| COUNTER_EXTRA in chooseReactively | Current counter-extra check attempt, preserving existing canPlay && canTargetSpellAbility short circuit, then target setup before affordability. Record each actual PASS/FAIL and NOT_REACHED tail at this attempt; exceptions leave the interrupted check UNKNOWN, without changing existing cleanup/catch. |
+| SEARCH_OFFERED in refineWithFlatMonteCarlo | Only the actual approved-then-extras arguments that reach the picker after guard/config/singleton exits. A bounded traversal, not a whole-list copy, reports offered order and stops without scanning the rest. It does not claim all candidates were rolled out. |
+| FINAL_RECHECK in revalidateSearchTarget | Actual main-thread stable heuristic result, at its existing return point. The stable operation can ask up to four times; do not collapse its repeated internal checks into invented canPlay/canPay facts. Initial aggregate check fields remain UNKNOWN. Record its actual final native opinion if carried explicitly from that computation; never translate the existing boolean into a guessed enum. |
+
+Identity is two detached integers from the actual ability and its host, or both
+null on missing binding. Capture it at the assessment entry before optional
+recording spans face/host changes. Do not retain the ability/host or revisit it
+later to repair the row. IDs/opinions/order/checks remain diagnostic planning
+facts; they do not bind a committed target or grant model permission.
+
+canPlayAndPayFor has distinct spell and nonspell paths. Spell.canPlayFromHost is
+not the same as a direct sa.canPlay result; keep canPlay UNKNOWN there. Only the
+existing nonspell sa.canPlay boolean may fill that check. canPlaySa is a compound
+native opinion, not a rules legality boolean. The existing late canPayCost
+boolean in canPlayAndPayForFace may fill canPay if the explicit assessment token
+is threaded to it; absent token/check remains UNKNOWN or NOT_REACHED where the
+entire explicit point was bypassed. canTarget stays UNKNOWN in this generic
+helper; the counter-extra point has its own direct target check. A forced deck
+ruling PLAY does not manufacture successful underlying checks.
+
+## Bounded storage, source order and partial wiring
+
+Keep one parent-wide 64-row candidate prefix and consecutive represented
+ordinals, including drained worker rows. Native coordinator ordering is preserved:
+rows before a helper, that helper's bounded worker prefix at its return boundary,
+then subsequent coordinator rows. There is no timestamp sort, dedupe, global
+candidate history or latest-parent lookup. Nested/unowned calls keep null-context
+wrappers; root Invocation parameters stay on the coordinator.
+
+Charge coordinator container/scalar/identity reads and bounded iterator probes
+before optional work, using the existing 512/shared permit. A represented row is
+not proof of exhaustive candidate work. Stop before an optional read at the row,
+question or game cap; a failed larger reservation does not consume smaller
+remaining capacity or refund previously charged work. Sealed capture cannot
+resume after failure/drain/retirement. Partial implementation reports PREFIX with
+UNSUPPORTED (or UNAVAILABLE when nothing is captured), never COMPLETE across
+unwired HEURISTIC/worker points. Only the reviewed full source scope can claim
+complete observed coverage, still not legal-domain completeness.
+
+## Detached worker bank and procedure receipt
+
+Before scheduling at an existing helper, reserve slots from the same parent:
+at most sixteen twelve-unit scalar slots across all helpers, at most 192 units.
+Also reserve bounded bank/container/drain/receipt work; it is not free work hidden
+inside a slot or a second allowance. Admit a smaller prefix when a larger bank
+cannot fit; no worker-side State/budget access, refunds, ticket or reset. At most
+eight procedure receipts are represented. Banks without a reservation perform
+no optional worker identity/check reads. Sampling permits no optional traversal.
+
+Only a detached sink crosses into the native task: fixed primitive storage,
+reserved slot count, fixed enum/scalar flags and a close gate. It retains no
+Game, Player, ability, root recorder/Invocation, State, observer, collector,
+Throwable, callback or supplier. The existing task retains its native objects;
+this design does not eliminate those existing roots. An explicit assessment
+handle is detached and short lived; it cannot retain its native ability. Capture
+optional identity only within a precharged open slot. Check close before optional
+reads and before row commit; never hold its lock over an engine getter or native
+computation. A getter already in flight at cutoff may finish privately, and its
+row must be discarded. The game/root cutoff closes every registered bank without
+waiting for a getter, worker or tracker lock.
+
+A worker recording RuntimeException, including an optional Expired, sets a fixed
+failure flag and stops optional recording; it does not become a native empty
+approval, worker expiry, or future failure. Retaining that Throwable would violate
+the detached bank contract. The coordinator reports a fixed observation-health
+exception when draining the failure flag while its source is still open; no
+exception/card text is serialized. Closed/retired banks cannot update a later
+parent. Keep native exceptions and legacy main-phase capture behavior intact.
+
+Observe the actual native worker terminal path (RETURNED, caught EXPIRED or
+THREW) with fixed flags; otherwise UNKNOWN. Copy actual Future.get outcome,
+cancel request, join-interrupted flag, the existing isAlive result and reached
+stop/unsupported branch without extra calls. Do not add get/join/wait/interrupt/
+stop, change timeouts, unwrap native exceptions or infer death from cancellation.
+Close/drain a helper bank once at its existing helper completion boundary, after
+any existing catch/cancel/join/stop path. Drain only its reserved detached rows;
+no native traversal occurs on drain. Freeze incomplete/late evidence honestly.
+The original returned List object and native throwable behavior remain unchanged.
+
+## Final-null causality
+
+Use an explicit per-helper coordinator token to associate the existing get result
+with its exact caller. Its detached worker sink is separate; no worker has a root
+reference. Do not introduce ambient last-worker-error or attach an earlier failed
+helper to a later unrelated null result.
+
+A current helper's failed get yielding its native empty result can explain an
+immediately derived null single-choice or an actually empty reactive shown/extras
+pool when no other play supplies that return. Normal/partial approvals followed
+by a later explicit search hold or target/recheck fallback retain those later
+causes; the worker receipt remains intermediate evidence. A worker-caught expiry
+that returns partial approvals does not automatically explain a later pass.
+Unknown/unobserved relationships stay UNKNOWN, including missing token/bank
+capture. No empty pool alone becomes NO_APPROVED_CANDIDATES until normal completed
+exhaustion and the exact null-producing path are both observed. Preserve outer
+AI_TIMEOUT, nonnull/error cause rules and final own-stack-veto precedence.
+
+## Independently reviewed implementation increments
+
+| Subtask | Deliverable / acceptance / evidence |
+| --- | --- |
+| F3-E3-T4-ST4 — coordinator candidate storage and points | Typed 64-row storage, charged identity/missingness, source order and audited coordinator points above. Keep worker scope explicitly unsupported. Actual module tests exercise exclusion/short-circuit counter checks, offered-prefix bounds, stable recheck semantics, native identity and no repeated checks/RNG; commit/review before worker work. |
+| F3-E3-T4-ST5 — detached worker storage/lifetime and receipts | Precharged 16/192 slot bank, eight receipt cap, nonblocking close/drain, primitive failure flag and actual procedure points. Test real FutureTask/latches for normal/expiry/error/get timeout/interruption, late reads/commits, slot exhaustion, no retained roots/provider and health versus native failures. Preserve existing native joins/stops and main-phase behavior. Separate storage and wiring commits where useful. |
+| F3-E3-T4-ST6 — worker assessments, causal integration and actual gate | Wire explicit detached assessment tokens through native alternate-cost/opinion/check paths; combine bounded rows in native order, actual get/worker outcomes and exact null relationships. Test actual repeated/alternative-cost identities, bypassed/short-circuit checks, partial approvals versus timed-get discard, nested scope and return/exception identity. Validate fresh clean-source full/filtered artifacts and old-reader refusal, review/repair and close T4 only to evidenced scope. |
+
+After each increment, repair current/prior-scope defects before continuing. T5
+retains final natural/controlled branch-witness and resource/retirement manifest;
+T6 retains planning-child lineage. F2-E1-T5 model inputs and F4-E1-T5 continued
+native mutation/termination remain separate. The next implementation selection
+is ST4; this document alone does not certify any of these runtime increments.

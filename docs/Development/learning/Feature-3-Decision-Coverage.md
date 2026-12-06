@@ -575,3 +575,12 @@ evidence and final T5 manifest remain required. **F3-E3-T4-ST3** is selected nex
 for the bounded remaining candidate/worker implementation design; it must settle
 reservation, detached worker ownership, drain order and failure/null relationships
 before their runtime increments. No input or learning permission expands.
+
+
+**F3-E3-T4-ST3 is Complete (scoped), design only.** The
+[candidate/worker implementation plan](Reactive-Candidate-Worker-Implementation-Plan.md)
+defines remaining ST4 coordinator candidates, ST5 detached worker storage and
+procedures, and ST6 worker assessments/causal integration/actual gate. ST4 is
+selected next; full candidate coverage stays unavailable/partial until the
+complete source scope and worker integration are reviewed. T5 final manifest
+and T6 lineage retain separate ownership.
