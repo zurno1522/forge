@@ -40,6 +40,39 @@ public class AiPriorityCandidatesTest extends AITest {
     }
 
     @Test(groups = {"UnitTest", "fast"})
+    public void singleUseSlotBindsIdentityBeforeNativeMutationAndCannotBeBorrowedByAnotherParent() {
+        final var f = fixture(); final var facts = AiPriorityCandidates.begin(f.capture, false);
+        final var other = AiPriorityCandidates.begin(f.capture, false); final var ability = Mockito.spy(f.ability);
+        final long originalHost = ability.getHostCard().getId();
+        final var assessment = facts.beginAssessment(ability, AiPriorityCandidates.Point.COUNTER_EXTRA);
+        ability.setHostCard(addCardToZone("Shock", f.player, ZoneType.Hand)); Mockito.clearInvocations(ability);
+        Assert.assertFalse(other.finish(assessment, null, AiPriorityCandidates.Check.PASS, AiPriorityCandidates.Check.PASS, AiPriorityCandidates.Check.FAIL));
+        Assert.assertTrue(facts.finish(assessment, null, AiPriorityCandidates.Check.PASS, AiPriorityCandidates.Check.PASS, AiPriorityCandidates.Check.FAIL));
+        Assert.assertFalse(facts.finish(assessment, null, AiPriorityCandidates.Check.PASS, AiPriorityCandidates.Check.PASS, AiPriorityCandidates.Check.FAIL));
+        Mockito.verifyNoInteractions(ability); final var row = (Map<?, ?>) rows(facts.snapshot()).get(0);
+        Assert.assertEquals(row.get("sourceId"), originalHost); Assert.assertEquals(row.get("ordinal"), 1); close(f);
+    }
+
+    @Test(groups = {"UnitTest", "fast"})
+    public void uncompletedSlotCannotBecomeACompleteEmptyProjectionOrResumeAfterSealing() {
+        final var f = fixture(); final var facts = AiPriorityCandidates.begin(f.capture, true);
+        final var assessment = facts.beginAssessment(f.ability, AiPriorityCandidates.Point.FINAL_RECHECK);
+        final var snapshot = facts.snapshot(); Assert.assertEquals(snapshot.get("coverage"), "PREFIX");
+        Assert.assertEquals(snapshot.get("reason"), "UNBOUND_REFERENCE"); Assert.assertTrue(rows(snapshot).isEmpty());
+        Assert.assertFalse(facts.finish(assessment, AiPlayDecision.WillPlay, AiPriorityCandidates.Check.UNKNOWN, AiPriorityCandidates.Check.UNKNOWN, AiPriorityCandidates.Check.UNKNOWN)); close(f);
+    }
+
+    @Test(groups = {"UnitTest", "fast"})
+    public void anAlreadyReservedScalarSlotCanCommitAfterALaterBudgetRefusalWithoutMoreReadsOrWork() throws Exception {
+        final var f = fixture(); final var facts = AiPriorityCandidates.begin(f.capture, false);
+        final var assessment = facts.beginAssessment(f.ability, AiPriorityCandidates.Point.FINAL_RECHECK); budget(f, 1);
+        Assert.assertNull(facts.beginAssessment(f.ability, AiPriorityCandidates.Point.COUNTER_EXTRA));
+        Assert.assertTrue(facts.finish(assessment, AiPlayDecision.CantPlayAi, AiPriorityCandidates.Check.UNKNOWN, AiPriorityCandidates.Check.UNKNOWN, AiPriorityCandidates.Check.UNKNOWN));
+        Assert.assertEquals(f.owner.inputContextState().remainingWork(), 1L);
+        final var snapshot = facts.snapshot(); Assert.assertEquals(snapshot.get("reason"), "BUDGET_EXHAUSTED"); Assert.assertEquals(rows(snapshot).size(), 1); close(f);
+    }
+
+    @Test(groups = {"UnitTest", "fast"})
     public void repeatedNativeIdentityKeepsSeparateOrderedDetachedAssessmentsAndExactCheckFacts() {
         final var f = fixture(); final var facts = AiPriorityCandidates.begin(f.capture, false);
         Assert.assertTrue(record(facts, f.ability)); Assert.assertTrue(record(facts, f.ability));

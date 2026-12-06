@@ -27,6 +27,9 @@ final class AiPriorityDecisionRecorder {
     private AiPriorityStages stages;
     private boolean stagesRequested;
     private boolean stageFailure;
+    private AiPriorityCandidates candidates;
+    private boolean candidatesRequested;
+    private boolean candidateFailure;
     private AiPriorityStages.Cause finalCause = AiPriorityStages.Cause.UNKNOWN;
 
     AiPriorityDecisionRecorder(final Game game, final long playerId, final long sequence,
@@ -39,7 +42,7 @@ final class AiPriorityDecisionRecorder {
     }
 
     void retire() {
-        synchronized (this) { retired = true; stages = null; }
+        synchronized (this) { retired = true; stages = null; candidates = null; }
         capture.retire(); game = null; tracker = null;
     }
 
@@ -52,6 +55,27 @@ final class AiPriorityDecisionRecorder {
             if (stages == null) { stages = AiPriorityStages.begin(capture, completeScope); }
             return stages;
         }
+    }
+
+    /** Coordinator-only partial scope until the worker source points are wired and reviewed. */
+    AiPriorityCandidates beginCandidates() {
+        if (!capture.coordinatorThread() || !capture.selectionOpen()) { return null; }
+        synchronized (this) {
+            if (retired || preparing || claimed || candidateFailure) { return null; }
+            candidatesRequested = true;
+            if (candidates == null) { candidates = AiPriorityCandidates.begin(capture, false); }
+            return candidates;
+        }
+    }
+
+    void candidateFailed(final RuntimeException failure) {
+        final AiPriorityCandidates current;
+        synchronized (this) {
+            if (retired || preparing || claimed || candidateFailure) { return; }
+            candidatesRequested = true; candidateFailure = true; current = candidates;
+        }
+        if (current != null) { current.failed(failure); }
+        else if (capture.selectionOpen()) { capture.observationFailure(failure); }
     }
 
     /** Known final native scalar only, including sampled questions; never an inferred pool/legality result. */
@@ -108,6 +132,9 @@ final class AiPriorityDecisionRecorder {
             final AiPriorityStages currentStages = stages;
             final Map<String, Object> stageProjection = currentStages != null ? currentStages.snapshot()
                     : stagesRequested ? AiPriorityCapture.unavailable(stageFailure ? "CAPTURE_FAILED" : capture.unavailableReason()) : null;
+            final AiPriorityCandidates currentCandidates = candidates;
+            final Map<String, Object> candidateProjection = currentCandidates != null ? currentCandidates.snapshot()
+                    : candidatesRequested ? AiPriorityCapture.unavailable(candidateFailure ? "CAPTURE_FAILED" : capture.unavailableReason()) : null;
             final var result = status == Status.ERROR ? null : capture.returned(chosen, decisionId, playerId);
             final var diagnostics = capture.unsupportedDiagnostics();
             final Map<String, Object> value = new LinkedHashMap<>();
@@ -121,7 +148,7 @@ final class AiPriorityDecisionRecorder {
             value.put("returnedActions", result == null ? null : result.projection());
             value.put("selectedActions", List.of()); value.put("actionLinkCoverage", "UNAVAILABLE");
             value.put("candidateCoverage", "OBSERVED_REACTIVE_POLICY_WORK_V1");
-            value.put("candidates", diagnostics); value.put("stages", stageProjection == null ? diagnostics : stageProjection); value.put("workerProcedures", diagnostics);
+            value.put("candidates", candidateProjection == null ? diagnostics : candidateProjection); value.put("stages", stageProjection == null ? diagnostics : stageProjection); value.put("workerProcedures", diagnostics);
             final var unavailable = new AiDecisionEvent(value);
             final AiPreparedActions actions = result == null ? null : result.actions();
             if (actions != null || status != Status.ERROR && chosen == null) {

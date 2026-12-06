@@ -118,14 +118,74 @@ final class AiPriorityObservation {
 
         synchronized boolean suppressesPlanning() { return !retired && planning; }
 
-        private synchronized AiPriorityDecisionRecorder stageOwner() { return retired || nativeFinished ? null : recorder; }
+        private synchronized AiPriorityDecisionRecorder nativeOwner() { return retired || nativeFinished ? null : recorder; }
 
         void beginStages() {
-            final var current = stageOwner();
+            final var current = nativeOwner();
             if (current != null) {
                 try { current.beginStages(true); }
                 catch (RuntimeException failure) { current.stageFailed(failure); }
             }
+        }
+
+        void excluded(final SpellAbility ability) {
+            candidate(ability, AiPriorityCandidates.Point.PRE_FILTER, null, AiPriorityCandidates.Check.UNKNOWN,
+                    AiPriorityCandidates.Check.UNKNOWN, AiPriorityCandidates.Check.UNKNOWN);
+        }
+
+        AiPriorityCandidates.Assessment beginCounter(final SpellAbility ability) { return beginAssessment(ability, AiPriorityCandidates.Point.COUNTER_EXTRA); }
+        AiPriorityCandidates.Assessment beginRecheck(final SpellAbility ability) { return beginAssessment(ability, AiPriorityCandidates.Point.FINAL_RECHECK); }
+
+        private AiPriorityCandidates.Assessment beginAssessment(final SpellAbility ability, final AiPriorityCandidates.Point point) {
+            final var current = nativeOwner();
+            if (current == null) { return null; }
+            try {
+                final var facts = current.beginCandidates();
+                return facts == null ? null : facts.beginAssessment(ability, point);
+            } catch (RuntimeException failure) { current.candidateFailed(failure); return null; }
+        }
+
+        void rechecked(final AiPriorityCandidates.Assessment assessment, final AiPlayDecision opinion) {
+            finishAssessment(assessment, opinion, AiPriorityCandidates.Check.UNKNOWN, AiPriorityCandidates.Check.UNKNOWN, AiPriorityCandidates.Check.UNKNOWN);
+        }
+
+        void counterChecks(final AiPriorityCandidates.Assessment assessment, final AiPriorityCandidates.Check canPlay,
+                final AiPriorityCandidates.Check canTarget, final AiPriorityCandidates.Check canPay) {
+            finishAssessment(assessment, null, canPlay, canTarget, canPay);
+        }
+
+        private void finishAssessment(final AiPriorityCandidates.Assessment assessment, final AiPlayDecision opinion,
+                final AiPriorityCandidates.Check canPlay, final AiPriorityCandidates.Check canTarget, final AiPriorityCandidates.Check canPay) {
+            final var current = nativeOwner();
+            if (current == null || assessment == null) { return; }
+            try {
+                final var facts = current.beginCandidates();
+                if (facts != null) { facts.finish(assessment, opinion, canPlay, canTarget, canPay); }
+            } catch (RuntimeException failure) { current.candidateFailed(failure); }
+        }
+
+        private void candidate(final SpellAbility ability, final AiPriorityCandidates.Point point, final AiPlayDecision opinion,
+                final AiPriorityCandidates.Check canPlay, final AiPriorityCandidates.Check canTarget, final AiPriorityCandidates.Check canPay) {
+            final var current = nativeOwner();
+            if (current == null) { return; }
+            try {
+                final var facts = current.beginCandidates();
+                if (facts != null) { facts.record(ability, point, opinion, canPlay, canTarget, canPay); }
+            } catch (RuntimeException failure) { current.candidateFailed(failure); }
+        }
+
+        void offered(final Iterable<SpellAbility> approved, final Iterable<SpellAbility> extras) { candidateList(approved, extras, false); }
+        void exclusions(final Iterable<SpellAbility> values) { candidateList(values, null, true); }
+
+        private void candidateList(final Iterable<SpellAbility> first, final Iterable<SpellAbility> second, final boolean exclusions) {
+            final var current = nativeOwner();
+            if (current == null) { return; }
+            try {
+                final var facts = current.beginCandidates();
+                if (facts != null) {
+                    if (exclusions) { facts.exclusions(first); } else { facts.offered(first, second); }
+                }
+            } catch (RuntimeException failure) { current.candidateFailed(failure); }
         }
 
         void branch(final AiPriorityStages.Branch value) { stage(AiPriorityStages.Point.POLICY_BRANCH, value, false, null); }
@@ -138,7 +198,7 @@ final class AiPriorityObservation {
         void ownStackVeto() { stage(AiPriorityStages.Point.OWN_STACK_VETO, null, true, null); }
 
         void cause(final AiPriorityStages.Cause value) {
-            final var current = stageOwner();
+            final var current = nativeOwner();
             if (current != null) {
                 try { current.finalCause(value); }
                 catch (RuntimeException failure) { current.stageFailed(failure); }
@@ -148,7 +208,7 @@ final class AiPriorityObservation {
         /** Typed immediate dispatch only: no provider/callback allocation or root capture on a worker. */
         private void stage(final AiPriorityStages.Point point, final Enum<?> tag, final boolean scalar,
                 final forge.ai.simulation.FlatMonteCarloPicker.Result result) {
-            final var current = stageOwner();
+            final var current = nativeOwner();
             if (current == null) { return; }
             try {
                 final var facts = current.beginStages(true);

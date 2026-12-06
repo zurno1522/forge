@@ -129,3 +129,15 @@ It preserves full 64-bit native IDs, paired missing identity, detached repeated
 assessments, charged bounded offered traversal and separate selection-close
 fencing. Native points/parent integration are its next independent increment;
 no native candidate projection is activated by this storage delivery.
+
+ST4's coordinator wiring increment is delivered with
+[260 Java and 530 Python cases](../assessments/F3-E3-T4/candidate-wiring-validation.json).
+Review repaired counter/recheck identity timing using detached, scoped, single-use
+coordinator slots before native mutation. The slot adds no native object/root
+reference or worker propagation. Its whole optional work is reserved first;
+precharged scalar commit after later work refusal adds no allowance. Unfinished
+slots cannot freeze as complete empty evidence. Generic exclusions retain
+UNKNOWN checks because internal helper checks are not observed; only actual
+explicit short-circuit tails justify NOT_REACHED. All candidate projections
+remain partial across unwired workers. Clean-source actual smoke/export review
+is the final ST4 increment before detached worker implementation.

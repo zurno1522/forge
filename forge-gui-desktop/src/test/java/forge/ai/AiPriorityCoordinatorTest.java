@@ -176,6 +176,16 @@ public class AiPriorityCoordinatorTest extends AITest {
             Assert.assertEquals(searches.get(), 1); Assert.assertSame(f.brain.getLastFlatMonteCarloResult(), current);
             Assert.assertEquals(((Map<?, ?>) ((Map<?, ?>) rows(f).get(0)).get("body")).get("reason"), "current-result");
             Assert.assertEquals(points(f), kind.equals("HOLD") ? List.of("SEARCH_RESULT") : List.of("SEARCH_RESULT", "FINAL_RECHECK", "TARGET_APPLICATION"));
+            final var candidates = (Map<?, ?>) f.parents.get(0).get("candidates");
+            Assert.assertEquals(candidates.get("coverage"), "PREFIX"); Assert.assertEquals(candidates.get("reason"), "UNSUPPORTED");
+            final var candidateRows = (List<?>) candidates.get("value");
+            Assert.assertEquals(candidateRows.stream().map(r -> ((Map<?, ?>) r).get("point")).toList(),
+                    kind.equals("HOLD") ? List.of("SEARCH_OFFERED") : List.of("SEARCH_OFFERED", "FINAL_RECHECK"));
+            if (kind.equals("RESTORE")) {
+                final var recheck = (Map<?, ?>) candidateRows.get(1);
+                Assert.assertTrue(java.util.Arrays.stream(AiPlayDecision.values()).anyMatch(v -> v.name().equals(recheck.get("opinion"))));
+                Assert.assertEquals(recheck.get("checks"), Map.of("canPlay", "UNKNOWN", "canTarget", "UNKNOWN", "canPay", "UNKNOWN"));
+            }
             Assert.assertEquals(f.parents.get(0).get("passCause"), kind.equals("HOLD") ? "SEARCH_HOLD" : null);
         } else {
             Assert.assertEquals(searches.get(), 0); Assert.assertEquals(points(f), List.of("FALLBACK"));

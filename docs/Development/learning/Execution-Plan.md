@@ -2216,3 +2216,25 @@ points and parent projection, keeping worker scope partial/UNSUPPORTED. Validate
 actual short-circuit checks, stable native recheck opinions, offered-prefix
 behavior and legacy/native identity before its separate commit. ST5/ST6 still
 own detached worker/procedure/assessment/causal evidence; T5 owns final manifest.
+
+
+## F3-E3-T4-ST4 coordinator wiring increment completion/review
+
+Coordinator candidate points and parent projection are delivered with
+[260 passing Java cases and 530 Python cases](../assessments/F3-E3-T4/candidate-wiring-validation.json).
+Actual native policy/skipped exclusions, counter check short circuit/target-before-
+cost/cleanup, offered prefix and native stable recheck opinion are exercised.
+A controlled native cost mutation proves original pre-operation identity remains
+bound. Review introduced detached single-use slots to repair late identity
+binding; slots cannot cross candidate scopes, duplicate rows or resume after
+sealing. No slot/root is captured by a worker/rollout. Generic filter checks stay
+UNKNOWN; explicit counter short-circuit tails retain actual NOT_REACHED facts.
+
+No new native predicate, target/cost evaluation, RNG, deadline, wait/cancel/join
+or engine order is introduced. Native/legacy tracker/collector regression tests
+pass. Storage uses the same 512/shared allowance; its coordinator scope/slot
+allocation is charged, with no refund/new ticket. No current implementation bug
+remains unassigned. Candidate coverage stays partial/UNSUPPORTED across unwired
+HEURISTIC workers. ST4 remains In progress for its final clean-source actual
+paired smoke/export/ordering gate. ST5/ST6 and final T5 manifest retain their
+existing responsibilities; do not claim a complete observed candidate scope yet.

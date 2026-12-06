@@ -11,12 +11,15 @@ import java.util.Map;
 final class AiPriorityCandidates {
     static final int MAX_ROWS = 64;
     // Identity getters, fixed scalars, own containers and row emission; charged before optional reads.
-    private static final int ROW_WORK = 13;
+    private static final int ROW_WORK = 14;
     enum Point { PRE_FILTER, HEURISTIC, COUNTER_EXTRA, SEARCH_OFFERED, FINAL_RECHECK }
     enum Check { PASS, FAIL, NOT_REACHED, UNKNOWN }
 
     private final AiPriorityCapture capture;
     private final boolean completeScope;
+    private final Object scope = new Object();
+    private int reservedRows;
+    private int pendingRows;
     private List<Map<String, Object>> rows;
     private String stopped;
     private Map<String, Object> frozen;
@@ -26,18 +29,20 @@ final class AiPriorityCandidates {
     }
 
     static AiPriorityCandidates begin(final AiPriorityCapture capture, final boolean completeScope) {
-        return capture.coordinatorThread() && capture.reserveWork(1) ? new AiPriorityCandidates(capture, completeScope) : null;
+        return capture.coordinatorThread() && capture.reserveWork(2) ? new AiPriorityCandidates(capture, completeScope) : null;
     }
 
-    private boolean active() {
-        if (!capture.coordinatorThread() || frozen != null || stopped != null) { return false; }
+    private boolean live() {
+        if (!capture.coordinatorThread() || frozen != null) { return false; }
         if (!capture.selectionOpen() || Thread.currentThread().isInterrupted()) { stopped = capture.unavailableReason(); return false; }
         return true;
     }
 
+    private boolean active() { return stopped == null && live(); }
+
     private boolean room() {
         if (!active()) { return false; }
-        if (rows != null && rows.size() == MAX_ROWS) { stopped = "PREFIX_LIMIT"; return false; }
+        if (reservedRows == MAX_ROWS) { stopped = "PREFIX_LIMIT"; return false; }
         return true;
     }
 
@@ -46,38 +51,66 @@ final class AiPriorityCandidates {
         return true;
     }
 
-    boolean record(final SpellAbility ability, final Point point, final AiPlayDecision opinion,
-            final Check canPlay, final Check canTarget, final Check canPay) {
-        if (point == null || canPlay == null || canTarget == null || canPay == null || !room()
-                || !reserve(ROW_WORK + (rows == null ? 1 : 0))) { return false; }
+    /** Detached single-use coordinator slot: no ability, capture, parent or getter callback is retained. */
+    static final class Assessment {
+        private final Object scope;
+        private final Long abilityId;
+        private final Long sourceId;
+        private final Point point;
+        private boolean claimed;
+        private Assessment(final Object scope, final Long abilityId, final Long sourceId, final Point point) {
+            this.scope = scope; this.abilityId = abilityId; this.sourceId = sourceId; this.point = point;
+        }
+    }
+
+    Assessment beginAssessment(final SpellAbility ability, final Point point) {
+        if (point == null || !room() || !reserve(ROW_WORK + (rows == null ? 1 : 0))) { return null; }
+        reservedRows++; pendingRows++;
         try {
             Long abilityId = null, sourceId = null;
             if (ability != null) {
-                final long id = ability.getId(); if (!active()) { return false; }
-                final var host = ability.getHostCard(); if (!active()) { return false; }
+                final long id = ability.getId(); if (!active()) { return null; }
+                final var host = ability.getHostCard(); if (!active()) { return null; }
                 if (host != null) {
-                    final long hostId = host.getId(); if (!active()) { return false; }
+                    final long hostId = host.getId(); if (!active()) { return null; }
                     abilityId = id; sourceId = hostId;
                 }
             }
-            if (!active()) { return false; }
+            return active() ? new Assessment(scope, abilityId, sourceId, point) : null;
+        } catch (RuntimeException failure) { failed(failure); return null; }
+    }
+
+    boolean finish(final Assessment assessment, final AiPlayDecision opinion, final Check canPlay,
+            final Check canTarget, final Check canPay) {
+        if (assessment == null || assessment.scope != scope || assessment.claimed || canPlay == null
+                || canTarget == null || canPay == null || !live()
+                || "CAPTURE_FAILED".equals(stopped) || "UNBOUND_REFERENCE".equals(stopped)) { return false; }
+        assessment.claimed = true; pendingRows--;
+        try {
             if (rows == null) { rows = new ArrayList<>(); }
             final Map<String, Object> row = new LinkedHashMap<>();
-            row.put("ordinal", rows.size() + 1); row.put("abilityId", abilityId); row.put("sourceId", sourceId);
-            row.put("point", point.name()); row.put("opinion", opinion == null ? null : opinion.name());
+            row.put("ordinal", rows.size() + 1); row.put("abilityId", assessment.abilityId); row.put("sourceId", assessment.sourceId);
+            row.put("point", assessment.point.name()); row.put("opinion", opinion == null ? null : opinion.name());
             row.put("checks", Map.of("canPlay", canPlay.name(), "canTarget", canTarget.name(), "canPay", canPay.name()));
             final var detached = AiDecisionEvent.freezeMap(row);
-            if (!active()) { return false; }
+            if (!live()) { return false; }
             rows.add(detached); return true;
         } catch (RuntimeException failure) { failed(failure); return false; }
     }
 
-    /** Only actual picker arguments, with bounded charged iterator probes; no size/count/copy or validation scan. */
-    void offered(final Iterable<SpellAbility> approved, final Iterable<SpellAbility> extras) {
-        if (offered(approved)) { offered(extras); }
+    boolean record(final SpellAbility ability, final Point point, final AiPlayDecision opinion,
+            final Check canPlay, final Check canTarget, final Check canPay) {
+        return finish(beginAssessment(ability, point), opinion, canPlay, canTarget, canPay);
     }
 
-    private boolean offered(final Iterable<SpellAbility> values) {
+    /** Only actual picker arguments, with bounded charged iterator probes; no size/count/copy or validation scan. */
+    void offered(final Iterable<SpellAbility> approved, final Iterable<SpellAbility> extras) {
+        if (visit(approved, Point.SEARCH_OFFERED, Check.UNKNOWN)) { visit(extras, Point.SEARCH_OFFERED, Check.UNKNOWN); }
+    }
+
+    void exclusions(final Iterable<SpellAbility> values) { visit(values, Point.PRE_FILTER, Check.UNKNOWN); }
+
+    private boolean visit(final Iterable<SpellAbility> values, final Point point, final Check check) {
         if (!room() || !reserve(1)) { return false; }
         try {
             if (values == null) { stopped = "UNBOUND_REFERENCE"; return false; }
@@ -87,7 +120,7 @@ final class AiPriorityCandidates {
                 if (!more) { return true; }
                 if (!reserve(1)) { return false; }
                 final var ability = iterator.next(); if (!active()) { return false; }
-                if (!record(ability, Point.SEARCH_OFFERED, null, Check.UNKNOWN, Check.UNKNOWN, Check.UNKNOWN)) { return false; }
+                if (!record(ability, point, null, check, check, check)) { return false; }
             }
         } catch (RuntimeException failure) { failed(failure); }
         return false;
@@ -104,7 +137,8 @@ final class AiPriorityCandidates {
         if (frozen != null) { return frozen; }
         if (!capture.coordinatorThread()) { return AiPriorityCapture.unavailable("UNSUPPORTED"); }
         if (!capture.selectionOpen() || Thread.currentThread().isInterrupted()) { return AiPriorityCapture.unavailable(capture.unavailableReason()); }
-        if (stopped == null && rows != null && rows.size() == MAX_ROWS) { stopped = "PREFIX_LIMIT"; }
+        if (stopped == null && reservedRows == MAX_ROWS) { stopped = "PREFIX_LIMIT"; }
+        if (stopped == null && pendingRows != 0) { stopped = "UNBOUND_REFERENCE"; }
         if (rows == null && !completeScope && stopped == null) {
             frozen = AiPriorityCapture.unavailable("UNSUPPORTED"); return frozen;
         }

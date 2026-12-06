@@ -2292,6 +2292,7 @@ public class AiController {
         final boolean flatMc = flatMonteCarloActive();
         saList.removeIf(spellAbility -> {
             if (spellAbility.isLandAbility()) {
+                if (source != null) { source.excluded(spellAbility); }
                 return true;
             }
             final Card h = spellAbility.getHostCard();
@@ -2307,6 +2308,7 @@ public class AiController {
                         && !(Forecast.isForecast(spellAbility) && Forecast.worthIt(player, spellAbility)))
                     || (flatMc && FlatMonteCarloPicker.isOtherZonePlay(spellAbility)
                     && !FlatMonteCarloPicker.sparesMana(player, spellAbility)));
+            if (removed && source != null) { source.excluded(spellAbility); }
             if (removed && decisionRecorder != null) {
                 decisionRecorder.evaluated(spellAbility, "PRE_EVALUATION_FILTER");
             }
@@ -2314,8 +2316,10 @@ public class AiController {
         });
         //removed skipped SA
         skipped = saList.stream().filter(SpellAbility::isSkip).collect(Collectors.toList());
-        if (!skipped.isEmpty())
+        if (!skipped.isEmpty()) {
+            if (source != null) { source.exclusions(skipped); }
             saList.removeAll(skipped);
+        }
 
         if (flatMc) {
             final SpellAbility vault = VaultLoop.sureCast(player, saList);
@@ -2553,21 +2557,35 @@ public class AiController {
                 if (guarded ? !GuardedAbilities.mayConsider(player, counter, discover) : !discover) {
                     continue; // without discovery only a ramp deck's key card gets this far
                 }
+                final var assessment = source == null ? null : source.beginCounter(counter);
+                AiPriorityCandidates.Check playCheck = AiPriorityCandidates.Check.UNKNOWN;
+                AiPriorityCandidates.Check targetCheck = AiPriorityCandidates.Check.NOT_REACHED;
+                AiPriorityCandidates.Check payCheck = AiPriorityCandidates.Check.NOT_REACHED;
                 try {
-                    if (counter.canPlay() && counter.canTargetSpellAbility(top)) {
-                        // aim first: a cost that depends on the target (a discard of its mana value) cannot be checked before
-                        counter.resetTargets();
-                        counter.getTargets().add(top);
-                        if (ComputerUtilCost.canPayCost(counter, player, false)
-                                && (!guarded || GuardedAbilities.worthIt(player, counter, top))) {
-                            extras.add(counter);
-                        } else {
+                    final boolean playable = counter.canPlay();
+                    playCheck = playable ? AiPriorityCandidates.Check.PASS : AiPriorityCandidates.Check.FAIL;
+                    if (playable) {
+                        targetCheck = AiPriorityCandidates.Check.UNKNOWN;
+                        final boolean targetable = counter.canTargetSpellAbility(top);
+                        targetCheck = targetable ? AiPriorityCandidates.Check.PASS : AiPriorityCandidates.Check.FAIL;
+                        if (targetable) {
+                            // aim first: a cost that depends on the target (a discard of its mana value) cannot be checked before
                             counter.resetTargets();
+                            counter.getTargets().add(top);
+                            payCheck = AiPriorityCandidates.Check.UNKNOWN;
+                            final boolean payable = ComputerUtilCost.canPayCost(counter, player, false);
+                            payCheck = payable ? AiPriorityCandidates.Check.PASS : AiPriorityCandidates.Check.FAIL;
+                            if (payable && (!guarded || GuardedAbilities.worthIt(player, counter, top))) {
+                                extras.add(counter);
+                            } else {
+                                counter.resetTargets();
+                            }
                         }
                     }
                 } catch (final RuntimeException e) {
                     counter.resetTargets(); // not castable after all
                 }
+                if (source != null) { source.counterChecks(assessment, playCheck, targetCheck, payCheck); }
             }
         }
         // Card draw and selection only make sense in response to a spell or at the end step; during combat only
@@ -2727,6 +2745,7 @@ public class AiController {
         }
         // The heuristics are asked again before a line is rolled out, and that can aim the play somewhere else (at the
         // legend that is already in play): such a line is not simulated, and never played either (see below).
+        if (source != null) { source.offered(approved, extras); }
         final FlatMonteCarloPicker.Result result = FlatMonteCarloPicker.choose(player, approved, extras, cfg,
                 sa -> playDecisionStable(sa) == AiPlayDecision.WillPlay && guardProblem(sa, null, saveCantrips) == null, mode);
         if (source != null) { source.searchResult(result); }
@@ -2841,10 +2860,11 @@ public class AiController {
     }
 
     private boolean revalidateSearchTarget(final SpellAbility sa, final AiPriorityObservation.Invocation source) {
+        final var assessment = source == null ? null : source.beginRecheck(sa);
         final AiDecisionRecorder recorder = decisionRecorder;
-        final boolean accepted = recorder == null ? playDecisionStable(sa) == AiPlayDecision.WillPlay
+        final boolean accepted = recorder == null ? playDecisionStable(sa, source, assessment) == AiPlayDecision.WillPlay
                 : recorder.searchTargets(sa, AiDecisionRecorder.SearchTargetOperation.HEURISTIC_REVALIDATION, null,
-                        () -> playDecisionStable(sa) == AiPlayDecision.WillPlay);
+                        () -> playDecisionStable(sa, source, assessment) == AiPlayDecision.WillPlay);
         if (source != null) { source.finalRecheck(accepted); }
         return accepted;
     }
@@ -3107,10 +3127,16 @@ public class AiController {
      * "no" proves little. WillPlay if any of a few asks says so (which also re-aims the play's targets).
      */
     private AiPlayDecision playDecisionStable(final SpellAbility sa) {
+        return playDecisionStable(sa, null, null);
+    }
+
+    private AiPlayDecision playDecisionStable(final SpellAbility sa, final AiPriorityObservation.Invocation source,
+            final AiPriorityCandidates.Assessment assessment) {
         AiPlayDecision decision = playDecision(sa);
         for (int i = 0; i < 3 && decision != AiPlayDecision.WillPlay; i++) {
             decision = playDecision(sa);
         }
+        if (source != null) { source.rechecked(assessment, decision); }
         return decision;
     }
 
