@@ -10,6 +10,7 @@ public final class AiPriorityObservationAccounting {
             "omittedFailure", "callbackStarted", "callbackReturned", "callbackThrew", "finished",
             "publicationAttempts", "publicationReturned", "collectorReceived", "observationFailures");
     private final long[] counts = new long[FIELDS.size()];
+    private long inFlight;
     private boolean closed;
     private boolean overflowed;
     private boolean scopeComplete = true;
@@ -33,6 +34,8 @@ public final class AiPriorityObservationAccounting {
     synchronized Scope enter() {
         if (closed) { return null; }
         increment(0);
+        if (inFlight == Long.MAX_VALUE) { scopeComplete = false; }
+        inFlight = sum(inFlight, 1);
         return new Scope();
     }
 
@@ -40,7 +43,7 @@ public final class AiPriorityObservationAccounting {
 
     public synchronized void close() {
         if (closed) { return; }
-        if (counts[0] != counts[8]) { scopeComplete = false; }
+        if (inFlight != 0 || counts[0] != counts[8]) { scopeComplete = false; }
         closed = true;
     }
 
@@ -56,7 +59,7 @@ public final class AiPriorityObservationAccounting {
         final Map<String, Object> values = new LinkedHashMap<>();
         for (int i = 0; i < counts.length; i++) { values.put(FIELDS.get(i), counts[i]); }
         values.put("overflowed", overflowed);
-        values.put("scopeComplete", scopeComplete && counts[0] == counts[8]);
+        values.put("scopeComplete", scopeComplete && inFlight == 0 && counts[0] == counts[8]);
         return new Snapshot(closed, values);
     }
 
@@ -136,6 +139,7 @@ public final class AiPriorityObservationAccounting {
             synchronized (AiPriorityObservationAccounting.this) {
                 if (!open()) { return; }
                 exited = true;
+                if (inFlight > 0) { inFlight--; } else { scopeComplete = false; }
                 if (!prepared) {
                     increment(switch (omission) { case UNSUPPORTED -> 2; case CLOSED -> 3; case FAILURE -> 4; });
                 }

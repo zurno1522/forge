@@ -1998,3 +1998,25 @@ authority or learner is added.
 Resume **F3-E3-T3-ST3 collector/run activation**, then ST4 actual native artifacts.
 Collector/run worktree checks are supporting evidence in the combined test run,
 not part of this prerequisite commit or a claim of activation.
+
+
+## F3-E3-T3-ST3 saturated-cutoff repair selected
+
+Final ledger review reproduced an earlier-scope gap: entered=finished=Long.MAX_VALUE
+can conceal a newly entered callback still in flight at close. The existing
+overflow flag prevents exact derived counts, but the contract also requires
+scopeComplete=false for an in-flight source. The new actual ledger regression
+fails against HEAD (11/12 cases pass). Before paired activation, track current
+in-flight scope count independently of historical saturating totals, with fixed
+primitive storage, exact-once exit and unchanged frozen wire keys. No per-question
+registry, source object or new schema is permitted. This repair stays under the
+existing ST3 source-ledger owner and gets its own commit/review.
+
+
+The ST3 saturated-cutoff repair is **Complete (scoped)**. Its
+[receipt](../assessments/F3-E3-T3/saturated-cutoff-validation.json) records the
+11-pass/one-failure red ledger run, then twelve passing ledger cases within
+133 selected Java cases. Independent fixed-size in-flight accounting prevents
+saturated historical equality from claiming a completed cutoff; exact-once exit
+and frozen late updates remain intact. Wire keys and native behavior are unchanged.
+No current ledger gap remains unassigned; resume the separate paired activation.

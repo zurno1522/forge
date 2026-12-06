@@ -152,4 +152,20 @@ public class AiPriorityObservationAccountingTest {
         fields.add("overflowed"); fields.add("scopeComplete");
         Assert.assertEquals(aggregate.snapshot().counts().keySet(), fields);
     }
+
+    @Test(groups = {"UnitTest", "fast"})
+    public void saturatedEqualTotalsCannotHideAnInvocationStillInFlightAtClosure() throws Exception {
+        final var ledger = new AiPriorityObservationAccounting();
+        final var field = AiPriorityObservationAccounting.class.getDeclaredField("counts"); field.setAccessible(true);
+        final long[] counts = (long[]) field.get(ledger);
+        for (final String key : Set.of("entered", "finished", "callbackStarted", "callbackReturned", "prepared", "publicationAttempts", "publicationReturned")) {
+            counts[AiPriorityObservationAccounting.FIELDS.indexOf(key)] = Long.MAX_VALUE;
+        }
+        final var current = ledger.enter(); current.callbackStarted(); ledger.close();
+        final var cutoff = ledger.snapshot();
+        Assert.assertEquals(cutoff.counts().get("overflowed"), true);
+        Assert.assertEquals(cutoff.counts().get("scopeComplete"), false, "Saturated equality does not prove that this callback finished");
+        current.callbackReturned(); current.exit();
+        Assert.assertEquals(ledger.snapshot().counts(), cutoff.counts());
+    }
 }

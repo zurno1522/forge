@@ -1,0 +1,29 @@
+{
+  "task": "F3-E3-T3-ST3",
+  "increment": "Saturated cutoff liveness repair",
+  "sourceBase": "9d808a9a91d095b28564908017daecefca6f1bb5",
+  "validation": {
+    "javaCases": 133,
+    "ledgerCases": 12,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "redCases": 12,
+    "redFailures": 1
+  },
+  "files": {
+    "forge-ai/src/main/java/forge/ai/AiPriorityObservationAccounting.java": "78b07c571514a48e0a000cd9944cb477dc11bf70b436730528006a69397959a3",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPriorityObservationAccountingTest.java": "78068212859e320bcbf9ca6dd50a2c1be107f7851d66152fc544dbf065cb7311"
+  },
+  "logs": {
+    "/workspace/work/priority-saturated-cutoff/red.log": "b4e72dad5a1e76596ac8a4d3319158214f0147113f37e3fec1a0da420e6bd528",
+    "/workspace/work/priority-saturated-cutoff/red.py": "fe17b08de58fd1a8a03e3093a24ce7bf20734b214abb42a97dbb85fd8554c5aa",
+    "/workspace/work/priority-paired-final-tests.log": "9d3caa9679a8847174e74ebfe26211df95e6067446a4dff6682be706aa20132a"
+  },
+  "review": [
+    "Historical saturating entered/finished equality cannot prove that a new invocation exited. One independent fixed-size primitive in-flight count now gates snapshot/closure completeness.",
+    "Scope exit decrements at most once; late updates stay frozen; hypothetical simultaneous-active saturation permanently marks scope incomplete rather than pretending exact knowledge.",
+    "Existing wire fields, counter saturation, typed snapshot aggregation, native callbacks and game/observer ordering unchanged. No invocation registry or source object retained.",
+    "One actual ledger regression fails before the fix; all twelve ledger cases and 133 selected Java cases pass after it. Paired collector/run changes are supporting worktree tests and remain a separate commit."
+  ]
+}
