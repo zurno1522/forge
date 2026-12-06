@@ -14,8 +14,8 @@ current/prior-scope defects before progressing, and new gaps owned/reprioritized
 **F3-E2-T2–T6** and the initial combat diagnostic epic are Complete (scoped),
 including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
-activation. Current selection is **F3-E3-T3**, paired bounded reactive
-recording/reader/action/collector support, followed by T4/T5 evidence/manifest and
+activation. Current selection is **F3-E3-T3-ST4**, actual validation of the paired bounded
+reactive recording/reader/action/collector support, followed by remaining T4/T5 evidence/manifest and
 the concrete mulligan tasks in dependency order. Select/decompose each before editing;
 this instruction removes the need to pause merely for routine item review.
 Model authority, training objective and benchmark campaigns still require their
@@ -2020,3 +2020,33 @@ The ST3 saturated-cutoff repair is **Complete (scoped)**. Its
 saturated historical equality from claiming a completed cutoff; exact-once exit
 and frozen late updates remain intact. Wire keys and native behavior are unchanged.
 No current ledger gap remains unassigned; resume the separate paired activation.
+
+
+## F3-E3-T3-ST3 paired activation completion and review
+
+ST3 is **Complete (scoped)**. Collector setup enables original native reactive
+recording with bounded source ledgers, separate actual-written-parent receipts,
+control/game/observer retirement and closed-snapshot run aggregation. Headers
+declare V2/reactive/root capabilities together. V1 main-phase parents remain V1;
+only actual V2 parents count toward the root receipt. Failed-finalization snapshots
+retain already-written receipts without replacing the primary failure or claiming
+a complete scope. No engine event or native policy ordering changed.
+
+[Receipt](../assessments/F3-E3-T3/paired-activation-validation.json): **133 selected
+Java cases and all 530 Python cases pass**. Five new collector/run units exercise
+actual native reactive/V1 parents across full/filtered and decision-only outputs,
+pre-start shuffle ordering, honest timeout reporting, benign cleanup/replacement,
+subscriber/write failure and receipt preservation after failed finalization.
+Existing source/accounting cap tests also verify at most sixteen reactive source
+ledgers plus receipt. Planning suppression and saturated-cutoff repair were
+completed in separate prerequisite/fix commits before activation. No current
+paired implementation defect remains unassigned.
+
+Select **F3-E3-T3-ST4** next: clean-source actual normal Constructed and regular
+Commander games plus bounded rare native lifecycle fixtures; source/command/hash
+receipts, full/filtered dataset/choice/validation consistency, actual V2 parent/
+action/cutoff counts, old-reader refusal before artifacts and scoped gap review.
+Distinguish real games from controlled native fixtures and administrative timeout
+finalization from actual wall-clock expiration. Unobserved source checks/stages/
+workers/pass causes stay unavailable/unknown; they remain the subsequent T4 work.
+This does not close T3's artifact gate, reactive epic, F3 or any learning feature.

@@ -68,6 +68,8 @@ public class SimulationInputCaptureTraceTest extends AITest {
                 Assert.assertEquals(AiNumberChoiceRecorder.range(p,ability,"CONTROLLER_NUMBER_RANGE",0,7,()->3),Integer.valueOf(3));
                 run.finishGame(collector,"TIMEOUT",null);run.finishNormal();
                 Assert.assertEquals(collector.accountingSnapshots().get(16).get("scopeComplete"),false,"Source accounting must remain explicitly incomplete after its cap");
+                Assert.assertEquals(collector.priorityAccountingSnapshots().size(),17,"Reactive accounting also retains at most 16 original sources plus its receipt");
+                Assert.assertEquals(collector.priorityAccountingSnapshots().get(16).counts().get("scopeComplete"),false);
             }
             final var start=read(file).stream().filter(r->r.get("type").getAsString().equals("AI_SUBORDINATE_CHOICE")&&r.getAsJsonObject("choice").get("status").getAsString().equals("STARTED")).findFirst().orElseThrow();
             Assert.assertEquals(start.getAsJsonObject("choice").getAsJsonObject("inputContext").getAsJsonObject("admission").get("policy").getAsString(),"HASH_THINNED_V1");

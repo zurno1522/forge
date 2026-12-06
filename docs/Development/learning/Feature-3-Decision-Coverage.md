@@ -497,7 +497,7 @@ reader/action/collector support; no reactive header or recording is active yet.
 F3-E3-T3 selected subtasks: **F3-E3-T3-ST1** strict V2 reader/root ledger/mixed
 artifact migration (Complete, scoped); **F3-E3-T3-ST2** narrow existing tracker input
 (Complete, scoped); **F3-E3-T3-ST3** bounded native parent/collector/paired activation
-(In progress); **F3-E3-T3-ST4** actual validation and scoped gap review (Planned).
+(Complete, scoped); **F3-E3-T3-ST4** actual validation and scoped gap review (In progress).
 The execution plan pins acceptance/current-version reconciliation. Native
 candidate/stage/worker and planning-child evidence remains T4, manifest T5.
 
@@ -538,3 +538,13 @@ records 167 passing Java cases and a nine-failure/one-unmarked-control red check
 Actual coordinator/evaluation-thread callbacks, exception identity and cleanup
 are covered. Resume paired ST3 activation; remaining T4 probes/worker receipts and
 T6 lineage retain their ownership.
+
+
+F3-E3-T3-ST3 is now **Complete (scoped), paired activation** after the separate
+suppression and saturation repairs. The
+[paired receipt](../assessments/F3-E3-T3/paired-activation-validation.json) records
+133 passing Java cases and 530 Python cases. Actual native V2 and unchanged V1
+transport, independent receipts/failure cutoffs and pre-start shuffle order pass.
+**ST4 is selected next/In progress** for clean-source actual artifacts/strict
+exports/compatibility. Remaining T4 source/stage/worker evidence and T5 final
+manifest are still required; no general model permission or learning is enabled.

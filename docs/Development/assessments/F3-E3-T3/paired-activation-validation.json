@@ -1,0 +1,42 @@
+{
+  "task": "F3-E3-T3-ST3",
+  "increment": "Paired collector/run activation",
+  "sourceBase": "08b8b29970c3fa954ab1025697abf6ef680efbcd",
+  "producerActivation": true,
+  "validation": {
+    "finalJavaCases": 133,
+    "pairedCollectorCases": 5,
+    "pythonCases": 530,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "files": {
+    "forge-gui-desktop/src/main/java/forge/view/SimulationTraceCollector.java": "c401c650dbca668fb326b763b5f898502e97242a05307bd02b005fd16f3a78ec",
+    "forge-gui-desktop/src/main/java/forge/view/SimulationTraceRun.java": "42fcc100ec9ca32410d8966964cea0e073f4c004cd83fd540b3f4e2e866cb710",
+    "forge-gui-desktop/src/test/java/forge/view/SimulationPriorityTraceTest.java": "e6dc869b5cc2a686a2364ea9a788978cf1e051f55a6828ba70862cab512fc8f8",
+    "forge-gui-desktop/src/test/java/forge/view/SimulationInputCaptureTraceTest.java": "2c90e7771acb649626ffab2b07d8388830ba6c2a078dc6d3f657e92d3fbcf3c7"
+  },
+  "logs": {
+    "/workspace/work/priority-paired-tests.log": "15972ed3b3455345ec097b1818fd1528fdd3ae64a2b51b707adeaaf4ad151b61",
+    "/workspace/work/priority-paired-final-tests.log": "9d3caa9679a8847174e74ebfe26211df95e6067446a4dff6682be706aa20132a",
+    "/workspace/work/priority-paired-python-tests.log": "09d686eafbadf92d5da79121cc8dbff08b371d9bfebe80421bcd2ed9e85822b0"
+  },
+  "acceptance": [
+    "Trace setup enables explicit original reactive capture only for at most sixteen retained source ledgers; separate receipt marks cap/control/unknown-actor incompleteness. Existing input capture policy still reaches later players.",
+    "RUN_STARTED declares decisionEvent=2/reactivePriority=1/priorityAccounting=1 alongside existing action/choice/combat capabilities; RUN_FINISHED emits the exact independent fixed root envelope.",
+    "Actual native reactive null and unchanged V1 land parents coexist in full/filtered and decision-only output; only V2 increments root receipt. Original shuffles precede GAME_STARTED.",
+    "Original-controller benign cleanup retains complete scope; actual controller replacement retires root capture and marks scope incomplete. Game/observer/finalization cutoff closes source/receipt ledgers outside collector locks.",
+    "Actual-written-parent receipt is independent of source emission return; failed writes cannot invent receipts. Failed game finalization still merges closed root snapshots so already written parents remain counted; primary subscriber failure/status remains visible.",
+    "Normal/timeout/exception/aborted status aggregation, legacy collector/writer failures, combat transport and native lifetime/suppression units pass. No engine rules event or native policy operation moved."
+  ],
+  "review": [
+    "Primitive planning suppression was reprioritized and completed separately in 9d808a9a91d before activation; current/earlier ledger saturation gap was reproduced/repaired separately in 08b8b29970c.",
+    "Failed-finalization receipt preservation is a current root-ledger requirement, not a claim to change existing standalone accounting semantics. Root games-accounted has its own cutoff count.",
+    "All current paired-module gaps are repaired/owned. These are unit/module transport checks, not a claim of clean-source actual CLI artifact validation or complete reactive source/worker coverage."
+  ],
+  "remaining": [
+    "F3-E3-T3-ST4 actual clean-source full/filtered and rare native artifacts, strict export validation and old-reader refusal is selected next.",
+    "Remaining T4 candidate/check/stage/worker scalar receipts and final T5 reactive manifest; broader planning-child lineage T6 and F2 reactive model permissions remain separate."
+  ]
+}

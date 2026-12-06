@@ -9,6 +9,7 @@ import forge.ai.AiChoiceEvent;
 import forge.ai.PlayerControllerAi;
 import forge.ai.AiInputCaptureConfig;
 import forge.ai.AiObservationAccounting;
+import forge.ai.AiPriorityObservationAccounting;
 import forge.card.GamePieceType;
 import forge.game.Game;
 import forge.game.GameEntityView;
@@ -44,6 +45,8 @@ final class SimulationTraceCollector {
     private final List<AiObservationAccounting> accountingSources = new ArrayList<>();
     private final Map<Long, PlayerControllerAi> accountingPlayers = new HashMap<>();
     private final AiObservationAccounting accountingReceipt = AiObservationAccounting.combatDiagnostics();
+    private final List<AiPriorityObservationAccounting> prioritySources = new ArrayList<>();
+    private final AiPriorityObservationAccounting priorityReceipt = new AiPriorityObservationAccounting();
     private final Game game;
     private final SimulationTraceWriter writer;
     private final SimulationTraceWriter decisionWriter;
@@ -100,12 +103,13 @@ final class SimulationTraceCollector {
             // Policy setup applies to every original AI; the source-ledger cap only limits accounting.
             final PlayerControllerAi ai = player.getController() instanceof PlayerControllerAi controller ? controller : null;
             if (ai != null) { ai.configureInputCapture(inputCaptureConfig); ai.configureCombatCapture(); }
-            if (participants++ >= 16) { accountingReceipt.incomplete(); continue; }
+            if (participants++ >= 16) { accountingReceipt.incomplete(); priorityReceipt.incomplete(); continue; }
             if (ai != null) {
                 accountingPlayers.put(player.getId(), ai);
                 accountingSources.add(ai.configureObservationAccounting());
+                prioritySources.add(ai.configurePriorityCapture());
             }
-            if (player.isControlled() || game.getRules().hasSharedTeamTurns()) { accountingReceipt.incomplete(); }
+            if (player.isControlled() || game.getRules().hasSharedTeamTurns()) { accountingReceipt.incomplete(); priorityReceipt.incomplete(); }
         }
         observation = game.observeEventEmission(new EventEmissionObserver() {
             @Override public void capture(final forge.game.event.Event event) {
@@ -122,7 +126,7 @@ final class SimulationTraceCollector {
             @Override public void captureObservation(final EngineObservationContext context) {
                 writeCombatEvidence(prepareCombatEvidence(context, null));
             }
-            @Override public void close() { retireCombatCaptures(); }
+            @Override public void close() { retireCombatCaptures(); retirePriorityCaptures(); }
         });
     }
 
@@ -159,6 +163,10 @@ final class SimulationTraceCollector {
         for (final PlayerControllerAi ai : accountingPlayers.values()) { ai.retireCombatCapture(); }
     }
 
+    private void retirePriorityCaptures() {
+        for (final PlayerControllerAi ai : accountingPlayers.values()) { ai.retirePriorityCapture(); }
+    }
+
     @Subscribe
     public void onGameEvent(final GameEvent event) {
         if (closed || failure != null) { return; }
@@ -166,10 +174,10 @@ final class SimulationTraceCollector {
             // Game cleanup also emits this event when an original controller remains unchanged.
             final Player player = control.player() == null ? null : game.getPlayer(control.player());
             if (player == null || player.isControlled()
-                    || player.getController() != accountingPlayers.get(player.getId())) { accountingReceipt.incomplete(); }
+                    || player.getController() != accountingPlayers.get(player.getId())) { accountingReceipt.incomplete(); priorityReceipt.incomplete(); }
             if (player != null) {
                 final PlayerControllerAi original = accountingPlayers.get(player.getId());
-                if (original != null && player.getController() != original) { original.retireCombatCapture(); }
+                if (original != null && player.getController() != original) { original.retireCombatCapture(); original.retirePriorityCapture(); }
             }
         }
         // Resolve tracker identity before taking our monitor. Tracker emission already holds
@@ -300,6 +308,10 @@ final class SimulationTraceCollector {
             final Map<String, Object> record = scoped("AI_DECISION", true);
             record.put("decision", event.data());
             write(record);
+            if (Integer.valueOf(2).equals(event.data().get("decisionSchemaVersion"))) {
+                priorityReceipt.collectorWrite();
+                if (!accountingPlayers.containsKey(event.data().get("playerId"))) { priorityReceipt.incomplete(); }
+            }
             if (Integer.valueOf(1).equals(event.data().get("actionExecutionSchemaVersion"))) {
                 for (final Object item : (List<?>) event.data().get("selectedActions")) {
                     final Map<?, ?> selected = (Map<?, ?>) item;
@@ -314,6 +326,7 @@ final class SimulationTraceCollector {
                 }
             }
         } catch (IOException | RuntimeException e) {
+            priorityReceipt.incomplete();
             failure = new IOException("Unable to collect simulation trace event AiDecisionEvent", e);
         }
     }
@@ -381,9 +394,12 @@ final class SimulationTraceCollector {
             if (finishing) {
                 game.setRecordAiDecisions(false);
                 retireCombatCaptures();
+                retirePriorityCaptures();
                 game.closeEventObservations();
                 for (final AiObservationAccounting source : accountingSources) { source.close(); }
                 accountingReceipt.close();
+                for (final AiPriorityObservationAccounting source : prioritySources) { source.close(); }
+                priorityReceipt.close();
             }
         }
         checkHealthy();
@@ -393,6 +409,13 @@ final class SimulationTraceCollector {
         final List<Map<String, Object>> snapshots = new ArrayList<>();
         for (final AiObservationAccounting source : accountingSources) { snapshots.add(source.snapshot()); }
         snapshots.add(accountingReceipt.snapshot());
+        return snapshots;
+    }
+
+    List<AiPriorityObservationAccounting.Snapshot> priorityAccountingSnapshots() {
+        final List<AiPriorityObservationAccounting.Snapshot> snapshots = new ArrayList<>();
+        for (final AiPriorityObservationAccounting source : prioritySources) { snapshots.add(source.snapshot()); }
+        snapshots.add(priorityReceipt.snapshot());
         return snapshots;
     }
 

@@ -3,6 +3,7 @@ package forge.view;
 import forge.LobbyPlayer;
 import forge.ai.LobbyPlayerAi;
 import forge.ai.AiObservationAccounting;
+import forge.ai.AiPriorityObservationAccounting;
 import forge.ai.AiInputCaptureConfig;
 import forge.deck.CardPool;
 import forge.deck.Deck;
@@ -47,8 +48,10 @@ final class SimulationTraceRun implements AutoCloseable {
     private int gamesFailed;
     private boolean finished;
     private final AiObservationAccounting observationAccounting = AiObservationAccounting.combatDiagnostics();
+    private final AiPriorityObservationAccounting priorityAccounting = new AiPriorityObservationAccounting();
     private final AiInputCaptureConfig inputCaptureConfig;
     private long gamesAccounted;
+    private long priorityGamesAccounted;
 
     private SimulationTraceRun(final SimulationTraceWriter writer, final SimulationTraceWriter decisionWriter,
             final AiInputCaptureConfig inputCaptureConfig) {
@@ -128,6 +131,9 @@ final class SimulationTraceRun implements AutoCloseable {
         record.put("choiceEventSchemaVersion", 2);
         record.put("combatChoiceSchemaVersion", 1);
         record.put("observationAccountingSchemaVersion", 2);
+        record.put("decisionEventSchemaVersion", 2);
+        record.put("reactivePrioritySchemaVersion", 1);
+        record.put("priorityObservationAccountingSchemaVersion", 1);
         record.put("runId", runId);
         record.put("pilotMode", pilotMode);
         record.put("engineRevision", System.getProperty("forge.simulation.revision", "UNKNOWN"));
@@ -190,26 +196,50 @@ final class SimulationTraceRun implements AutoCloseable {
     }
 
     void finishGame(final SimulationTraceCollector collector, final String status, final Throwable error) {
+        Throwable primary = null;
         try {
-            collector.executionFinished(status, error);
-        } catch (IOException e) {
-            observationAccounting.incomplete();
-            gamesFailed++;
-            throw new TraceFailure("Simulation trace failed while finishing game " + gamesAttempted, e);
-        }
+            try {
+                collector.executionFinished(status, error);
+            } catch (IOException e) {
+                observationAccounting.incomplete();
+                priorityAccounting.incomplete();
+                gamesFailed++;
+                throw new TraceFailure("Simulation trace failed while finishing game " + gamesAttempted, e);
+            }
 
-        switch (status) {
-            case "NORMAL" -> gamesNormal++;
-            case "TIMEOUT" -> gamesTimedOut++;
-            case "EXCEPTION" -> gamesFailed++;
-            default -> throw new IllegalArgumentException("Unknown trace game status: " + status);
-        }
-        try {
-            for (final Map<String, Object> snapshot : collector.accountingSnapshots()) { observationAccounting.merge(snapshot); }
-            gamesAccounted++;
-        } catch (RuntimeException failure) {
-            observationAccounting.incomplete();
-            throw new TraceFailure("Unable to finalize observation accounting", failure);
+            switch (status) {
+                case "NORMAL" -> gamesNormal++;
+                case "TIMEOUT" -> gamesTimedOut++;
+                case "EXCEPTION" -> gamesFailed++;
+                default -> throw new IllegalArgumentException("Unknown trace game status: " + status);
+            }
+            try {
+                for (final Map<String, Object> snapshot : collector.accountingSnapshots()) { observationAccounting.merge(snapshot); }
+                gamesAccounted++;
+            } catch (RuntimeException failure) {
+                observationAccounting.incomplete();
+                priorityAccounting.incomplete();
+                throw new TraceFailure("Unable to finalize observation accounting", failure);
+            }
+        } catch (RuntimeException | Error failure) {
+            priorityAccounting.incomplete();
+            primary = failure;
+            throw failure;
+        } finally {
+            // Source/receipt cutoffs exist even when output finalization reports a subscriber failure.
+            // Never erase already written parents from the run's independently counted receipts.
+            try {
+                final var snapshots = collector.priorityAccountingSnapshots();
+                if (snapshots.isEmpty()) { priorityAccounting.incomplete(); }
+                else {
+                    for (final var snapshot : snapshots) { priorityAccounting.merge(snapshot); }
+                    priorityGamesAccounted++;
+                }
+            } catch (RuntimeException | Error failure) {
+                priorityAccounting.incomplete();
+                if (primary != null) { if (primary != failure) { primary.addSuppressed(failure); } }
+                else { throw failure; }
+            }
         }
     }
 
@@ -235,11 +265,16 @@ final class SimulationTraceRun implements AutoCloseable {
             record.put("gamesTimedOut", gamesTimedOut);
             record.put("gamesFailed", gamesFailed);
             if (gamesAccounted != gamesAttempted) { observationAccounting.incomplete(); }
+            if (priorityGamesAccounted != gamesAttempted) { priorityAccounting.incomplete(); }
             observationAccounting.reconcileReceipts();
             observationAccounting.close();
             record.put("observationAccounting", Map.of("schemaVersion", 2,
                     "scope", "ORIGINAL_AI_STANDALONE_CALLBACKS", "cutoff", "GAME_CAPTURE_CLOSED",
                     "gamesAccounted", gamesAccounted, "counts", observationAccounting.snapshot()));
+            priorityAccounting.close();
+            record.put("priorityObservationAccounting", Map.of("schemaVersion", 1,
+                    "scope", "ORIGINAL_AI_ENGINE_REACTIVE_PRIORITY", "cutoff", "GAME_CAPTURE_CLOSED",
+                    "gamesAccounted", priorityGamesAccounted, "counts", priorityAccounting.snapshot().counts()));
             if (writer != null) { writer.write(record); }
             if (decisionWriter != null) { decisionWriter.write(record); }
             closeWriters();
