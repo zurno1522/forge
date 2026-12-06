@@ -26,6 +26,7 @@ final class AiPriorityDecisionRecorder {
     private boolean retired;
     private AiPriorityStages stages;
     private boolean stagesRequested;
+    private boolean stageFailure;
     private AiPriorityStages.Cause finalCause = AiPriorityStages.Cause.UNKNOWN;
 
     AiPriorityDecisionRecorder(final Game game, final long playerId, final long sequence,
@@ -46,7 +47,7 @@ final class AiPriorityDecisionRecorder {
     AiPriorityStages beginStages(final boolean completeScope) {
         if (!capture.coordinatorThread() || !capture.open()) { return null; }
         synchronized (this) {
-            if (retired || preparing || claimed) { return null; }
+            if (retired || preparing || claimed || stageFailure) { return null; }
             stagesRequested = true;
             if (stages == null) { stages = AiPriorityStages.begin(capture, completeScope); }
             return stages;
@@ -57,6 +58,15 @@ final class AiPriorityDecisionRecorder {
     void finalCause(final AiPriorityStages.Cause value) {
         if (value == null || !capture.coordinatorThread() || !capture.open()) { return; }
         synchronized (this) { if (!retired && !preparing && !claimed) { finalCause = value; } }
+    }
+
+    void stageFailed(final RuntimeException failure) {
+        synchronized (this) {
+            if (retired || preparing || claimed) { return; }
+            stagesRequested = true; stageFailure = true;
+            if (stages != null) { stages.failed(); }
+        }
+        capture.observationFailure(failure);
     }
 
     private boolean current(final AiActionTracker source) {
@@ -97,7 +107,7 @@ final class AiPriorityDecisionRecorder {
             final long elapsed = Math.max(0, System.nanoTime() - started);
             final AiPriorityStages currentStages = stages;
             final Map<String, Object> stageProjection = currentStages != null ? currentStages.snapshot()
-                    : stagesRequested ? AiPriorityCapture.unavailable(capture.unavailableReason()) : null;
+                    : stagesRequested ? AiPriorityCapture.unavailable(stageFailure ? "CAPTURE_FAILED" : capture.unavailableReason()) : null;
             final var result = status == Status.ERROR ? null : capture.returned(chosen, decisionId, playerId);
             final var diagnostics = capture.unsupportedDiagnostics();
             final Map<String, Object> value = new LinkedHashMap<>();

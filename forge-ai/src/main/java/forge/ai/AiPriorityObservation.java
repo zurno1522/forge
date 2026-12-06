@@ -118,6 +118,54 @@ final class AiPriorityObservation {
 
         synchronized boolean suppressesPlanning() { return !retired && planning; }
 
+        private synchronized AiPriorityDecisionRecorder stageOwner() { return retired || nativeFinished ? null : recorder; }
+
+        void beginStages() {
+            final var current = stageOwner();
+            if (current != null) {
+                try { current.beginStages(true); }
+                catch (RuntimeException failure) { current.stageFailed(failure); }
+            }
+        }
+
+        void branch(final AiPriorityStages.Branch value) { stage(AiPriorityStages.Point.POLICY_BRANCH, value, false, null); }
+        void mustRespond(final boolean value) { stage(AiPriorityStages.Point.MUST_RESPOND, null, value, null); }
+        void searchMode(final AiPriorityStages.SearchMode value) { stage(AiPriorityStages.Point.SEARCH_MODE, value, false, null); }
+        void searchResult(final forge.ai.simulation.FlatMonteCarloPicker.Result value) { stage(AiPriorityStages.Point.SEARCH_RESULT, null, false, value); }
+        void targetApplication(final boolean value) { stage(AiPriorityStages.Point.TARGET_APPLICATION, null, value, null); }
+        void finalRecheck(final boolean value) { stage(AiPriorityStages.Point.FINAL_RECHECK, null, value, null); }
+        void fallback(final AiPriorityStages.Fallback value) { stage(AiPriorityStages.Point.FALLBACK, value, false, null); }
+        void ownStackVeto() { stage(AiPriorityStages.Point.OWN_STACK_VETO, null, true, null); }
+
+        void cause(final AiPriorityStages.Cause value) {
+            final var current = stageOwner();
+            if (current != null) {
+                try { current.finalCause(value); }
+                catch (RuntimeException failure) { current.stageFailed(failure); }
+            }
+        }
+
+        /** Typed immediate dispatch only: no provider/callback allocation or root capture on a worker. */
+        private void stage(final AiPriorityStages.Point point, final Enum<?> tag, final boolean scalar,
+                final forge.ai.simulation.FlatMonteCarloPicker.Result result) {
+            final var current = stageOwner();
+            if (current == null) { return; }
+            try {
+                final var facts = current.beginStages(true);
+                if (facts == null) { return; }
+                switch (point) {
+                    case POLICY_BRANCH -> facts.branch((AiPriorityStages.Branch) tag);
+                    case MUST_RESPOND -> facts.mustRespond(scalar);
+                    case SEARCH_MODE -> facts.searchMode((AiPriorityStages.SearchMode) tag);
+                    case SEARCH_RESULT -> facts.searchResult(result);
+                    case TARGET_APPLICATION -> facts.targetApplication(scalar);
+                    case FINAL_RECHECK -> facts.finalRecheck(scalar);
+                    case FALLBACK -> facts.fallback((AiPriorityStages.Fallback) tag);
+                    case OWN_STACK_VETO -> facts.ownStackVeto();
+                }
+            } catch (RuntimeException failure) { current.stageFailed(failure); }
+        }
+
         private synchronized void omit(final AiPriorityObservationAccounting.Omission reason) {
             if (!omissionAssigned) { omissionAssigned = true; scope.omission(reason); }
         }

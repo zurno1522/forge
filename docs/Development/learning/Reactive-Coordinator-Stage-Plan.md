@@ -93,3 +93,13 @@ The first increment is delivered with
 Larger atomic reservations that cannot fit do not poison later smaller optional
 reads; already charged work is not refunded. Unsupported empty snapshots seal
 just like populated snapshots. Native point wiring remains the next increment.
+
+The second increment wires the audited coordinator points with explicit optional
+Invocation arguments. [Validation](../assessments/F3-E3-T4/coordinator-wiring-validation.json)
+records actual branch/helper tests and the wider recorder/collector/legacy suite.
+Review preserves native short-circuiting, helper signatures used by legacy
+callers, worker predicates and publication timing. An observation setup failure
+stops that projection permanently; later hooks cannot retry into a false
+COMPLETE history. Stage coverage now describes the audited coordinator scope;
+candidate/check/worker projections remain unsupported. Clean-source actual
+artifacts are still the next independent increment before ST2 completion.

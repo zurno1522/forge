@@ -2125,3 +2125,23 @@ references are not added to native workers. No current storage defect remains
 unassigned. The next independent ST2 increment is explicit native coordinator
 wiring, followed by actual artifacts/gap review. Unwired/default projections stay
 unsupported; do not interpret the storage delivery as complete source coverage.
+
+
+## F3-E3-T4-ST2 coordinator wiring increment completion/review
+
+Explicit coordinator hooks are delivered with 236 passing Java cases and
+530 passing Python cases. The [wiring receipt](../assessments/F3-E3-T4/coordinator-wiring-validation.json)
+distinguishes actual native paths from controlled search/availability helpers.
+Current search facts, actual target/recheck outcomes, known wait/hold/veto and
+direct fallback null causes are recorded; unobserved worker-to-null causes remain
+UNKNOWN. Stage RuntimeException/optional expiry goes to health while native
+policy continues; a failed setup cannot retry into a false complete history.
+
+Whitespace-independent source review found no native predicate/check/RNG/worker/
+deadline reordering or extra evaluation; original exceptions, return values and
+publication timing pass existing regression tests. Native workers retain no new
+root/provider. No unassigned current-scope implementation defect remains.
+ST2 stays In progress: select its clean-source actual paired-artifact gate next,
+including heuristic and MC games, strict reader comparison, actual stage/cause
+examples and source-witness limitations. Remaining T4 candidate/check/worker
+receipts and T5 final manifest retain their owners.

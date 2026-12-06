@@ -1868,9 +1868,9 @@ public class AiController {
             final List<SpellAbility> chosen;
             if (invocation != null && invocation.suppressesPlanning()) {
                 final boolean previousPlanning = AiPlanningSuppression.enter(true);
-                try { chosen = chooseSpellAbilityToPlayImpl(); }
+                try { chosen = chooseSpellAbilityToPlayImpl(invocation); }
                 finally { AiPlanningSuppression.restore(previousPlanning); }
-            } else { chosen = chooseSpellAbilityToPlayImpl(); }
+            } else { chosen = chooseSpellAbilityToPlayImpl(invocation); }
             if (SimAudit.ENABLED) {
                 SimAudit.afterChoice(game, player, chosen);
             }
@@ -1962,7 +1962,8 @@ public class AiController {
         return heuristicAbilities;
     }
 
-    private List<SpellAbility> chooseSpellAbilityToPlayImpl() {
+    private List<SpellAbility> chooseSpellAbilityToPlayImpl(final AiPriorityObservation.Invocation source) {
+        if (source != null) { source.beginStages(); }
         AiCache.clear();
         // Reset cached predicted combat, as it may be stale. It will be
         // re-created if needed and used for any AI logic that needs it.
@@ -1974,6 +1975,7 @@ public class AiController {
         memory.clearMemorySet(AiCardMemory.MemorySet.HELD_MANA_SOURCES_FOR_NEXT_SPELL);
 
         if (waitsForMainPhase()) {
+            if (source != null) { source.branch(AiPriorityStages.Branch.WAIT); source.cause(AiPriorityStages.Cause.WAIT_FOR_MAIN); }
             return null; // nothing to do before the first main phase
         }
 
@@ -1989,6 +1991,7 @@ public class AiController {
                     ComputerUtilAbility.getSpellAbilities(playBeforeLand, player), false
             );
             if (wantToPlayBeforeLand != null) {
+                if (source != null) { source.branch(AiPriorityStages.Branch.BEFORE_LAND); }
                 return singleSpellAbilityList(wantToPlayBeforeLand);
             }
         }
@@ -2007,13 +2010,15 @@ public class AiController {
                     if (!abilities.isEmpty()) {
                         // TODO extend this logic to evaluate MDFC with both sides land
                         if (decisionRecorder != null) { decisionRecorder.lands(landsWannaPlay, abilities.get(0)); }
-                        return refineLandChoice(landsWannaPlay, abilities);
+                        final List<SpellAbility> chosen = refineLandChoice(landsWannaPlay, abilities);
+                        if (source != null) { source.branch(AiPriorityStages.Branch.LAND_RETURN); }
+                        return chosen;
                     }
                 }
             }
         }
 
-        return singleSpellAbilityList(getSpellAbilityToPlay());
+        return singleSpellAbilityList(getSpellAbilityToPlay(source));
     }
 
     /**
@@ -2182,7 +2187,7 @@ public class AiController {
         return true;
     }
 
-    private SpellAbility getSpellAbilityToPlay() {
+    private SpellAbility getSpellAbilityToPlay(final AiPriorityObservation.Invocation source) {
         if (skipped != null) {
             //FIXME: this is for failed SA to skip temporarily, don't know why AI computation for mana fails, maybe due to auto mana compute?
             for (SpellAbility sa : skipped) {
@@ -2204,23 +2209,27 @@ public class AiController {
             // Stiflenought: the AI's own "sacrifice it unless" trigger is answered with Stifle, which nothing else would do
             final SpellAbility stifle = StifleCombo.stifleOwnTrigger(player, top);
             if (stifle != null) {
+                if (source != null) { source.branch(AiPriorityStages.Branch.OWN_COMBO); }
                 return stifle;
             }
             if (stormSolver != null && stormSolver.expectsResponse(player)) {
                 // a line of the tutor storm solver answers its own spell (Lion's Eye Diamond with Infernal Tutor on the stack)
                 final SpellAbility response = stormSolver.next(player, deckPlan(player).combos);
                 if (response != null) {
+                    if (source != null) { source.branch(AiPriorityStages.Branch.OWN_COMBO); }
                     return response;
                 }
             }
             // Thassa's Oracle trigger on the stack: Demonic Consultation exiles the library in response, the Oracle wins
             final SpellAbility consultation = ConsultationWin.response(player);
             if (consultation != null) {
+                if (source != null) { source.branch(AiPriorityStages.Branch.OWN_COMBO); }
                 return consultation;
             }
             // Breakthrough on the stack: Lion's Eye Diamond puts the dredgers into the graveyard before the four draws
             final SpellAbility diamond = DredgeLine.response(player, deckPlan(player).combos);
             if (diamond != null) {
+                if (source != null) { source.branch(AiPriorityStages.Branch.OWN_COMBO); }
                 return diamond;
             }
         }
@@ -2231,6 +2240,7 @@ public class AiController {
             mustRespond = top.hasParam("AIRespondsToOwnAbility"); // Forced combos (currently defined for Sensei's Divining Top)
             mustRespond |= top.isTrigger() && top.getTrigger().isKeyword(Keyword.EVOKE); // Evoke sacrifice trigger
         }
+        if (source != null) { source.mustRespond(mustRespond); }
         if (topOwnedByAI) {
             // AI's own spell: should probably let my stuff resolve first, but may want to copy the SA or respond to it
             // in a scripted timed fashion.
@@ -2239,6 +2249,7 @@ public class AiController {
                 saList = ComputerUtilAbility.getSpellAbilities(cards, player); // get the SA list early to check for copy SAs
                 if (ComputerUtilAbility.getFirstCopySASpell(saList) == null) {
                     // Nothing to copy the spell with, so do nothing.
+                    if (source != null) { source.cause(AiPriorityStages.Cause.OWN_STACK_NO_RESPONSE); }
                     return null;
                 }
             }
@@ -2247,15 +2258,28 @@ public class AiController {
         // Monte Carlo on the opponent's turn (or in response to their spell): then the heuristic counter is only one of
         // the candidates, to be compared with passing and with what else the AI could do with the mana.
         final FlatMonteCarloPicker.Mode reactiveMode = reactiveMonteCarloMode(mustRespond);
+        if (source != null && reactiveMode != null) {
+            source.searchMode(switch (reactiveMode) {
+                case RESPOND -> AiPriorityStages.SearchMode.RESPOND;
+                case BLOCKED -> AiPriorityStages.SearchMode.BLOCKED;
+                case END_STEP -> AiPriorityStages.SearchMode.END_STEP;
+                default -> null;
+            });
+        }
         SpellAbility heuristicCounter = null;
         if (!game.getStack().isEmpty()) {
             SpellAbility counter = chooseCounterSpell(getPlayableCounters(cards));
-            if (counter != null && reactiveMode == null) return counter;
+            if (counter != null && reactiveMode == null) {
+                if (source != null) { source.branch(AiPriorityStages.Branch.COUNTER_RETURN); }
+                return counter;
+            }
             heuristicCounter = counter;
 
             SpellAbility counterETB = chooseSpellAbilityToPlayFromList(getPossibleETBCounters(), false);
-            if (counterETB != null)
+            if (counterETB != null) {
+                if (source != null) { source.branch(AiPriorityStages.Branch.ETB_COUNTER_RETURN); }
                 return counterETB;
+            }
         }
 
         if (saList.isEmpty()) {
@@ -2296,32 +2320,39 @@ public class AiController {
         if (flatMc) {
             final SpellAbility vault = VaultLoop.sureCast(player, saList);
             if (vault != null) {
+                if (source != null) { source.branch(AiPriorityStages.Branch.DIRECT_COMBO); }
                 return vault; // Time Vault and what untaps it: an extra turn every turn, no rollouts needed
             }
             final SpellAbility oracle = ConsultationWin.sureCast(player, saList);
             if (oracle != null) {
+                if (source != null) { source.branch(AiPriorityStages.Branch.DIRECT_COMBO); }
                 return oracle; // Thassa's Oracle with Demonic Consultation in hand: cast it, the Consultation answers its trigger
             }
             final SpellAbility pileDraw = DoomsdayPile.sureDraw(player, saList);
             if (pileDraw != null && !hasFailedToCast(pileDraw)) {
+                if (source != null) { source.branch(AiPriorityStages.Branch.DIRECT_COMBO); }
                 return pileDraw; // Doomsday has cut the library: draw through the pile to the Oracle
             }
             final SpellAbility will = WillReplay.sureCast(player, saList);
             if (will != null) {
+                if (source != null) { source.branch(AiPriorityStages.Branch.DIRECT_COMBO); }
                 return will; // Yawgmoth's Will with Time Walk, a Mox or Black Lotus in the graveyard
             }
             final SpellAbility orchard = OathTiming.sureCast(player);
             if (orchard != null) {
+                if (source != null) { source.branch(AiPriorityStages.Branch.DIRECT_COMBO); }
                 return orchard; // Oath of Druids: the opponent is given a creature at its end step so that the upkeep trigger works
             }
             final SpellAbility dreadReturn = DreadReturnWin.sureCast(player, saList);
             if (dreadReturn != null) {
+                if (source != null) { source.branch(AiPriorityStages.Branch.DIRECT_COMBO); }
                 return dreadReturn; // Oops! All Spells: the flashback of Dread Return brings the Oracle back to an empty library
             }
             final SpellAbility donateFinish = DonateCombo.sureFinish(player, saList);
             if (donateFinish != null) {
                 if (!hasFailedToCast(donateFinish)) {
                     lastFlatMcResult = null;
+                    if (source != null) { source.branch(AiPriorityStages.Branch.DIRECT_COMBO); }
                     return donateFinish; // Removing donated Illusions now makes the only opponent lose 20 life.
                 }
                 for (SpellAbility ability = donateFinish; ability != null; ability = ability.getSubAbility()) {
@@ -2333,14 +2364,17 @@ public class AiController {
             }
             final SpellAbility loop = LoopRunner.next(player, saList, this::loopApproved);
             if (loop != null) {
+                if (source != null) { source.branch(AiPriorityStages.Branch.DIRECT_COMBO); }
                 return loop; // a loop of the combo list is on the table: one more round of it
             }
             final SpellAbility finish = ComboAssembly.finish(player, saList, this::assemblyApproved);
             if (finish != null) {
+                if (source != null) { source.branch(AiPriorityStages.Branch.DIRECT_COMBO); }
                 return finish; // a draw that takes the opponent's whole library: they lose at their next draw
             }
             final SpellAbility assembly = ComboAssembly.next(player, saList, this::assemblyApproved);
             if (assembly != null) {
+                if (source != null) { source.branch(AiPriorityStages.Branch.DIRECT_COMBO); }
                 return assembly; // a catalogued combo whose other cards are all in play or in hand: put it together
             }
         }
@@ -2348,14 +2382,17 @@ public class AiController {
             // Stiflenought: the Dreadnought is cast as soon as its Stifle can be paid for as well, without rollouts
             final SpellAbility sureStifle = StifleCombo.sureCast(player, saList);
             if (sureStifle != null) {
+                if (source != null) { source.branch(AiPriorityStages.Branch.DIRECT_COMBO); }
                 return sureStifle;
             }
             final SpellAbility sure = deckPlan(player).combos.sureMadnessPlay(player, saList);
             if (sure != null) {
+                if (source != null) { source.branch(AiPriorityStages.Branch.DIRECT_COMBO); }
                 return sure; // safe and sure: no rollouts needed
             }
             final SpellAbility cut = deckPlan(player).combos.sureCutPlay(player, saList);
             if (cut != null) {
+                if (source != null) { source.branch(AiPriorityStages.Branch.DIRECT_COMBO); }
                 return cut; // the library cut with a finisher in place: no rollouts needed
             }
             if (deckPlan(player).combos.has(ComboPlan.Kind.TUTOR_STORM)) {
@@ -2364,6 +2401,7 @@ public class AiController {
                 }
                 final SpellAbility solved = stormSolver.next(player, deckPlan(player).combos);
                 if (solved != null) {
+                    if (source != null) { source.branch(AiPriorityStages.Branch.DIRECT_COMBO); }
                     return solved; // a line that wins this turn was found: follow it instead of guessing
                 }
             }
@@ -2372,7 +2410,8 @@ public class AiController {
         SpellAbility chosenSa;
         lastFlatMcResult = null;
         if (reactiveMode != null) {
-            chosenSa = chooseReactively(reactiveMode, saList, heuristicCounter, cards, top);
+            if (source != null) { source.branch(AiPriorityStages.Branch.REACTIVE_SEARCH); }
+            chosenSa = chooseReactively(reactiveMode, saList, heuristicCounter, cards, top, source);
         } else if (usesFlatMonteCarlo(mustRespond)) {
             // Same heuristics as always, but keep the first few plays they approve of and let rollouts compare them.
             final FlatMonteCarloPicker.Config mcCfg = flatMonteCarloConfig();
@@ -2396,10 +2435,12 @@ public class AiController {
                 chosenSa = approved.isEmpty() ? null : approved.get(0);
             }
         } else {
+            if (source != null) { source.branch(AiPriorityStages.Branch.HEURISTIC); source.fallback(AiPriorityStages.Fallback.HEURISTIC_ONLY); }
             chosenSa = chooseSpellAbilityToPlayFromList(saList, true);
         }
 
         if (topOwnedByAI && !mustRespond && chosenSa != ComputerUtilAbility.getFirstCopySASpell(saList)) {
+            if (source != null) { source.ownStackVeto(); source.cause(AiPriorityStages.Cause.OWN_STACK_VETO); }
             return null; // not planning to copy the spell and not marked as something the AI would respond to
         }
 
@@ -2465,9 +2506,11 @@ public class AiController {
      * nothing castable there is nothing to decide and no rollout is spent.
      */
     private SpellAbility chooseReactively(final FlatMonteCarloPicker.Mode mode, final List<SpellAbility> saList,
-                                          final SpellAbility heuristicCounter, final CardCollection cards, final SpellAbility top) {
+                                          final SpellAbility heuristicCounter, final CardCollection cards, final SpellAbility top,
+                                          final AiPriorityObservation.Invocation source) {
         final FlatMonteCarloPicker.Config cfg = flatMonteCarloConfig();
         if (cfg == null || !cfg.reactive) {
+            if (source != null) { source.fallback(cfg == null ? AiPriorityStages.Fallback.NO_BUDGET : AiPriorityStages.Fallback.NO_CONFIG); }
             return heuristicCounter != null ? heuristicCounter : chooseSpellAbilityToPlayFromList(saList, true);
         }
         if (mode == FlatMonteCarloPicker.Mode.END_STEP) {
@@ -2546,7 +2589,7 @@ public class AiController {
             return null; // nothing to do with this priority: pass, at no cost
         }
         try {
-            final SpellAbility chosen = refineWithFlatMonteCarlo(shown, extras, cfg, mode);
+            final SpellAbility chosen = refineWithFlatMonteCarlo(shown, extras, cfg, mode, source);
             if (lastFlatMcResult != null) {
                 FlatMonteCarloStats.noteReactiveResult(mode, lastFlatMcResult, shown.isEmpty() ? null : shown.get(0));
             }
@@ -2561,6 +2604,10 @@ public class AiController {
         } catch (final RuntimeException e) {
             noteFlatMcOutcome("error");
             FlatMonteCarloStats.noteFailure("reactive: " + e);
+            if (source != null) {
+                source.fallback(AiPriorityStages.Fallback.SEARCH_ERROR);
+                if (shown.isEmpty()) { source.cause(AiPriorityStages.Cause.FALLBACK_NO_PLAY); }
+            }
             return shown.isEmpty() ? null : shown.get(0);
         }
     }
@@ -2620,6 +2667,12 @@ public class AiController {
 
     private SpellAbility refineWithFlatMonteCarlo(final List<SpellAbility> approvedIn, final List<SpellAbility> extras,
                                                   final FlatMonteCarloPicker.Config cfg, final FlatMonteCarloPicker.Mode mode) {
+        return refineWithFlatMonteCarlo(approvedIn, extras, cfg, mode, null);
+    }
+
+    private SpellAbility refineWithFlatMonteCarlo(final List<SpellAbility> approvedIn, final List<SpellAbility> extras,
+            final FlatMonteCarloPicker.Config cfg, final FlatMonteCarloPicker.Mode mode,
+            final AiPriorityObservation.Invocation source) {
         if (approvedIn.isEmpty() && extras.isEmpty()) {
             return null;
         }
@@ -2658,9 +2711,14 @@ public class AiController {
             }
         }
         if (approved.isEmpty() && extras.isEmpty()) {
+            if (source != null) { source.fallback(AiPriorityStages.Fallback.GUARD_REFUSED); source.cause(AiPriorityStages.Cause.FALLBACK_NO_PLAY); }
             return null;
         }
         if (cfg == null) { // out of budget
+            if (source != null) {
+                source.fallback(AiPriorityStages.Fallback.NO_BUDGET);
+                if (approved.isEmpty()) { source.cause(AiPriorityStages.Cause.FALLBACK_NO_PLAY); }
+            }
             return approved.isEmpty() ? null : approved.get(0); // out of budget
         }
         if (mode == FlatMonteCarloPicker.Mode.MAIN && extras.isEmpty() && approved.size() < 2
@@ -2671,20 +2729,30 @@ public class AiController {
         // legend that is already in play): such a line is not simulated, and never played either (see below).
         final FlatMonteCarloPicker.Result result = FlatMonteCarloPicker.choose(player, approved, extras, cfg,
                 sa -> playDecisionStable(sa) == AiPlayDecision.WillPlay && guardProblem(sa, null, saveCantrips) == null, mode);
+        if (source != null) { source.searchResult(result); }
         lastFlatMcResult = result;
         FlatMonteCarloStats.record(result);
         flatMcTurnSpentNanos += result.elapsedNanos;
         noteFlatMcOutcome(result.reason);
         if (result.hold) {
+            if (source != null) { source.cause(AiPriorityStages.Cause.SEARCH_HOLD); }
             return null; // pass priority with the mana still available
         }
         if (extras.contains(result.choice)) {
             // A discovered play: the heuristics never approved it, so there is nothing for them to re-check. Make sure
             // it is still aimed where the rollouts liked it, and that it can still be paid for.
-            if (result.target != null && !applySearchTarget(result.choice, result.target, AiDecisionRecorder.SearchTargetOperation.DISCOVERED_TARGET)) {
+            if (result.target != null && !applySearchTarget(result.choice, result.target, AiDecisionRecorder.SearchTargetOperation.DISCOVERED_TARGET, source)) {
+                if (source != null) {
+                    source.fallback(AiPriorityStages.Fallback.RECHECK_REFUSED);
+                    if (approved.isEmpty()) { source.cause(AiPriorityStages.Cause.FALLBACK_NO_PLAY); }
+                }
                 return approved.isEmpty() ? null : approved.get(0);
             }
             if (guardProblem(result.choice, null, saveCantrips) != null) {
+                if (source != null) {
+                    source.fallback(AiPriorityStages.Fallback.GUARD_REFUSED);
+                    if (approved.isEmpty()) { source.cause(AiPriorityStages.Cause.FALLBACK_NO_PLAY); }
+                }
                 return approved.isEmpty() ? null : approved.get(0);
             }
             result.choice.setActivatingPlayer(player);
@@ -2712,36 +2780,42 @@ public class AiController {
                     approvedTargets++;
                 }
             }
-            final boolean willPlay = revalidateSearchTarget(sa); // asked once: the answer can roll dice
+            final boolean willPlay = revalidateSearchTarget(sa, source); // asked once: the answer can roll dice
             if (!willPlay && sa == result.choice) {
                 // The heuristics are not deterministic (several of them roll dice, some remember what they planned) and
                 // said yes a moment ago when they approved this play, and the rollouts confirmed it: Monte Carlo's
                 // verdict stands, aimed where it was (a single target, still legal) if the play aims at all.
                 final boolean aimOk = !sa.usesTargeting()
-                        || (result.target == null && approvedTargets == 1 && applySearchTarget(sa, approvedTarget, AiDecisionRecorder.SearchTargetOperation.RESTORE_APPROVED_TARGET));
+                        || (result.target == null && approvedTargets == 1 && applySearchTarget(sa, approvedTarget, AiDecisionRecorder.SearchTargetOperation.RESTORE_APPROVED_TARGET, source));
                 if (aimOk && isStillCastable(sa) && guardProblem(sa, null, saveCantrips) == null) {
                     return sa;
                 }
             }
             if (willPlay) {
-                if (sa == result.choice && result.target != null && !applySearchTarget(sa, result.target, AiDecisionRecorder.SearchTargetOperation.ROLLOUT_TARGET_OVERRIDE)
-                        && !revalidateSearchTarget(sa)) {
+                if (sa == result.choice && result.target != null && !applySearchTarget(sa, result.target, AiDecisionRecorder.SearchTargetOperation.ROLLOUT_TARGET_OVERRIDE, source)
+                        && !revalidateSearchTarget(sa, source)) {
                     continue; // the other target is no longer legal and the heuristics gave the play up as well
                 }
-                if (guardProblem(sa, null, saveCantrips) != null && !reaimedWithoutProblem(sa, saveCantrips)) {
+                if (guardProblem(sa, null, saveCantrips) != null && !reaimedWithoutProblem(sa, saveCantrips, source)) {
                     FlatMonteCarloStats.noteRejected("ComboGuard:late");
                     continue; // the heuristics aimed it at the legend that is already in play, and nothing else will do
                 }
                 return sa;
             }
         }
+        if (source != null) { source.fallback(AiPriorityStages.Fallback.RECHECK_REFUSED); source.cause(AiPriorityStages.Cause.FALLBACK_NO_PLAY); }
         return null;
     }
 
     /** Another target for a play the heuristics aimed at a legend the AI already has: the first one the guard accepts. */
     private boolean reaimedWithoutProblem(final SpellAbility sa, final boolean saveCantrips) {
+        return reaimedWithoutProblem(sa, saveCantrips, null);
+    }
+
+    private boolean reaimedWithoutProblem(final SpellAbility sa, final boolean saveCantrips,
+            final AiPriorityObservation.Invocation source) {
         for (final GameObject target : FlatMonteCarloPicker.alternativeTargets(player, sa, 3)) {
-            if (applySearchTarget(sa, target, AiDecisionRecorder.SearchTargetOperation.GUARD_REAIM) && guardProblem(sa, null, saveCantrips) == null) {
+            if (applySearchTarget(sa, target, AiDecisionRecorder.SearchTargetOperation.GUARD_REAIM, source) && guardProblem(sa, null, saveCantrips) == null) {
                 return true;
             }
         }
@@ -2750,16 +2824,29 @@ public class AiController {
 
     private boolean applySearchTarget(final SpellAbility sa, final GameObject target,
             final AiDecisionRecorder.SearchTargetOperation operation) {
+        return applySearchTarget(sa, target, operation, null);
+    }
+
+    private boolean applySearchTarget(final SpellAbility sa, final GameObject target,
+            final AiDecisionRecorder.SearchTargetOperation operation, final AiPriorityObservation.Invocation source) {
         final AiDecisionRecorder recorder = decisionRecorder;
-        return recorder == null ? FlatMonteCarloPicker.applyTarget(sa, target)
+        final boolean accepted = recorder == null ? FlatMonteCarloPicker.applyTarget(sa, target)
                 : recorder.searchTargets(sa, operation, target, () -> FlatMonteCarloPicker.applyTarget(sa, target));
+        if (source != null) { source.targetApplication(accepted); }
+        return accepted;
     }
 
     private boolean revalidateSearchTarget(final SpellAbility sa) {
+        return revalidateSearchTarget(sa, null);
+    }
+
+    private boolean revalidateSearchTarget(final SpellAbility sa, final AiPriorityObservation.Invocation source) {
         final AiDecisionRecorder recorder = decisionRecorder;
-        return recorder == null ? playDecisionStable(sa) == AiPlayDecision.WillPlay
+        final boolean accepted = recorder == null ? playDecisionStable(sa) == AiPlayDecision.WillPlay
                 : recorder.searchTargets(sa, AiDecisionRecorder.SearchTargetOperation.HEURISTIC_REVALIDATION, null,
                         () -> playDecisionStable(sa) == AiPlayDecision.WillPlay);
+        if (source != null) { source.finalRecheck(accepted); }
+        return accepted;
     }
 
     /** Forces Monte Carlo on or off for this player only (null: follow the game setting). Used for A/B comparisons. */

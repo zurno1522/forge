@@ -1,0 +1,39 @@
+{
+  "task": "F3-E3-T4-ST2",
+  "increment": "Explicit native coordinator wiring",
+  "baseRevision": "b3f00fde0ab",
+  "javaLog": "/workspace/work/priority-coordinator-final-tests.log",
+  "focusedCases": 14,
+  "pythonCases": 530,
+  "pythonLog": "/workspace/work/priority-coordinator-python-tests.log",
+  "nativeChanges": "Typed facts after existing computations; optional owned Invocation propagated only on the coordinator, with legacy helper wrappers left unowned.",
+  "review": [
+    "All nine audited point shapes are wired; no additional native predicate, target, cost, RNG, rollout, wait, cancel or deadline operation is introduced.",
+    "The actual current Result is copied where returned; lastFlatMcResult is unchanged native history only.",
+    "Stage RuntimeException, including optional expiry, records health and stops its projection; setup failure cannot retry into a false complete projection.",
+    "Native return identity, short circuit order, cleanup, outer expiry and publication-before-disarm remain native.",
+    "No Invocation is captured in a worker or rollout predicate.",
+    "Sampling, local/shared budgets, caps and immutable sealing remain storage-owned."
+  ],
+  "focusedEvidence": [
+    "Actual native WAIT, OWN_STACK_NO_RESPONSE, heuristic unknown and MC empty-pool unknown paths.",
+    "Actual final copy-veto with a controlled copy availability collaborator.",
+    "Actual refinement hold/current-result, late recheck restoration, guard/no-budget fallback and discovered-target refusal with a controlled search collaborator.",
+    "Runtime/Expired observation setup failure records health once while native wait completes; failed partial prefix cannot resume.",
+    "Legacy target helper wrapper cannot append to an ambient outer question."
+  ],
+  "remaining": [
+    "Clean-source full/filtered actual game and native fixture gate is the next independent increment of this same ST2.",
+    "Specific card shortcuts/config/search-error source branches need final T5 witness disclosure; wiring does not certify every card branch.",
+    "Candidate/check and worker receipts remain subsequent T4 increments, including unresolved worker-to-null causality.",
+    "Reactive model input F2-E1-T5, planning-child lineage F3-E3-T6 and worker termination F4-E1-T5 remain separate."
+  ],
+  "javaCases": 236,
+  "sourceSha256": {
+    "AiPriorityStages.java": "89209d61a95e7dd9cc23503f7ad8242d94d4e3763eca12a85717042e445c1524",
+    "AiPriorityObservationAccounting.java": "78b07c571514a48e0a000cd9944cb477dc11bf70b436730528006a69397959a3",
+    "AiPriorityDecisionRecorder.java": "0948066c5f0b98130048bc00ddb885ef5bf0b0dd6c65520afda78626bb4a5ee9",
+    "AiPriorityObservation.java": "aea9272a56f94d51e27412f7cad293b14470ed6e88b2a2a64bb1c9be23280c7d",
+    "AiPriorityCapture.java": "b0e71d5ecbbb96ac67fdc98299788dda436255e380e24f7f646f426fe6ece6fb"
+  }
+}

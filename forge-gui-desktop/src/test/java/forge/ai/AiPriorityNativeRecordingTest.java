@@ -67,7 +67,7 @@ public class AiPriorityNativeRecordingTest extends AITest {
         Assert.assertEquals(f.parents.size(), 1); final var parent = f.parents.get(0);
         Assert.assertEquals(terminalDeadlines.size(), 1); Assert.assertNotEquals(terminalDeadlines.get(0).longValue(), Long.MAX_VALUE);
         Assert.assertEquals(parent.get("decisionSchemaVersion"), 2); Assert.assertEquals(parent.get("nativeReturn"), "NULL_LIST");
-        Assert.assertEquals(parent.get("status"), "COMPLETED"); Assert.assertEquals(parent.get("passCause"), "UNKNOWN");
+        Assert.assertEquals(parent.get("status"), "COMPLETED"); Assert.assertEquals(parent.get("passCause"), "WAIT_FOR_MAIN");
         Assert.assertEquals(count(f, "callbackReturned"), 1); Assert.assertEquals(count(f, "callbackThrew"), 0);
         Assert.assertEquals(count(f, "prepared"), 1); Assert.assertEquals(count(f, "finished"), 1);
         Assert.assertNull(get(get(f.brain, "priorityObservation"), "active")); close(f);

@@ -159,6 +159,8 @@ final class AiPriorityCapture {
         }
     }
 
+    void observationFailure(final RuntimeException failure) { failed(failure); }
+
     Map<String, Object> entry() {
         try {
             final PriorityDecisionRequest received = read(() -> request);

@@ -15,6 +15,7 @@ final class AiPriorityStages {
     enum Fallback { NO_CONFIG, NO_BUDGET, SEARCH_ERROR, RECHECK_REFUSED, GUARD_REFUSED, HEURISTIC_ONLY }
     enum Cause { UNKNOWN, WAIT_FOR_MAIN, OWN_STACK_NO_RESPONSE, OWN_STACK_VETO, SEARCH_HOLD, FALLBACK_NO_PLAY,
         NO_APPROVED_CANDIDATES, EVALUATION_TIMEOUT, EVALUATION_INTERRUPTED, EVALUATION_ERROR }
+    enum Point { POLICY_BRANCH, MUST_RESPOND, SEARCH_MODE, SEARCH_RESULT, TARGET_APPLICATION, FINAL_RECHECK, FALLBACK, OWN_STACK_VETO }
 
     private final AiPriorityCapture capture;
     private final boolean completeScope;
@@ -90,6 +91,8 @@ final class AiPriorityStages {
     }
 
     boolean ownStackVeto() { return prepare(1) && append("OWN_STACK_VETO", Map.of("applied", true)); }
+
+    void failed() { if (capture.coordinatorThread() && frozen == null) { stopped = "CAPTURE_FAILED"; } }
 
     Map<String, Object> snapshot() {
         if (frozen != null) { return frozen; }
