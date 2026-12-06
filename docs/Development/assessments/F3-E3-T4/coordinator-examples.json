@@ -1,0 +1,219 @@
+{
+  "OWN_STACK_NO_RESPONSE": {
+    "decisionSchemaVersion": 2,
+    "decisionType": "REACTIVE_PRIORITY_SELECTION",
+    "decisionId": "1:5",
+    "playerId": 1,
+    "origin": "ENGINE_PRIORITY",
+    "actionExecutionSchemaVersion": 1,
+    "targetChoiceProvenanceSchemaVersion": 1,
+    "status": "COMPLETED",
+    "elapsedNanos": 727155,
+    "admission": {
+      "schemaVersion": 1,
+      "policy": "FIXED_SHARE_PREFIX_V1",
+      "denominator": 1,
+      "observationSeed": null,
+      "ordinal": 12,
+      "status": "ADMITTED"
+    },
+    "entry": {
+      "coverage": "COMPLETE",
+      "value": {
+        "window": "STACK_PRIORITY",
+        "stackPresence": "NONEMPTY",
+        "phase": "MAIN1",
+        "turnPlayerId": 1,
+        "turn": 1
+      },
+      "reason": null
+    },
+    "nativeReturn": "NULL_LIST",
+    "passCause": "OWN_STACK_NO_RESPONSE",
+    "returnedActions": null,
+    "selectedActions": [],
+    "actionLinkCoverage": "COMPLETE",
+    "candidateCoverage": "OBSERVED_REACTIVE_POLICY_WORK_V1",
+    "candidates": {
+      "coverage": "UNAVAILABLE",
+      "value": null,
+      "reason": "UNSUPPORTED"
+    },
+    "stages": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "point": "MUST_RESPOND",
+          "body": {
+            "value": false
+          }
+        }
+      ],
+      "reason": null
+    },
+    "workerProcedures": {
+      "coverage": "UNAVAILABLE",
+      "value": null,
+      "reason": "UNSUPPORTED"
+    }
+  },
+  "WAIT_FOR_MAIN": {
+    "decisionSchemaVersion": 2,
+    "decisionType": "REACTIVE_PRIORITY_SELECTION",
+    "decisionId": "1:1",
+    "playerId": 1,
+    "origin": "ENGINE_PRIORITY",
+    "actionExecutionSchemaVersion": 1,
+    "targetChoiceProvenanceSchemaVersion": 1,
+    "status": "COMPLETED",
+    "elapsedNanos": 26049634,
+    "admission": {
+      "schemaVersion": 1,
+      "policy": "FIXED_SHARE_PREFIX_V1",
+      "denominator": 1,
+      "observationSeed": null,
+      "ordinal": 1,
+      "status": "ADMITTED"
+    },
+    "entry": {
+      "coverage": "COMPLETE",
+      "value": {
+        "turn": 1,
+        "turnPlayerId": 1,
+        "phase": "UPKEEP",
+        "stackPresence": "EMPTY",
+        "window": "OWN_PREMAIN_EMPTY"
+      },
+      "reason": null
+    },
+    "nativeReturn": "NULL_LIST",
+    "passCause": "WAIT_FOR_MAIN",
+    "returnedActions": null,
+    "selectedActions": [],
+    "actionLinkCoverage": "COMPLETE",
+    "candidateCoverage": "OBSERVED_REACTIVE_POLICY_WORK_V1",
+    "candidates": {
+      "coverage": "UNAVAILABLE",
+      "value": null,
+      "reason": "UNSUPPORTED"
+    },
+    "stages": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "point": "POLICY_BRANCH",
+          "body": {
+            "branch": "WAIT"
+          }
+        }
+      ],
+      "reason": null
+    },
+    "workerProcedures": {
+      "coverage": "UNAVAILABLE",
+      "value": null,
+      "reason": "UNSUPPORTED"
+    }
+  },
+  "search-mc-constructed": {
+    "decisionSchemaVersion": 2,
+    "decisionType": "REACTIVE_PRIORITY_SELECTION",
+    "decisionId": "0:67",
+    "playerId": 0,
+    "origin": "ENGINE_PRIORITY",
+    "actionExecutionSchemaVersion": 1,
+    "targetChoiceProvenanceSchemaVersion": 1,
+    "status": "COMPLETED",
+    "elapsedNanos": 454136039,
+    "admission": {
+      "schemaVersion": 1,
+      "policy": "FIXED_SHARE_PREFIX_V1",
+      "denominator": 1,
+      "observationSeed": null,
+      "ordinal": 42,
+      "status": "ADMITTED"
+    },
+    "entry": {
+      "coverage": "COMPLETE",
+      "value": {
+        "turn": 4,
+        "turnPlayerId": 0,
+        "phase": "COMBAT_DECLARE_BLOCKERS",
+        "stackPresence": "EMPTY",
+        "window": "OWN_COMBAT_EMPTY"
+      },
+      "reason": null
+    },
+    "nativeReturn": "NONNULL_LIST",
+    "passCause": null,
+    "returnedActions": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "sourceId": 14,
+          "abilityId": 154,
+          "kind": "SPELL"
+        }
+      ],
+      "reason": null
+    },
+    "selectedActions": [
+      {
+        "actionId": "0:67:0",
+        "abilityId": 154,
+        "sourceId": 14,
+        "kind": "SPELL"
+      }
+    ],
+    "actionLinkCoverage": "COMPLETE",
+    "candidateCoverage": "OBSERVED_REACTIVE_POLICY_WORK_V1",
+    "candidates": {
+      "coverage": "UNAVAILABLE",
+      "value": null,
+      "reason": "UNSUPPORTED"
+    },
+    "stages": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "point": "MUST_RESPOND",
+          "body": {
+            "value": false
+          }
+        },
+        {
+          "point": "SEARCH_MODE",
+          "body": {
+            "mode": "BLOCKED"
+          }
+        },
+        {
+          "point": "POLICY_BRANCH",
+          "body": {
+            "branch": "REACTIVE_SEARCH"
+          }
+        },
+        {
+          "point": "SEARCH_RESULT",
+          "body": {
+            "decidedByRollouts": true,
+            "reason": "target-override",
+            "hold": false
+          }
+        },
+        {
+          "point": "TARGET_APPLICATION",
+          "body": {
+            "outcome": "ACCEPTED"
+          }
+        }
+      ],
+      "reason": null
+    },
+    "workerProcedures": {
+      "coverage": "UNAVAILABLE",
+      "value": null,
+      "reason": "UNSUPPORTED"
+    }
+  }
+}

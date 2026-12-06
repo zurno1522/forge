@@ -1,0 +1,1698 @@
+{
+  "task": "F3-E3-T4-ST2",
+  "producerRevision": "0444717738c1e7ad454102f707f11c23f8846052",
+  "actualCompletedGames": 3,
+  "controlledNativeFixtures": 6,
+  "acceptedFullFilteredPairs": 8,
+  "expectedIncompletePairsRefused": 1,
+  "oldReaderRevision": "ef3ecf67be2",
+  "oldReaderRefusedStreams": 18,
+  "actualGamesNotIndependentRepresentations": true,
+  "results": {
+    "constructed": {
+      "actualGame": true,
+      "parents": 282,
+      "legacyParents": 51,
+      "status": "NORMAL",
+      "ledger": {
+        "entered": 282,
+        "prepared": 282,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0,
+        "callbackStarted": 282,
+        "callbackReturned": 282,
+        "callbackThrew": 0,
+        "finished": 282,
+        "publicationAttempts": 282,
+        "publicationReturned": 282,
+        "collectorReceived": 282,
+        "observationFailures": 0,
+        "overflowed": false,
+        "scopeComplete": true
+      },
+      "reactiveAudit": {
+        "capability": "REACTIVE_PRIORITY_DIAGNOSTICS_V1",
+        "parents": 282,
+        "nativeReturns": {
+          "NULL_LIST": 277,
+          "NONNULL_LIST": 5
+        },
+        "passCauses": {
+          "UNKNOWN": 263,
+          "OWN_STACK_NO_RESPONSE": 14
+        },
+        "nativeStatuses": {
+          "COMPLETED": 282
+        },
+        "windows": {
+          "OWN_PREMAIN_EMPTY": 31,
+          "OTHER_EMPTY": 72,
+          "STACK_PRIORITY": 28,
+          "OWN_COMBAT_EMPTY": 69,
+          "OTHER_COMBAT_EMPTY": 68,
+          "OTHER_END_EMPTY": 14
+        },
+        "aliasCoverage": {
+          "COMPLETE": 282
+        },
+        "inputAvailability": {
+          "NOT_AUTHORIZED": 282
+        },
+        "projectionCoverage": {
+          "entry:COMPLETE": 282,
+          "returnedActions:ABSENT_NATIVE_LIST": 277,
+          "candidates:UNAVAILABLE": 282,
+          "stages:COMPLETE": 282,
+          "workerProcedures:UNAVAILABLE": 282,
+          "returnedActions:COMPLETE": 5
+        },
+        "innerGetOutcomes": {},
+        "innerWorkerOutcomes": {},
+        "returnCardinalities": {
+          "ABSENT_NATIVE_LIST": 277,
+          "1": 5
+        },
+        "actionExecutionStatuses": {
+          "SUCCEEDED": 5
+        },
+        "linkedEngineEvents": {
+          "STACK_ADDED": 5,
+          "STACK_RESOLVED": 5,
+          "STACK_REMOVED": 5
+        },
+        "registeredActionKinds": {
+          "SPELL": 5
+        },
+        "capturedReturnedActionKinds": {
+          "SPELL": 5
+        },
+        "targetOriginAvailability": {
+          "SNAPSHOT_OBSERVED": 5,
+          "UNKNOWN": 5
+        },
+        "trainingReady": false,
+        "exampleArtifact": "EXCLUDED_LEGACY_EXAMPLES_ONLY",
+        "outcomeLabels": "NOT_AUTHORIZED"
+      },
+      "actionStatuses": {
+        "SUCCEEDED": 5
+      },
+      "artifactHashes": {
+        "full": {
+          "manifest.json": "eb4d18caed19a5d658541242a34c0bf8b6289ebd82a98ba0d6bb08fdb72d32d3",
+          "coverage.md": "f159587597b190e9acaa582b4eefe9f483730e5dc705187e032dffbb810e6f8d",
+          "coverage.json": "397c400dc6898fb0b8934f5b83d7e08cf3399ee6f96841b7eae79f70f79a0089",
+          "examples.jsonl": "04fa492c5b45738a7dc88469f5072b607f1d9ead70fdf50fada649488fb2e7fe",
+          "validation.json": "48769a893f11f41d37369333bd751a9f304aeb6e205d36692b8c413c93ba0a04",
+          "dataset.jsonl": "234ef1dbbf330207fe27509e0b470cd332a3f7b705154f7489151e35f30ba810",
+          "choices.jsonl": "844452b4a232672f180e6d3439dcc615621c61db31083a83e0db092ddea76d30"
+        },
+        "decisions": {
+          "manifest.json": "616a62a10bd797a17555301c1affd12a3f17975d60df6aca9ce3405c6b3f3890",
+          "coverage.md": "f88921b915a574ff5e58475c254b56d74eed3ff2f132523611d77deddd7db74c",
+          "coverage.json": "7f68d282046356d51eefbbdc6488b248f644a69fa49a0ac8bcf6226faa90333d",
+          "examples.jsonl": "04fa492c5b45738a7dc88469f5072b607f1d9ead70fdf50fada649488fb2e7fe",
+          "validation.json": "48769a893f11f41d37369333bd751a9f304aeb6e205d36692b8c413c93ba0a04",
+          "dataset.jsonl": "234ef1dbbf330207fe27509e0b470cd332a3f7b705154f7489151e35f30ba810",
+          "choices.jsonl": "844452b4a232672f180e6d3439dcc615621c61db31083a83e0db092ddea76d30"
+        }
+      },
+      "fullFilteredBytesEqual": true
+    },
+    "mc-constructed": {
+      "actualGame": true,
+      "parents": 272,
+      "legacyParents": 57,
+      "status": "NORMAL",
+      "ledger": {
+        "entered": 272,
+        "prepared": 272,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0,
+        "callbackStarted": 272,
+        "callbackReturned": 272,
+        "callbackThrew": 0,
+        "finished": 272,
+        "publicationAttempts": 272,
+        "publicationReturned": 272,
+        "collectorReceived": 272,
+        "observationFailures": 0,
+        "overflowed": false,
+        "scopeComplete": true
+      },
+      "reactiveAudit": {
+        "capability": "REACTIVE_PRIORITY_DIAGNOSTICS_V1",
+        "parents": 272,
+        "nativeReturns": {
+          "NULL_LIST": 270,
+          "NONNULL_LIST": 2
+        },
+        "passCauses": {
+          "WAIT_FOR_MAIN": 31,
+          "UNKNOWN": 226,
+          "OWN_STACK_NO_RESPONSE": 13
+        },
+        "nativeStatuses": {
+          "COMPLETED": 272
+        },
+        "windows": {
+          "OWN_PREMAIN_EMPTY": 31,
+          "OTHER_EMPTY": 77,
+          "OWN_COMBAT_EMPTY": 62,
+          "OTHER_COMBAT_EMPTY": 61,
+          "OTHER_END_EMPTY": 15,
+          "STACK_PRIORITY": 26
+        },
+        "aliasCoverage": {
+          "COMPLETE": 272
+        },
+        "inputAvailability": {
+          "NOT_AUTHORIZED": 272
+        },
+        "projectionCoverage": {
+          "entry:COMPLETE": 272,
+          "returnedActions:ABSENT_NATIVE_LIST": 270,
+          "candidates:UNAVAILABLE": 272,
+          "stages:COMPLETE": 272,
+          "workerProcedures:UNAVAILABLE": 272,
+          "returnedActions:COMPLETE": 2
+        },
+        "innerGetOutcomes": {},
+        "innerWorkerOutcomes": {},
+        "returnCardinalities": {
+          "ABSENT_NATIVE_LIST": 270,
+          "1": 2
+        },
+        "actionExecutionStatuses": {
+          "SUCCEEDED": 2
+        },
+        "linkedEngineEvents": {
+          "STACK_ADDED": 2,
+          "STACK_RESOLVED": 2,
+          "STACK_REMOVED": 2
+        },
+        "registeredActionKinds": {
+          "SPELL": 2
+        },
+        "capturedReturnedActionKinds": {
+          "SPELL": 2
+        },
+        "targetOriginAvailability": {
+          "SNAPSHOT_OBSERVED": 2,
+          "UNKNOWN": 2
+        },
+        "trainingReady": false,
+        "exampleArtifact": "EXCLUDED_LEGACY_EXAMPLES_ONLY",
+        "outcomeLabels": "NOT_AUTHORIZED"
+      },
+      "actionStatuses": {
+        "SUCCEEDED": 2
+      },
+      "artifactHashes": {
+        "full": {
+          "manifest.json": "d3aea2dcc9ab5916050c8f07adc6f27bd05e1baae93d8c0c51d6c4e8b08360c9",
+          "coverage.md": "7333e4cee3ed730267d8dbd40926cd508a975dd2aa93101cfa56e0a9ea6d4960",
+          "coverage.json": "0a7484adabe2973d5cd78a242f039992ae5a6429ff1358af3dfdbaff876adf83",
+          "examples.jsonl": "895ecb3103694b7f104262d706940d7aeed22a8350512739504150bd3a28c76c",
+          "validation.json": "a7eab2b5aa614f9d07fa42b9ca7100283865965009f07565c0840a88c96ab2f1",
+          "dataset.jsonl": "76f20cf8e54700563fff31f7ee5994f1f9b7ccab88414f74edf4bab4fa5eecd5",
+          "choices.jsonl": "04e36868ea08c17693203fff649e216ff7442b8e5dda2497906d32369e93a97b"
+        },
+        "decisions": {
+          "manifest.json": "5bbb8ce761e9e15df486def1000f0c39956002943925c4415b72bea880b0db2f",
+          "coverage.md": "1f88416cbe81d03969883ffb63fee495d9673593076cdcdf57f3111a2f34ac85",
+          "coverage.json": "cd5bd65b5af79d1c3ef66e7cc7b7a21d07f68e99b11d183968df1323f98a666c",
+          "examples.jsonl": "895ecb3103694b7f104262d706940d7aeed22a8350512739504150bd3a28c76c",
+          "validation.json": "a7eab2b5aa614f9d07fa42b9ca7100283865965009f07565c0840a88c96ab2f1",
+          "dataset.jsonl": "76f20cf8e54700563fff31f7ee5994f1f9b7ccab88414f74edf4bab4fa5eecd5",
+          "choices.jsonl": "04e36868ea08c17693203fff649e216ff7442b8e5dda2497906d32369e93a97b"
+        }
+      },
+      "fullFilteredBytesEqual": true
+    },
+    "commander": {
+      "actualGame": true,
+      "parents": 288,
+      "legacyParents": 59,
+      "status": "NORMAL",
+      "ledger": {
+        "entered": 288,
+        "prepared": 288,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0,
+        "callbackStarted": 288,
+        "callbackReturned": 288,
+        "callbackThrew": 0,
+        "finished": 288,
+        "publicationAttempts": 288,
+        "publicationReturned": 288,
+        "collectorReceived": 288,
+        "observationFailures": 0,
+        "overflowed": false,
+        "scopeComplete": true
+      },
+      "reactiveAudit": {
+        "capability": "REACTIVE_PRIORITY_DIAGNOSTICS_V1",
+        "parents": 288,
+        "nativeReturns": {
+          "NULL_LIST": 287,
+          "NONNULL_LIST": 1
+        },
+        "passCauses": {
+          "UNKNOWN": 251,
+          "OWN_STACK_NO_RESPONSE": 36
+        },
+        "nativeStatuses": {
+          "COMPLETED": 288
+        },
+        "windows": {
+          "OWN_PREMAIN_EMPTY": 30,
+          "OTHER_EMPTY": 72,
+          "OWN_COMBAT_EMPTY": 50,
+          "OTHER_COMBAT_EMPTY": 50,
+          "OTHER_END_EMPTY": 14,
+          "STACK_PRIORITY": 72
+        },
+        "aliasCoverage": {
+          "COMPLETE": 288
+        },
+        "inputAvailability": {
+          "NOT_AUTHORIZED": 288
+        },
+        "projectionCoverage": {
+          "entry:COMPLETE": 288,
+          "returnedActions:ABSENT_NATIVE_LIST": 287,
+          "candidates:UNAVAILABLE": 288,
+          "stages:COMPLETE": 288,
+          "workerProcedures:UNAVAILABLE": 288,
+          "returnedActions:COMPLETE": 1
+        },
+        "innerGetOutcomes": {},
+        "innerWorkerOutcomes": {},
+        "returnCardinalities": {
+          "ABSENT_NATIVE_LIST": 287,
+          "1": 1
+        },
+        "actionExecutionStatuses": {
+          "SUCCEEDED": 1
+        },
+        "linkedEngineEvents": {
+          "STACK_ADDED": 1,
+          "STACK_RESOLVED": 1,
+          "STACK_REMOVED": 1
+        },
+        "registeredActionKinds": {
+          "ABILITY": 1
+        },
+        "capturedReturnedActionKinds": {
+          "ABILITY": 1
+        },
+        "targetOriginAvailability": {
+          "SNAPSHOT_OBSERVED": 1,
+          "UNKNOWN": 1
+        },
+        "trainingReady": false,
+        "exampleArtifact": "EXCLUDED_LEGACY_EXAMPLES_ONLY",
+        "outcomeLabels": "NOT_AUTHORIZED"
+      },
+      "actionStatuses": {
+        "SUCCEEDED": 1
+      },
+      "artifactHashes": {
+        "full": {
+          "manifest.json": "678b63a66b9b54c2eb71518817ac6a8b2c2d3e176cd5f44ced74c18e41ed855d",
+          "coverage.md": "12a32b55e7dc4079f9418149f44d5c253f8d486b06dacd4c6f928d78f458db36",
+          "coverage.json": "10a03c532ecea04a27e9820b2356263b4fb77df37ca219618573bf0fe2609ed5",
+          "examples.jsonl": "f9fdd5bdd71626270f57626976d713581f4b925dc18dfd3e1af0cc6b463baeaf",
+          "validation.json": "792ad2ab47a56bf26f93668efa60c80323b7a271025a43fe60d8348248b6cbed",
+          "dataset.jsonl": "36bf96f960c5712068f0e43b98c79da59b6b84951f6f042a1dfebfa4cb8ceae0",
+          "choices.jsonl": "0d80a2f12da0021a720763f29a30b4ab0848138d5ad8ade43e9b373a531bf535"
+        },
+        "decisions": {
+          "manifest.json": "dc849c0b03c4ff1e725d765b09a1496c04866815a6b4842838fe06759e3e7478",
+          "coverage.md": "da4e1333ea4cc1c0eae1800bea5390f705e106f2729cd6a1d1fc0ea74db3f8c9",
+          "coverage.json": "f1f856e718e54adc924bb99ea02bfb54cbfe3630c32f3839f0e61cc3546bfe08",
+          "examples.jsonl": "f9fdd5bdd71626270f57626976d713581f4b925dc18dfd3e1af0cc6b463baeaf",
+          "validation.json": "792ad2ab47a56bf26f93668efa60c80323b7a271025a43fe60d8348248b6cbed",
+          "dataset.jsonl": "36bf96f960c5712068f0e43b98c79da59b6b84951f6f042a1dfebfa4cb8ceae0",
+          "choices.jsonl": "0d80a2f12da0021a720763f29a30b4ab0848138d5ad8ade43e9b373a531bf535"
+        }
+      },
+      "fullFilteredBytesEqual": true
+    },
+    "budget-prefix": {
+      "actualGame": false,
+      "parents": 1,
+      "legacyParents": 0,
+      "status": "TIMEOUT",
+      "ledger": {
+        "entered": 1,
+        "prepared": 1,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0,
+        "callbackStarted": 1,
+        "callbackReturned": 1,
+        "callbackThrew": 0,
+        "finished": 1,
+        "publicationAttempts": 1,
+        "publicationReturned": 1,
+        "collectorReceived": 1,
+        "observationFailures": 0,
+        "overflowed": false,
+        "scopeComplete": true
+      },
+      "reactiveAudit": {
+        "capability": "REACTIVE_PRIORITY_DIAGNOSTICS_V1",
+        "parents": 1,
+        "nativeReturns": {
+          "NONNULL_LIST": 1
+        },
+        "passCauses": {},
+        "nativeStatuses": {
+          "COMPLETED": 1
+        },
+        "windows": {
+          "OTHER_END_EMPTY": 1
+        },
+        "aliasCoverage": {
+          "UNAVAILABLE": 1
+        },
+        "inputAvailability": {
+          "NOT_AUTHORIZED": 1
+        },
+        "projectionCoverage": {
+          "entry:COMPLETE": 1,
+          "returnedActions:UNAVAILABLE": 1,
+          "candidates:UNAVAILABLE": 1,
+          "stages:PREFIX": 1,
+          "workerProcedures:UNAVAILABLE": 1
+        },
+        "innerGetOutcomes": {},
+        "innerWorkerOutcomes": {},
+        "returnCardinalities": {
+          "UNKNOWN": 1
+        },
+        "actionExecutionStatuses": {},
+        "linkedEngineEvents": {},
+        "registeredActionKinds": {},
+        "capturedReturnedActionKinds": {},
+        "targetOriginAvailability": {},
+        "trainingReady": false,
+        "exampleArtifact": "EXCLUDED_LEGACY_EXAMPLES_ONLY",
+        "outcomeLabels": "NOT_AUTHORIZED"
+      },
+      "actionStatuses": {},
+      "artifactHashes": {
+        "full": {
+          "manifest.json": "1dea1da79a93e89c96a718ae3b0ad1ed52d4da0b4bf53ffaaaf4e43d0940f548",
+          "coverage.md": "24f259ed8870216007226299df663a8d75981e3f29bdee5baf08181a0c9b4d87",
+          "coverage.json": "e01a87b5adf517204ef3713925cbbf60e8471d4ac09127125cba1af3de3eb5ec",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "2941a4fb06ef053eafa443d6454aa56141f34acf1f5e91186e53ccadf19611cb",
+          "choices.jsonl": "8d196b9bc571cbddf18fd6304fa3b185228e559c487ca02cbeb82ebb0557270f"
+        },
+        "decisions": {
+          "manifest.json": "c2af46173f084bd8273a22b19323900e9703a065b60dd548e35b4bbb6f52def1",
+          "coverage.md": "873d31dcc03a97b6d98f9798831746ec57a60208d52dad0a641e21ff96821c10",
+          "coverage.json": "9b1504c0eca78d2a56e26c048c1bc12bb250950a14470b1530115ff5e54f50ca",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "2941a4fb06ef053eafa443d6454aa56141f34acf1f5e91186e53ccadf19611cb",
+          "choices.jsonl": "8d196b9bc571cbddf18fd6304fa3b185228e559c487ca02cbeb82ebb0557270f"
+        }
+      },
+      "fullFilteredBytesEqual": true
+    },
+    "native-error": {
+      "actualGame": false,
+      "parents": 1,
+      "legacyParents": 0,
+      "status": "EXCEPTION",
+      "ledger": {
+        "entered": 1,
+        "prepared": 1,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0,
+        "callbackStarted": 1,
+        "callbackReturned": 0,
+        "callbackThrew": 1,
+        "finished": 1,
+        "publicationAttempts": 1,
+        "publicationReturned": 1,
+        "collectorReceived": 1,
+        "observationFailures": 0,
+        "overflowed": false,
+        "scopeComplete": true
+      },
+      "reactiveAudit": {
+        "capability": "REACTIVE_PRIORITY_DIAGNOSTICS_V1",
+        "parents": 1,
+        "nativeReturns": {
+          "NOT_RETURNED": 1
+        },
+        "passCauses": {},
+        "nativeStatuses": {
+          "ERROR": 1
+        },
+        "windows": {
+          "OWN_PREMAIN_EMPTY": 1
+        },
+        "aliasCoverage": {
+          "UNAVAILABLE": 1
+        },
+        "inputAvailability": {
+          "NOT_AUTHORIZED": 1
+        },
+        "projectionCoverage": {
+          "entry:COMPLETE": 1,
+          "returnedActions:ABSENT_NATIVE_LIST": 1,
+          "candidates:UNAVAILABLE": 1,
+          "stages:COMPLETE": 1,
+          "workerProcedures:UNAVAILABLE": 1
+        },
+        "innerGetOutcomes": {},
+        "innerWorkerOutcomes": {},
+        "returnCardinalities": {
+          "ABSENT_NATIVE_LIST": 1
+        },
+        "actionExecutionStatuses": {},
+        "linkedEngineEvents": {},
+        "registeredActionKinds": {},
+        "capturedReturnedActionKinds": {},
+        "targetOriginAvailability": {},
+        "trainingReady": false,
+        "exampleArtifact": "EXCLUDED_LEGACY_EXAMPLES_ONLY",
+        "outcomeLabels": "NOT_AUTHORIZED"
+      },
+      "actionStatuses": {},
+      "artifactHashes": {
+        "full": {
+          "manifest.json": "99879e20c74237dbc4b25e0318ce6f20a27b575df92ab891eef5a0ec5a015af9",
+          "coverage.md": "e28fba850930b6f889e07a814565433d64e92cb26fda2feba8db0af91ae6904d",
+          "coverage.json": "3e935961087fd267cba336f854551c0558291acf82069385bd1388d4e4ce7444",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "9f93674b82d205d1dcfd41d52d9bd9326eea44a3982d74ac455769a86693f5b6",
+          "choices.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "decisions": {
+          "manifest.json": "c8c076dccffb2c63b8e41314a8558ee5fd27817593bd6fad1298e5a88da89bab",
+          "coverage.md": "3061b34dedffaf6e76be2c7bbcadf67d7c84426ad82fa6c1f98355a83523942a",
+          "coverage.json": "3a13ec0017f5a3197437e4d4a0974fb79cc9fb2cf89cc3667dec27097277e00f",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "9f93674b82d205d1dcfd41d52d9bd9326eea44a3982d74ac455769a86693f5b6",
+          "choices.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "fullFilteredBytesEqual": true
+    },
+    "observation-expiry": {
+      "expectedIncompleteRefusal": true,
+      "parents": 1,
+      "status": "ABORTED",
+      "ledger": {
+        "entered": 1,
+        "prepared": 1,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0,
+        "callbackStarted": 1,
+        "callbackReturned": 1,
+        "callbackThrew": 0,
+        "finished": 1,
+        "publicationAttempts": 1,
+        "publicationReturned": 1,
+        "collectorReceived": 1,
+        "observationFailures": 1,
+        "overflowed": false,
+        "scopeComplete": false
+      },
+      "reason": "Observer health failed finalization before GAME_EXECUTION_FINISHED; strict exporter refuses both before artifacts."
+    },
+    "outer-expiry": {
+      "actualGame": false,
+      "parents": 1,
+      "legacyParents": 0,
+      "status": "TIMEOUT",
+      "ledger": {
+        "entered": 1,
+        "prepared": 1,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0,
+        "callbackStarted": 1,
+        "callbackReturned": 1,
+        "callbackThrew": 0,
+        "finished": 1,
+        "publicationAttempts": 1,
+        "publicationReturned": 1,
+        "collectorReceived": 1,
+        "observationFailures": 0,
+        "overflowed": false,
+        "scopeComplete": true
+      },
+      "reactiveAudit": {
+        "capability": "REACTIVE_PRIORITY_DIAGNOSTICS_V1",
+        "parents": 1,
+        "nativeReturns": {
+          "NULL_LIST": 1
+        },
+        "passCauses": {
+          "AI_TIMEOUT": 1
+        },
+        "nativeStatuses": {
+          "AI_TIMEOUT": 1
+        },
+        "windows": {
+          "OWN_PREMAIN_EMPTY": 1
+        },
+        "aliasCoverage": {
+          "COMPLETE": 1
+        },
+        "inputAvailability": {
+          "NOT_AUTHORIZED": 1
+        },
+        "projectionCoverage": {
+          "entry:COMPLETE": 1,
+          "returnedActions:ABSENT_NATIVE_LIST": 1,
+          "candidates:UNAVAILABLE": 1,
+          "stages:COMPLETE": 1,
+          "workerProcedures:UNAVAILABLE": 1
+        },
+        "innerGetOutcomes": {},
+        "innerWorkerOutcomes": {},
+        "returnCardinalities": {
+          "ABSENT_NATIVE_LIST": 1
+        },
+        "actionExecutionStatuses": {},
+        "linkedEngineEvents": {},
+        "registeredActionKinds": {},
+        "capturedReturnedActionKinds": {},
+        "targetOriginAvailability": {},
+        "trainingReady": false,
+        "exampleArtifact": "EXCLUDED_LEGACY_EXAMPLES_ONLY",
+        "outcomeLabels": "NOT_AUTHORIZED"
+      },
+      "actionStatuses": {},
+      "artifactHashes": {
+        "full": {
+          "manifest.json": "13008f161d60f5866264dcb8dd646a52e8e8ebb843b12cd506f8e43b7e868463",
+          "coverage.md": "23b492e1493d498cf17a0651a8dc2b5b9fa23d08d1e58feec4289f03aa5ae505",
+          "coverage.json": "ba1711f7140ab55cb0a5d2580bcd254ad23b858737bb4fafdc2f91c3433c950f",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "1d08428ed6f0af0c8b6e0799ca33bfc2d184eb44945d569c1b7277315164cfbe",
+          "choices.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "decisions": {
+          "manifest.json": "c41c34849370cac6e0c7eb85e00cea0834e2a4904300b118929f3cd29d1913c0",
+          "coverage.md": "551e2f6848c9e44eabb308cf4f86e701b489668ca405a81efdb9caec41eda96d",
+          "coverage.json": "1b881ea07bee882301c9ee7afc0f604585b1c6f3b266adc21f447049169ebb3d",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "1d08428ed6f0af0c8b6e0799ca33bfc2d184eb44945d569c1b7277315164cfbe",
+          "choices.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "fullFilteredBytesEqual": true
+    },
+    "unsupported": {
+      "actualGame": false,
+      "parents": 0,
+      "legacyParents": 0,
+      "status": "TIMEOUT",
+      "ledger": {
+        "entered": 1,
+        "prepared": 0,
+        "omittedUnsupported": 1,
+        "omittedClosed": 0,
+        "omittedFailure": 0,
+        "callbackStarted": 1,
+        "callbackReturned": 1,
+        "callbackThrew": 0,
+        "finished": 1,
+        "publicationAttempts": 0,
+        "publicationReturned": 0,
+        "collectorReceived": 0,
+        "observationFailures": 0,
+        "overflowed": false,
+        "scopeComplete": true
+      },
+      "reactiveAudit": {
+        "capability": "REACTIVE_PRIORITY_DIAGNOSTICS_V1",
+        "parents": 0,
+        "nativeReturns": {},
+        "passCauses": {},
+        "nativeStatuses": {},
+        "windows": {},
+        "aliasCoverage": {},
+        "inputAvailability": {},
+        "projectionCoverage": {},
+        "innerGetOutcomes": {},
+        "innerWorkerOutcomes": {},
+        "returnCardinalities": {},
+        "actionExecutionStatuses": {},
+        "linkedEngineEvents": {},
+        "registeredActionKinds": {},
+        "capturedReturnedActionKinds": {},
+        "targetOriginAvailability": {},
+        "trainingReady": false,
+        "exampleArtifact": "EXCLUDED_LEGACY_EXAMPLES_ONLY",
+        "outcomeLabels": "NOT_AUTHORIZED"
+      },
+      "actionStatuses": {},
+      "artifactHashes": {
+        "full": {
+          "manifest.json": "a15db8c5e3ef45d539f3759138c04d77d6ea09e42987e1a0c5c87bbe08b223b4",
+          "coverage.md": "9985ce429934f326b79fbfa8040d044d71881110cff0c3fd0f29901a128f90d6",
+          "coverage.json": "4ea16ac8b7c54a9b37bb80c1632abfd393ac6443059c22a8364c2078c2ae44be",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+          "dataset.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "choices.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "decisions": {
+          "manifest.json": "6a54f8237772fd481ea92716a0de453a149faff6a2646379ea1bdb4960af2413",
+          "coverage.md": "c03de3624f90fce2de4db889f07792c7b45ad04f9197ff42da65c2358d8906da",
+          "coverage.json": "7ebe0ee072d4a3f4eed1ce64070d232d242b3c6f207afe5f8ec6b8497f014384",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+          "dataset.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "choices.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "fullFilteredBytesEqual": true
+    },
+    "wait": {
+      "actualGame": false,
+      "parents": 1,
+      "legacyParents": 0,
+      "status": "TIMEOUT",
+      "ledger": {
+        "entered": 1,
+        "prepared": 1,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0,
+        "callbackStarted": 1,
+        "callbackReturned": 1,
+        "callbackThrew": 0,
+        "finished": 1,
+        "publicationAttempts": 1,
+        "publicationReturned": 1,
+        "collectorReceived": 1,
+        "observationFailures": 0,
+        "overflowed": false,
+        "scopeComplete": true
+      },
+      "reactiveAudit": {
+        "capability": "REACTIVE_PRIORITY_DIAGNOSTICS_V1",
+        "parents": 1,
+        "nativeReturns": {
+          "NULL_LIST": 1
+        },
+        "passCauses": {
+          "WAIT_FOR_MAIN": 1
+        },
+        "nativeStatuses": {
+          "COMPLETED": 1
+        },
+        "windows": {
+          "OWN_PREMAIN_EMPTY": 1
+        },
+        "aliasCoverage": {
+          "COMPLETE": 1
+        },
+        "inputAvailability": {
+          "NOT_AUTHORIZED": 1
+        },
+        "projectionCoverage": {
+          "entry:COMPLETE": 1,
+          "returnedActions:ABSENT_NATIVE_LIST": 1,
+          "candidates:UNAVAILABLE": 1,
+          "stages:COMPLETE": 1,
+          "workerProcedures:UNAVAILABLE": 1
+        },
+        "innerGetOutcomes": {},
+        "innerWorkerOutcomes": {},
+        "returnCardinalities": {
+          "ABSENT_NATIVE_LIST": 1
+        },
+        "actionExecutionStatuses": {},
+        "linkedEngineEvents": {},
+        "registeredActionKinds": {},
+        "capturedReturnedActionKinds": {},
+        "targetOriginAvailability": {},
+        "trainingReady": false,
+        "exampleArtifact": "EXCLUDED_LEGACY_EXAMPLES_ONLY",
+        "outcomeLabels": "NOT_AUTHORIZED"
+      },
+      "actionStatuses": {},
+      "artifactHashes": {
+        "full": {
+          "manifest.json": "a08f58ba0fd2b78b3e0022aa61fee9c0c60df0fd494781dd2328d7ded2ad2e07",
+          "coverage.md": "3a86b20086d2c0f39904b01421babdfbbe7e6c10f2616f074bd62786dd5ab4a2",
+          "coverage.json": "7caa424cdffbd37dca30f54379a1e60f02e14ffe6edf4785fb48e1de4a1e8463",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "30fdf1eccfcf54da0c09e4f9e79713629512424a3cc853a9c720419d7bcc0dfc",
+          "choices.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "decisions": {
+          "manifest.json": "1113e2800c90be5b98b08ba533a84db3d64b905ba8064c77b72035d16e2ca465",
+          "coverage.md": "c6cfcb2d4edfe96cb5612f72d789e4c633e54263d0af5d3f6f24013e25b2e05f",
+          "coverage.json": "529af100ca64b616978ce3409f5b80737256d9139bd9ae5961a8e7d9549afc5e",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+          "dataset.jsonl": "30fdf1eccfcf54da0c09e4f9e79713629512424a3cc853a9c720419d7bcc0dfc",
+          "choices.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "fullFilteredBytesEqual": true
+    }
+  },
+  "limits": [
+    "Three seeded normal games (two heuristic, one MC) are diagnostic smoke evidence, not strength or CPU benchmarks.",
+    "Six native fixtures use controlled faults/budget/request metadata and administrative draw/timeout finalization; no actual wall-clock timeout claim.",
+    "Known coordinator stages/causes are captured; null causes without observed worker relationships remain UNKNOWN. Candidates and worker receipts remain unsupported under subsequent T4 increments.",
+    "No native complete-empty sequence occurred in these sources; protocol/capture/publication units cover empty versus null/prefix, not an invented native branch.",
+    "Observation failure raw parents preserve COMPLETED and actual receipts but strict export rejects missing execution finish; no partial artifacts or learning examples are certified.",
+    "All reactive rows are diagnostic/outcome-ineligible/trainingReady=false, excluded from examples."
+  ],
+  "coordinatorEvidence": {
+    "constructed": {
+      "passCauses": {
+        "UNKNOWN": 263,
+        "OWN_STACK_NO_RESPONSE": 14,
+        "NONNULL_RETURN": 5
+      },
+      "stageCoverage": {
+        "COMPLETE": 282
+      },
+      "points": {
+        "MUST_RESPOND": 282,
+        "POLICY_BRANCH": 268,
+        "FALLBACK": 268
+      },
+      "branches": {
+        "HEURISTIC": 268
+      },
+      "searchModes": {},
+      "sameSeedAgainstPreviousProducer": {
+        "revision": "30f329665de",
+        "returnedIdentityAndEntryFieldsEqual": true,
+        "nativeEventTypeOrderEqual": true,
+        "scope": "Two actual heuristic games only; no wall-time/CPU/strength or all-policy equivalence claim."
+      }
+    },
+    "mc-constructed": {
+      "passCauses": {
+        "WAIT_FOR_MAIN": 31,
+        "UNKNOWN": 226,
+        "OWN_STACK_NO_RESPONSE": 13,
+        "NONNULL_RETURN": 2
+      },
+      "stageCoverage": {
+        "COMPLETE": 272
+      },
+      "points": {
+        "POLICY_BRANCH": 259,
+        "MUST_RESPOND": 241,
+        "FALLBACK": 176,
+        "SEARCH_MODE": 52,
+        "SEARCH_RESULT": 2,
+        "TARGET_APPLICATION": 2
+      },
+      "branches": {
+        "WAIT": 31,
+        "HEURISTIC": 176,
+        "REACTIVE_SEARCH": 52
+      },
+      "searchModes": {
+        "END_STEP": 15,
+        "RESPOND": 28,
+        "BLOCKED": 9
+      }
+    },
+    "commander": {
+      "passCauses": {
+        "UNKNOWN": 251,
+        "OWN_STACK_NO_RESPONSE": 36,
+        "NONNULL_RETURN": 1
+      },
+      "stageCoverage": {
+        "COMPLETE": 288
+      },
+      "points": {
+        "MUST_RESPOND": 288,
+        "POLICY_BRANCH": 252,
+        "FALLBACK": 252
+      },
+      "branches": {
+        "HEURISTIC": 252
+      },
+      "searchModes": {},
+      "sameSeedAgainstPreviousProducer": {
+        "revision": "30f329665de",
+        "returnedIdentityAndEntryFieldsEqual": true,
+        "nativeEventTypeOrderEqual": true,
+        "scope": "Two actual heuristic games only; no wall-time/CPU/strength or all-policy equivalence claim."
+      }
+    },
+    "budgetFixture": {
+      "remainingAtNativeMemoryPoint": 6,
+      "stageCoverage": "PREFIX",
+      "stageReason": "BUDGET_EXHAUSTED",
+      "returnedCoverage": "UNAVAILABLE",
+      "nativeReturn": "NONNULL_LIST",
+      "nativeExecutionStillSucceeded": true,
+      "notes": "New optional stages consume the same six units before returned-list capture. No allowance was added to preserve an older capture shape."
+    }
+  },
+  "review": {
+    "currentScopeBugsUnassigned": 0,
+    "sourcePointShapesNaturallyWitnessed": [
+      "POLICY_BRANCH",
+      "MUST_RESPOND",
+      "SEARCH_MODE",
+      "SEARCH_RESULT",
+      "TARGET_APPLICATION",
+      "FALLBACK"
+    ],
+    "controlledUnitOnlyPointShapes": [
+      "FINAL_RECHECK",
+      "OWN_STACK_VETO"
+    ],
+    "stageCapAndUnicodeEvidence": "coordinator-storage-validation.json",
+    "runtimeAndExpiryHealthEvidence": "coordinator-wiring-validation.json",
+    "unwitnessedNativeBranches": [
+      "BEFORE_LAND",
+      "LAND_RETURN",
+      "OWN_COMBO",
+      "COUNTER_RETURN",
+      "ETB_COUNTER_RETURN",
+      "DIRECT_COMBO",
+      "native SEARCH_HOLD",
+      "native NO_CONFIG/NO_BUDGET/SEARCH_ERROR fallback",
+      "native guard/recheck fallback"
+    ],
+    "scope": "Wired audited coordinator evidence; source-specific natural witnesses remain in final F3-E3-T5 manifest, not asserted from one seed. Worker-to-null relationships and candidate checks remain subsequent F3-E3-T4 work."
+  },
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/AiController.java": "9c2d1dcdc477c2576acd5357250b65b0c501d1da0bf6e4c32defcfb30060b137",
+    "forge-ai/src/main/java/forge/ai/AiPriorityStages.java": "89209d61a95e7dd9cc23503f7ad8242d94d4e3763eca12a85717042e445c1524",
+    "forge-ai/src/main/java/forge/ai/AiPriorityObservationAccounting.java": "78b07c571514a48e0a000cd9944cb477dc11bf70b436730528006a69397959a3",
+    "forge-ai/src/main/java/forge/ai/AiPriorityDecisionRecorder.java": "0948066c5f0b98130048bc00ddb885ef5bf0b0dd6c65520afda78626bb4a5ee9",
+    "forge-ai/src/main/java/forge/ai/AiPriorityObservation.java": "aea9272a56f94d51e27412f7cad293b14470ed6e88b2a2a64bb1c9be23280c7d",
+    "forge-ai/src/main/java/forge/ai/AiPriorityCapture.java": "b0e71d5ecbbb96ac67fdc98299788dda436255e380e24f7f646f426fe6ece6fb"
+  },
+  "archives": [
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/constructed/full.jsonl.gz",
+      "sha256": "bdb03385150e7921a86b674b3c23137c22dcf2235e219d28aeedbb7b54ec6e78",
+      "uncompressedBytes": 2342531,
+      "compressedBytes": 106681
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/constructed/decisions.jsonl.gz",
+      "sha256": "b4b5fc1ef7db014b41f542b58ca573fbcdd2f0fe15635d3314325da5bfa189bd",
+      "uncompressedBytes": 2232894,
+      "compressedBytes": 89053
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/constructed/full-export/manifest.json.gz",
+      "sha256": "eb4d18caed19a5d658541242a34c0bf8b6289ebd82a98ba0d6bb08fdb72d32d3",
+      "uncompressedBytes": 4396,
+      "compressedBytes": 1209
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/constructed/full-export/coverage.md.gz",
+      "sha256": "f159587597b190e9acaa582b4eefe9f483730e5dc705187e032dffbb810e6f8d",
+      "uncompressedBytes": 43584,
+      "compressedBytes": 12628
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/constructed/full-export/coverage.json.gz",
+      "sha256": "397c400dc6898fb0b8934f5b83d7e08cf3399ee6f96841b7eae79f70f79a0089",
+      "uncompressedBytes": 100697,
+      "compressedBytes": 14452
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/constructed/full-export/examples.jsonl.gz",
+      "sha256": "04fa492c5b45738a7dc88469f5072b607f1d9ead70fdf50fada649488fb2e7fe",
+      "uncompressedBytes": 178624,
+      "compressedBytes": 9468
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/constructed/full-export/validation.json.gz",
+      "sha256": "48769a893f11f41d37369333bd751a9f304aeb6e205d36692b8c413c93ba0a04",
+      "uncompressedBytes": 273,
+      "compressedBytes": 201
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/constructed/full-export/dataset.jsonl.gz",
+      "sha256": "234ef1dbbf330207fe27509e0b470cd332a3f7b705154f7489151e35f30ba810",
+      "uncompressedBytes": 1364735,
+      "compressedBytes": 62687
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/constructed/full-export/choices.jsonl.gz",
+      "sha256": "844452b4a232672f180e6d3439dcc615621c61db31083a83e0db092ddea76d30",
+      "uncompressedBytes": 1325093,
+      "compressedBytes": 35717
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/constructed/decisions-export/manifest.json.gz",
+      "sha256": "616a62a10bd797a17555301c1affd12a3f17975d60df6aca9ce3405c6b3f3890",
+      "uncompressedBytes": 4410,
+      "compressedBytes": 1216
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/constructed/decisions-export/coverage.md.gz",
+      "sha256": "f88921b915a574ff5e58475c254b56d74eed3ff2f132523611d77deddd7db74c",
+      "uncompressedBytes": 43584,
+      "compressedBytes": 12629
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/constructed/decisions-export/coverage.json.gz",
+      "sha256": "7f68d282046356d51eefbbdc6488b248f644a69fa49a0ac8bcf6226faa90333d",
+      "uncompressedBytes": 100696,
+      "compressedBytes": 14454
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/constructed/decisions-export/examples.jsonl.gz",
+      "sha256": "04fa492c5b45738a7dc88469f5072b607f1d9ead70fdf50fada649488fb2e7fe",
+      "uncompressedBytes": 178624,
+      "compressedBytes": 9468
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/constructed/decisions-export/validation.json.gz",
+      "sha256": "48769a893f11f41d37369333bd751a9f304aeb6e205d36692b8c413c93ba0a04",
+      "uncompressedBytes": 273,
+      "compressedBytes": 201
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/constructed/decisions-export/dataset.jsonl.gz",
+      "sha256": "234ef1dbbf330207fe27509e0b470cd332a3f7b705154f7489151e35f30ba810",
+      "uncompressedBytes": 1364735,
+      "compressedBytes": 62687
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/constructed/decisions-export/choices.jsonl.gz",
+      "sha256": "844452b4a232672f180e6d3439dcc615621c61db31083a83e0db092ddea76d30",
+      "uncompressedBytes": 1325093,
+      "compressedBytes": 35717
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/mc-constructed/full.jsonl.gz",
+      "sha256": "59ed7d04b9531d0a84d7ffb216b551ab2701145393fb93794231c862d01d1c98",
+      "uncompressedBytes": 2512166,
+      "compressedBytes": 106963
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/mc-constructed/decisions.jsonl.gz",
+      "sha256": "54250f9aeaedf278ad333c04c894ffcbfa7a50db98a03f062af22ff9843a8af6",
+      "uncompressedBytes": 2401956,
+      "compressedBytes": 89733
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/mc-constructed/full-export/manifest.json.gz",
+      "sha256": "d3aea2dcc9ab5916050c8f07adc6f27bd05e1baae93d8c0c51d6c4e8b08360c9",
+      "uncompressedBytes": 4408,
+      "compressedBytes": 1218
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/mc-constructed/full-export/coverage.md.gz",
+      "sha256": "7333e4cee3ed730267d8dbd40926cd508a975dd2aa93101cfa56e0a9ea6d4960",
+      "uncompressedBytes": 45075,
+      "compressedBytes": 12977
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/mc-constructed/full-export/coverage.json.gz",
+      "sha256": "0a7484adabe2973d5cd78a242f039992ae5a6429ff1358af3dfdbaff876adf83",
+      "uncompressedBytes": 104199,
+      "compressedBytes": 15068
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/mc-constructed/full-export/examples.jsonl.gz",
+      "sha256": "895ecb3103694b7f104262d706940d7aeed22a8350512739504150bd3a28c76c",
+      "uncompressedBytes": 167157,
+      "compressedBytes": 9548
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/mc-constructed/full-export/validation.json.gz",
+      "sha256": "a7eab2b5aa614f9d07fa42b9ca7100283865965009f07565c0840a88c96ab2f1",
+      "uncompressedBytes": 273,
+      "compressedBytes": 202
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/mc-constructed/full-export/dataset.jsonl.gz",
+      "sha256": "76f20cf8e54700563fff31f7ee5994f1f9b7ccab88414f74edf4bab4fa5eecd5",
+      "uncompressedBytes": 1410200,
+      "compressedBytes": 59467
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/mc-constructed/full-export/choices.jsonl.gz",
+      "sha256": "04e36868ea08c17693203fff649e216ff7442b8e5dda2497906d32369e93a97b",
+      "uncompressedBytes": 1472024,
+      "compressedBytes": 35272
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/mc-constructed/decisions-export/manifest.json.gz",
+      "sha256": "5bbb8ce761e9e15df486def1000f0c39956002943925c4415b72bea880b0db2f",
+      "uncompressedBytes": 4422,
+      "compressedBytes": 1224
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/mc-constructed/decisions-export/coverage.md.gz",
+      "sha256": "1f88416cbe81d03969883ffb63fee495d9673593076cdcdf57f3111a2f34ac85",
+      "uncompressedBytes": 45075,
+      "compressedBytes": 12974
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/mc-constructed/decisions-export/coverage.json.gz",
+      "sha256": "cd5bd65b5af79d1c3ef66e7cc7b7a21d07f68e99b11d183968df1323f98a666c",
+      "uncompressedBytes": 104198,
+      "compressedBytes": 15066
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/mc-constructed/decisions-export/examples.jsonl.gz",
+      "sha256": "895ecb3103694b7f104262d706940d7aeed22a8350512739504150bd3a28c76c",
+      "uncompressedBytes": 167157,
+      "compressedBytes": 9548
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/mc-constructed/decisions-export/validation.json.gz",
+      "sha256": "a7eab2b5aa614f9d07fa42b9ca7100283865965009f07565c0840a88c96ab2f1",
+      "uncompressedBytes": 273,
+      "compressedBytes": 202
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/mc-constructed/decisions-export/dataset.jsonl.gz",
+      "sha256": "76f20cf8e54700563fff31f7ee5994f1f9b7ccab88414f74edf4bab4fa5eecd5",
+      "uncompressedBytes": 1410200,
+      "compressedBytes": 59467
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/mc-constructed/decisions-export/choices.jsonl.gz",
+      "sha256": "04e36868ea08c17693203fff649e216ff7442b8e5dda2497906d32369e93a97b",
+      "uncompressedBytes": 1472024,
+      "compressedBytes": 35272
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/commander/full.jsonl.gz",
+      "sha256": "5477642e9974c0a399665ddb230f1dec8ac4d37f5175c3074b68817ff8d62d89",
+      "uncompressedBytes": 6143496,
+      "compressedBytes": 223186
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/commander/decisions.jsonl.gz",
+      "sha256": "197c34744471591fdbd350fee079cafa39e765b2fa82347bf71812809aab9fa7",
+      "uncompressedBytes": 5930229,
+      "compressedBytes": 185379
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/commander/full-export/manifest.json.gz",
+      "sha256": "678b63a66b9b54c2eb71518817ac6a8b2c2d3e176cd5f44ced74c18e41ed855d",
+      "uncompressedBytes": 23599,
+      "compressedBytes": 3278
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/commander/full-export/coverage.md.gz",
+      "sha256": "12a32b55e7dc4079f9418149f44d5c253f8d486b06dacd4c6f928d78f458db36",
+      "uncompressedBytes": 49088,
+      "compressedBytes": 13656
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/commander/full-export/coverage.json.gz",
+      "sha256": "10a03c532ecea04a27e9820b2356263b4fb77df37ca219618573bf0fe2609ed5",
+      "uncompressedBytes": 122675,
+      "compressedBytes": 17041
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/commander/full-export/examples.jsonl.gz",
+      "sha256": "f9fdd5bdd71626270f57626976d713581f4b925dc18dfd3e1af0cc6b463baeaf",
+      "uncompressedBytes": 191783,
+      "compressedBytes": 12100
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/commander/full-export/validation.json.gz",
+      "sha256": "792ad2ab47a56bf26f93668efa60c80323b7a271025a43fe60d8348248b6cbed",
+      "uncompressedBytes": 273,
+      "compressedBytes": 203
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/commander/full-export/dataset.jsonl.gz",
+      "sha256": "36bf96f960c5712068f0e43b98c79da59b6b84951f6f042a1dfebfa4cb8ceae0",
+      "uncompressedBytes": 1795861,
+      "compressedBytes": 97081
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/commander/full-export/choices.jsonl.gz",
+      "sha256": "0d80a2f12da0021a720763f29a30b4ab0848138d5ad8ade43e9b373a531bf535",
+      "uncompressedBytes": 5048435,
+      "compressedBytes": 101814
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/commander/decisions-export/manifest.json.gz",
+      "sha256": "dc849c0b03c4ff1e725d765b09a1496c04866815a6b4842838fe06759e3e7478",
+      "uncompressedBytes": 23613,
+      "compressedBytes": 3284
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/commander/decisions-export/coverage.md.gz",
+      "sha256": "da4e1333ea4cc1c0eae1800bea5390f705e106f2729cd6a1d1fc0ea74db3f8c9",
+      "uncompressedBytes": 49088,
+      "compressedBytes": 13651
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/commander/decisions-export/coverage.json.gz",
+      "sha256": "f1f856e718e54adc924bb99ea02bfb54cbfe3630c32f3839f0e61cc3546bfe08",
+      "uncompressedBytes": 122675,
+      "compressedBytes": 17041
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/commander/decisions-export/examples.jsonl.gz",
+      "sha256": "f9fdd5bdd71626270f57626976d713581f4b925dc18dfd3e1af0cc6b463baeaf",
+      "uncompressedBytes": 191783,
+      "compressedBytes": 12100
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/commander/decisions-export/validation.json.gz",
+      "sha256": "792ad2ab47a56bf26f93668efa60c80323b7a271025a43fe60d8348248b6cbed",
+      "uncompressedBytes": 273,
+      "compressedBytes": 203
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/commander/decisions-export/dataset.jsonl.gz",
+      "sha256": "36bf96f960c5712068f0e43b98c79da59b6b84951f6f042a1dfebfa4cb8ceae0",
+      "uncompressedBytes": 1795861,
+      "compressedBytes": 97081
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/commander/decisions-export/choices.jsonl.gz",
+      "sha256": "0d80a2f12da0021a720763f29a30b4ab0848138d5ad8ade43e9b373a531bf535",
+      "uncompressedBytes": 5048435,
+      "compressedBytes": 101814
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/budget-prefix/full.jsonl.gz",
+      "sha256": "0af441a5a84c3a3fec94c0907a1513408f6d3b3a229d9cbcbcdca3f80a59357f",
+      "uncompressedBytes": 18535,
+      "compressedBytes": 3072
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/budget-prefix/decisions.jsonl.gz",
+      "sha256": "0f4a02f8d210206359386c9c0f67c13a0e3289d7db09cc09c871ff2d4149f933",
+      "uncompressedBytes": 16158,
+      "compressedBytes": 2525
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/budget-prefix/full-export/manifest.json.gz",
+      "sha256": "1dea1da79a93e89c96a718ae3b0ad1ed52d4da0b4bf53ffaaaf4e43d0940f548",
+      "uncompressedBytes": 2729,
+      "compressedBytes": 952
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/budget-prefix/full-export/coverage.md.gz",
+      "sha256": "24f259ed8870216007226299df663a8d75981e3f29bdee5baf08181a0c9b4d87",
+      "uncompressedBytes": 31020,
+      "compressedBytes": 10045
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/budget-prefix/full-export/coverage.json.gz",
+      "sha256": "e01a87b5adf517204ef3713925cbbf60e8471d4ac09127125cba1af3de3eb5ec",
+      "uncompressedBytes": 38892,
+      "compressedBytes": 10241
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/budget-prefix/full-export/examples.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 35
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/budget-prefix/full-export/validation.json.gz",
+      "sha256": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+      "uncompressedBytes": 271,
+      "compressedBytes": 197
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/budget-prefix/full-export/dataset.jsonl.gz",
+      "sha256": "2941a4fb06ef053eafa443d6454aa56141f34acf1f5e91186e53ccadf19611cb",
+      "uncompressedBytes": 1824,
+      "compressedBytes": 886
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/budget-prefix/full-export/choices.jsonl.gz",
+      "sha256": "8d196b9bc571cbddf18fd6304fa3b185228e559c487ca02cbeb82ebb0557270f",
+      "uncompressedBytes": 14123,
+      "compressedBytes": 1494
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/budget-prefix/decisions-export/manifest.json.gz",
+      "sha256": "c2af46173f084bd8273a22b19323900e9703a065b60dd548e35b4bbb6f52def1",
+      "uncompressedBytes": 2743,
+      "compressedBytes": 961
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/budget-prefix/decisions-export/coverage.md.gz",
+      "sha256": "873d31dcc03a97b6d98f9798831746ec57a60208d52dad0a641e21ff96821c10",
+      "uncompressedBytes": 31020,
+      "compressedBytes": 10045
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/budget-prefix/decisions-export/coverage.json.gz",
+      "sha256": "9b1504c0eca78d2a56e26c048c1bc12bb250950a14470b1530115ff5e54f50ca",
+      "uncompressedBytes": 38892,
+      "compressedBytes": 10240
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/budget-prefix/decisions-export/examples.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 35
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/budget-prefix/decisions-export/validation.json.gz",
+      "sha256": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+      "uncompressedBytes": 271,
+      "compressedBytes": 197
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/budget-prefix/decisions-export/dataset.jsonl.gz",
+      "sha256": "2941a4fb06ef053eafa443d6454aa56141f34acf1f5e91186e53ccadf19611cb",
+      "uncompressedBytes": 1824,
+      "compressedBytes": 886
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/budget-prefix/decisions-export/choices.jsonl.gz",
+      "sha256": "8d196b9bc571cbddf18fd6304fa3b185228e559c487ca02cbeb82ebb0557270f",
+      "uncompressedBytes": 14123,
+      "compressedBytes": 1494
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/native-error/full.jsonl.gz",
+      "sha256": "c3f952611e2d9176ddd388cf14d77824bb2e0adce041154d1fa893367e4268a0",
+      "uncompressedBytes": 3413,
+      "compressedBytes": 1337
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/native-error/decisions.jsonl.gz",
+      "sha256": "ae88a84cf2d9cefd42c954f83d87428ccfce1e0b13d29e3fd6b3dda0e4d25a7e",
+      "uncompressedBytes": 3323,
+      "compressedBytes": 1331
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/native-error/full-export/manifest.json.gz",
+      "sha256": "99879e20c74237dbc4b25e0318ce6f20a27b575df92ab891eef5a0ec5a015af9",
+      "uncompressedBytes": 2716,
+      "compressedBytes": 954
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/native-error/full-export/coverage.md.gz",
+      "sha256": "e28fba850930b6f889e07a814565433d64e92cb26fda2feba8db0af91ae6904d",
+      "uncompressedBytes": 11276,
+      "compressedBytes": 4399
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/native-error/full-export/coverage.json.gz",
+      "sha256": "3e935961087fd267cba336f854551c0558291acf82069385bd1388d4e4ce7444",
+      "uncompressedBytes": 11766,
+      "compressedBytes": 4223
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/native-error/full-export/examples.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 35
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/native-error/full-export/validation.json.gz",
+      "sha256": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+      "uncompressedBytes": 271,
+      "compressedBytes": 197
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/native-error/full-export/dataset.jsonl.gz",
+      "sha256": "9f93674b82d205d1dcfd41d52d9bd9326eea44a3982d74ac455769a86693f5b6",
+      "uncompressedBytes": 1672,
+      "compressedBytes": 850
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/native-error/full-export/choices.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 34
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/native-error/decisions-export/manifest.json.gz",
+      "sha256": "c8c076dccffb2c63b8e41314a8558ee5fd27817593bd6fad1298e5a88da89bab",
+      "uncompressedBytes": 2730,
+      "compressedBytes": 961
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/native-error/decisions-export/coverage.md.gz",
+      "sha256": "3061b34dedffaf6e76be2c7bbcadf67d7c84426ad82fa6c1f98355a83523942a",
+      "uncompressedBytes": 11276,
+      "compressedBytes": 4397
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/native-error/decisions-export/coverage.json.gz",
+      "sha256": "3a13ec0017f5a3197437e4d4a0974fb79cc9fb2cf89cc3667dec27097277e00f",
+      "uncompressedBytes": 11766,
+      "compressedBytes": 4223
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/native-error/decisions-export/examples.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 35
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/native-error/decisions-export/validation.json.gz",
+      "sha256": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+      "uncompressedBytes": 271,
+      "compressedBytes": 197
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/native-error/decisions-export/dataset.jsonl.gz",
+      "sha256": "9f93674b82d205d1dcfd41d52d9bd9326eea44a3982d74ac455769a86693f5b6",
+      "uncompressedBytes": 1672,
+      "compressedBytes": 850
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/native-error/decisions-export/choices.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 34
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/observation-expiry/full.jsonl.gz",
+      "sha256": "5427506b9a1662b5fe2e901960b8d73920495d784e58f8d069601ecea57814dd",
+      "uncompressedBytes": 3244,
+      "compressedBytes": 1272
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/observation-expiry/decisions.jsonl.gz",
+      "sha256": "6382344f8a989f8f974824305901bafaaa3f333afd7b4ca8c7825e796a667861",
+      "uncompressedBytes": 3154,
+      "compressedBytes": 1268
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/outer-expiry/full.jsonl.gz",
+      "sha256": "dd56bdd3159f23e1fa7fddc2b76e0e0f1d4cf74fedbaa3bf7c81d582764d28bb",
+      "uncompressedBytes": 3333,
+      "compressedBytes": 1288
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/outer-expiry/decisions.jsonl.gz",
+      "sha256": "86ecff646ef864029212a61e7032740967192ab32b2900a17a26dc0dcca66eff",
+      "uncompressedBytes": 3243,
+      "compressedBytes": 1284
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/outer-expiry/full-export/manifest.json.gz",
+      "sha256": "13008f161d60f5866264dcb8dd646a52e8e8ebb843b12cd506f8e43b7e868463",
+      "uncompressedBytes": 2714,
+      "compressedBytes": 952
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/outer-expiry/full-export/coverage.md.gz",
+      "sha256": "23b492e1493d498cf17a0651a8dc2b5b9fa23d08d1e58feec4289f03aa5ae505",
+      "uncompressedBytes": 11291,
+      "compressedBytes": 4394
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/outer-expiry/full-export/coverage.json.gz",
+      "sha256": "ba1711f7140ab55cb0a5d2580bcd254ad23b858737bb4fafdc2f91c3433c950f",
+      "uncompressedBytes": 11793,
+      "compressedBytes": 4219
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/outer-expiry/full-export/examples.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 35
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/outer-expiry/full-export/validation.json.gz",
+      "sha256": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+      "uncompressedBytes": 271,
+      "compressedBytes": 197
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/outer-expiry/full-export/dataset.jsonl.gz",
+      "sha256": "1d08428ed6f0af0c8b6e0799ca33bfc2d184eb44945d569c1b7277315164cfbe",
+      "uncompressedBytes": 1678,
+      "compressedBytes": 847
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/outer-expiry/full-export/choices.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 34
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/outer-expiry/decisions-export/manifest.json.gz",
+      "sha256": "c41c34849370cac6e0c7eb85e00cea0834e2a4904300b118929f3cd29d1913c0",
+      "uncompressedBytes": 2728,
+      "compressedBytes": 960
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/outer-expiry/decisions-export/coverage.md.gz",
+      "sha256": "551e2f6848c9e44eabb308cf4f86e701b489668ca405a81efdb9caec41eda96d",
+      "uncompressedBytes": 11291,
+      "compressedBytes": 4394
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/outer-expiry/decisions-export/coverage.json.gz",
+      "sha256": "1b881ea07bee882301c9ee7afc0f604585b1c6f3b266adc21f447049169ebb3d",
+      "uncompressedBytes": 11793,
+      "compressedBytes": 4218
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/outer-expiry/decisions-export/examples.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 35
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/outer-expiry/decisions-export/validation.json.gz",
+      "sha256": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+      "uncompressedBytes": 271,
+      "compressedBytes": 197
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/outer-expiry/decisions-export/dataset.jsonl.gz",
+      "sha256": "1d08428ed6f0af0c8b6e0799ca33bfc2d184eb44945d569c1b7277315164cfbe",
+      "uncompressedBytes": 1678,
+      "compressedBytes": 847
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/outer-expiry/decisions-export/choices.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 34
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/unsupported/full.jsonl.gz",
+      "sha256": "37c671edf3c9cfa9789c5d3199ddb633a59063430bcdea326799c3109c555335",
+      "uncompressedBytes": 2310,
+      "compressedBytes": 924
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/unsupported/decisions.jsonl.gz",
+      "sha256": "031ff55d547da8c6269056100a90ebc0998f13ca9ad0ccf5ff2d1a028fd0f1b3",
+      "uncompressedBytes": 2220,
+      "compressedBytes": 923
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/unsupported/full-export/manifest.json.gz",
+      "sha256": "a15db8c5e3ef45d539f3759138c04d77d6ea09e42987e1a0c5c87bbe08b223b4",
+      "uncompressedBytes": 2702,
+      "compressedBytes": 946
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/unsupported/full-export/coverage.md.gz",
+      "sha256": "9985ce429934f326b79fbfa8040d044d71881110cff0c3fd0f29901a128f90d6",
+      "uncompressedBytes": 10996,
+      "compressedBytes": 4266
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/unsupported/full-export/coverage.json.gz",
+      "sha256": "4ea16ac8b7c54a9b37bb80c1632abfd393ac6443059c22a8364c2078c2ae44be",
+      "uncompressedBytes": 11312,
+      "compressedBytes": 4071
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/unsupported/full-export/examples.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 35
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/unsupported/full-export/validation.json.gz",
+      "sha256": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+      "uncompressedBytes": 271,
+      "compressedBytes": 199
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/unsupported/full-export/dataset.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 34
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/unsupported/full-export/choices.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 34
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/unsupported/decisions-export/manifest.json.gz",
+      "sha256": "6a54f8237772fd481ea92716a0de453a149faff6a2646379ea1bdb4960af2413",
+      "uncompressedBytes": 2716,
+      "compressedBytes": 954
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/unsupported/decisions-export/coverage.md.gz",
+      "sha256": "c03de3624f90fce2de4db889f07792c7b45ad04f9197ff42da65c2358d8906da",
+      "uncompressedBytes": 10996,
+      "compressedBytes": 4266
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/unsupported/decisions-export/coverage.json.gz",
+      "sha256": "7ebe0ee072d4a3f4eed1ce64070d232d242b3c6f207afe5f8ec6b8497f014384",
+      "uncompressedBytes": 11312,
+      "compressedBytes": 4071
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/unsupported/decisions-export/examples.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 35
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/unsupported/decisions-export/validation.json.gz",
+      "sha256": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+      "uncompressedBytes": 271,
+      "compressedBytes": 199
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/unsupported/decisions-export/dataset.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 34
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/unsupported/decisions-export/choices.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 34
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/wait/full.jsonl.gz",
+      "sha256": "cb82d1434a851f8643cee1f0f09b2f62199bbffb0ddec40305418ea6b43b5ac0",
+      "uncompressedBytes": 3370,
+      "compressedBytes": 1318
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/wait/decisions.jsonl.gz",
+      "sha256": "da04451e37dbe24d259c7dd124a885ff7ae8ca9e2ae7c21bbf39af7d39ba2db0",
+      "uncompressedBytes": 3280,
+      "compressedBytes": 1314
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/wait/full-export/manifest.json.gz",
+      "sha256": "a08f58ba0fd2b78b3e0022aa61fee9c0c60df0fd494781dd2328d7ded2ad2e07",
+      "uncompressedBytes": 2690,
+      "compressedBytes": 945
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/wait/full-export/coverage.md.gz",
+      "sha256": "3a86b20086d2c0f39904b01421babdfbbe7e6c10f2616f074bd62786dd5ab4a2",
+      "uncompressedBytes": 11276,
+      "compressedBytes": 4399
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/wait/full-export/coverage.json.gz",
+      "sha256": "7caa424cdffbd37dca30f54379a1e60f02e14ffe6edf4785fb48e1de4a1e8463",
+      "uncompressedBytes": 11778,
+      "compressedBytes": 4222
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/wait/full-export/examples.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 35
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/wait/full-export/validation.json.gz",
+      "sha256": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+      "uncompressedBytes": 271,
+      "compressedBytes": 197
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/wait/full-export/dataset.jsonl.gz",
+      "sha256": "30fdf1eccfcf54da0c09e4f9e79713629512424a3cc853a9c720419d7bcc0dfc",
+      "uncompressedBytes": 1727,
+      "compressedBytes": 877
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/wait/full-export/choices.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 34
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/wait/decisions-export/manifest.json.gz",
+      "sha256": "1113e2800c90be5b98b08ba533a84db3d64b905ba8064c77b72035d16e2ca465",
+      "uncompressedBytes": 2704,
+      "compressedBytes": 953
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/wait/decisions-export/coverage.md.gz",
+      "sha256": "c6cfcb2d4edfe96cb5612f72d789e4c633e54263d0af5d3f6f24013e25b2e05f",
+      "uncompressedBytes": 11276,
+      "compressedBytes": 4400
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/wait/decisions-export/coverage.json.gz",
+      "sha256": "529af100ca64b616978ce3409f5b80737256d9139bd9ae5961a8e7d9549afc5e",
+      "uncompressedBytes": 11778,
+      "compressedBytes": 4221
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/wait/decisions-export/examples.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 35
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/wait/decisions-export/validation.json.gz",
+      "sha256": "1bd3a5faae3b1c74a5c2c230fbb65e7957502daec2885cc4e271cdb811083645",
+      "uncompressedBytes": 271,
+      "compressedBytes": 197
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/wait/decisions-export/dataset.jsonl.gz",
+      "sha256": "30fdf1eccfcf54da0c09e4f9e79713629512424a3cc853a9c720419d7bcc0dfc",
+      "uncompressedBytes": 1727,
+      "compressedBytes": 877
+    },
+    {
+      "path": "/workspace/work/reactive-coordinator-artifacts/fixtures/wait/decisions-export/choices.jsonl.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressedBytes": 0,
+      "compressedBytes": 34
+    }
+  ]
+}

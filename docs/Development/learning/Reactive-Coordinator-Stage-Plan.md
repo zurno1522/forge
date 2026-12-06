@@ -1,6 +1,6 @@
 # F3-E3-T4-ST2: coordinator stages and final null causes
 
-**Selected / In progress.** Source recheck at `bd901fd7d70`; the native AI code is
+**Complete (scoped).** Source recheck at `bd901fd7d70`; the native AI code is
 unchanged from the paired producer validated by T3-ST4. This item contributes
 actual coordinator policy evidence to F3-E3, using the existing V2 wire and
 [reactive lifecycle contract](Reactive-Lifecycle-Wire-Contract.md). It does not
@@ -103,3 +103,10 @@ stops that projection permanently; later hooks cannot retry into a false
 COMPLETE history. Stage coverage now describes the audited coordinator scope;
 candidate/check/worker projections remain unsupported. Clean-source actual
 artifacts are still the next independent increment before ST2 completion.
+
+The clean-source [actual artifact review](Reactive-Coordinator-Artifact-Review.md)
+closes the third increment: 842 reactive parents in three normal games, eight
+accepted full/filtered pairs, six controlled native fixtures, one deliberately
+refused incomplete pair and eighteen old-reader header refusals. Both repeated
+heuristic seeds preserve returned metadata and native event-type ordering.
+Remaining worker/candidate and final branch-witness ownership stays explicit.

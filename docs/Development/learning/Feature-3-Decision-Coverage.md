@@ -565,3 +565,13 @@ The selected [T4-ST2 coordinator plan](Reactive-Coordinator-Stage-Plan.md) fixes
 source points, explicit ownership, bounded typed storage and null-cause discipline
 before code. Implementation proceeds in separate storage, native-wiring and
 actual-validation increments; no worker/root propagation or model permission.
+
+
+**F3-E3-T4-ST2 is Complete (scoped).** The
+[coordinator artifact review](Reactive-Coordinator-Artifact-Review.md) closes typed
+512-unit/32-row source stages and known native pass causes, with 842 actual
+parents and preserved heuristic return/event ordering. Candidate/check/worker
+evidence and final T5 manifest remain required. **F3-E3-T4-ST3** is selected next
+for the bounded remaining candidate/worker implementation design; it must settle
+reservation, detached worker ownership, drain order and failure/null relationships
+before their runtime increments. No input or learning permission expands.

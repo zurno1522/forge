@@ -14,7 +14,7 @@ current/prior-scope defects before progressing, and new gaps owned/reprioritized
 **F3-E2-T2–T6** and the initial combat diagnostic epic are Complete (scoped),
 including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
-activation. Current selection is **F3-E3-T4-ST2**, coordinator stage/pass-cause evidence after
+activation. Current selection is **F3-E3-T4-ST3**, remaining candidate/check and detached-worker implementation design after completed coordinator stage/pass-cause evidence and
 completed paired reactive recording/reader/action/collector actual validation,
 followed by remaining T4/T5 evidence/manifest and
 the concrete mulligan tasks in dependency order. Select/decompose each before editing;
@@ -2145,3 +2145,28 @@ ST2 stays In progress: select its clean-source actual paired-artifact gate next,
 including heuristic and MC games, strict reader comparison, actual stage/cause
 examples and source-witness limitations. Remaining T4 candidate/check/worker
 receipts and T5 final manifest retain their owners.
+
+
+## F3-E3-T4-ST2 actual artifact completion/review
+
+ST2 is **Complete (scoped)**. The [actual review](Reactive-Coordinator-Artifact-Review.md)
+records 842 reactive parents/eight successful linked actions in three normal
+games, eight accepted full/filtered pairs, one intentionally refused incomplete
+pair and eighteen old-reader refusals. Both repeated heuristic seeds preserve
+reactive returned metadata and native event-type ordering, including pre-start
+shuffle order. MC artifacts now contain current search/target facts. Unknown
+worker-to-null causes stay UNKNOWN. The controlled six-unit fixture correctly
+spends its shared allowance on a stage prefix before returned metadata; native
+execution still succeeds without invented aliases. No new implementation defect
+remains unassigned. Remaining natural shortcut/fallback/recheck/hold witnesses
+belong to final T5; candidate/check/worker evidence remains T4.
+
+Select **F3-E3-T4-ST3 — remaining candidate/worker implementation design** next.
+Recheck current source and exact V2 row/procedure shapes, explicitly decompose
+coordinator candidate capture, reserved detached worker banks/drain and native
+procedure/final-null causality into bounded independently reviewed increments.
+Fix ownership, ordering, reservation/exhaustion, precharged identity/check reads,
+late-close and observation-failure handling before implementation. No ambient
+root/worker provider, extra native check, join, wait, cancellation, RNG, deadline
+or model view is authorized. This design is within the remaining selected T4
+envelope; it does not activate training, broader lineage or worker-policy repair.
