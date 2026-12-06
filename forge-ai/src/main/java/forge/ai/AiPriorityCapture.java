@@ -95,6 +95,8 @@ final class AiPriorityCapture {
                 && !currentGame.isSimulationCopy() && currentOwner.ownsInputContext() && currentOwner.getAi() == brain;
     }
 
+    boolean selectionOpen() { return open() && !captureClosed; }
+
     void closeCapture() { captureClosed = true; request = null; state = null; }
 
     /** No engine getters, callbacks or waits; safe at control/game cutoff. */

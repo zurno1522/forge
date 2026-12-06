@@ -122,3 +122,10 @@ retains final natural/controlled branch-witness and resource/retirement manifest
 T6 retains planning-child lineage. F2-E1-T5 model inputs and F4-E1-T5 continued
 native mutation/termination remain separate. The next implementation selection
 is ST4; this document alone does not certify any of these runtime increments.
+
+ST4's first inactive storage increment is delivered with
+[131 unique Java cases](../assessments/F3-E3-T4/candidate-storage-validation.json).
+It preserves full 64-bit native IDs, paired missing identity, detached repeated
+assessments, charged bounded offered traversal and separate selection-close
+fencing. Native points/parent integration are its next independent increment;
+no native candidate projection is activated by this storage delivery.

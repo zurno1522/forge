@@ -1,0 +1,35 @@
+{
+  "task": "F3-E3-T4-ST4",
+  "increment": "Inactive bounded coordinator candidate storage",
+  "baseRevision": "848bc46c18a",
+  "javaBroadCases": 130,
+  "javaBroadLog": "/workspace/work/priority-candidates-storage-final-tests.log",
+  "finalFocusedCases": 12,
+  "finalFocusedLog": "/workspace/work/priority-candidates-storage-unit/validation.log",
+  "uniqueJavaCases": 131,
+  "scope": "No native source activation or parent integration yet; candidates remain unsupported in native messages.",
+  "evidence": [
+    "Actual capture shared/question budget refusal stops optional identity reads, with no consumed/refunded failed atomic reservation.",
+    "Sixty-four-bit native ability/source identity is preserved beyond int range. Missing host binds neither ID while preserving known opinion/check facts.",
+    "Repeated native identities retain distinct consecutive assessment ordinals and detached immutable maps.",
+    "Infinite offered iterator is bounded by actual work and never traverses the later list after prefix failure; approved then extras order is preserved.",
+    "Independent 64-row ceiling refuses identity 65 under an isolated unlimited permit. Actual production also has the stricter 512/shared work bound.",
+    "Foreign thread cannot read or seal; empty unsupported projection seals on owner.",
+    "In-flight identity read followed by retirement or selection closure discards the row before host read; a getter failure after closure adds no late health.",
+    "Open-source getter RuntimeException reports health once, stops its prefix and does not escape."
+  ],
+  "review": [
+    "Only two optional identity getters plus the host ID are used; no native object/list is retained in rows or frozen projection.",
+    "No native policy, worker, callback, action alias, RNG or deadline changes.",
+    "Partial source scope cannot claim COMPLETE; native wiring is a separate increment of ST4."
+  ],
+  "remaining": [
+    "Wire coordinator PRE_FILTER/COUNTER_EXTRA/SEARCH_OFFERED/FINAL_RECHECK points and parent projection under explicit Invocation, then actual branch/legacy tests and source review.",
+    "HEURISTIC worker evidence remains unsupported until ST5/ST6; model authority and native worker termination retain separate owners."
+  ],
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/AiPriorityCapture.java": "3209ad594e45a6c11307a04fc2d88e628be0684ec34156e49c712b6add2e66c0",
+    "forge-ai/src/main/java/forge/ai/AiPriorityCandidates.java": "7a233a35ca364703fa5a79ec4682922624b99bd3684e5d446fb4d93416d01cf6",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPriorityCandidatesTest.java": "7ceef0de8b0947052ccf91567a3a4887b1eaa39aff264ffb61c3661d65f763c5"
+  }
+}

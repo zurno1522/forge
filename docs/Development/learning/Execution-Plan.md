@@ -2197,3 +2197,22 @@ ST3 documentation review repaired missing feature-file entries for its new ST4,
 ST5 and ST6 subtask IDs. The feature hierarchy now owns each full ID before
 runtime implementation; link/anchor/parent-ID validation passes. This is a plan
 consistency repair under ST3, without changing its runtime or authority boundaries.
+
+
+## F3-E3-T4-ST4 inactive candidate storage increment completion/review
+
+Typed 64-row coordinator candidate storage is delivered, still unwired to native
+selection/parent publication. The [storage receipt](../assessments/F3-E3-T4/candidate-storage-validation.json)
+records 130 broad Java cases plus twelve final focused cases, **131 unique**.
+Tests verify original 64-bit IDs, repeated ordered assessments, missing paired
+identity, explicit opinion/check facts, immutable sealing, actual work/iterator
+bounds, independent row cap, foreign thread and in-flight closure/failure.
+Review added a selection-open gate so a read finishing after capture closes
+cannot commit or add late health, even before root retirement. No new native
+policy/evaluation/worker/model path is introduced or claimed.
+
+ST4 remains In progress. Next wire the explicitly owned coordinator candidate
+points and parent projection, keeping worker scope partial/UNSUPPORTED. Validate
+actual short-circuit checks, stable native recheck opinions, offered-prefix
+behavior and legacy/native identity before its separate commit. ST5/ST6 still
+own detached worker/procedure/assessment/causal evidence; T5 owns final manifest.
