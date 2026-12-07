@@ -1,0 +1,33 @@
+{
+  "task": "F3-E3-T4-ST5",
+  "increment": "Required prior-scope stage/candidate factory lifetime repair",
+  "sourceBase": "efae2838607",
+  "priorOwners": [
+    "F3-E3-T4-ST2",
+    "F3-E3-T4-ST4"
+  ],
+  "red": {
+    "cases": 2,
+    "failures": 2,
+    "log": "/workspace/work/priority-factory-cutoff-unit/red.log",
+    "evidence": "Actual game cutoff timed out while either optional factory was paused under the recorder lifetime lock."
+  },
+  "green": {
+    "cases": 282,
+    "failures": 0,
+    "log": "/workspace/work/priority-factory-cutoff-unit/green-base-full.log",
+    "scope": "Last committed AiController/AiPriorityObservation sources, repaired recorder and four new factory cases; uncommitted native worker activation is excluded."
+  },
+  "repairs": [
+    "Reserve/allocate optional factories outside the recorder lifetime lock, then recheck retirement/publication/failure before binding. Cutoff does not wait for the paused factory and discards its late result.",
+    "First request fixes the scope outcome. A refused/pending factory cannot be silently retried after an interrupt clears into a complete empty history.",
+    "Preserve each factory actual refusal reason at refusal time; later smaller reservations cannot replace BUDGET_EXHAUSTED with an unrelated shared hint."
+  ],
+  "acceptance": [
+    "Two actual native cutoff/factory latch cases return cutoff before release, keep native selection once and emit no late parent/health.",
+    "Direct actual parent units retain unavailable INTERRUPTED after interrupt clears and original BUDGET_EXHAUSTED after a smaller reservation clears the shared hint.",
+    "282 full selected prior-family/worker-storage/alias/collector Java cases pass on the base source plus this repair."
+  ],
+  "recorderSha256": "70837cebeca19c315ced2890aaff5021d7081184cc0dcfb60e75c6b439f31c35",
+  "remaining": "Resume the separate ST5 native procedure-only wiring increment with the same outside-lock one-shot factory pattern; no native policy/model/worker termination change belongs to this repair."
+}

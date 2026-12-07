@@ -2303,3 +2303,21 @@ procedure-only mode, no refund/recycling and no extra admission. No current
 storage defect remains unassigned. Existing native code/parent messages are
 unmodified; ST5 stays In progress for its next separate native procedure-only
 wiring/test increment and clean-source actual gate. ST6/T5 scope is unchanged.
+
+
+## F3-E3-T4-ST5 required prior-scope factory lifetime repair
+
+Native procedure wiring review reproduced a prior stage/candidate lifetime defect:
+optional factories ran under the recorder lock, so game cutoff waited for a
+paused factory. The [repair receipt](../assessments/F3-E3-T4/factory-lifetime-repair.json)
+records two failing native latch cases and **282 passing Java cases** after
+repair, using the last committed native sources without worker activation.
+
+Factories now reserve/allocate outside the lifetime lock and recheck before
+binding, so cutoff completes first and late results/health/parents are discarded.
+Their first refusal remains final for that question; clearing an interrupt cannot
+create a late complete-empty history. Actual refusal reasons are retained even
+when a later smaller reservation clears the capture's shared hint. Stage ST2 and
+candidate ST4 are the prior owners; this required repair is independently
+committed before resuming current ST5 native procedure activation. No schema,
+model, native policy or worker-termination behavior changes in this repair.

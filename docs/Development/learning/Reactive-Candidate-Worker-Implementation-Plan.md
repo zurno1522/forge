@@ -222,3 +222,11 @@ pre-mutation long identity, wrong-owner/double-drain and failure-prefix behavior
 are exercised. Native evaluator/parent activation is still absent. Next wire
 procedure-only source scope and actual helper/get/cleanup paths with zero scalar
 slots, then actual paired artifacts; ST6 assessment/check/causal wiring follows.
+
+A required [prior-scope factory repair](../assessments/F3-E3-T4/factory-lifetime-repair.json)
+was completed during ST5 wiring review: stage/candidate factory work must run
+outside the recorder lifetime lock, bind only after a fresh lifecycle check,
+and never reopen a refused scope or lose its original refusal reason. Two
+native paused-factory cutoff tests fail before repair; 282 Java cases pass on
+the base sources with the repair and no worker activation. Apply the same
+pattern to ST5's new pool factory before its independently reviewed activation.

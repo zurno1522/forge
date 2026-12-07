@@ -26,9 +26,11 @@ final class AiPriorityDecisionRecorder {
     private boolean retired;
     private AiPriorityStages stages;
     private boolean stagesRequested;
+    private String stageUnavailable = "UNSUPPORTED";
     private boolean stageFailure;
     private AiPriorityCandidates candidates;
     private boolean candidatesRequested;
+    private String candidateUnavailable = "UNSUPPORTED";
     private boolean candidateFailure;
     private AiPriorityStages.Cause finalCause = AiPriorityStages.Cause.UNKNOWN;
 
@@ -51,9 +53,15 @@ final class AiPriorityDecisionRecorder {
         if (!capture.coordinatorThread() || !capture.open()) { return null; }
         synchronized (this) {
             if (retired || preparing || claimed || stageFailure) { return null; }
+            if (stagesRequested) { return stages; }
             stagesRequested = true;
-            if (stages == null) { stages = AiPriorityStages.begin(capture, completeScope); }
-            return stages;
+        }
+        // Optional reservation/allocation runs outside the lifetime lock; cutoff can revoke its late binding.
+        final var created = AiPriorityStages.begin(capture, completeScope);
+        final String refused = created == null ? capture.unavailableReason() : "UNSUPPORTED";
+        synchronized (this) {
+            if (retired || preparing || claimed || stageFailure) { return null; }
+            stages = created; stageUnavailable = refused; return created;
         }
     }
 
@@ -62,9 +70,15 @@ final class AiPriorityDecisionRecorder {
         if (!capture.coordinatorThread() || !capture.selectionOpen()) { return null; }
         synchronized (this) {
             if (retired || preparing || claimed || candidateFailure) { return null; }
+            if (candidatesRequested) { return candidates; }
             candidatesRequested = true;
-            if (candidates == null) { candidates = AiPriorityCandidates.begin(capture, false); }
-            return candidates;
+        }
+        // Optional reservation/allocation runs outside the lifetime lock; cutoff can revoke its late binding.
+        final var created = AiPriorityCandidates.begin(capture, false);
+        final String refused = created == null ? capture.unavailableReason() : "UNSUPPORTED";
+        synchronized (this) {
+            if (retired || preparing || claimed || candidateFailure) { return null; }
+            candidates = created; candidateUnavailable = refused; return created;
         }
     }
 
@@ -131,10 +145,10 @@ final class AiPriorityDecisionRecorder {
             final long elapsed = Math.max(0, System.nanoTime() - started);
             final AiPriorityStages currentStages = stages;
             final Map<String, Object> stageProjection = currentStages != null ? currentStages.snapshot()
-                    : stagesRequested ? AiPriorityCapture.unavailable(stageFailure ? "CAPTURE_FAILED" : capture.unavailableReason()) : null;
+                    : stagesRequested ? AiPriorityCapture.unavailable(stageFailure ? "CAPTURE_FAILED" : stageUnavailable) : null;
             final AiPriorityCandidates currentCandidates = candidates;
             final Map<String, Object> candidateProjection = currentCandidates != null ? currentCandidates.snapshot()
-                    : candidatesRequested ? AiPriorityCapture.unavailable(candidateFailure ? "CAPTURE_FAILED" : capture.unavailableReason()) : null;
+                    : candidatesRequested ? AiPriorityCapture.unavailable(candidateFailure ? "CAPTURE_FAILED" : candidateUnavailable) : null;
             final var result = status == Status.ERROR ? null : capture.returned(chosen, decisionId, playerId);
             final var diagnostics = capture.unsupportedDiagnostics();
             final Map<String, Object> value = new LinkedHashMap<>();
