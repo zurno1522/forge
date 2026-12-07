@@ -2377,3 +2377,22 @@ identity/check read. Then ST6's explicit direct-counter and worker assessment/
 check/causal integration and clean-source actual gate may proceed under the
 repaired plan. T5 final manifest, T6 lineage, F2 model authority and F4 worker
 termination remain distinct.
+
+
+## F3-E3-T4-ST6 permission prerequisite design completion
+
+The [permission plan](Reactive-Worker-Permission-Plan.md) and
+[source receipt](../assessments/F3-E3-T4/worker-permission-design.json) define a
+root-free read-only monotonic recording/control token before any worker graph
+read. Actual recording/copy/close and base/controller-map mutators (including
+event=false) are inventoried; GameCopier creates independent objects. Epoch
+identity avoids another counter. Token ownership is lazy, lifecycle locks hold
+only private scalar/map work, and native events/views/control/cancellation order
+remain unchanged. Old frames cannot reacquire a new token after revoke/restore.
+
+Design is Complete (scoped), not runtime delivery. Select its separate engine
+token implementation/lifecycle-unit increment first, then capture/sink integration
+and blocked-getter/interrupt/get-failure tests, then review before scalar source
+activation. Core authority metadata introduces no new view, quota, ID or ticket.
+The concrete plan fixes positive/no-op and conservative map-mutation boundaries;
+procedure-only native capture remains zero-scalar through this prerequisite.

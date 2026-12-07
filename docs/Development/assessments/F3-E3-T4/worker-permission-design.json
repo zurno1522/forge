@@ -1,0 +1,20 @@
+{
+  "task": "F3-E3-T4-ST6",
+  "increment": "Primitive permission prerequisite design/source recheck",
+  "sourceBase": "27bb023cee0",
+  "sourceSha256": {
+    "forge-game/src/main/java/forge/game/Game.java": "ab183a0b8c106a243db3a4532d8f5cfae6a2791abb31fb6162bc0d99c4e6d18e",
+    "forge-game/src/main/java/forge/game/player/Player.java": "05767d8b69f5d4de5638eaef8d13111a24678799eed2a6834953467b7a6b154d",
+    "forge-ai/src/main/java/forge/ai/simulation/GameCopier.java": "245fa36c0288b6d68c9af0d7748376043ea79a0f65cefbb091173f9761d5531b",
+    "forge-ai/src/main/java/forge/ai/AiPriorityCapture.java": "3209ad594e45a6c11307a04fc2d88e628be0684ec34156e49c712b6add2e66c0",
+    "forge-ai/src/main/java/forge/ai/AiPriorityWorkers.java": "b27c5898f49cdf987ceac36947aa02c7a374c5f9683f5583e7f55dd4c8058f06",
+    "forge-gui-desktop/src/main/java/forge/view/SimulationTraceCollector.java": "c401c650dbca668fb326b763b5f898502e97242a05307bd02b005fd16f3a78ec"
+  },
+  "findings": [
+    "Game recording/copy setters currently flip flags; existing game/collector close does not substitute for a root-free permission gate before worker getters.",
+    "Player base controller and controller-map mutators include event-suppressed changes; collector event retirement alone cannot qualify all raw reads.",
+    "GameCopier constructs a new Game then marks that new instance as a copy; permission owners must remain per object and cannot be copied from the original.",
+    "Use immutable epoch identity with one-way primitive tokens; no new ID counter or native policy is necessary."
+  ],
+  "acceptance": "Separate engine token and capture/sink integration commits/tests; scalar source activation remains disabled until the prerequisite is complete and reviewed."
+}
