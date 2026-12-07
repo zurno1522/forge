@@ -32,6 +32,10 @@ final class AiPriorityDecisionRecorder {
     private boolean candidatesRequested;
     private String candidateUnavailable = "UNSUPPORTED";
     private boolean candidateFailure;
+    private AiPriorityWorkers workers;
+    private boolean workersRequested;
+    private String workerUnavailable = "UNSUPPORTED";
+    private boolean workerFailure;
     private AiPriorityStages.Cause finalCause = AiPriorityStages.Cause.UNKNOWN;
 
     AiPriorityDecisionRecorder(final Game game, final long playerId, final long sequence,
@@ -44,7 +48,9 @@ final class AiPriorityDecisionRecorder {
     }
 
     void retire() {
-        synchronized (this) { retired = true; stages = null; candidates = null; }
+        final AiPriorityWorkers current;
+        synchronized (this) { retired = true; stages = null; candidates = null; current = workers; workers = null; }
+        if (current != null) { current.close(); }
         capture.retire(); game = null; tracker = null;
     }
 
@@ -87,6 +93,35 @@ final class AiPriorityDecisionRecorder {
         synchronized (this) {
             if (retired || preparing || claimed || candidateFailure) { return; }
             candidatesRequested = true; candidateFailure = true; current = candidates;
+        }
+        if (current != null) { current.failed(failure); }
+        else if (capture.selectionOpen()) { capture.observationFailure(failure); }
+    }
+
+    AiPriorityWorkers beginWorkers() {
+        if (!capture.coordinatorThread() || !capture.selectionOpen()) { return null; }
+        synchronized (this) {
+            if (retired || preparing || claimed || workerFailure) { return null; }
+            if (workersRequested) { return workers; }
+            workersRequested = true;
+        }
+        // Optional reservation/allocation runs outside the lifetime lock; cutoff can revoke its late binding.
+        final var created = AiPriorityWorkers.begin(capture, true);
+        final String refused = created == null ? capture.unavailableReason() : "UNSUPPORTED";
+        final boolean discard;
+        synchronized (this) {
+            discard = retired || preparing || claimed || workerFailure;
+            if (!discard) { workers = created; workerUnavailable = refused; }
+        }
+        if (discard && created != null) { created.close(); }
+        return discard ? null : created;
+    }
+
+    void workerFailed(final RuntimeException failure) {
+        final AiPriorityWorkers current;
+        synchronized (this) {
+            if (retired || preparing || claimed || workerFailure) { return; }
+            workersRequested = true; workerFailure = true; current = workers;
         }
         if (current != null) { current.failed(failure); }
         else if (capture.selectionOpen()) { capture.observationFailure(failure); }
@@ -149,6 +184,9 @@ final class AiPriorityDecisionRecorder {
             final AiPriorityCandidates currentCandidates = candidates;
             final Map<String, Object> candidateProjection = currentCandidates != null ? currentCandidates.snapshot()
                     : candidatesRequested ? AiPriorityCapture.unavailable(candidateFailure ? "CAPTURE_FAILED" : candidateUnavailable) : null;
+            final AiPriorityWorkers currentWorkers = workers;
+            final Map<String, Object> workerProjection = currentWorkers != null ? currentWorkers.snapshot()
+                    : workersRequested ? AiPriorityCapture.unavailable(workerFailure ? "CAPTURE_FAILED" : workerUnavailable) : null;
             final var result = status == Status.ERROR ? null : capture.returned(chosen, decisionId, playerId);
             final var diagnostics = capture.unsupportedDiagnostics();
             final Map<String, Object> value = new LinkedHashMap<>();
@@ -162,7 +200,7 @@ final class AiPriorityDecisionRecorder {
             value.put("returnedActions", result == null ? null : result.projection());
             value.put("selectedActions", List.of()); value.put("actionLinkCoverage", "UNAVAILABLE");
             value.put("candidateCoverage", "OBSERVED_REACTIVE_POLICY_WORK_V1");
-            value.put("candidates", candidateProjection == null ? diagnostics : candidateProjection); value.put("stages", stageProjection == null ? diagnostics : stageProjection); value.put("workerProcedures", diagnostics);
+            value.put("candidates", candidateProjection == null ? diagnostics : candidateProjection); value.put("stages", stageProjection == null ? diagnostics : stageProjection); value.put("workerProcedures", workerProjection == null ? diagnostics : workerProjection);
             final var unavailable = new AiDecisionEvent(value);
             final AiPreparedActions actions = result == null ? null : result.actions();
             if (actions != null || status != Status.ERROR && chosen == null) {

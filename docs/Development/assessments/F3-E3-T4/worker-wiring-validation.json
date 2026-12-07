@@ -1,0 +1,42 @@
+{
+  "task": "F3-E3-T4-ST5",
+  "increment": "Native procedure-only scope/helper/task/get/cleanup wiring",
+  "sourceBase": "d182e278825",
+  "javaBroadCases": 293,
+  "javaBroadLog": "/workspace/work/priority-worker-native-reviewed-tests.log",
+  "finalFocusedCases": 11,
+  "finalFocusedLog": "/workspace/work/priority-worker-native-unit/validation.log",
+  "uniqueJavaCases": 294,
+  "pythonCases": 530,
+  "pythonLog": "/workspace/work/priority-worker-native-python-tests.log",
+  "capture": "Actual native procedure receipts; no scalar assessment slot/probe is activated.",
+  "evidence": [
+    "Actual native FutureTask on Game AI Eval: native refusal returns normally, worker-caught Expired returns partial/empty approvals, native RuntimeException/Error produce get ERROR and worker THREW, without becoming observation health or outer AI_TIMEOUT.",
+    "Injected original ThreadLocal cleanup failure overrides an earlier return expression; whole-lambda worker outcome remains THREW. Original cleanup and planning-marker order remains native.",
+    "Actual timed Future.get and existing cancel/join/isAlive/stop path distinguish get TIMED_OUT from worker UNKNOWN, and observed unsupported stop does not imply thread death. Late worker completion cannot rewrite the frozen parent.",
+    "Actual get interruption and second interruption of native join distinguish INTERRUPTED/get, joinInterrupted=true, alive/stop observations and unavailable interrupted parent projection.",
+    "Actual native early wait has a complete empty procedure history; original early legacy-capture expiry before scope entry remains unavailable.",
+    "Procedure factory optional Expired is visible health while the actual native wait completes; a refused procedure scope cannot reopen after its interrupt clears.",
+    "Actual paused worker-factory cutoff completes before factory release, emits no late parent/health and uses the prior outside-lock repair pattern.",
+    "A controlled actual native end failure remains the primary Error when procedure finalization also throws; the secondary Error is suppressed and native callback runs once."
+  ],
+  "sourceReview": [
+    "Explicit coordinator Invocation propagates only through before-land/ETB/ordinary heuristic/reactive config-fallback/reactive approval helpers; old private signatures are null-context wrappers.",
+    "The actual task captures only the new detached Sink, with no Invocation, pool, coordinator Bank/scope, State/provider or new recorder root. Existing legacy capture remains native.",
+    "Original arm/disarm/end, checks/RNG, Future.get, cancel, join(2000), original single isAlive and stop operations remain in the same native order/count. Return list is passed through; native exceptions remain primary.",
+    "Fixed get/join/alive/stop scalars are copied at actual computations; stopUnsupported stays null when its native outcome is unobserved. No added native wait/check/thread-stop or candidate scan.",
+    "Worker scope creation is one-shot outside the recorder lifetime lock; its actual first refusal reason is retained.",
+    "Normal completion and native failure finalize observation after original native cleanup, avoiding an observation finally that can replace the original failure."
+  ],
+  "remaining": [
+    "Clean-source actual paired game/fixture/export/compatibility gate and scoped gap review before ST5 completion.",
+    "ST6 owns direct coordinator plus worker HEURISTIC identities/checks/exact final-null relationships. Candidate projections stay partial and passCause UNKNOWN where relationships are unwired.",
+    "Before enabling worker scalar identity probes, ST6 must deliver/test a primitive invalidation path for recording-off/copy/authority changes. Game setters currently only flip flags; detached sinks cannot query Game. Current procedure-only sinks read no engine identity graph.",
+    "T5 final manifest, T6 planning lineage, F2 reactive model inputs and F4 native continued-mutation/termination remain separate."
+  ],
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/AiController.java": "98bf72b477c82cb272d671ed5554fa54ad95c32939f637da456e635ae51f92a3",
+    "forge-ai/src/main/java/forge/ai/AiPriorityDecisionRecorder.java": "30e9e189a8000a1bd04d4d1ccff2000c5da51350ab5505d29bb2dc2a620e88d9",
+    "forge-ai/src/main/java/forge/ai/AiPriorityObservation.java": "c788678be573a5e8f4ee6c9c2b410b1eb5d0336a525444d1ea5d5cad6c4171f0"
+  }
+}

@@ -2321,3 +2321,29 @@ when a later smaller reservation clears the capture's shared hint. Stage ST2 and
 candidate ST4 are the prior owners; this required repair is independently
 committed before resuming current ST5 native procedure activation. No schema,
 model, native policy or worker-termination behavior changes in this repair.
+
+
+## F3-E3-T4-ST5 native procedure-only wiring completion/review
+
+Explicit native helper/task/get/cleanup recording is delivered with
+[294 unique Java cases and 530 Python cases](../assessments/F3-E3-T4/worker-wiring-validation.json).
+293 broad Maven cases plus eleven final native cases cover actual worker/get
+return/expiry/error, whole-lambda cleanup failure, timed get/stop, get/join
+interruption, fixed-field missingness, late completion, setup health and original
+error preservation. The native task captures only the detached Sink; main-phase/
+unowned wrappers and original native scheduling/checks/deadlines/waits remain
+intact. No scalar slots or heuristic assessment probes are activated.
+
+No current procedure-only defect remains unassigned. The prior factory cutoff
+repair is separately committed and applies to the new one-shot worker factory.
+ST5 remains In progress for its clean-source actual full/filtered/fixture/export
+and compatibility gate next. Stage/candidate/worker meanings remain separate;
+final-null worker attribution stays later ST6.
+
+New source review assigns a required ST6 prerequisite: Game recording/copy flags
+do not themselves deliver a detached bank invalidation signal. Before raw worker
+identity/check reads are enabled, design/implement/test a primitive permission
+cutoff across actual flag/control/collector transitions, without a worker Game/
+owner/provider reference or native cancellation change. Current procedure-only
+banks read no engine identity graph; this prerequisite belongs before ST6 scalar
+activation, not a false current full-coverage claim. T5/T6/F2/F4 ownership remains.

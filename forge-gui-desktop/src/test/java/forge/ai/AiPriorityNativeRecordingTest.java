@@ -68,6 +68,8 @@ public class AiPriorityNativeRecordingTest extends AITest {
         Assert.assertEquals(terminalDeadlines.size(), 1); Assert.assertNotEquals(terminalDeadlines.get(0).longValue(), Long.MAX_VALUE);
         Assert.assertEquals(parent.get("decisionSchemaVersion"), 2); Assert.assertEquals(parent.get("nativeReturn"), "NULL_LIST");
         Assert.assertEquals(parent.get("status"), "COMPLETED"); Assert.assertEquals(parent.get("passCause"), "WAIT_FOR_MAIN");
+        Assert.assertEquals(((Map<?, ?>) parent.get("workerProcedures")).get("coverage"), "COMPLETE");
+        Assert.assertEquals(((Map<?, ?>) parent.get("workerProcedures")).get("value"), List.of(), "The actual reached wait ran no worker");
         Assert.assertEquals(count(f, "callbackReturned"), 1); Assert.assertEquals(count(f, "callbackThrew"), 0);
         Assert.assertEquals(count(f, "prepared"), 1); Assert.assertEquals(count(f, "finished"), 1);
         Assert.assertNull(get(get(f.brain, "priorityObservation"), "active")); close(f);
@@ -168,7 +170,8 @@ public class AiPriorityNativeRecordingTest extends AITest {
         f.game.setRecordAiDecisions(true); Assert.assertNull(f.owner.chooseSpellAbilityToPlayWithContext(request(f)));
         Assert.assertEquals(probes.get(), 4); Assert.assertEquals(f.parents.size(), 1);
         Assert.assertEquals(terminalDeadlines, List.of(Long.MAX_VALUE), "The early native expiry must remain outside the armed session");
-        Assert.assertEquals(f.parents.get(0).get("status"), "AI_TIMEOUT"); Assert.assertEquals(count(f, "callbackReturned"), 1);
+        Assert.assertEquals(f.parents.get(0).get("status"), "AI_TIMEOUT");
+        Assert.assertEquals(((Map<?, ?>) f.parents.get(0).get("workerProcedures")).get("coverage"), "UNAVAILABLE"); Assert.assertEquals(count(f, "callbackReturned"), 1);
         Assert.assertNull(f.game.getEventObservationFailure()); close(f);
     }
 

@@ -128,6 +128,33 @@ final class AiPriorityObservation {
             }
         }
 
+        void beginWorkers() {
+            final var current = nativeOwner();
+            if (current != null) {
+                try { current.beginWorkers(); }
+                catch (RuntimeException failure) { current.workerFailed(failure); }
+            }
+        }
+
+        AiPriorityWorkers.Bank beginWorker() {
+            final var current = nativeOwner();
+            if (current == null) { return null; }
+            try {
+                final var facts = current.beginWorkers();
+                return facts == null ? null : facts.bank(false); // Procedure-only: no unwired scalar reservation.
+            } catch (RuntimeException failure) { current.workerFailed(failure); return null; }
+        }
+
+        void workerFinished(final AiPriorityWorkers.Bank bank, final AiPriorityWorkers.GetOutcome get, final boolean cancel,
+                final Boolean joinInterrupted, final Boolean alive, final Boolean stop, final Boolean unsupported) {
+            final var current = nativeOwner();
+            if (current == null || bank == null) { return; }
+            try {
+                final var facts = current.beginWorkers();
+                if (facts != null) { facts.finish(bank, get, cancel, joinInterrupted, alive, stop, unsupported); }
+            } catch (RuntimeException failure) { current.workerFailed(failure); }
+        }
+
         void excluded(final SpellAbility ability) {
             candidate(ability, AiPriorityCandidates.Point.PRE_FILTER, null, AiPriorityCandidates.Check.UNKNOWN,
                     AiPriorityCandidates.Check.UNKNOWN, AiPriorityCandidates.Check.UNKNOWN);

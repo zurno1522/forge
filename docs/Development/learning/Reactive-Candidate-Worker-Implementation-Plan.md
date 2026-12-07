@@ -230,3 +230,26 @@ and never reopen a refused scope or lose its original refusal reason. Two
 native paused-factory cutoff tests fail before repair; 282 Java cases pass on
 the base sources with the repair and no worker activation. Apply the same
 pattern to ST5's new pool factory before its independently reviewed activation.
+
+ST5's native procedure-only wiring is delivered with
+[294 unique Java cases and 530 Python cases](../assessments/F3-E3-T4/worker-wiring-validation.json).
+Actual native get/worker expiry/error/cleanup, timeout/cancel/join/alive/stop and
+one/two interruption paths preserve native operations and original errors.
+Normal wait has an audited empty procedure history; early pre-scope expiry is
+unavailable. Only the detached Sink enters the task, with zero scalar slots.
+The actual paused worker factory also follows the repaired nonblocking cutoff
+and one-shot refusal pattern. Clean-source actual artifacts remain the final
+ST5 increment.
+
+ST6 has an additional **required first prerequisite** before enabling scalar
+identity/check probes: deliver a root-free primitive permission invalidation
+channel for recording-off/copy/authority transitions. Current Game flag setters
+only change booleans; existing collector/game/controller retirement closes pools,
+but a detached worker cannot independently consult Game/owner between getters.
+Procedure-only sinks copy fixed native flags and read no identity graph, so this
+does not block ST5's current scope. Recheck actual setter/collector/control paths
+and define the engine-facing primitive signal before code; prove cutoff during
+a blocked getter and disable/re-enable/copy/control cases without passing a root
+or adding native cancellation. Assign the shared lifecycle repair to ST6's
+first independently reviewed increment, linking prior F1/F3 owners if affected.
+Do not activate scalar probes first and defer that prerequisite afterward.

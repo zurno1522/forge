@@ -1963,7 +1963,7 @@ public class AiController {
     }
 
     private List<SpellAbility> chooseSpellAbilityToPlayImpl(final AiPriorityObservation.Invocation source) {
-        if (source != null) { source.beginStages(); }
+        if (source != null) { source.beginStages(); source.beginWorkers(); }
         AiCache.clear();
         // Reset cached predicted combat, as it may be stale. It will be
         // re-created if needed and used for any AI logic that needs it.
@@ -1988,7 +1988,7 @@ public class AiController {
         );
         if (!playBeforeLand.isEmpty()) {
             SpellAbility wantToPlayBeforeLand = chooseSpellAbilityToPlayFromList(
-                    ComputerUtilAbility.getSpellAbilities(playBeforeLand, player), false
+                    ComputerUtilAbility.getSpellAbilities(playBeforeLand, player), false, source
             );
             if (wantToPlayBeforeLand != null) {
                 if (source != null) { source.branch(AiPriorityStages.Branch.BEFORE_LAND); }
@@ -2275,7 +2275,7 @@ public class AiController {
             }
             heuristicCounter = counter;
 
-            SpellAbility counterETB = chooseSpellAbilityToPlayFromList(getPossibleETBCounters(), false);
+            SpellAbility counterETB = chooseSpellAbilityToPlayFromList(getPossibleETBCounters(), false, source);
             if (counterETB != null) {
                 if (source != null) { source.branch(AiPriorityStages.Branch.ETB_COUNTER_RETURN); }
                 return counterETB;
@@ -2440,7 +2440,7 @@ public class AiController {
             }
         } else {
             if (source != null) { source.branch(AiPriorityStages.Branch.HEURISTIC); source.fallback(AiPriorityStages.Fallback.HEURISTIC_ONLY); }
-            chosenSa = chooseSpellAbilityToPlayFromList(saList, true);
+            chosenSa = chooseSpellAbilityToPlayFromList(saList, true, source);
         }
 
         if (topOwnedByAI && !mustRespond && chosenSa != ComputerUtilAbility.getFirstCopySASpell(saList)) {
@@ -2452,7 +2452,12 @@ public class AiController {
     }
 
     private SpellAbility chooseSpellAbilityToPlayFromList(final List<SpellAbility> all, boolean skipCounter) {
-        final List<SpellAbility> chosen = chooseSpellAbilitiesToPlayFromList(all, skipCounter, 1);
+        return chooseSpellAbilityToPlayFromList(all, skipCounter, null);
+    }
+
+    private SpellAbility chooseSpellAbilityToPlayFromList(final List<SpellAbility> all, boolean skipCounter,
+            final AiPriorityObservation.Invocation source) {
+        final List<SpellAbility> chosen = chooseSpellAbilitiesToPlayFromList(all, skipCounter, 1, null, source);
         return chosen.isEmpty() ? null : chosen.get(0);
     }
 
@@ -2515,7 +2520,7 @@ public class AiController {
         final FlatMonteCarloPicker.Config cfg = flatMonteCarloConfig();
         if (cfg == null || !cfg.reactive) {
             if (source != null) { source.fallback(cfg == null ? AiPriorityStages.Fallback.NO_BUDGET : AiPriorityStages.Fallback.NO_CONFIG); }
-            return heuristicCounter != null ? heuristicCounter : chooseSpellAbilityToPlayFromList(saList, true);
+            return heuristicCounter != null ? heuristicCounter : chooseSpellAbilityToPlayFromList(saList, true, source);
         }
         if (mode == FlatMonteCarloPicker.Mode.END_STEP) {
             // each sample plays a whole turn on (untap, draw, main phase, combat), several times a main phase rollout
@@ -2528,7 +2533,7 @@ public class AiController {
             approved.add(heuristicCounter);
         }
         approved.addAll(chooseSpellAbilitiesToPlayFromList(saList, true,
-                discover ? cfg.maxCandidates * 2 : cfg.maxCandidates, discover ? extras : null));
+                discover ? cfg.maxCandidates * 2 : cfg.maxCandidates, discover ? extras : null, source));
         // counterspells the heuristics did not want to use are still worth a look against a big spell
         if (top != null && mode == FlatMonteCarloPicker.Mode.RESPOND) {
             // Counterspells with an alternative cost (Force of Will, Daze, Force of Negation...) are separate plays that
@@ -3177,6 +3182,11 @@ public class AiController {
      */
     private List<SpellAbility> chooseSpellAbilitiesToPlayFromList(final List<SpellAbility> all, boolean skipCounter, final int maxResults,
                                                                   final List<SpellAbility> extrasOut) {
+        return chooseSpellAbilitiesToPlayFromList(all, skipCounter, maxResults, extrasOut, null);
+    }
+
+    private List<SpellAbility> chooseSpellAbilitiesToPlayFromList(final List<SpellAbility> all, boolean skipCounter, final int maxResults,
+            final List<SpellAbility> extrasOut, final AiPriorityObservation.Invocation source) {
         if (all == null || all.isEmpty())
             return Collections.emptyList();
 
@@ -3194,180 +3204,220 @@ public class AiController {
         final long deadlineNanos = AITimeoutTracker.deadlineNanos(aiId, timeoutNanos);
         final AiDecisionRecorder decision = decisionRecorder;
         final boolean suppressPlanning = AiPlanningSuppression.active();
-        FutureTask<List<SpellAbility>> future = new FutureTask<>(() -> {
-            final boolean previousPlanning = AiPlanningSuppression.enter(suppressPlanning);
-            try {
-                final List<SpellAbility> approvedPlays = new ArrayList<>();
-                // the eval thread aborts itself at the shared deadline (or when cancelled) instead of running on as a zombie
-                final Object evalLimit = AITimeoutTracker.arm(deadlineNanos, true);
-                if (decision != null) { evaluationDecision.set(decision); }
-                try {
-                    //avoid ComputerUtil.aiLifeInDanger in loops as it slows down a lot.. call this outside loops will generally be fast...
-                    final boolean isLifeInDanger = massReanimation && ComputerUtil.aiLifeInDanger(player, true, 0);
-                    for (final SpellAbility sa : ComputerUtilAbility.getOriginalAndAltCostAbilities(all, player)) {
-                        AITimeoutTracker.check();
-                        if (decision != null) { decision.beginAssessment(sa); }
-
-                        // Don't add Counterspells to the "normal" playcard lookups
-                        if (skipCounter && sa.getApi() == ApiType.Counter) {
-                            if (decision != null) {
-                                decision.evaluated(sa, "SKIPPED_COUNTERSPELL");
-                            }
-                            continue;
-                        }
-
-                        if (sa.getHostCard().hasKeyword(Keyword.STORM)
-                                && sa.getApi() != ApiType.Counter // AI would suck at trying to deliberately proc a Storm counterspell
-                                && player.getZone(ZoneType.Hand).contains(
-                                        Predicate.not(CardPredicates.LANDS.or(CardPredicates.hasKeyword("Storm")))
-                            )) {
-                            // a storm card that takes the last life of the opponent is always worth casting; a deck built around
-                            // finding it with tutors keeps it until then, any other deck casts it from the minimum storm count on
-                            if (!ComboPlan.stormIsLethal(player, sa.getHostCard())
-                                    && ((combos.has(ComboPlan.Kind.TUTOR_STORM) && ComboPlan.takesLifePerCopy(sa.getHostCard()))
-                                    || game.getView().getStormCount() < this.getIntProperty(AiProps.MIN_COUNT_FOR_STORM_SPELLS))) {
-                                // skip evaluating Storm unless we reached the minimum Storm count
-                                if (decision != null) {
-                                    decision.evaluated(sa, "HELD_STORM_FINISHER");
-                                }
-                                continue;
-                            }
-                        }
-
-                        // a tutor storm deck keeps its rituals and moxen for the turn the solver finds the kill
-                        if (combos.holdsForKill(sa) || combos.wastesTutor(sa) || combos.wastesFodder(sa)) {
-                            if (decision != null) {
-                                decision.evaluated(sa, "HELD_FOR_COMBO");
-                            }
-                            continue;
-                        }
-                        // a take-life storm finisher is never cast unless it kills, even when it is the only spell left in hand
-                        if (combos.has(ComboPlan.Kind.TUTOR_STORM) && sa.isSpell() && sa.getHostCard() != null
-                                && ComboPlan.isStormFinisher(sa.getHostCard())
-                                && ComboPlan.takesLifePerCopy(sa.getHostCard())
-                                && !ComboPlan.stormIsLethal(player, sa.getHostCard())) {
-                            continue;
-                        }
-
-                        sa.setActivatingPlayer(player);
-                        SpellAbility root = sa.getRootAbility();
-
-                        // a Living End style deck plays its cycling, fuel and cascade by its own rules, see ComboPlan
-                        ComboPlan.Ruling ruling = ComboPlan.Ruling.NO_OPINION;
-                        if (massReanimation) {
-                            ruling = combos.massReanimationRuling(player, sa, isLifeInDanger);
-                            if (ruling == ComboPlan.Ruling.SKIP) {
-                                continue;
-                            }
-                        }
-                        if (darkDepths && ruling == ComboPlan.Ruling.NO_OPINION) {
-                            ruling = combos.darkDepthsRuling(player, sa);
-                            if (ruling == ComboPlan.Ruling.SKIP) {
-                                continue;
-                            }
-                        }
-
-                        if (root.isSpell() || root.isTrigger() || root.isReplacementAbility()) {
-                            sa.setLastStateBattlefield(game.getLastStateBattlefield());
-                            sa.setLastStateGraveyard(game.getLastStateGraveyard());
-                        }
-                        final AiPlayDecision opinion;
-                        try {
-                            opinion = ruling == ComboPlan.Ruling.PLAY ? AiPlayDecision.WillPlay : canPlayAndPayFor(sa);
-                        } finally {
-                            // reset LastStateBattlefield - also when the deadline fired inside canPlayAndPayFor
-                            sa.clearLastState();
-                        }
-                        // PhaseHandler ph = game.getPhaseHandler();
-                        // System.out.printf("Ai thinks '%s' of %s -> %s @ %s %s >>> \n", opinion, sa.getHostCard(), sa, Lang.getInstance().getPossesive(ph.getPlayerTurn().getName()), ph.getPhase());
-
-                        if (decision != null) {
-                            decision.evaluated(sa, isFlatMcOnlyPlay(sa) ? "MONTE_CARLO_ONLY_" + opinion.name() : opinion.name());
-                        }
-                        if (isFlatMcOnlyPlay(sa)) {
-                            // never approved by the heuristics: only a play for the rollouts to weigh, and only with discovery
-                            if (extrasOut != null && isLegalDiscovery(sa, opinion)) {
-                                extrasOut.add(sa);
-                            }
-                            continue;
-                        }
-                        if (opinion != AiPlayDecision.WillPlay) {
-                            if (maxResults > 1) {
-                                FlatMonteCarloStats.noteRejected(opinion.name());
-                            }
-                            if (extrasOut != null && isLegalDiscovery(sa, opinion)) {
-                                extrasOut.add(sa);
-                            }
-                            continue;
-                        }
-
-                        // TODO could continue to try find another with higher rating (weighted by priority ordering)
-                        approvedPlays.add(sa);
-                        if (approvedPlays.size() >= maxResults) {
-                            break;
-                        }
-                    }
-
-                    return approvedPlays;
-                } catch (AITimeoutTracker.Expired e) {
-                    if (decision != null) {
-                        decision.interrupted("EVALUATION_TIMEOUT");
-                    }
-                    return approvedPlays; // whatever was approved before time ran out
-                } finally {
-                    if (decision != null) { evaluationDecision.remove(); }
-                    AITimeoutTracker.disarm(evalLimit); // matters as soon as this runs on a pooled thread
-                }
-            } finally { AiPlanningSuppression.restore(previousPlanning); }
-        });
-        Thread t = new Thread(future, "Game AI Eval");
-        t.setDaemon(true);
-        t.start();
+        final var bank = source == null ? null : source.beginWorker();
+        final var sink = bank == null ? null : bank.sink;
+        AiPriorityWorkers.GetOutcome getOutcome = null;
+        boolean cancelRequested = false;
+        Boolean joinInterrupted = null, aliveAtCheck = null, stopAttempted = null, stopUnsupported = null;
+        List<SpellAbility> chosen;
         try {
-            // wait only for what is left of the shared deadline (not a fresh full timeout per call)
-            return future.get(Math.max(0, deadlineNanos - System.nanoTime()), TimeUnit.NANOSECONDS);
-        } catch (InterruptedException | ExecutionException | TimeoutException e) {
-            if (decision != null) {
-                decision.interrupted(e instanceof ExecutionException ? "EVALUATION_ERROR" : "EVALUATION_TIMEOUT");
-            }
-            e.printStackTrace();
-            if (e instanceof TimeoutException) {
-                // log where the eval thread currently is - each timeout doubles as a
-                // profiler sample for diagnosing remaining AI slowdowns from user logs
-                StringBuilder sb = new StringBuilder("AI eval thread at timeout:");
-                StackTraceElement[] evalStack = t.getStackTrace();
-                for (int i = 0; i < Math.min(30, evalStack.length); i++) {
-                    sb.append("\n\tat ").append(evalStack[i]);
-                }
-                System.out.println(sb);
-            }
-            // ask the eval thread to exit at the next SpellAbility check first: a brutal
-            // Thread.stop() mid-evaluation can leave partially mutated shared state behind
-            future.cancel(true);
-            try {
-                // join returns as soon as the eval thread exits, so the common case costs nothing. The full 2 s only matters
-                // for a thread inside code without check() (mana payment, threat prediction, simulation): giving up earlier
-                // just starts the stop() fallback sooner, and on Java 20+/Android stop() throws, so the thread would keep
-                // running next to the game thread
-                t.join(2000); // 2 seconds wait
-            } catch (InterruptedException ie) {
-                Thread.currentThread().interrupt();
-            }
-            if (t.isAlive()) {
-                // last resort, see #8302: the eval thread may be stuck inside a single
-                // evaluation or an infinite loop and never reach the cooperative exit
+            FutureTask<List<SpellAbility>> future = new FutureTask<>(() -> {
+                int workerOutcome = 3;
+                if (sink != null) { sink.enterWorker(); }
                 try {
-                    t.stop();
-                } catch (UnsupportedOperationException | NoSuchMethodError ex) {
-                    // Stop support: dropped by Android and Java 20 / 26 removed it completely - so sadly thread will keep running
+                    final boolean previousPlanning = AiPlanningSuppression.enter(suppressPlanning);
+                    try {
+                        final List<SpellAbility> approvedPlays = new ArrayList<>();
+                        // the eval thread aborts itself at the shared deadline (or when cancelled) instead of running on as a zombie
+                        final Object evalLimit = AITimeoutTracker.arm(deadlineNanos, true);
+                        if (decision != null) { evaluationDecision.set(decision); }
+                        try {
+                            //avoid ComputerUtil.aiLifeInDanger in loops as it slows down a lot.. call this outside loops will generally be fast...
+                            final boolean isLifeInDanger = massReanimation && ComputerUtil.aiLifeInDanger(player, true, 0);
+                            for (final SpellAbility sa : ComputerUtilAbility.getOriginalAndAltCostAbilities(all, player)) {
+                                AITimeoutTracker.check();
+                                if (decision != null) { decision.beginAssessment(sa); }
+
+                                // Don't add Counterspells to the "normal" playcard lookups
+                                if (skipCounter && sa.getApi() == ApiType.Counter) {
+                                    if (decision != null) {
+                                        decision.evaluated(sa, "SKIPPED_COUNTERSPELL");
+                                    }
+                                    continue;
+                                }
+
+                                if (sa.getHostCard().hasKeyword(Keyword.STORM)
+                                        && sa.getApi() != ApiType.Counter // AI would suck at trying to deliberately proc a Storm counterspell
+                                        && player.getZone(ZoneType.Hand).contains(
+                                                Predicate.not(CardPredicates.LANDS.or(CardPredicates.hasKeyword("Storm")))
+                                    )) {
+                                    // a storm card that takes the last life of the opponent is always worth casting; a deck built around
+                                    // finding it with tutors keeps it until then, any other deck casts it from the minimum storm count on
+                                    if (!ComboPlan.stormIsLethal(player, sa.getHostCard())
+                                            && ((combos.has(ComboPlan.Kind.TUTOR_STORM) && ComboPlan.takesLifePerCopy(sa.getHostCard()))
+                                            || game.getView().getStormCount() < this.getIntProperty(AiProps.MIN_COUNT_FOR_STORM_SPELLS))) {
+                                        // skip evaluating Storm unless we reached the minimum Storm count
+                                        if (decision != null) {
+                                            decision.evaluated(sa, "HELD_STORM_FINISHER");
+                                        }
+                                        continue;
+                                    }
+                                }
+
+                                // a tutor storm deck keeps its rituals and moxen for the turn the solver finds the kill
+                                if (combos.holdsForKill(sa) || combos.wastesTutor(sa) || combos.wastesFodder(sa)) {
+                                    if (decision != null) {
+                                        decision.evaluated(sa, "HELD_FOR_COMBO");
+                                    }
+                                    continue;
+                                }
+                                // a take-life storm finisher is never cast unless it kills, even when it is the only spell left in hand
+                                if (combos.has(ComboPlan.Kind.TUTOR_STORM) && sa.isSpell() && sa.getHostCard() != null
+                                        && ComboPlan.isStormFinisher(sa.getHostCard())
+                                        && ComboPlan.takesLifePerCopy(sa.getHostCard())
+                                        && !ComboPlan.stormIsLethal(player, sa.getHostCard())) {
+                                    continue;
+                                }
+
+                                sa.setActivatingPlayer(player);
+                                SpellAbility root = sa.getRootAbility();
+
+                                // a Living End style deck plays its cycling, fuel and cascade by its own rules, see ComboPlan
+                                ComboPlan.Ruling ruling = ComboPlan.Ruling.NO_OPINION;
+                                if (massReanimation) {
+                                    ruling = combos.massReanimationRuling(player, sa, isLifeInDanger);
+                                    if (ruling == ComboPlan.Ruling.SKIP) {
+                                        continue;
+                                    }
+                                }
+                                if (darkDepths && ruling == ComboPlan.Ruling.NO_OPINION) {
+                                    ruling = combos.darkDepthsRuling(player, sa);
+                                    if (ruling == ComboPlan.Ruling.SKIP) {
+                                        continue;
+                                    }
+                                }
+
+                                if (root.isSpell() || root.isTrigger() || root.isReplacementAbility()) {
+                                    sa.setLastStateBattlefield(game.getLastStateBattlefield());
+                                    sa.setLastStateGraveyard(game.getLastStateGraveyard());
+                                }
+                                final AiPlayDecision opinion;
+                                try {
+                                    opinion = ruling == ComboPlan.Ruling.PLAY ? AiPlayDecision.WillPlay : canPlayAndPayFor(sa);
+                                } finally {
+                                    // reset LastStateBattlefield - also when the deadline fired inside canPlayAndPayFor
+                                    sa.clearLastState();
+                                }
+                                // PhaseHandler ph = game.getPhaseHandler();
+                                // System.out.printf("Ai thinks '%s' of %s -> %s @ %s %s >>> \n", opinion, sa.getHostCard(), sa, Lang.getInstance().getPossesive(ph.getPlayerTurn().getName()), ph.getPhase());
+
+                                if (decision != null) {
+                                    decision.evaluated(sa, isFlatMcOnlyPlay(sa) ? "MONTE_CARLO_ONLY_" + opinion.name() : opinion.name());
+                                }
+                                if (isFlatMcOnlyPlay(sa)) {
+                                    // never approved by the heuristics: only a play for the rollouts to weigh, and only with discovery
+                                    if (extrasOut != null && isLegalDiscovery(sa, opinion)) {
+                                        extrasOut.add(sa);
+                                    }
+                                    continue;
+                                }
+                                if (opinion != AiPlayDecision.WillPlay) {
+                                    if (maxResults > 1) {
+                                        FlatMonteCarloStats.noteRejected(opinion.name());
+                                    }
+                                    if (extrasOut != null && isLegalDiscovery(sa, opinion)) {
+                                        extrasOut.add(sa);
+                                    }
+                                    continue;
+                                }
+
+                                // TODO could continue to try find another with higher rating (weighted by priority ordering)
+                                approvedPlays.add(sa);
+                                if (approvedPlays.size() >= maxResults) {
+                                    break;
+                                }
+                            }
+
+                            workerOutcome = 1;
+                            return approvedPlays;
+                        } catch (AITimeoutTracker.Expired e) {
+                            if (decision != null) {
+                                decision.interrupted("EVALUATION_TIMEOUT");
+                            }
+                            workerOutcome = 2;
+                            return approvedPlays; // whatever was approved before time ran out
+                        } finally {
+                            if (decision != null) { evaluationDecision.remove(); }
+                            AITimeoutTracker.disarm(evalLimit); // matters as soon as this runs on a pooled thread
+                        }
+                    } finally { AiPlanningSuppression.restore(previousPlanning); }
+                } catch (RuntimeException | Error nativeFailure) {
+                    workerOutcome = 3; throw nativeFailure;
+                } finally {
+                    if (sink != null) {
+                        switch (workerOutcome) { case 1 -> sink.returned(); case 2 -> sink.expired(); default -> sink.threw(); }
+                    }
                 }
+            });
+            Thread t = new Thread(future, "Game AI Eval");
+            t.setDaemon(true);
+            t.start();
+            try {
+                // wait only for what is left of the shared deadline (not a fresh full timeout per call)
+                chosen = future.get(Math.max(0, deadlineNanos - System.nanoTime()), TimeUnit.NANOSECONDS);
+                getOutcome = AiPriorityWorkers.GetOutcome.RETURNED;
+            } catch (InterruptedException | ExecutionException | TimeoutException e) {
+                getOutcome = e instanceof InterruptedException ? AiPriorityWorkers.GetOutcome.INTERRUPTED
+                        : e instanceof ExecutionException ? AiPriorityWorkers.GetOutcome.ERROR : AiPriorityWorkers.GetOutcome.TIMED_OUT;
+                if (decision != null) {
+                    decision.interrupted(e instanceof ExecutionException ? "EVALUATION_ERROR" : "EVALUATION_TIMEOUT");
+                }
+                e.printStackTrace();
+                if (e instanceof TimeoutException) {
+                    // log where the eval thread currently is - each timeout doubles as a
+                    // profiler sample for diagnosing remaining AI slowdowns from user logs
+                    StringBuilder sb = new StringBuilder("AI eval thread at timeout:");
+                    StackTraceElement[] evalStack = t.getStackTrace();
+                    for (int i = 0; i < Math.min(30, evalStack.length); i++) {
+                        sb.append("\n\tat ").append(evalStack[i]);
+                    }
+                    System.out.println(sb);
+                }
+                // ask the eval thread to exit at the next SpellAbility check first: a brutal
+                // Thread.stop() mid-evaluation can leave partially mutated shared state behind
+                cancelRequested = true;
+                future.cancel(true);
+                joinInterrupted = false;
+                try {
+                    // join returns as soon as the eval thread exits, so the common case costs nothing. The full 2 s only matters
+                    // for a thread inside code without check() (mana payment, threat prediction, simulation): giving up earlier
+                    // just starts the stop() fallback sooner, and on Java 20+/Android stop() throws, so the thread would keep
+                    // running next to the game thread
+                    t.join(2000); // 2 seconds wait
+                } catch (InterruptedException ie) {
+                    joinInterrupted = true;
+                    Thread.currentThread().interrupt();
+                }
+                final boolean alive = t.isAlive();
+                aliveAtCheck = alive;
+                if (alive) {
+                    // last resort, see #8302: the eval thread may be stuck inside a single
+                    // evaluation or an infinite loop and never reach the cooperative exit
+                    stopAttempted = true;
+                    try {
+                        t.stop();
+                        stopUnsupported = false;
+                    } catch (UnsupportedOperationException | NoSuchMethodError ex) {
+                        stopUnsupported = true;
+                        // Stop support: dropped by Android and Java 20 / 26 removed it completely - so sadly thread will keep running
+                    }
+                }
+                // TODO mark some as skipped to increase chance to find something playable next priority
+                chosen = Collections.emptyList();
+            } finally {
+                AITimeoutTracker.end(aiId);
             }
-            // TODO mark some as skipped to increase chance to find something playable next priority
-            return Collections.emptyList();
-        } finally {
-            AITimeoutTracker.end(aiId);
+        } catch (RuntimeException | Error nativeFailure) {
+            if (source != null) {
+                try { source.workerFinished(bank, getOutcome, cancelRequested, joinInterrupted, aliveAtCheck, stopAttempted, stopUnsupported); }
+                catch (Error observationFailure) { if (observationFailure != nativeFailure) { nativeFailure.addSuppressed(observationFailure); } }
+            }
+            throw nativeFailure;
         }
+        if (source != null) { source.workerFinished(bank, getOutcome, cancelRequested, joinInterrupted, aliveAtCheck, stopAttempted, stopUnsupported); }
+        return chosen;
     }
+
 
     public CardCollection chooseCardsToDelve(int genericCost, CardCollection grave) {
         CardCollection toExile = new CardCollection();

@@ -15,12 +15,12 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 /** Cutoff must not wait for coordinator capture factories, including their guarded reservation work. */
 public class AiPriorityFactoryCutoffTest extends AITest {
-    @DataProvider public Object[][] factories() { return new Object[][] {{"STAGE"}, {"CANDIDATE"}}; }
+    @DataProvider public Object[][] factories() { return new Object[][] {{"STAGE"}, {"CANDIDATE"}, {"WORKER"}}; }
     @Test(dataProvider = "factories", groups = {"UnitTest", "fast"})
     public void gameCutoffDoesNotWaitForAnOptionalFactoryAndDiscardsItsLateBinding(String kind) throws Exception {
         final var game = initAndCreateGame(); final var p = game.getPlayers().get(1); final var other = game.getPlayers().get(0);
-        final var owner = (PlayerControllerAi) p.getController(); owner.configurePriorityCapture(); owner.getAi().setFlatMonteCarloOverride(kind.equals("STAGE"));
-        game.getPhaseHandler().devModeSet(kind.equals("STAGE") ? PhaseType.UPKEEP : PhaseType.END_OF_TURN, kind.equals("STAGE") ? p : other); game.getPhaseHandler().setPriority(p);
+        final var owner = (PlayerControllerAi) p.getController(); owner.configurePriorityCapture(); owner.getAi().setFlatMonteCarloOverride(!kind.equals("CANDIDATE"));
+        game.getPhaseHandler().devModeSet(!kind.equals("CANDIDATE") ? PhaseType.UPKEEP : PhaseType.END_OF_TURN, !kind.equals("CANDIDATE") ? p : other); game.getPhaseHandler().setPriority(p);
         if (kind.equals("CANDIDATE")) { addCardToZone("Orzhov Charm", p, ZoneType.Hand); }
         for (var player : game.getPlayers()) { fillLibrary(player, 20); }
         final var parents = new AtomicInteger(); game.observeEventEmission(event -> { if (event instanceof AiDecisionEvent) { parents.incrementAndGet(); } }); game.setRecordAiDecisions(true);
@@ -32,6 +32,14 @@ public class AiPriorityFactoryCutoffTest extends AITest {
                 if (kind.equals("STAGE")) {
                     try (var factory = Mockito.mockStatic(AiPriorityStages.class, Mockito.CALLS_REAL_METHODS)) {
                         factory.when(() -> AiPriorityStages.begin(Mockito.any(), Mockito.eq(true))).thenAnswer(call -> {
+                            entered.countDown(); Assert.assertTrue(release.await(20, TimeUnit.SECONDS)); return call.callRealMethod();
+                        });
+                        return owner.chooseSpellAbilityToPlayWithContext(request);
+                    }
+                }
+                if (kind.equals("WORKER")) {
+                    try (var factory = Mockito.mockStatic(AiPriorityWorkers.class, Mockito.CALLS_REAL_METHODS)) {
+                        factory.when(() -> AiPriorityWorkers.begin(Mockito.any(), Mockito.eq(true))).thenAnswer(call -> {
                             entered.countDown(); Assert.assertTrue(release.await(20, TimeUnit.SECONDS)); return call.callRealMethod();
                         });
                         return owner.chooseSpellAbilityToPlayWithContext(request);
