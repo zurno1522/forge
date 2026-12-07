@@ -50,6 +50,31 @@ public class AiCombatRecorderTest extends AITest {
         else { s.ai.declareBlockersWithContext(s.chooser,s.combat,s.request); }
     }
 
+    @DataProvider public Object[][] restoredAuthority() { return new Object[][] {{false}, {true}}; }
+    @Test(dataProvider = "restoredAuthority", groups = {"UnitTest", "fast"})
+    public void nativeCallbackStillReturnsOnceButOldTerminalCannotPublishAfterRestoredAuthority(boolean controller) {
+        final Setup s = setup(true); final var calls = new AtomicInteger(); final Object expected = new Object();
+        final Object result = AiCombatRecorder.observeDeclaration(s.ai, s.chooser, s.combat, s.request, s.request.origin(), () -> {
+            calls.incrementAndGet();
+            if (controller) {
+                s.chooser.dangerouslySetController(new PlayerControllerAi(s.game, s.chooser, s.chooser.getLobbyPlayer()));
+                s.chooser.dangerouslySetController(s.ai);
+            } else { s.game.setRecordAiDecisions(false); s.game.setRecordAiDecisions(true); }
+            return expected;
+        });
+        Assert.assertSame(result, expected); Assert.assertEquals(calls.get(), 1);
+        Assert.assertEquals(s.choices.size(), 1, "Old native terminal published under newly restored authority");
+        Assert.assertEquals(s.choices.get(0).data().get("status"), "STARTED");
+        final var counts = cell(s, "COMBAT_ATTACK_DECLARATION");
+        Assert.assertEquals(counts.get("callbackReturned"), 1L); Assert.assertEquals(counts.get("terminalAttempts"), 0L);
+        final var next = new CombatDeclarationRequest(s.request.origin(), s.chooser, s.chooser, s.combat);
+        AiCombatRecorder.observeDeclaration(s.ai, s.chooser, s.combat, next, next.origin(), () -> { calls.incrementAndGet(); return null; });
+        Assert.assertEquals(calls.get(), 2); Assert.assertEquals(s.choices.size(), 3);
+        Assert.assertNotEquals(s.choices.get(1).data().get("choiceId"), s.choices.get(0).data().get("choiceId"));
+        Assert.assertEquals(s.choices.get(2).data().get("status"), "COMPLETED");
+        Assert.assertNull(s.game.getEventObservationFailure()); close(s);
+    }
+
     @DataProvider public Object[][] declarations() { return new Object[][]{{true},{false}}; }
     @Test(dataProvider="declarations",groups={"UnitTest","fast"})
     public void exactNativeDeclarationsEmitDetachedSourceFreeStartAndNativeTerminal(boolean attack) throws Exception {

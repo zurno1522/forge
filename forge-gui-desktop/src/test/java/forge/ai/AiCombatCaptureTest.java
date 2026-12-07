@@ -270,4 +270,91 @@ public class AiCombatCaptureTest extends AITest {
         Assert.assertEquals(state.remainingWork(),remaining);
         s.game.closeEventObservations(); Assert.assertFalse(capture.open()); capture.retire();
     }
+
+    private void revoke(Setup s, String kind) {
+        switch (kind) {
+            case "RECORDING" -> { s.game.setRecordAiDecisions(false); s.game.setRecordAiDecisions(true); }
+            case "CONTROLLER" -> {
+                s.chooser.dangerouslySetController(new PlayerControllerAi(s.game, s.chooser, s.chooser.getLobbyPlayer()));
+                s.chooser.dangerouslySetController(s.ai);
+            }
+            case "DELEGATION" -> {
+                s.chooser.addController(41L, s.defender, s.defender.getController(), false);
+                s.chooser.removeController(41L, false);
+            }
+            case "COPY" -> s.game.markAsSimulationCopy();
+            default -> throw new AssertionError(kind);
+        }
+    }
+
+    @DataProvider public Object[][] revocations() {
+        return new Object[][] {{"RECORDING"}, {"CONTROLLER"}, {"DELEGATION"}, {"COPY"}};
+    }
+    @Test(dataProvider = "revocations", groups = {"UnitTest", "fast"})
+    public void oldCaptureCannotReviveAfterAuthorityRestorationOrCopyAndFreshQuestionUsesOriginalShare(String kind) {
+        final Setup s = setup(); s.game.setRecordAiDecisions(true);
+        final var capture = begin(s); final var state = s.ai.inputContextState();
+        final long remaining = state.remainingWork();
+        revoke(s, kind);
+        Assert.assertFalse(capture.open(), "Old capture revived after " + kind);
+        Assert.assertEquals(capture.entry().get("reason"), "CLOSED");
+        Assert.assertEquals(state.remainingWork(), remaining);
+        Assert.assertNull(s.game.getEventObservationFailure());
+        final var fresh = begin(s);
+        if (kind.equals("COPY")) { Assert.assertNull(fresh); }
+        else {
+            Assert.assertNotNull(fresh); Assert.assertTrue(fresh.open());
+            Assert.assertSame(s.ai.inputContextState(), state);
+            Assert.assertEquals(fresh.admission().get("ordinal"), 2L);
+            Assert.assertEquals(state.remainingWork(), remaining, "New question reset/consumed optional share before a read");
+            Assert.assertEquals(fresh.entry().get("coverage"), "COMPLETE");
+            fresh.retire();
+        }
+        capture.retire(); s.game.closeEventObservations();
+    }
+
+    @Test(groups = {"UnitTest", "fast"})
+    public void actualNoopRecordingAndControlChangesKeepCurrentPermission() {
+        final Setup s = setup(); s.game.setRecordAiDecisions(true); final var capture = begin(s);
+        s.game.setRecordAiDecisions(true); s.chooser.dangerouslySetController(s.ai);
+        s.chooser.removeController(404L, false);
+        Assert.assertTrue(capture.open());
+        Assert.assertEquals(capture.entry().get("coverage"), "COMPLETE");
+        capture.retire(); s.game.closeEventObservations();
+    }
+
+    @DataProvider public Object[][] blockedRevocations() {
+        return new Object[][] {{"RECORDING", false}, {"RECORDING", true}, {"CONTROLLER", false}, {"CONTROLLER", true}};
+    }
+    @Test(dataProvider = "blockedRevocations", groups = {"UnitTest", "fast"}, timeOut = 10000)
+    public void authorityRevocationDuringAdmittedGetterCannotRestoreLateDataWorkOrHealth(String kind, boolean fail) throws Exception {
+        final Setup s = setup();
+        final var entered = new java.util.concurrent.CountDownLatch(1);
+        final var release = new java.util.concurrent.CountDownLatch(1);
+        final var blocking = new java.util.concurrent.atomic.AtomicBoolean();
+        final var failure = new IllegalStateException("late optional getter");
+        final Card card = new Card(900002L, s.game) {
+            @Override public Game getGame() {
+                if (blocking.get()) {
+                    entered.countDown();
+                    try { if (!release.await(5, java.util.concurrent.TimeUnit.SECONDS)) { throw new AssertionError("test release missing"); } }
+                    catch (InterruptedException error) { Thread.currentThread().interrupt(); throw new IllegalStateException(error); }
+                    if (fail) { throw failure; }
+                }
+                return super.getGame();
+            }
+        };
+        card.setOwner(s.chooser); card.setController(s.chooser, 0);
+        s.game.setRecordAiDecisions(true); final var capture = begin(s);
+        final var state = s.ai.inputContextState(); blocking.set(true);
+        final var executor = java.util.concurrent.Executors.newSingleThreadExecutor();
+        try {
+            final var result = executor.submit(() -> capture.entity(card));
+            Assert.assertTrue(entered.await(5, java.util.concurrent.TimeUnit.SECONDS));
+            revoke(s, kind); final long remaining = state.remainingWork(); release.countDown();
+            Assert.assertEquals(result.get(5, java.util.concurrent.TimeUnit.SECONDS).get("reason"), "CLOSED");
+            Assert.assertEquals(state.remainingWork(), remaining, "Optional work continued after revoked permission");
+            Assert.assertNull(s.game.getEventObservationFailure(), "Late optional failure crossed the original cutoff");
+        } finally { release.countDown(); blocking.set(false); executor.shutdownNow(); capture.retire(); s.game.closeEventObservations(); }
+    }
 }

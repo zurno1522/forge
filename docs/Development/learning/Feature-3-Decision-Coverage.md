@@ -5,7 +5,8 @@ contracts are complete (scoped). Initial combat and reactive diagnostic epics ar
 Complete (scoped), including native evidence, paired consumers and final manifests.
 F3-E4-T2 contextual mulligan ingress is Complete (scoped); paired mulligan
 consumer work T3-ST1 is Complete (scoped) without producer activation.
-An earlier combat authority-cutoff check is prioritized before T3 source reuse.
+The earlier combat authority-restoration defect is repaired; inactive mulligan
+source/frame work T3-ST2 is selected next.
 
 ## Feature outcome
 
@@ -709,3 +710,21 @@ if confirmed, reuse the existing one-way engine permission tokens, assert no
 post-cutoff work/health/publication and fresh future questions still function.
 Keep its fix and meaningful tests separate from this consumer commit; then resume
 the already specified mulligan source/frame item. No new model/policy is selected.
+
+
+## Prior combat authority restoration repair / mulligan source resumed
+
+Existing F3-E2-T3-ST2's [follow-up receipt](../assessments/F3-E2-T3/permission-followup-validation.json)
+confirms and repairs authority restoration: nine red failures become 48/48 focused
+green, with 539 selected Java regressions passing. Existing one-way permission
+tokens prevent old combat reads/late health/terminal publication from reviving;
+native callback/return behavior, noops and fresh shared-budget questions remain
+intact. This closes an uncovered prior lifetime boundary, without rewriting
+historical source/artifact claims or changing policy/schema/native worker control.
+No further current-scope defect was demonstrated in the repair review.
+
+Resume F3-E4-T3-ST2 inactive bounded source/frame. Its first reviewed increment
+will implement actual original pre-play request/perspective gates, one shared
+admission and bounded 512-work/64-item diagnostic capture, with monotonic authority
+and separate callback/engine lifetimes. Recorder/pending-frame integration follows
+under the same task before paired activation ST3; T4/T5/F2/F4 remain separate.

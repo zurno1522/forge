@@ -16,8 +16,8 @@ including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
 activation at that historical gate. Initial F3-E3 reactive diagnostics are now
 **Complete (scoped)** through T5-ST1/ST2's final manifest/epic review. Current
-selection is a prior-scope **F3-E2-T3-ST2** combat capture authority-cutoff
-follow-up before mulligan source reuse. F3-E4-T3-ST1 strict consumer/procedure
+selection is **F3-E4-T3-ST2**, inactive bounded mulligan source/frame. The
+prior-scope F3-E2-T3-ST2 combat authority-restoration follow-up is repaired. F3-E4-T3-ST1 strict consumer/procedure
 artifacts are Complete (scoped), without producer activation, as bounded below. F3-E4-T2 contextual engine ingress
 is Complete (scoped); T3 source/activation follow its concrete decomposition. Select each item before
 editing; routine review does not require pausing for approval.
@@ -2864,3 +2864,38 @@ Validate actual capture/recorder/concurrency with existing combat/permission and
 new focused regressions, record red/green/source evidence, review and commit
 separately. Repair any demonstrated current/prior-scope issue before resuming
 F3-E4-T3-ST2's already specified inactive source/frame scope.
+
+
+## Prior combat authority follow-up completion / F3-E4-T3-ST2 resumed
+
+The [follow-up receipt](../assessments/F3-E2-T3/permission-followup-validation.json)
+confirms the old combat restoration bug: 48 cases had nine failures, then all 48
+pass with existing one-way Game/Player tokens bound once to each capture. The
+broader gate passes 539 Java cases (11 game / 528 desktop). Native callbacks and
+exact returned objects remain unchanged; after old-token revocation there is no
+resumed optional work, late health or terminal publication. Noops stay open and
+fresh questions retain the same State/share/next admission. Copy refusal already
+worked. No remaining demonstrated current/prior-scope defect; historical artifact
+claims remain pinned to their original producers, with the correction recorded.
+
+Resume **F3-E4-T3-ST2** under its existing inactive-source contract. Execute a
+bounded capture-core increment first: exact built-in rule/received origin/role/
+count/view and original current controller/brain/format/team/pre-play gates;
+unsupported/off/copied/foreign/plain work consumes no State admission or optional
+hand traversal. Supported callbacks share one original State ticket and at most
+512 optional work/64 items, charged before operations, without retries/refunds.
+Use monotonic Game/Player permissions, no borrowed spell/phase or model context;
+freeze pre-mutation own hand/batch refs only. Separate closed callback snapshots
+from the remaining admitted engine continuation permit and authoritative
+retirement, including stage exit, interruption, failed getters and blocked close.
+Keep metadata/result/health missingness distinct and release live refs on retire.
+
+Meaningful source-core unit acceptance: real original game/controller/engine
+request carriers, KEEP and London/Houston BOTTOM, null/empty/ordered/prefix/foreign/
+stale refs, exact-cap and local/shared budget, sampled admission, one ticket/no
+reset, capture before native view mutation, actual authority changes/restoration,
+noops and blocked returned/throwing getter retirement with no late work/health.
+No recorder/headers/collector/configuration path is activated by this core commit.
+Review it before the remaining ST2 recorder/pending-frame/native callback adapter,
+then ST3 paired activation. Native policy stages/planning/continuation/facts remain
+T4; actual whole-game manifest T5 and learning/native policy audits F2/F4.

@@ -3,6 +3,7 @@ package forge.ai;
 import forge.game.Game;
 import forge.game.GameEntity;
 import forge.game.GameType;
+import forge.game.ObservationPermission;
 import forge.game.card.Card;
 import forge.game.combat.Combat;
 import forge.game.combat.CombatDeclarationRequest;
@@ -30,6 +31,8 @@ final class AiCombatCapture {
     private volatile Game game;
     private volatile CombatRequest request;
     private volatile AiInputContext.State state;
+    private final ObservationPermission recordingPermission;
+    private final ObservationPermission controlPermission;
     private final Map<String, Object> admission;
     private int remaining = MAX_WORK;
     private volatile boolean nativeFinished;
@@ -38,8 +41,11 @@ final class AiCombatCapture {
 
     private AiCombatCapture(final PlayerControllerAi owner, final CombatRequest request) {
         this.owner = owner;
-        this.game = owner.getPlayer().getGame();
+        final Player chooser = owner.getPlayer();
+        this.game = chooser.getGame();
         this.request = request;
+        recordingPermission = game.getObservationPermission();
+        controlPermission = chooser.getObservationControlPermission();
         state = owner.inputContextState();
         admission = state.nextAdmission();
         stopReason = switch ((String) admission.get("status")) {
@@ -121,7 +127,8 @@ final class AiCombatCapture {
     boolean open() {
         final PlayerControllerAi currentOwner = owner;
         final Game currentGame = game;
-        return !retired && currentOwner != null && currentGame != null && currentGame.isRecordingAiDecisions()
+        return !retired && recordingPermission.isOpen() && controlPermission.isOpen()
+                && currentOwner != null && currentGame != null && currentGame.isRecordingAiDecisions()
                 && currentOwner.ownsInputContext();
     }
 
@@ -137,7 +144,8 @@ final class AiCombatCapture {
     private String reason() {
         final PlayerControllerAi currentOwner = owner;
         final Game currentGame = game;
-        if (retired || currentGame == null || !currentGame.isRecordingAiDecisions()
+        if (retired || !recordingPermission.isOpen() || !controlPermission.isOpen()
+                || currentGame == null || !currentGame.isRecordingAiDecisions()
                 || currentOwner == null || !currentOwner.ownsInputContext()) { return "CLOSED"; }
         if (Thread.currentThread().isInterrupted()) { return "INTERRUPTED"; }
         return stopReason == null ? "QUESTION_LIMIT" : stopReason;

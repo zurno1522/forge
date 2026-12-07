@@ -132,3 +132,27 @@ damage or strategic success. Future model work stays F2-E1-T4, benchmark/campaig
 claims F4, and policy authority F5. Selected next is contextual priority ingress
 F3-E3-T2, following its already completed reactive design, before paired reactive
 recording and source evidence. Pregame runtime follows its named dependencies.
+
+
+## Authority restoration follow-up before mulligan source reuse
+
+F3-E2-T3-ST2's [follow-up receipt](../assessments/F3-E2-T3/permission-followup-validation.json)
+records a subsequently discovered lifetime defect. Earlier closure/replacement
+fixtures did not cover temporary revocation followed by restoration. Old combat
+captures could resume reads/work/late failure reporting or terminal publication
+after recording-off/on or restored controller authority, including event=false
+delegation. Nine failures in 48 actual capture/recorder cases prove the gap.
+
+Combat capture now snapshots the existing one-way Game/Player permission tokens
+once, like reactive capture. Revocation cannot revive an old question. Native
+callbacks/return identities remain exact, actual noops remain open and fresh
+future questions retain the original State/share and next admission. Blocked
+getters returning or throwing after revocation discard late data/health/work;
+old native terminals cannot publish under replacement authority.
+
+All 48 focused cases and 539 selected Java regressions pass. Copy refusal already
+worked before this repair. No new policy/schema/worker control or performance
+claim. The earlier artifact/source manifest remains evidence at its declared
+revision; this owned follow-up corrects its previously untested restoration
+boundary without pretending old artifacts were produced by the repaired source.
+No demonstrated current-scope defect remains; mulligan source work resumes.
