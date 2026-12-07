@@ -14,9 +14,9 @@ current/prior-scope defects before progressing, and new gaps owned/reprioritized
 **F3-E2-T2–T6** and the initial combat diagnostic epic are Complete (scoped),
 including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
-activation. Current selection is **F3-E3-T5-ST1**, the final initial-family source/witness/
-compatibility/resource/retirement manifest, after completed T4/ST6 native source,
-causal and strict actual gates. Then T5-ST2 final scoped family/hierarchy review
+activation. Current selection is **F3-E3-T5-ST2**, final scoped initial reactive family/
+hierarchy/gap disposition after the completed ST1 source/witness/compatibility/
+resource/retirement manifest and T4/ST6 gates. Then T5-ST2 final scoped family/hierarchy review
 and the concrete mulligan tasks follow in dependency order. Select/decompose each
 before editing; routine review does not require pausing for approval.
 Model authority, training objective and benchmark campaigns still require their
@@ -2722,3 +2722,30 @@ ed60922ec5f, so no redundant game gate was run for this tests-only repair.
 Resume selected F3-E3-T5-ST1 manifest/review, keeping the completed T4 runtime and
 explicit unexercised/native-scope limits distinct. ST2 final family/hierarchy
 review and next concrete mulligan selection follow that manifest's own exit.
+
+
+## F3-E3-T5-ST1 manifest completion / ST2 final family review selection
+
+The [final diagnostic manifest](Reactive-Diagnostic-Completion-Manifest.md) and
+[machine review receipt](../assessments/F3-E3-T5/manifest-review.json) complete ST1:
+exact source/consumer seams, natural/controlled-module/paired/unwitnessed branch
+matrix, independent root/child/collector/status semantics, logical work/storage/
+retained-graph/authority/close bounds, strict version/mixed/export/eligibility
+and reproduction limits. The eight-case native fixture source is now preserved
+alongside the receipt. Current production still matches actual ed60922ec5f;
+406 Java/530 Python evidence applies at its declared revisions without a new
+runtime/performance/whole-policy claim.
+
+The audit's positive before-land/ETB native early-return test gap was repaired
+under T4 before completing the manifest. No current initial-scope defect remains
+unassigned. Unwitnessed cards/branches/corpus, per-row helper join, broader model/
+policy/legality completeness, planning lineage, unsafe native worker termination,
+performance envelope and charter/campaign limits have named owners/conditions.
+They are explicit excluded/deferred scope, not secretly completed features.
+
+Select **F3-E3-T5-ST2** next: check initial REACTIVE_PRIORITY_DIAGNOSTICS_V1 epic
+acceptance against the manifest, disposition current versus later gaps, update
+feature/roadmap/task status to scoped initial delivery and select/decompose the
+next concrete F3-E4 mulligan runtime item from its completed contracts. Preserve
+T6 planning lineage and F2/F4/F5 authorities. This is final review/design selection;
+no new runtime/learner/campaign is selected until the next owned item is concrete.

@@ -1,0 +1,250 @@
+{
+  "task": "F3-E3-T5-ST1",
+  "increment": "Final initial reactive source/witness/compatibility/resource/retirement manifest",
+  "status": "Complete (scoped), final family exit remains ST2",
+  "sourceBase": "f622cd0d73b",
+  "runtimeProducer": "ed60922ec5f",
+  "runtimeHashesStillMatch": true,
+  "javaCases": 406,
+  "javaLog": "/workspace/work/priority-shortcut-followup-tests.log",
+  "pythonCases": 530,
+  "pythonLog": "/workspace/work/priority-causal-python-tests.log",
+  "sourceMap": {
+    "ingress": [
+      "forge-game/src/main/java/forge/game/phase/PriorityDecisionRequest.java",
+      "forge-game/src/main/java/forge/game/phase/PhaseHandler.java",
+      "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java"
+    ],
+    "native": "forge-ai/src/main/java/forge/ai/AiController.java",
+    "recorder": "forge-ai/src/main/java/forge/ai/AiPriorityDecisionRecorder.java",
+    "authority": "forge-ai/src/main/java/forge/ai/AiPriorityCapture.java",
+    "worker": "forge-ai/src/main/java/forge/ai/AiPriorityWorkers.java",
+    "causality": "forge-ai/src/main/java/forge/ai/AiPriorityEvaluation.java",
+    "consumer": [
+      "tools/decision-records/reactive_decisions.py",
+      "tools/decision-records/priority_accounting.py",
+      "tools/decision-records/export.py"
+    ],
+    "collector": [
+      "forge-gui-desktop/src/main/java/forge/view/SimulationTraceCollector.java",
+      "forge-gui-desktop/src/main/java/forge/view/SimulationTraceRun.java"
+    ]
+  },
+  "witnessMatrix": [
+    {
+      "boundary": "Ingress/perspective/legacy exclusion",
+      "tests": [
+        "PriorityContextIngressTest",
+        "AiPriorityCaptureTest",
+        "AiPriorityNativeRecordingTest"
+      ],
+      "actualEvidence": "Constructed/regular two-player Commander plus paired malformed-request omission",
+      "limit": "Broader player counts/variants/custom/delegated/full/hybrid/team paths are module refusal witnesses, not natural supported corpus."
+    },
+    {
+      "boundary": "Native null/empty/prefix/status/publication/action alias",
+      "tests": [
+        "AiPriorityCaptureTest",
+        "AiPriorityDecisionRecorderTest",
+        "AiPriorityNativeRecordingTest",
+        "AiDecisionPublicationTest"
+      ],
+      "actualEvidence": "842 final normal parents/eight successful linked actions; early/outer error/expiry and budget fixtures",
+      "limit": "No native complete-empty list occurred naturally; module witnesses keep it distinct from null."
+    },
+    {
+      "boundary": "Planning-child classification/finally",
+      "tests": [
+        "AiPlanningSuppressionTest"
+      ],
+      "actualEvidence": "Original/reactive actual native worker/coordinator tests and ledger omissions",
+      "limit": "Suppression is not lineage; combined UNCLASSIFIED standalone omissions cannot all be assigned to planning."
+    },
+    {
+      "boundary": "Coordinator stages/current result/target/fallback/veto",
+      "tests": [
+        "AiPriorityStagesTest",
+        "AiPriorityCoordinatorTest",
+        "AiPriorityCausalNativeTest"
+      ],
+      "actualEvidence": "Reached actual source stages plus rare controlled module branches",
+      "limit": "No claim every shortcut card/script or native land-return branch ran; source-only/unwitnessed limits retained."
+    },
+    {
+      "boundary": "Candidate identity/checks/order/bounded prefix",
+      "tests": [
+        "AiPriorityCandidatesTest",
+        "AiPriorityCandidateSourceTest",
+        "AiPriorityHeuristicTest",
+        "AiPriorityWorkerScalarNativeTest",
+        "AiPriorityWorkerBridgeTest"
+      ],
+      "actualEvidence": "4120 final rows:3728 HEURISTIC/390 PRE_FILTER/2 SEARCH_OFFERED;16 Commander prefixes",
+      "limit": "Counter-extra/final-recheck/direct alternative/skip/forced branches have controlled native/module witnesses; all candidate projections remain partial."
+    },
+    {
+      "boundary": "Positive early preliminary return",
+      "tests": [
+        "AiPriorityCausalNativeTest"
+      ],
+      "actualEvidence": "Tests-only T4 follow-up:actual configured before-land/ETB native selection returns exact instance and does not continue",
+      "limit": "Found in T5 audit; repaired before manifest completion; production still matches final actual gate."
+    },
+    {
+      "boundary": "Whole worker/get/partial/error/interruption/cancel/join/stop",
+      "tests": [
+        "AiPriorityWorkerNativeTest",
+        "AiPriorityWorkerScalarNativeTest",
+        "AiPriorityWorkersTest"
+      ],
+      "actualEvidence": "735 normal get/worker RETURNED;paired controlled get ERROR/worker THREW and get RETURNED/worker EXPIRED",
+      "limit": "Actual timed-get/live-worker/stop and double interruption are controlled native units; no natural game wall-clock timeout or thread-death claim."
+    },
+    {
+      "boundary": "Current-helper cause versus prior/competing/later sources",
+      "tests": [
+        "AiPriorityEvaluationTest",
+        "AiPriorityCausalNativeTest"
+      ],
+      "actualEvidence": "740 NO_APPROVED/31 WAIT/63 OWN_STACK nulls;inner failure pairs;discovery/filter/hold/fallback/veto modules",
+      "limit": "No cause or normal exhaustion is inferred from missing token/bank/end, uncertain discovery or unsupported competition; no wire row/helper join."
+    },
+    {
+      "boundary": "Authority/copy/control/close/factory/retention",
+      "tests": [
+        "AiObservationPermissionTest",
+        "AiPriorityPermissionIntegrationTest",
+        "AiPriorityFactoryCutoffTest",
+        "AiPriorityEvaluationTest",
+        "AiPriorityWorkersTest"
+      ],
+      "actualEvidence": "Actual GameCopier,control event=false,toggle/restore,blocked getter/factory,late failure/commit and actual retained graphs",
+      "limit": "Native task retains its existing engine/legacy roots; detached observer does not add reactive roots. Existing unsafe continued worker mutation stays F4."
+    },
+    {
+      "boundary": "Root/source/collector ledgers and overflow",
+      "tests": [
+        "AiPriorityObservationAccountingTest"
+      ],
+      "actualEvidence": "Final normal entered=prepared=finished=collectorReceived:282/272/288;zero failures/overflow",
+      "limit": "In-flight/open/replaced/saturated scope never becomes complete zero; source publication is not collector receipt."
+    }
+  ],
+  "bounds": {
+    "questionWork": 512,
+    "registeredPlayerDividedGameAllowance": 256000,
+    "maxPlayers": 16,
+    "candidateReservedRows": 64,
+    "returnedActions": 64,
+    "stageRows": 32,
+    "workerBanks": 8,
+    "workerScalarSlots": 16,
+    "workerScalarWork": 192,
+    "workerSlotWork": 12,
+    "workerControlWork": 32,
+    "coordinatorCandidateRowWork": 14,
+    "directHeuristicAdditionalCheckWork": 16,
+    "evaluationRoles": 5,
+    "evaluationFactoryWork": 3,
+    "additionalAdmissionTickets": 0
+  },
+  "actualGate": {
+    "normalGames": 3,
+    "controlledNativeFixtures": 8,
+    "reactiveParents": 842,
+    "candidateRows": 4120,
+    "heuristicRows": 3728,
+    "workerProcedures": 735,
+    "successfulLinkedActions": 8,
+    "acceptedPairs": 10,
+    "expectedIncompletePairRefusals": 1,
+    "oldReaderRefusals": 22,
+    "passCauses": {
+      "NO_APPROVED_CANDIDATES": 740,
+      "OWN_STACK_NO_RESPONSE": 63,
+      "None": 8,
+      "WAIT_FOR_MAIN": 31
+    },
+    "receipt": "docs/Development/assessments/F3-E3-T4/evaluation-actual-validation.json"
+  },
+  "compatibility": {
+    "decisionEventSchemaVersion": 2,
+    "reactivePrioritySchemaVersion": 1,
+    "priorityObservationAccountingSchemaVersion": 1,
+    "parentDecisionSchemaVersion": 2,
+    "datasetRowSchemaVersion": 2,
+    "actionExecutionSchemaVersion": 1,
+    "targetChoiceProvenanceSchemaVersion": 1,
+    "capability": "REACTIVE_PRIORITY_DIAGNOSTICS_V1",
+    "legacyRowShapeUnchanged": true,
+    "reactiveTrainingReady": false,
+    "reactiveOutcomeEligible": false,
+    "reactiveExamplesExcluded": true,
+    "observationProfileBorrowed": false
+  },
+  "fixesFoundDuringReview": [
+    {
+      "owner": "F3-E3-T4-ST6",
+      "gap": "Optional metadata Expired escaped as native AI_TIMEOUT at four dispatches",
+      "disposition": "Repaired before runtime commit;404 Java/530 Python gate;negative proof21pass4fail",
+      "receipt": "docs/Development/assessments/F3-E3-T4/evaluation-native-validation.json"
+    },
+    {
+      "owner": "F3-E3-T4-ST6",
+      "gap": "Missing direct positive before-land/ETB early-return tests",
+      "disposition": "Tests-only follow-up completed;406 Java cases;production hash identical",
+      "receipt": "docs/Development/assessments/F3-E3-T4/shortcut-followup-validation.json"
+    }
+  ],
+  "remaining": [
+    {
+      "owner": "F3-E3-T6",
+      "status": "Planned, outside initial scope",
+      "gap": "Reactive planning children are suppressed/accounted unsupported, without parent/assessment/worker lineage.",
+      "condition": "Deliver its separate authority/input/lifetime/consumer design before lifting suppression."
+    },
+    {
+      "owner": "F2-E1-T5 / F2-E3",
+      "status": "Planned, outside initial diagnostic scope",
+      "gap": "No reactive permitted input/action/eligibility contract, legal domain or exhaustive policy/compound/discovery/shortcut internals. Candidate projections remain partial/UNKNOWN.",
+      "condition": "Select broader family/model-facing contract and prove actual domain/perspective before readiness or stronger completeness."
+    },
+    {
+      "owner": "F2-E3 (T5 inventory)",
+      "status": "Planned, conditional future requirement",
+      "gap": "No wire helper ordinal on candidate rows; cannot uniquely partition all HEURISTIC rows among helpers/direct work.",
+      "condition": "Design a required model-facing join before adding an ID/field; current diagnostic scope promises only parent/row/native identity and source order."
+    },
+    {
+      "owner": "F4-E1-T5",
+      "status": "Planned baseline audit",
+      "gap": "Native worker can survive cancel/unsupported stop and continue mutating engine state.",
+      "condition": "Actual baseline/lifecycle audit before selecting a native correction; no death claim from cancel/stop metadata."
+    },
+    {
+      "owner": "F4-E1/F4-E3/F4-E4",
+      "status": "Planned",
+      "gap": "No chartered corpus/seat/budget/status benchmark or strength/CPU/deadline-neutrality claim.",
+      "condition": "Select named charter/campaign prerequisites and handle every timeout/exception/censoring case."
+    },
+    {
+      "owner": "F3-E3 follow-up coverage, inventoried by T5",
+      "status": "Deferred beyond witnessed initial corpus",
+      "gap": "No exhaustive native shortcut/card combination, all supported player-count workload, natural timeout/stop/control handoff, or native complete-empty list game witness.",
+      "condition": "Reopen a concrete case before making that broader branch/workload claim or when a regression indicates it; current table distinguishes source/module/paired/natural evidence."
+    },
+    {
+      "owner": "F2-E6",
+      "status": "Deferred measured follow-up",
+      "gap": "Logical work/storage/retirement bounds are not a new CPU/JIT or all-concurrency/peak-heap benchmark.",
+      "condition": "Resume only under existing measured optimization scope/conditions; no speculative optimization required for this manifest."
+    }
+  ],
+  "review": {
+    "unassignedCurrentInitialScopeDefects": 0,
+    "broaderClaimsRefused": true,
+    "finalHierarchyExitNext": "F3-E3-T5-ST2",
+    "noNewRuntimeSelected": true
+  },
+  "fixtureSourceSha256": "0482b9ff45d360a6bf3a0cc8f85e36cd898f7da2c1bc1a3de9f60c7e79474ec6"
+}

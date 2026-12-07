@@ -646,7 +646,16 @@ F3-E3-T5 selected subtasks (initial-family manifest, not new runtime authority):
 
 | Subtask | Contribution / status |
 | --- | --- |
-| **F3-E3-T5-ST1** | Selected/In progress: source/branch/witness/compatibility/resource/retirement manifest, including natural versus controlled versus unwitnessed evidence and owned limits. Recheck current/prior defects before proceeding. |
-| **F3-E3-T5-ST2** | Planned after ST1: final scoped initial reactive diagnostic exit, gap disposition, hierarchy and next concrete mulligan selection. No implicit child lineage/model input/domain readiness. |
+| **F3-E3-T5-ST1** | Complete (scoped): source/branch/witness/compatibility/resource/retirement manifest, natural/controlled/unwitnessed matrix and owned limits; audit-found positive shortcut validation repaired under T4. |
+| **F3-E3-T5-ST2** | Selected/In progress: final scoped initial reactive diagnostic exit, gap disposition, hierarchy and next concrete mulligan selection. No implicit child lineage/model input/domain readiness. |
 
 The execution plan defines acceptance/evidence and the remaining scope boundaries.
+
+
+**F3-E3-T5-ST1 is Complete (scoped).** The
+[final manifest](Reactive-Diagnostic-Completion-Manifest.md) and
+[receipt](../assessments/F3-E3-T5/manifest-review.json) own source/witness/version/
+resource/retirement/eligibility evidence and remaining conditions. Its positive
+preliminary-return validation gap was repaired first under T4, with 406 Java
+cases passing. ST2 final scoped family/hierarchy review is selected next; F3 as
+a whole still requires mulligan runtime and broader model authority stays F2.
