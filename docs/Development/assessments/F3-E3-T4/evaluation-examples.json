@@ -1,0 +1,746 @@
+{
+  "constructed": {
+    "decisionSchemaVersion": 2,
+    "decisionType": "REACTIVE_PRIORITY_SELECTION",
+    "decisionId": "1:1",
+    "playerId": 1,
+    "origin": "ENGINE_PRIORITY",
+    "actionExecutionSchemaVersion": 1,
+    "targetChoiceProvenanceSchemaVersion": 1,
+    "status": "COMPLETED",
+    "elapsedNanos": 409480410,
+    "admission": {
+      "schemaVersion": 1,
+      "policy": "FIXED_SHARE_PREFIX_V1",
+      "denominator": 1,
+      "observationSeed": null,
+      "ordinal": 1,
+      "status": "ADMITTED"
+    },
+    "entry": {
+      "coverage": "COMPLETE",
+      "value": {
+        "window": "OWN_PREMAIN_EMPTY",
+        "stackPresence": "EMPTY",
+        "phase": "UPKEEP",
+        "turnPlayerId": 1,
+        "turn": 1
+      },
+      "reason": null
+    },
+    "nativeReturn": "NULL_LIST",
+    "passCause": "NO_APPROVED_CANDIDATES",
+    "returnedActions": null,
+    "selectedActions": [],
+    "actionLinkCoverage": "COMPLETE",
+    "candidateCoverage": "OBSERVED_REACTIVE_POLICY_WORK_V1",
+    "candidates": {
+      "coverage": "PREFIX",
+      "value": [
+        {
+          "ordinal": 1,
+          "abilityId": 165,
+          "sourceId": 50,
+          "point": "HEURISTIC",
+          "opinion": "CantPlayAi",
+          "checks": {
+            "canTarget": "UNKNOWN",
+            "canPay": "NOT_REACHED",
+            "canPlay": "UNKNOWN"
+          }
+        }
+      ],
+      "reason": "UNSUPPORTED"
+    },
+    "stages": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "body": {
+            "value": false
+          },
+          "point": "MUST_RESPOND"
+        },
+        {
+          "body": {
+            "branch": "HEURISTIC"
+          },
+          "point": "POLICY_BRANCH"
+        },
+        {
+          "body": {
+            "reason": "HEURISTIC_ONLY"
+          },
+          "point": "FALLBACK"
+        }
+      ],
+      "reason": null
+    },
+    "workerProcedures": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "ordinal": 1,
+          "getOutcome": "RETURNED",
+          "workerOutcome": "RETURNED",
+          "cancelRequested": false,
+          "joinInterrupted": null,
+          "aliveAtCheck": null,
+          "stopAttempted": null,
+          "stopUnsupported": null
+        }
+      ],
+      "reason": null
+    }
+  },
+  "mc-constructed": {
+    "decisionSchemaVersion": 2,
+    "decisionType": "REACTIVE_PRIORITY_SELECTION",
+    "decisionId": "0:2",
+    "playerId": 0,
+    "origin": "ENGINE_PRIORITY",
+    "actionExecutionSchemaVersion": 1,
+    "targetChoiceProvenanceSchemaVersion": 1,
+    "status": "COMPLETED",
+    "elapsedNanos": 96775222,
+    "admission": {
+      "schemaVersion": 1,
+      "policy": "FIXED_SHARE_PREFIX_V1",
+      "denominator": 1,
+      "observationSeed": null,
+      "ordinal": 1,
+      "status": "ADMITTED"
+    },
+    "entry": {
+      "coverage": "COMPLETE",
+      "value": {
+        "turn": 1,
+        "turnPlayerId": 1,
+        "phase": "UPKEEP",
+        "stackPresence": "EMPTY",
+        "window": "OTHER_EMPTY"
+      },
+      "reason": null
+    },
+    "nativeReturn": "NULL_LIST",
+    "passCause": "NO_APPROVED_CANDIDATES",
+    "returnedActions": null,
+    "selectedActions": [],
+    "actionLinkCoverage": "COMPLETE",
+    "candidateCoverage": "OBSERVED_REACTIVE_POLICY_WORK_V1",
+    "candidates": {
+      "coverage": "PREFIX",
+      "value": [
+        {
+          "ordinal": 1,
+          "abilityId": 154,
+          "sourceId": 14,
+          "point": "HEURISTIC",
+          "opinion": "CantPlayAi",
+          "checks": {
+            "canTarget": "UNKNOWN",
+            "canPlay": "UNKNOWN",
+            "canPay": "NOT_REACHED"
+          }
+        }
+      ],
+      "reason": "UNSUPPORTED"
+    },
+    "stages": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "body": {
+            "value": false
+          },
+          "point": "MUST_RESPOND"
+        },
+        {
+          "body": {
+            "branch": "HEURISTIC"
+          },
+          "point": "POLICY_BRANCH"
+        },
+        {
+          "body": {
+            "reason": "HEURISTIC_ONLY"
+          },
+          "point": "FALLBACK"
+        }
+      ],
+      "reason": null
+    },
+    "workerProcedures": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "ordinal": 1,
+          "getOutcome": "RETURNED",
+          "workerOutcome": "RETURNED",
+          "cancelRequested": false,
+          "joinInterrupted": null,
+          "aliveAtCheck": null,
+          "stopAttempted": null,
+          "stopUnsupported": null
+        }
+      ],
+      "reason": null
+    }
+  },
+  "commander": {
+    "decisionSchemaVersion": 2,
+    "decisionType": "REACTIVE_PRIORITY_SELECTION",
+    "decisionId": "0:6",
+    "playerId": 0,
+    "origin": "ENGINE_PRIORITY",
+    "actionExecutionSchemaVersion": 1,
+    "targetChoiceProvenanceSchemaVersion": 1,
+    "status": "COMPLETED",
+    "elapsedNanos": 8866452,
+    "admission": {
+      "schemaVersion": 1,
+      "policy": "FIXED_SHARE_PREFIX_V1",
+      "denominator": 1,
+      "observationSeed": null,
+      "ordinal": 6,
+      "status": "ADMITTED"
+    },
+    "entry": {
+      "coverage": "COMPLETE",
+      "value": {
+        "turn": 1,
+        "turnPlayerId": 0,
+        "phase": "COMBAT_BEGIN",
+        "stackPresence": "EMPTY",
+        "window": "OWN_COMBAT_EMPTY"
+      },
+      "reason": null
+    },
+    "nativeReturn": "NULL_LIST",
+    "passCause": "NO_APPROVED_CANDIDATES",
+    "returnedActions": null,
+    "selectedActions": [],
+    "actionLinkCoverage": "COMPLETE",
+    "candidateCoverage": "OBSERVED_REACTIVE_POLICY_WORK_V1",
+    "candidates": {
+      "coverage": "PREFIX",
+      "value": [
+        {
+          "ordinal": 1,
+          "abilityId": 630,
+          "sourceId": 97,
+          "point": "HEURISTIC",
+          "opinion": "CantPlaySa",
+          "checks": {
+            "canTarget": "UNKNOWN",
+            "canPlay": "FAIL",
+            "canPay": "NOT_REACHED"
+          }
+        }
+      ],
+      "reason": "UNSUPPORTED"
+    },
+    "stages": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "body": {
+            "value": false
+          },
+          "point": "MUST_RESPOND"
+        },
+        {
+          "body": {
+            "branch": "HEURISTIC"
+          },
+          "point": "POLICY_BRANCH"
+        },
+        {
+          "body": {
+            "reason": "HEURISTIC_ONLY"
+          },
+          "point": "FALLBACK"
+        }
+      ],
+      "reason": null
+    },
+    "workerProcedures": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "ordinal": 1,
+          "getOutcome": "RETURNED",
+          "workerOutcome": "RETURNED",
+          "cancelRequested": false,
+          "joinInterrupted": null,
+          "aliveAtCheck": null,
+          "stopAttempted": null,
+          "stopUnsupported": null
+        }
+      ],
+      "reason": null
+    }
+  },
+  "actual-prefix": {
+    "decisionSchemaVersion": 2,
+    "decisionType": "REACTIVE_PRIORITY_SELECTION",
+    "decisionId": "0:287",
+    "playerId": 0,
+    "origin": "ENGINE_PRIORITY",
+    "actionExecutionSchemaVersion": 1,
+    "targetChoiceProvenanceSchemaVersion": 1,
+    "status": "COMPLETED",
+    "elapsedNanos": 6518239,
+    "admission": {
+      "schemaVersion": 1,
+      "policy": "FIXED_SHARE_PREFIX_V1",
+      "denominator": 1,
+      "observationSeed": null,
+      "ordinal": 342,
+      "status": "ADMITTED"
+    },
+    "entry": {
+      "coverage": "COMPLETE",
+      "value": {
+        "turn": 13,
+        "turnPlayerId": 0,
+        "phase": "END_OF_TURN",
+        "stackPresence": "EMPTY",
+        "window": "OTHER_EMPTY"
+      },
+      "reason": null
+    },
+    "nativeReturn": "NULL_LIST",
+    "passCause": "NO_APPROVED_CANDIDATES",
+    "returnedActions": null,
+    "selectedActions": [],
+    "actionLinkCoverage": "COMPLETE",
+    "candidateCoverage": "OBSERVED_REACTIVE_POLICY_WORK_V1",
+    "candidates": {
+      "coverage": "PREFIX",
+      "value": [
+        {
+          "ordinal": 1,
+          "abilityId": 627,
+          "sourceId": 15,
+          "point": "HEURISTIC",
+          "opinion": "CantPlaySa",
+          "checks": {
+            "canTarget": "UNKNOWN",
+            "canPlay": "FAIL",
+            "canPay": "NOT_REACHED"
+          }
+        },
+        {
+          "ordinal": 2,
+          "abilityId": 1381,
+          "sourceId": 74,
+          "point": "HEURISTIC",
+          "opinion": "CantPlaySa",
+          "checks": {
+            "canTarget": "UNKNOWN",
+            "canPlay": "UNKNOWN",
+            "canPay": "NOT_REACHED"
+          }
+        },
+        {
+          "ordinal": 3,
+          "abilityId": 1437,
+          "sourceId": 92,
+          "point": "HEURISTIC",
+          "opinion": "CantPlaySa",
+          "checks": {
+            "canTarget": "UNKNOWN",
+            "canPlay": "FAIL",
+            "canPay": "NOT_REACHED"
+          }
+        },
+        {
+          "ordinal": 4,
+          "abilityId": 1436,
+          "sourceId": 92,
+          "point": "HEURISTIC",
+          "opinion": "CantPlaySa",
+          "checks": {
+            "canTarget": "UNKNOWN",
+            "canPlay": "FAIL",
+            "canPay": "NOT_REACHED"
+          }
+        },
+        {
+          "ordinal": 5,
+          "abilityId": 764,
+          "sourceId": 26,
+          "point": "HEURISTIC",
+          "opinion": "CantPlaySa",
+          "checks": {
+            "canTarget": "UNKNOWN",
+            "canPlay": "FAIL",
+            "canPay": "NOT_REACHED"
+          }
+        },
+        {
+          "ordinal": 6,
+          "abilityId": 1435,
+          "sourceId": 92,
+          "point": "HEURISTIC",
+          "opinion": "CantPlaySa",
+          "checks": {
+            "canTarget": "UNKNOWN",
+            "canPlay": "FAIL",
+            "canPay": "NOT_REACHED"
+          }
+        },
+        {
+          "ordinal": 7,
+          "abilityId": 630,
+          "sourceId": 97,
+          "point": "HEURISTIC",
+          "opinion": "CantPlaySa",
+          "checks": {
+            "canTarget": "UNKNOWN",
+            "canPlay": "FAIL",
+            "canPay": "NOT_REACHED"
+          }
+        },
+        {
+          "ordinal": 8,
+          "abilityId": 626,
+          "sourceId": 15,
+          "point": "HEURISTIC",
+          "opinion": "CantPlaySa",
+          "checks": {
+            "canTarget": "UNKNOWN",
+            "canPlay": "FAIL",
+            "canPay": "NOT_REACHED"
+          }
+        },
+        {
+          "ordinal": 9,
+          "abilityId": 127,
+          "sourceId": 35,
+          "point": "HEURISTIC",
+          "opinion": "CantPlaySa",
+          "checks": {
+            "canTarget": "UNKNOWN",
+            "canPlay": "FAIL",
+            "canPay": "NOT_REACHED"
+          }
+        },
+        {
+          "ordinal": 10,
+          "abilityId": 128,
+          "sourceId": 35,
+          "point": "HEURISTIC",
+          "opinion": "CantPlaySa",
+          "checks": {
+            "canTarget": "UNKNOWN",
+            "canPlay": "FAIL",
+            "canPay": "NOT_REACHED"
+          }
+        },
+        {
+          "ordinal": 11,
+          "abilityId": 633,
+          "sourceId": 23,
+          "point": "HEURISTIC",
+          "opinion": "CantPlaySa",
+          "checks": {
+            "canTarget": "UNKNOWN",
+            "canPlay": "FAIL",
+            "canPay": "NOT_REACHED"
+          }
+        },
+        {
+          "ordinal": 12,
+          "abilityId": 56,
+          "sourceId": 18,
+          "point": "HEURISTIC",
+          "opinion": "CantPlaySa",
+          "checks": {
+            "canTarget": "UNKNOWN",
+            "canPlay": "FAIL",
+            "canPay": "NOT_REACHED"
+          }
+        },
+        {
+          "ordinal": 13,
+          "abilityId": 57,
+          "sourceId": 18,
+          "point": "HEURISTIC",
+          "opinion": "CantPlaySa",
+          "checks": {
+            "canTarget": "UNKNOWN",
+            "canPlay": "FAIL",
+            "canPay": "NOT_REACHED"
+          }
+        },
+        {
+          "ordinal": 14,
+          "abilityId": 123,
+          "sourceId": 34,
+          "point": "HEURISTIC",
+          "opinion": "CantPlaySa",
+          "checks": {
+            "canTarget": "UNKNOWN",
+            "canPlay": "FAIL",
+            "canPay": "NOT_REACHED"
+          }
+        },
+        {
+          "ordinal": 15,
+          "abilityId": 124,
+          "sourceId": 34,
+          "point": "HEURISTIC",
+          "opinion": "CantPlaySa",
+          "checks": {
+            "canTarget": "UNKNOWN",
+            "canPlay": "FAIL",
+            "canPay": "NOT_REACHED"
+          }
+        },
+        {
+          "ordinal": 16,
+          "abilityId": 1028,
+          "sourceId": 27,
+          "point": "HEURISTIC",
+          "opinion": "CantPlaySa",
+          "checks": {
+            "canTarget": "UNKNOWN",
+            "canPlay": "FAIL",
+            "canPay": "NOT_REACHED"
+          }
+        }
+      ],
+      "reason": "PREFIX_LIMIT"
+    },
+    "stages": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "body": {
+            "value": false
+          },
+          "point": "MUST_RESPOND"
+        },
+        {
+          "body": {
+            "branch": "HEURISTIC"
+          },
+          "point": "POLICY_BRANCH"
+        },
+        {
+          "body": {
+            "reason": "HEURISTIC_ONLY"
+          },
+          "point": "FALLBACK"
+        }
+      ],
+      "reason": null
+    },
+    "workerProcedures": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "ordinal": 1,
+          "getOutcome": "RETURNED",
+          "workerOutcome": "RETURNED",
+          "cancelRequested": false,
+          "joinInterrupted": null,
+          "aliveAtCheck": null,
+          "stopAttempted": null,
+          "stopUnsupported": null
+        }
+      ],
+      "reason": null
+    }
+  },
+  "evaluation-error": {
+    "decisionSchemaVersion": 2,
+    "decisionType": "REACTIVE_PRIORITY_SELECTION",
+    "decisionId": "1:1",
+    "playerId": 1,
+    "origin": "ENGINE_PRIORITY",
+    "actionExecutionSchemaVersion": 1,
+    "targetChoiceProvenanceSchemaVersion": 1,
+    "status": "COMPLETED",
+    "elapsedNanos": 13239181,
+    "admission": {
+      "schemaVersion": 1,
+      "policy": "FIXED_SHARE_PREFIX_V1",
+      "denominator": 1,
+      "observationSeed": null,
+      "ordinal": 1,
+      "status": "ADMITTED"
+    },
+    "entry": {
+      "coverage": "COMPLETE",
+      "value": {
+        "window": "OTHER_END_EMPTY",
+        "stackPresence": "EMPTY",
+        "phase": "END_OF_TURN",
+        "turnPlayerId": 0,
+        "turn": 1
+      },
+      "reason": null
+    },
+    "nativeReturn": "NULL_LIST",
+    "passCause": "EVALUATION_ERROR",
+    "returnedActions": null,
+    "selectedActions": [],
+    "actionLinkCoverage": "COMPLETE",
+    "candidateCoverage": "OBSERVED_REACTIVE_POLICY_WORK_V1",
+    "candidates": {
+      "coverage": "PREFIX",
+      "value": [
+        {
+          "ordinal": 1,
+          "abilityId": 287,
+          "sourceId": 41,
+          "point": "HEURISTIC",
+          "opinion": null,
+          "checks": {
+            "canTarget": "UNKNOWN",
+            "canPay": "NOT_REACHED",
+            "canPlay": "PASS"
+          }
+        }
+      ],
+      "reason": "CLOSED"
+    },
+    "stages": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "point": "MUST_RESPOND",
+          "body": {
+            "value": false
+          }
+        },
+        {
+          "point": "POLICY_BRANCH",
+          "body": {
+            "branch": "HEURISTIC"
+          }
+        },
+        {
+          "point": "FALLBACK",
+          "body": {
+            "reason": "HEURISTIC_ONLY"
+          }
+        }
+      ],
+      "reason": null
+    },
+    "workerProcedures": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "ordinal": 1,
+          "getOutcome": "ERROR",
+          "workerOutcome": "THREW",
+          "cancelRequested": true,
+          "joinInterrupted": false,
+          "aliveAtCheck": false,
+          "stopAttempted": null,
+          "stopUnsupported": null
+        }
+      ],
+      "reason": null
+    }
+  },
+  "evaluation-expiry": {
+    "decisionSchemaVersion": 2,
+    "decisionType": "REACTIVE_PRIORITY_SELECTION",
+    "decisionId": "1:1",
+    "playerId": 1,
+    "origin": "ENGINE_PRIORITY",
+    "actionExecutionSchemaVersion": 1,
+    "targetChoiceProvenanceSchemaVersion": 1,
+    "status": "COMPLETED",
+    "elapsedNanos": 6109320,
+    "admission": {
+      "schemaVersion": 1,
+      "policy": "FIXED_SHARE_PREFIX_V1",
+      "denominator": 1,
+      "observationSeed": null,
+      "ordinal": 1,
+      "status": "ADMITTED"
+    },
+    "entry": {
+      "coverage": "COMPLETE",
+      "value": {
+        "window": "OTHER_END_EMPTY",
+        "stackPresence": "EMPTY",
+        "phase": "END_OF_TURN",
+        "turnPlayerId": 0,
+        "turn": 1
+      },
+      "reason": null
+    },
+    "nativeReturn": "NULL_LIST",
+    "passCause": "EVALUATION_TIMEOUT",
+    "returnedActions": null,
+    "selectedActions": [],
+    "actionLinkCoverage": "COMPLETE",
+    "candidateCoverage": "OBSERVED_REACTIVE_POLICY_WORK_V1",
+    "candidates": {
+      "coverage": "PREFIX",
+      "value": [
+        {
+          "ordinal": 1,
+          "abilityId": 329,
+          "sourceId": 41,
+          "point": "HEURISTIC",
+          "opinion": null,
+          "checks": {
+            "canTarget": "UNKNOWN",
+            "canPay": "NOT_REACHED",
+            "canPlay": "PASS"
+          }
+        }
+      ],
+      "reason": "UNSUPPORTED"
+    },
+    "stages": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "point": "MUST_RESPOND",
+          "body": {
+            "value": false
+          }
+        },
+        {
+          "point": "POLICY_BRANCH",
+          "body": {
+            "branch": "HEURISTIC"
+          }
+        },
+        {
+          "point": "FALLBACK",
+          "body": {
+            "reason": "HEURISTIC_ONLY"
+          }
+        }
+      ],
+      "reason": null
+    },
+    "workerProcedures": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "ordinal": 1,
+          "getOutcome": "RETURNED",
+          "workerOutcome": "EXPIRED",
+          "cancelRequested": false,
+          "joinInterrupted": null,
+          "aliveAtCheck": null,
+          "stopAttempted": null,
+          "stopUnsupported": null
+        }
+      ],
+      "reason": null
+    }
+  }
+}

@@ -14,13 +14,11 @@ current/prior-scope defects before progressing, and new gaps owned/reprioritized
 **F3-E2-T2–T6** and the initial combat diagnostic epic are Complete (scoped),
 including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
-activation. Current selection is **F3-E3-T4-ST6**, final strict actual ST6 artifact gate and scoped T4 exit review after completed causal integration, foundation and exact causal design and intermediate actual scalar source gate, native activation, inactive bridge and direct coordinator
-HEURISTIC integration and primitive permission prerequisite, before scalar worker probes, after
-completed ST5 procedure-only evidence, ST3 design repair and ST4 actual gate,
-coordinator stage/pass-cause evidence and paired reactive recording/reader/action/collector actual validation,
-followed by remaining T4/T5 evidence/manifest and
-the concrete mulligan tasks in dependency order. Select/decompose each before editing;
-this instruction removes the need to pause merely for routine item review.
+activation. Current selection is **F3-E3-T5-ST1**, the final initial-family source/witness/
+compatibility/resource/retirement manifest, after completed T4/ST6 native source,
+causal and strict actual gates. Then T5-ST2 final scoped family/hierarchy review
+and the concrete mulligan tasks follow in dependency order. Select/decompose each
+before editing; routine review does not require pausing for approval.
 Model authority, training objective and benchmark campaigns still require their
 named prerequisite designs; no unsupported domain/permission is inferred.
 
@@ -2652,3 +2650,40 @@ manifest. Compare known new pass causes honestly while retaining identical
 heuristic native returns/engine order and pre-start shuffles; do not require
 wall-time MC equivalence or invent rare natural failure witnesses. The missing
 wire helper ordinal remains T5 inventory/F2 future contract, not an implicit ID.
+
+
+## F3-E3-T4/ST6 final actual exit / T5 manifest selection
+
+The [final source review](Reactive-Source-Completion-Review.md) and
+[actual receipt](../assessments/F3-E3-T4/evaluation-actual-validation.json) complete
+ST6 and T4 to the selected diagnostic scope. Three normal games retain 842
+parents, 4,120 candidate rows, 735 procedure receipts and eight linked successes.
+Actual null causes are 740 scoped native NO_APPROVED_CANDIDATES, 31 WAIT_FOR_MAIN
+and 63 OWN_STACK_NO_RESPONSE. Sixteen Commander roots reach the declared prefix.
+Both heuristic seeds retain exact returns/aliases/entry fields/native event order;
+pre-start shuffles remain ordered. Eight controlled fixtures include paired inner
+ERROR/EXPIRED versus outer COMPLETED, administratively finalized without claiming
+natural wall-clock timeout. Ten full/filtered exports agree, the incomplete pair
+is still refused and all 22 old-reader streams refuse. No current source/runtime
+bug remains unassigned; 404 Java/530 Python gates remain green.
+
+Candidate projections stay partial across intentionally omitted policy/legality/
+compound/discovery/shortcut internals. Per-row helper join, broader model inputs,
+planning-child lineage and unsafe native worker termination retain T5/F2/T6/F4
+owners. Completing selected hooks does not upgrade any of those meanings.
+
+Select **F3-E3-T5-ST1** now: create the final source/branch/witness, consumer/
+compatibility, ledger/work/reservation, retained-graph/cutoff/control/copy/late-
+worker and outcome/eligibility manifest. Own exact natural versus controlled
+module/paired versus unwitnessed branches; link source/test/artifact revisions,
+commands and actual bounds without new CPU/strength/all-policy claims. Recheck
+actual entry/shortcut/alternate/skip/normal/error/expiry/cancel/unknown/hold/
+fallback/veto and schema/status/order/lifetime evidence. Fix any demonstrated
+current/prior-scope defect before proceeding, assigning remaining scope/decision
+conditions rather than inventing an implemented/legal domain from a green count.
+This is manifest/review work; no new runtime scope or model is selected by it.
+
+**F3-E3-T5-ST2** follows ST1: final scoped initial REACTIVE_PRIORITY_DIAGNOSTICS_V1
+exit/hierarchy/gap disposition and next concrete mulligan selection. Keep T6
+broader lineage and F2/F4/F5 authorities separate. Both subtasks have their own
+review/commit; update the feature/epic registry and roadmap at final exit.

@@ -223,9 +223,9 @@ and committed independently; no new producer is shipped to the old reader.
 ## F3-E3 — Reactive-priority decisions and deliberate passes
 
 Status: **In progress**. Contextual ingress and paired reactive V2 recording/
-consumption are Complete (scoped), including actual artifact validation. Primitive
-planning suppression is complete; actual coordinator/candidate/worker evidence
-and the final reactive manifest remain.
+consumption and actual coordinator/candidate/worker/causal evidence are Complete
+(scoped), including strict actual artifacts and primitive planning suppression.
+The final initial-family branch/resource/retirement manifest is selected next.
 
 **Contribution:** expose what the AI decided when given priority outside the
 existing empty-stack main-phase parent scope, including a deliberate pass.
@@ -282,14 +282,14 @@ Concrete F3-E3-T1 design gaps from the ST2 inventory; all are design-only prereq
 The first proposed delivery is REACTIVE_PRIORITY_DIAGNOSTICS_V1: no combat/draw
 input profile borrowing, no reactive training projection, and no planning-child
 lineage claim. F2-E1-T5 owns future safe learning inputs/actions/eligibility.
-Concrete runtime tasks from ST3: **T2 is Complete (scoped)**, T3 is selected next and T4/T5 remain Planned
-until their prerequisites; T6 broader planning lineage is a separate later design:
+Current runtime tasks: **T2–T4 are Complete (scoped)**; T5 final manifest is
+selected/In progress. T6 broader planning lineage is a separate later design:
 
 | Task | Contribution / dependency | Acceptance / evidence |
 | --- | --- | --- |
 | **F3-E3-T2 — Add contextual priority ingress without activation** (Complete, scoped) | Pure engine-owned request and additive virtual dispatch. | Actual PhaseHandler/base/custom/native dispatch once, return/exception identity and original event/stash/copy/control behavior. |
-| **F3-E3-T3 — Implement paired reactive V2 parent and consumption** | Bounded recorder, strict reader/collector/root ledger/export, narrow existing action-tracker prepared input; depends T2. | Native null/empty/list/prefix, early/armed timeout/error, all-or-none complete aliases, unknown target origins, source/sink failure and generation/claim/rollback/retirement; old bytes, old-reader refusal, mixed sources and transactions. |
-| **F3-E3-T4 — Record actual reactive source/worker evidence** | Candidate/check/stage/worker probes and scoped primitive planning-child suppression; depends T3. | Real shortcut/alternate-cost/target/recheck/veto paths, inner versus outer failure, bounded detached worker/late close, finally marker cleanup and unchanged native/legacy behavior. |
+| **F3-E3-T3 — Implement paired reactive V2 parent and consumption** (Complete, scoped) | Bounded recorder, strict reader/collector/root ledger/export, narrow existing action-tracker prepared input; depends T2. | Native null/empty/list/prefix, early/armed timeout/error, all-or-none complete aliases, unknown target origins, source/sink failure and generation/claim/rollback/retirement; old bytes, old-reader refusal, mixed sources and transactions. |
+| **F3-E3-T4 — Record actual reactive source/worker evidence** (Complete, scoped) | Candidate/check/stage/worker probes and scoped primitive planning-child suppression; depends T3. | Real shortcut/alternate-cost/target/recheck/veto paths, inner versus outer failure, bounded detached worker/late close, finally marker cleanup and unchanged native/legacy behavior. |
 | **F3-E3-T5 — Validate the initial reactive manifest and review gaps** | Actual full/filtered examples, branch/source ledger/compatibility/resource/retirement evidence; depends T4. | Clean-source games plus rare native fixtures, honest unsupported children/unknowns, timeout handling and original engine order including pre-start shuffles. |
 | **F3-E3-T6 — Design broader reactive planning-child lineage** | Later scope after T5; actual parent/assessment/worker authority and safe inputs. | Separate concrete design before lifting suppression; no borrowed root or widened legacy ThreadLocal. |
 
@@ -589,7 +589,7 @@ and T6 lineage retain separate ownership.
 | --- | --- |
 | **F3-E3-T4-ST4** | Coordinator candidate storage/source points; Complete (scoped), including actual gate. |
 | **F3-E3-T4-ST5** | Reserved detached worker bank, close/drain lifetime and actual native procedure receipts; Complete (scoped), procedure-only gate. |
-| **F3-E3-T4-ST6** | In progress: permission, direct/worker assessments/checks and intermediate source gate delivered; exact null causality/final gate remain. |
+| **F3-E3-T4-ST6** | Complete (scoped): permission, direct/worker assessments/checks, exact causal integration and final actual gate delivered. |
 
 Acceptance, boundaries and required meaningful tests for each are defined in the
 [implementation plan](Reactive-Candidate-Worker-Implementation-Plan.md). These
@@ -633,3 +633,20 @@ eight linked successes and strict paired/old-reader validation. Candidate scopes
 remain partial; exact current-helper final-null design/integration and the final
 ST6 gate are selected next. T5 also inventories absent per-row helper identity;
 a future model-facing join is F2-E3 design rather than an implicit schema change.
+
+
+**F3-E3-T4-ST6 and T4 are Complete (scoped)** after the
+[final source review](Reactive-Source-Completion-Review.md): 404 Java/530 Python
+cases, 842 normal-game parents with scoped causes, 4,120 candidate rows, eight
+linked successes, ten accepted paired exports, expected incomplete refusal and
+22 old-reader refusals. Candidate projections remain partial and broader model/
+planning/termination scope remains with its existing owners.
+
+F3-E3-T5 selected subtasks (initial-family manifest, not new runtime authority):
+
+| Subtask | Contribution / status |
+| --- | --- |
+| **F3-E3-T5-ST1** | Selected/In progress: source/branch/witness/compatibility/resource/retirement manifest, including natural versus controlled versus unwitnessed evidence and owned limits. Recheck current/prior defects before proceeding. |
+| **F3-E3-T5-ST2** | Planned after ST1: final scoped initial reactive diagnostic exit, gap disposition, hierarchy and next concrete mulligan selection. No implicit child lineage/model input/domain readiness. |
+
+The execution plan defines acceptance/evidence and the remaining scope boundaries.

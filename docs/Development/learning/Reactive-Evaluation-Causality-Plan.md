@@ -1,6 +1,6 @@
 # F3-E3-T4-ST6: exact helper-to-final-null causality
 
-**Design, foundation and native caller integration Complete (scoped); final actual ST6 gate next.** Baseline
+**Complete (scoped), including final actual ST6 gate.** Baseline
 `b7943fc87f9` includes the [completed intermediate scalar gate](Reactive-Worker-Scalar-Artifact-Review.md).
 Source activation is delivered; final-null worker relationships still stay UNKNOWN.
 This design populates existing passCause values, without another wire field,
@@ -196,3 +196,9 @@ metadata is not a wire field. Candidate projections remain partial across omitte
 native policy/legality/compound/discovery internals. Select the final clean-source
 strict actual ST6 gate and T4 scoped review next; T5 still owns the final broader
 manifest and the known absent per-row helper ordinal, with future model joins F2.
+
+
+The [final source review](Reactive-Source-Completion-Review.md) completes ST6/T4
+with three normal games, eight controlled fixtures/ten accepted pairs and honest
+scoped causes, prefix/unknown/eligibility limits. T5's final manifest is selected
+next; no remaining current causal runtime defect is unassigned.
