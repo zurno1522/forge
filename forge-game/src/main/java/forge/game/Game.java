@@ -122,7 +122,8 @@ public class Game {
 
     // True for the games the AI copies to play out its choices (rollouts): nothing that only matters for the real
     // game (like taking a snapshot to roll an AI cast back) has to be done there.
-    private boolean recordAiDecisions;
+    private volatile boolean recordAiDecisions;
+    private ObservationPermission.Owner observationPermission;
     private long aiDecisionSequence;
     public long nextAiDecisionSequence() {
         return ++aiDecisionSequence;
@@ -131,15 +132,31 @@ public class Game {
         return recordAiDecisions && !simulationCopy && !observationsClosed;
     }
     public void setRecordAiDecisions(final boolean enabled) {
-        recordAiDecisions = enabled;
+        synchronized (observationLifecycle) {
+            if (!enabled && observationPermission != null) { observationPermission.close(); }
+            if (enabled && !recordAiDecisions) { observationPermission = null; }
+            recordAiDecisions = enabled;
+        }
     }
 
-    private boolean simulationCopy = false;
+    /** Fixed authority metadata only; no owner is issued for off/copied/closed games. */
+    public ObservationPermission getObservationPermission() {
+        synchronized (observationLifecycle) {
+            if (!recordAiDecisions || simulationCopy || observationsClosed) { return ObservationPermission.closed(); }
+            if (observationPermission == null) { observationPermission = new ObservationPermission.Owner(); }
+            return observationPermission.permission();
+        }
+    }
+
+    private volatile boolean simulationCopy = false;
     public boolean isSimulationCopy() {
         return simulationCopy;
     }
     public void markAsSimulationCopy() {
-        simulationCopy = true;
+        synchronized (observationLifecycle) {
+            if (observationPermission != null) { observationPermission.close(); }
+            simulationCopy = true;
+        }
     }
     // While this is false here, its really set by the Match/Preferences
 
@@ -1219,6 +1236,7 @@ public class Game {
         final List<EventEmissionObserver> closing;
         synchronized (observationLifecycle) {
             if (observationsClosed) { return; }
+            if (observationPermission != null) { observationPermission.close(); }
             observationsClosed = true;
             closing = List.copyOf(emissionObservers);
             emissionObservers.clear();

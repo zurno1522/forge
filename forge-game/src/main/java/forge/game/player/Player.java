@@ -174,6 +174,8 @@ public class Player extends GameEntity implements Comparable<Player> {
     private int teamNumber = -1;
 
     private PlayerController controller;
+    private final Object observationControlLifecycle = new Object();
+    private ObservationPermission.Owner observationControlPermission;
     private final Game game;
 
     private boolean triedToDrawFromEmptyLibrary = false;
@@ -2605,6 +2607,19 @@ public class Player extends GameEntity implements Comparable<Player> {
         return now.isPlayerTurn(this) && now.getPhase().isMain() && game.getStack().isEmpty();
     }
 
+    /** Read-only control epoch; a consumer cannot reopen a prior permission after control returns. */
+    public ObservationPermission getObservationControlPermission() {
+        synchronized (observationControlLifecycle) {
+            if (observationControlPermission == null) { observationControlPermission = new ObservationPermission.Owner(); }
+            return observationControlPermission.permission();
+        }
+    }
+
+    /** Called only under the private metadata/map lock, with no event or view callback in that lock. */
+    private void invalidateObservationControlPermission() {
+        if (observationControlPermission != null) { observationControlPermission.close(); observationControlPermission = null; }
+    }
+
     public final PlayerController getController() {
         if (!controlledBy.isEmpty()) {
             return controlledBy.lastEntry().getValue().getValue();
@@ -2629,7 +2644,11 @@ public class Player extends GameEntity implements Comparable<Player> {
         addController(timestamp, pl, master.createMindSlaveController(pl, this), true);
     }
     public void addController(long timestamp, Player pl, PlayerController pc, boolean event) {
-        controlledBy.put(timestamp, Pair.of(pl, pc));
+        synchronized (observationControlLifecycle) {
+            final var previous = controlledBy.get(timestamp);
+            if (previous == null || previous.getLeft() != pl || previous.getRight() != pc) { invalidateObservationControlPermission(); }
+            controlledBy.put(timestamp, Pair.of(pl, pc));
+        }
         getView().updateMindSlaveMaster(this);
 
         if (event) {
@@ -2648,7 +2667,10 @@ public class Player extends GameEntity implements Comparable<Player> {
         removeController(timestamp, true);
     }
     public void removeController(long timestamp, boolean event) {
-        controlledBy.remove(timestamp);
+        synchronized (observationControlLifecycle) {
+            if (controlledBy.containsKey(timestamp)) { invalidateObservationControlPermission(); }
+            controlledBy.remove(timestamp);
+        }
         getView().updateMindSlaveMaster(this);
 
         if (event) {
@@ -2657,7 +2679,10 @@ public class Player extends GameEntity implements Comparable<Player> {
     }
 
     public void clearController() {
-        controlledBy.clear();
+        synchronized (observationControlLifecycle) {
+            if (!controlledBy.isEmpty()) { invalidateObservationControlPermission(); }
+            controlledBy.clear();
+        }
         game.fireEvent(new GameEventPlayerControl(getView(), null, !getController().isAI()));
     }
 
@@ -2684,7 +2709,10 @@ public class Player extends GameEntity implements Comparable<Player> {
     }
 
     public final void dangerouslySetController(PlayerController ctrlr) {
-        controller = ctrlr;
+        synchronized (observationControlLifecycle) {
+            if (controller != ctrlr) { invalidateObservationControlPermission(); }
+            controller = ctrlr;
+        }
         updateAvatar();
         updateSleeve();
         view.updateIsAI(this);

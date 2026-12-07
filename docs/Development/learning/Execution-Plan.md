@@ -2396,3 +2396,21 @@ and blocked-getter/interrupt/get-failure tests, then review before scalar source
 activation. Core authority metadata introduces no new view, quota, ID or ticket.
 The concrete plan fixes positive/no-op and conservative map-mutation boundaries;
 procedure-only native capture remains zero-scalar through this prerequisite.
+
+
+## F3-E3-T4-ST6 engine permission increment completion/review
+
+The [engine-token receipt](../assessments/F3-E3-T4/worker-permission-engine-validation.json)
+records **302 passing Java cases**, including eight lifecycle units on actual
+Game/Player/copy/control methods. Read-only tokens contain only a volatile
+boolean; engine owners invalidate before recording/copy/close/control changes.
+Old tokens never reopen, issuance is lazy, noops keep the token, event-suppressed
+control changes are covered and actual copy/control/event behavior is preserved.
+No new native strategy/check/RNG/wait/cancel/deadline or wire/model authority is
+introduced. No current engine-token defect remains unassigned after review.
+
+The prerequisite stays In progress: select its capture/sink integration increment
+next, with blocked getter, disable/re-enable, copy/control/close, stale publication,
+monotonic interruption and failed-get scalar cutoff tests. Keep the same
+State/ticket/budgets and root-free sink graph; scalar source activation remains
+a later separate increment after this prerequisite's own review.

@@ -1,0 +1,34 @@
+{
+  "task": "F3-E3-T4-ST6",
+  "increment": "Engine-owned read-only permission token/lifecycle",
+  "baseRevision": "f739cc7fcbd",
+  "javaCases": 302,
+  "javaLog": "/workspace/work/priority-permission-engine-reviewed-tests.log",
+  "newLifecycleCases": 8,
+  "scope": "Engine issuance/invalidation only. Reactive capture/sink integration and scalar source activation are not delivered.",
+  "evidence": [
+    "Read-only one-way token has only primitive instance state and no public mutation/reopen/owner link. Separate owner is retained only by the engine authority holder.",
+    "Recording off/copied/closed issues no owner; ordinary setters/control noops allocate no permission owner or AI input State.",
+    "Disable/re-enable issues a new token while old tokens stay closed; same enabled value retains token and decision IDs are not reset.",
+    "Actual GameCopier creates independent copy/game/player lifetimes; marking/closing a copy does not revoke original tokens.",
+    "Observation close revokes before callbacks; a callback can query from another thread, proving the lifecycle lock is not held across callbacks.",
+    "Event=false control add/remove and base-controller replacement invalidate before authority mutation/restoration, without inventing control events.",
+    "Absent removal, empty clear, same base assignment and identical map put keep permission. Real shadowed map mutation conservatively revokes without changing the effective controller.",
+    "Actual native controller results and emitted control-event order remain unchanged."
+  ],
+  "review": [
+    "No engine getters/views/events/callbacks under new metadata/map lock; native view/event calls keep original order outside it.",
+    "Recording/copy flags become visible across threads; no native strategy/check/RNG/wait/cancel/deadline operation changes.",
+    "No new wire field, model view, ticket, work allowance, database or learner. Owner issuance is lazy fixed lifetime metadata."
+  ],
+  "remaining": [
+    "Integrate captured Game/Player tokens into reactive capture and detached sinks; validate stale-frame publication refusal and blocked optional getters across actual transitions.",
+    "Add monotonic scalar interruption and failed-get scalar cutoff with native terminal flags independent. Keep real worker scalar source probes disabled until the prerequisite is complete and reviewed."
+  ],
+  "sourceSha256": {
+    "forge-game/src/main/java/forge/game/ObservationPermission.java": "091b311ca81aad15a5ba4b0c9e86ba86539d786192c70da79491f5124792a74d",
+    "forge-game/src/main/java/forge/game/Game.java": "31addc7636118c7042475883cd62e3548928315c7568c951e33a2d6d075c4827",
+    "forge-game/src/main/java/forge/game/player/Player.java": "e2b477bd47950b43cb0351807f76b1b6d5288b5150506a5c7bcb1f731e007879",
+    "forge-gui-desktop/src/test/java/forge/ai/AiObservationPermissionTest.java": "6901556eb8bfbc427b4c811939f96c764878c89ed480bfcfb2350ff2fc025a6f"
+  }
+}

@@ -117,3 +117,11 @@ F1's shared observation lifecycle is a reuse link; this bounded prerequisite is
 owned by ST6's reactive scalar authority. Broader family readiness, legacy input
 contracts, planning-child lineage and native worker death/mutation retain their
 existing F2/F1/T6/F4 owners. No live database, learner or campaign is introduced.
+
+The first engine-token increment is delivered with
+[302 Java cases](../assessments/F3-E3-T4/worker-permission-engine-validation.json),
+including eight actual lifecycle cases. Lazy recording/control owners issue
+read-only primitive tokens; real transitions revoke before mutation, noops keep
+the token, copies remain independent and close callbacks stay outside the lock.
+Capture/sink integration is still absent; the prerequisite remains In progress
+and real worker scalar source activation remains disabled.
