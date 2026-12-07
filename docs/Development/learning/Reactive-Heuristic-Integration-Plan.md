@@ -88,3 +88,10 @@ worker scalar probes remain disabled.
 Select the concrete worker scalar/drain reservation design next before worker
 source activation. Exact per-helper causal integration and final ST6 actual
 artifact gate remain later independent increments under this same subtask.
+
+
+The [worker scalar plan](Reactive-Worker-Scalar-Plan.md) and
+[design receipt](../assessments/F3-E3-T4/worker-scalar-design.json) complete the
+concrete prepaid bridge/source design. The first inactive bridge/typed-state
+increment is selected; native activation, causal integration and actual gate
+stay separate. Production still requests zero scalar slots.

@@ -14,7 +14,7 @@ current/prior-scope defects before progressing, and new gaps owned/reprioritized
 **F3-E2-T2–T6** and the initial combat diagnostic epic are Complete (scoped),
 including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
-activation. Current selection is **F3-E3-T4-ST6**, worker scalar/drain reservation design after completed direct coordinator
+activation. Current selection is **F3-E3-T4-ST6**, inactive worker scalar bridge/typed-state implementation after completed direct coordinator
 HEURISTIC integration and primitive permission prerequisite, before scalar worker probes, after
 completed ST5 procedure-only evidence, ST3 design repair and ST4 actual gate,
 coordinator stage/pass-cause evidence and paired reactive recording/reader/action/collector actual validation,
@@ -2483,3 +2483,23 @@ Select the concrete detached worker scalar/drain reservation design next under
 parent-wide capacity, prefix ordering, prepaid merge/cutoff/error and unused
 reservation behavior before code. Then independently review source activation,
 exact null causality and the actual ST6 gate; T5/T6/F2/F4 ownership is unchanged.
+
+
+## F3-E3-T4-ST6 worker scalar design completion / inactive bridge selection
+
+The [scalar plan](Reactive-Worker-Scalar-Plan.md) and
+[design receipt](../assessments/F3-E3-T4/worker-scalar-design.json) fix the native
+source/reservation/drain scope before activation. One parent candidate prefix
+reserves only successfully precharged bank capacity; coordinator-only tokens
+never enter a worker. Sixteen twelve-unit slots/192 units, 32 control units/eight
+banks and 512/shared work stay unchanged. No coordinator identity charge/getter
+or work admission is repeated on merge. Unused reservations do not recycle,
+pending/missing banks cannot look complete or silently omit a source prefix,
+and only sealed detached typed scalar state reaches native checks.
+
+Select the inactive typed-state/prepaid candidate bridge increment next, with
+actual pool/sink/candidate ordering, zero-work merge, unused reservation, scope/
+double/cutoff/immutability/missingness tests and existing regression checks.
+Production stays bank(false) through that independent review/commit. Native
+source activation, per-helper causal design/integration and the ST6 actual gate
+remain subsequent increments; broader owners/permissions are unchanged.

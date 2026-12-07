@@ -1,0 +1,29 @@
+{
+  "task": "F3-E3-T4-ST6",
+  "increment": "Detached worker scalar bridge/source design",
+  "sourceRevision": "4b93cd6cbe5",
+  "designOnly": true,
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/AiPriorityCandidates.java": "ee0254a5634a078387d00130c9eb9e92f96d67e9e7112759c4b0de6daf05d62c",
+    "forge-ai/src/main/java/forge/ai/AiPriorityWorkers.java": "2ffdf76428a7b57d352f5d41646ac4ab469bf6423d793096e3eef67dca261fcc",
+    "forge-ai/src/main/java/forge/ai/AiPriorityObservation.java": "7a5fd9f4a61b5c20a91d4df52af6491242030f01244b773caf72dbc9734222d4",
+    "forge-ai/src/main/java/forge/ai/AiController.java": "894c70032eef9e7255597dee258380dba123eee78be13fc71ebd92ffe2244482"
+  },
+  "bounds": {
+    "parentWork": 512,
+    "candidateReservedRows": 64,
+    "workerScalarSlots": 16,
+    "workerSlotWork": 12,
+    "workerScalarWork": 192,
+    "workerBankControlWork": 32,
+    "workerBanks": 8
+  },
+  "review": [
+    "One prepaid parent prefix, no repeated coordinator identity charge/read and no new exit admission.",
+    "Coordinator reservation token never crosses to Sink/task; a sealed typed scalar interface admits only detached implementations.",
+    "Candidate capacity and work reservations are not refunded/recycled; pending/missing bank prevents false empty completeness or later source-prefix gaps.",
+    "Production scalar sources stay disabled through the first inactive bridge increment.",
+    "Native get discard, actual cleanup, legacy callbacks, terminal versus scalar cutoff and final-null causality remain distinct."
+  ],
+  "next": "Inactive bridge/typed state with actual pool/sink/candidate behavior tests, then independent native activation and later exact causal integration/actual gate."
+}
