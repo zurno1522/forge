@@ -30,7 +30,11 @@ public class HoustonMulligan extends AbstractMulligan {
     public void keep() {
         super.keep();
         CardCollection hand = new CardCollection(player.getCardsIn(ZoneType.Hand));
-        for (final Card c : player.getController().tuckCardsViaMulligan(hand, tuckCardsDuringMulligan())) {
+        final forge.game.player.PlayerController controller = player.getController();
+        final int cardsToReturn = tuckCardsDuringMulligan();
+        for (final Card c : controller.tuckCardsViaMulliganWithContext(hand, cardsToReturn,
+                observationRequest(MulliganDecisionRequest.Kind.BOTTOM,
+                        MulliganDecisionRequest.Origin.HOUSTON_KEEP_BOTTOM, cardsToReturn, hand))) {
             player.getGame().getAction().moveToLibrary(c, -1, null);
         }
     }

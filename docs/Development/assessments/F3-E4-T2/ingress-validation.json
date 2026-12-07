@@ -1,0 +1,46 @@
+{
+  "task": "F3-E4-T2",
+  "baseRevision": "f413c69b696",
+  "status": "Complete (scoped)",
+  "javaCases": 405,
+  "modules": {
+    "forge-game": {
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    "forge-gui-desktop": {
+      "total": 394,
+      "passed": 394,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "newActualModuleCases": 36,
+  "command": "source /workspace/.forge-tools/env.sh\nxvfb-run -a mvn -o -B -ntp -Duser.home=/workspace/.forge-home -gs /workspace/.forge-tools/maven-global-settings.xml -Dmaven.repo.local=/workspace/.forge-cache/m2 -pl forge-gui-desktop -am test '-Dtest=MulliganContextIngressTest,EngineObservationContextTest,ObservationPermissionTest,PriorityContextIngressTest,CombatContextIngressTest,AiPriority*Test,AiPlanningSuppressionTest,ObservationPermissionIntegrationTest' -Dsurefire.failIfNoSpecifiedTests=false > /workspace/work/mulligan-ingress-tests.log 2>&1",
+  "log": "/workspace/work/mulligan-ingress-tests.log",
+  "sourceSha256": {
+    "forge-game/src/main/java/forge/game/mulligan/AbstractMulligan.java": "9e5c6f06085846796ecd1d9e484088afa370f1cd72089cbaf22f465cd7cb629f",
+    "forge-game/src/main/java/forge/game/mulligan/HoustonMulligan.java": "9cf547acc1cd8b7bc5fbc836cf928aec1ca58b2d811e0fa75c553748089f8203",
+    "forge-game/src/main/java/forge/game/mulligan/LondonMulligan.java": "e09294ebabcabbac5226fed556d4cd2bad19cc77f551e1e088195c5c54fe314e",
+    "forge-game/src/main/java/forge/game/mulligan/MulliganService.java": "76bc4ff0af8eba4e9fb2e53d8edbf4d8507ea16c0a0d956bf096906f2c012e31",
+    "forge-game/src/main/java/forge/game/mulligan/OriginalMulligan.java": "9a1574484483f132b3cbe94aef8111c1cf133f4354f278e37e4ecf69742e3073",
+    "forge-game/src/main/java/forge/game/mulligan/ParisMulligan.java": "e2cea7ef17999ab2c8b6e0b4746a35e8cb32a3ed4aff169661252ad86de4530a",
+    "forge-game/src/main/java/forge/game/mulligan/VancouverMulligan.java": "dbec2adf8a0cf9f14a50c4b5f55d0b7990ed1964f044986e8cca95f53b859ff8",
+    "forge-game/src/main/java/forge/game/mulligan/MulliganDecisionRequest.java": "3ebbb6d86c1a1419e9eab0956d66c54a123e8f2c61bc42b80bf9036be87ef0f7",
+    "forge-game/src/main/java/forge/game/mulligan/MulliganProcedure.java": "bc9f04a03435646e3b9b240863b48b83729aa31e10ca3f97a91ab9fe32aeaa31",
+    "forge-game/src/main/java/forge/game/event/MulliganObservationContext.java": "9f6f14650515c3650374112be37e499012194b6e80e1f24d09ef415fe226f659",
+    "forge-game/src/main/java/forge/game/player/PlayerController.java": "8e33b693727da9f5491977b0ef0cb453d4e6f2f70a04d443c89f2ce4ee5f3eeb",
+    "forge-gui-desktop/src/test/java/forge/game/mulligan/MulliganContextIngressTest.java": "3458d3d5d2daeb02b6e3979bae5c534b4cf1172b1ff5a5c5090a08ae4a8fd5c9"
+  },
+  "review": [
+    "All five built-in rules run through actual service in two/three-player games. Starting rotation, free flag, rule instance, raw counters and finalization order are preserved.",
+    "Actual London two paid redraws retain raw keep totals after bottoming; free redraw still asks zero bottom. Metadata snapshots do not change with later counter/global changes.",
+    "Actual Original forced follow-up, Paris shrinking hand, Vancouver finalization-before-scry, Houston no keep callback/three-card bottom, cancellation and native Throwable identity are tested.",
+    "Custom counting rule proves one canMulligan call and exact receiver-before-count callback order; forced short circuit performs neither count nor controller callback. Base/custom AI defaults preserve aliases and mutations.",
+    "Carriers do no native reads/validation and standalone rules have no borrowed service provenance. Typed shared continuation variants are not emitted yet. No new recording/header/schema, policy, trace or model authority is activated.",
+    "Existing default switch remains Vancouver with matching effective metadata; enum currently has no naturally reachable extra default value, so this is source-reviewed, not a new runtime witness.",
+    "No current-scope defect remains. Paired recording/consumer, engine continuation/facts and actual manifest remain T3/T4/T5; learning and native policy audits retain F2/F4 owners."
+  ]
+}

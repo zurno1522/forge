@@ -348,6 +348,17 @@ public abstract class PlayerController {
     public abstract boolean mulliganKeepHand(Player player, int cardsToReturn);
     public abstract CardCollectionView tuckCardsViaMulligan(CardCollectionView hand, int cardsToReturn);
 
+    /** Additive engine ingress; preserve the original virtual selector and its arguments once. */
+    public boolean mulliganKeepHandWithContext(Player firstPlayer, int cardsToReturn,
+            forge.game.mulligan.MulliganDecisionRequest request) {
+        return mulliganKeepHand(firstPlayer, cardsToReturn);
+    }
+
+    public CardCollectionView tuckCardsViaMulliganWithContext(CardCollectionView hand, int cardsToReturn,
+            forge.game.mulligan.MulliganDecisionRequest request) {
+        return tuckCardsViaMulligan(hand, cardsToReturn);
+    }
+
     public abstract List<SpellAbility> chooseSpellAbilityToPlay();
 
     /** Additive ingress; preserve original virtual dispatch, result aliases and exceptions. */

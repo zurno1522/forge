@@ -3,7 +3,8 @@
 Status: **In progress**. The source-pinned inventory and three family diagnostic
 contracts are complete (scoped). Initial combat and reactive diagnostic epics are
 Complete (scoped), including native evidence, paired consumers and final manifests.
-F3-E4-T2 contextual mulligan ingress is selected; mulligan recording remains Planned.
+F3-E4-T2 contextual mulligan ingress is Complete (scoped); paired mulligan
+consumer work T3-ST1 is selected without producer activation.
 
 ## Feature outcome
 
@@ -303,8 +304,8 @@ subsequent initial-scope runtime delivery.
 ## F3-E4 — Pregame keep/mulligan and bottoming choices
 
 Status: **In progress**. Design T1 is Complete (scoped); contextual engine
-ingress T2 is selected. Paired recording/consumption T3 and later runtime tasks
-remain Planned until their concrete dependency selections.
+ingress T2 is Complete (scoped). Paired recording/consumption T3 is selected,
+starting with strict consumer ST1; later runtime tasks retain their own gates.
 
 **Contribution:** record the AI's opening-hand decisions and actual bottoming
 procedure without leaking library knowledge or reconstructing choices from a
@@ -359,13 +360,14 @@ Concrete F3-E4-T1 design gaps from ST3, all **Planned** before instrumentation:
   strict V2/shared receipts, transactional procedure artifacts and F2-E1-T6
   future learning permission; no fake spell/card or borrowed later view.
 
-Concrete runtime work from ST3: **T2 selected/In progress**; T3–T6 remain Planned.
+Concrete runtime work from ST3: **T2 Complete (scoped)**; **T3-ST1 selected**.
+T3 source/activation increments and T4–T6 follow their concrete dependency gates.
 T2's bounded scope and acceptance are in the [execution plan](Execution-Plan.md#f3-e3-t5-st2-completion--f3-e4-t2-selection).
 
 | Task | Contribution / dependencies | Acceptance / evidence |
 | --- | --- | --- |
-| **F3-E4-T2 — Add contextual built-in mulligan ingress** (In progress) | Native rule/request metadata, additive controller entries/shared context variants; depends F1-E4-T5 seam. | Real all-rule/default/custom dispatch once, short-circuit/no extra getters, London/Houston roles/counts and native view/exception/order. |
-| **F3-E4-T3 — Implement paired source-free mulligan recording/consumption** | Bounded recorder/frame, strict V2 collector/reader/shared receipt/artifact migration; depends T2. | Pre-mutation hand, real keep/null/empty/prefix/batch, no forced parent, exact identity/retirement, source/sink failure, legacy bytes, old-reader refusal and all-file rollback. |
+| **F3-E4-T2 — Add contextual built-in mulligan ingress** (Complete, scoped) | Native rule/request metadata, additive controller entries/shared context variants; depends F1-E4-T5 seam. | Real all-rule/default/custom dispatch once, short-circuit/no extra getters, London/Houston roles/counts and native view/exception/order. |
+| **F3-E4-T3 — Implement paired source-free mulligan recording/consumption** (In progress) | Bounded recorder/frame, strict V2 collector/reader/shared receipt/artifact migration; depends T2. | Pre-mutation hand, real keep/null/empty/prefix/batch, no forced parent, exact identity/retirement, source/sink failure, legacy bytes, old-reader refusal and all-file rollback. |
 | **F3-E4-T4 — Record actual native paths and procedure evidence** | Smart/fallback/planning marker, actual engine close/move routine and scalar forced/final facts; depends T3 and reusable F3-E3-T4 marker. | Actual native fallback isolated from observer error, no planning pseudo-choices or rechecks, post-outcome/cutoff and final fact without live hand traversal. |
 | **F3-E4-T5 — Validate initial mulligan manifest and epic gaps** | Real source-pinned examples plus all-rule/rare lifecycle fixtures; depends T4. | Full/filtered/legacy and source counts/unknowns, bounds/retirement, no-start/cancelled setup and preserved pre-start shuffle order. |
 | **F3-E4-T6 — Design broader mulligan transaction/planning-child lineage** | Later explicitly scoped redraw cause, true planning authority and movement success links. | Separate concrete design before extending initial diagnostics; no guessed source/parent or card/phase equality. |
@@ -666,3 +668,24 @@ resource/retirement/eligibility evidence and remaining conditions. Its positive
 preliminary-return validation gap was repaired first under T4, with 406 Java
 cases passing. ST2 final scoped family/hierarchy review is selected next; F3 as
 a whole still requires mulligan runtime and broader model authority stays F2.
+
+
+## F3-E4-T2 completion / T3 consumer-first selection
+
+[Ingress validation](../assessments/F3-E4-T2/ingress-validation.json) records 405
+passing Java cases (11 game / 394 desktop), including 36 new actual service/rule/
+controller cases. Pure requests/effective procedure snapshots and additive virtual
+dispatch are implemented without recording/capability or continuation emission.
+Actual raw London count timing, zero/free bottom, Houston forced branch, all-rule
+rotation/free roles, shrinking procedures/scry, cancellation, mutation/alias and
+native RuntimeException/Error behavior pass. Default switch handling is source-
+reviewed; no unreachable-enum runtime claim. Review found no current-scope defect.
+
+Selected T3 decomposition (separate reviewed commits): **F3-E4-T3-ST1** strict
+consumer/procedure-artifact/accounting compatibility; **F3-E4-T3-ST2** inactive
+bounded source-free recorder/pending frame and actual native callback adapter;
+**F3-E4-T3-ST3** paired activation/shared receipts/full-filtered/old-reader gate.
+ST1 is current; ST2/ST3 follow only after prior acceptance. T4 owns native policy
+stages/planning suppression/engine continuation and scalar procedure facts; T5
+owns the final natural/controlled manifest. F2 learning and F4 policy audits remain
+separate. See the execution plan for included/excluded behavior and acceptance.

@@ -26,7 +26,9 @@ public class LondonMulligan extends AbstractMulligan {
         int tuckingCards = tuckCardsDuringMulligan();
         CardCollection hand = new CardCollection(player.getCardsIn(ZoneType.Hand));
 
-        for (final Card c : player.getController().tuckCardsViaMulligan(hand, tuckingCards)) {
+        for (final Card c : player.getController().tuckCardsViaMulliganWithContext(hand, tuckingCards,
+                observationRequest(MulliganDecisionRequest.Kind.BOTTOM,
+                        MulliganDecisionRequest.Origin.LONDON_REDRAW_BOTTOM, tuckingCards, hand))) {
             player.getGame().getAction().moveToLibrary(c, -1, null);
         }
     }

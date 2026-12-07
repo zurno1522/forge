@@ -16,9 +16,9 @@ including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
 activation at that historical gate. Initial F3-E3 reactive diagnostics are now
 **Complete (scoped)** through T5-ST1/ST2's final manifest/epic review. Current
-selection is **F3-E4-T2**, contextual built-in mulligan ingress without recording
-activation, as bounded below. T3 paired source-free recording/consumption follows
-in dependency order after its own concrete decomposition. Select each item before
+selection is **F3-E4-T3-ST1**, strict mulligan consumer/procedure-artifact support
+without producer activation, as bounded below. F3-E4-T2 contextual engine ingress
+is Complete (scoped); T3 source/activation follow its concrete decomposition. Select each item before
 editing; routine review does not require pausing for approval.
 Model authority, training objective and benchmark campaigns still require their
 named prerequisite designs; no unsupported domain/permission is inferred.
@@ -2793,3 +2793,48 @@ new records/capabilities are checked. Use meaningful actual-module Java tests an
 existing shared/reactive/combat regressions; preserve source/commands/results in
 a receipt. Review T2 before selecting/decomposing T3; any earlier-scope defect is
 fixed first, broader omissions retain the already named tasks.
+
+
+## F3-E4-T2 completion / F3-E4-T3-ST1 selection
+
+[Ingress receipt](../assessments/F3-E4-T2/ingress-validation.json): 405 passing
+Java cases, including 36 actual service/rule/controller cases. Native short
+circuit, receiver/count order, all-rule roles/free/counter snapshots, paid/free
+London bottom/keep timing, Houston forced bottom, Original/Paris/Vancouver
+procedures, finalization/scry/cancellation, aliases/mutation and exact original
+throwables are preserved. Metadata uses the instantiated effective rule despite
+later global changes. No producer/capability/continuation emission is enabled.
+No current-scope defect remains; default enum fallback is honestly source-reviewed.
+
+Select **F3-E4-T3**, Feature 3 / Epic 4, in three dependency-ordered increments:
+
+- **F3-E4-T3-ST1 — strict consumer and artifact migration (current).** Implement
+  MULLIGAN_DIAGNOSTICS_V1 keep/bottom V2 lifecycle, procedure facts, actual rule/
+  role/count/projection/result/policy-path/evidence checks, bounded diagnostic
+  batch validation, shared accounting family extension and transactional
+  mulligan-procedure-facts.jsonl export/report/manifest. Dispatch by declared
+  family before combat or V1 fields. Keep native invalid/null batches parseable
+  with diagnostic issues, partial membership/count unproven, no training/examples
+  or reward. Validate known participant/start identity and post-outcome/cutoff.
+  Accept only paired explicit mulligan choice/procedure versions with container/
+  accounting V2. Producer headers/recording remain unchanged. Meaningful Python
+  lifecycle/malformed/order/receipt, legacy/mixed/full-filtered, no-file validation,
+  protected-input/output, last-file-race rollback and SQLite spool tests are the
+  acceptance gate; fixtures are synthetic consumer evidence, not actual games.
+- **F3-E4-T3-ST2 — inactive bounded source/frame.** After ST1 review, implement
+  original exact-owner pre-play request gates, one shared admission/512 work,
+  bounded 64-item entry/result refs and 16+close evidence, one callback/pending
+  frame, identity/permission/retirement/failure isolation. Preserve native smart
+  catch/standard behavior; no observation-induced fallback, replay, late reads or
+  publication. Native module tests must prove actual pre-mutation alias handling,
+  sampled/prefix/invalid/empty/null results and blocked close/control races.
+- **F3-E4-T3-ST3 — paired activation gate.** After both halves pass, enable actual
+  headers/controller/collector/shared source+writer receipts together; validate
+  real full/filtered native artifacts, strict historical-reader refusal and legacy
+  bytes/transactions. Do not advertise an unimplemented capability. T4's policy
+  stages and engine close/move/forced/final facts remain later native evidence;
+  absence at this stage is explicit UNKNOWN/censored, never successful startup.
+
+Each increment is reviewed/committed independently; repair current/prior-scope
+bugs before advancing and assign remaining gaps. No new model input, objective,
+policy correction, database, benchmark campaign or broader lineage is selected.

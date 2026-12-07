@@ -57,9 +57,11 @@ public class MulliganService {
                     break;
                 default:
                     mulligan = new VancouverMulligan(player, firstMullFree);
+                    rule = MulliganDefs.MulliganRule.Vancouver;
                     break;
             }
 
+            mulligan.initializeObservation(rule, firstPlayer);
             mulligans.add(mulligan);
             mulligan.beforeFirstMulligan();
         }
@@ -76,11 +78,15 @@ public class MulliganService {
 
                 Player p = mulligan.getPlayer();
 
-                boolean keep = !mulligan.canMulligan() ||
-                        p.getController().mulliganKeepHand(
-                                firstPlayer,
-                                mulligan.tuckCardsDuringMulligan()
-                        );
+                boolean keep = true;
+                if (mulligan.canMulligan()) {
+                    // Keep native receiver-before-count evaluation and the original short circuit.
+                    final forge.game.player.PlayerController controller = p.getController();
+                    final int cardsToReturn = mulligan.tuckCardsDuringMulligan();
+                    keep = controller.mulliganKeepHandWithContext(firstPlayer, cardsToReturn,
+                            mulligan.observationRequest(MulliganDecisionRequest.Kind.KEEP,
+                                    MulliganDecisionRequest.Origin.SERVICE_KEEP, cardsToReturn, null));
+                }
 
                 if (game.isGameOver()) {
                     // conceded during mulligan prompt

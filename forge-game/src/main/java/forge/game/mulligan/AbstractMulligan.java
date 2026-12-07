@@ -15,6 +15,27 @@ public abstract class AbstractMulligan {
     boolean firstMulliganFree = false;
     boolean kept = false;
 
+    // Set only by the service that selected the effective built-in rule, not inferred from a global later.
+    private forge.MulliganDefs.MulliganRule observationRule;
+    private Player observationFirstPlayer;
+
+    final void initializeObservation(forge.MulliganDefs.MulliganRule rule, Player firstPlayer) {
+        observationRule = rule;
+        observationFirstPlayer = firstPlayer;
+    }
+
+    final MulliganProcedure observationProcedure() {
+        return observationRule == null ? null : new MulliganProcedure(observationRule, this, player,
+                observationFirstPlayer, firstMulliganFree, timesMulliganed);
+    }
+
+    final MulliganDecisionRequest observationRequest(MulliganDecisionRequest.Kind kind,
+            MulliganDecisionRequest.Origin origin, int cardsToReturn,
+            forge.game.card.CardCollectionView hand) {
+        final MulliganProcedure procedure = observationProcedure();
+        return procedure == null ? null : new MulliganDecisionRequest(kind, origin, procedure, player, cardsToReturn, hand);
+    }
+
     public AbstractMulligan(Player p, boolean firstMullFree) {
         player = p;
         firstMulliganFree = firstMullFree;
