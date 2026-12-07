@@ -1,0 +1,303 @@
+{
+  "constructed-procedure": {
+    "decisionSchemaVersion": 2,
+    "decisionType": "REACTIVE_PRIORITY_SELECTION",
+    "decisionId": "1:1",
+    "playerId": 1,
+    "origin": "ENGINE_PRIORITY",
+    "actionExecutionSchemaVersion": 1,
+    "targetChoiceProvenanceSchemaVersion": 1,
+    "status": "COMPLETED",
+    "elapsedNanos": 524228264,
+    "admission": {
+      "schemaVersion": 1,
+      "policy": "FIXED_SHARE_PREFIX_V1",
+      "denominator": 1,
+      "observationSeed": null,
+      "ordinal": 1,
+      "status": "ADMITTED"
+    },
+    "entry": {
+      "coverage": "COMPLETE",
+      "value": {
+        "window": "OWN_PREMAIN_EMPTY",
+        "stackPresence": "EMPTY",
+        "phase": "UPKEEP",
+        "turnPlayerId": 1,
+        "turn": 1
+      },
+      "reason": null
+    },
+    "nativeReturn": "NULL_LIST",
+    "passCause": "UNKNOWN",
+    "returnedActions": null,
+    "selectedActions": [],
+    "actionLinkCoverage": "COMPLETE",
+    "candidateCoverage": "OBSERVED_REACTIVE_POLICY_WORK_V1",
+    "candidates": {
+      "coverage": "UNAVAILABLE",
+      "value": null,
+      "reason": "UNSUPPORTED"
+    },
+    "stages": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "point": "MUST_RESPOND",
+          "body": {
+            "value": false
+          }
+        },
+        {
+          "point": "POLICY_BRANCH",
+          "body": {
+            "branch": "HEURISTIC"
+          }
+        },
+        {
+          "point": "FALLBACK",
+          "body": {
+            "reason": "HEURISTIC_ONLY"
+          }
+        }
+      ],
+      "reason": null
+    },
+    "workerProcedures": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "ordinal": 1,
+          "getOutcome": "RETURNED",
+          "workerOutcome": "RETURNED",
+          "cancelRequested": false,
+          "joinInterrupted": null,
+          "aliveAtCheck": null,
+          "stopAttempted": null,
+          "stopUnsupported": null
+        }
+      ],
+      "reason": null
+    }
+  },
+  "actual-wait": {
+    "decisionSchemaVersion": 2,
+    "decisionType": "REACTIVE_PRIORITY_SELECTION",
+    "decisionId": "1:1",
+    "playerId": 1,
+    "origin": "ENGINE_PRIORITY",
+    "actionExecutionSchemaVersion": 1,
+    "targetChoiceProvenanceSchemaVersion": 1,
+    "status": "COMPLETED",
+    "elapsedNanos": 20005742,
+    "admission": {
+      "schemaVersion": 1,
+      "policy": "FIXED_SHARE_PREFIX_V1",
+      "denominator": 1,
+      "observationSeed": null,
+      "ordinal": 1,
+      "status": "ADMITTED"
+    },
+    "entry": {
+      "coverage": "COMPLETE",
+      "value": {
+        "window": "OWN_PREMAIN_EMPTY",
+        "stackPresence": "EMPTY",
+        "phase": "UPKEEP",
+        "turnPlayerId": 1,
+        "turn": 1
+      },
+      "reason": null
+    },
+    "nativeReturn": "NULL_LIST",
+    "passCause": "WAIT_FOR_MAIN",
+    "returnedActions": null,
+    "selectedActions": [],
+    "actionLinkCoverage": "COMPLETE",
+    "candidateCoverage": "OBSERVED_REACTIVE_POLICY_WORK_V1",
+    "candidates": {
+      "coverage": "UNAVAILABLE",
+      "value": null,
+      "reason": "UNSUPPORTED"
+    },
+    "stages": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "point": "POLICY_BRANCH",
+          "body": {
+            "branch": "WAIT"
+          }
+        }
+      ],
+      "reason": null
+    },
+    "workerProcedures": {
+      "coverage": "COMPLETE",
+      "value": [],
+      "reason": null
+    }
+  },
+  "mc-constructed-procedure": {
+    "decisionSchemaVersion": 2,
+    "decisionType": "REACTIVE_PRIORITY_SELECTION",
+    "decisionId": "0:2",
+    "playerId": 0,
+    "origin": "ENGINE_PRIORITY",
+    "actionExecutionSchemaVersion": 1,
+    "targetChoiceProvenanceSchemaVersion": 1,
+    "status": "COMPLETED",
+    "elapsedNanos": 195236776,
+    "admission": {
+      "schemaVersion": 1,
+      "policy": "FIXED_SHARE_PREFIX_V1",
+      "denominator": 1,
+      "observationSeed": null,
+      "ordinal": 1,
+      "status": "ADMITTED"
+    },
+    "entry": {
+      "coverage": "COMPLETE",
+      "value": {
+        "window": "OTHER_EMPTY",
+        "stackPresence": "EMPTY",
+        "phase": "UPKEEP",
+        "turnPlayerId": 1,
+        "turn": 1
+      },
+      "reason": null
+    },
+    "nativeReturn": "NULL_LIST",
+    "passCause": "UNKNOWN",
+    "returnedActions": null,
+    "selectedActions": [],
+    "actionLinkCoverage": "COMPLETE",
+    "candidateCoverage": "OBSERVED_REACTIVE_POLICY_WORK_V1",
+    "candidates": {
+      "coverage": "UNAVAILABLE",
+      "value": null,
+      "reason": "UNSUPPORTED"
+    },
+    "stages": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "point": "MUST_RESPOND",
+          "body": {
+            "value": false
+          }
+        },
+        {
+          "point": "POLICY_BRANCH",
+          "body": {
+            "branch": "HEURISTIC"
+          }
+        },
+        {
+          "point": "FALLBACK",
+          "body": {
+            "reason": "HEURISTIC_ONLY"
+          }
+        }
+      ],
+      "reason": null
+    },
+    "workerProcedures": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "ordinal": 1,
+          "getOutcome": "RETURNED",
+          "workerOutcome": "RETURNED",
+          "cancelRequested": false,
+          "joinInterrupted": null,
+          "aliveAtCheck": null,
+          "stopAttempted": null,
+          "stopUnsupported": null
+        }
+      ],
+      "reason": null
+    }
+  },
+  "commander-procedure": {
+    "decisionSchemaVersion": 2,
+    "decisionType": "REACTIVE_PRIORITY_SELECTION",
+    "decisionId": "0:6",
+    "playerId": 0,
+    "origin": "ENGINE_PRIORITY",
+    "actionExecutionSchemaVersion": 1,
+    "targetChoiceProvenanceSchemaVersion": 1,
+    "status": "COMPLETED",
+    "elapsedNanos": 27388325,
+    "admission": {
+      "schemaVersion": 1,
+      "policy": "FIXED_SHARE_PREFIX_V1",
+      "denominator": 1,
+      "observationSeed": null,
+      "ordinal": 6,
+      "status": "ADMITTED"
+    },
+    "entry": {
+      "coverage": "COMPLETE",
+      "value": {
+        "turn": 1,
+        "turnPlayerId": 0,
+        "phase": "COMBAT_BEGIN",
+        "stackPresence": "EMPTY",
+        "window": "OWN_COMBAT_EMPTY"
+      },
+      "reason": null
+    },
+    "nativeReturn": "NULL_LIST",
+    "passCause": "UNKNOWN",
+    "returnedActions": null,
+    "selectedActions": [],
+    "actionLinkCoverage": "COMPLETE",
+    "candidateCoverage": "OBSERVED_REACTIVE_POLICY_WORK_V1",
+    "candidates": {
+      "coverage": "UNAVAILABLE",
+      "value": null,
+      "reason": "UNSUPPORTED"
+    },
+    "stages": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "body": {
+            "value": false
+          },
+          "point": "MUST_RESPOND"
+        },
+        {
+          "body": {
+            "branch": "HEURISTIC"
+          },
+          "point": "POLICY_BRANCH"
+        },
+        {
+          "body": {
+            "reason": "HEURISTIC_ONLY"
+          },
+          "point": "FALLBACK"
+        }
+      ],
+      "reason": null
+    },
+    "workerProcedures": {
+      "coverage": "COMPLETE",
+      "value": [
+        {
+          "ordinal": 1,
+          "getOutcome": "RETURNED",
+          "workerOutcome": "RETURNED",
+          "cancelRequested": false,
+          "joinInterrupted": null,
+          "aliveAtCheck": null,
+          "stopAttempted": null,
+          "stopUnsupported": null
+        }
+      ],
+      "reason": null
+    }
+  }
+}

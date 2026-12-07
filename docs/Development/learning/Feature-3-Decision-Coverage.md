@@ -613,3 +613,13 @@ inactive detached bank/pool storage, then procedure-only native activation with
 zero unwired scalar slots, then its clean-source paired gate. Fixed control/slot
 work, whole-lambda outcome and failure/late-close acceptance are specified before
 code; no model/native policy or worker-termination scope is widened.
+
+
+**F3-E3-T4-ST5 is Complete (scoped), procedure-only**, after its
+[actual worker gate](Reactive-Worker-Artifact-Review.md): 735 native procedure
+receipts in three normal games, preserved heuristic returned metadata/engine
+order and strict paired exports. No worker scalar probe is enabled.
+**F3-E3-T4-ST6 is selected/In progress**, first primitive permission cutoff design
+and implementation across actual recording/copy/control/close transitions.
+Direct counter/worker assessments/checks/exact null causality follow that separate
+prerequisite; T5/T6/F2/F4 retain their existing ownership.

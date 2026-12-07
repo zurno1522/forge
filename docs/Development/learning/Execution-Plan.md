@@ -14,9 +14,9 @@ current/prior-scope defects before progressing, and new gaps owned/reprioritized
 **F3-E2-T2–T6** and the initial combat diagnostic epic are Complete (scoped),
 including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
-activation. Current selection is **F3-E3-T4-ST5**, detached worker storage/lifetime
-and native procedure evidence after completed ST3 direct-counter/phase design
-repair, ST4 coordinator candidate storage/source points and their actual gate,
+activation. Current selection is **F3-E3-T4-ST6**, first the required primitive
+permission cutoff design/implementation before scalar worker probes, after
+completed ST5 procedure-only evidence, ST3 design repair and ST4 actual gate,
 coordinator stage/pass-cause evidence and paired reactive recording/reader/action/collector actual validation,
 followed by remaining T4/T5 evidence/manifest and
 the concrete mulligan tasks in dependency order. Select/decompose each before editing;
@@ -2347,3 +2347,33 @@ cutoff across actual flag/control/collector transitions, without a worker Game/
 owner/provider reference or native cancellation change. Current procedure-only
 banks read no engine identity graph; this prerequisite belongs before ST6 scalar
 activation, not a false current full-coverage claim. T5/T6/F2/F4 ownership remains.
+
+
+## F3-E3-T4-ST5 actual gate completion / ST6 prerequisite selection
+
+ST5 is **Complete (scoped), procedure-only**. The
+[actual worker review](Reactive-Worker-Artifact-Review.md) records 735 natural
+procedure receipts across 842 reactive parents in three normal games, eight
+successful linked actions, eight accepted full/filtered pairs, one deliberately
+refused incomplete pair and eighteen old-reader refusals. Repeated heuristic
+return metadata and native event-type order match the previous candidate
+producer; pre-start shuffle order and root receipts remain complete. Get/worker
+RETURNED is the natural witness here; rare error/expiry/interruption/timeout/
+stop boundaries retain their controlled native unit ownership. No current
+procedure-only defect remains unassigned.
+
+Select **F3-E3-T4-ST6**, initially its primitive permission cutoff design and
+implementation prerequisite. Recheck actual Game recording/copy setters,
+controller transitions (including event-suppressed control changes), collector/
+game close and copy construction. Define a read-only monotonic primitive token
+with no outward engine reference, invalidated before authority changes and never
+revived for an old frame. Fix exact issuance/lifetime/reservation and no-root
+worker integration before code. Validate disable/re-enable, copy/control/close
+and blocked getter cases. Preserve native engine operations and event order;
+no new cancellation, wait, deadline, model view or training is selected.
+
+Commit/review that prerequisite separately before enabling any worker scalar
+identity/check read. Then ST6's explicit direct-counter and worker assessment/
+check/causal integration and clean-source actual gate may proceed under the
+repaired plan. T5 final manifest, T6 lineage, F2 model authority and F4 worker
+termination remain distinct.
