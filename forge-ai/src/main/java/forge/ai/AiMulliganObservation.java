@@ -1,0 +1,210 @@
+package forge.ai;
+
+import forge.game.Game;
+import forge.game.ObservationPermission;
+import forge.game.card.CardCollectionView;
+import forge.game.mulligan.MulliganDecisionRequest;
+import forge.game.player.Player;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.function.BooleanSupplier;
+import java.util.function.Supplier;
+
+/** Inactive original-owner adapter. Production controller/configuration wiring is a separate gate. */
+final class AiMulliganObservation {
+    private final Object lifetime = new Object();
+    private volatile PlayerControllerAi owner;
+    private volatile Game game;
+    private final AiObservationAccounting ledger;
+    private volatile boolean retired;
+    private Lease preparing;
+    private Frame pending;
+
+    /** Contains no owner, request, native view, provider or Game. */
+    static final class Lease {
+        final ObservationPermission recording;
+        final ObservationPermission control;
+        Lease(ObservationPermission recording, ObservationPermission control) { this.recording = recording; this.control = control; }
+        boolean open() { return recording.isOpen() && control.isOpen(); }
+    }
+
+    AiMulliganObservation(PlayerControllerAi owner, AiObservationAccounting ledger) {
+        this.owner = Objects.requireNonNull(owner); this.game = owner.getPlayer().getGame();
+        this.ledger = Objects.requireNonNull(ledger);
+        if (!ledger.supportsSourceFreeDiagnostics()) { throw new IllegalArgumentException("Mulligan observation requires source-free accounting V2"); }
+    }
+
+    boolean keep(Player first, int count, MulliganDecisionRequest request, BooleanSupplier nativeCall) {
+        final var original = owner;
+        return observe(false, request, () -> AiMulliganCapture.supportsKeep(original, first, count, request),
+                lease -> createKeep(lease, original, first, count, request), nativeCall::getAsBoolean);
+    }
+
+    CardCollectionView bottom(CardCollectionView hand, int count, MulliganDecisionRequest request, Supplier<CardCollectionView> nativeCall) {
+        final var original = owner;
+        return observe(true, request, () -> AiMulliganCapture.supportsBottom(original, hand, count, request),
+                lease -> createBottom(lease, original, hand, count, request), nativeCall);
+    }
+
+    // Deliberately outside lifetime locks; module tests can pause these real factory boundaries.
+    AiMulliganCapture createKeep(Lease lease, PlayerControllerAi original, Player first, int count, MulliganDecisionRequest request) {
+        return leaseCurrent(lease) ? AiMulliganCapture.beginKeep(original, first, count, request) : null;
+    }
+    AiMulliganCapture createBottom(Lease lease, PlayerControllerAi original, CardCollectionView hand, int count, MulliganDecisionRequest request) {
+        return leaseCurrent(lease) ? AiMulliganCapture.beginBottom(original, hand, count, request) : null;
+    }
+
+    private boolean leaseCurrent(Lease lease) {
+        synchronized (lifetime) { return !retired && preparing == lease && lease.open(); }
+    }
+    private boolean current(Frame frame) { synchronized (lifetime) { return !retired && pending == frame; } }
+    private boolean alive(Lease lease) { return !retired && lease != null && lease.open(); }
+
+    /** No native getter, factory, snapshot or callback under this lifetime guard. */
+    void retire() {
+        final Frame previous;
+        synchronized (lifetime) {
+            retired = true; preparing = null; previous = pending; pending = null; owner = null; game = null;
+        }
+        if (previous != null) { previous.capture.retire(); }
+    }
+
+    boolean matchesPending(MulliganDecisionRequest request) {
+        final Frame frame;
+        synchronized (lifetime) { frame = pending; }
+        return frame != null && current(frame) && frame.capture.callbackClosed() && frame.startReturned
+                && frame.terminalReturned && frame.capture.matches(request);
+    }
+
+    private Frame prepare(boolean bottom, MulliganDecisionRequest request, Lease lease,
+            java.util.function.Function<Lease, AiMulliganCapture> factory) {
+        final Frame previous;
+        synchronized (lifetime) {
+            if (retired || !lease.open() || preparing != null || pending != null && !pending.capture.callbackClosed()) { return null; }
+            previous = pending; pending = null; preparing = lease;
+        }
+        if (previous != null) { previous.capture.retire(); }
+        AiMulliganCapture capture = null;
+        boolean bound = false;
+        try {
+            capture = factory.apply(lease);
+            if (capture == null) { return null; }
+            final Frame frame = new Frame(capture, bottom, request.origin().name(), lease);
+            synchronized (lifetime) {
+                if (retired || preparing != lease || !lease.open()) { return null; }
+                pending = frame; preparing = null; bound = true;
+            }
+            return frame;
+        } finally {
+            synchronized (lifetime) { if (preparing == lease) { preparing = null; } }
+            if (!bound && capture != null) { capture.retire(); }
+        }
+    }
+
+    private void discard(Frame frame) {
+        synchronized (lifetime) { if (pending == frame) { pending = null; } }
+        frame.capture.retire();
+    }
+
+    private void failed(Game original, Lease lease, AiObservationAccounting.Scope scope, RuntimeException failure) {
+        if (alive(lease) || lease == null && !retired && original.isRecordingAiDecisions()) {
+            scope.failure(); original.recordEventObservationFailure(failure);
+        } else { scope.admissionClosed(); }
+    }
+
+    private <T> T observe(boolean bottom, MulliganDecisionRequest request, BooleanSupplier supports,
+            java.util.function.Function<Lease, AiMulliganCapture> factory, Supplier<T> nativeCall) {
+        final Game original = game; final PlayerControllerAi originalOwner = owner;
+        if (retired || original == null || originalOwner == null || !original.isRecordingAiDecisions()) { return nativeCall.get(); }
+        final var scope = ledger.enter();
+        if (scope == null) { return nativeCall.get(); }
+        Frame frame = null; Lease lease = null; boolean nativeStarted = false;
+        try {
+            scope.classify(bottom ? "MULLIGAN_BOTTOM_BATCH" : "MULLIGAN_KEEP_HAND");
+            try {
+                lease = new Lease(original.getObservationPermission(), originalOwner.getPlayer().getObservationControlPermission());
+                if (!alive(lease)) { scope.admissionClosed(); }
+                else if (!supports.getAsBoolean()) { scope.unsupported(); }
+                else {
+                    frame = prepare(bottom, request, lease, factory);
+                    if (frame == null) { if (!alive(lease)) { scope.admissionClosed(); } else { scope.unsupported(); } }
+                    else { scope.prepared(); frame.start(original, scope); }
+                }
+            } catch (RuntimeException failure) {
+                failed(original, lease, scope, failure);
+                if (frame != null) { discard(frame); frame = null; }
+            } catch (Error failure) {
+                scope.failure(); throw failure;
+            }
+            scope.callbackStarted(); nativeStarted = true;
+            final long started = System.nanoTime();
+            final T result;
+            try { result = nativeCall.get(); }
+            catch (RuntimeException | Error nativeFailure) {
+                final long elapsed = Math.max(0L, System.nanoTime() - started); scope.callbackThrew();
+                if (frame != null) {
+                    try { frame.finish(original, "ERROR", null, elapsed, scope); }
+                    catch (RuntimeException | Error secondary) { if (secondary != nativeFailure) { nativeFailure.addSuppressed(secondary); } }
+                }
+                throw nativeFailure;
+            }
+            final long elapsed = Math.max(0L, System.nanoTime() - started); scope.callbackReturned();
+            if (frame != null) { frame.finish(original, "COMPLETED", result, elapsed, scope); }
+            return result;
+        } finally {
+            if (!nativeStarted && frame != null) { discard(frame); }
+            scope.exit();
+        }
+    }
+
+    private final class Frame {
+        final AiMulliganCapture capture;
+        final boolean bottom;
+        final String origin;
+        final Lease lease;
+        final String id = AiChoiceRecorder.nextChoiceId();
+        volatile boolean startReturned;
+        volatile boolean terminalReturned;
+        Frame(AiMulliganCapture capture, boolean bottom, String origin, Lease lease) {
+            this.capture = capture; this.bottom = bottom; this.origin = origin; this.lease = lease;
+        }
+        private Map<String, Object> record(String status) {
+            final Map<String, Object> result = new LinkedHashMap<>();
+            result.put("choiceSchemaVersion", 2); result.put("choiceId", id); result.put("status", status); return result;
+        }
+        void start(Game original, AiObservationAccounting.Scope scope) {
+            final var value = record("STARTED");
+            value.put("choiceType", bottom ? "BOTTOM_BATCH" : "KEEP_HAND");
+            value.put("boundary", bottom ? "MULLIGAN_BOTTOM_BATCH" : "MULLIGAN_KEEP_HAND");
+            value.put("origin", origin); value.put("chooserPlayerId", capture.chooserId()); value.put("chooserKind", "AI");
+            value.put("subjectPlayerId", capture.chooserId()); value.put("parentChoiceId", null);
+            value.put("procedure", capture.procedure()); value.put("admission", capture.admission());
+            final var entry = capture.entry(); final var hand = capture.hand();
+            value.put("entry", entry);
+            value.put("request", Map.of("cardsToReturn", capture.cardsToReturn(), "countMeaning", bottom ? "REQUESTED_BOTTOM_BATCH"
+                    : capture.procedure().get("rule").equals("London") ? "RULE_TUCK_TOTAL" : "UNUSED_RULE_COUNT", "hand", hand));
+            if (entry.get("coverage").equals("UNAVAILABLE") || hand.get("coverage").equals("UNAVAILABLE")) { scope.unavailable(); }
+            if ("CAPTURE_FAILED".equals(entry.get("reason")) || "CAPTURE_FAILED".equals(hand.get("reason"))) { scope.failure(); }
+            final var event = new AiChoiceEvent(value);
+            if (!current(this) || !alive(lease) || !capture.open()) { return; }
+            scope.startAttempt(); original.fireEvent(event); scope.startReturned(); startReturned = true;
+        }
+        void finish(Game original, String status, Object result, long elapsed, AiObservationAccounting.Scope scope) {
+            try {
+                if (!startReturned || !current(this) || !alive(lease) || !capture.open()) { return; }
+                final Map<String, Object> observed = status.equals("ERROR") ? null : bottom ? capture.batchResult((CardCollectionView) result)
+                        : Map.of("kind", "KEEP_RESULT", "keep", (Boolean) result);
+                final var value = record(status); value.put("result", observed); value.put("policyPath", "UNKNOWN"); value.put("elapsedNanos", elapsed);
+                if (observed != null && bottom && observed.get("items") instanceof Map<?, ?> projection
+                        && "CAPTURE_FAILED".equals(projection.get("reason"))) { scope.failure(); }
+                final var event = new AiChoiceEvent(value);
+                if (!current(this) || !alive(lease) || !capture.open()) { return; }
+                scope.terminalAttempt(); original.fireEvent(event); scope.terminalReturned(); terminalReturned = true;
+            } catch (RuntimeException failure) { failed(original, lease, scope, failure); }
+            catch (Error failure) { scope.failure(); throw failure; }
+            finally { capture.finishCallback(); }
+        }
+    }
+}

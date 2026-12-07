@@ -48,6 +48,8 @@ public final class AiObservationAccounting {
         }
     }
 
+    boolean supportsSourceFreeDiagnostics() { return sourceFreeDiagnostics; }
+
     private void increment(final long[] cell, final int index) {
         if (cell[index] == Long.MAX_VALUE) { overflowed = true; } else { cell[index]++; }
     }

@@ -1,0 +1,62 @@
+{
+  "task": "F3-E4-T3-ST2",
+  "increment": "inactive recorder, root-free preparation lease, one pending frame and native callback adapter",
+  "baseRevision": "9abc8e21aac",
+  "status": "Complete (scoped)",
+  "producerActivation": false,
+  "javaCases": 629,
+  "modules": {
+    "forge-game": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    "forge-gui-desktop": {
+      "passed": 618,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "newRecorderCases": 46,
+  "focusedEarlierGate": {
+    "passed": 42,
+    "failed": 0,
+    "log": "/workspace/work/mulligan-observation-unit/expanded-validation.log"
+  },
+  "finalGateLog": "/workspace/work/mulligan-observation-regressions.log",
+  "command": "source /workspace/.forge-tools/env.sh\nxvfb-run -a mvn -o -B -ntp -Duser.home=/workspace/.forge-home -gs /workspace/.forge-tools/maven-global-settings.xml -Dmaven.repo.local=/workspace/.forge-cache/m2 -pl forge-gui-desktop -am test '-Dtest=AiMulligan*Test,AiSourceFreeAccountingTest,AiCombat*Test,CombatContextIngressTest,MulliganContextIngressTest,EngineObservationContextTest,ObservationPermissionTest,ObservationPermissionIntegrationTest,AiPriority*Test,AiPlanningSuppressionTest,PriorityContextIngressTest,AiObservationAccountingTest' -Dsurefire.failIfNoSpecifiedTests=false",
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/AiMulliganObservation.java": "8c7c1525800bb0840fe0756a220ee9489d3e17942e2bc22750c0e818f3d7fcc4",
+    "forge-ai/src/main/java/forge/ai/AiMulliganCapture.java": "a6ef3a4dc1abf2187aa6a5713124069dcf297036cde8735466dd53035848e031",
+    "forge-ai/src/main/java/forge/ai/AiObservationAccounting.java": "45aa79f397a17d5679d32eda1ea30671232a21bb155ad6b5e1af592152dbcfd3",
+    "forge-gui-desktop/src/test/java/forge/ai/AiMulliganObservationTest.java": "0f24caa8933c24bbc9b23061283cd54a61bd28795e8eb8906616405ec224216e"
+  },
+  "acceptance": [
+    "Real native standard keep/bottom; exact boolean/view/alias/null/empty/mutation and native Runtime/Error identity",
+    "Actual native smart bottom; native keep smart/standard collaborators prove only native smart Runtime causes fallback",
+    "Observer Runtime and Expired never trigger native smart fallback or callback replay; original native failure dominates secondary observer Error",
+    "Exact immutable source-free start/terminal, UNKNOWN policy path and callback-only elapsed time",
+    "Real Game publication Runtime and subscriber Runtime health versus source return versus zero writer receipts",
+    "Authoritative subscriber cutoff, paused factory/hand getter/native callback retirement without late binding/work/health/publication",
+    "Recording/controller/delegation restoration cannot rebind old lease/frame; new actual question shares original State/next ordinal",
+    "Unsupported plain/reentrant/format/perspective/copy/simulation paths preserve native callback without state allocation or pending overwrite",
+    "Actual Commander four-player, Constructed sixteen-player admission and seventeen-player refusal",
+    "Callback closure clears whole request and card bindings; replacement/retirement clears old native roots; V1 ledger refused"
+  ],
+  "review": {
+    "currentDemonstratedDefects": [],
+    "activationPrerequisite": "F3-E4-T4-ST1: move existing primitive planning suppression ahead of ST3 production activation; no planning pseudo-choices",
+    "remainingOwners": {
+      "F3-E4-T3-ST3": "paired controller/header/collector/retirement/receipt activation and actual full/filtered/old-reader validation",
+      "F3-E4-T4": "native stages/continuation/forced/final scalar evidence",
+      "F3-E4-T5": "all-rule and rare native completion manifest",
+      "F3-E4-T6": "broader cross-question/planning lineage"
+    },
+    "noClaim": [
+      "production output",
+      "training-ready input",
+      "policy fixes",
+      "benchmark strength or CPU/heap qualification"
+    ]
+  }
+}

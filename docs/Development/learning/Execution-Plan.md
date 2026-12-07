@@ -2991,3 +2991,42 @@ messages/headers or model/policy/budget change. No current prerequisite defect
 remains; continue the already selected ST2 recorder/frame/native adapter, keeping
 source/lease/factory/native/publication retirement acceptance separate from ST3
 activation and T4/T5 evidence/games. This dependency is committed independently.
+
+Recorder implementation detail after the accounting gate: the inactive
+AiMulliganObservation instance owns one original controller, the shared V2 ledger,
+a root-free preparation lease and one pending frame. It is driven explicitly by
+module tests, without attaching to production controller/configuration paths.
+A pure preflight rejects unsupported/plain requests without disturbing a finished
+pending association; the actual core factory rechecks authority before admission.
+Factory and snapshot work stay outside lifetime locks. A lease snapshots existing
+read-only Game/Player permissions so restoration cannot rebind an old preparation.
+Native callbacks use the original supplied boolean/view boundary once, with
+callback-only elapsed timing; metadata Runtime failures remain outside native
+smart-policy catches. No new planning ThreadLocal is added: policy stages and the
+existing primitive planning classification remain the later T4 native-hook work.
+
+## F3-E4-T3-ST2 completion / planning prerequisite selection
+
+The [recorder review](Mulligan-Recorder-Review.md) closes ST2 **Complete (scoped),
+inactive** with 629 Java cases, including 46 recorder cases. Actual native return,
+failure, smart catch isolation, source health/receipt distinction, no missing
+start/terminal association, reentrancy/replacement, root-free lease and paused
+retirement, restoration and Commander/participant/perspective gates pass. No
+demonstrated current-ST2 defect remains. No controller/configuration/header has
+been activated; T3 itself still needs ST3 actual recording/exports.
+
+Review moves one existing T4 responsibility before ST3 activation: select
+**F3-E4-T4-ST1, primitive planning suppression prerequisite**, now. Supported
+native keep/bottom scoring is planning within one diagnostic question; it must
+not emit nested hypothetical choices once enabled. Reuse AiPlanningSuppression's
+boolean classification, with finally restore around only the native callback;
+no Game/request/owner in a new ThreadLocal, no nested State/admission or new input
+profile. Preexisting planning cannot create a fresh mulligan question. Supported
+prepared callbacks remain classified if STARTED publication fails; retirement
+cannot clear the marker while native code still runs. Unsupported/unconfigured
+calls preserve their existing unmarked behavior; an outer restriction is never
+lifted. Validate actual nested selector no-getter/no-admission behavior, real
+native return/Runtime/Error/fallback, missing-start and cutoff paths, then ordinary
+capture after cleanup. Keep this prerequisite in its own reviewed commit. It
+does not add native policy stages, worker lineage or engine facts; those remain
+T4 after paired ST3 activation. ST3 remains next after this acceptance gate.

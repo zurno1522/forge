@@ -80,12 +80,23 @@ final class AiMulliganCapture {
         return begin(owner, MulliganDecisionRequest.Kind.BOTTOM, null, count, hand, request);
     }
 
-    /** Pure received metadata and fixed authority prechecks; unsupported questions never take a ticket. */
+    static boolean supportsKeep(PlayerControllerAi owner, Player first, int count, MulliganDecisionRequest request) {
+        return supported(owner, MulliganDecisionRequest.Kind.KEEP, first, count, null, request);
+    }
+    static boolean supportsBottom(PlayerControllerAi owner, CardCollectionView hand, int count, MulliganDecisionRequest request) {
+        return supported(owner, MulliganDecisionRequest.Kind.BOTTOM, null, count, hand, request);
+    }
     private static AiMulliganCapture begin(PlayerControllerAi owner, MulliganDecisionRequest.Kind kind,
+            Player first, int count, CardCollectionView hand, MulliganDecisionRequest request) {
+        return supported(owner, kind, first, count, hand, request) ? new AiMulliganCapture(owner, request) : null;
+    }
+
+    /** Pure received metadata and fixed authority prechecks; unsupported questions never take a ticket. */
+    private static boolean supported(PlayerControllerAi owner, MulliganDecisionRequest.Kind kind,
             Player first, int count, CardCollectionView hand, MulliganDecisionRequest request) {
         if (owner == null || request == null || owner.getClass() != PlayerControllerAi.class
                 || request.kind() != kind || request.cardsToReturn() != count || request.hand() != hand
-                || !owner.ownsInputContext() || Thread.currentThread().isInterrupted()) { return null; }
+                || !owner.ownsInputContext() || Thread.currentThread().isInterrupted()) { return false; }
         final Player chooser = owner.getPlayer(); final Game game = chooser.getGame();
         final MulliganProcedure procedure = request.procedure();
         if (procedure == null || procedure.rule() == null || procedure.ruleInstance() == null
@@ -94,7 +105,7 @@ final class AiMulliganCapture {
                 || !game.getPlayers().contains(procedure.firstPlayer())
                 || !game.isRecordingAiDecisions() || game.isSimulationCopy() || game.getAge() != GameStage.Mulligan
                 || owner.getAi().getClass() != AiController.class || owner.getAi().usesSimulation() || owner.getAi().usesHybridSimulation()
-                || game.getPlayers().size() > AiInputContext.MAX_PLAYERS || !AiInputContext.supportsPerspective(chooser)) { return null; }
+                || game.getPlayers().size() > AiInputContext.MAX_PLAYERS || !AiInputContext.supportsPerspective(chooser)) { return false; }
         final Class<?> actual = procedure.ruleInstance().getClass();
         final Class<?> expected = switch (procedure.rule()) {
             case Original -> OriginalMulligan.class;
@@ -103,20 +114,20 @@ final class AiMulliganCapture {
             case London -> LondonMulligan.class;
             case Houston -> HoustonMulligan.class;
         };
-        if (actual != expected || !procedure.ruleInstance().matchesObservationProcedure(procedure)) { return null; }
+        if (actual != expected || !procedure.ruleInstance().matchesObservationProcedure(procedure)) { return false; }
         if (kind == MulliganDecisionRequest.Kind.KEEP) {
             if (request.origin() != MulliganDecisionRequest.Origin.SERVICE_KEEP || first != procedure.firstPlayer()
-                    || procedure.rule() == MulliganRule.Houston) { return null; }
+                    || procedure.rule() == MulliganRule.Houston) { return false; }
         } else if (hand == null || request.origin() != (procedure.rule() == MulliganRule.London
                 ? MulliganDecisionRequest.Origin.LONDON_REDRAW_BOTTOM : procedure.rule() == MulliganRule.Houston
-                ? MulliganDecisionRequest.Origin.HOUSTON_KEEP_BOTTOM : null) || request.origin() == null) { return null; }
+                ? MulliganDecisionRequest.Origin.HOUSTON_KEEP_BOTTOM : null) || request.origin() == null) { return false; }
         final GameType type = game.getRules().getGameType();
-        if (type != GameType.Constructed && type != GameType.Commander) { return null; }
+        if (type != GameType.Constructed && type != GameType.Commander) { return false; }
         for (GameType variant : GameType.values()) {
-            if (variant != GameType.Constructed && variant != GameType.Commander && game.getRules().hasAppliedVariant(variant)) { return null; }
+            if (variant != GameType.Constructed && variant != GameType.Commander && game.getRules().hasAppliedVariant(variant)) { return false; }
         }
-        for (Player other : game.getPlayers()) { if (other != chooser && chooser.sameTeam(other)) { return null; } }
-        return new AiMulliganCapture(owner, request);
+        for (Player other : game.getPlayers()) { if (other != chooser && chooser.sameTeam(other)) { return false; } }
+        return true;
     }
 
     Map<String, Object> admission() { return admission; }

@@ -750,3 +750,21 @@ ST2's separate [shared-accounting prerequisite](../assessments/F3-E4-T3/accounti
 is Complete (scoped): general V2 factory/compatibility alias and exactly two finite
 mulligan boundaries, with 225 Java cases and three same-JVM old-API byte comparisons.
 No activation; recorder/pending-frame/native adapter is still the next ST2 work.
+
+## F3-E4-T3-ST2 recorder completion / activation dependency
+
+ST2 is **Complete (scoped), inactive**, following its
+[recorder review](Mulligan-Recorder-Review.md): 629 Java cases, including 46 real
+recorder cases. Exact native returns/failures, smart catch isolation, source and
+writer-receipt distinction, root-free lease, one pending frame, paused retirement,
+authority restoration and supported/refused perspective/format boundaries pass.
+No demonstrated current-scope defect remains; no production capability is active.
+
+Select **F3-E4-T4-ST1 — primitive mulligan planning suppression prerequisite**
+(In progress) before ST3 activation. Reuse the existing primitive classification
+around supported native keep/bottom callbacks with finally restore; nested
+hypothetical selectors remain native-only/explicitly unsupported, with no State
+or pseudo-choices. No Game/request/owner is added to a ThreadLocal. Validate real
+nested selectors, original return/throw, failed start/retirement and cleanup;
+preserve unmarked legacy capture and existing worker marker propagation. This is
+the bounded T4 prerequisite; remaining native stages/procedure facts follow ST3.
