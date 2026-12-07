@@ -1,6 +1,6 @@
 # F3-E3-T4-ST6: primitive permission cutoff prerequisite
 
-**Selected / In progress; engine and capture/sink increments delivered.**
+**Complete (scoped), prerequisite only.**
 This is ST6's first increment under the
 [candidate/worker plan](Reactive-Candidate-Worker-Implementation-Plan.md), after
 [completed procedure-only ST5](Reactive-Worker-Artifact-Review.md). Do not enable
@@ -133,6 +133,6 @@ readability. Old epochs cannot publish after restoration, fresh questions retain
 the next original admission ordinal, and native callback/results/terminal facts
 remain unchanged. Production still reserves zero scalar slots.
 
-Select the clean-source actual artifact/order/compatibility gate next. The
-prerequisite remains In progress until that review; worker scalar source
-activation stays disabled and remains a later separate increment.
+The [clean-source actual exit review](Reactive-Worker-Permission-Review.md)
+completes the prerequisite. Worker scalar source activation remains disabled
+and belongs to the later independently reviewed ST6 increment.

@@ -14,8 +14,8 @@ current/prior-scope defects before progressing, and new gaps owned/reprioritized
 **F3-E2-T2–T6** and the initial combat diagnostic epic are Complete (scoped),
 including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
-activation. Current selection is **F3-E3-T4-ST6**, first the required primitive
-permission cutoff design/implementation before scalar worker probes, after
+activation. Current selection is **F3-E3-T4-ST6**, direct coordinator HEURISTIC assessment/check integration after completed
+primitive permission cutoff prerequisite, before scalar worker probes, after
 completed ST5 procedure-only evidence, ST3 design repair and ST4 actual gate,
 coordinator stage/pass-cause evidence and paired reactive recording/reader/action/collector actual validation,
 followed by remaining T4/T5 evidence/manifest and
@@ -2439,3 +2439,24 @@ Select the prerequisite's clean-source actual paired game/fixture/export/orderin
 review next before closing it and enabling ST6's separately reviewed direct
 counter/worker assessments/checks/causal integration. T5/T6/F2/F4 owners remain
 unchanged.
+
+
+## F3-E3-T4-ST6 permission prerequisite actual exit / direct heuristic selection
+
+The [exit review](Reactive-Worker-Permission-Review.md) and
+[actual receipt](../assessments/F3-E3-T4/worker-permission-actual-validation.json)
+complete the primitive permission prerequisite: three normal games, 842 reactive
+parents, 735 procedure receipts/eight successful linked actions, eight strict
+full/filtered export pairs, one expected incomplete pair refusal and eighteen
+old-reader refusals. Both repeated heuristic games preserve exact native return/
+entry/alias fields and native event-type order, including pre-start shuffles.
+No current prerequisite bug remains unassigned; production scalar probes are
+still disabled and candidate scope is partial.
+
+Select ST6's [direct coordinator counterspell increment](Reactive-Heuristic-Integration-Plan.md)
+next: explicit null-isolated Invocation, prebound repeated/alternative identities,
+root-free fixed check state, native spell/nonspell/late-cost facts and unchanged
+native loop/cleanup/ranking/error behavior. Charge the additional bounded state
+from the same allowance before optional work. Actual module acceptance and gap
+review precede its own commit. Worker scalar/drain and exact causal integration
+remain subsequent separate increments, then ST6 actual gate and T5 manifest.
