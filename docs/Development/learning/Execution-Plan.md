@@ -14,7 +14,7 @@ current/prior-scope defects before progressing, and new gaps owned/reprioritized
 **F3-E2-T2–T6** and the initial combat diagnostic epic are Complete (scoped),
 including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
-activation. Current selection is **F3-E3-T4-ST6**, exact current-helper causal design after completed intermediate actual scalar source gate, native activation, inactive bridge and direct coordinator
+activation. Current selection is **F3-E3-T4-ST6**, inactive causal token/factory implementation after completed exact causal design and intermediate actual scalar source gate, native activation, inactive bridge and direct coordinator
 HEURISTIC integration and primitive permission prerequisite, before scalar worker probes, after
 completed ST5 procedure-only evidence, ST3 design repair and ST4 actual gate,
 coordinator stage/pass-cause evidence and paired reactive recording/reader/action/collector actual validation,
@@ -2579,3 +2579,26 @@ unknown/admission/lifetime/work conditions without ambient last-worker cause,
 extra native getter/check/call/wait or new root in the worker. Then causal runtime/
 meaningful native tests and final clean-source ST6 gate precede T4 completion and
 T5's manifest. Broader owners/permissions remain unchanged.
+
+
+## F3-E3-T4-ST6 exact causal design completion / inactive foundation selection
+
+The [causal plan](Reactive-Evaluation-Causality-Plan.md) and
+[source receipt](../assessments/F3-E3-T4/evaluation-causality-design.json) pin five
+explicit caller roles and exact call/bank/result witnesses. Preliminary nulls
+cannot assign a later final cause; incomplete prior evidence only refuses normal
+exhaustion. Failed get discards approvals but can leave discovery extras, so a
+private fixed extra-offered flag/known terminal and competing-source guards are
+required. Existing single isEmpty/addAll booleans are reused once, with no new
+native checks/reads/waits or root passed to the worker. Unknown, partial expiry,
+normal empty, fallback, later filtering/error/hold/veto and outer status stay
+separate. No schema/ID/model/native-policy/allowance change is selected.
+
+Select the inactive causal token/factory increment next: at most five three-unit
+one-shot tokens from the same 512/shared allowance, root-free fixed state,
+original scope/role/bank/end/result ownership and negative preliminary guard.
+Reserve/create outside the lifetime lock and refuse paused late binding/retry.
+Actual module/ownership/normal-versus-partial/discovery/unknown/cutoff tests and
+existing regressions precede its separate commit. Native caller/discovery-fact
+activation and final actual ST6 gate remain subsequent increments; T5/T6/F2/F4
+owners remain unchanged.

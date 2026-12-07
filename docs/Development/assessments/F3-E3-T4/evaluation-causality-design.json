@@ -1,0 +1,35 @@
+{
+  "task": "F3-E3-T4-ST6",
+  "increment": "Exact helper-to-final-null causal design",
+  "sourceRevision": "b7943fc87f9",
+  "designOnly": true,
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/AiController.java": "7dbfea2157a14916143b54ac67773ab7c854ed69ff6c55c95a361033ad1a5ec2",
+    "forge-ai/src/main/java/forge/ai/AiPriorityObservation.java": "4851537ecb7a672d982c5d644075f3db96550154b37b8acd3966400e45cea7ba",
+    "forge-ai/src/main/java/forge/ai/AiPriorityDecisionRecorder.java": "30e9e189a8000a1bd04d4d1ccff2000c5da51350ab5505d29bb2dc2a620e88d9",
+    "forge-ai/src/main/java/forge/ai/AiPriorityWorkers.java": "994836821ee5bfe90b896b7979a764517dafb78366cdef75f136e4ba23837718",
+    "forge-ai/src/main/java/forge/ai/AiPriorityCapture.java": "095f2323d34dfef6651688391c00e89391119814a00dbb82c74b814e9bf0e667"
+  },
+  "roles": [
+    "BEFORE_LAND",
+    "ETB",
+    "FINAL_HEURISTIC",
+    "REACTIVE_FALLBACK",
+    "REACTIVE_POOL"
+  ],
+  "bounds": {
+    "maximumTokens": 5,
+    "tokenWork": 3,
+    "parentWork": 512,
+    "workerControlWorkUnchanged": 32
+  },
+  "review": [
+    "Explicit current call/bank/result witness; no ambient last-worker cause. Preliminary incompleteness can only refuse normal-exhaustion claims.",
+    "Existing single isEmpty and addAll booleans are copied once; no added native checks/list scans/waits or root in the worker.",
+    "Failed get can leave discovery extras; one primitive internal extra-offered fact plus known terminal/actual competing-source guards is required before a negative discovery claim.",
+    "Known nonnull empty input differs from null, partial expiry/approval differs from failed-get discard, later filter/error/hold/fallback/veto stays distinct.",
+    "New private fixed discovery flag has no wire field, per-row helper join, native mutation correction or model permission.",
+    "Inactive factory/token, native integration and final actual gate remain separate commits/reviews."
+  ],
+  "next": "Inactive typed causal token/factory/ownership and actual module/lifetime tests; caller activation later."
+}

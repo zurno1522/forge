@@ -95,3 +95,9 @@ The [worker scalar plan](Reactive-Worker-Scalar-Plan.md) and
 concrete prepaid bridge/source design. The first inactive bridge/typed-state
 increment is selected; native activation, causal integration and actual gate
 stay separate. Production still requests zero scalar slots.
+
+
+The [exact causal plan](Reactive-Evaluation-Causality-Plan.md) completes the
+current-helper design after scalar source delivery. Its inactive token/factory
+increment is selected, then native caller integration and the final ST6 actual
+gate. Existing UNKNOWN remains until those reviewed runtime increments.
