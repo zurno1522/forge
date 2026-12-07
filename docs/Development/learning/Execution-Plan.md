@@ -14,8 +14,8 @@ current/prior-scope defects before progressing, and new gaps owned/reprioritized
 **F3-E2-T2–T6** and the initial combat diagnostic epic are Complete (scoped),
 including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
-activation. Current selection is **F3-E3-T4-ST6**, direct coordinator HEURISTIC assessment/check integration after completed
-primitive permission cutoff prerequisite, before scalar worker probes, after
+activation. Current selection is **F3-E3-T4-ST6**, worker scalar/drain reservation design after completed direct coordinator
+HEURISTIC integration and primitive permission prerequisite, before scalar worker probes, after
 completed ST5 procedure-only evidence, ST3 design repair and ST4 actual gate,
 coordinator stage/pass-cause evidence and paired reactive recording/reader/action/collector actual validation,
 followed by remaining T4/T5 evidence/manifest and
@@ -2460,3 +2460,26 @@ native loop/cleanup/ranking/error behavior. Charge the additional bounded state
 from the same allowance before optional work. Actual module acceptance and gap
 review precede its own commit. Worker scalar/drain and exact causal integration
 remain subsequent separate increments, then ST6 actual gate and T5 manifest.
+
+
+## F3-E3-T4-ST6 direct coordinator increment completion/review
+
+[330 passing Java cases](../assessments/F3-E3-T4/direct-heuristic-validation.json)
+include sixteen actual direct-counter module cases: real alternative/repeated
+Force of Will expansion, native Stifle hold, explicit public caller and isolated
+null wrapper, spell/nonspell and late-cost checks, cleanup/error identities and
+optional refusal/health. Direct HEURISTIC identities bind before the existing
+per-assessment native mutation, opinions/checks come from actual once-only calls,
+and no procedure receipt is invented for this coordinator-only loop. The shared
+root-free check state introduces no engine/root/provider reference.
+
+Review conservatively charges sixteen extra fixed state units before optional
+allocation/identity, from the existing allowance; no new ticket/work budget or
+model authority. No current direct-counter defect remains unassigned. Native
+worker scalar sources are still disabled and candidate scope stays partial.
+
+Select the concrete detached worker scalar/drain reservation design next under
+[ST6's staged integration plan](Reactive-Heuristic-Integration-Plan.md), fixing
+parent-wide capacity, prefix ordering, prepaid merge/cutoff/error and unused
+reservation behavior before code. Then independently review source activation,
+exact null causality and the actual ST6 gate; T5/T6/F2/F4 ownership is unchanged.

@@ -163,6 +163,21 @@ final class AiPriorityObservation {
         AiPriorityCandidates.Assessment beginCounter(final SpellAbility ability) { return beginAssessment(ability, AiPriorityCandidates.Point.COUNTER_EXTRA); }
         AiPriorityCandidates.Assessment beginRecheck(final SpellAbility ability) { return beginAssessment(ability, AiPriorityCandidates.Point.FINAL_RECHECK); }
 
+        AiPriorityCandidates.Assessment beginHeuristic(final SpellAbility ability) {
+            final var current = nativeOwner();
+            if (current == null) { return null; }
+            try {
+                final var facts = current.beginCandidates();
+                return facts == null ? null : facts.beginHeuristic(ability);
+            } catch (RuntimeException failure) { current.candidateFailed(failure); return null; }
+        }
+
+        void heuristicFinished(final AiPriorityCandidates.Assessment assessment, final AiPlayDecision opinion) {
+            if (assessment == null) { return; }
+            final var checks = assessment.checks();
+            finishAssessment(assessment, opinion, checks.canPlay, checks.canTarget, checks.canPay);
+        }
+
         private AiPriorityCandidates.Assessment beginAssessment(final SpellAbility ability, final AiPriorityCandidates.Point point) {
             final var current = nativeOwner();
             if (current == null) { return null; }

@@ -1,6 +1,6 @@
 # F3-E3-T4-ST6: remaining heuristic integration increments
 
-**Selected / In progress, direct coordinator increment first.** Depends on the
+**Selected / In progress; direct coordinator increment Complete (scoped).** Depends on the
 [completed permission prerequisite](Reactive-Worker-Permission-Review.md) and
 [repaired candidate/worker source design](Reactive-Candidate-Worker-Implementation-Plan.md).
 This contributes diagnostic identities/opinions/checks to reactive priority;
@@ -21,7 +21,7 @@ separate rows in source order, with no string merge.
 A root-free typed check state contains only fixed Check enums. It may be passed
 explicitly through canPlayAndPayFor/Face and reused by the later worker increment;
 it contains no capture/root/native object/provider. Charge its bounded container
-and scalar work before optional allocation/identity: eight additional units per
+and scalar work before optional allocation/identity: sixteen additional units per
 direct HEURISTIC slot from the original 512/shared allowance; other points keep
 their current charge. A refused slot performs no optional getter/check-state
 allocation and never obtains a second ticket or allowance.
@@ -69,3 +69,22 @@ repair current/prior-scope defects before the separate implementation commit.
 Each later increment needs its concrete source/acceptance update before editing.
 T6 lineage, F2 inputs/readiness and F4 worker termination are separate. No learner,
 benchmark campaign or objective is selected by this diagnostic implementation.
+
+
+## Direct increment exit review
+
+The [direct-counter receipt](../assessments/F3-E3-T4/direct-heuristic-validation.json)
+records 330 passing Java cases, including sixteen actual module cases. Real
+Force of Will expansion/repeated inputs, Stifle hold, public native ingress,
+null-context isolation, spell/nonspell/native cost/cleanup boundaries, primary/
+secondary errors and budget/optional getter failures pass. Prebound identities
+and actual once-only native calls/return/error behavior are preserved. Review
+increased the additional check-state reservation from eight to sixteen units to
+cover its fixed container, initialization, updates and final copies conservatively;
+this stays within the same allowance and adds no budget. No current direct
+counter defect remains unassigned. Candidate scopes remain partial and native
+worker scalar probes remain disabled.
+
+Select the concrete worker scalar/drain reservation design next before worker
+source activation. Exact per-helper causal integration and final ST6 actual
+artifact gate remain later independent increments under this same subtask.

@@ -1,0 +1,39 @@
+{
+  "task": "F3-E3-T4-ST6",
+  "increment": "Direct coordinator counterspell HEURISTIC identity/opinion/check evidence",
+  "baseRevision": "393049972ba",
+  "javaCases": 330,
+  "newModuleCases": 16,
+  "javaLog": "/workspace/work/priority-heuristic-reviewed-tests.log",
+  "consumerSuite": {
+    "cases": 530,
+    "log": "/workspace/work/priority-permission-python-tests.log",
+    "scope": "Unchanged consumer/wire code; last full suite and prerequisite actual export gate retained."
+  },
+  "evidence": [
+    "Actual public reactive chooser supplies explicit direct counter context; the null-context wrapper cannot borrow an active parent.",
+    "Actual Force of Will cost expansion for repeated original inputs produces separate original and alternative instance rows in exact observed native order; no string merge or observer expansion replay.",
+    "Actual Stifle/Dreadnought hold skips helper with null opinion and all checks NOT_REACHED; no worker scope or fake native opinion is created.",
+    "Eight ordinary/error check cases plus native cleanup error distinguish spell canPlayFromHost from nonspell direct canPlay, compound policy refusal, actual late affordability false/throw and prebound host identity.",
+    "Actual native host restoration/cast-SA cleanup stays intact on success and late cost error; a controlled native restoration failure retains the same native failure and failed-cleanup state, with no observation repair.",
+    "Expansion, direct canPlay, policy opinion, cost and restriction-ranking collaborator counts remain once where reached; selected native instance and original Throwable identities remain unchanged.",
+    "Budget refusal does not read optional IDs or consume failed reservation. Optional ID failure reports observer health while preserving native choice; finishing-row Error is secondary to an in-flight native cost Error."
+  ],
+  "review": [
+    "Check state contains only fixed enums, no root/capture/engine/provider; coordinator scope handle retains only detached IDs, point, empty scope tag and that state.",
+    "Sixteen extra fixed work units conservatively cover check-state container, initialization, scalar updates and final copies, reserved with the existing row charge before optional identity/state allocation from the same 512/shared allowance. Earlier eight-unit draft was increased during review; no new allowance or refund.",
+    "No extra native target, cost, timing, predicate, expansion, RNG, sort/rank, wait or cleanup operation; existing unowned/native helper signatures remain null wrappers.",
+    "Generic target checks stay UNKNOWN; held work stays NOT_REACHED. Native opinion never becomes a legal-action verdict.",
+    "Candidate scope remains partial and native worker scalar reservation remains disabled. No current direct-counter bug remains unassigned."
+  ],
+  "remaining": [
+    "Concrete bounded worker scalar/drain reservation design before activation, then real detached assessment/check wiring and meaningful native worker/lifetime tests.",
+    "Exact per-helper null causality, then fresh actual paired ST6 gate/review and T5 final broader manifest."
+  ],
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/AiController.java": "894c70032eef9e7255597dee258380dba123eee78be13fc71ebd92ffe2244482",
+    "forge-ai/src/main/java/forge/ai/AiPriorityCandidates.java": "ee0254a5634a078387d00130c9eb9e92f96d67e9e7112759c4b0de6daf05d62c",
+    "forge-ai/src/main/java/forge/ai/AiPriorityObservation.java": "7a5fd9f4a61b5c20a91d4df52af6491242030f01244b773caf72dbc9734222d4",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPriorityHeuristicTest.java": "c9f25b43a054253330a163b576d8ad9798eee9060986d5517bf1094a30da1dac"
+  }
+}

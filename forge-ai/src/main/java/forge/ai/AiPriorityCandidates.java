@@ -12,8 +12,17 @@ final class AiPriorityCandidates {
     static final int MAX_ROWS = 64;
     // Identity getters, fixed scalars, own containers and row emission; charged before optional reads.
     private static final int ROW_WORK = 14;
+    // Check-state container, initialization, reached scalar updates and final scalar copies.
+    private static final int CHECK_WORK = 16;
     enum Point { PRE_FILTER, HEURISTIC, COUNTER_EXTRA, SEARCH_OFFERED, FINAL_RECHECK }
     enum Check { PASS, FAIL, NOT_REACHED, UNKNOWN }
+
+    /** Explicit native check facts only; safe to pass without a recorder, capture or native object. */
+    static final class Checks {
+        Check canPlay = Check.NOT_REACHED;
+        Check canTarget = Check.NOT_REACHED;
+        Check canPay = Check.NOT_REACHED;
+    }
 
     private final AiPriorityCapture capture;
     private final boolean completeScope;
@@ -57,14 +66,23 @@ final class AiPriorityCandidates {
         private final Long abilityId;
         private final Long sourceId;
         private final Point point;
+        private final Checks checks;
         private boolean claimed;
-        private Assessment(final Object scope, final Long abilityId, final Long sourceId, final Point point) {
+        private Assessment(final Object scope, final Long abilityId, final Long sourceId, final Point point, final boolean checkState) {
             this.scope = scope; this.abilityId = abilityId; this.sourceId = sourceId; this.point = point;
+            checks = checkState ? new Checks() : null;
         }
+        Checks checks() { return checks; }
     }
 
     Assessment beginAssessment(final SpellAbility ability, final Point point) {
-        if (point == null || !room() || !reserve(ROW_WORK + (rows == null ? 1 : 0))) { return null; }
+        return beginAssessment(ability, point, false);
+    }
+
+    Assessment beginHeuristic(final SpellAbility ability) { return beginAssessment(ability, Point.HEURISTIC, true); }
+
+    private Assessment beginAssessment(final SpellAbility ability, final Point point, final boolean checkState) {
+        if (point == null || !room() || !reserve(ROW_WORK + (checkState ? CHECK_WORK : 0) + (rows == null ? 1 : 0))) { return null; }
         reservedRows++; pendingRows++;
         try {
             Long abilityId = null, sourceId = null;
@@ -76,7 +94,7 @@ final class AiPriorityCandidates {
                     abilityId = id; sourceId = hostId;
                 }
             }
-            return active() ? new Assessment(scope, abilityId, sourceId, point) : null;
+            return active() ? new Assessment(scope, abilityId, sourceId, point, checkState) : null;
         } catch (RuntimeException failure) { failed(failure); return null; }
     }
 

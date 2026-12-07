@@ -908,6 +908,10 @@ public class AiController {
 
     // if return true, go to next phase
     private SpellAbility chooseCounterSpell(final List<SpellAbility> possibleCounters) {
+        return chooseCounterSpell(possibleCounters, null);
+    }
+
+    private SpellAbility chooseCounterSpell(final List<SpellAbility> possibleCounters, final AiPriorityObservation.Invocation source) {
         if (possibleCounters == null || possibleCounters.isEmpty()) {
             return null;
         }
@@ -915,13 +919,27 @@ public class AiController {
         int bestRestriction = Integer.MIN_VALUE;
 
         for (final SpellAbility sa : ComputerUtilAbility.getOriginalAndAltCostAbilities(possibleCounters, player)) {
-            sa.setActivatingPlayer(player);
-            if (StifleCombo.keepsForDreadnought(player, sa)) {
-                continue; // the Stifle is for the Dreadnought's own trigger, not for whatever the opponent does first
+            final var assessment = source == null ? null : source.beginHeuristic(sa);
+            AiPlayDecision opinion = null;
+            Throwable primary = null;
+            try {
+                sa.setActivatingPlayer(player);
+                if (StifleCombo.keepsForDreadnought(player, sa)) {
+                    continue; // the Stifle is for the Dreadnought's own trigger, not for whatever the opponent does first
+                }
+                // check everything necessary
+                opinion = canPlayAndPayFor(sa, assessment == null ? null : assessment.checks());
+            } catch (RuntimeException | Error failure) {
+                primary = failure; throw failure;
+            } finally {
+                if (source != null) {
+                    if (primary == null) { source.heuristicFinished(assessment, opinion); }
+                    else {
+                        try { source.heuristicFinished(assessment, opinion); }
+                        catch (RuntimeException | Error secondary) { if (secondary != primary) { primary.addSuppressed(secondary); } }
+                    }
+                }
             }
-            // check everything necessary
-
-            AiPlayDecision opinion = canPlayAndPayFor(sa);
             //PhaseHandler ph = game.getPhaseHandler();
             // System.out.printf("Ai thinks '%s' of %s @ %s %s >>> \n", opinion, sa, Lang.getPossesive(ph.getPlayerTurn().getName()), ph.getPhase());
             if (opinion == AiPlayDecision.WillPlay) {
@@ -1072,7 +1090,15 @@ public class AiController {
     }
 
     private AiPlayDecision canPlayAndPayFor(final SpellAbility sa) {
+        return canPlayAndPayFor(sa, null);
+    }
+
+    private AiPlayDecision canPlayAndPayFor(final SpellAbility sa, final AiPriorityCandidates.Checks checks) {
         AITimeoutTracker.check();
+        if (checks != null) {
+            checks.canPlay = AiPriorityCandidates.Check.UNKNOWN;
+            checks.canTarget = AiPriorityCandidates.Check.UNKNOWN;
+        }
         final Card host = sa.getHostCard();
 
         if (sa instanceof Spell sp) {
@@ -1086,12 +1112,14 @@ public class AiController {
                 sa.setHostCard(altHost);
             }
             altHost.setCastSA(sa);
-        } else if (!sa.canPlay()) {
-            return AiPlayDecision.CantPlaySa;
+        } else {
+            final boolean playable = sa.canPlay();
+            if (checks != null) { checks.canPlay = playable ? AiPriorityCandidates.Check.PASS : AiPriorityCandidates.Check.FAIL; }
+            if (!playable) { return AiPlayDecision.CantPlaySa; }
         }
 
         try {
-            return canPlayAndPayForFace(sa);
+            return canPlayAndPayForFace(sa, checks);
         } finally {
             // in addition to engine some AI api can also switch host
             if (sa.getHostCard() != host) {
@@ -1105,6 +1133,10 @@ public class AiController {
 
     // This is for playing spells regularly (no Cascade/Ripple etc.)
     private AiPlayDecision canPlayAndPayForFace(final SpellAbility sa) {
+        return canPlayAndPayForFace(sa, null);
+    }
+
+    private AiPlayDecision canPlayAndPayForFace(final SpellAbility sa, final AiPriorityCandidates.Checks checks) {
         final Card host = sa.getHostCard();
 
         if (sa.hasParam("AICheckSVar") && !aiShouldRun(sa, sa, host, null)) {
@@ -1118,7 +1150,10 @@ public class AiController {
             return canPlay;
         }
 
-        if (!ComputerUtilCost.canPayCost(sa, player, sa.isTrigger())) {
+        if (checks != null) { checks.canPay = AiPriorityCandidates.Check.UNKNOWN; }
+        final boolean payable = ComputerUtilCost.canPayCost(sa, player, sa.isTrigger());
+        if (checks != null) { checks.canPay = payable ? AiPriorityCandidates.Check.PASS : AiPriorityCandidates.Check.FAIL; }
+        if (!payable) {
             // for dependent costs with X, e.g. Repeal, which require a valid target to be specified before a decision can be made
             // on whether the cost can be paid, this can only be checked late after canPlaySa has been run (or the AI will misplay)
             decisionDetail(sa, "CANNOT_PAY_COST");
@@ -2268,7 +2303,7 @@ public class AiController {
         }
         SpellAbility heuristicCounter = null;
         if (!game.getStack().isEmpty()) {
-            SpellAbility counter = chooseCounterSpell(getPlayableCounters(cards));
+            SpellAbility counter = chooseCounterSpell(getPlayableCounters(cards), source);
             if (counter != null && reactiveMode == null) {
                 if (source != null) { source.branch(AiPriorityStages.Branch.COUNTER_RETURN); }
                 return counter;
