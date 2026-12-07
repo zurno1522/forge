@@ -418,6 +418,8 @@ public class MulliganContextIngressTest extends AITest {
         final var request = new MulliganDecisionRequest(null, null, procedure, unread, Integer.MAX_VALUE, unreadHand);
         Assert.assertSame(request.hand(), unreadHand);
         Assert.assertSame(request.procedure(), procedure);
+        Assert.assertNotSame(request.identity(), new MulliganDecisionRequest(null, null, procedure, unread, Integer.MAX_VALUE, unreadHand).identity());
+        Assert.assertEquals(request.identity().getClass().getDeclaredFields().length, 0);
         Assert.assertEquals(procedure.timesMulliganed(), Integer.MIN_VALUE);
         Mockito.verifyNoInteractions(unread, unreadHand, unreadRule);
         game.closeEventObservations();

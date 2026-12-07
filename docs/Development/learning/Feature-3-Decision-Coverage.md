@@ -6,7 +6,7 @@ Complete (scoped), including native evidence, paired consumers and final manifes
 F3-E4-T2 contextual mulligan ingress is Complete (scoped); paired mulligan
 consumer work T3-ST1 is Complete (scoped) without producer activation.
 The earlier combat authority-restoration defect is repaired; inactive mulligan
-source/frame work T3-ST2 is selected next.
+capture core is delivered, with remaining T3-ST2 recorder/frame work selected.
 
 ## Feature outcome
 
@@ -728,3 +728,19 @@ will implement actual original pre-play request/perspective gates, one shared
 admission and bounded 512-work/64-item diagnostic capture, with monotonic authority
 and separate callback/engine lifetimes. Recorder/pending-frame integration follows
 under the same task before paired activation ST3; T4/T5/F2/F4 remain separate.
+
+
+## F3-E4-T3-ST2 capture-core increment completion
+
+The [core review](Mulligan-Capture-Core-Review.md) records 579 Java cases, including
+40 new core cases. Gate/provenance, one shared ticket/work budget, bounded immutable
+entry/result diagnostics, exact received-instance binding, cutoff/thread/failure
+and callback-versus-engine identity are delivered without activation. Three
+precommit review gaps (same-ID alias, late entry, retained whole request) are fixed;
+root-free intrinsic identity and at most 64 callback-only bindings retain no
+native hand after callback close. No demonstrated current-core defect remains.
+
+ST2 remains In progress: recorder/pending-frame/native callback adapter is next,
+with source/publication/ledger/reentrancy/factory closure gates. ST3 paired
+activation, T4 native facts/paths and T5 actual manifest are still outstanding.
+No new model/policy/campaign authority, runtime capability or trace messages.

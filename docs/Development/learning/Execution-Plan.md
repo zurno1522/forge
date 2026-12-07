@@ -16,7 +16,8 @@ including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
 activation at that historical gate. Initial F3-E3 reactive diagnostics are now
 **Complete (scoped)** through T5-ST1/ST2's final manifest/epic review. Current
-selection is **F3-E4-T3-ST2**, inactive bounded mulligan source/frame. The
+selection is **F3-E4-T3-ST2**, remaining inactive recorder/pending-frame/native
+adapter after the completed capture-core increment. The
 prior-scope F3-E2-T3-ST2 combat authority-restoration follow-up is repaired. F3-E4-T3-ST1 strict consumer/procedure
 artifacts are Complete (scoped), without producer activation, as bounded below. F3-E4-T2 contextual engine ingress
 is Complete (scoped); T3 source/activation follow its concrete decomposition. Select each item before
@@ -2899,3 +2900,69 @@ No recorder/headers/collector/configuration path is activated by this core commi
 Review it before the remaining ST2 recorder/pending-frame/native callback adapter,
 then ST3 paired activation. Native policy stages/planning/continuation/facts remain
 T4; actual whole-game manifest T5 and learning/native policy audits F2/F4.
+
+ST2 source-core boundary detail before implementation: validate service-owned rule
+metadata through one final constant-time field-identity check on AbstractMulligan;
+never re-run canMulligan/tuck counts or scan Game.getCardState (that method traverses
+all zones). This rejects standalone/foreign/stale procedure snapshots before
+State admission. Request/view identity plus same-game/non-LKI received card refs
+are diagnostic binding, not a legality scan. Fixed original participant IDs are
+required transport; optional hand/result reads alone use the shared work permit.
+
+Capture-core review requires two same-item hardening checks before commit: a
+same-game/non-LKI object with a received card's ID must not borrow that original
+instance's membership, and result capture must not permit an unfrozen entry hand
+to be filled after native mutation. Reproduce both against the actual core, then
+bind at most 64 exact entry instances by already-read ID during the callback,
+without a whole-game scan or identity-hash guess. Clear these bounded live refs
+on callback close/retirement; result-first capture closes an unclaimed entry.
+Keep both fixes in the current ST2 core owner before proceeding to its recorder.
+
+One final same-core lifetime repair: retaining the request only for later matching
+also retains its entire native hand view after the callback. Replace that retained
+reference at callback close with an intrinsic root-free identity token on the
+final request carrier (same constructor/accessors; no public wire ID/key/version
+change). Each request owns its own non-reusable empty token; equal-valued distinct
+requests cannot match it. Keep native request fields only during callback capture,
+clear the bounded instance bindings and request at callback close, and clear the
+token at retirement. Contexts remain borrowed synchronous metadata; no new
+registry, hash-based identity guess, policy or permission mechanism is introduced.
+
+
+## F3-E4-T3-ST2 capture-core completion / remaining frame increment selection
+
+[Core review](Mulligan-Capture-Core-Review.md): 579 selected Java cases pass,
+including 40 actual core cases. Three precommit review gaps were repaired before
+activation: same-ID other instances cannot borrow received membership; result-first
+capture cannot fill a late entry; callback close releases the whole native request/
+hand and bounded instance bindings while retaining exact root-free question
+identity. All gates/budgets/authority/retirement/failure qualifications and actual
+versus unwitnessed boundaries are recorded. No demonstrated current-core defect
+remains. Runtime headers/controller/collector/ledger remain unchanged.
+
+Select the remaining **ST2 recorder/pending-frame/native adapter increment** now.
+Use one per-original-owner observation object and at most one active callback/
+pending frame. Reserve a root-free lease under its lifetime guard; create core/
+metadata outside locks; bind only the still-current open lease. Retirement must
+bypass paused getters/factories and reject late binding. Do not overwrite an active
+or reentrant question. A later actual independent callback may retire a finished
+pending frame without inventing the missing engine close.
+
+Wrap the actual native keep/bottom callback once outside its existing smart-policy
+catch. Preserve boolean/view/null/alias/mutation/original Throwable and existing
+RNG/check/getter order. Prepare immutable source-free STARTED and native terminal
+with UNKNOWN policyPath until actual T4 hooks exist; finish callback capture in
+finally and retain only bounded pending identity/permit. No new choice ID/association
+if STARTED publication failed or was retired. Distinguish source event return from
+collector write receipt and close without synthetic success. Use existing choice
+namespace and shared typed accounting with finite mulligan boundaries; no new
+registry/model/input/worker root. Source/metadata Runtime failures go to health,
+never native smart fallback or callback replay; original native failure dominates
+secondary observation errors. Use actual native methods and meaningful
+publication/factory/sink/retirement/reentrancy/unsupported tests, including the
+still-outstanding perspective/format matrix, before committing this increment.
+
+Keep production controller/configuration/header activation deferred to ST3; an
+explicit inactive adapter may be driven directly by module tests. Native policy
+path/planning/engine continuation/forced/final facts remain T4 and actual full-game
+manifest T5. ST2 itself is not complete until its recorder/frame acceptance passes.

@@ -1,0 +1,75 @@
+{
+  "task": "F3-E4-T3-ST2",
+  "increment": "inactive bounded capture core",
+  "baseRevision": "41150c97c49",
+  "incrementStatus": "Complete (scoped)",
+  "taskStatus": "In progress: recorder/pending-frame/native adapter remain",
+  "producerActivation": false,
+  "javaCases": 579,
+  "modules": {
+    "forge-game": {
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    "forge-gui-desktop": {
+      "total": 568,
+      "passed": 568,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "newCoreCases": 40,
+  "focusedPassed": 40,
+  "commands": [
+    "source /workspace/.forge-tools/env.sh; python3 /workspace/work/mulligan-capture-unit/run.py",
+    "source /workspace/.forge-tools/env.sh\nxvfb-run -a mvn -o -B -ntp -Duser.home=/workspace/.forge-home -gs /workspace/.forge-tools/maven-global-settings.xml -Dmaven.repo.local=/workspace/.forge-cache/m2 -pl forge-gui-desktop -am test '-Dtest=AiMulliganCaptureTest,AiCombat*Test,CombatContextIngressTest,MulliganContextIngressTest,EngineObservationContextTest,ObservationPermissionTest,ObservationPermissionIntegrationTest,AiPriority*Test,AiPlanningSuppressionTest,PriorityContextIngressTest,AiObservationAccountingTest' -Dsurefire.failIfNoSpecifiedTests=false > /workspace/work/mulligan-capture-regressions.log 2>&1"
+  ],
+  "logs": [
+    "/workspace/work/mulligan-capture-unit/final-green.log",
+    "/workspace/work/mulligan-capture-regressions.log"
+  ],
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/AiMulliganCapture.java": "7183e1cd6db34c163dc0a0d76de1d948cef5dfc663a836984335611e53746bc4",
+    "forge-game/src/main/java/forge/game/mulligan/AbstractMulligan.java": "861a2efff46f5fa5d9e96930bf90f29de64a43368f5bd45449a8284abf995db6",
+    "forge-game/src/main/java/forge/game/mulligan/MulliganDecisionRequest.java": "ba49cd2df4f5eb235dd994adb3bdb63a364999684e21c8712f7e99af454ab2a0",
+    "forge-gui-desktop/src/test/java/forge/ai/AiMulliganCaptureTest.java": "bd6ffebbdbccf69583acf2ff77f4e286b3c7c81739221956c3eecbd9f2594eda",
+    "forge-gui-desktop/src/test/java/forge/game/mulligan/MulliganContextIngressTest.java": "f0ab956f16bfb7cb56c5a3915d3c59f7879155e38a2b3428a3e7a269f480d769"
+  },
+  "precommitReviews": [
+    {
+      "scope": "same-ID alias and late entry",
+      "redTotal": 40,
+      "redPassed": 38,
+      "redFailed": 2,
+      "redLog": "/workspace/work/mulligan-capture-unit/red-review.log",
+      "beforeSha256": "2a13371464185cae37617f4e748c89fb6e9b5a2df6ac86dc8f06eb3353566d85",
+      "repairs": [
+        "Bound at most 64 exact received instances by already-read native ID; same-ID other objects cannot borrow received membership.",
+        "Result capture closes an unclaimed entry snapshot; no later native mutation can fill it."
+      ]
+    },
+    {
+      "scope": "callback/request lifetime",
+      "redTotal": 40,
+      "redPassed": 39,
+      "redFailed": 1,
+      "redLog": "/workspace/work/mulligan-capture-unit/red-request-release.log",
+      "beforeSha256": "c2da0d11e51060d44223c887f449b0301f3087587bf5e0d330a347486ed5477b",
+      "repairs": [
+        "Intrinsic root-free request Identity preserves exact-question association after releasing the whole request/hand at callback close.",
+        "Bounded native entry bindings clear on callback close; all engine refs/token clear at retirement."
+      ]
+    }
+  ],
+  "review": [
+    "Actual original Game/controller and service-initialized native rules, absent phase/turn clock, all four KEEP rules and London/Houston BOTTOM are exercised. Source/gate fields are diagnostic, not model inputs or legal-action masks.",
+    "Unsupported/off/copied/foreign/plain/custom/control/stale metadata consumes no State admission; final rule field-identity check performs no canMulligan/count/card query. No whole-game card resolution or identity-hash guess.",
+    "One original shared State admission/256000-player-share, 512 optional work, 64-item prefix and at most 64 native callback bindings; container/getter/iterator/reference/emission charged before work. Foreign-thread/wrong-family calls cannot consume claims or native data.",
+    "Pre-mutation frozen hand cannot rescan, actual null/empty/raw ordered duplicate/outside-hand/foreign/LKI/null-item result distinctions remain. Exact cap has no additional exhaustion probe; local/shared/sampled budget and signed count/counter transport are tested.",
+    "Monotonic permission tokens, observed stage/interruption latching, callback closure versus engine identity, noops, blocked returned/throwing getter retirement/restored authority and no late work/health pass. No getters under lifetime lock; no worker/ThreadLocal/provider/Throwable fields.",
+    "579 selected Java cases pass (11 game / 568 desktop), including 40 actual new core cases. Precommit review gaps are repaired before activation. Native full-game/source publication/ledger/frame/sink and complete perspective matrix remain subsequent gates; no new games, timing/strength/peak-memory claim.",
+    "Core is not wired into controller/trace configuration, headers, ledger or collector; no new messages/capabilities emitted. T3-ST2 recorder/pending-frame/native adapter is next, ST3 paired activation follows, T4 native policy/engine facts and T5 actual manifest remain separate. F2 learning/F4 policy/benchmark scopes unchanged."
+  ]
+}

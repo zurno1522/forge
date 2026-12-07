@@ -148,3 +148,17 @@ Source/current ownership, existing flags/collector cutoff, hashes, links/hierarc
 and whitespace checked; no runtime tests/games claimed. ST2 design is complete;
 ST3 must finish exact schemas, diagnostic hand capture/known-deck exclusions,
 result/movement missingness, source receipts and implementation acceptance.
+
+
+## ST2 capture-core implementation refinement
+
+The [inactive core review](Mulligan-Capture-Core-Review.md) implements this boundary
+without activating recording. Exact request identity is now represented by an
+intrinsic root-free token on the final request carrier, preserving its constructor
+and metadata accessors. Only that request owns that token; equal-valued distinct
+requests have distinct tokens. The observer retains the whole request only during
+the callback, then releases its native hand/rule/participant references while
+retaining the token for pending engine matching. No new public wire ID, key,
+registry or equality-based join is added. At most 64 native entry instance bindings
+exist during the callback and clear at callback close/retirement; remaining
+continuation work uses the same original permit, never another admission/share.

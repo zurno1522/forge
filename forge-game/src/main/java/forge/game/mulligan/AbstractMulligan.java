@@ -29,6 +29,14 @@ public abstract class AbstractMulligan {
                 observationFirstPlayer, firstMulliganFree, timesMulliganed);
     }
 
+    /** Fixed field identity only: no virtual rule/count/card query or inferred startup provenance. */
+    public final boolean matchesObservationProcedure(final MulliganProcedure procedure) {
+        return procedure != null && procedure.ruleInstance() == this && observationRule != null
+                && procedure.rule() == observationRule && procedure.subject() == player
+                && procedure.firstPlayer() == observationFirstPlayer
+                && procedure.firstMulliganFree() == firstMulliganFree && procedure.timesMulliganed() == timesMulliganed;
+    }
+
     final MulliganDecisionRequest observationRequest(MulliganDecisionRequest.Kind kind,
             MulliganDecisionRequest.Origin origin, int cardsToReturn,
             forge.game.card.CardCollectionView hand) {
