@@ -61,3 +61,24 @@ or budget is needed. Remaining native policy stages/engine close/move/forced/fin
 facts remain T4. ST3 owns paired activation, retirement and real writer/export
 validation; T5 owns the final all-rule/rare-path manifest. Broader lineage and
 learning/benchmark authority retain their existing owners.
+
+## Planning prerequisite follow-up
+
+**F3-E4-T4-ST1 is Complete (scoped), inactive** after its
+[receipt](../assessments/F3-E4-T4/planning-suppression-validation.json).
+Eleven of 58 focused cases first failed against the preceding adapter; all 58
+now pass. The broader gate passes 679 Java cases, including existing native
+worker marker and legacy numeric/choice regressions. Twelve new cases exercise
+real nested selector callbacks rather than only reading a marker flag.
+
+Supported prepared keep/bottom callbacks use the existing primitive suppression
+inside the native timing boundary setup, restoring in finally before terminal
+projection. Missing STARTED and retirement during scoring cannot lift the local
+restriction. Native callbacks and escaping objects remain exact; subsequent
+ordinary choices record normally. Preexisting planning cannot create a fresh
+mulligan State/question. Existing suppression accounts refused children as
+UNCLASSIFIED/omittedUnsupported before examining their ability/boundary; it does
+not invent child lineage or a family denominator. Plain unsupported calls remain
+unmarked. No new ThreadLocal/native root, worker, profile, budget or policy is
+introduced. No demonstrated current-scope defect remains. Paired ST3 activation
+is the next selected item; all other T4/T5/T6 work retains its prior ownership.

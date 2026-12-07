@@ -1,0 +1,51 @@
+{
+  "task": "F3-E4-T4-ST1",
+  "scope": "primitive mulligan planning suppression prerequisite before paired activation",
+  "baseRevision": "2ec61d57f65",
+  "status": "Complete (scoped)",
+  "producerActivation": false,
+  "focused": {
+    "total": 58,
+    "passed": 58,
+    "failed": 0,
+    "newCases": 12,
+    "redTotal": 58,
+    "redPassed": 47,
+    "redFailed": 11,
+    "redLog": "/workspace/work/mulligan-observation-unit/planning-red.log",
+    "beforeSourceSha256": "8c7c1525800bb0840fe0756a220ee9489d3e17942e2bc22750c0e818f3d7fcc4",
+    "greenLog": "/workspace/work/mulligan-observation-unit/planning-green.log"
+  },
+  "javaCases": 679,
+  "modules": {
+    "forge-game": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    "forge-gui-desktop": {
+      "passed": 668,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "regressionLog": "/workspace/work/mulligan-planning-regressions.log",
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/AiMulliganObservation.java": "caef20f7447b979991c20930db1fbba9780c90402cf2932ebcda12eb851e2452",
+    "forge-gui-desktop/src/test/java/forge/ai/AiMulliganObservationTest.java": "59abaea035f11f657f0c49451a87a7f2e6905a6d0614b961e10d1e449e8b3912"
+  },
+  "acceptance": [
+    "Keep and bottom actual nested selector callbacks run once; optional ability/options/result getters and additional State work are suppressed",
+    "Original native Runtime/Error and return preserved; ordinary recording resumes after callback cleanup",
+    "Missing STARTED or retirement during native scoring cannot lift the local planning restriction",
+    "Preexisting planning cannot create a fresh mulligan question or State; outer marker remains active",
+    "Plain unsupported callbacks remain unmarked; no Game/request/owner/root is added to ThreadLocal",
+    "Existing native worker primitive propagation and legacy numeric/choice regressions pass"
+  ],
+  "review": {
+    "demonstratedCurrentDefects": [],
+    "qualification": "Existing primitive suppression classifies children as UNCLASSIFIED/omittedUnsupported before child boundary/ability inspection; no family-wide denominator or child lineage claimed",
+    "next": "F3-E4-T3-ST3 paired controller/header/collector/retirement/receipt activation and actual full/filtered/old-reader gate",
+    "remaining": "Other T4 native policy stages and engine/procedure evidence; T5 final manifest; T6 broader lineage"
+  }
+}

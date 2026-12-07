@@ -768,3 +768,13 @@ or pseudo-choices. No Game/request/owner is added to a ThreadLocal. Validate rea
 nested selectors, original return/throw, failed start/retirement and cleanup;
 preserve unmarked legacy capture and existing worker marker propagation. This is
 the bounded T4 prerequisite; remaining native stages/procedure facts follow ST3.
+
+F3-E4-T4-ST1 is now **Complete (scoped), inactive**:
+[planning receipt](../assessments/F3-E4-T4/planning-suppression-validation.json),
+58 focused cases (11 red before repair) and 679 Java regressions pass. Real
+hypothetical selectors run once without metadata/State/pseudo-choice capture,
+including missing start, native failure and retirement; cleanup restores ordinary
+recording. Nested children retain the existing UNCLASSIFIED/unsupported accounting.
+No current demonstrated defect remains. **F3-E4-T3-ST3 is selected next**, paired
+activation and its actual writer/export/order/compatibility acceptance; remaining
+T4 policy/procedure evidence is not closed by this prerequisite.

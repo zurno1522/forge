@@ -3030,3 +3030,37 @@ native return/Runtime/Error/fallback, missing-start and cutoff paths, then ordin
 capture after cleanup. Keep this prerequisite in its own reviewed commit. It
 does not add native policy stages, worker lineage or engine facts; those remain
 T4 after paired ST3 activation. ST3 remains next after this acceptance gate.
+
+## Planning prerequisite completion / ST3 paired activation selected
+
+F3-E4-T4-ST1 is **Complete (scoped), inactive**:
+[receipt](../assessments/F3-E4-T4/planning-suppression-validation.json), 58 focused
+cases (11 red before the change) and 679 selected Java cases pass. Existing
+primitive suppression covers keep/bottom nested selectors, original native
+return/failure, missing start/retirement, outer-marker refusal and cleanup into
+ordinary capture. It retains existing UNCLASSIFIED/omittedUnsupported child
+accounting, no inferred child denominator or lineage. No demonstrated current
+defect remains. The source remains inactive; no production capability is claimed.
+
+Select **F3-E4-T3-ST3 paired activation**, now. Configure the inactive observer
+explicitly for original participant controllers before recording, sharing the
+already selected source-free V2 ledger. Contextual keep/bottom entry delegates
+the existing virtual native method exactly once; plain/base/custom dispatch
+retains its behavior and unsupported capture gates. Add both mulligan family
+header versions together with their supported choice/accounting container, on
+full and filtered streams. Keep current clocks/ordering; no native engine fact
+or policy stage is fabricated. Callback terminals remain diagnostic/censored
+without the later T4 actual engine close. No new input profile/model authority.
+
+Collector direct close, execution cutoff, control replacement and failed writes
+must retire the mulligan preparation/frame outside getter/factory work; actual
+successful writes alone create receipts. Verify actual source -> collector ->
+writer -> reader/export, full/filtered equality and decisions-only operation,
+native null/alias/failure identity, missing-start/control/paused cutoff, receipt
+balances and healthy/failed run status. Run clean-source seeded heuristic games
+and focused native ingress fixtures, compare original engine event sequence
+against the pre-activation source (including shuffles before GAME_STARTED), and
+check old-reader header refusal before artifacts plus historical compatibility.
+Record source/artifact hashes and actual/unwitnessed limits; review/repair before
+closing this increment. T4 owns native stage/continuation/forced/final facts and
+T5 the final all-rule/rare-path manifest; do not conflate this gate with either.

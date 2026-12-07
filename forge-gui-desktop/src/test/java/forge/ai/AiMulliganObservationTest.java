@@ -406,4 +406,60 @@ public class AiMulliganObservationTest extends AITest {
         Assert.assertSame(f.owner.inputContextState(), state); Assert.assertTrue(state.remainingWork() < remaining);
         Assert.assertEquals(((Map<?, ?>) f.events.get(1).get("admission")).get("ordinal"), 2L); Assert.assertNull(f.game.getEventObservationFailure()); close(f);
     }
+
+    @DataProvider public Object[][] planningOutcomes() {
+        return new Object[][] {{false, "RETURN"}, {false, "RUNTIME"}, {false, "ERROR"}, {false, "MISSING_START"}, {false, "RETIRED"},
+                {true, "RETURN"}, {true, "RUNTIME"}, {true, "ERROR"}, {true, "MISSING_START"}, {true, "RETIRED"}};
+    }
+    @Test(dataProvider = "planningOutcomes", groups = {"UnitTest", "fast"})
+    public void nativePlanningChildrenRunOnceWithoutMetadataStateOrPseudoChoicesAndCleanupRestoresOrdinaryRecording(boolean batch, String outcome) throws Exception {
+        final var f = fixture(); final var accounting = PlayerControllerAi.class.getDeclaredField("observationAccounting"); accounting.setAccessible(true); accounting.set(f.owner, f.ledger);
+        final var ability = addCardToZone("Lightning Bolt", f.player, ZoneType.Hand).getFirstSpellAbility(); ability.setActivatingPlayer(f.player);
+        final var borrowed = Mockito.spy(ability); final var childCalls = new AtomicInteger(); final var parentCalls = new AtomicInteger();
+        final var hand = new CardCollection(f.player.getCardsIn(ZoneType.Hand)); final var failure = new IllegalStateException("native planning failure"); final var error = new AssertionError("native planning error");
+        if (outcome.equals("MISSING_START")) { f.game.failStatus = "STARTED"; f.game.failure = new IllegalStateException("start publisher"); }
+        final Runnable nativeBody = () -> {
+            parentCalls.incrementAndGet(); if (outcome.equals("RETIRED")) { f.source.retire(); }
+            final long remaining = f.owner.inputContextState().remainingWork();
+            Assert.assertEquals(AiChoiceRecorder.observeInput(f.player, borrowed, "NUMBER_SELECTION", null, "CONTROLLER_NUMBER_RANGE", "BEFORE_SELECTOR",
+                    () -> { throw new AssertionError("Hypothetical options traversed"); }, () -> { childCalls.incrementAndGet(); return 3; },
+                    value -> { throw new AssertionError("Hypothetical result projected"); }), Integer.valueOf(3));
+            Mockito.verifyNoInteractions(borrowed); Assert.assertEquals(f.owner.inputContextState().remainingWork(), remaining);
+            if (outcome.equals("RUNTIME")) { throw failure; } if (outcome.equals("ERROR")) { throw error; }
+        };
+        final Runnable operation = () -> {
+            if (batch) { Assert.assertSame(f.source.bottom(hand, 0, bottom(f, hand, 0), () -> { nativeBody.run(); return hand; }), hand); }
+            else { Assert.assertTrue(f.source.keep(f.first, 0, keep(f), () -> { nativeBody.run(); return true; })); }
+        };
+        try {
+            if (outcome.equals("RUNTIME")) { Assert.assertSame(Assert.expectThrows(IllegalStateException.class, operation::run), failure); }
+            else if (outcome.equals("ERROR")) { Assert.assertSame(Assert.expectThrows(AssertionError.class, operation::run), error); }
+            else { operation.run(); }
+            Assert.assertEquals(parentCalls.get(), 1); Assert.assertEquals(childCalls.get(), 1); Assert.assertFalse(AiPlanningSuppression.active());
+            // Existing primitive suppression refuses before child boundary/ability classification.
+            final var childCell = (Map<?, ?>) ((Map<?, ?>) f.ledger.snapshot().get("boundaries")).get("UNCLASSIFIED");
+            Assert.assertEquals(childCell.get("entered"), 1L); Assert.assertEquals(childCell.get("omittedUnsupported"), 1L); Assert.assertEquals(childCell.get("prepared"), 0L);
+            Assert.assertEquals(f.events.size(), outcome.equals("MISSING_START") ? 0 : outcome.equals("RETIRED") ? 1 : 2);
+            f.game.failStatus = null; final var ordinary = new ArrayList<AiChoiceEvent>();
+            f.game.observeEventEmission(event -> { if (event instanceof AiChoiceEvent choice) { ordinary.add(choice); } });
+            Assert.assertEquals(AiNumberChoiceRecorder.range(f.player, ability, "CONTROLLER_NUMBER_RANGE", 0, 9, () -> 3), Integer.valueOf(3));
+            Assert.assertEquals(ordinary.size(), 2, "Native marker leaked into the next actual choice");
+        } finally { AiPlanningSuppression.restore(false); close(f); }
+    }
+
+    @Test(groups = {"UnitTest", "fast"})
+    public void preexistingPlanningRestrictionCannotCreateAFreshMulliganQuestionOrLoseItsOuterMarker() throws Exception {
+        final var f = fixture(); final boolean previous = AiPlanningSuppression.enter(true); final var calls = new AtomicInteger();
+        try {
+            Assert.assertTrue(f.source.keep(f.first, 0, keep(f), () -> { calls.incrementAndGet(); return true; }));
+            Assert.assertEquals(calls.get(), 1); Assert.assertTrue(f.events.isEmpty()); Assert.assertNull(field(f.owner, "inputContextState")); Assert.assertTrue(AiPlanningSuppression.active());
+        } finally { AiPlanningSuppression.restore(previous); close(f); }
+    }
+
+    @Test(groups = {"UnitTest", "fast"})
+    public void plainUnsupportedCallbackPreservesUnmarkedNativeScope() throws Exception {
+        final var f = fixture(); Assert.assertFalse(AiPlanningSuppression.active());
+        Assert.assertTrue(f.source.keep(f.first, 0, null, () -> { Assert.assertFalse(AiPlanningSuppression.active()); return true; }));
+        Assert.assertFalse(AiPlanningSuppression.active()); Assert.assertNull(field(f.owner, "inputContextState")); close(f);
+    }
 }

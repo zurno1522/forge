@@ -120,17 +120,17 @@ final class AiMulliganObservation {
         if (retired || original == null || originalOwner == null || !original.isRecordingAiDecisions()) { return nativeCall.get(); }
         final var scope = ledger.enter();
         if (scope == null) { return nativeCall.get(); }
-        Frame frame = null; Lease lease = null; boolean nativeStarted = false;
+        Frame frame = null; Lease lease = null; boolean nativeStarted = false; boolean planning = false;
         try {
             scope.classify(bottom ? "MULLIGAN_BOTTOM_BATCH" : "MULLIGAN_KEEP_HAND");
             try {
                 lease = new Lease(original.getObservationPermission(), originalOwner.getPlayer().getObservationControlPermission());
                 if (!alive(lease)) { scope.admissionClosed(); }
-                else if (!supports.getAsBoolean()) { scope.unsupported(); }
+                else if (AiPlanningSuppression.active() || !supports.getAsBoolean()) { scope.unsupported(); }
                 else {
                     frame = prepare(bottom, request, lease, factory);
                     if (frame == null) { if (!alive(lease)) { scope.admissionClosed(); } else { scope.unsupported(); } }
-                    else { scope.prepared(); frame.start(original, scope); }
+                    else { planning = true; scope.prepared(); frame.start(original, scope); }
                 }
             } catch (RuntimeException failure) {
                 failed(original, lease, scope, failure);
@@ -139,18 +139,27 @@ final class AiMulliganObservation {
                 scope.failure(); throw failure;
             }
             scope.callbackStarted(); nativeStarted = true;
+            // Native scoring remains one question even if publication fails or retirement occurs.
+            final boolean previousPlanning = planning && AiPlanningSuppression.enter(true);
             final long started = System.nanoTime();
+            long elapsed = 0L;
             final T result;
-            try { result = nativeCall.get(); }
+            try {
+                try { result = nativeCall.get(); }
+                finally {
+                    elapsed = Math.max(0L, System.nanoTime() - started);
+                    if (planning) { AiPlanningSuppression.restore(previousPlanning); }
+                }
+            }
             catch (RuntimeException | Error nativeFailure) {
-                final long elapsed = Math.max(0L, System.nanoTime() - started); scope.callbackThrew();
+                scope.callbackThrew();
                 if (frame != null) {
                     try { frame.finish(original, "ERROR", null, elapsed, scope); }
                     catch (RuntimeException | Error secondary) { if (secondary != nativeFailure) { nativeFailure.addSuppressed(secondary); } }
                 }
                 throw nativeFailure;
             }
-            final long elapsed = Math.max(0L, System.nanoTime() - started); scope.callbackReturned();
+            scope.callbackReturned();
             if (frame != null) { frame.finish(original, "COMPLETED", result, elapsed, scope); }
             return result;
         } finally {
