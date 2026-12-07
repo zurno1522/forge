@@ -136,6 +136,13 @@ final class AiPriorityObservation {
             }
         }
 
+        AiPriorityEvaluation beginEvaluation(final AiPriorityEvaluation.Role role) {
+            final var current = nativeOwner();
+            if (current == null) { return null; }
+            try { return current.beginEvaluation(role); }
+            catch (RuntimeException failure) { current.evaluationFailed(failure); return null; }
+        }
+
         AiPriorityWorkers.Bank beginWorker() {
             final var current = nativeOwner();
             if (current == null) { return null; }

@@ -37,6 +37,11 @@ final class AiPriorityDecisionRecorder {
     private String workerUnavailable = "UNSUPPORTED";
     private boolean workerFailure;
     private AiPriorityStages.Cause finalCause = AiPriorityStages.Cause.UNKNOWN;
+    private final AiPriorityEvaluation.Scope evaluationScope = new AiPriorityEvaluation.Scope();
+    private final AiPriorityEvaluation[] evaluations = new AiPriorityEvaluation[5];
+    private int evaluationRequests;
+    private boolean evaluationFailure;
+    private boolean preliminaryComplete = true;
 
     AiPriorityDecisionRecorder(final Game game, final long playerId, final long sequence,
             final AiPriorityCapture capture, final AiActionTracker tracker,
@@ -49,7 +54,10 @@ final class AiPriorityDecisionRecorder {
 
     void retire() {
         final AiPriorityWorkers current;
-        synchronized (this) { retired = true; stages = null; candidates = null; current = workers; workers = null; }
+        synchronized (this) {
+            retired = true; stages = null; candidates = null; current = workers; workers = null;
+            java.util.Arrays.fill(evaluations, null);
+        }
         if (current != null) { current.close(); }
         capture.retire(); game = null; tracker = null;
     }
@@ -125,6 +133,88 @@ final class AiPriorityDecisionRecorder {
         }
         if (current != null) { current.failed(failure); }
         else if (capture.selectionOpen()) { capture.observationFailure(failure); }
+    }
+
+    /** Inactive caller API: one paid attempt per role, outside the lifetime lock. */
+    AiPriorityEvaluation beginEvaluation(final AiPriorityEvaluation.Role role) {
+        if (role == null || !capture.coordinatorThread() || !capture.selectionOpen()) { return null; }
+        final int index = role.ordinal(), bit = 1 << index;
+        synchronized (this) {
+            if (retired || preparing || claimed || evaluationFailure || (evaluationRequests & bit) != 0) { return null; }
+            evaluationRequests |= bit;
+        }
+        final var created = AiPriorityEvaluation.begin(capture, evaluationScope, role);
+        synchronized (this) {
+            if (retired || preparing || claimed || evaluationFailure) { return null; }
+            evaluations[index] = created; return created;
+        }
+    }
+
+    void evaluationFailed(final RuntimeException failure) {
+        synchronized (this) {
+            if (retired || preparing || claimed || evaluationFailure) { return; }
+            evaluationFailure = true;
+        }
+        if (capture.selectionOpen()) { capture.observationFailure(failure); }
+    }
+
+    private boolean evaluationLive() { return capture.coordinatorThread() && capture.selectionOpen(); }
+    private boolean ownsEvaluation(final AiPriorityEvaluation value) {
+        return value != null && !retired && !preparing && !claimed && !evaluationFailure
+                && value.ownedBy(evaluationScope) && evaluations[value.role().ordinal()] == value;
+    }
+
+    boolean bindEvaluation(final AiPriorityEvaluation value, final AiPriorityWorkers.Bank bank) {
+        if (!evaluationLive()) { return false; }
+        synchronized (this) {
+            if (!ownsEvaluation(value) || workers == null || !workers.owns(bank) || bank.finished() || bank.evaluation != null || !value.bindable()) { return false; }
+            if (!value.bind(bank.procedureScope(), bank.ordinal())) { return false; }
+            bank.evaluation = value; return true;
+        }
+    }
+
+    boolean observeEvaluation(final AiPriorityEvaluation value, final AiPriorityWorkers.Bank bank, final Boolean extraOffered) {
+        if (!evaluationLive()) { return false; }
+        synchronized (this) {
+            return ownsEvaluation(value) && workers != null && workers.owns(bank) && bank.evaluation == value && bank.drained() != null
+                    && value.observe(bank.procedureScope(), bank.ordinal(), bank.getOutcome(), bank.drained().workerOutcome(), extraOffered);
+        }
+    }
+
+    boolean evaluationInputEmpty(final AiPriorityEvaluation value, final boolean nonnull) {
+        if (!evaluationLive()) { return false; }
+        synchronized (this) { return ownsEvaluation(value) && value.inputEmpty(nonnull); }
+    }
+
+    boolean evaluationResultEmpty(final AiPriorityEvaluation value, final boolean empty) {
+        if (!evaluationLive()) { return false; }
+        synchronized (this) { return ownsEvaluation(value) && value.resultEmpty(empty); }
+    }
+
+    void preliminaryPass(final AiPriorityEvaluation.Role role, final AiPriorityEvaluation value) {
+        if (!evaluationLive() || role != AiPriorityEvaluation.Role.BEFORE_LAND && role != AiPriorityEvaluation.Role.ETB) { return; }
+        synchronized (this) {
+            if (retired || preparing || claimed || evaluationFailure) { return; }
+            preliminaryComplete &= ownsEvaluation(value) && value.role() == role && value.preliminaryNormal();
+        }
+    }
+
+    void singleEvaluationPass(final AiPriorityEvaluation value) {
+        if (!evaluationLive()) { return; }
+        synchronized (this) {
+            if (!ownsEvaluation(value)) { return; }
+            final var cause = value.singleCause(preliminaryComplete);
+            if (cause != null) { finalCause = cause; }
+        }
+    }
+
+    void emptyPoolPass(final AiPriorityEvaluation value, final boolean counter, final boolean extra, final boolean laterError, final boolean discovery) {
+        if (!evaluationLive()) { return; }
+        synchronized (this) {
+            if (!ownsEvaluation(value)) { return; }
+            final var cause = value.poolCause(preliminaryComplete, counter, extra, laterError, discovery);
+            if (cause != null) { finalCause = cause; }
+        }
     }
 
     /** Known final native scalar only, including sampled questions; never an inferred pool/legality result. */

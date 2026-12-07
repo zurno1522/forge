@@ -1,0 +1,35 @@
+{
+  "task": "F3-E3-T4-ST6",
+  "increment": "Inactive causal token, recorder authority and bounded factory",
+  "baseRevision": "b5ef24c7b48",
+  "javaCases": 379,
+  "newModuleCases": 24,
+  "javaLog": "/workspace/work/priority-evaluation-reviewed-tests.log",
+  "scope": "Causal native caller integration is not activated; existing production pass causes remain unchanged.",
+  "evidence": [
+    "Actual recorder/pool/sink/token module copies controlled primitive get/terminal facts and distinguishes current empty single, normal versus partial expiry/get failure, nonempty partial approval, null versus nonnull empty input and reactive fallback.",
+    "Actual per-role/root/bank identity refuses foreign scope, rebinding, wrong-role disposition, duplicate end/result and retroactive end filling after result witness. Actual token retained graph has only fixed scalars/enums/empty tags, no native/recorder/capture/State/Bank/Sink/provider/Throwable.",
+    "Negative preliminary normality guard refuses a later normal-exhaustion claim without borrowing an earlier failure; reactive pool requires known negative discovery and no competing counter/extra/error.",
+    "Factory reserves exactly three existing units per one-shot role; failed atomic reservation consumes nothing, cannot retry after later budget availability and creates no additional admission ticket.",
+    "Actual recording epoch revoke/restore refuses late result/ownership/publication. Real game close returns while a coordinator factory is paused, late binding/publication refuses and the factory does not retry.",
+    "Actual Invocation catches optional factory Expired as original observation health; its raw parent remains COMPLETED/UNKNOWN, never native AI_TIMEOUT."
+  ],
+  "review": [
+    "Fixed five role slots/request bits and empty lifetime tag add no numeric ID, new quota or wire/model authority. Reserve/create happens outside lifetime lock; inside are only bounded pure metadata operations.",
+    "Bank claims one detached evaluation token and exposes already observed typed get facts; Sink and compiled native task gain no new root/token field.",
+    "Result evidence seals out retroactive end filling; a missing end cannot later become an invented exhausted result.",
+    "Native source paths still do not invoke the new causal APIs. Fixed extra-offered metadata and caller-role booleans remain next separate activation.",
+    "No current inactive causal foundation defect remains unassigned."
+  ],
+  "remaining": [
+    "Native caller/fixed discovery-fact integration and meaningful actual helper/FutureTask/precedence tests.",
+    "Final actual ST6 paired gate and scoped T4 review, then T5 manifest."
+  ],
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/AiPriorityEvaluation.java": "d9c1f4f8e7d2584cfb9677edd8be5fe130983af4c763a3b4989be7ae81738926",
+    "forge-ai/src/main/java/forge/ai/AiPriorityDecisionRecorder.java": "39bbc006552b056b67b8fcf1d94028f1c7ba8e2b7e7febcddea416ab602e8511",
+    "forge-ai/src/main/java/forge/ai/AiPriorityObservation.java": "50efa72de0b9fee523a0b05be8df74911bd573898142822f8bff3cab5112cb8f",
+    "forge-ai/src/main/java/forge/ai/AiPriorityWorkers.java": "232fe59dd78f167874279ab69395d8d046a8ff30b6761c2e2033b874bec7efae",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPriorityEvaluationTest.java": "3db8dc28e9a1779d042bb50b4955b5c3eddede5a5d2eed7753a7d5cf62d83e55"
+  }
+}

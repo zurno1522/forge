@@ -14,7 +14,7 @@ current/prior-scope defects before progressing, and new gaps owned/reprioritized
 **F3-E2-T2–T6** and the initial combat diagnostic epic are Complete (scoped),
 including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
-activation. Current selection is **F3-E3-T4-ST6**, inactive causal token/factory implementation after completed exact causal design and intermediate actual scalar source gate, native activation, inactive bridge and direct coordinator
+activation. Current selection is **F3-E3-T4-ST6**, native caller/fixed discovery-fact causal integration after completed inactive causal foundation and exact causal design and intermediate actual scalar source gate, native activation, inactive bridge and direct coordinator
 HEURISTIC integration and primitive permission prerequisite, before scalar worker probes, after
 completed ST5 procedure-only evidence, ST3 design repair and ST4 actual gate,
 coordinator stage/pass-cause evidence and paired reactive recording/reader/action/collector actual validation,
@@ -2602,3 +2602,26 @@ Actual module/ownership/normal-versus-partial/discovery/unknown/cutoff tests and
 existing regressions precede its separate commit. Native caller/discovery-fact
 activation and final actual ST6 gate remain subsequent increments; T5/T6/F2/F4
 owners remain unchanged.
+
+
+## F3-E3-T4-ST6 inactive causal foundation completion / native integration selection
+
+The [foundation receipt](../assessments/F3-E3-T4/evaluation-foundation-validation.json)
+records **379 passing Java cases**, including 24 causal module/lifetime cases.
+Actual recorder/pool/token ownership and controlled primitive facts distinguish
+current normal/partial/failed/unknown results, preliminary incompleteness,
+discovery/competing sources, role/root/bank identity, duplicate/retroactive fills
+and immutable publication. Three-unit one-shot factory bounds use the original
+State/ticket. Actual game close bypasses a paused factory, rejects late binding/
+retry and epoch restoration cannot reopen authority. Original Invocation optional
+expiry is health while its parent stays COMPLETED/UNKNOWN. Token graph contains
+no native/root/Bank/Sink/provider/Throwable. No current foundation bug is unassigned.
+
+Production causal callers remain inactive. Select their separate integration next
+under the [causal plan](Reactive-Evaluation-Causality-Plan.md): explicit roles and
+bank/end/result witnesses, existing single isEmpty/addAll booleans, fixed private
+discovery fact at original extra-add branches, negative preliminary guard and
+actual later-filter/error/hold/fallback/veto precedence. Preserve native operations,
+results/errors, interruption and old wrappers; meaningful actual native/FutureTask
+and refusal/legacy tests plus gap review precede the next commit. Final strict
+ST6 artifacts/T4 exit and T5 manifest remain later; broader owners are unchanged.

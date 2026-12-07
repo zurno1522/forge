@@ -161,11 +161,17 @@ final class AiPriorityWorkers {
         AiPriorityCandidates.WorkerReservation reservation;
         private boolean finished;
         private Drain drained;
+        AiPriorityEvaluation evaluation;
+        private GetOutcome get;
         private Map<String, Object> receipt;
         private Bank(final Object scope, final int ordinal, final Sink sink, final Object candidateScope) { this.scope = scope; this.ordinal = ordinal; this.sink = sink; this.candidateScope = candidateScope; }
         Object candidateScope() { return candidateScope; }
         int capacity() { return sink.capacity; }
         Drain drained() { return drained; }
+        Object procedureScope() { return scope; }
+        int ordinal() { return ordinal; }
+        boolean finished() { return finished; }
+        GetOutcome getOutcome() { return get; }
     }
 
     private final AiPriorityCapture capture;
@@ -182,6 +188,7 @@ final class AiPriorityWorkers {
         return capture.coordinatorThread() && capture.reserveWork(3) ? new AiPriorityWorkers(capture, completeScope) : null;
     }
     int reservedScalars() { return reservedScalars; }
+    boolean owns(final Bank bank) { return bank != null && bank.scope == scope; }
 
     Bank bank(final boolean scalarScope) {
         return bank(scalarScope, MAX_SCALARS, null);
@@ -234,7 +241,7 @@ final class AiPriorityWorkers {
         value.put("cancelRequested", cancelRequested); value.put("joinInterrupted", joinInterrupted); value.put("aliveAtCheck", aliveAtCheck);
         value.put("stopAttempted", stopAttempted); value.put("stopUnsupported", stopUnsupported);
         final var receipt = AiDecisionEvent.freezeMap(value);
-        synchronized (this) { if (!closed && frozen == null) { bank.receipt = receipt; } }
+        synchronized (this) { if (!closed && frozen == null) { bank.receipt = receipt; bank.get = get; } }
         return drained;
     }
 

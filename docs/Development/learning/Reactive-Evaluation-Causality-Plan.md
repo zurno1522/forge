@@ -1,6 +1,6 @@
 # F3-E3-T4-ST6: exact helper-to-final-null causality
 
-**Complete (scoped), design only; causal foundation selected next.** Baseline
+**Design and inactive causal foundation Complete (scoped); native integration selected next.** Baseline
 `b7943fc87f9` includes the [completed intermediate scalar gate](Reactive-Worker-Scalar-Artifact-Review.md).
 Source activation is delivered; final-null worker relationships still stay UNKNOWN.
 This design populates existing passCause values, without another wire field,
@@ -152,3 +152,22 @@ absent per-row helper ordinal stays inventoried under T5; a future required mode
 join is F2-E3 design. Internal causal tokens neither add that field nor grant
 training readiness. T6 lineage and F4 unsafe continued worker mutation retain
 separate owners. No objective, learner or campaign is selected.
+
+
+## Inactive foundation completion/review
+
+The [foundation receipt](../assessments/F3-E3-T4/evaluation-foundation-validation.json)
+records 379 passing Java cases, including 24 meaningful causal module/lifetime
+cases. Actual recorders/pools/tokens with controlled primitive end facts exercise
+current result ownership, unknown/partial/discovery/preliminary guards and
+immutable publication; these are module proofs, not invented native whole-game
+failure occurrences. A real game-close/paused-factory case proves nonblocking
+cutoff and no late binding/retry. Original Invocation optional expiry is health,
+not native timeout. The actual retained token graph is root/provider/Throwable-
+free and a result cannot acquire retroactive end evidence. No current foundation
+defect remains unassigned.
+
+Production native callers still do not use these APIs. Select the separate
+native caller/fixed discovery-fact integration next, with actual FutureTask/
+helper/precedence/interruption/missingness and legacy tests from the plan above.
+The final strict actual ST6 gate remains required before scoped T4 completion.
