@@ -1,6 +1,7 @@
 package forge.ai;
 
 import forge.game.spellability.SpellAbility;
+import forge.game.ObservationPermission;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -24,29 +25,40 @@ final class AiPriorityWorkers {
         private final int capacity;
         private final boolean scalarScope;
         private final String limitReason;
+        private final ObservationPermission recordingPermission, controlPermission;
         private final long[] abilities, sources;
         private final int[] facts;
         private final AtomicInteger state = new AtomicInteger(); // open, closing, immutable cutoff
         private final AtomicLong workerThread = new AtomicLong();
         private volatile int next, committed, outcome;
-        private volatile boolean failed, truncated, unbound;
+        private volatile boolean failed, truncated, unbound, scalarClosed, interrupted;
         private int frozenCount, frozenNext, frozenOutcome;
-        private boolean frozenFailed, frozenTruncated, frozenUnbound;
+        private boolean frozenFailed, frozenTruncated, frozenUnbound, frozenRevoked, frozenScalarClosed, frozenInterrupted;
         private Drain drained;
 
-        private Sink(final int capacity, final boolean scalarScope, final String limitReason) {
+        private Sink(final int capacity, final boolean scalarScope, final String limitReason,
+                final ObservationPermission recordingPermission, final ObservationPermission controlPermission) {
             this.capacity = capacity; this.scalarScope = scalarScope; this.limitReason = limitReason;
+            this.recordingPermission = recordingPermission; this.controlPermission = controlPermission;
             abilities = new long[capacity]; sources = new long[capacity]; facts = new int[capacity];
         }
 
         boolean enterWorker() {
-            if (state.get() != 0) { return false; }
+            if (state.get() != 0 || !permitted()) { return false; }
             final long thread = Thread.currentThread().getId();
             return workerThread.compareAndSet(0, thread) || workerThread.get() == thread;
         }
 
-        private boolean workerOpen() { return state.get() == 0 && workerThread.get() == Thread.currentThread().getId(); }
-        private boolean readable() { return workerOpen() && !failed && !unbound; }
+        private boolean permitted() { return recordingPermission.isOpen() && controlPermission.isOpen(); }
+        private boolean workerOpen() { return state.get() == 0 && permitted() && workerThread.get() == Thread.currentThread().getId(); }
+        private boolean readable() {
+            if (!workerOpen() || failed || unbound || scalarClosed || interrupted) { return false; }
+            if (Thread.currentThread().isInterrupted()) { interrupted = true; return false; }
+            return true;
+        }
+
+        /** Failed-get observation cutoff only; native computation/terminal flags keep their original lifecycle. */
+        void stopScalarReads() { scalarClosed = true; }
 
         Assessment beginAssessment(final SpellAbility ability) {
             if (!scalarScope || !readable()) { return null; }
@@ -62,7 +74,7 @@ final class AiPriorityWorkers {
                 return readable() ? new Assessment(this, index, abilityId, sourceId, bound) : null;
             } catch (RuntimeException failure) {
                 // Failure is a fixed flag: retaining the Throwable could retain an arbitrary engine graph.
-                if (workerOpen()) { failed = true; }
+                if (readable()) { failed = true; }
                 return null;
             }
         }
@@ -77,6 +89,7 @@ final class AiPriorityWorkers {
             if (!state.compareAndSet(0, 1)) { return; }
             frozenCount = committed; frozenNext = next; frozenOutcome = outcome;
             frozenFailed = failed; frozenTruncated = truncated; frozenUnbound = unbound;
+            frozenRevoked = !permitted(); frozenScalarClosed = scalarClosed; frozenInterrupted = interrupted;
             state.set(2);
         }
 
@@ -106,8 +119,8 @@ final class AiPriorityWorkers {
                         opinion == 0 ? null : opinions[opinion - 1], checks[(bits >>> 1) & 3],
                         checks[(bits >>> 3) & 3], checks[(bits >>> 5) & 3]));
             }
-            final String reason = !scalarScope ? "UNSUPPORTED" : frozenFailed ? "CAPTURE_FAILED"
-                    : frozenTruncated ? limitReason : frozenUnbound || frozenNext != frozenCount || frozenOutcome == 0 ? "UNBOUND_REFERENCE" : null;
+            final String reason = !scalarScope ? "UNSUPPORTED" : frozenRevoked ? "CLOSED" : frozenFailed ? "CAPTURE_FAILED"
+                    : frozenInterrupted ? "INTERRUPTED" : frozenScalarClosed ? "CLOSED" : frozenTruncated ? limitReason : frozenUnbound || frozenNext != frozenCount || frozenOutcome == 0 ? "UNBOUND_REFERENCE" : null;
             drained = new Drain(List.copyOf(rows), reason == null, reason, WorkerOutcome.values()[frozenOutcome], frozenFailed);
             return drained;
         }
@@ -164,7 +177,7 @@ final class AiPriorityWorkers {
         String refusal = "PREFIX_LIMIT";
         for (int slots = desired; slots >= 0; slots--) {
             if (!capture.reserveWork(CONTROL_WORK + slots * SLOT_WORK)) { refusal = capture.unavailableReason(); continue; }
-            final var sink = new Sink(slots, scalarScope, refusal);
+            final var sink = new Sink(slots, scalarScope, refusal, capture.recordingPermission(), capture.controlPermission());
             final var bank = new Bank(scope, count + 1, sink);
             synchronized (this) {
                 if (closed || frozen != null) { sink.close(); return null; }

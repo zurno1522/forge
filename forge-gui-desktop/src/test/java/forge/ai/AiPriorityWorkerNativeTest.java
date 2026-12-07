@@ -71,6 +71,8 @@ public class AiPriorityWorkerNativeTest extends AITest {
             if (!kind.equals("RETURN")) { throw failure; } return false; }).when(f.ability).canPlay();
         Assert.assertNull(single(f, source)); Assert.assertEquals(calls.get(), 1); Assert.assertNotSame(worker.get(), Thread.currentThread());
         Assert.assertEquals(worker.get().getName(), "Game AI Eval"); Assert.assertEquals(pool(source).reservedScalars(), 0);
+        final var banks = (AiPriorityWorkers.Bank[]) get(pool(source), "banks");
+        Assert.assertEquals(get(banks[0].sink, "scalarClosed"), kind.equals("RUNTIME") || kind.equals("ERROR"));
         publish(f, source); final var row = receipt(f);
         Assert.assertEquals(row.get("getOutcome"), kind.equals("RUNTIME") || kind.equals("ERROR") ? "ERROR" : "RETURNED");
         Assert.assertEquals(row.get("workerOutcome"), switch (kind) { case "EXPIRED" -> "EXPIRED"; case "RETURN" -> "RETURNED"; default -> "THREW"; });

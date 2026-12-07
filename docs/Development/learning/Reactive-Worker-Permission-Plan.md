@@ -1,6 +1,6 @@
 # F3-E3-T4-ST6: primitive permission cutoff prerequisite
 
-**Selected / In progress, design complete (scoped); runtime is not delivered.**
+**Selected / In progress; engine and capture/sink increments delivered.**
 This is ST6's first increment under the
 [candidate/worker plan](Reactive-Candidate-Worker-Implementation-Plan.md), after
 [completed procedure-only ST5](Reactive-Worker-Artifact-Review.md). Do not enable
@@ -123,5 +123,16 @@ The first engine-token increment is delivered with
 including eight actual lifecycle cases. Lazy recording/control owners issue
 read-only primitive tokens; real transitions revoke before mutation, noops keep
 the token, copies remain independent and close callbacks stay outside the lock.
-Capture/sink integration is still absent; the prerequisite remains In progress
-and real worker scalar source activation remains disabled.
+The [capture/sink increment](../assessments/F3-E3-T4/worker-permission-integration-validation.json)
+adds fixed original tokens to captures and detached sinks, monotonic scalar
+interruption, failed-get scalar cutoff and late-failure refusal. Its 314 Java
+cases include twelve actual lifecycle/integration cases; 530 Python cases pass.
+Review found and repaired a late optional failure after scalar cutoff: the new
+case fails on the prior catch and passes when failure admission checks scalar
+readability. Old epochs cannot publish after restoration, fresh questions retain
+the next original admission ordinal, and native callback/results/terminal facts
+remain unchanged. Production still reserves zero scalar slots.
+
+Select the clean-source actual artifact/order/compatibility gate next. The
+prerequisite remains In progress until that review; worker scalar source
+activation stays disabled and remains a later separate increment.

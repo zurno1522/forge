@@ -195,6 +195,10 @@ public class AiPriorityWorkersTest extends AITest {
     private void assertDetached(Object value, Set<Object> seen) throws Exception {
         if (value == null || !seen.add(value) || value instanceof Number || value instanceof String || value instanceof Boolean
                 || value instanceof Enum<?> || value instanceof AtomicInteger || value instanceof AtomicLong) { return; }
+        if (value instanceof forge.game.ObservationPermission) {
+            for (var field : value.getClass().getDeclaredFields()) { if (!Modifier.isStatic(field.getModifiers())) { Assert.assertTrue(field.getType().isPrimitive()); } }
+            return;
+        }
         if (value.getClass().isArray()) { Assert.assertTrue(value.getClass().componentType().isPrimitive()); return; }
         if (value instanceof Iterable<?> values) { for (Object item : values) { assertDetached(item, seen); } return; }
         Assert.assertTrue(value.getClass().getName().startsWith("forge.ai.AiPriorityWorkers$"), "Forbidden worker retention: " + value.getClass().getName());

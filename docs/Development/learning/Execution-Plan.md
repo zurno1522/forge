@@ -2414,3 +2414,28 @@ next, with blocked getter, disable/re-enable, copy/control/close, stale publicat
 monotonic interruption and failed-get scalar cutoff tests. Keep the same
 State/ticket/budgets and root-free sink graph; scalar source activation remains
 a later separate increment after this prerequisite's own review.
+
+
+## F3-E3-T4-ST6 capture/sink permission increment completion/review
+
+The [integration receipt](../assessments/F3-E3-T4/worker-permission-integration-validation.json)
+records **314 passing Java cases**, including twelve actual integration cases,
+and **530 passing Python cases**. Original capture epochs and detached sinks now
+check read-only recording/control tokens without retaining new engine roots.
+Blocked getters cannot proceed/commit/report late health across actual recording,
+copy, control or observation-close transitions. Old epochs stay closed across
+restoration; actual fresh chooser questions keep the next admission ordinal and
+run each native callback once. Scalar interruption is monotonic and failed get
+closes optional reads before the unchanged native cancellation/join/stop; native
+terminal facts remain independent of scalar cutoff.
+
+Review found and repaired a late optional RuntimeException after scalar cutoff:
+the regression fails on the previous catch (eleven pass/one fail), then passes
+when failure admission checks scalar readability. No current integration defect
+remains unassigned. No new work allowance, ticket, ID, schema or model authority;
+production worker scalar source probes remain disabled.
+
+Select the prerequisite's clean-source actual paired game/fixture/export/ordering
+review next before closing it and enabling ST6's separately reviewed direct
+counter/worker assessments/checks/causal integration. T5/T6/F2/F4 owners remain
+unchanged.

@@ -3359,6 +3359,7 @@ public class AiController {
             } catch (InterruptedException | ExecutionException | TimeoutException e) {
                 getOutcome = e instanceof InterruptedException ? AiPriorityWorkers.GetOutcome.INTERRUPTED
                         : e instanceof ExecutionException ? AiPriorityWorkers.GetOutcome.ERROR : AiPriorityWorkers.GetOutcome.TIMED_OUT;
+                if (sink != null) { sink.stopScalarReads(); }
                 if (decision != null) {
                     decision.interrupted(e instanceof ExecutionException ? "EVALUATION_ERROR" : "EVALUATION_TIMEOUT");
                 }

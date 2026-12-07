@@ -3,6 +3,7 @@ package forge.ai;
 import forge.game.Game;
 import forge.game.GameStage;
 import forge.game.GameType;
+import forge.game.ObservationPermission;
 import forge.game.card.Card;
 import forge.game.phase.PhaseType;
 import forge.game.phase.PriorityDecisionRequest;
@@ -23,6 +24,8 @@ final class AiPriorityCapture {
     private volatile Game game;
     private volatile PriorityDecisionRequest request;
     private volatile AiInputContext.State state;
+    private final ObservationPermission recordingPermission;
+    private final ObservationPermission controlPermission;
     private final AiPriorityObservationAccounting.Scope accounting;
     private final long nativeThread = Thread.currentThread().getId();
     private final Map<String, Object> admission;
@@ -35,6 +38,8 @@ final class AiPriorityCapture {
     private AiPriorityCapture(final PlayerControllerAi owner, final PriorityDecisionRequest request,
             final AiPriorityObservationAccounting.Scope accounting) {
         this.owner = owner; this.brain = owner.getAi(); this.game = request.game(); this.request = request; this.accounting = accounting;
+        recordingPermission = game.getObservationPermission();
+        controlPermission = request.chooser().getObservationControlPermission();
         state = owner.inputContextState();
         admission = state.nextAdmission();
         stopReason = switch ((String) admission.get("status")) {
@@ -74,6 +79,9 @@ final class AiPriorityCapture {
         return new AiPriorityCapture(owner, request, accounting);
     }
 
+    ObservationPermission recordingPermission() { return recordingPermission; }
+    ObservationPermission controlPermission() { return controlPermission; }
+
     Map<String, Object> admission() { return admission; }
     int remainingWork() { return remaining; }
     boolean coordinatorThread() { return Thread.currentThread().getId() == nativeThread; }
@@ -91,7 +99,8 @@ final class AiPriorityCapture {
     /** Publication may remain open after optional selection capture is closed. */
     boolean open() {
         final PlayerControllerAi currentOwner = owner; final Game currentGame = game;
-        return !retired && currentOwner != null && currentGame != null && currentGame.isRecordingAiDecisions()
+        return !retired && currentOwner != null && currentGame != null && recordingPermission.isOpen()
+                && controlPermission.isOpen() && currentGame.isRecordingAiDecisions()
                 && !currentGame.isSimulationCopy() && currentOwner.ownsInputContext() && currentOwner.getAi() == brain;
     }
 

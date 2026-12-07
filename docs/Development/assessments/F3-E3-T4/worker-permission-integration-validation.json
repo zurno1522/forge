@@ -1,0 +1,45 @@
+{
+  "task": "F3-E3-T4-ST6",
+  "increment": "Captured authority tokens and monotonic detached scalar cutoff",
+  "baseRevision": "10c505dec8c",
+  "javaCases": 314,
+  "newIntegrationCases": 12,
+  "javaLog": "/workspace/work/priority-permission-integration-reviewed-tests.log",
+  "pythonCases": 530,
+  "pythonLog": "/workspace/work/priority-permission-python-tests.log",
+  "negativeProof": {
+    "log": "/workspace/work/priority-permission-cutoff-unit/red.log",
+    "compiledSource": "313-case integration build before catch repair",
+    "tests": 12,
+    "passed": 11,
+    "failed": 1,
+    "failingCase": "lateOptionalFailureAfterPermissionOrScalarCutoffIsDiscardedInsteadOfReported[SCALAR_CUTOFF]",
+    "failure": "Late optional RuntimeException set observationFailed after scalar reads had closed."
+  },
+  "evidence": [
+    "Actual recording-off, disable/re-enable, copy, event=false control change/restore, base replacement/restore and observation close during blocked ID getter refuse host getter/commit/late health; native controlled result identity is unchanged.",
+    "Actual public chooser runs its native callback exactly once per question, refuses publication for an old restored epoch and publishes a fresh question with the next admission ordinal rather than resetting the same State/ticket sequence.",
+    "An observed worker scalar interruption stays closed after native code clears its flag; native terminal RETURNED still records independently.",
+    "Failed native get closes scalar reads before unchanged cancellation/join/stop. Actual native get matrix checks the flag; existing timeout/interrupt/native cleanup tests retain original operations/errors.",
+    "Scalar cutoff preserves immutable earlier rows and native terminal facts while refusing another getter. Late optional failure after either token or scalar cutoff is discarded; red check proves the scalar case failed before the catch repair.",
+    "Actual retained detached Sink graph includes only read-only primitive permission tokens, fixed storage/scalars and no Game/Player/capture/root/State/provider/Throwable."
+  ],
+  "review": [
+    "Tokens are acquired once per original capture; open checks old tokens and never reacquires authority. Frame retirement does not close shared engine tokens.",
+    "No second admission, work allowance, ticket/ID reset or new wire field. Existing 512/shared bounds and worker scalar reservations remain unchanged.",
+    "Native procedure activation still uses bank(false): no real worker identity/check probes have been enabled.",
+    "No new native check/RNG/wait/interrupt/cancel/stop/deadline or callback replay. The optional catch uses scalar readability so a racing closed/interrupted getter cannot create late health."
+  ],
+  "remaining": [
+    "Clean-source actual paired Constructed/Commander/MC artifact gate, strict refusal/alias/event-order comparison and prerequisite scoped exit review.",
+    "Only then separate direct-counter/worker HEURISTIC assessments/checks and explicit helper-to-final-null attribution; T5 final manifest remains separate."
+  ],
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/AiPriorityCapture.java": "095f2323d34dfef6651688391c00e89391119814a00dbb82c74b814e9bf0e667",
+    "forge-ai/src/main/java/forge/ai/AiPriorityWorkers.java": "2ffdf76428a7b57d352f5d41646ac4ab469bf6423d793096e3eef67dca261fcc",
+    "forge-ai/src/main/java/forge/ai/AiController.java": "829c5c746662c4f27aa6b142cd49ceac7c4976231da13b8a99aac748a84c0e95",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPriorityPermissionIntegrationTest.java": "1b6c75ae10c0af3911c38ee19bf8c2dbc00ffd0071a83cf916c3b3211b0f392e",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPriorityWorkerNativeTest.java": "5c550784be82068d830e982a7eca16dbb4e78afeba0f71eaba42d5fe0c4615a0",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPriorityWorkersTest.java": "10c47b93afcc2b72a0fe77ec11e102ac8682221a2206002d0870c0cab40e261a"
+  }
+}
