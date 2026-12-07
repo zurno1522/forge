@@ -1,6 +1,6 @@
 # F3-E3-T5-ST1: initial reactive diagnostic manifest
 
-**ST1 Complete (scoped); final family exit is ST2.** This is the final evidence
+**T5-ST1/ST2 and initial F3-E3 Complete (scoped).** This is the final evidence
 index for initial REACTIVE_PRIORITY_DIAGNOSTICS_V1, owned by F3-E3. It contributes
 source/branch/witness, transport, work/retirement and honest limitation review;
 it does not activate another policy, training contract, benchmark or lineage.
@@ -178,7 +178,17 @@ continuing. No current initial-scope defect remains unassigned.
 | CPU/JIT/peak/concurrency optimization — F2-E6 | Deferred under existing measured resume conditions; work/graph bounds do not certify a new performance envelope. |
 | Learning benchmark/campaign — F4 | Planned named charter/corpus/seat/status/budget/uncertainty decisions before claims or a campaign. F5 objective/learner remains last and unselected. |
 
-Select T5-ST2 final scoped initial-family/hierarchy/gap disposition next. It must
-keep those limits and owners, update the feature registry and choose the next
-concrete mulligan item in the documented dependency order. Closing this manifest
-alone does not complete F3, F4/F5, all native reactive behavior or planning lineage.
+T5-ST2 rechecked the initial epic acceptance against the source/witness matrix:
+actual supported response/pass windows and unsupported branches are declared;
+outer native status, inner evaluation/capture failure and null causes remain
+separate; observed heuristic alternatives never claim legality; supported action
+aliases retain real ownership while planning children remain explicitly omitted;
+actual repeated windows, cancellation/control/lifetime and native event ordering
+have the declared module/paired evidence. No additional current-scope defect was
+found. The initial diagnostic epic is Complete (scoped), with the remaining owners
+and resume conditions above. T6 is later scope and does not reopen this delivery.
+
+Next selected work is F3-E4-T2 contextual built-in mulligan ingress, specified in
+the [execution plan](Execution-Plan.md). F3 remains In progress until its mulligan
+runtime acceptance is met. Neither this exit nor that engine seam completes F4/F5,
+all native reactive behavior, planning lineage or model-facing permissions.

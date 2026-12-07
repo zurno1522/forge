@@ -1,8 +1,9 @@
 # F3 — Expand decision coverage
 
 Status: **In progress**. The source-pinned inventory and three family diagnostic
-contracts are complete (scoped). Combat native declarations and the paired V2
-consumer are implemented; native stages/workers and order/damage remain next.
+contracts are complete (scoped). Initial combat and reactive diagnostic epics are
+Complete (scoped), including native evidence, paired consumers and final manifests.
+F3-E4-T2 contextual mulligan ingress is selected; mulligan recording remains Planned.
 
 ## Feature outcome
 
@@ -222,10 +223,11 @@ and committed independently; no new producer is shipped to the old reader.
 
 ## F3-E3 — Reactive-priority decisions and deliberate passes
 
-Status: **In progress**. Contextual ingress and paired reactive V2 recording/
-consumption and actual coordinator/candidate/worker/causal evidence are Complete
-(scoped), including strict actual artifacts and primitive planning suppression.
-The final initial-family branch/resource/retirement manifest is selected next.
+Status: **Complete (scoped), initial REACTIVE_PRIORITY_DIAGNOSTICS_V1**.
+Contextual ingress, paired V2 recording/consumption, native source/worker/cause
+evidence and final acceptance pass the scoped exit. The [delivery manifest](Reactive-Diagnostic-Completion-Manifest.md)
+records natural versus controlled evidence, bounds, omissions and remaining owners.
+T6 broader planning lineage remains later scope.
 
 **Contribution:** expose what the AI decided when given priority outside the
 existing empty-stack main-phase parent scope, including a deliberate pass.
@@ -282,24 +284,27 @@ Concrete F3-E3-T1 design gaps from the ST2 inventory; all are design-only prereq
 The first proposed delivery is REACTIVE_PRIORITY_DIAGNOSTICS_V1: no combat/draw
 input profile borrowing, no reactive training projection, and no planning-child
 lineage claim. F2-E1-T5 owns future safe learning inputs/actions/eligibility.
-Current runtime tasks: **T2–T4 are Complete (scoped)**; T5 final manifest is
-selected/In progress. T6 broader planning lineage is a separate later design:
+Current runtime tasks: **T2–T5 are Complete (scoped)**, including final manifest
+and initial-family acceptance review. T6 broader planning lineage is a separate later design:
 
 | Task | Contribution / dependency | Acceptance / evidence |
 | --- | --- | --- |
 | **F3-E3-T2 — Add contextual priority ingress without activation** (Complete, scoped) | Pure engine-owned request and additive virtual dispatch. | Actual PhaseHandler/base/custom/native dispatch once, return/exception identity and original event/stash/copy/control behavior. |
 | **F3-E3-T3 — Implement paired reactive V2 parent and consumption** (Complete, scoped) | Bounded recorder, strict reader/collector/root ledger/export, narrow existing action-tracker prepared input; depends T2. | Native null/empty/list/prefix, early/armed timeout/error, all-or-none complete aliases, unknown target origins, source/sink failure and generation/claim/rollback/retirement; old bytes, old-reader refusal, mixed sources and transactions. |
 | **F3-E3-T4 — Record actual reactive source/worker evidence** (Complete, scoped) | Candidate/check/stage/worker probes and scoped primitive planning-child suppression; depends T3. | Real shortcut/alternate-cost/target/recheck/veto paths, inner versus outer failure, bounded detached worker/late close, finally marker cleanup and unchanged native/legacy behavior. |
-| **F3-E3-T5 — Validate the initial reactive manifest and review gaps** | Actual full/filtered examples, branch/source ledger/compatibility/resource/retirement evidence; depends T4. | Clean-source games plus rare native fixtures, honest unsupported children/unknowns, timeout handling and original engine order including pre-start shuffles. |
+| **F3-E3-T5 — Validate the initial reactive manifest and review gaps** (Complete, scoped) | Actual full/filtered examples, branch/source ledger/compatibility/resource/retirement evidence; depends T4. | Clean-source games plus rare native fixtures, honest unsupported children/unknowns, timeout handling and original engine order including pre-start shuffles. |
 | **F3-E3-T6 — Design broader reactive planning-child lineage** | Later scope after T5; actual parent/assessment/worker authority and safe inputs. | Separate concrete design before lifting suppression; no borrowed root or widened legacy ThreadLocal. |
 
 The [lifecycle contract](Reactive-Lifecycle-Wire-Contract.md#implementation-items-and-exit-review)
 specifies exact delivery limits and module acceptance. Design completion does not
-activate these runtime tasks or close F3-E3's implementation acceptance.
+by itself close implementation acceptance; the final manifest above records the
+subsequent initial-scope runtime delivery.
 
 ## F3-E4 — Pregame keep/mulligan and bottoming choices
 
-Status: **Planned**.
+Status: **In progress**. Design T1 is Complete (scoped); contextual engine
+ingress T2 is selected. Paired recording/consumption T3 and later runtime tasks
+remain Planned until their concrete dependency selections.
 
 **Contribution:** record the AI's opening-hand decisions and actual bottoming
 procedure without leaking library knowledge or reconstructing choices from a
@@ -354,11 +359,12 @@ Concrete F3-E4-T1 design gaps from ST3, all **Planned** before instrumentation:
   strict V2/shared receipts, transactional procedure artifacts and F2-E1-T6
   future learning permission; no fake spell/card or borrowed later view.
 
-Concrete runtime work from ST3, all **Planned, not selected**:
+Concrete runtime work from ST3: **T2 selected/In progress**; T3–T6 remain Planned.
+T2's bounded scope and acceptance are in the [execution plan](Execution-Plan.md#f3-e3-t5-st2-completion--f3-e4-t2-selection).
 
 | Task | Contribution / dependencies | Acceptance / evidence |
 | --- | --- | --- |
-| **F3-E4-T2 — Add contextual built-in mulligan ingress** | Native rule/request metadata, additive controller entries/shared context variants; depends F1-E4-T5 seam. | Real all-rule/default/custom dispatch once, short-circuit/no extra getters, London/Houston roles/counts and native view/exception/order. |
+| **F3-E4-T2 — Add contextual built-in mulligan ingress** (In progress) | Native rule/request metadata, additive controller entries/shared context variants; depends F1-E4-T5 seam. | Real all-rule/default/custom dispatch once, short-circuit/no extra getters, London/Houston roles/counts and native view/exception/order. |
 | **F3-E4-T3 — Implement paired source-free mulligan recording/consumption** | Bounded recorder/frame, strict V2 collector/reader/shared receipt/artifact migration; depends T2. | Pre-mutation hand, real keep/null/empty/prefix/batch, no forced parent, exact identity/retirement, source/sink failure, legacy bytes, old-reader refusal and all-file rollback. |
 | **F3-E4-T4 — Record actual native paths and procedure evidence** | Smart/fallback/planning marker, actual engine close/move routine and scalar forced/final facts; depends T3 and reusable F3-E3-T4 marker. | Actual native fallback isolated from observer error, no planning pseudo-choices or rechecks, post-outcome/cutoff and final fact without live hand traversal. |
 | **F3-E4-T5 — Validate initial mulligan manifest and epic gaps** | Real source-pinned examples plus all-rule/rare lifecycle fixtures; depends T4. | Full/filtered/legacy and source counts/unknowns, bounds/retirement, no-start/cancelled setup and preserved pre-start shuffle order. |
@@ -382,8 +388,9 @@ assigns runtime T2–T6 as Planned and safe combat learning inputs to F2-E1-T4.
 F3-E3-T1-ST1–ST3 reactive and F3-E4-T1-ST1–ST3 mulligan designs are also
 Complete (scoped). Shared seam F1-E4-T5 is Complete (scoped), with 128 selected Java cases
 passing; combat T2 engine ingress is complete (155 cases); remaining family runtime
-work follows the execution plan. No F3 runtime instrumentation is active; next concrete work
-selection belongs in the execution plan, not inferred from design completion.
+work follows the execution plan. Initial combat/reactive instrumentation and
+scoped acceptance are now complete; mulligan ingress is selected separately.
+New runtime work is selected in the execution plan, not inferred from design completion.
 F2's initial draw-family contract remains Complete (scoped). F4 baseline/charter
 work retains its own owners; F5 and benchmark campaigns are not activated here.
 

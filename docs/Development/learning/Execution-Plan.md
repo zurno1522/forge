@@ -14,11 +14,12 @@ current/prior-scope defects before progressing, and new gaps owned/reprioritized
 **F3-E2-T2–T6** and the initial combat diagnostic epic are Complete (scoped),
 including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
-activation. Current selection is **F3-E3-T5-ST2**, final scoped initial reactive family/
-hierarchy/gap disposition after the completed ST1 source/witness/compatibility/
-resource/retirement manifest and T4/ST6 gates. Then T5-ST2 final scoped family/hierarchy review
-and the concrete mulligan tasks follow in dependency order. Select/decompose each
-before editing; routine review does not require pausing for approval.
+activation at that historical gate. Initial F3-E3 reactive diagnostics are now
+**Complete (scoped)** through T5-ST1/ST2's final manifest/epic review. Current
+selection is **F3-E4-T2**, contextual built-in mulligan ingress without recording
+activation, as bounded below. T3 paired source-free recording/consumption follows
+in dependency order after its own concrete decomposition. Select each item before
+editing; routine review does not require pausing for approval.
 Model authority, training objective and benchmark campaigns still require their
 named prerequisite designs; no unsupported domain/permission is inferred.
 
@@ -2749,3 +2750,46 @@ feature/roadmap/task status to scoped initial delivery and select/decompose the
 next concrete F3-E4 mulligan runtime item from its completed contracts. Preserve
 T6 planning lineage and F2/F4/F5 authorities. This is final review/design selection;
 no new runtime/learner/campaign is selected until the next owned item is concrete.
+
+
+## F3-E3-T5-ST2 completion / F3-E4-T2 selection
+
+The [final reactive manifest](Reactive-Diagnostic-Completion-Manifest.md) supports
+initial F3-E3 Complete (scoped): actual supported window/return/status/cause,
+observed-versus-legal alternatives, real action ownership, explicit omitted
+planning children, repeated/cancel/control/lifetime/order and version/resource
+acceptance have declared evidence and limitations. ST2 found no additional
+current-scope defect. F3 remains In progress. T6/F2/F4/F5 retain the manifest's
+separate owners and conditions; there is no new model/campaign authority.
+
+Select **F3-E4-T2** under Feature 3 / Epic 4. Its contribution is trustworthy
+engine provenance for later source-free keep/bottom recording. Dependencies are
+the completed shared engine seam and three completed mulligan design contracts.
+
+Included: a pure final request/immutable procedure snapshot containing the actual
+built-in rule instance, subject/chooser, first-player role, free flag, native
+counter, origin and unmodified received count/view; additive base/controller
+entries delegating to the existing virtual native callback once; service KEEP
+and London/Houston BOTTOM construction at the original callback points; typed
+borrowed context variants for the later engine-evidence adapter. Initialization
+binds the effective instantiated rule, including the existing default. Standalone
+or custom rules without service provenance remain unsupported/null-context.
+Metadata construction must not query rule/card/hand/score/phase or global state.
+
+Excluded: recorder/collector/reader activation, capability headers or new trace
+messages, engine continuation/fact emission (T4), policy/count corrections, hand
+snapshots, planning children, learning inputs and outcomes. Native exception,
+return/view aliases, mutation, short-circuit/getter/RNG/callback and engine event
+ordering remain exact. Context carriers are synchronous borrowed metadata, never
+EventBus events or a retained registry. Existing plain virtual calls remain plain.
+
+Acceptance/validation: actual service and all five built-in rules; starting-player
+rotation/free/counter snapshots; London repeated paid redraw/raw keep count and
+free zero bottom; Houston no keep question plus actual three-card bottom; native
+canMulligan short circuit and skipped count getter; base/custom/AI dispatch once,
+null/empty/mutating views and RuntimeException/Error identity; cancellation after
+keep result and unchanged finalization/event order. Carrier purity and absence of
+new records/capabilities are checked. Use meaningful actual-module Java tests and
+existing shared/reactive/combat regressions; preserve source/commands/results in
+a receipt. Review T2 before selecting/decomposing T3; any earlier-scope defect is
+fixed first, broader omissions retain the already named tasks.
