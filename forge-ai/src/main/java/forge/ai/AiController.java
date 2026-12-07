@@ -1093,11 +1093,11 @@ public class AiController {
         return canPlayAndPayFor(sa, null);
     }
 
-    private AiPlayDecision canPlayAndPayFor(final SpellAbility sa, final AiPriorityCandidates.Checks checks) {
+    private AiPlayDecision canPlayAndPayFor(final SpellAbility sa, final AiPriorityCheckState checks) {
         AITimeoutTracker.check();
         if (checks != null) {
-            checks.canPlay = AiPriorityCandidates.Check.UNKNOWN;
-            checks.canTarget = AiPriorityCandidates.Check.UNKNOWN;
+            checks.canPlay(AiPriorityCandidates.Check.UNKNOWN);
+            checks.canTarget(AiPriorityCandidates.Check.UNKNOWN);
         }
         final Card host = sa.getHostCard();
 
@@ -1114,7 +1114,7 @@ public class AiController {
             altHost.setCastSA(sa);
         } else {
             final boolean playable = sa.canPlay();
-            if (checks != null) { checks.canPlay = playable ? AiPriorityCandidates.Check.PASS : AiPriorityCandidates.Check.FAIL; }
+            if (checks != null) { checks.canPlay(playable ? AiPriorityCandidates.Check.PASS : AiPriorityCandidates.Check.FAIL); }
             if (!playable) { return AiPlayDecision.CantPlaySa; }
         }
 
@@ -1136,7 +1136,7 @@ public class AiController {
         return canPlayAndPayForFace(sa, null);
     }
 
-    private AiPlayDecision canPlayAndPayForFace(final SpellAbility sa, final AiPriorityCandidates.Checks checks) {
+    private AiPlayDecision canPlayAndPayForFace(final SpellAbility sa, final AiPriorityCheckState checks) {
         final Card host = sa.getHostCard();
 
         if (sa.hasParam("AICheckSVar") && !aiShouldRun(sa, sa, host, null)) {
@@ -1150,9 +1150,9 @@ public class AiController {
             return canPlay;
         }
 
-        if (checks != null) { checks.canPay = AiPriorityCandidates.Check.UNKNOWN; }
+        if (checks != null) { checks.canPay(AiPriorityCandidates.Check.UNKNOWN); }
         final boolean payable = ComputerUtilCost.canPayCost(sa, player, sa.isTrigger());
-        if (checks != null) { checks.canPay = payable ? AiPriorityCandidates.Check.PASS : AiPriorityCandidates.Check.FAIL; }
+        if (checks != null) { checks.canPay(payable ? AiPriorityCandidates.Check.PASS : AiPriorityCandidates.Check.FAIL); }
         if (!payable) {
             // for dependent costs with X, e.g. Repeal, which require a valid target to be specified before a decision can be made
             // on whether the cost can be paid, this can only be checked late after canPlaySa has been run (or the AI will misplay)

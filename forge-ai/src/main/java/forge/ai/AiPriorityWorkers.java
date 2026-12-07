@@ -61,6 +61,12 @@ final class AiPriorityWorkers {
         void stopScalarReads() { scalarClosed = true; }
 
         Assessment beginAssessment(final SpellAbility ability) {
+            return beginAssessment(ability, false);
+        }
+
+        Assessment beginHeuristic(final SpellAbility ability) { return beginAssessment(ability, true); }
+
+        private Assessment beginAssessment(final SpellAbility ability, final boolean heuristic) {
             if (!scalarScope || !readable()) { return null; }
             if (next == capacity) { truncated = true; return null; }
             final int index = next++;
@@ -71,7 +77,7 @@ final class AiPriorityWorkers {
                     final var host = ability.getHostCard(); if (!readable()) { return null; }
                     if (host != null) { sourceId = host.getId(); if (!readable()) { return null; } bound = true; }
                 }
-                return readable() ? new Assessment(this, index, abilityId, sourceId, bound) : null;
+                return readable() ? new Assessment(this, index, abilityId, sourceId, bound, heuristic) : null;
             } catch (RuntimeException failure) {
                 // Failure is a fixed flag: retaining the Throwable could retain an arbitrary engine graph.
                 if (readable()) { failed = true; }
@@ -127,7 +133,7 @@ final class AiPriorityWorkers {
     }
 
     /** Detached worker-local handle; never contains a native ability, parent or root-owned scope tag. */
-    static final class Assessment {
+    static final class Assessment implements AiPriorityCheckState {
         private final Sink sink;
         private final int index;
         private final long abilityId, sourceId;
@@ -136,12 +142,13 @@ final class AiPriorityWorkers {
         private AiPriorityCandidates.Check canPlay = AiPriorityCandidates.Check.UNKNOWN;
         private AiPriorityCandidates.Check canTarget = AiPriorityCandidates.Check.UNKNOWN;
         private AiPriorityCandidates.Check canPay = AiPriorityCandidates.Check.UNKNOWN;
-        private Assessment(final Sink sink, final int index, final long abilityId, final long sourceId, final boolean bound) {
+        private Assessment(final Sink sink, final int index, final long abilityId, final long sourceId, final boolean bound, final boolean heuristic) {
             this.sink = sink; this.index = index; this.abilityId = abilityId; this.sourceId = sourceId; this.bound = bound;
+            if (heuristic) { canPlay = canTarget = canPay = AiPriorityCandidates.Check.NOT_REACHED; }
         }
-        void canPlay(final AiPriorityCandidates.Check value) { if (value != null && !claimed && sink.readable()) { canPlay = value; } }
-        void canTarget(final AiPriorityCandidates.Check value) { if (value != null && !claimed && sink.readable()) { canTarget = value; } }
-        void canPay(final AiPriorityCandidates.Check value) { if (value != null && !claimed && sink.readable()) { canPay = value; } }
+        @Override public void canPlay(final AiPriorityCandidates.Check value) { if (value != null && !claimed && sink.readable()) { canPlay = value; } }
+        @Override public void canTarget(final AiPriorityCandidates.Check value) { if (value != null && !claimed && sink.readable()) { canTarget = value; } }
+        @Override public void canPay(final AiPriorityCandidates.Check value) { if (value != null && !claimed && sink.readable()) { canPay = value; } }
         boolean finish(final AiPlayDecision opinion) { return sink.commit(this, opinion); }
     }
 
@@ -150,9 +157,15 @@ final class AiPriorityWorkers {
         private final Object scope;
         private final int ordinal;
         final Sink sink;
+        private final Object candidateScope;
+        AiPriorityCandidates.WorkerReservation reservation;
         private boolean finished;
+        private Drain drained;
         private Map<String, Object> receipt;
-        private Bank(final Object scope, final int ordinal, final Sink sink) { this.scope = scope; this.ordinal = ordinal; this.sink = sink; }
+        private Bank(final Object scope, final int ordinal, final Sink sink, final Object candidateScope) { this.scope = scope; this.ordinal = ordinal; this.sink = sink; this.candidateScope = candidateScope; }
+        Object candidateScope() { return candidateScope; }
+        int capacity() { return sink.capacity; }
+        Drain drained() { return drained; }
     }
 
     private final AiPriorityCapture capture;
@@ -171,14 +184,29 @@ final class AiPriorityWorkers {
     int reservedScalars() { return reservedScalars; }
 
     Bank bank(final boolean scalarScope) {
+        return bank(scalarScope, MAX_SCALARS, null);
+    }
+
+    /** Inactive bridge API: production keeps the procedure-only overload until source activation. */
+    Bank bank(final AiPriorityCandidates candidates) {
+        if (!capture.coordinatorThread() || candidates == null || !candidates.belongsTo(capture)) { return null; }
+        final int maximum = candidates.workerCapacity();
+        if (maximum < 0) { return bank(false); }
+        final var created = bank(true, maximum, candidates.workerScope());
+        if (created == null) { candidates.workerMissing(closed || frozen != null ? "CLOSED" : stopped != null ? stopped : capture.unavailableReason()); }
+        else if (!candidates.reserveWorker(created)) { created.sink.stopScalarReads(); candidates.workerMissing("UNBOUND_REFERENCE"); }
+        return created;
+    }
+
+    private Bank bank(final boolean scalarScope, final int maximum, final Object candidateScope) {
         if (!capture.coordinatorThread() || closed || frozen != null || stopped != null || !capture.selectionOpen() || Thread.currentThread().isInterrupted()) { return null; }
         if (count == MAX_BANKS) { stopped = "PREFIX_LIMIT"; return null; }
-        final int desired = scalarScope ? MAX_SCALARS - reservedScalars : 0;
+        final int desired = scalarScope ? Math.min(maximum, MAX_SCALARS - reservedScalars) : 0;
         String refusal = "PREFIX_LIMIT";
         for (int slots = desired; slots >= 0; slots--) {
             if (!capture.reserveWork(CONTROL_WORK + slots * SLOT_WORK)) { refusal = capture.unavailableReason(); continue; }
             final var sink = new Sink(slots, scalarScope, refusal, capture.recordingPermission(), capture.controlPermission());
-            final var bank = new Bank(scope, count + 1, sink);
+            final var bank = new Bank(scope, count + 1, sink, candidateScope);
             synchronized (this) {
                 if (closed || frozen != null) { sink.close(); return null; }
                 banks[count++] = bank; reservedScalars += slots;
@@ -196,6 +224,7 @@ final class AiPriorityWorkers {
             bank.finished = true;
         }
         final var drained = bank.sink.drain();
+        bank.drained = drained;
         if (drained.observationFailed() && !closed && capture.selectionOpen()) {
             capture.observationFailure(new IllegalStateException("Reactive worker observation failed"));
         }

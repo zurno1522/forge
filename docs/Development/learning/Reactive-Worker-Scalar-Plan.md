@@ -1,6 +1,6 @@
 # F3-E3-T4-ST6: detached scalar reservation, merge and source plan
 
-**Complete (scoped), design only.** Selected after the direct coordinator
+**Design Complete (scoped); inactive bridge delivered, native activation In progress.** Selected after the direct coordinator
 [heuristic increment](Reactive-Heuristic-Integration-Plan.md) and completed
 [authority prerequisite](Reactive-Worker-Permission-Review.md). Source is
 `4b93cd6cbe5`. This fixes the remaining native worker scalar path before activation.
@@ -133,3 +133,26 @@ After each increment review/fix current or prior defects and update evidence bef
 progressing. T5 owns final branch/resource manifest, T6 planning-child lineage,
 F2 model views and F4 native continued mutation/termination. No learner, objective
 or campaign is introduced by this scalar diagnostic bridge.
+
+
+## Inactive bridge completion/review
+
+The [bridge receipt](../assessments/F3-E3-T4/worker-bridge-validation.json) records
+339 selected reactor cases plus ten final focused bridge cases (one additional
+health-once regression; 340 unique cases). Actual workers/pools/candidate snapshots
+prove prepaid ordering, zero-work merge, no identity replay, unused capacity,
+foreign/double/sealed/revoked refusal, missing/pending prefix, native generic
+storage defaults and fixed failure health once. Existing direct/native/factory/
+permission/retained-graph regressions pass. Production source probes stay disabled.
+
+Review explicitly blocks a worker from overtaking unfinished coordinator work,
+closes a failed bank's missing candidate prefix before later points, and tests
+sealing and actual revoke/restore independently. No current inactive-bridge
+defect remains unassigned. The sealed scalar interface reuses existing detached
+Assessment fields without another worker wrapper/root or allowance.
+
+Select native activation next under the source/acceptance specification above:
+explicit coordinator reservation binding, per-expanded-ability detached heuristic
+entry/skip/opinion/check/finally, bounded merge at original helper completion and
+actual native/lifetime/exception/legacy tests. Candidate scope remains partial;
+exact per-helper final-null relationships stay a separate later increment.

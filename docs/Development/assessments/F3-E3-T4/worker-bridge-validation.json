@@ -1,0 +1,40 @@
+{
+  "task": "F3-E3-T4-ST6",
+  "increment": "Inactive sealed scalar state and prepaid candidate bridge",
+  "baseRevision": "cee545c04c3",
+  "javaValidation": {
+    "fullReactorCases": 339,
+    "fullReactorLog": "/workspace/work/priority-worker-bridge-reviewed-tests.log",
+    "finalFocusedCases": 10,
+    "finalFocusedLog": "/workspace/work/priority-worker-bridge-unit/validation.log",
+    "uniqueCases": 340,
+    "explanation": "Full selected reactor gate includes nine bridge cases. Final focused suite recompiles all ten bridge cases with the additional actual ledger health-once regression; production sources are unchanged after the full gate."
+  },
+  "scope": "Inactive bridge API only. Production Invocation.beginWorker still uses bank(false).",
+  "evidence": [
+    "Real detached worker threads commit bounded scalar rows; coordinator merges them in order between existing PRE_FILTER and FINAL_RECHECK rows, with represented consecutive ordinals.",
+    "An actual bank consumes exactly 32 + 12*n existing units once; no identity getter or work admission on merge, including a zero-remaining-work case. Final snapshot separately reports its own budget refusal.",
+    "Unused worker/candidate reservations remain consumed; wrong-question banks cannot reserve or merge, duplicate merge is refused, and sealed or revoked/restored epochs do not reopen.",
+    "Pending bank or unfinished earlier coordinator assessment prevents empty completeness and out-of-order source collection. Failed bank reservation and a truncated scalar prefix stop later candidate reads without consuming a failed atomic reservation.",
+    "Actual read-only token cutoff and existing root/provider/Throwable-free sink graph cases pass with the sealed interface; only fixed detached implementations can receive check facts.",
+    "Actual worker optional failure retains its earlier committed row. Existing coordinator pool reports health once; bridge mapping preserves CAPTURE_FAILED without reporting the same fixed failure again."
+  ],
+  "review": [
+    "Bridge tokens retain only empty scope tag/capacity/one-shot state; Bank retains only detached token/drain, never forwarding those coordinator objects to Sink/task.",
+    "Candidate row cap counts successfully paid bank capacity before scheduling, and unresolved bank is distinct from a complete empty history. Original coordinator slots keep their charge.",
+    "Review explicitly closes a missing worker source prefix on failed bank creation and forbids pending coordinator/worker ordering gaps before later points; no retry/refund/new ticket.",
+    "Sealed scalar interface reuses existing detached worker Assessment fields without another wrapper allocation/root; original generic storage defaults and native wrappers stay unchanged.",
+    "Native worker check-source probes remain disabled. No current inactive-bridge defect remains unassigned."
+  ],
+  "remaining": [
+    "Activate explicit bank/candidate binding and native worker heuristic skip/opinion/check/finally/drain points with actual native worker tests.",
+    "Exact causal relationship design/integration, then fresh strict actual ST6 artifact/order gate and T5 final manifest."
+  ],
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/AiController.java": "b45f34023cb2536c893561295b6b300a4106d16e2bdb04cf3f86e42f0ad06deb",
+    "forge-ai/src/main/java/forge/ai/AiPriorityCandidates.java": "a4f670e788c494f1896e405cd75ecd4d290412ccbfee3baf352e6e92c5443133",
+    "forge-ai/src/main/java/forge/ai/AiPriorityWorkers.java": "994836821ee5bfe90b896b7979a764517dafb78366cdef75f136e4ba23837718",
+    "forge-ai/src/main/java/forge/ai/AiPriorityCheckState.java": "4dea15bf9b8e0754eda563b8cb61c406542f2ca766e2e8b09888055573239d60",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPriorityWorkerBridgeTest.java": "60435e347d1f548edc089f4b0a952640c379624c7c2f2c30ea51540b0c25cb59"
+  }
+}

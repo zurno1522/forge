@@ -14,7 +14,7 @@ current/prior-scope defects before progressing, and new gaps owned/reprioritized
 **F3-E2-T2–T6** and the initial combat diagnostic epic are Complete (scoped),
 including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
-activation. Current selection is **F3-E3-T4-ST6**, inactive worker scalar bridge/typed-state implementation after completed direct coordinator
+activation. Current selection is **F3-E3-T4-ST6**, native worker scalar source/merge activation after completed inactive bridge, direct coordinator
 HEURISTIC integration and primitive permission prerequisite, before scalar worker probes, after
 completed ST5 procedure-only evidence, ST3 design repair and ST4 actual gate,
 coordinator stage/pass-cause evidence and paired reactive recording/reader/action/collector actual validation,
@@ -2503,3 +2503,28 @@ double/cutoff/immutability/missingness tests and existing regression checks.
 Production stays bank(false) through that independent review/commit. Native
 source activation, per-helper causal design/integration and the ST6 actual gate
 remain subsequent increments; broader owners/permissions are unchanged.
+
+
+## F3-E3-T4-ST6 inactive scalar bridge completion / native activation selection
+
+The [bridge receipt](../assessments/F3-E3-T4/worker-bridge-validation.json) records
+339 full selected reactor cases and ten final focused bridge cases, including one
+additional health-once regression (340 unique). Prepaid bounded worker facts map
+to the same candidate prefix/ordinals without new identity reads/admission/work;
+unused capacity is not recycled, pending or missing source work cannot look
+empty/complete or allow later out-of-order points, and foreign/double/sealed/
+revoked merges refuse. Existing direct/native/permission/factory/retained-graph
+regressions pass. Fixed worker failure reports coordinator health exactly once.
+
+No current inactive bridge defect remains unassigned. The sealed scalar interface
+permits only detached fixed implementations and reuses worker state without a
+wrapper/root. Production still requests bank(false); no worker scalar event
+source has been enabled by this inactive delivery.
+
+Select native source/merge activation next under the
+[concrete scalar plan](Reactive-Worker-Scalar-Plan.md): explicit coordinator binding,
+per-expanded-ability prebound facts and reached native checks/skips/opinion/finally,
+original helper-boundary drain/merge, meaningful actual FutureTask/native/cutoff/
+legacy tests and gap review before its own commit. Candidate scopes remain
+partial. Exact per-helper null causality/design and the final actual ST6 gate
+remain separate; T5/T6/F2/F4 owners are unchanged.
