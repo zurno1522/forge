@@ -16,8 +16,9 @@ including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
 activation at that historical gate. Initial F3-E3 reactive diagnostics are now
 **Complete (scoped)** through T5-ST1/ST2's final manifest/epic review. Current
-selection is **F3-E4-T3-ST1**, strict mulligan consumer/procedure-artifact support
-without producer activation, as bounded below. F3-E4-T2 contextual engine ingress
+selection is a prior-scope **F3-E2-T3-ST2** combat capture authority-cutoff
+follow-up before mulligan source reuse. F3-E4-T3-ST1 strict consumer/procedure
+artifacts are Complete (scoped), without producer activation, as bounded below. F3-E4-T2 contextual engine ingress
 is Complete (scoped); T3 source/activation follow its concrete decomposition. Select each item before
 editing; routine review does not require pausing for approval.
 Model authority, training objective and benchmark campaigns still require their
@@ -2838,3 +2839,28 @@ Select **F3-E4-T3**, Feature 3 / Epic 4, in three dependency-ordered increments:
 Each increment is reviewed/committed independently; repair current/prior-scope
 bugs before advancing and assign remaining gaps. No new model input, objective,
 policy correction, database, benchmark campaign or broader lineage is selected.
+
+
+## F3-E4-T3-ST1 completion / prior combat authority follow-up selection
+
+[Consumer review](Mulligan-Consumer-Review.md): 553 Python cases pass, including
+23 new actual parser/export/spool cases. Forty-three historical streams retain
+300 byte-identical artifacts against f7071c8ef44; six synthetic future-family
+headers refuse the old reader before artifacts. London KEEP's historical count
+is not an additional bottom request. Strict native scalar clocks, family routing,
+partial/invalid batch diagnostics, separate procedure facts/receipts and all-file
+transactions are reviewed; no current consumer defect remains. Runtime source/
+headers still await T3-ST2/ST3, native facts/paths T4 and actual manifest T5.
+
+Source preparation identified a possible earlier-scope revival gap. Select a
+bounded **F3-E2-T3-ST2 follow-up** before T3-ST2: reproduce temporary recording
+or controller change/restoration on the actual combat capture, including a
+blocked optional getter; check shared work and late health/publication behavior.
+If confirmed, bind capture to the existing one-way Game/Player permission tokens
+rather than re-reading/restoring authority. No new permission mechanism, budget,
+policy/check/RNG behavior, public schema, native worker control or model input.
+Native callbacks continue exactly; refusal after cutoff is observation-only.
+Validate actual capture/recorder/concurrency with existing combat/permission and
+new focused regressions, record red/green/source evidence, review and commit
+separately. Repair any demonstrated current/prior-scope issue before resuming
+F3-E4-T3-ST2's already specified inactive source/frame scope.

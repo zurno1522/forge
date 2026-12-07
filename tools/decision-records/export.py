@@ -25,6 +25,7 @@ _choice_spec = importlib.util.spec_from_file_location('forge_choice_events', Pat
 _choices = importlib.util.module_from_spec(_choice_spec)
 _choice_spec.loader.exec_module(_choices)
 _combat = _choices._combat
+_mulligan = _choices._mulligan
 
 _audit_spec = importlib.util.spec_from_file_location('forge_coverage_audit', Path(__file__).with_name('coverage_audit.py'))
 _audit = importlib.util.module_from_spec(_audit_spec)
@@ -633,7 +634,7 @@ def load_run(path, *, games=None):
                     require(record.get('choiceEventSchemaVersion') is None or integer(record['choiceEventSchemaVersion']) and record['choiceEventSchemaVersion'] in (1, 2), 'unsupported standalone choice capability')
                     require(record.get('observationAccountingSchemaVersion') is None or integer(record['observationAccountingSchemaVersion'])
                             and record['observationAccountingSchemaVersion'] in (1, 2), 'unsupported observation accounting capability')
-                    _combat.capabilities(record)
+                    _choices.capabilities(record)
                     require(record.get('eventIndexMode', 'CONTIGUOUS') in ('CONTIGUOUS', 'SHARED_WITH_GAME_TRACE'), 'unsupported event index mode')
                     require(record.get('eventIndexMode') != 'SHARED_WITH_GAME_TRACE' or record.get('streamKind') == 'AI_DECISIONS', 'shared indices require a filtered decision stream')
                     require('runId' not in record or isinstance(record['runId'], str) and record['runId'], 'invalid runId')
@@ -658,7 +659,7 @@ def load_run(path, *, games=None):
                 else:
                     number = record.get('game')
                     require(integer(number) and number > 0, 'missing game number')
-                    game = games.setdefault(number, dict(lastIndex=0, start=None, outcome=None, finish=None, execution=None, decisions=[], decisionIds=set(), players={}, actions={}, choices={}, decisionContexts={}, choiceCandidates=set(), choiceAssessments={}))
+                    game = games.setdefault(number, dict(lastIndex=0, start=None, outcome=None, finish=None, execution=None, decisions=[], mulliganFacts=[], decisionIds=set(), players={}, actions={}, choices={}, decisionContexts={}, choiceCandidates=set(), choiceAssessments={}))
                     require(game['execution'] is None, 'scoped event after GAME_EXECUTION_FINISHED')
                     index = record.get('eventIndex')
                     require(integer(index) and index > game['lastIndex'], 'event indices not strictly increasing')
@@ -666,7 +667,7 @@ def load_run(path, *, games=None):
                         require(index == game['lastIndex'] + 1, 'event index gap')
                     game['lastIndex'] = index
                     if metadata.get('streamKind') == 'AI_DECISIONS':
-                        require(kind in ('GAME_STARTED', 'AI_DECISION', 'AI_ACTION_EXECUTION', 'AI_SUBORDINATE_CHOICE', 'GAME_OUTCOME', 'GAME_FINISHED', 'GAME_EXECUTION_FINISHED') + ACTION_EVENT_TYPES, 'unexpected full game event in decision stream')
+                        require(kind in ('GAME_STARTED', 'AI_DECISION', 'AI_ACTION_EXECUTION', 'AI_SUBORDINATE_CHOICE', 'AI_MULLIGAN_PROCEDURE', 'GAME_OUTCOME', 'GAME_FINISHED', 'GAME_EXECUTION_FINISHED') + ACTION_EVENT_TYPES, 'unexpected full game event in decision stream')
                         if kind in ACTION_EVENT_TYPES:
                             require(metadata.get('actionEventSchemaVersion') == 1, 'linked event in undeclared decision stream')
                             require(set(record) <= set(ACTION_EVENT_FIELDS) | {'clearedActions'}, 'unexpected diagnostic field in linked event')
@@ -713,11 +714,16 @@ def load_run(path, *, games=None):
                     elif kind == 'AI_SUBORDINATE_CHOICE':
                         require(metadata.get('choiceEventSchemaVersion') in (1, 2), 'undeclared standalone choice event')
                         if record.get('choice', {}).get('choiceSchemaVersion') == 2:
-                            require(metadata.get('choiceEventSchemaVersion') == 2 and metadata.get('combatChoiceSchemaVersion') == 1, 'undeclared source-free combat choice')
+                            family_module = _choices.schema2_module(record, game)
+                            capability = 'mulliganChoiceSchemaVersion' if family_module is _mulligan else 'combatChoiceSchemaVersion'
+                            require(metadata.get('choiceEventSchemaVersion') == 2 and metadata.get(capability) == 1, 'undeclared source-free choice family')
                         _choices.accept(record, game)
                         if record['choice']['status'] == 'STARTED': accounting_starts += 1
                         elif record['choice']['status'] == 'EVIDENCE': accounting_evidence += 1
                         else: accounting_terminals += 1
+                    elif kind == 'AI_MULLIGAN_PROCEDURE':
+                        require(metadata.get('mulliganProcedureSchemaVersion') == 1, 'undeclared mulligan procedure fact')
+                        _mulligan.accept_procedure(record, game)
                     elif kind in ACTION_EVENT_TYPES:
                         accept_action_event(record, game)
                     elif kind == 'GAME_OUTCOME':
@@ -769,7 +775,7 @@ def load_run(path, *, games=None):
     metadata['sourceSha256'] = file_hash.hexdigest()
     try:
         _accounting.validate(metadata, finished, len(games), accounting_starts, accounting_terminals, _choices.BOUNDARIES,
-                             accounting_evidence, _combat.BOUNDARIES)
+                             accounting_evidence, _combat.BOUNDARIES, _mulligan.BOUNDARIES)
         _priority.validate(metadata, finished, len(games), priority_parents)
     except ValueError as error:
         raise InvalidData(f'{path}: {error}') from error
@@ -1093,6 +1099,13 @@ def make_coverage(runs, rows, *, spool=None):
     if declared_provenance:
         for name in ('targetChoiceProvenanceSnapshots', 'committedTargetChoiceOrigins'):
             summary[name] = count(name)
+    if any(run['metadata'].get('mulliganProcedureSchemaVersion') == 1 for run in runs):
+        kinds = collections.Counter(); facts = censored_facts = 0
+        for fact in _mulligan.procedure_rows(runs):
+            facts += 1; censored_facts += fact['censored']; kinds[fact['procedure']['kind']] += 1
+        summary['mulliganProcedureAudit'] = dict(schemaVersion=1, capability=_mulligan.CAPABILITY,
+            records=facts, byKind=dict(kinds), censoredRecords=censored_facts,
+            unobservedForcedCount=None, unobservedFinalHandCount=None, trainingReady=False)
     if any(run['metadata'].get('choiceEventSchemaVersion') in (1, 2) for run in runs):
         event_types, stages, statuses = collections.Counter(), collections.Counter(), collections.Counter()
         mode_links, mode_definitions, mode_plans, mode_capture = (collections.Counter() for _ in range(4))
@@ -1104,6 +1117,8 @@ def make_coverage(runs, rows, *, spool=None):
         zone_history = collections.Counter()
         row_versions = set()
         combat_types, combat_statuses, combat_tags, combat_issues = (collections.Counter() for _ in range(4))
+        mulligan_types, mulligan_statuses, mulligan_paths, mulligan_tags, mulligan_issues = (collections.Counter() for _ in range(5))
+        mulligan_hands, mulligan_results, mulligan_batches, mulligan_result_coverage = (collections.Counter() for _ in range(4))
         for row in _choices.rows(runs):
             choice_count += 1
             start = row['start']; choice = start['choice']
@@ -1111,6 +1126,19 @@ def make_coverage(runs, rows, *, spool=None):
             censored_count += row['censored']
             event_types[choice['choiceType']] += 1
             statuses[row['status']] += 1
+            if choice['choiceSchemaVersion'] == 2 and row['capability'] == _mulligan.CAPABILITY:
+                mulligan_types[choice['choiceType']] += 1
+                mulligan_statuses[row['status']] += 1
+                mulligan_hands[choice['request']['hand']['coverage']] += 1
+                mulligan_tags.update(event['choice']['tag'] for event in row['evidence'])
+                mulligan_issues.update(row['diagnosticValidation']['issues'])
+                mulligan_batches[row['diagnosticValidation']['batchCheck']] += 1
+                terminal = row['terminal']
+                mulligan_paths[terminal['choice']['policyPath'] if terminal else 'UNOBSERVED'] += 1
+                observed = terminal['choice']['result'] if terminal else None
+                mulligan_results[observed['kind'] if observed else 'UNOBSERVED'] += 1
+                if observed and observed['kind'] == 'BATCH': mulligan_result_coverage[observed['items']['coverage']] += 1
+                continue
             if choice['choiceSchemaVersion'] == 2:
                 combat_types[choice['choiceType']] += 1
                 combat_statuses[row['status']] += 1
@@ -1191,6 +1219,13 @@ def make_coverage(runs, rows, *, spool=None):
                 records=sum(combat_types.values()), byType=dict(combat_types), nativeStatuses=dict(combat_statuses),
                 evidenceTags=dict(combat_tags), diagnosticIssues=dict(combat_issues),
                 unobservedInvocationCount=None, policyProjection='UNSUPPORTED', trainingReady=False)
+        if any(run['metadata'].get('mulliganChoiceSchemaVersion') == 1 for run in runs):
+            summary['mulliganChoiceAudit'] = dict(schemaVersion=1, capability=_mulligan.CAPABILITY,
+                records=sum(mulligan_types.values()), byType=dict(mulligan_types), nativeStatuses=dict(mulligan_statuses),
+                policyPaths=dict(mulligan_paths), entryHandCoverage=dict(mulligan_hands), resultKinds=dict(mulligan_results),
+                resultBatchCoverage=dict(mulligan_result_coverage), batchChecks=dict(mulligan_batches),
+                evidenceTags=dict(mulligan_tags), diagnosticIssues=dict(mulligan_issues),
+                unobservedInvocationCount=None, policyProjection='UNSUPPORTED', trainingReady=False)
         if zone_history:
             summary['zoneSelectionProgress'] = dict(schemaVersion=1, scope='PRESENT_PROGRESS_COMPONENTS_ONLY', counts=dict(zone_history),
                 unobservedAttemptCount=None,
@@ -1252,6 +1287,8 @@ def make_coverage(runs, rows, *, spool=None):
         summary['limitations'][0] = 'Main-phase play selection plus observed subordinate callbacks. No complete mulligan, combat, reactive-priority or legal-choice coverage.'
         summary['limitations'] = [v for v in summary['limitations'] if not v.startswith('Subordinate target records cover')]
         summary['limitations'].append('Standalone choices cover instrumented target, mode, numeric/X and payment boundaries, including execution and resolution callbacks. Unknown parents, copied modes, missing option pools and capped prefixes remain explicit; alternatives are observed inputs, not complete legal plans.')
+        if 'mulliganChoiceAudit' in summary:
+            summary['limitations'].append('Source-free mulligan diagnostics retain native keep/bottom requests, paths, results and observed engine facts only. Raw London keep totals are historical rule metadata, not additional removals. Unknown/prefix hand or batch membership is unproven. No hidden library knowledge, model inputs, legal-action certification, movement success, reward or training readiness; forced/final facts are not choice or opportunity counts.')
         if 'combatChoiceAudit' in summary:
             summary['limitations'].append('Source-free combat V2 diagnostics retain declared request/result/evidence only. Native completion, engine evidence, missing closure and worker uncertainty remain separate. They supply no model input, exhaustive legal assignment, paid cost, dealt damage, reward or training readiness; unknown source opportunities remain unknown.')
         summary['limitations'].append('Completed payment visitors are proposals, not proof of payment. Mana routine outcomes describe that routine only; finalized engine payment facts remain separate. Type text, counter tables and conversion matrices are marked unrecorded. Mana pool choices without an active ability context are not recorded.')
@@ -1464,6 +1501,12 @@ def report_chunks(summary, runs):
     if 'entitySelectionHistory' in summary:
         yield from counter_line('Scoped entity-selection history: ', 'entitySelectionHistory')
     yield from _audit.markdown(summary['inputCoverageAudit'])
+    if 'mulliganChoiceAudit' in summary:
+        yield from lines('', '## Mulligan diagnostics', '',
+                         'Keep returns, bottom batches and engine procedure facts are separate diagnostics. Unknown membership, omitted moves and cancelled startup cannot become learning labels.')
+        yield from counter_line('Mulligan choices: ', 'mulliganChoiceAudit')
+    if 'mulliganProcedureAudit' in summary:
+        yield from counter_line('Observed mulligan procedure facts: ', 'mulliganProcedureAudit')
     if 'combatChoiceAudit' in summary:
         yield from lines('', '## Combat diagnostics', '',
                          'Source-free records are diagnostics. Native return, engine commitment and dealt damage are separate; missing evidence is unknown and no policy projection is authorized.')
@@ -1510,6 +1553,7 @@ COMPACT_KEYS = ('runs', 'games', 'decisions', 'executionStatuses', 'outcomeEligi
 
 def export_names(runs, family=None):
     return EXPORT_NAMES + (('choices.jsonl',) if any(r['metadata'].get('choiceEventSchemaVersion') in (1, 2) for r in runs) else ()) \
+        + (('mulligan-procedure-facts.jsonl',) if any(r['metadata'].get('mulliganProcedureSchemaVersion') == 1 for r in runs) else ()) \
         + (('draw-count-requests.jsonl', 'draw-count-manifest.json') if family == _family.OPTION else ())
 
 
@@ -1527,6 +1571,10 @@ def write_export(out, spool, summary, examples, *, family=None, family_summary=N
         with (out / 'choices.jsonl').open('w', encoding='utf-8') as choices:
             for row in _choices.rows(spool.runs):
                 choices.write(json.dumps(row, ensure_ascii=False) + '\n')
+    if 'mulligan-procedure-facts.jsonl' in export_names(spool.runs):
+        with (out / 'mulligan-procedure-facts.jsonl').open('w', encoding='utf-8') as facts:
+            for row in _mulligan.procedure_rows(spool.runs):
+                facts.write(json.dumps(row, ensure_ascii=False) + '\n')
     sample, selected_indices, seen = [], set(), set()
     if examples:
         for index, row in enumerate(spool.rows):
@@ -1592,6 +1640,8 @@ def write_export(out, spool, summary, examples, *, family=None, family_summary=N
     if any(run['metadata'].get('choiceEventSchemaVersion') == 2 for run in spool.runs):
         manifest.update(choiceDatasetSchemaVersion=2, choiceDatasetSchemaVersions=summary['choiceDatasetSchemaVersions'],
                         **(dict(combatCapabilities=[_combat.CAPABILITY]) if 'combatChoiceAudit' in summary else {}))
+    if 'mulliganProcedureAudit' in summary:
+        manifest.update(mulliganCapabilities=[_mulligan.CAPABILITY], mulliganProcedureDatasetSchemaVersion=1)
     json_file('manifest.json', manifest)
     json_file('coverage.json', summary)
     with (out / 'coverage.md').open('w', encoding='utf-8') as sink:

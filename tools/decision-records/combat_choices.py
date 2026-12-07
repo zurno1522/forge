@@ -63,14 +63,13 @@ def capabilities(metadata):
         require(decision_version is None or integer(decision_version) and decision_version == 1, 'unsupported decision capability')
         require(metadata.get('priorityObservationAccountingSchemaVersion') is None, 'root accounting without reactive capability')
     if version == 2:
-        require(integer(declared) and declared == 1 or reactive == 1, 'V2 requires supported combat capability')
+        require(integer(declared) and declared == 1 or reactive == 1 or metadata.get('mulliganChoiceSchemaVersion') == 1,
+                'V2 requires a supported diagnostic capability')
     else: require(declared is None, 'combat capability without choice container V2')
     if declared is not None:
         require(integer(declared) and declared == 1 and version == 2, 'unsupported combat capability/container')
         require(metadata.get('observationAccountingSchemaVersion') == 2
                 and integer(metadata['observationAccountingSchemaVersion']), 'V2 requires accounting V2')
-    for key in ('mulliganChoiceSchemaVersion', 'mulliganProcedureSchemaVersion'):
-        require(metadata.get(key) is None, 'unsupported declared family: ' + key)
 
 
 def reference(value, players, kind=None):

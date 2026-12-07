@@ -60,6 +60,7 @@ The output directory contains:
 - `coverage.md`: a standalone human-readable report of collection coverage and limitations, requiring no original logs to read.
 - `coverage.json`: the same aggregate counts in machine-readable form.
 - `validation.json`: a summary of completed structural and consistency checks.
+- `mulligan-procedure-facts.jsonl`: emitted only for explicitly declared `mulliganProcedureSchemaVersion:1` inputs. It retains observed forced/final-hand scalar facts separately from choices; it has no inferred choice IDs or learning labels.
 - `choices.jsonl`: additionally emitted for inputs declaring `choiceEventSchemaVersion: 1` or `2`, even when empty. It retains standalone subordinate-choice lifecycles, including choices with no main-phase parent. Legacy inputs keep the six-file format.
 
 The exporter checks run/game boundaries, event order, duplicate decision/action IDs, schema versions, player/participant mappings, known observation visibility restrictions, selected-action consistency, action execution lifecycles, winner mappings and aggregate status counts. Normally completed games with declared linkage must have a terminal record for each selected action. These checks cannot prove every possible information leak or strategic rule violation; observations are still partial.
@@ -70,11 +71,11 @@ A setup timeout may finalize an administrative draw before `GAME_STARTED`. It re
 
 An `EXCEPTION` game can end without `GAME_FINISHED` or an outcome. The exporter preserves its available decisions and failure diagnostics when the authoritative game-execution and run-finish records are present. These decisions are censored. A game with decisions still requires `GAME_STARTED`; normal and timeout games still require their existing outcome/finish records.
 
-The exporter validates into a private temporary SQLite spool, including duplicate IDs, action history, run/game state and coverage aggregates. It materializes output from those validated bytes, so it does not reread changing source files. No database server or persistent database is required; the spool is deleted on completion or failure. It uses the system temporary directory (Python honors `TMPDIR`); output staging uses the output filesystem. Keep `export.py`, `decision_spool.py`, `choice_events.py`, `combat_choices.py`, `admission_receipts.py`, `input_context.py`, `coverage_audit.py`, `observation_accounting.py`, `entry_location.py` and `capture_accounting.py` together when copying the tool.
+The exporter validates into a private temporary SQLite spool, including duplicate IDs, action history, run/game state and coverage aggregates. It materializes output from those validated bytes, so it does not reread changing source files. No database server or persistent database is required; the spool is deleted on completion or failure. It uses the system temporary directory (Python honors `TMPDIR`); output staging uses the output filesystem. Keep the exporter and its companion Python modules together when copying the tool.
 
 The CLI streams the datasets, manifest and reports with a bounded SQLite cache. Working memory also depends on the largest input record, input-path arguments and requested example count. Python callers receive a materialized aggregate summary by default; use `compact_summary=True` to return only fixed-size counts. Direct `load_run()` remains an in-memory inspection API.
 
-All inputs must validate before publication. The six legacy files and optional standalone-choice file are first written privately on the output filesystem, then published without overwriting existing files. A publication failure removes files created by that attempt where possible and preserves unrelated files. Publication of the whole output set is not one atomic filesystem operation.
+All inputs must validate before publication. The legacy files and declared optional family artifacts are first written privately on the output filesystem, then published without overwriting existing files. A publication failure removes files created by that attempt where possible and preserves unrelated files. Publication of the whole output set is not one atomic filesystem operation.
 
 New parent decisions can declare subordinate target-planning coverage and include `decision.subordinateChoices`. These observe specific damage/removal heuristic pools during candidate evaluation: identities offered, actual return, chooser, assessment and any exact selected-candidate link. They are recommendations/preferences; the actual cast can choose differently. Some records select an opponent whose board to inspect rather than a player to target. See [the subordinate-choice contract](../../docs/Development/Simulation-Decision-Records.md#observed-subordinate-target-planning-choices).
 
@@ -179,10 +180,9 @@ and [execution plan](../../docs/Development/learning/Execution-Plan.md).
 The [completed initial manifest](../../docs/Development/learning/Combat-Diagnostic-Completion-Manifest.md)
 records actual coverage, fixed-budget partials and unsupported branches.
 
-The reader also supports the planned `REACTIVE_PRIORITY_DIAGNOSTICS_V1` parent
+The reader also supports the implemented initial `REACTIVE_PRIORITY_DIAGNOSTICS_V1` parent
 under `decisionEventSchemaVersion:2`, `reactivePrioritySchemaVersion:1` and
-`priorityObservationAccountingSchemaVersion:1`. Producer activation remains a
-separate paired item. These strict V2 decision rows use `datasetSchemaVersion:2`;
+`priorityObservationAccountingSchemaVersion:1`. Its [scoped completion manifest](../../docs/Development/learning/Reactive-Diagnostic-Completion-Manifest.md) records the actual producer/reader gate and remaining limits. These strict V2 decision rows use `datasetSchemaVersion:2`;
 legacy decision rows keep their V1 shape. Mixed manifests list actual decision
 row versions and the declared reactive capability. Reactive-only choice-container
 2 sources do not acquire a combat capability by inference.
@@ -200,3 +200,31 @@ Reactive rows always have `outcomeEligible:false`, `outcomeLabel:null` and
 deck-group/finalization summaries retain their legacy scope; the separate reactive
 audit reports native return/cardinality, pass cause, projections, aliases, action
 facts and root accounting. Native lifecycle facts do not grant model inputs.
+
+
+### Mulligan consumer support (producer activation pending)
+
+The reader accepts MULLIGAN_DIAGNOSTICS_V1 only when both
+`mulliganChoiceSchemaVersion:1` and `mulliganProcedureSchemaVersion:1` are
+declared with choice container/accounting version 2. Runtime headers and
+recording remain unchanged until the separate paired activation gate.
+The [mulligan contract](../../docs/Development/learning/Mulligan-Wire-Implementation-Contract.md)
+defines source-free KEEP_HAND/BOTTOM_BATCH requests, native results/policy paths,
+bounded own-hand references and ordered engine evidence. These rows share
+choices.jsonl with their own capability and no borrowed spell, phase or model view.
+
+Raw London keep counts describe the rule's total after bottoming. Only a bottom
+request specifies additional cards to return. Batch validation checks complete,
+unambiguous received membership/count; partial or unavailable projections remain
+unproven. Native null, duplicate, outside-hand and wrong-count returns survive as
+diagnostics. A returned batch, move routine return or final hand fact does not
+prove movement destination, successful startup or strategic quality.
+
+Procedure facts use a separate optional file and audit. They do not increment
+callback or choice-evidence receipts, and their unobserved source opportunities
+remain unknown. Known participant/start identity, post-outcome censoring and
+transactional publication apply to both artifacts. Mixed manifests declare actual
+row versions and capabilities; legacy artifacts retain their previous shape.
+Mulligan rows stay trainingReady=false and do not enter generic or draw-family
+learning examples. Current tests/fixtures are consumer evidence; actual native
+recording and game validation are later owned implementation items.

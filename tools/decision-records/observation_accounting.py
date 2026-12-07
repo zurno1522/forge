@@ -16,7 +16,7 @@ def integer(value):
     return isinstance(value, int) and not isinstance(value, bool) and 0 <= value <= MAX_LONG
 
 
-def validate(metadata, finished, game_count, starts, terminals, boundaries, evidence=0, combat_boundaries=frozenset()):
+def validate(metadata, finished, game_count, starts, terminals, boundaries, evidence=0, combat_boundaries=frozenset(), mulligan_boundaries=frozenset()):
     declared = metadata.get('observationAccountingSchemaVersion')
     value = finished.get('observationAccounting')
     if declared is None:
@@ -37,6 +37,7 @@ def validate(metadata, finished, game_count, starts, terminals, boundaries, evid
     require(integer(counts['collectorStarts']) and integer(counts['collectorTerminals']), 'invalid collector counts')
     cells = counts['boundaries']
     allowed = boundaries | {'UNCLASSIFIED'} | (combat_boundaries if declared == 2 and metadata.get('combatChoiceSchemaVersion') == 1 else set())
+    if declared == 2 and metadata.get('mulliganChoiceSchemaVersion') == 1: allowed |= mulligan_boundaries
     require(isinstance(cells, dict) and set(cells) <= allowed, 'unbounded or unknown boundary')
     totals = Counter()
     for row in cells.values():

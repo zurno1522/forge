@@ -18,6 +18,10 @@ _combat_spec = importlib.util.spec_from_file_location('forge_combat_choices', Pa
 _combat = importlib.util.module_from_spec(_combat_spec)
 _combat_spec.loader.exec_module(_combat)
 
+_mulligan_spec = importlib.util.spec_from_file_location('forge_mulligan_choices', Path(__file__).with_name('mulligan_choices.py'))
+_mulligan = importlib.util.module_from_spec(_mulligan_spec)
+_mulligan_spec.loader.exec_module(_mulligan)
+
 STAGES = {'CANDIDATE_EVALUATION', 'EXECUTION', 'RESOLUTION', 'CONTROLLER_CALLBACK',
           'DELEGATED_TARGET_SELECTION', 'TRIGGER_TARGET_SELECTION', 'EFFECT_COPY_TARGET_SELECTION',
           'RETARGET_SELECTION', 'PAYMENT', 'TRIGGER_PREPARATION'}
@@ -952,9 +956,21 @@ def selection(start, terminal):
     target_plan(value['targets'], start['abilityId'])
 
 
+def capabilities(metadata):
+    _combat.capabilities(metadata)
+    _mulligan.capabilities(metadata)
+
+
+def schema2_module(record, game):
+    value = record.get('choice', {})
+    start = value if value.get('status') == 'STARTED' else game['choices'].get(value.get('choiceId'), {}).get('start', {}).get('choice', {})
+    family = start.get('choiceType')
+    return _mulligan if isinstance(family, str) and family in _mulligan.FAMILIES else _combat
+
+
 def accept(record, game):
     if isinstance(record.get('choice'), dict) and record['choice'].get('choiceSchemaVersion') == 2:
-        return _combat.accept(record, game)
+        return schema2_module(record, game).accept(record, game)
     require(set(record) <= {'type', 'game', 'eventIndex', 'turn', 'phase', 'choice'}, 'unexpected standalone choice diagnostics')
     c = record.get('choice')
     require(isinstance(c, dict) and integer(c.get('choiceSchemaVersion')) and c['choiceSchemaVersion'] == 1, 'unsupported standalone choice schema')
@@ -1066,7 +1082,9 @@ def rows(runs):
             game = run['games'][number]
             for state in game['choices'].values():
                 if state['start']['choice']['choiceSchemaVersion'] == 2:
-                    yield _combat.row(state, run, number, game)
+                    family = state['start']['choice']['choiceType']
+                    module = _mulligan if family in _mulligan.FAMILIES else _combat
+                    yield module.row(state, run, number, game)
                     continue
                 parent = context(state, game)
                 terminal = state['terminal']

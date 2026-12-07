@@ -4,7 +4,8 @@ Status: **In progress**. The source-pinned inventory and three family diagnostic
 contracts are complete (scoped). Initial combat and reactive diagnostic epics are
 Complete (scoped), including native evidence, paired consumers and final manifests.
 F3-E4-T2 contextual mulligan ingress is Complete (scoped); paired mulligan
-consumer work T3-ST1 is selected without producer activation.
+consumer work T3-ST1 is Complete (scoped) without producer activation.
+An earlier combat authority-cutoff check is prioritized before T3 source reuse.
 
 ## Feature outcome
 
@@ -689,3 +690,22 @@ ST1 is current; ST2/ST3 follow only after prior acceptance. T4 owns native polic
 stages/planning suppression/engine continuation and scalar procedure facts; T5
 owns the final natural/controlled manifest. F2 learning and F4 policy audits remain
 separate. See the execution plan for included/excluded behavior and acceptance.
+
+
+## F3-E4-T3-ST1 completion / earlier-scope cutoff check
+
+The [consumer review](Mulligan-Consumer-Review.md) completes ST1 with 553 passing
+Python cases, including 23 new module cases. Forty-three historical sources retain
+300 exact artifact byte comparisons; six future-family full/filtered headers
+refuse the old reader before artifacts. Strict family/path/count/batch/procedure/
+accounting/transaction/spool behavior is delivered; source activation is still
+ST2/ST3, actual engine evidence T4 and final native manifest T5. London raw keep
+count interpretation and optional clock typing were hardened during this review.
+
+Before T3-ST2, prioritize a possible earlier combat lifetime defect under existing
+F3-E2-T3-ST2: temporary recording-off/controller replacement followed by restoration
+may revive an old capture. Reproduce with the actual capture and shared State;
+if confirmed, reuse the existing one-way engine permission tokens, assert no
+post-cutoff work/health/publication and fresh future questions still function.
+Keep its fix and meaningful tests separate from this consumer commit; then resume
+the already specified mulligan source/frame item. No new model/policy is selected.

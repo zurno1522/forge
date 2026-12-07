@@ -268,3 +268,22 @@ Source hashes/links/IDs/whitespace checked; no runtime tests/games or implemente
 schema claimed. All three F3 family designs are scoped proposals, not completed
 runtime epics. Next work must select a concrete implementation or the separate
 F4 charter/audit task, preserving feature order and native behavior.
+
+
+## Runtime implementation progress and consumer clarifications
+
+The design above is pinned to its original baseline. F3-E4-T2 ingress is now
+Complete (scoped). F3-E4-T3-ST1 [consumer review](Mulligan-Consumer-Review.md)
+and its linked receipt implement strict reading/export without producer activation.
+T3-ST2/ST3 still own bounded source and paired runtime activation; T4/T5 own actual
+native procedure facts/paths and final games. No design-only test/game claim above
+is retrospectively upgraded to runtime completion.
+
+Consumer clarifications preserve the original semantics: REQUEST_EXCEEDS_HAND
+applies to BOTTOM_BATCH, not London KEEP's historical rule tuck total after prior
+bottoming. Non-admitted questions may retain fixed native scalar entry/result/path
+facts, while hand/batch projections must remain unavailable; a null native result
+is still a known tag. Optional emission clocks remain actual positive native turn/
+phase scalars when present, independently of source-free Mulligan entry. A final
+hand size is a nonnegative native int32 cardinality. No model/knowledge authority
+or native rule/count policy is changed by these representation checks.
