@@ -143,6 +143,62 @@ final class AiPriorityObservation {
             catch (RuntimeException failure) { current.evaluationFailed(failure); return null; }
         }
 
+        void evaluationInputEmpty(final AiPriorityEvaluation value, final boolean nonnull) {
+            if (value == null) { return; }
+            final var current = nativeOwner();
+            if (current != null) {
+                try { current.evaluationInputEmpty(value, nonnull); }
+                catch (RuntimeException failure) { current.evaluationFailed(failure); }
+            }
+        }
+
+        void evaluationResultEmpty(final AiPriorityEvaluation value, final boolean empty) {
+            if (value == null) { return; }
+            final var current = nativeOwner();
+            if (current != null) {
+                try { current.evaluationResultEmpty(value, empty); }
+                catch (RuntimeException failure) { current.evaluationFailed(failure); }
+            }
+        }
+
+        void preliminaryPass(final AiPriorityEvaluation.Role role, final AiPriorityEvaluation value) {
+            final var current = nativeOwner();
+            if (current != null) {
+                try { current.preliminaryPass(role, value); }
+                catch (RuntimeException failure) { current.evaluationFailed(failure); }
+            }
+        }
+
+        void singleEvaluationPass(final AiPriorityEvaluation value) {
+            if (value == null) { return; }
+            final var current = nativeOwner();
+            if (current != null) {
+                try { current.singleEvaluationPass(value); }
+                catch (RuntimeException failure) { current.evaluationFailed(failure); }
+            }
+        }
+
+        void emptyPoolPass(final AiPriorityEvaluation value, final boolean counter, final boolean extra, final boolean error, final boolean discovery) {
+            if (value == null) { return; }
+            final var current = nativeOwner();
+            if (current != null) {
+                try { current.emptyPoolPass(value, counter, extra, error, discovery); }
+                catch (RuntimeException failure) { current.evaluationFailed(failure); }
+            }
+        }
+
+        AiPriorityWorkers.Bank beginWorker(final AiPriorityEvaluation evaluation) {
+            final var bank = beginWorker();
+            if (evaluation != null && bank != null) {
+                final var current = nativeOwner();
+                if (current != null) {
+                    try { current.bindEvaluation(evaluation, bank); }
+                    catch (RuntimeException failure) { current.evaluationFailed(failure); }
+                }
+            }
+            return bank;
+        }
+
         AiPriorityWorkers.Bank beginWorker() {
             final var current = nativeOwner();
             if (current == null) { return null; }
@@ -158,6 +214,11 @@ final class AiPriorityObservation {
 
         void workerFinished(final AiPriorityWorkers.Bank bank, final AiPriorityWorkers.GetOutcome get, final boolean cancel,
                 final Boolean joinInterrupted, final Boolean alive, final Boolean stop, final Boolean unsupported) {
+            workerFinished(bank, get, cancel, joinInterrupted, alive, stop, unsupported, null);
+        }
+
+        void workerFinished(final AiPriorityWorkers.Bank bank, final AiPriorityWorkers.GetOutcome get, final boolean cancel,
+                final Boolean joinInterrupted, final Boolean alive, final Boolean stop, final Boolean unsupported, final AiPriorityEvaluation evaluation) {
             final var current = nativeOwner();
             if (current == null || bank == null) { return; }
             try {
@@ -169,6 +230,10 @@ final class AiPriorityObservation {
                     final var candidates = current.beginCandidates();
                     if (candidates != null) { candidates.mergeWorker(bank); }
                 } catch (RuntimeException failure) { current.candidateFailed(failure); }
+            }
+            if (evaluation != null && bank.drained() != null) {
+                try { current.observeEvaluation(evaluation, bank, bank.drained().extraOffered()); }
+                catch (RuntimeException failure) { current.evaluationFailed(failure); }
             }
         }
 

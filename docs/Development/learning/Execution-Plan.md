@@ -14,7 +14,7 @@ current/prior-scope defects before progressing, and new gaps owned/reprioritized
 **F3-E2-T2–T6** and the initial combat diagnostic epic are Complete (scoped),
 including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
-activation. Current selection is **F3-E3-T4-ST6**, native caller/fixed discovery-fact causal integration after completed inactive causal foundation and exact causal design and intermediate actual scalar source gate, native activation, inactive bridge and direct coordinator
+activation. Current selection is **F3-E3-T4-ST6**, final strict actual ST6 artifact gate and scoped T4 exit review after completed causal integration, foundation and exact causal design and intermediate actual scalar source gate, native activation, inactive bridge and direct coordinator
 HEURISTIC integration and primitive permission prerequisite, before scalar worker probes, after
 completed ST5 procedure-only evidence, ST3 design repair and ST4 actual gate,
 coordinator stage/pass-cause evidence and paired reactive recording/reader/action/collector actual validation,
@@ -2625,3 +2625,30 @@ actual later-filter/error/hold/fallback/veto precedence. Preserve native operati
 results/errors, interruption and old wrappers; meaningful actual native/FutureTask
 and refusal/legacy tests plus gap review precede the next commit. Final strict
 ST6 artifacts/T4 exit and T5 manifest remain later; broader owners are unchanged.
+
+
+## F3-E3-T4-ST6 causal integration completion / final actual gate selection
+
+[404 passing Java cases](../assessments/F3-E3-T4/evaluation-native-validation.json),
+including 25 actual causal caller/FutureTask/fault cases, and 530 Python cases
+validate explicit current role/bank/result witnesses. Earlier before-land/ETB
+failures never become later final causes; partial approval/get discard,
+interruption, fallback, retained discovery/filtering, later caught error/hold/
+search fallback and final veto remain distinct. Existing boolean results are
+reused once, native operations/results/errors remain unchanged and compiled
+lambda parameters have no new root/token/provider capture.
+
+Review found and repaired new metadata fault containment before commit: four
+optional bind/observe/result/disposition Expired cases falsely became native
+AI_TIMEOUT. Negative proof is 21 pass/four fail; all pass after coordinator health
+containment, preserving native evaluation once and COMPLETED/UNKNOWN. No current
+causal integration bug remains unassigned. No schema/helper ID/model/allowance or
+native worker termination change is introduced; candidate scope remains partial
+across omitted native policy/legality and compound/discovery/shortcut internals.
+
+Select final clean-source strict ST6 actual game/fixture/export/old-reader/native
+ordering gate next, then T4 scoped acceptance/gap review before T5's broader
+manifest. Compare known new pass causes honestly while retaining identical
+heuristic native returns/engine order and pre-start shuffles; do not require
+wall-time MC equivalence or invent rare natural failure witnesses. The missing
+wire helper ordinal remains T5 inventory/F2 future contract, not an implicit ID.

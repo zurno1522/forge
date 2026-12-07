@@ -78,7 +78,7 @@ public class AiPriorityWorkerNativeTest extends AITest {
         Assert.assertEquals(row.get("workerOutcome"), switch (kind) { case "EXPIRED" -> "EXPIRED"; case "RETURN" -> "RETURNED"; default -> "THREW"; });
         Assert.assertEquals(row.get("cancelRequested"), kind.equals("RUNTIME") || kind.equals("ERROR"));
         Assert.assertNull(row.get("stopAttempted")); Assert.assertNull(f.game.getEventObservationFailure()); Assert.assertEquals(f.parents.get(0).get("status"), "COMPLETED");
-        Assert.assertEquals(f.parents.get(0).get("passCause"), "UNKNOWN", "Causal attribution is deliberately later ST6"); Assert.assertFalse(AiPlanningSuppression.active()); close(f);
+        Assert.assertEquals(f.parents.get(0).get("passCause"), "UNKNOWN", "A helper alone has no actual final caller/result witness"); Assert.assertFalse(AiPlanningSuppression.active()); close(f);
     }
 
     @Test(groups = {"UnitTest", "fast"})

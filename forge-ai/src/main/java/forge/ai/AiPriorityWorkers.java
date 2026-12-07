@@ -18,7 +18,7 @@ final class AiPriorityWorkers {
     record Scalar(Long abilityId, Long sourceId, AiPlayDecision opinion, AiPriorityCandidates.Check canPlay,
                   AiPriorityCandidates.Check canTarget, AiPriorityCandidates.Check canPay) { }
     record Drain(List<Scalar> rows, boolean scalarComplete, String scalarReason, WorkerOutcome workerOutcome,
-                 boolean observationFailed) { }
+                 boolean observationFailed, boolean extraOffered) { }
 
     /** No native object, owner, capture, parent, State, Throwable, observer, callback or supplier field. */
     static final class Sink {
@@ -31,9 +31,9 @@ final class AiPriorityWorkers {
         private final AtomicInteger state = new AtomicInteger(); // open, closing, immutable cutoff
         private final AtomicLong workerThread = new AtomicLong();
         private volatile int next, committed, outcome;
-        private volatile boolean failed, truncated, unbound, scalarClosed, interrupted;
+        private volatile boolean failed, truncated, unbound, scalarClosed, interrupted, extraOffered;
         private int frozenCount, frozenNext, frozenOutcome;
-        private boolean frozenFailed, frozenTruncated, frozenUnbound, frozenRevoked, frozenScalarClosed, frozenInterrupted;
+        private boolean frozenFailed, frozenTruncated, frozenUnbound, frozenRevoked, frozenScalarClosed, frozenInterrupted, frozenExtraOffered;
         private Drain drained;
 
         private Sink(final int capacity, final boolean scalarScope, final String limitReason,
@@ -88,6 +88,7 @@ final class AiPriorityWorkers {
         void returned() { terminal(1); }
         void expired() { terminal(2); }
         void threw() { terminal(3); }
+        void offeredExtra() { if (!extraOffered && workerOpen()) { extraOffered = true; } }
         private void terminal(final int value) { if (workerOpen()) { outcome = value; } }
 
         /** Fixed primitive cutoff only; never waits for an in-flight getter or native computation. */
@@ -96,6 +97,7 @@ final class AiPriorityWorkers {
             frozenCount = committed; frozenNext = next; frozenOutcome = outcome;
             frozenFailed = failed; frozenTruncated = truncated; frozenUnbound = unbound;
             frozenRevoked = !permitted(); frozenScalarClosed = scalarClosed; frozenInterrupted = interrupted;
+            frozenExtraOffered = extraOffered;
             state.set(2);
         }
 
@@ -115,7 +117,7 @@ final class AiPriorityWorkers {
         private Drain drain() {
             close();
             // A concurrent root cutoff has already revoked publication; do not wait on its closer.
-            if (state.get() != 2) { return new Drain(List.of(), false, "CLOSED", WorkerOutcome.UNKNOWN, false); }
+            if (state.get() != 2) { return new Drain(List.of(), false, "CLOSED", WorkerOutcome.UNKNOWN, false, false); }
             if (drained != null) { return drained; }
             final var rows = new ArrayList<Scalar>();
             final var checks = AiPriorityCandidates.Check.values(); final var opinions = AiPlayDecision.values();
@@ -127,7 +129,7 @@ final class AiPriorityWorkers {
             }
             final String reason = !scalarScope ? "UNSUPPORTED" : frozenRevoked ? "CLOSED" : frozenFailed ? "CAPTURE_FAILED"
                     : frozenInterrupted ? "INTERRUPTED" : frozenScalarClosed ? "CLOSED" : frozenTruncated ? limitReason : frozenUnbound || frozenNext != frozenCount || frozenOutcome == 0 ? "UNBOUND_REFERENCE" : null;
-            drained = new Drain(List.copyOf(rows), reason == null, reason, WorkerOutcome.values()[frozenOutcome], frozenFailed);
+            drained = new Drain(List.copyOf(rows), reason == null, reason, WorkerOutcome.values()[frozenOutcome], frozenFailed, frozenExtraOffered);
             return drained;
         }
     }
@@ -194,7 +196,7 @@ final class AiPriorityWorkers {
         return bank(scalarScope, MAX_SCALARS, null);
     }
 
-    /** Inactive bridge API: production keeps the procedure-only overload until source activation. */
+    /** Only a successfully charged bank may reserve this question's candidate capacity. */
     Bank bank(final AiPriorityCandidates candidates) {
         if (!capture.coordinatorThread() || candidates == null || !candidates.belongsTo(capture)) { return null; }
         final int maximum = candidates.workerCapacity();

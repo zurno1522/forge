@@ -76,7 +76,7 @@ public class AiPriorityCoordinatorTest extends AITest {
         Assert.assertNull(f.owner.chooseSpellAbilityToPlayWithContext(request(f)));
         Assert.assertEquals(f.parents.size(), 1); Assert.assertEquals(stages(f).get("coverage"), "COMPLETE");
         Assert.assertEquals(f.parents.get(0).get("passCause"), switch (branch) {
-            case "WAIT" -> "WAIT_FOR_MAIN"; case "OWN_STACK" -> "OWN_STACK_NO_RESPONSE"; default -> "UNKNOWN";
+            case "WAIT" -> "WAIT_FOR_MAIN"; case "OWN_STACK" -> "OWN_STACK_NO_RESPONSE"; default -> "NO_APPROVED_CANDIDATES";
         });
         Assert.assertEquals(points(f), switch (branch) {
             case "WAIT" -> List.of("POLICY_BRANCH"); case "OWN_STACK" -> List.of("MUST_RESPOND");

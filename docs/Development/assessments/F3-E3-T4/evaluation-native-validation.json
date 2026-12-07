@@ -1,0 +1,57 @@
+{
+  "task": "F3-E3-T4-ST6",
+  "increment": "Native exact caller/result causality and fixed discovery fact",
+  "baseRevision": "a5c9fa0d3b6",
+  "javaCases": 404,
+  "newCausalNativeCases": 25,
+  "javaLog": "/workspace/work/priority-causal-native-final-tests.log",
+  "pythonCases": 530,
+  "pythonLog": "/workspace/work/priority-causal-python-tests.log",
+  "negativeProof": {
+    "log": "/workspace/work/priority-causal-native-unit/red-metadata.log",
+    "source": "/workspace/work/priority-causal-native-unit/AiPriorityObservation.before-metadata-fix.java",
+    "sourceReceipt": "/workspace/work/priority-causal-native-unit/red-metadata-source.json",
+    "cases": 25,
+    "passed": 21,
+    "failed": 4,
+    "points": [
+      "BIND",
+      "OBSERVE",
+      "RESULT",
+      "DISPOSITION"
+    ],
+    "reason": "Optional causal metadata Expired escaped and rewrote native COMPLETED as AI_TIMEOUT."
+  },
+  "evidence": [
+    "Actual configured public caller/real FutureTask distinguishes normal exhausted input, worker expiry, get Runtime/Error failure and nonnull native instance, without changing outer COMPLETED status.",
+    "Actual preliminary before-land/ETB failed helper followed by normal empty keeps UNKNOWN, never borrowing that earlier EVALUATION_ERROR. A later successful native return retains its actual instance/card and no pass cause. Counts are scoped to the target card, leaving independent native assessments separate.",
+    "Actual reactive config fallback/empty pool use current helper facts; absent token or real insufficient-bank reservation leaves UNKNOWN. The budget case proves token issuance succeeded before the actual bank refused.",
+    "Actual get interruption keeps EVALUATION_INTERRUPTED and COMPLETED. Discovery followed by combat filtering, including extras retained after get ERROR, remains UNKNOWN rather than invented exhausted/error causality.",
+    "Actual caught counter-extra target failure refuses otherwise normal empty-input exhaustion; later search hold or successful search-error fallback retains its own native result/cause; final own-stack veto overrides current evaluation error.",
+    "Four actual causal metadata fault points reproduce wrong AI_TIMEOUT before repair and pass after Runtime/Expired containment. Native policy still runs exactly once and original observation health is visible rather than native timeout.",
+    "Compiled lambda retains existing Sink/native arguments only, no evaluation token, Invocation, Bank, root/State/provider/Throwable."
+  ],
+  "review": [
+    "Existing single isEmpty and approved.addAll return values are captured once; no extra selector, predicate, check, list traversal/size, native wait/get/cancel/join/alive/stop/deadline or RNG call.",
+    "Private primitive extraOffered is set at original extra-add branches and frozen in private Drain under the existing control reservation. Negative discovery requires known worker termination; cancellation never proves death.",
+    "Five one-shot three-unit role factories use original State/512/shared allowance. Earlier incomplete evidence only vetoes normal-exhaustion claims; current call/bank/result authority is explicit and cannot be filled retroactively.",
+    "Review repaired optional Runtime/Expired containment at every new causal dispatch before commit. Health does not rewrite native status or skip the native computation.",
+    "Candidate projections stay partial because selected diagnostic hooks do not enumerate complete native policy/legality domains or compound/discovery/shortcut internals. Existing UNKNOWN checks and T5/F2 scope ownership remain explicit.",
+    "No new wire field/helper ID, model input/eligibility, database, native worker termination correction or learned policy. No current causal integration defect remains unassigned."
+  ],
+  "remaining": [
+    "Final clean-source strict actual ST6 game/fixture/export/ordering/old-reader gate and scoped T4 exit review.",
+    "T5 final broader branch/resource/retirement manifest, including missing wire helper ordinal and honest diagnostic coverage limits."
+  ],
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/AiController.java": "ebe7179c5a93c63dcb806d4b2160636b30e0175e421754d8964e5b76b0761529",
+    "forge-ai/src/main/java/forge/ai/AiPriorityObservation.java": "8fbd23d07855e5e394f8d32b21410485d1ca89df0655e0824bafd0aa677243f8",
+    "forge-ai/src/main/java/forge/ai/AiPriorityWorkers.java": "db4213a7cff105616a5fa37ff7299a1aff8302d7be8f0b181cc0ea04fd7e5ff8",
+    "forge-ai/src/main/java/forge/ai/AiPriorityDecisionRecorder.java": "8a00fea19708bb688657e1adc9a39ae42fdae6e8b96e0b5241309317178b7fa1",
+    "forge-ai/src/main/java/forge/ai/AiPriorityCapture.java": "6f2dcac7091c03d7a9670592610700754c002d832ce540814a2050306ea20a24",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPriorityCausalNativeTest.java": "bfb9e96faf6d0407bd0ed8907fea0336a664760b25900450c19b2b2c737d4d41",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPriorityCoordinatorTest.java": "35619b8d59d4efa9658a1de0c76e9069e4fa47040d7f0833f4bc43959f0a4b17",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPriorityWorkerNativeTest.java": "90ea5de28d4c7614a569c9f41c47896e827f706f3a4bdfcff1f105d7d1e090e2",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPriorityEvaluationTest.java": "744bbd8baff4f3d7bbf5d5f116c0534ce45285e5108f19e7d6b3ff2a1a912418"
+  }
+}

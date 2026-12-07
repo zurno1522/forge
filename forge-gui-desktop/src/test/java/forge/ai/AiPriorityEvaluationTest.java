@@ -25,7 +25,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 
-/** Inactive causal module: actual recorder/pool/token authority, native facts and immutable publication. */
+/** Causal module: actual recorder/pool/token authority, controlled facts and immutable publication. */
 public class AiPriorityEvaluationTest extends AITest {
     private record Fixture(Game game, Player player, PlayerControllerAi owner, AiPriorityCapture capture,
                            AiPriorityDecisionRecorder recorder, List<Map<String, Object>> parents) { }

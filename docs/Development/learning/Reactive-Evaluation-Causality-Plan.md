@@ -1,6 +1,6 @@
 # F3-E3-T4-ST6: exact helper-to-final-null causality
 
-**Design and inactive causal foundation Complete (scoped); native integration selected next.** Baseline
+**Design, foundation and native caller integration Complete (scoped); final actual ST6 gate next.** Baseline
 `b7943fc87f9` includes the [completed intermediate scalar gate](Reactive-Worker-Scalar-Artifact-Review.md).
 Source activation is delivered; final-null worker relationships still stay UNKNOWN.
 This design populates existing passCause values, without another wire field,
@@ -171,3 +171,28 @@ Production native callers still do not use these APIs. Select the separate
 native caller/fixed discovery-fact integration next, with actual FutureTask/
 helper/precedence/interruption/missingness and legacy tests from the plan above.
 The final strict actual ST6 gate remains required before scoped T4 completion.
+
+
+## Native integration completion/review
+
+The [native causal receipt](../assessments/F3-E3-T4/evaluation-native-validation.json)
+records 404 passing Java cases, including 25 actual causal caller/FutureTask/fault
+cases, and 530 Python cases. Current normal/expiry/error/interruption versus
+preliminary failure, missing token/bank, discovery retained after get failure,
+later filtering/caught error/hold/fallback and veto preserve actual native results
+and distinct causes/statuses. Target-card counts and actual selected instance/card
+are checked separately from independent native assessments. Compiled lambda
+parameters confirm no causal/root/token/provider capture beyond the existing Sink.
+
+Review found an introduced fault-containment hole: optional metadata Expired at
+bind/observe/result/disposition escaped as native AI_TIMEOUT. Four regressions
+fail before repair (21 pass/four fail) and pass with coordinator Runtime/Expired
+health containment at every new causal dispatch. Native evaluation still runs
+once; raw parent status stays COMPLETED/UNKNOWN on those observation faults.
+No current causal integration defect remains unassigned.
+
+Source activation populates existing passCause values only; private discovery
+metadata is not a wire field. Candidate projections remain partial across omitted
+native policy/legality/compound/discovery internals. Select the final clean-source
+strict actual ST6 gate and T4 scoped review next; T5 still owns the final broader
+manifest and the known absent per-row helper ordinal, with future model joins F2.

@@ -2022,13 +2022,15 @@ public class AiController {
                 player.getCardsIn(ZoneType.Hand), CardPredicates.hasSVar("PlayBeforeLandDrop")
         );
         if (!playBeforeLand.isEmpty()) {
+            final var evaluation = source == null ? null : source.beginEvaluation(AiPriorityEvaluation.Role.BEFORE_LAND);
             SpellAbility wantToPlayBeforeLand = chooseSpellAbilityToPlayFromList(
-                    ComputerUtilAbility.getSpellAbilities(playBeforeLand, player), false, source
+                    ComputerUtilAbility.getSpellAbilities(playBeforeLand, player), false, source, evaluation
             );
             if (wantToPlayBeforeLand != null) {
                 if (source != null) { source.branch(AiPriorityStages.Branch.BEFORE_LAND); }
                 return singleSpellAbilityList(wantToPlayBeforeLand);
             }
+            if (source != null) { source.preliminaryPass(AiPriorityEvaluation.Role.BEFORE_LAND, evaluation); }
         }
 
         CardCollection landsWannaPlay = ComputerUtilAbility.getAvailableLandsToPlay(game, player);
@@ -2310,11 +2312,13 @@ public class AiController {
             }
             heuristicCounter = counter;
 
-            SpellAbility counterETB = chooseSpellAbilityToPlayFromList(getPossibleETBCounters(), false, source);
+            final var etbEvaluation = source == null ? null : source.beginEvaluation(AiPriorityEvaluation.Role.ETB);
+            SpellAbility counterETB = chooseSpellAbilityToPlayFromList(getPossibleETBCounters(), false, source, etbEvaluation);
             if (counterETB != null) {
                 if (source != null) { source.branch(AiPriorityStages.Branch.ETB_COUNTER_RETURN); }
                 return counterETB;
             }
+            if (source != null) { source.preliminaryPass(AiPriorityEvaluation.Role.ETB, etbEvaluation); }
         }
 
         if (saList.isEmpty()) {
@@ -2475,7 +2479,9 @@ public class AiController {
             }
         } else {
             if (source != null) { source.branch(AiPriorityStages.Branch.HEURISTIC); source.fallback(AiPriorityStages.Fallback.HEURISTIC_ONLY); }
-            chosenSa = chooseSpellAbilityToPlayFromList(saList, true, source);
+            final var evaluation = source == null ? null : source.beginEvaluation(AiPriorityEvaluation.Role.FINAL_HEURISTIC);
+            chosenSa = chooseSpellAbilityToPlayFromList(saList, true, source, evaluation);
+            if (source != null && chosenSa == null) { source.singleEvaluationPass(evaluation); }
         }
 
         if (topOwnedByAI && !mustRespond && chosenSa != ComputerUtilAbility.getFirstCopySASpell(saList)) {
@@ -2492,8 +2498,15 @@ public class AiController {
 
     private SpellAbility chooseSpellAbilityToPlayFromList(final List<SpellAbility> all, boolean skipCounter,
             final AiPriorityObservation.Invocation source) {
-        final List<SpellAbility> chosen = chooseSpellAbilitiesToPlayFromList(all, skipCounter, 1, null, source);
-        return chosen.isEmpty() ? null : chosen.get(0);
+        return chooseSpellAbilityToPlayFromList(all, skipCounter, source, null);
+    }
+
+    private SpellAbility chooseSpellAbilityToPlayFromList(final List<SpellAbility> all, boolean skipCounter,
+            final AiPriorityObservation.Invocation source, final AiPriorityEvaluation evaluation) {
+        final List<SpellAbility> chosen = chooseSpellAbilitiesToPlayFromList(all, skipCounter, 1, null, source, evaluation);
+        final boolean empty = chosen.isEmpty();
+        if (source != null) { source.evaluationResultEmpty(evaluation, empty); }
+        return empty ? null : chosen.get(0);
     }
 
     /** Result of the last flat Monte Carlo decision (null if the last choice was made by the heuristics alone). */
@@ -2555,7 +2568,11 @@ public class AiController {
         final FlatMonteCarloPicker.Config cfg = flatMonteCarloConfig();
         if (cfg == null || !cfg.reactive) {
             if (source != null) { source.fallback(cfg == null ? AiPriorityStages.Fallback.NO_BUDGET : AiPriorityStages.Fallback.NO_CONFIG); }
-            return heuristicCounter != null ? heuristicCounter : chooseSpellAbilityToPlayFromList(saList, true, source);
+            if (heuristicCounter != null) { return heuristicCounter; }
+            final var evaluation = source == null ? null : source.beginEvaluation(AiPriorityEvaluation.Role.REACTIVE_FALLBACK);
+            final var fallback = chooseSpellAbilityToPlayFromList(saList, true, source, evaluation);
+            if (source != null && fallback == null) { source.singleEvaluationPass(evaluation); }
+            return fallback;
         }
         if (mode == FlatMonteCarloPicker.Mode.END_STEP) {
             // each sample plays a whole turn on (untap, draw, main phase, combat), several times a main phase rollout
@@ -2567,8 +2584,11 @@ public class AiController {
         if (heuristicCounter != null) {
             approved.add(heuristicCounter);
         }
-        approved.addAll(chooseSpellAbilitiesToPlayFromList(saList, true,
-                discover ? cfg.maxCandidates * 2 : cfg.maxCandidates, discover ? extras : null, source));
+        final var evaluation = source == null ? null : source.beginEvaluation(AiPriorityEvaluation.Role.REACTIVE_POOL);
+        final boolean helperAdded = approved.addAll(chooseSpellAbilitiesToPlayFromList(saList, true,
+                discover ? cfg.maxCandidates * 2 : cfg.maxCandidates, discover ? extras : null, source, evaluation));
+        if (source != null) { source.evaluationResultEmpty(evaluation, !helperAdded); }
+        boolean counterExtraSupplied = false, counterExtraError = false;
         // counterspells the heuristics did not want to use are still worth a look against a big spell
         if (top != null && mode == FlatMonteCarloPicker.Mode.RESPOND) {
             // Counterspells with an alternative cost (Force of Will, Daze, Force of Negation...) are separate plays that
@@ -2617,12 +2637,14 @@ public class AiController {
                             payCheck = payable ? AiPriorityCandidates.Check.PASS : AiPriorityCandidates.Check.FAIL;
                             if (payable && (!guarded || GuardedAbilities.worthIt(player, counter, top))) {
                                 extras.add(counter);
+                                counterExtraSupplied = true;
                             } else {
                                 counter.resetTargets();
                             }
                         }
                     }
                 } catch (final RuntimeException e) {
+                    counterExtraError = true;
                     counter.resetTargets(); // not castable after all
                 }
                 if (source != null) { source.counterChecks(assessment, playCheck, targetCheck, payCheck); }
@@ -2644,6 +2666,7 @@ public class AiController {
         final List<SpellAbility> shown = FlatMonteCarloPicker.diversify(approved, cfg.maxCandidates);
         FlatMonteCarloStats.noteReactivePoint(mode, shown.size() + extras.size());
         if (shown.isEmpty() && extras.isEmpty()) {
+            if (source != null) { source.emptyPoolPass(evaluation, heuristicCounter != null, counterExtraSupplied, counterExtraError, discover); }
             return null; // nothing to do with this priority: pass, at no cost
         }
         try {
@@ -3222,8 +3245,15 @@ public class AiController {
 
     private List<SpellAbility> chooseSpellAbilitiesToPlayFromList(final List<SpellAbility> all, boolean skipCounter, final int maxResults,
             final List<SpellAbility> extrasOut, final AiPriorityObservation.Invocation source) {
-        if (all == null || all.isEmpty())
+        return chooseSpellAbilitiesToPlayFromList(all, skipCounter, maxResults, extrasOut, source, null);
+    }
+
+    private List<SpellAbility> chooseSpellAbilitiesToPlayFromList(final List<SpellAbility> all, boolean skipCounter, final int maxResults,
+            final List<SpellAbility> extrasOut, final AiPriorityObservation.Invocation source, final AiPriorityEvaluation evaluation) {
+        if (all == null || all.isEmpty()) {
+            if (source != null) { source.evaluationInputEmpty(evaluation, all != null); }
             return Collections.emptyList();
+        }
 
         if (ComputerUtilAbility.sortSpellAbilities(all)) { // put best spells first
             reportSortFallback(all);
@@ -3239,7 +3269,7 @@ public class AiController {
         final long deadlineNanos = AITimeoutTracker.deadlineNanos(aiId, timeoutNanos);
         final AiDecisionRecorder decision = decisionRecorder;
         final boolean suppressPlanning = AiPlanningSuppression.active();
-        final var bank = source == null ? null : source.beginWorker();
+        final var bank = source == null ? null : source.beginWorker(evaluation);
         final var sink = bank == null ? null : bank.sink;
         AiPriorityWorkers.GetOutcome getOutcome = null;
         boolean cancelRequested = false;
@@ -3348,6 +3378,7 @@ public class AiController {
                                         // never approved by the heuristics: only a play for the rollouts to weigh, and only with discovery
                                         if (extrasOut != null && isLegalDiscovery(sa, opinion)) {
                                             extrasOut.add(sa);
+                                            if (sink != null) { sink.offeredExtra(); }
                                         }
                                         continue;
                                     }
@@ -3357,6 +3388,7 @@ public class AiController {
                                         }
                                         if (extrasOut != null && isLegalDiscovery(sa, opinion)) {
                                             extrasOut.add(sa);
+                                            if (sink != null) { sink.offeredExtra(); }
                                         }
                                         continue;
                                     }
@@ -3461,12 +3493,12 @@ public class AiController {
             }
         } catch (RuntimeException | Error nativeFailure) {
             if (source != null) {
-                try { source.workerFinished(bank, getOutcome, cancelRequested, joinInterrupted, aliveAtCheck, stopAttempted, stopUnsupported); }
+                try { source.workerFinished(bank, getOutcome, cancelRequested, joinInterrupted, aliveAtCheck, stopAttempted, stopUnsupported, evaluation); }
                 catch (Error observationFailure) { if (observationFailure != nativeFailure) { nativeFailure.addSuppressed(observationFailure); } }
             }
             throw nativeFailure;
         }
-        if (source != null) { source.workerFinished(bank, getOutcome, cancelRequested, joinInterrupted, aliveAtCheck, stopAttempted, stopUnsupported); }
+        if (source != null) { source.workerFinished(bank, getOutcome, cancelRequested, joinInterrupted, aliveAtCheck, stopAttempted, stopUnsupported, evaluation); }
         return chosen;
     }
 

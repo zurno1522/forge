@@ -79,7 +79,7 @@ final class AiPriorityDecisionRecorder {
         }
     }
 
-    /** Coordinator-only partial scope until the worker source points are wired and reviewed. */
+    /** Coordinator-only partial scope; omitted policy internals are outside these diagnostic rows. */
     AiPriorityCandidates beginCandidates() {
         if (!capture.coordinatorThread() || !capture.selectionOpen()) { return null; }
         synchronized (this) {
@@ -135,7 +135,7 @@ final class AiPriorityDecisionRecorder {
         else if (capture.selectionOpen()) { capture.observationFailure(failure); }
     }
 
-    /** Inactive caller API: one paid attempt per role, outside the lifetime lock. */
+    /** One paid attempt per role, outside the lifetime lock. */
     AiPriorityEvaluation beginEvaluation(final AiPriorityEvaluation.Role role) {
         if (role == null || !capture.coordinatorThread() || !capture.selectionOpen()) { return null; }
         final int index = role.ordinal(), bit = 1 << index;

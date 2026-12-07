@@ -90,7 +90,7 @@ final class AiPriorityCapture {
                 ? reason() : reservationFailure == null ? reason() : reservationFailure;
     }
 
-    /** Source-point probes are a later increment; missing diagnostics cannot imply an empty observed pool. */
+    /** Missing diagnostic scope cannot imply an empty observed pool. */
     Map<String, Object> unsupportedDiagnostics() {
         return unavailable(open() && !captureClosed && !Thread.currentThread().isInterrupted()
                 && stopReason == null ? "UNSUPPORTED" : reason());
