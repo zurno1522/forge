@@ -74,3 +74,10 @@ Select F3-E3-T5-ST1 source/witness/compatibility/resource/retirement manifest ne
 then ST2 final initial-family exit/hierarchy review. Repair any demonstrated
 current/prior-scope defect before proceeding; no new model/benchmark scope follows
 from closing T4.
+
+
+T5's source audit found a positive early-shortcut validation gap and repaired it
+under T4 before continuing: [406 passing Java cases](../assessments/F3-E3-T4/shortcut-followup-validation.json)
+now include direct configured before-land/ETB successful caller returns, exact
+instance/card and no subsequent helper. Production hashes remain identical to
+the final actual producer; historical artifact/count evidence above is unchanged.

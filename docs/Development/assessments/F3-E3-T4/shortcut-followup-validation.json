@@ -1,0 +1,20 @@
+{
+  "task": "F3-E3-T4-ST6",
+  "increment": "T5 audit follow-up: positive preliminary native shortcuts",
+  "baseRevision": "de110d19142",
+  "javaCases": 406,
+  "newCausalNativeCases": 2,
+  "javaLog": "/workspace/work/priority-shortcut-followup-tests.log",
+  "productionUnchangedSinceActualProducer": "ed60922ec5f",
+  "productionHashesRechecked": true,
+  "evidence": [
+    "Actual configured original native caller/FutureTask succeeds on before-land Opt and ETB Frilled Mystic early branches.",
+    "Actual target selected instance/card, one target assessment and one owned worker receipt are preserved; reached shortcut stage is exact and no later ordinary/reactive helper runs.",
+    "Native affordability/host cast-SA cleanup remains real, parent is COMPLETED/NONNULL_LIST with null passCause and no observer health failure."
+  ],
+  "review": [
+    "This closes a T4 validation gap found by T5 source/witness inventory. No production behavior/source change or redundant game rerun.",
+    "406 selected Java cases pass. No current shortcut validation defect remains unassigned; other declared unwitnessed branches stay honest manifest limits."
+  ],
+  "testSha256": "2da94ad0bf3f335b38a6e45ed10873b7180a356f4aee32b5205b83ac7c4d32d6"
+}

@@ -88,6 +88,29 @@ public class AiPriorityCausalNativeTest extends AITest {
         Assert.assertEquals(parent(f).get("passCause"), success ? null : "UNKNOWN"); Assert.assertNull(f.game.getEventObservationFailure()); close(f);
     }
 
+    @DataProvider public Object[][] shortcuts() { return new Object[][] {{"BEFORE_LAND"}, {"ETB_COUNTER_RETURN"}}; }
+    @Test(dataProvider = "shortcuts", groups = {"UnitTest", "fast"})
+    public void successfulPreliminaryShortcutReturnsItsActualInstanceWithoutContinuingToAnotherHelper(String branch) throws Exception {
+        final var f = fixture(branch.equals("BEFORE_LAND") ? "Opt" : "Frilled Mystic", false);
+        addCardToZone("Island", f.player, ZoneType.Battlefield);
+        if (branch.equals("BEFORE_LAND")) { f.card.setSVar("PlayBeforeLandDrop", "True"); }
+        else {
+            addCardToZone("Island", f.player, ZoneType.Battlefield); addCardToZone("Forest", f.player, ZoneType.Battlefield); addCardToZone("Forest", f.player, ZoneType.Battlefield);
+            final var top = addCardToZone("Lightning Bolt", f.other, ZoneType.Hand).getFirstSpellAbility(); top.setActivatingPlayer(f.other); top.getTargets().add(f.player); top.setHostCard(f.game.getAction().moveToStack(top.getHostCard(), top)); f.game.getStack().add(top); f.game.getPhaseHandler().setPriority(f.player);
+            Mockito.doReturn(true).when(f.brain).checkETBEffects(Mockito.eq(f.card), Mockito.any(), Mockito.eq(ApiType.Counter));
+        }
+        final var calls = new AtomicInteger(); final var selected = new AtomicReference<SpellAbility>();
+        Mockito.doAnswer(call -> { final SpellAbility assessed = call.getArgument(0); if (assessed.getHostCard() != f.card) { return AiPlayDecision.CantPlayAi; }
+            calls.incrementAndGet(); selected.set(assessed); return AiPlayDecision.WillPlay;
+        }).when(f.brain).canPlaySa(Mockito.any());
+        final var result = f.owner.chooseSpellAbilityToPlayWithContext(request(f)); Assert.assertNotNull(result); Assert.assertEquals(result.size(), 1); Assert.assertSame(result.get(0), selected.get()); Assert.assertSame(result.get(0).getHostCard(), f.card);
+        Assert.assertEquals(calls.get(), 1); Assert.assertEquals(procedures(f).size(), 1); Assert.assertEquals(((Map<?, ?>) procedures(f).get(0)).get("getOutcome"), "RETURNED");
+        final var stages = (List<?>) ((Map<?, ?>) parent(f).get("stages")).get("value");
+        final var branches = stages.stream().map(r -> (Map<?, ?>) r).filter(r -> r.get("point").equals("POLICY_BRANCH")).map(r -> ((Map<?, ?>) r.get("body")).get("branch")).toList();
+        Assert.assertEquals(branches, List.of(branch), "No subsequent ordinary/reactive selection after the native shortcut");
+        Assert.assertEquals(parent(f).get("status"), "COMPLETED"); Assert.assertEquals(parent(f).get("nativeReturn"), "NONNULL_LIST"); Assert.assertNull(parent(f).get("passCause")); Assert.assertNull(f.card.getCastSA()); Assert.assertNull(f.game.getEventObservationFailure()); close(f);
+    }
+
     @DataProvider public Object[][] reactiveKinds() { return new Object[][] {{"FALLBACK_NORMAL", "FALLBACK_NO_PLAY"}, {"FALLBACK_ERROR", "EVALUATION_ERROR"}, {"POOL_NORMAL", "NO_APPROVED_CANDIDATES"}, {"POOL_ERROR", "EVALUATION_ERROR"}}; }
     @Test(dataProvider = "reactiveKinds", groups = {"UnitTest", "fast"})
     public void actualReactiveConfigFallbackAndEmptyPoolUseTheirCurrentHelperWitness(String kind, String expected) throws Exception {

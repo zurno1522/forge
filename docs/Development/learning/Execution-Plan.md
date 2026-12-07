@@ -2687,3 +2687,38 @@ This is manifest/review work; no new runtime scope or model is selected by it.
 exit/hierarchy/gap disposition and next concrete mulligan selection. Keep T6
 broader lineage and F2/F4/F5 authorities separate. Both subtasks have their own
 review/commit; update the feature/epic registry and roadmap at final exit.
+
+
+## T5-ST1 audit finding / selected T4-ST6 positive-shortcut validation follow-up
+
+Source/test inventory found that successful BEFORE_LAND and ETB_COUNTER_RETURN
+were implemented but lacked direct native-caller regressions proving immediate
+return. Existing helper-positive and preliminary-failure/later-success cases do
+not exercise those early-return continuations. This is a current/prior T4
+validation gap, not a new policy/schema feature; fix it before continuing T5-ST1.
+
+Select a tests-only T4-ST6 follow-up: drive the actual configured original caller,
+real worker and those two native early branches with controlled fixed policy.
+Assert exact target selected instance/card, one target assessment, one owned
+worker receipt, reached shortcut stage, no subsequent heuristic/search helper,
+nonnull/native COMPLETED and null passCause. Preserve original affordability/
+cleanup and all existing checks; no production change or game gate rerun is
+needed if this changes only tests. Run appropriate focused/native regressions,
+review and commit separately, then resume T5-ST1's manifest. Keep other unwitnessed
+branches honestly assigned in the manifest rather than inventing natural coverage.
+
+
+## T4 positive-shortcut follow-up completion / T5-ST1 resumed
+
+The [follow-up receipt](../assessments/F3-E3-T4/shortcut-followup-validation.json)
+records **406 passing Java cases**, including two added actual configured caller/
+worker positive BEFORE_LAND/ETB_COUNTER_RETURN regressions. Exact selected native
+instance/card, real affordability/cleanup, one target assessment/worker receipt,
+reached shortcut stage and immediate return without a later helper are preserved.
+Parent stays COMPLETED/NONNULL_LIST with null cause. No current shortcut validation
+gap remains unassigned. All production hashes still match final actual producer
+ed60922ec5f, so no redundant game gate was run for this tests-only repair.
+
+Resume selected F3-E3-T5-ST1 manifest/review, keeping the completed T4 runtime and
+explicit unexercised/native-scope limits distinct. ST2 final family/hierarchy
+review and next concrete mulligan selection follow that manifest's own exit.
