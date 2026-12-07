@@ -1,6 +1,6 @@
 # F3-E3-T4-ST6: detached scalar reservation, merge and source plan
 
-**Design, inactive bridge and native activation Complete (scoped); actual source review next.** Selected after the direct coordinator
+**Design, inactive bridge, native activation and intermediate actual source gate Complete (scoped).** Selected after the direct coordinator
 [heuristic increment](Reactive-Heuristic-Integration-Plan.md) and completed
 [authority prerequisite](Reactive-Worker-Permission-Review.md). Source is
 `4b93cd6cbe5`. This fixes the remaining native worker scalar path before activation.
@@ -178,3 +178,13 @@ UNKNOWN until their separate exact causal increment. Select a bounded clean-sour
 actual scalar output/export/order review next to catch natural integration gaps
 before causal design. It is an intermediate source gate, not the final ST6/T4
 completion gate or a CPU/strength/benchmark claim.
+
+
+The [intermediate actual review](Reactive-Worker-Scalar-Artifact-Review.md) validates
+4,120 candidate rows/3,728 HEURISTIC rows in three normal games, with native
+heuristic ordering/returns preserved and strict paired exports. Sixteen actual
+Commander prefixes reach the cap honestly. No current scalar-source defect remains
+unassigned. The wire's absence of per-row helper ordinal is inventoried for T5;
+a future required model-facing join belongs to F2-E3 contract design, not an
+unplanned field here. Exact current-helper causal design/integration and final
+ST6 actual gate are still outstanding.

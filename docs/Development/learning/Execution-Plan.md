@@ -14,7 +14,7 @@ current/prior-scope defects before progressing, and new gaps owned/reprioritized
 **F3-E2-T2–T6** and the initial combat diagnostic epic are Complete (scoped),
 including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
-activation. Current selection is **F3-E3-T4-ST6**, intermediate actual worker scalar source/export/order review after completed native activation, inactive bridge and direct coordinator
+activation. Current selection is **F3-E3-T4-ST6**, exact current-helper causal design after completed intermediate actual scalar source gate, native activation, inactive bridge and direct coordinator
 HEURISTIC integration and primitive permission prerequisite, before scalar worker probes, after
 completed ST5 procedure-only evidence, ST3 design repair and ST4 actual gate,
 coordinator stage/pass-cause evidence and paired reactive recording/reader/action/collector actual validation,
@@ -2551,3 +2551,31 @@ behavior to the last procedure-only producer, documenting allowed observation
 capacity differences. This catches natural source gaps before the exact causal
 design/implementation and final ST6 actual gate; it does not close T4 or replace
 T5's final manifest. Existing broader owners/permissions are unchanged.
+
+
+## F3-E3-T4-ST6 intermediate actual scalar gate completion / causal design selection
+
+The [actual source review](Reactive-Worker-Scalar-Artifact-Review.md) and
+[receipt](../assessments/F3-E3-T4/worker-scalar-actual-validation.json) validate three
+normal games, 842 parents, 4,120 candidate rows/3,728 HEURISTIC rows, 735 procedure
+receipts and eight successful linked actions. Sixteen Commander roots reach
+PREFIX_LIMIT; candidate scope stays partial. Both repeated heuristic games retain
+exact return/entry/alias fields and native event order. MC output differs under
+its native time budget; no equivalence/strength/CPU claim. Pre-start shuffles,
+eight strict paired exports, expected incomplete refusal and eighteen old-reader
+refusals pass. No current scalar-source defect remains unassigned.
+
+New inventoried limitation: candidates lack a wire helper ordinal. **F3-E3-T5**
+must record that consumers cannot uniquely partition all HEURISTIC rows among
+helpers/direct work; a future required model-facing join is **F2-E3, Planned**,
+with contract design before any new ID/field/readiness. Current diagnostic scope
+does not promise that join and remains valid; no unplanned schema change is selected.
+
+Select exact current-helper causal design next before runtime. Recheck final
+ordinary selection, reactive config fallback/empty offered pool, earlier before-
+land/ETB helper failures, partial expiry/get discard and later search hold/
+fallback/veto. Define explicit current call/result tokens, normal exhaustion and
+unknown/admission/lifetime/work conditions without ambient last-worker cause,
+extra native getter/check/call/wait or new root in the worker. Then causal runtime/
+meaningful native tests and final clean-source ST6 gate precede T4 completion and
+T5's manifest. Broader owners/permissions remain unchanged.

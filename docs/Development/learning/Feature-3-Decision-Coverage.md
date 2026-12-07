@@ -587,9 +587,9 @@ and T6 lineage retain separate ownership.
 
 | Remaining T4 subtask | Contribution / current status |
 | --- | --- |
-| **F3-E3-T4-ST4** | Coordinator candidate storage/source points; selected/In progress, with unwired worker scope explicitly partial. |
-| **F3-E3-T4-ST5** | Reserved detached worker bank, close/drain lifetime and actual native procedure receipts; Planned after ST4. |
-| **F3-E3-T4-ST6** | Actual worker assessments/checks and exact final-null relationships plus clean-source gate; Planned after ST5. |
+| **F3-E3-T4-ST4** | Coordinator candidate storage/source points; Complete (scoped), including actual gate. |
+| **F3-E3-T4-ST5** | Reserved detached worker bank, close/drain lifetime and actual native procedure receipts; Complete (scoped), procedure-only gate. |
+| **F3-E3-T4-ST6** | In progress: permission, direct/worker assessments/checks and intermediate source gate delivered; exact null causality/final gate remain. |
 
 Acceptance, boundaries and required meaningful tests for each are defined in the
 [implementation plan](Reactive-Candidate-Worker-Implementation-Plan.md). These
@@ -623,3 +623,13 @@ order and strict paired exports. No worker scalar probe is enabled.
 and implementation across actual recording/copy/control/close transitions.
 Direct counter/worker assessments/checks/exact null causality follow that separate
 prerequisite; T5/T6/F2/F4 retain their existing ownership.
+
+
+**F3-E3-T4-ST6 remains In progress.** Its permission prerequisite, direct counter
+and native detached scalar/check/merge increments are delivered. The
+[intermediate actual source gate](Reactive-Worker-Scalar-Artifact-Review.md) records
+842 parents/4,120 candidate rows and 735 procedure receipts in three normal games,
+eight linked successes and strict paired/old-reader validation. Candidate scopes
+remain partial; exact current-helper final-null design/integration and the final
+ST6 gate are selected next. T5 also inventories absent per-row helper identity;
+a future model-facing join is F2-E3 design rather than an implicit schema change.
