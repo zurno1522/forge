@@ -1,0 +1,53 @@
+{
+  "task": "F3-E4-T3-ST2",
+  "increment": "shared finite source-free accounting prerequisite",
+  "baseRevision": "3e4cdfe532f",
+  "status": "Complete (scoped)",
+  "producerActivation": false,
+  "javaCases": 225,
+  "newLedgerCases": 4,
+  "modules": {
+    "forge-game": {
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    "forge-gui-desktop": {
+      "total": 214,
+      "passed": 214,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "log": "/workspace/work/source-free-accounting-tests.log",
+  "compatibility": {
+    "baselineRevision": "3e4cdfe532f",
+    "snapshots": 3,
+    "byteIdentical": true,
+    "bytes": 2638,
+    "sha256": "48f182fb62557caedb21767691037b9e86836e858330f560925ca5138c67acf4",
+    "comparison": "isolated old/new class loaders in one JVM; no cross-JVM Map.of iteration claim",
+    "scopes": [
+      "legacy V1",
+      "legacy/combat V2 including evidence",
+      "closed V2 aggregate"
+    ]
+  },
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/AiObservationAccounting.java": "5fda64a6540b56c79eebf247d8560d04805ee91aafaea673d39325346ec8bc12",
+    "forge-gui-desktop/src/test/java/forge/ai/AiSourceFreeAccountingTest.java": "f8f00218180c5722e27c8f98f30ac4a81f21552b943d2740ccb2a9ec332a764a"
+  },
+  "commands": [
+    "source /workspace/.forge-tools/env.sh; xvfb-run -a mvn -o -B -ntp -Duser.home=/workspace/.forge-home -gs /workspace/.forge-tools/maven-global-settings.xml -Dmaven.repo.local=/workspace/.forge-cache/m2 -pl forge-gui-desktop -am test '-Dtest=AiSourceFreeAccountingTest,AiObservationAccountingTest,AiCombat*Test,AiMulliganCaptureTest,MulliganContextIngressTest,EngineObservationContextTest' -Dsurefire.failIfNoSpecifiedTests=false",
+    "source /workspace/.forge-tools/env.sh; python3 /workspace/work/source-free-accounting-compat/run.py"
+  ],
+  "review": [
+    "General sourceFreeDiagnostics factory exposes existing V2 semantics; combatDiagnostics remains a compatibility alias. Exactly two mulligan names extend the fixed finite source-free catalog, with no dynamic boundary registry.",
+    "Legacy V1 does not acquire new names or choiceEvidence. Zero cells remain omitted, old active boundary ordering is retained, source returns and collector/evidence receipts remain separate.",
+    "New pure ledger units exercise real combined balances, exact receipts, V1 refusal/incompleteness, alias ordering/omitted cells, merge/saturation/closed freeze without Game or GUI setup.",
+    "Three old-API snapshots are byte-identical in isolated class loaders within one JVM. Separate JVM Map.of iteration order is not a portable byte guarantee; initial cross-process comparison exposed only that harness assumption, not a ledger regression.",
+    "No native callbacks, controller/configuration/header/writer or new message/capability activation. No budget/admission/model/policy change. ST2 recorder/frame/native adapter remains next; ST3 activation/T4 evidence/T5 actual manifest remain owned.",
+    "No demonstrated current prerequisite defect remains after source/compatibility review. Existing 579-case core gate remains historical evidence at its own source revision; this targeted gate is 225 actual relevant cases."
+  ]
+}

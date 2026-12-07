@@ -2966,3 +2966,28 @@ Keep production controller/configuration/header activation deferred to ST3; an
 explicit inactive adapter may be driven directly by module tests. Native policy
 path/planning/engine continuation/forced/final facts remain T4 and actual full-game
 manifest T5. ST2 itself is not complete until its recorder/frame acceptance passes.
+
+The remaining ST2 frame increment starts with a separate small shared-accounting
+prerequisite: expose a general source-free V2 factory, retain combatDiagnostics as
+a compatibility alias, and extend its fixed finite catalog with exactly
+MULLIGAN_KEEP_HAND/MULLIGAN_BOTTOM_BATCH. Legacy V1 stays unchanged; untouched
+zero cells remain omitted so old snapshot bytes do not change. The ledger catalog
+is not runtime family activation or a header permission. Validate actual new
+boundary balances, mixed combat/legacy counts, shared evidence receipts, saturation,
+closed-ledger behavior and old-API snapshot bytes in isolated ledger units before
+the recorder uses it. Keep this dependency in its own reviewed commit.
+
+
+## ST2 shared-accounting prerequisite completion
+
+[Accounting receipt](../assessments/F3-E4-T3/accounting-validation.json): 225
+selected Java cases pass, including four pure ledger units. sourceFreeDiagnostics
+selects the existing V2 shared ledger; combatDiagnostics remains a compatibility
+alias. Exactly two mulligan names extend the fixed source-free catalog. V1, absent
+cells, active ordering, evidence/collector semantics, merging, saturation and
+closure remain intact. Three old-API snapshots are byte-identical under same-JVM
+isolated loaders; no cross-JVM Map.of order guarantee is inferred. No runtime
+messages/headers or model/policy/budget change. No current prerequisite defect
+remains; continue the already selected ST2 recorder/frame/native adapter, keeping
+source/lease/factory/native/publication retirement acceptance separate from ST3
+activation and T4/T5 evidence/games. This dependency is committed independently.

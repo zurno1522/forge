@@ -744,3 +744,9 @@ ST2 remains In progress: recorder/pending-frame/native callback adapter is next,
 with source/publication/ledger/reentrancy/factory closure gates. ST3 paired
 activation, T4 native facts/paths and T5 actual manifest are still outstanding.
 No new model/policy/campaign authority, runtime capability or trace messages.
+
+
+ST2's separate [shared-accounting prerequisite](../assessments/F3-E4-T3/accounting-validation.json)
+is Complete (scoped): general V2 factory/compatibility alias and exactly two finite
+mulligan boundaries, with 225 Java cases and three same-JVM old-API byte comparisons.
+No activation; recorder/pending-frame/native adapter is still the next ST2 work.
