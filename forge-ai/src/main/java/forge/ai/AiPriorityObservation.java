@@ -141,7 +141,11 @@ final class AiPriorityObservation {
             if (current == null) { return null; }
             try {
                 final var facts = current.beginWorkers();
-                return facts == null ? null : facts.bank(false); // Procedure-only: no unwired scalar reservation.
+                if (facts == null) { return null; }
+                AiPriorityCandidates candidates = null;
+                try { candidates = current.beginCandidates(); }
+                catch (RuntimeException failure) { current.candidateFailed(failure); }
+                return candidates == null ? facts.bank(false) : facts.bank(candidates);
             } catch (RuntimeException failure) { current.workerFailed(failure); return null; }
         }
 
@@ -151,8 +155,14 @@ final class AiPriorityObservation {
             if (current == null || bank == null) { return; }
             try {
                 final var facts = current.beginWorkers();
-                if (facts != null) { facts.finish(bank, get, cancel, joinInterrupted, alive, stop, unsupported); }
+                if (facts == null || facts.finish(bank, get, cancel, joinInterrupted, alive, stop, unsupported) == null) { return; }
             } catch (RuntimeException failure) { current.workerFailed(failure); }
+            if (bank.reservation != null) {
+                try {
+                    final var candidates = current.beginCandidates();
+                    if (candidates != null) { candidates.mergeWorker(bank); }
+                } catch (RuntimeException failure) { current.candidateFailed(failure); }
+            }
         }
 
         void excluded(final SpellAbility ability) {

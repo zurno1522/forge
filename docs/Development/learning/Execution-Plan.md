@@ -14,7 +14,7 @@ current/prior-scope defects before progressing, and new gaps owned/reprioritized
 **F3-E2-T2–T6** and the initial combat diagnostic epic are Complete (scoped),
 including clean-source actual full/filtered artifacts and the final manifest.
 **F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
-activation. Current selection is **F3-E3-T4-ST6**, native worker scalar source/merge activation after completed inactive bridge, direct coordinator
+activation. Current selection is **F3-E3-T4-ST6**, intermediate actual worker scalar source/export/order review after completed native activation, inactive bridge and direct coordinator
 HEURISTIC integration and primitive permission prerequisite, before scalar worker probes, after
 completed ST5 procedure-only evidence, ST3 design repair and ST4 actual gate,
 coordinator stage/pass-cause evidence and paired reactive recording/reader/action/collector actual validation,
@@ -2528,3 +2528,26 @@ original helper-boundary drain/merge, meaningful actual FutureTask/native/cutoff
 legacy tests and gap review before its own commit. Candidate scopes remain
 partial. Exact per-helper null causality/design and the final actual ST6 gate
 remain separate; T5/T6/F2/F4 owners are unchanged.
+
+
+## F3-E3-T4-ST6 native scalar source completion / actual source review selection
+
+The [native scalar receipt](../assessments/F3-E3-T4/worker-scalar-native-validation.json)
+records 353 full selected reactor cases plus 26 final focused cases (355 unique,
+fifteen new scalar-native cases). Explicit native expanded-ability assessment,
+reached checks/skip/opinion/finally and prepaid coordinator merge are active.
+Actual partial expiry versus failed-get discard, repeated/alternative identities,
+native work past the sixteen-row cap, late affordability/cleanup, optional health,
+unowned context and legacy/cutoff/native error behavior pass. Compiled lambda
+parameters confirm no new reactive root, Bank/token, State/provider or Throwable
+capture. No current native-source bug remains unassigned after review.
+
+Candidate scopes stay partial; final-null helper relationships remain UNKNOWN
+until their own integration. Select a bounded clean-source intermediate actual
+source/export/order review next: normal heuristic/MC Constructed and regular
+Commander plus controlled native fixtures, strict paired export/old-reader gates,
+pre-start shuffle order and honest source/budget/missingness counts. Compare native
+behavior to the last procedure-only producer, documenting allowed observation
+capacity differences. This catches natural source gaps before the exact causal
+design/implementation and final ST6 actual gate; it does not close T4 or replace
+T5's final manifest. Existing broader owners/permissions are unchanged.

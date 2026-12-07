@@ -160,7 +160,7 @@ public class AiPriorityHeuristicTest extends AITest {
     public void actualPublicReactiveCallerSuppliesTheDirectCounterContext() throws Exception {
         final var f = fixture(); final var counter = spell(f, "Counterspell"); addCardToZone("Island", f.player, ZoneType.Battlefield); addCardToZone("Island", f.player, ZoneType.Battlefield);
         final var ph = f.game.getPhaseHandler(); f.owner.chooseSpellAbilityToPlayWithContext(new PriorityDecisionRequest(PriorityDecisionRequest.Origin.ENGINE_PRIORITY, f.game, ph, f.player, ph.getPlayerTurn(), ph.getPhase()));
-        Assert.assertTrue(rows(f).stream().map(r -> (Map<?, ?>) r).anyMatch(r -> r.get("point").equals("HEURISTIC") && r.get("abilityId").equals(counter.getId())));
+        Assert.assertTrue(rows(f).stream().map(r -> (Map<?, ?>) r).anyMatch(r -> r.get("point").equals("HEURISTIC") && r.get("abilityId").equals(counter.getId()) && r.get("opinion") != null));
         Assert.assertNull(f.game.getEventObservationFailure()); close(f);
     }
 }

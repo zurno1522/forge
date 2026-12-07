@@ -70,7 +70,7 @@ public class AiPriorityWorkerNativeTest extends AITest {
         Mockito.doAnswer(call -> { calls.incrementAndGet(); worker.set(Thread.currentThread()); Assert.assertTrue(AiPlanningSuppression.active());
             if (!kind.equals("RETURN")) { throw failure; } return false; }).when(f.ability).canPlay();
         Assert.assertNull(single(f, source)); Assert.assertEquals(calls.get(), 1); Assert.assertNotSame(worker.get(), Thread.currentThread());
-        Assert.assertEquals(worker.get().getName(), "Game AI Eval"); Assert.assertEquals(pool(source).reservedScalars(), 0);
+        Assert.assertEquals(worker.get().getName(), "Game AI Eval"); Assert.assertEquals(pool(source).reservedScalars(), 16);
         final var banks = (AiPriorityWorkers.Bank[]) get(pool(source), "banks");
         Assert.assertEquals(get(banks[0].sink, "scalarClosed"), kind.equals("RUNTIME") || kind.equals("ERROR"));
         publish(f, source); final var row = receipt(f);
@@ -122,11 +122,14 @@ public class AiPriorityWorkerNativeTest extends AITest {
             return false; }).when(f.ability).canPlay();
         try {
             Assert.assertNull(single(f, source)); Assert.assertEquals(entered.getCount(), 0L); publish(f, source); final var row = receipt(f);
+            final var prefix = (Map<?, ?>) f.parents.get(0).get("candidates");
+            Assert.assertEquals(prefix.get("coverage"), "PREFIX"); Assert.assertEquals(prefix.get("reason"), "CLOSED"); Assert.assertEquals(prefix.get("value"), List.of());
             Assert.assertEquals(row.get("getOutcome"), "TIMED_OUT"); Assert.assertEquals(row.get("cancelRequested"), true);
             Assert.assertEquals(row.get("joinInterrupted"), false); Assert.assertEquals(row.get("aliveAtCheck"), true); Assert.assertEquals(row.get("stopAttempted"), true);
             if (Boolean.TRUE.equals(row.get("stopUnsupported"))) { Assert.assertEquals(row.get("workerOutcome"), "UNKNOWN"); Assert.assertTrue(worker.get().isAlive()); }
             final Object frozen = row.get("workerOutcome"); release.countDown(); worker.get().join(5000);
             Assert.assertFalse(worker.get().isAlive()); Assert.assertEquals(receipt(f).get("workerOutcome"), frozen); Assert.assertNull(f.game.getEventObservationFailure());
+            Assert.assertSame(f.parents.get(0).get("candidates"), prefix, "Late native completion cannot add a row to the immutable cutoff prefix");
         } finally { release.countDown(); if (worker.get() != null) { worker.get().join(5000); } close(f); }
     }
 

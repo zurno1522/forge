@@ -1,6 +1,6 @@
 # F3-E3-T4-ST6: detached scalar reservation, merge and source plan
 
-**Design Complete (scoped); inactive bridge delivered, native activation In progress.** Selected after the direct coordinator
+**Design, inactive bridge and native activation Complete (scoped); actual source review next.** Selected after the direct coordinator
 [heuristic increment](Reactive-Heuristic-Integration-Plan.md) and completed
 [authority prerequisite](Reactive-Worker-Permission-Review.md). Source is
 `4b93cd6cbe5`. This fixes the remaining native worker scalar path before activation.
@@ -156,3 +156,25 @@ explicit coordinator reservation binding, per-expanded-ability detached heuristi
 entry/skip/opinion/check/finally, bounded merge at original helper completion and
 actual native/lifetime/exception/legacy tests. Candidate scope remains partial;
 exact per-helper final-null relationships stay a separate later increment.
+
+
+## Native source activation completion/review
+
+The [native source receipt](../assessments/F3-E3-T4/worker-scalar-native-validation.json)
+records 353 full selected reactor cases plus 26 final focused cases (355 unique,
+fifteen scalar-native cases). Actual expanded/repeated/native-skip/forced/check/
+partial-expiry/get-error/cleanup paths preserve native results and exact reached
+call counts. Twenty native attempts still run when the recording prefix stops at
+sixteen. Failed get discards approvals while preserving diagnostic facts; native
+cleanup may fail after an opinion was computed without making it an approval.
+Optional getter/factory failures remain coordinator health, distinct from native
+error/expiry. Unowned helpers cannot borrow the root. Existing lifetime, cutoff,
+legacy and actual retained-graph cases pass; compiled lambda parameters confirm
+no new reactive root/token/provider capture. No current source defect is unassigned.
+
+Production scalar probes are now active only on the explicit supported source.
+Candidate scope remains partial and final-null worker relationships remain
+UNKNOWN until their separate exact causal increment. Select a bounded clean-source
+actual scalar output/export/order review next to catch natural integration gaps
+before causal design. It is an intermediate source gate, not the final ST6/T4
+completion gate or a CPU/strength/benchmark claim.

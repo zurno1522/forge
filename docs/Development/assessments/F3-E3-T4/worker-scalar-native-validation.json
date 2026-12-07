@@ -1,0 +1,43 @@
+{
+  "task": "F3-E3-T4-ST6",
+  "increment": "Native detached worker heuristic/check source and coordinator merge activation",
+  "baseRevision": "1e9e227d79d",
+  "javaValidation": {
+    "fullReactorCases": 353,
+    "fullReactorLog": "/workspace/work/priority-worker-scalar-native-reviewed-tests.log",
+    "finalFocusedCases": 26,
+    "finalFocusedLog": "/workspace/work/priority-worker-scalar-native-unit/validation.log",
+    "uniqueCases": 355,
+    "explanation": "Full selected reactor gate includes thirteen scalar-native cases. Final focused run recompiles fifteen scalar-native cases (adds actual native work beyond the capture cap and actual late affordability false) plus eleven existing native worker cases with stronger immutable cutoff assertions. Production sources are unchanged after the full gate."
+  },
+  "nativeScalarCases": 15,
+  "evidence": [
+    "Actual helper/FutureTask copies reached nonspell/spell/check/alternative-cost identities and native opinions, binds before per-assessment mutation and merges only prepaid immutable scalar rows at original helper completion.",
+    "Repeated native three/twenty-attempt cases preserve exact policy/check/cleanup counts; the twenty-attempt path still evaluates all twenty while representing only the first sixteen, with PREFIX_LIMIT and no new native result.",
+    "Actual Force of Will cost expansion represents original/alternative instances in observed order. Native counter skip, held Storm and controlled combo skip/forced PLAY do not invent generic helper checks.",
+    "Actual worker partial expiry retains its earlier approval; actual get ERROR from native Runtime/Error discards partial approvals, preserving separate scalar rows and procedure outcomes. Raw root status remains COMPLETED rather than rewritten AI_TIMEOUT.",
+    "Actual native late affordability false records canPlay PASS versus canPay FAIL. Native last-state cleanup failure retains the computed opinion but creates no native approval or observer-health failure.",
+    "Optional worker identity failure creates fixed coordinator health and stops its prefix, without changing native evaluation or retaining the Throwable. Optional candidate-factory expiry remains candidate observation health, never worker/native timeout, and does not replay/prevent the native procedure.",
+    "Unowned native worker cannot borrow an active frame. Existing native timeout/interrupt/join/stop/cutoff/factory/permission/legacy cases pass; timed get freezes an empty CLOSED candidate prefix that late native completion cannot modify."
+  ],
+  "compiledLambdaParameters": "Sink, boolean, long, legacy AiDecisionRecorder, boolean, List, boolean, ComboPlan, boolean, List, int (plus existing AiController receiver)",
+  "review": [
+    "javap confirms the only new observation object captured by the native lambda is existing detached Sink; no Invocation, Bank, candidate reservation, reactive recorder, State/provider or Throwable is captured.",
+    "No extra expansion/selector/check/cost/RNG/get/join/alive/cancel/stop/deadline/native cleanup; original wrappers remain and exact returned instance/error behavior is tested.",
+    "Precharged sixteen/192 scalar, 32 control/eight bank, 64 candidate and 512/shared bounds stay unchanged. Source activation can consume later observation/alias capacity; no deadline/CPU/strength neutrality is claimed.",
+    "Review strengthens the direct public-caller regression to require a nonnull computed direct opinion, so a later skipped counter worker row cannot accidentally satisfy it.",
+    "Test fixture explicitly fixes a positive Storm hold threshold; its initial default zero took a different valid native branch, not a producer defect.",
+    "Candidate scopes remain partial. No final-null attribution is guessed from a returned or failed worker; exact causal integration remains later. No current native scalar-source defect remains unassigned."
+  ],
+  "remaining": [
+    "Clean-source bounded intermediate actual scalar source/export/order review before causal design, without closing the final ST6 gate.",
+    "Exact per-helper final-null relationship design/integration, then final actual ST6 gate/review and T5 broader manifest."
+  ],
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/AiController.java": "7dbfea2157a14916143b54ac67773ab7c854ed69ff6c55c95a361033ad1a5ec2",
+    "forge-ai/src/main/java/forge/ai/AiPriorityObservation.java": "4851537ecb7a672d982c5d644075f3db96550154b37b8acd3966400e45cea7ba",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPriorityHeuristicTest.java": "30f5be2247269c49392a698ad8747461c176819a3fdf84a0e3ca1114e825d6e8",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPriorityWorkerNativeTest.java": "fc2cbda0356a134a4f94bd3095de73992d05fba4586894845ad8e7a9d41c7427",
+    "forge-gui-desktop/src/test/java/forge/ai/AiPriorityWorkerScalarNativeTest.java": "e9f30bf9306b7bb9d65ae99cce730c9cc1b09898d2bcad8ffda5b3b49c38ce99"
+  }
+}
