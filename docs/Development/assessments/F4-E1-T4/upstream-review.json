@@ -6,7 +6,7 @@
   "head": "02022a35170d0616261e12690e5915e080eef900",
   "repository": "fuzzy1450/forge",
   "master": "7940c81b91f53c965dad5bc7a26bdf43a6ffa72e",
-  "masterControllerBlob": "16e0d058c5f1c254f89645e3fc8815904cd7cbab",
+  "masterControllerBlob": "d43010b1ab213cdc2383c2d7bdfc962ba4cd97a0",
   "changedFiles": [
     "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java",
     "forge-ai/src/main/java/forge/ai/simulation/ComboPlan.java",
@@ -26,5 +26,14 @@
       "url": "https://github.com/Card-Forge/forge/pull/2677"
     }
   ],
-  "qualification": "Pinned source, current open proposal and complete four-file patch review plus scoped search; no exhaustive branch absence or upstream runtime execution."
+  "qualification": "Pinned source, current open proposal and complete four-file patch review plus scoped search; no exhaustive branch absence or upstream runtime execution.",
+  "canonicalSupersedingFix": {
+    "pr": 13098,
+    "url": "https://github.com/Card-Forge/forge/pull/13098",
+    "merged": true,
+    "mergeCommit": "4d1c49dfb093f1924e2d5dd4f9319951af7085ab",
+    "mechanism": "Engine passes cardsToBottomIfKept, default zero and Houston three, instead of whole rule tuck count."
+  },
+  "correction": "Initial review inspected the controller call without the changed engine caller and missed merged #13098. The previously labeled controller blob was AiController; corrected to actual PlayerControllerAi blob.",
+  "localDisposition": "Retain #12713-derived controller compatibility correction for current local v1 raw RULE_TUCK_TOTAL contract. Canonical engine convention needs separately planned F3-E4-T7 migration; no duplicate upstream PR."
 }

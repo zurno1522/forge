@@ -53,5 +53,11 @@
       "Independent keep/bottom questions, actual closes/moves/source/writer receipts"
     ],
     "next": "Clean committed module/export/old-header/paired gate before T4 completion; no campaign or population selection."
+  },
+  "supersessionReviewCorrection": {
+    "pr": 13098,
+    "mergeCommit": "4d1c49dfb093f1924e2d5dd4f9319951af7085ab",
+    "status": "Already fixed upstream at rule boundary; local fix is a compatibility backport for the existing v1 count semantics.",
+    "nextOwner": "F3-E4-T7: explicit canonical pending-count request migration before adopting engine calling convention."
   }
 }

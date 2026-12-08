@@ -3474,3 +3474,18 @@ worker lifecycle audit. T6 checks actual mutated-hand land counts, identities,
 zero/full/large valid batches and upstream supersession, with its own plan,
 regressions/review/commit. T5 follows separately; neither task answers D1 or
 selects corpus/benchmark/model settings.
+
+## Prior T4 review correction before continuing T6
+
+Follow-up source/PR review found merged #13098 changes the engine keep caller
+to pending-return count; controller-only inspection missed that supersession.
+T4 receipts/review are corrected, including the mislabeled controller blob.
+Retain the tested local controller compatibility fix under current v1 raw-total
+semantics. **F3-E4-T7** owns canonical caller/trace contract migration before
+implementation; **F4-E1-T8** owns additional upstream classic-keep policy review.
+No duplicate upstream PR is proposed and no old producer artifact changes.
+
+T6 source audit also confirms current upstream already has the correct remaining-
+land tally in a nonmutating classic helper. Backport its tally only, preserving
+current local input-view behavior, with native regressions/provenance. This closes
+the prior review discrepancy; T6 remains current and T5 follows separately.

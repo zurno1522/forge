@@ -6,9 +6,10 @@
 
 Backported PR [#12713](https://github.com/Card-Forge/forge/pull/12713), head
 `02022a35170d0616261e12690e5915e080eef900`, into the existing observed native
-controller method. Upstream master `7940c81b91f53c965dad5bc7a26bdf43a6ffa72e`
-retains the raw keep-helper call; the reviewed proposal remains open. No competing
-PR or upstream merge is created.
+controller method. The open proposal remains the local compatibility source. Follow-up review found
+merged #13098 already corrects canonical upstream at its changed engine caller.
+The earlier controller-only supersession check was insufficient; see the correction
+below. No competing PR or full upstream merge is created.
 
 ## Behavior and adaptations
 
@@ -56,3 +57,20 @@ audits, and D1 remains open.
 Commit this increment separately, then rerun committed clean-source module
 artifacts through strict export/old-header refusal and paired receipt checks
 before closing T4. No benchmark campaign or model is activated by this backport.
+
+## Supersession review correction and canonical migration
+
+Merged #13098 (`4d1c49dfb093f1924e2d5dd4f9319951af7085ab`) changes the service to
+pass `cardsToBottomIfKept()` (default zero, Houston three), so the apparent raw
+argument in current upstream PlayerControllerAi is already pending count. The
+initial review missed that caller change and mislabeled an AiController blob
+as the controller; the receipt now pins PlayerControllerAi `d43010b1ab213cdc2383c2d7bdfc962ba4cd97a0`
+and the canonical rule fix. The local tests and corrected behavior remain valid.
+
+Retain this bounded controller compatibility backport while local callback/trace
+v1 explicitly means RULE_TUCK_TOTAL. Applying canonical caller semantics without
+a deliberate contract migration would silently change that label at nonzero
+London counters. F3-E4-T7 owns the migration/compatibility design; no old record
+is relabeled or assumed to contain the new pending count. Extra upstream
+classic-keep/artifact/aura policy changes are F4-E1-T8 source-review work, not
+bundled into this correction. No duplicate upstream fix is proposed.

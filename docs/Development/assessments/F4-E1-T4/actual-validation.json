@@ -661,5 +661,11 @@
       "Raw rule-count two/five-card entry preserved; corrected internal pending count zero is asserted at the actual scorer boundary, without adding a public field or changing model permission."
     ],
     "next": "Prioritize adjacent F4-E1-T6 standard-bottom land arithmetic, then F4-E1-T5 worker lifecycle; D1 population still open."
+  },
+  "supersessionReviewCorrection": {
+    "pr": 13098,
+    "mergeCommit": "4d1c49dfb093f1924e2d5dd4f9319951af7085ab",
+    "status": "Already fixed upstream at rule boundary; local fix is a compatibility backport for the existing v1 count semantics.",
+    "nextOwner": "F3-E4-T7: explicit canonical pending-count request migration before adopting engine calling convention."
   }
 }

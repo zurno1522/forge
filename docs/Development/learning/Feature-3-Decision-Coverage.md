@@ -944,3 +944,16 @@ benchmark design and F5 objective/pilot retain their explicit owners. No current
 recording defect blocks the next design work. **F4-E1-T1 benchmark-charter design**
 is next in feature order; actual population/arms/resources/precision remain
 choices, with no campaign or model authority inferred from diagnostic completion.
+
+## F3-E4-T7: migrate the canonical upstream keep-count convention
+
+**Planned, contract migration required.** Merged upstream #13098 changes the
+keep callback from total London tuck count to cards still pending if kept. Our
+v1 diagnostic contract explicitly labels received London counts RULE_TUCK_TOTAL.
+Deliver a bounded native/carrier/header/reader/legacy migration design before
+implementation; do not silently relabel pending zero as total two or repin old
+artifacts. Validate old v1 alongside new declared semantics, old-reader refusal,
+actual two-redraw raw inputs, no-start headers, unchanged scalar procedure facts,
+bounds/identity/lifetime and human/controller dispatch. Keep the current local
+controller compatibility correction until that migration is selected. No new
+model permission or join is authorized; this is separate from T6 lineage.

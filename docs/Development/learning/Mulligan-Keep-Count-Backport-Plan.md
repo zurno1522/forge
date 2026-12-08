@@ -6,12 +6,15 @@ upstream fix or changing recording semantics.
 
 ## Source and intended backport
 
-PR [#12713](https://github.com/Card-Forge/forge/pull/12713) remains open at
-`02022a35170d0616261e12690e5915e080eef900`. Pinned master
-`7940c81b91f53c965dad5bc7a26bdf43a6ffa72e` and this branch still pass the whole
-rule tuck count to keep-policy helpers after London has already tucked it.
-Review current patch/supersession before implementation; keep its source and
-authorship provenance. No upstream merge/PR publication is requested.
+The local compatibility backport uses PR [#12713](https://github.com/Card-Forge/forge/pull/12713),
+open at `02022a35170d0616261e12690e5915e080eef900`. Follow-up review found merged
+[#13098](https://github.com/Card-Forge/forge/pull/13098), commit
+`4d1c49dfb093f1924e2d5dd4f9319951af7085ab`, already fixes canonical upstream at
+the rule boundary: cardsToBottomIfKept supplies pending zero rather than total
+London tucks. Initial controller-only inspection missed that changed caller.
+This branch still has the v1 raw-total callback/trace contract; preserve the
+correct AI compatibility behavior locally, with canonical migration assigned to
+F3-E4-T7. No new upstream bug/PR or full upstream merge is claimed.
 
 Port its controller normalization and companion tutor-storm threshold/test
 change. Normalize only the amount passed into actual OpeningHand.keep and

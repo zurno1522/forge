@@ -462,3 +462,20 @@ worker lifecycle audit. T6 checks actual mutated-hand land counts, identities,
 zero/full/large valid batches and upstream supersession, with its own plan,
 regressions/review/commit. T5 follows separately; neither task answers D1 or
 selects corpus/benchmark/model settings.
+
+## F4-E1-T8: review additional merged upstream mulligan policy changes
+
+**Planned, source review before affected baseline freeze.** Follow-up supersession
+review identified merged #13098's canonical keep caller and additional classic
+keep/free-artifact/aura-related policy work, plus the modern nonmutating classic
+bottom helper. Classify exact commits/behavior and current applicability, then
+reproduce relevant native units and select only the appropriate backport. No
+wholesale OpeningHand/LandPlanner/TapAi rewrite or strategic retuning is selected
+by this finding. F3-E4-T7 owns the changed callback semantics; F4-E1-T6 owns the
+already-upstream-corrected land tally. No duplicate PR or runtime fix is claimed
+by this new source-review item.
+
+T4 supersession correction: merged #13098 fixes canonical upstream at its rule
+caller. The current local #12713-derived correction remains a compatibility
+backport for v1 raw-total trace semantics, not proof upstream is still unfixed.
+Receipts now pin the actual controller and canonical rule change.
