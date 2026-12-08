@@ -1,0 +1,61 @@
+{
+  "task": "F3-E4-T4-ST3",
+  "increment": "actual typed native service/London/Houston continuation ingress",
+  "baseRevision": "c58ef008d47",
+  "incrementStatus": "Complete (scoped)",
+  "taskStatus": "In progress: original frame/collector/reader bridge and actual gate remain",
+  "javaCases": 870,
+  "modules": {
+    "forge-game": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    "forge-gui-desktop": {
+      "passed": 859,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "newIngressCases": 32,
+  "focusedCases": 68,
+  "red": {
+    "total": 68,
+    "passed": 66,
+    "failed": 2,
+    "log": "/workspace/work/mulligan-continuation-ingress-unit/error-boundary-red.log",
+    "beforeSha256": {
+      "before-LondonMulligan.java": "3748014988571476c78dcd4fe38b7417969eae8534209502e581adfe16b5ed08",
+      "before-HoustonMulligan.java": "e54dd8c9976424262e599ae85bd8516e5684f72a8ef0ce6d829d869c9971988d"
+    }
+  },
+  "greenLog": "/workspace/work/mulligan-continuation-ingress-unit/green.log",
+  "regressionLog": "/workspace/work/mulligan-continuation-ingress-regressions.log",
+  "sourceSha256": {
+    "forge-game/src/main/java/forge/game/mulligan/MulliganObservationSupport.java": "e4b67e6ebeb28cf69ddc6f4a09cd118c4f3b836f1bc2eecf0738ae42dbe611e4",
+    "forge-game/src/main/java/forge/game/mulligan/MulliganService.java": "73523a06822c0f7c419d1ec61dbcdd903b7771f886699bdf016cd055739323b1",
+    "forge-game/src/main/java/forge/game/mulligan/LondonMulligan.java": "cd63a92dcb0d0e8a6bec3dddfaba656a111cd84bcaec4781e390b3782a3658b2",
+    "forge-game/src/main/java/forge/game/mulligan/HoustonMulligan.java": "dff10fdd16bb8ffe649052ffc1c4c7d7a4213be4e13ce262a82d35f49c8761d6",
+    "forge-gui-desktop/src/test/java/forge/game/mulligan/MulliganContinuationIngressTest.java": "96aed1d5076db8eefb516c026313ebb14d5c4d53d6e6809d9e12f7b419b52bbc",
+    "forge-gui-desktop/src/test/java/forge/game/mulligan/MulliganContextIngressTest.java": "8eae1797db9069ea0fa4905d31ee07b99e61e68ad60a962e1c049892dc2e077b"
+  },
+  "review": {
+    "repairedCurrentBug": "A fatal BatchIterated observer error was incorrectly caught as a native loop failure, producing a second ERROR close. Successful batch publication now occurs outside the native error catch in both rules.",
+    "currentDemonstratedDefects": [],
+    "acceptance": [
+      "Actual five-rule/two-or-three-player service flow; exact original keep/bottom request identities, no fake Houston keep parent",
+      "London paid/free-zero bottom and old false-keep selection before independent bottom/new keep",
+      "Post-ask cancellation; actual callback/keep routine/iterator/move Runtime and Error identity with partial moves and no false iteration success",
+      "Primary native failure dominates secondary observer Error, including same-object self-suppression refusal",
+      "Actual action return is carried unchanged, including null/alternative return without destination proof",
+      "Native iterator probes/advances and receiver/count/policy behavior unchanged; no new batch copy/size/probe",
+      "Runtime observer health without native replay/changed finalization; recording-off and standalone no-provenance refusal"
+    ],
+    "qualification": [
+      "Engine retains one borrowed request locally through its actual continuation; production observers do not retain the native context. Callback capture still releases its request/native instance bindings.",
+      "Collector currently ignores these new contexts: no trace ENGINE_CLOSE/move facts are emitted until the next bridge increment.",
+      "Forced keep/final-hand procedure facts remain ST4; no input/version/learner/policy/denominator change."
+    ],
+    "next": "Original-frame continuation permit/identity/close and detached collector/reader evidence bridge, with actual paired/order gate before ST3 completion"
+  }
+}

@@ -8,6 +8,7 @@ import forge.MulliganDefs;
 import forge.StaticData;
 import forge.game.Game;
 import forge.game.GameType;
+import forge.game.event.MulliganObservationContext;
 import forge.game.player.Player;
 
 public class MulliganService {
@@ -79,26 +80,34 @@ public class MulliganService {
                 Player p = mulligan.getPlayer();
 
                 boolean keep = true;
+                MulliganDecisionRequest request = null;
                 if (mulligan.canMulligan()) {
                     // Keep native receiver-before-count evaluation and the original short circuit.
                     final forge.game.player.PlayerController controller = p.getController();
                     final int cardsToReturn = mulligan.tuckCardsDuringMulligan();
-                    keep = controller.mulliganKeepHandWithContext(firstPlayer, cardsToReturn,
-                            mulligan.observationRequest(MulliganDecisionRequest.Kind.KEEP,
-                                    MulliganDecisionRequest.Origin.SERVICE_KEEP, cardsToReturn, null));
+                    request = mulligan.observationRequest(MulliganDecisionRequest.Kind.KEEP,
+                            MulliganDecisionRequest.Origin.SERVICE_KEEP, cardsToReturn, null);
+                    try { keep = controller.mulliganKeepHandWithContext(firstPlayer, cardsToReturn, request); }
+                    catch (RuntimeException | Error failure) { MulliganObservationSupport.failed(game, request, failure); throw failure; }
                 }
 
                 if (game.isGameOver()) {
                     // conceded during mulligan prompt
+                    MulliganObservationSupport.emit(game, request,
+                            r -> new MulliganObservationContext.Close(r, MulliganObservationContext.CloseOutcome.CANCELLED));
                     return;
                 }
 
                 if (keep) {
-                    mulligan.keep();
+                    try { mulligan.keep(); }
+                    catch (RuntimeException | Error failure) { MulliganObservationSupport.failed(game, request, failure); throw failure; }
+                    MulliganObservationSupport.emit(game, request, MulliganObservationContext.KeepApplied::new);
                     continue;
                 }
 
                 allKept = false;
+                // This closes selection before redraw may ask an independent London bottom question.
+                MulliganObservationSupport.emit(game, request, MulliganObservationContext.MulliganSelected::new);
                 mulligan.mulligan();
             }
         } while (!allKept);

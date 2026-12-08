@@ -28,7 +28,7 @@ import java.util.List;
 
 /** Actual service/rule calls and legacy policies, including received views before native mutation. */
 public class MulliganContextIngressTest extends AITest {
-    private static class Policy extends PlayerControllerForTests {
+    static class Policy extends PlayerControllerForTests {
         final List<MulliganDecisionRequest> requests = new ArrayList<>();
         final List<Integer> entrySizes = new ArrayList<>();
         final List<String> order;
@@ -95,7 +95,7 @@ public class MulliganContextIngressTest extends AITest {
         }
     }
 
-    private Game game(boolean free) {
+    Game game(boolean free) {
         final Game game = free ? initAndCreateThreePlayerGame() : initAndCreateGame();
         game.setAge(GameStage.Mulligan);
         for (Player p : game.getPlayers()) {
@@ -104,7 +104,7 @@ public class MulliganContextIngressTest extends AITest {
         }
         return game;
     }
-    private List<Policy> install(Game game, List<String> order) {
+    List<Policy> install(Game game, List<String> order) {
         final List<Policy> policies = new ArrayList<>();
         for (Player p : game.getPlayers()) {
             final Policy policy = new Policy(game, p, order);
@@ -113,7 +113,7 @@ public class MulliganContextIngressTest extends AITest {
         }
         return policies;
     }
-    private void perform(Game game, Player first, MulliganRule rule) {
+    void perform(Game game, Player first, MulliganRule rule) {
         final MulliganRule previous = StaticData.instance().getMulliganRule();
         try {
             StaticData.instance().setMulliganRule(rule);
@@ -122,7 +122,7 @@ public class MulliganContextIngressTest extends AITest {
             StaticData.instance().setMulliganRule(previous);
         }
     }
-    private static void run(MulliganService service) throws Throwable {
+    static void run(MulliganService service) throws Throwable {
         final var method = MulliganService.class.getDeclaredMethod("runPlayerMulligans");
         method.setAccessible(true);
         try { method.invoke(service); }

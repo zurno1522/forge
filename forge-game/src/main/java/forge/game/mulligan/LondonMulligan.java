@@ -2,6 +2,7 @@ package forge.game.mulligan;
 
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
+import forge.game.event.MulliganObservationContext;
 import forge.game.player.Player;
 import forge.game.zone.ZoneType;
 
@@ -26,11 +27,20 @@ public class LondonMulligan extends AbstractMulligan {
         int tuckingCards = tuckCardsDuringMulligan();
         CardCollection hand = new CardCollection(player.getCardsIn(ZoneType.Hand));
 
-        for (final Card c : player.getController().tuckCardsViaMulliganWithContext(hand, tuckingCards,
-                observationRequest(MulliganDecisionRequest.Kind.BOTTOM,
-                        MulliganDecisionRequest.Origin.LONDON_REDRAW_BOTTOM, tuckingCards, hand))) {
-            player.getGame().getAction().moveToLibrary(c, -1, null);
+        final var controller = player.getController();
+        final var request = observationRequest(MulliganDecisionRequest.Kind.BOTTOM,
+                MulliganDecisionRequest.Origin.LONDON_REDRAW_BOTTOM, tuckingCards, hand);
+        final var observationGame = player.getGame();
+        try {
+            final var selected = controller.tuckCardsViaMulliganWithContext(hand, tuckingCards, request);
+            for (final Card c : selected) {
+                final var returned = player.getGame().getAction().moveToLibrary(c, -1, null);
+                MulliganObservationSupport.emit(observationGame, request, r -> new MulliganObservationContext.MoveReturned(r, c, returned));
+            }
+        } catch (RuntimeException | Error failure) {
+            MulliganObservationSupport.failed(observationGame, request, failure); throw failure;
         }
+        MulliganObservationSupport.emit(observationGame, request, MulliganObservationContext.BatchIterated::new);
     }
 
     @Override

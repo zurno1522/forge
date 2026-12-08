@@ -3226,3 +3226,32 @@ Execute ST3 in two reviewed increments: typed native engine ingress first (no
 trace close before its bridge), then original-frame/collector/reader consumption
 and paired actual gate. Neither increment activates ST4 procedure scalars or a
 new input/profile/denominator/learning authority.
+
+Current ST3 ingress review item — **keep completed batch publication outside
+native error handling** (In progress): a fatal observer error on BatchIterated
+was caught as a native bottom-loop error and produced a second Close(ERROR).
+Reproduce against actual London/Houston, then move successful exhaustion-context
+publication outside the native callback/iteration catch. Native ask/iterator/move
+errors still receive exactly one ERROR; original primary failure identity and
+secondary observer suppression remain unchanged. Complete this current-item
+repair and behavior tests before the ingress commit or source bridge.
+
+## ST3 engine ingress completion / original-frame bridge resumed
+
+The [ingress review](Mulligan-Continuation-Ingress-Review.md) closes this increment
+with 68 focused / **870 Java** cases, including 32 new actual service/rule/action
+cases. The current review item is Complete: two red London/Houston cases show
+fatal completed-batch publication wrongly produced a second ERROR; the successful
+publication is now outside the native catch. All original native/secondary failure,
+callback/iterator/move, all-rule/free/cancel/off and returned-value contracts pass.
+No demonstrated current ingress defect remains. The native engine retains only
+its one borrowed request during actual continuation; no observer registry/history.
+
+Commit the reviewed ingress increment independently. **ST3 remains In progress**:
+the current collector ignores these contexts, so no new trace close/move facts
+are claimed yet. Resume its already selected original-frame/collector/reader
+bridge under the continuation plan: pure identity matching and release even if
+publication cannot occur, separate callback-closed versus continuation allowance,
+bounded original-thread/permitted move projections and mandatory actual close,
+real source/write receipts, source failure/cutoff behavior and paired actual/
+event-order acceptance. Do not activate ST4 forced/final scalars during this work.

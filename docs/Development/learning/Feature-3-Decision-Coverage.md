@@ -839,3 +839,10 @@ final all-rule/rare/resource/lifetime completion manifest.
 ST3 follows the [engine continuation plan](Mulligan-Continuation-Plan.md): actual
 typed service/rule ingress first, then bounded original-frame/collector evidence
 and its actual export gate, each with independent review and commit boundaries.
+
+ST3's [engine ingress increment](Mulligan-Continuation-Ingress-Review.md) is
+Complete (scoped): 870 Java / 68 focused cases, with a review-found false second
+error-close bug repaired before commit. Actual native contexts now identify
+keep/selection/cancel/error/move-return/iteration boundaries. The collector bridge
+is still the selected remaining ST3 increment; no new trace close/move fact or
+ST4 procedure scalar is claimed by ingress alone.
