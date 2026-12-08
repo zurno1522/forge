@@ -1,6 +1,7 @@
 # F4-E1-T3: adjacent draw-policy baseline audit
 
-**Selected / In progress** after the charter proposal; population D1 stays open.
+**Complete (scoped)**; [RepeatDraw review](Repeat-Draw-Policy-Review.md) and
+[DrawAi review](Draw-Ai-Hand-Limit-Review.md). Population D1 stays open.
 Contribution: qualify actual native baseline behavior before an affected benchmark
 is frozen. No campaign, learned policy, recording/input schema or budget change.
 

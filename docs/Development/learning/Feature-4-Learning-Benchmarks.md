@@ -175,7 +175,7 @@ patch. This audit precedes affected benchmark claims, not reactive design.
 
 #### F4-E1-T6: Audit standard mulligan-bottom land accounting
 
-**In progress, prioritized adjacent mulligan audit.** See the
+**Complete (scoped), targeted upstream arithmetic backport.** See the
 [bounded plan](Standard-Mulligan-Bottom-Audit-Plan.md). The native standard bottom loop removes prior
 selections from its received hand, then computes landsInHand.size minus selected
 lands again. Reproduce actual batch choices/current-hand mutation with controlled
@@ -479,3 +479,9 @@ T4 supersession correction: merged #13098 fixes canonical upstream at its rule
 caller. The current local #12713-derived correction remains a compatibility
 backport for v1 raw-total trace semantics, not proof upstream is still unfixed.
 Receipts now pin the actual controller and canonical rule change.
+
+F4-E1-T6 completion: [native bottoming review](Standard-Mulligan-Bottom-Review.md)
+records the actual double subtraction and targeted upstream correction. The native
+unit tests cover frozen source hand/actual batch, mutation timing, identities and
+valid batch controls; remaining canonical count/upstream policy work stays with
+F3-E4-T7 and F4-E1-T8. F4-E1-T5 is the next independent audit.

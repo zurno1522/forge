@@ -1,6 +1,7 @@
 # F4-E1-T4: existing upstream keep-count fix
 
-**Selected / In progress**, after completed F4-E1-T3. D1 stays open. Contribution:
+**Complete (scoped)**; [completion review](Mulligan-Keep-Count-Backport-Review.md).
+Selected after F4-E1-T3. D1 stays open. Contribution:
 repair and identify the native mulligan baseline without writing a competing
 upstream fix or changing recording semantics.
 

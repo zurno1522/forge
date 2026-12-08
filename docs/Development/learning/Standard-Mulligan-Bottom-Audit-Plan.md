@@ -1,6 +1,7 @@
 # F4-E1-T6: standard bottom land accounting
 
-**Selected / In progress**, reprioritized directly after T4 and before T5.
+**Complete (scoped)**; [completion review](Standard-Mulligan-Bottom-Review.md).
+Originally reprioritized directly after T4 and before T5.
 Contribution: remove a demonstrated arithmetic distortion from the standard
 mulligan baseline. No new learning/campaign, land-preference strategy or schema.
 

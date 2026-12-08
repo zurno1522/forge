@@ -11,14 +11,13 @@ The latest user instruction authorizes continuing through the documented list
 until work cannot proceed, with a separate review/commit per item, repairs of
 current/prior-scope defects before progressing, and new gaps owned/reprioritized.
 F3 initial diagnostics, charter proposal and F4-E1-T3/T4 baseline corrections
-are Complete (scoped). D1 still needs a population answer; no campaign/model is
-selected. **F4-E1-T6 is current**, prioritized before T5 because it directly
-shares the mulligan baseline: [standard-bottom plan](Standard-Mulligan-Bottom-Audit-Plan.md).
-Reproduce land counting after actual native hand mutation, check upstream,
-correct only demonstrated double subtraction, validate identities/zero/full/large
-valid batches and unchanged recording semantics. Review/commit independently.
-Worker lifecycle T5 follows separately; no new strategy, budget or domain is
-selected by this arithmetic correction.
+are Complete (scoped). F4-E1-T6 is now Complete (scoped): the
+[standard-bottom review](Standard-Mulligan-Bottom-Review.md) records the native
+reproduction, targeted upstream tally correction and unchanged recording semantics.
+**F4-E1-T5 is next**, the independent worker-lifecycle audit before affected
+baselines; its bounded plan is required before new implementation. D1 still needs
+a population answer; no campaign/model is selected. F3-E4-T7 and F4-E1-T8 retain
+canonical count migration and additional upstream mulligan policy review.
 
 Broader lineage/learning inputs, model authority, training objective and benchmark
 campaigns retain their named prerequisite designs. F4-E1-T1 is a delivered design
@@ -102,7 +101,7 @@ implementation or user acceptance of every unresolved design choice.
 | Completed implementation batch | F2-E3-T2-ST2 / F2-E3-T2-ST3 in [Feature 2](Feature-2-Training-Contract.md) | Implement compatible V30 native draw witness and reader/report support, with own gap review and separate commits. | Complete (scoped). Producer/reader compatibility validated before publication. No new streams consumed by an old reader. Follow the completed ST1 API/wire/dispatch contract. |
 | Completed initial-family batch | F2-E1-T3, then F2-E4-T3 in [Feature 2](Feature-2-Training-Contract.md) | V31 chooser hand-limit capture/reader, then opt-in scoped eligibility/derived export with actual tuple validation. | Both Complete (scoped); required inputs, tuple validation and actual family artifacts pass. Separate owners/commits. No global readiness flip, learner or benchmark campaign. |
 | Newly prioritized baseline audit, after F2 export | F4-E1-T2 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Reproduce/audit OptionalDraw unlimited-hand and arithmetic behavior; check upstream before selecting a policy fix. | Complete (scoped): native policy fixed, 471 Java cases pass, scoped upstream/PR review found no superseding branch. Keep corrected baseline identity distinct. |
-| New adjacent-policy audit, before affected baseline | F4-E1-T3 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Audit RepeatDraw and DrawAi finite-hand assumptions with actual caller/unit tests before selecting a correction. | Planned source concerns, separate from OptionalDraw. Does not block F3 inventory. |
+| New adjacent-policy audit, before affected baseline | F4-E1-T3 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Audit RepeatDraw and DrawAi finite-hand assumptions with actual caller/unit tests before selecting a correction. | Complete (scoped): native RepeatDraw and DrawAi hand/X corrections, regression evidence and upstream review delivered; source identities stay distinct. |
 | Parallel design candidate | F4-E1-T1 in [Feature 4](Feature-4-Learning-Benchmarks.md) | Versioned benchmark-charter proposal: comparison arms, corpus/budgets, dependencies and open decisions. | Design only; seeded test evidence can be reused, but no experiment campaign or hold-out data selection is silently finalized. |
 | Completed family designs | F3-E2-T1 / F3-E3-T1 / F3-E4-T1 in [Feature 3](Feature-3-Decision-Coverage.md) | Combat, reactive and mulligan diagnostic contracts, each with bounded runtime tasks and owned broader gaps. | Design complete (scoped). Shared engine seam is the next implementation prerequisite; family recording activation is separate. |
 | Last | F5-E1-T1 in [Feature 5](Feature-5-Narrow-Learned-Pilot.md) | Bounded pilot/objective proposal once prerequisites are available. | Blocked/planned; no learner, neural framework or model authority is selected now. |

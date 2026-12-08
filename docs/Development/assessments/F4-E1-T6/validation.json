@@ -1,0 +1,62 @@
+{
+  "task": "F4-E1-T6",
+  "status": "Complete (scoped), targeted upstream arithmetic backport",
+  "baseRevision": "171368b26d2",
+  "upstream": {
+    "master": "7940c81b91f53c965dad5bc7a26bdf43a6ffa72e",
+    "path": "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java",
+    "blob": "d43010b1ab213cdc2383c2d7bdfc962ba4cd97a0",
+    "disposition": "Already corrected in classicMulliganBottomCards; port only remaining-land tally. First introducing commit not determined. Modern nonmutating helper and other keep policy changes excluded.",
+    "pr13098": "Merged rule-boundary correction; its patch does not change PlayerControllerAi, not provenance for this line."
+  },
+  "red": {
+    "cases": 11,
+    "passed": 5,
+    "failed": 6,
+    "log": "/workspace/work/mulligan-bottom-audit/red.log",
+    "classes": "/workspace/work/mulligan-bottom-audit/red-classes",
+    "failures": "Five flooded native hands plus actual source/context counterpart; selected composition assertions."
+  },
+  "green": {
+    "mavenPolicyAndCapture": {
+      "cases": 219,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "log": "/workspace/work/mulligan-bottom-audit/regressions.log"
+    },
+    "mavenContinuationAndIngress": {
+      "cases": 117,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "log": "/workspace/work/mulligan-bottom-audit/continuation-regressions.log"
+    },
+    "finalNativeUnit": {
+      "cases": 14,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/workspace/work/mulligan-bottom-audit/final-unit.log",
+      "note": "Includes the original eleven plus seven/six/five-card input controls; eleven overlap first gate, do not sum as independent cases."
+    }
+  },
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java": "dac66309a3025cbee8e0dfeb74d0ec691edab674d43c0acd6ea6198ee5cbc405",
+    "forge-gui-desktop/src/test/java/forge/ai/AiMulliganStandardBottomTest.java": "3828fb49ffee8c259b46e7d84b0e5a5a2fd043ecc4dd1acd806cd86203ff4c5c"
+  },
+  "review": {
+    "demonstratedCurrentDefectsRemaining": [],
+    "preserved": [
+      "Native selected identities, order and existing input mutation",
+      "Existing desired-land/scry/worst-card policy",
+      "Single native batch, original frozen entry and actual terminal selection",
+      "No count convention, schema, domain, deadline or engine ordering change"
+    ],
+    "followups": {
+      "F3-E4-T7": "Canonical pending-count contract migration",
+      "F4-E1-T8": "Additional upstream mulligan policy review",
+      "F4-E1-T5": "Next independent native evaluation-worker lifecycle audit"
+    },
+    "limits": "No runtime population or playing-strength qualification; invalid requests and new strategy excluded."
+  }
+}

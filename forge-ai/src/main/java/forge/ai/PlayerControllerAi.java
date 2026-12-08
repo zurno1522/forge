@@ -1200,7 +1200,7 @@ public class PlayerControllerAi extends PlayerController {
                 hand.removeAll(toReturn);
 
                 CardCollection landsInHand = CardLists.filter(hand, CardPredicates.LANDS);
-                int numLandsInHand = landsInHand.size() - CardLists.count(toReturn, CardPredicates.LANDS);
+                int numLandsInHand = landsInHand.size();
 
                 // If we're flooding with lands, get rid of the worst land we have
                 if (numLandsInHand > 0 && numLandsInHand > numLandsDesired) {
