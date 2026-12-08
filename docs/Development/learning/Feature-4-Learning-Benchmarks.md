@@ -162,7 +162,7 @@ procedures; preserve original/corrected baseline identity. The original inventor
 artifacts are now delivered in the completion receipt.
 
 **F4-E1-T5 — Audit native evaluation-worker lifecycle before affected baselines**
-— **Planned, source concern**. The [ST6 inventory repair](Reactive-Boundary-Inventory.md#st6-inventory-repair-threaded-heuristic-evaluation-and-inner-failures)
+— **In progress, native audit** under the [selected plan](Evaluation-Worker-Lifecycle-Audit-Plan.md). The [ST6 inventory repair](Reactive-Boundary-Inventory.md#st6-inventory-repair-threaded-heuristic-evaluation-and-inner-failures)
 records partial worker expiry, timed get interruption/error/timeout, cancel/join
 and potentially unsupported stop. Recheck upstream/current PRs; reproduce actual
 native return, interruption, mutation/termination behavior with controllable
