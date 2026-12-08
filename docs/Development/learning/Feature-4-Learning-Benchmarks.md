@@ -81,7 +81,7 @@ Subtasks:
 
 - **F4-E1-T1-ST1 — Complete (scoped):** [source/evidence inventory](Benchmark-Evidence-Inventory.md); inventory usable current pilot settings, provenance and
   historical cohorts; label their original purpose, ownership and limitations.
-- **F4-E1-T1-ST2:** propose the comparison arms, workload/participant scope and
+- **F4-E1-T1-ST2 — Complete (scoped), proposal:** [comparison options](Benchmark-Comparison-Options.md); propose the comparison arms, workload/participant scope and
   resource-policy choices, documenting tradeoffs and required decisions.
 - **F4-E1-T1-ST3:** assemble the versioned charter and its dependencies on
   F4-E2/E3, F2 and the applicable F3 milestone; record what prevents execution.
@@ -357,3 +357,16 @@ F4-E1-T1-ST1 is Complete (scoped), documentation/source review only:
 [source receipt](../assessments/F4-E1-T1/inventory.json). No games or runtime
 reproduction were run. Source findings have named E2/E3/E4 owners; ST2 proposes
 comparison/population/resource options next, without selecting a campaign.
+
+## F4 charter ST2 proposal complete / ST3 current
+
+[Comparison options](Benchmark-Comparison-Options.md) completes F4-E1-T1-ST2
+(scoped proposal): two-/four-player Commander versus Constructed population
+choices, same-policy qualification then explicit native arms, common-limit versus
+fixed-effort/preset resource interpretations, focal-seat/opponent attribution,
+exposed historical data, independent blocks and honest censoring/stopping.
+No settings or population are selected. Review closes label/authority ambiguity:
+MC off can retain smart mulligans, per-player controls already exist, zero-exposure
+assigned games stay in the population and the existing fixed option is still timed.
+No new unowned design gap remains. **ST3 versioned charter draft is current**;
+population input and later E2/E3/E4 prerequisites still block campaign execution.

@@ -3371,3 +3371,16 @@ option, observed start versus seat and per-participant activity/provenance gaps
 have F4-E2-T1/F4-E3-T1/F4-E4-T1 owners. No new runtime bug is claimed reproduced
 or fixed. **ST2 options are current**, followed by the ST3 versioned draft.
 Population input is pending; no arm/deck/seed/budget/campaign/model is selected.
+
+## F4 charter ST2 proposal complete / ST3 current
+
+[Comparison options](Benchmark-Comparison-Options.md) completes F4-E1-T1-ST2
+(scoped proposal): two-/four-player Commander versus Constructed population
+choices, same-policy qualification then explicit native arms, common-limit versus
+fixed-effort/preset resource interpretations, focal-seat/opponent attribution,
+exposed historical data, independent blocks and honest censoring/stopping.
+No settings or population are selected. Review closes label/authority ambiguity:
+MC off can retain smart mulligans, per-player controls already exist, zero-exposure
+assigned games stay in the population and the existing fixed option is still timed.
+No new unowned design gap remains. **ST3 versioned charter draft is current**;
+population input and later E2/E3/E4 prerequisites still block campaign execution.
