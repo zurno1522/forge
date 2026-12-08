@@ -175,7 +175,8 @@ patch. This audit precedes affected benchmark claims, not reactive design.
 
 #### F4-E1-T6: Audit standard mulligan-bottom land accounting
 
-**Planned, source concern.** The native standard bottom loop removes prior
+**In progress, prioritized adjacent mulligan audit.** See the
+[bounded plan](Standard-Mulligan-Bottom-Audit-Plan.md). The native standard bottom loop removes prior
 selections from its received hand, then computes landsInHand.size minus selected
 lands again. Reproduce actual batch choices/current-hand mutation with controlled
 native hands and smart policy disabled; inspect upstream/current PRs before

@@ -10,15 +10,15 @@ implementation work.
 The latest user instruction authorizes continuing through the documented list
 until work cannot proceed, with a separate review/commit per item, repairs of
 current/prior-scope defects before progressing, and new gaps owned/reprioritized.
-F3 initial diagnostics, the F4 charter proposal and F4-E1-T3 adjacent draw-policy
-audit are Complete (scoped). D1 population remains unanswered; no corpus/campaign
-or learner is selected. **F4-E1-T4 is current**, the existing upstream London
-keep-count proposal review/reproduction/backport under the
-[bounded plan](Mulligan-Keep-Count-Backport-Plan.md). Apply the reviewed correction
-with provenance and its companion tutor-storm behavior preservation, retaining
-local observation hooks and raw native request metadata. Validate actual engine/
-policy and collector units; review/fix gaps before proceeding. T5/T6 remain
-separately owned native baseline audits.
+F3 initial diagnostics, charter proposal and F4-E1-T3/T4 baseline corrections
+are Complete (scoped). D1 still needs a population answer; no campaign/model is
+selected. **F4-E1-T6 is current**, prioritized before T5 because it directly
+shares the mulligan baseline: [standard-bottom plan](Standard-Mulligan-Bottom-Audit-Plan.md).
+Reproduce land counting after actual native hand mutation, check upstream,
+correct only demonstrated double subtraction, validate identities/zero/full/large
+valid batches and unchanged recording semantics. Review/commit independently.
+Worker lifecycle T5 follows separately; no new strategy, budget or domain is
+selected by this arithmetic correction.
 
 Broader lineage/learning inputs, model authority, training objective and benchmark
 campaigns retain their named prerequisite designs. F4-E1-T1 is a delivered design
