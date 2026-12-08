@@ -14,12 +14,14 @@ F3 initial diagnostics, charter proposal and F4-E1-T3/T4 baseline corrections
 are Complete (scoped). F4-E1-T6 is now Complete (scoped): the
 [standard-bottom review](Standard-Mulligan-Bottom-Review.md) records the native
 reproduction, targeted upstream tally correction and unchanged recording semantics.
-**F4-E1-T5 is current**, the independent worker-lifecycle audit before affected
-baselines under its [bounded plan](Evaluation-Worker-Lifecycle-Audit-Plan.md).
-Reproduce native outcomes/late shared-state mutation and inspect upstream; no
-material lifecycle, deadline or run-status change is selected by this audit. D1 still needs
-a population answer; no campaign/model is selected. F3-E4-T7 and F4-E1-T8 retain
-canonical count migration and additional upstream mulligan policy review.
+**F4-E1-T5 is Complete (scoped), audit only**: the
+[worker review](Evaluation-Worker-Lifecycle-Review.md) confirms a native containment
+defect with recording disabled. **F4-E4-T2 is reprioritized next, design only**,
+before affected baseline/execution qualification. Specify an actual ownership,
+failure/status/resource boundary before selecting a lifecycle repair; a trace
+cutoff or bounded join does not stop native mutation. D1 still needs a population
+answer; no campaign/model is selected. F3-E4-T7 and F4-E1-T8 retain canonical count
+migration and additional upstream mulligan policy review.
 
 Broader lineage/learning inputs, model authority, training objective and benchmark
 campaigns retain their named prerequisite designs. F4-E1-T1 is a delivered design

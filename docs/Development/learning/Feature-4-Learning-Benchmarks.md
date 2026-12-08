@@ -162,7 +162,8 @@ procedures; preserve original/corrected baseline identity. The original inventor
 artifacts are now delivered in the completion receipt.
 
 **F4-E1-T5 — Audit native evaluation-worker lifecycle before affected baselines**
-— **In progress, native audit** under the [selected plan](Evaluation-Worker-Lifecycle-Audit-Plan.md). The [ST6 inventory repair](Reactive-Boundary-Inventory.md#st6-inventory-repair-threaded-heuristic-evaluation-and-inner-failures)
+— **Complete (scoped), native audit; containment defect open.** See the
+[review](Evaluation-Worker-Lifecycle-Review.md) and [selected plan](Evaluation-Worker-Lifecycle-Audit-Plan.md). The [ST6 inventory repair](Reactive-Boundary-Inventory.md#st6-inventory-repair-threaded-heuristic-evaluation-and-inner-failures)
 records partial worker expiry, timed get interruption/error/timeout, cancel/join
 and potentially unsupported stop. Recheck upstream/current PRs; reproduce actual
 native return, interruption, mutation/termination behavior with controllable
@@ -485,3 +486,21 @@ records the actual double subtraction and targeted upstream correction. The nati
 unit tests cover frozen source hand/actual batch, mutation timing, identities and
 valid batch controls; remaining canonical count/upstream policy work stays with
 F3-E4-T7 and F4-E1-T8. F4-E1-T5 is the next independent audit.
+
+## F4-E4-T2: design containment of abandoned native evaluation workers
+
+**Planned, reprioritized before affected execution or comparator qualification.**
+Contribution to F4-E4: define a runtime ownership/failure boundary that prevents
+an abandoned evaluator from racing a continuing game or contaminating later
+scheduled games. F4-E1-T5's [native audit](Evaluation-Worker-Lifecycle-Review.md)
+proves late native mutation with recording disabled on JDK 21.
+
+Deliver a bounded design comparing cooperative completion, copied speculative
+state and per-game process supervision. Distinguish current-game containment
+from later-game isolation, define abandoned-work versus valid partial completion,
+status/resource/interrupt consequences, integration seams and actual-module
+failure tests. Reject bounded joins, pool changes and recorder closure as proof
+of worker death. No runtime lifecycle/status/budget change is selected merely
+by creating this item. Implementation follows an explicit design choice; D1 and
+campaign charter decisions remain separate. F4-E4-T1 consumes the selected
+boundary; F4-E3-T1 owns eventual scoring/disposition rules.

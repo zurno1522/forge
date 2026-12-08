@@ -1,0 +1,144 @@
+package forge.ai;
+
+import forge.game.card.CardCollection;
+import forge.game.spellability.SpellAbility;
+import forge.game.zone.ZoneType;
+import forge.util.AITimeoutTracker;
+import org.mockito.Mockito;
+import org.testng.Assert;
+import org.testng.SkipException;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
+
+import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
+
+/** Native timeout audit: cancellation is not a shared-state termination fence. */
+public class AiEvaluationWorkerLifecycleTest extends AITest {
+    @DataProvider
+    public Object[][] expiry() { return new Object[][] {{false}, {true}}; }
+
+    @Test(dataProvider = "expiry", groups = {"UnitTest", "fast"})
+    public void nativeWorkerPreservesPriorApprovalWhenALaterEvaluationExpires(boolean expires) throws Throwable {
+        final var game = initAndCreateGame();
+        final var player = game.getPlayers().get(1);
+        fillLibrary(player, 20);
+        final var firstCard = addCardToZone("Archivist", player, ZoneType.Battlefield);
+        final var secondCard = addCardToZone("Archivist", player, ZoneType.Battlefield);
+        firstCard.setSickness(false);
+        secondCard.setSickness(false);
+        final var first = Mockito.spy(firstCard.getSpellAbilities().stream()
+                .filter(SpellAbility::isActivatedAbility).findFirst().orElseThrow());
+        final var second = Mockito.spy(secondCard.getSpellAbilities().stream()
+                .filter(SpellAbility::isActivatedAbility).findFirst().orElseThrow());
+        first.setActivatingPlayer(player);
+        second.setActivatingPlayer(player);
+        // Isolate partial-list lifetime from the separate card AI's preference to
+        // hold a tap-draw activation. The worker, accumulation and cost check are real.
+        Mockito.doReturn(true).when(first).canPlay();
+        final var brain = Mockito.spy(((PlayerControllerAi) player.getController()).getAi());
+        Mockito.doReturn(AiPlayDecision.WillPlay).when(brain).canPlaySa(first);
+        final Object token = AITimeoutTracker.arm(System.nanoTime() - 1, false);
+        final AITimeoutTracker.Expired expired;
+        try { expired = Assert.expectThrows(AITimeoutTracker.Expired.class, AITimeoutTracker::check); }
+        finally { AITimeoutTracker.disarm(token); }
+        if (expires) { Mockito.doThrow(expired).when(second).canPlay(); }
+        else { Mockito.doReturn(false).when(second).canPlay(); }
+        final var method = AiController.class.getDeclaredMethod("chooseSpellAbilitiesToPlayFromList",
+                List.class, boolean.class, int.class);
+        method.setAccessible(true);
+        try {
+            final Object returned;
+            try { returned = method.invoke(brain,
+                    new ArrayList<>(List.of(first, second)), false, 2); }
+            catch (InvocationTargetException failure) { throw failure.getCause(); }
+            final List<?> batch = (List<?>) returned;
+            Assert.assertEquals(batch.size(), 1);
+            Assert.assertSame(batch.get(0), first, "Worker expiry retains actual approvals already accumulated");
+            Mockito.verify(second, Mockito.times(1)).canPlay();
+            Assert.assertNull(first.getLastStateBattlefield());
+            Assert.assertNull(second.getLastStateBattlefield());
+            Assert.assertFalse(game.isRecordingAiDecisions());
+        } finally { game.closeEventObservations(); }
+    }
+
+    @DataProvider
+    public Object[][] cancellation() { return new Object[][] {{false}, {true}}; }
+
+    @Test(dataProvider = "cancellation", groups = {"UnitTest", "fast"})
+    public void nativeCancellationDistinguishesCooperativeExitFromLateSharedAbilityCleanup(
+            boolean ignoresCancellation) throws Throwable {
+        if (ignoresCancellation && Runtime.version().feature() < 20) {
+            throw new SkipException("This late-worker reproduction requires unsupported Thread.stop (JDK 20+)");
+        }
+        final var game = initAndCreateGame();
+        final var player = game.getPlayers().get(1);
+        final var owner = (PlayerControllerAi) player.getController();
+        owner.getAi().setFlatMonteCarloOverride(false);
+        game.AI_TIMEOUT = 1;
+        final var card = addCardToZone("Archivist", player, ZoneType.Battlefield);
+        final var ability = Mockito.spy(card.getSpellAbilities().stream()
+                .filter(SpellAbility::isActivatedAbility).findFirst().orElseThrow());
+        ability.setActivatingPlayer(player);
+        card.addSpellAbility(ability);
+        Assert.assertTrue(card.getSpellAbilities().stream().anyMatch(a -> a == ability));
+        // The actual native evaluation finally clears this state. The controlled
+        // collaborator only blocks/returns false; it never performs the late write.
+        ability.setLastStateBattlefield(new CardCollection(card));
+        final var original = ability.getLastStateBattlefield();
+        final var entered = new CountDownLatch(1);
+        final var cancelled = new CountDownLatch(1);
+        final var release = new CountDownLatch(1);
+        final var worker = new AtomicReference<Thread>();
+        Mockito.doAnswer(call -> {
+            worker.set(Thread.currentThread());
+            entered.countDown();
+            while (release.getCount() != 0) {
+                try { release.await(); }
+                catch (InterruptedException interruption) {
+                    cancelled.countDown();
+                    if (!ignoresCancellation) { return false; }
+                }
+            }
+            return false;
+        }).when(ability).canPlay();
+        final var method = AiController.class.getDeclaredMethod("chooseSpellAbilitiesToPlayFromList",
+                List.class, boolean.class, int.class);
+        method.setAccessible(true);
+        try {
+            Assert.assertFalse(game.isRecordingAiDecisions());
+            final Object returned;
+            try { returned = method.invoke(owner.getAi(), new ArrayList<>(List.of(ability)), false, 1); }
+            catch (InvocationTargetException failure) { throw failure.getCause(); }
+            Assert.assertEquals(returned, List.of(), "Timed get failure uses the native empty fallback");
+            Assert.assertEquals(entered.getCount(), 0L, "Actual evaluator was entered");
+            Assert.assertTrue(cancelled.await(5, TimeUnit.SECONDS), "Future.cancel requested interruption");
+            Assert.assertNotSame(worker.get(), Thread.currentThread());
+            Assert.assertEquals(worker.get().getName(), "Game AI Eval");
+            if (ignoresCancellation) {
+                Assert.assertTrue(worker.get().isAlive(), "Native helper returned before worker termination");
+                Assert.assertSame(ability.getLastStateBattlefield(), original,
+                        "Native finally has not yet run on the game-owned ability");
+                release.countDown();
+                worker.get().join(5000);
+                Assert.assertFalse(worker.get().isAlive());
+                Assert.assertNull(ability.getLastStateBattlefield(),
+                        "Real native finally mutated the shared ability after caller return");
+            } else {
+                Assert.assertFalse(worker.get().isAlive(), "Cooperative evaluation exits during the existing join");
+                Assert.assertNull(ability.getLastStateBattlefield());
+            }
+            Mockito.verify(ability, Mockito.times(1)).canPlay();
+            Assert.assertFalse(game.isRecordingAiDecisions());
+            Assert.assertNull(game.getEventObservationFailure());
+        } finally {
+            release.countDown();
+            if (worker.get() != null) { worker.get().join(5000); Assert.assertFalse(worker.get().isAlive()); }
+            game.closeEventObservations();
+        }
+    }
+}

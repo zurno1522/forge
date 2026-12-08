@@ -1,6 +1,7 @@
 # F4-E1-T5: native evaluation-worker lifecycle audit
 
-**Selected / In progress**, after F4-E1-T6. Contribution: qualify the native
+**Complete (scoped), native audit**; [review](Evaluation-Worker-Lifecycle-Review.md).
+Selected after F4-E1-T6. Contribution: qualify the native
 comparator's timeout/worker boundary before an affected baseline is frozen.
 This is a native behavior audit, not a recorder or cancellation-policy rewrite.
 

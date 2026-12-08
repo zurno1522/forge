@@ -1,0 +1,127 @@
+{
+  "task": "F4-E1-T5",
+  "status": "Complete (scoped), audit only; native containment defect remains open",
+  "baseline": "99c592f4dc7",
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/AiController.java": "698f01e4d6ced5fa66e0b96a3825f61fa74aa9d8047cd5c387fb658743543d56",
+    "forge-core/src/main/java/forge/util/AITimeoutTracker.java": "47e44b339f1b2a19ede340440d0906f73fb4f7537e1d02587243ebeb439f9057",
+    "forge-gui-desktop/src/main/java/forge/view/TimeLimitedCodeBlock.java": "139fd4245365f35305d1cdb0b7b99f09df128a4f9888f0da5ca19a7732442299",
+    "forge-gui-desktop/src/main/java/forge/view/SimulateMatch.java": "a2173be5e5a45c254d4ac6c139d6f1d8e079d2e82baa79012f31d750aef7fde0",
+    "forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloBenchmark.java": "4dfd7410f397263d151c108a0df1218d8f22b9dd86feec1cb120261359f77c8c",
+    "forge-gui-desktop/src/test/java/forge/ai/AiEvaluationWorkerLifecycleTest.java": "98bfe1600a0f4f61325c8820674c1652ee2d819b687606324092386aabf24293"
+  },
+  "upstream": {
+    "master": "7940c81b91f53c965dad5bc7a26bdf43a6ffa72e",
+    "aiControllerBlob": "16e0d058c5f1c254f89645e3fc8815904cd7cbab",
+    "prReview": {
+      "11161": {
+        "title": "Fix AI eval thread races (timeout cancellation, parallel mustAttack Combat mutation)",
+        "state": "closed",
+        "merged": true,
+        "head_sha": "3f575579b017b152cb340d6226f00569a4f37149",
+        "merge_commit_sha": "1f0a3e0815822d8f58f798e0304b33d4534248b1",
+        "patchSha256": "4408c15f2bfea45f79cc20f365bce8441483bf59299a829ae55773ea2e459907"
+      },
+      "11861": {
+        "title": "refactor AI Attack and get SpellAbilitytoPlay",
+        "state": "closed",
+        "merged": true,
+        "head_sha": "f7e11ccd7a578cbfa0206c42164a23c42b5e25f4",
+        "merge_commit_sha": "26d8aff87509dde8a9d5017852339382d7ab3e83",
+        "patchSha256": "ee6ebf8b0248cad65d0696b65a2b88c34c7e1bd1b32386ddf03ce4724a3fb80e"
+      },
+      "11718": {
+        "title": "Enforce single-thread engine access",
+        "state": "closed",
+        "merged": false,
+        "head_sha": "fc4d22dfd66dee83b8bc1b152b2b71eb02574952",
+        "merge_commit_sha": null,
+        "patchSha256": "631f3359c0155d4ad0105f41c56044948e87f145e8b3e5509a07cf9282ecb756"
+      },
+      "11895": {
+        "title": "Custom ThreadPoolExecutor",
+        "state": "closed",
+        "merged": false,
+        "head_sha": "83f0c14cddcafe6bc16375415ab268a2e1eb303e",
+        "merge_commit_sha": "027f77b07d8b77460f804c092edef2dc1fb96658",
+        "patchSha256": "7e7ef3db5a00f53d903908e51f410416b6cd14d298505ad26df917bb602beb4e"
+      },
+      "11314": {
+        "title": "Improve AI play speed",
+        "state": "open",
+        "merged": false,
+        "head_sha": "ea791c6e0ccd1687fad919305706531c12fccc7d",
+        "merge_commit_sha": null,
+        "patchSha256": "8c8b5a30d08f42b9a6a2500a680310dfbac5cbfb556b3f0110ac61436f812567"
+      },
+      "8302": {
+        "title": "Fix AI timeout still keeping Future in calculation even when infinite loop",
+        "state": "closed",
+        "merged": true,
+        "head_sha": "4a286f8052b874c35c1ad86979534409d41ddc27",
+        "merge_commit_sha": "24937fb32d8acbf1ef8836f313acc6b1baef4889",
+        "patchSha256": "de64ceb6d816b4c257e9e650442e7ce4289c7e92be49ee9e32e9efc573f0fbcd"
+      }
+    },
+    "queries": [
+      "\"Thread.stop\"",
+      "\"evaluation\" \"timeout\""
+    ],
+    "limits": "Scoped searches and patch/source review; no upstream runtime or exhaustive branch proof."
+  },
+  "runtime": {
+    "executed": "OpenJDK 21.0.12.1+1-1-deb13u1-Debian",
+    "compileRelease": 17,
+    "threadStop": "Installed javap bytecode throws UnsupportedOperationException; native live-worker/receipt cases confirm consequence.",
+    "unexecuted": [
+      "Other JDKs",
+      "Android"
+    ]
+  },
+  "validation": {
+    "qualifiedNativeAudit": {
+      "cases": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/workspace/work/evaluation-worker-audit/qualified-native-audit.log"
+    },
+    "mavenGate": {
+      "cases": 77,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "byClass": {
+        "forge.ai.AiPriorityWorkerScalarNativeTest": 15,
+        "forge.ai.AiEvaluationWorkerLifecycleTest": 4,
+        "forge.ai.AiPriorityWorkerBridgeTest": 10,
+        "forge.ai.AiPriorityWorkersTest": 18,
+        "forge.ai.AiPriorityWorkerNativeTest": 11,
+        "forge.ai.AiCombatWorkersTest": 19
+      },
+      "log": "/workspace/work/evaluation-worker-audit/regressions.log",
+      "overlap": "Includes all four new native cases; do not add totals."
+    },
+    "exploratoryFixture": "Two added partial-list cases initially failed because the card AI held the activation. Fixture now controls canPlaySa opinion and actual canPlay, preserving real cost/worker/list behavior. Excluded from native defect evidence."
+  },
+  "finding": {
+    "confirmed": "Recording-off native helper returns while noncooperative worker is alive; after explicit release, original native finally clears last-state on same game-owned ability.",
+    "cooperativeControl": "Worker terminates and native cleanup is complete at helper return.",
+    "partialControl": "Actual prior approved ability reference retained on normal rejection or later worker-caught expiry.",
+    "nativeProductionChange": false,
+    "observerFenceIsMutationFence": false
+  },
+  "gapReview": {
+    "priority": "Before affected baseline/execution qualification",
+    "owner": "F4-E4-T2",
+    "deliverable": "Explicit worker containment/failure/status/resource design and separately selected implementation",
+    "remainingNativeDefectFixed": false,
+    "campaignReady": false,
+    "otherOwners": [
+      "F4-E3-T1: status/scoring",
+      "F4-E4-T1: runner qualification",
+      "F3-E4-T7: canonical count migration",
+      "F4-E1-T8: upstream mulligan policy review"
+    ]
+  }
+}
