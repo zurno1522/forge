@@ -3147,3 +3147,11 @@ reentrant/publisher/foreign-thread binding and ordinary post-cleanup behavior.
 Review/repair and commit this increment separately. Remaining T4 engine close,
 move-routine and scalar forced/final facts require their own concrete selection;
 T5/T6/F2/F4/F5 remain unchanged. Stage facts alone cannot close an engine operation.
+
+ST2's [native boundary/implementation plan](Mulligan-Native-Policy-Plan.md) records
+the exact keep/bottom query/try/catch/standard source points, one-use private
+root-free native method permit, callback-only thread/family ownership and finally
+cleanup, prepaid eight-unit optional rows under the existing allowance, failure/
+publication retirement semantics and actual-module acceptance. Implement against
+this inventory before any engine/procedure-fact work. This adds no wire IDs,
+versions, profile, extra native queries or native policy changes.

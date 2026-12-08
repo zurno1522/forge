@@ -808,3 +808,7 @@ finally cleanup and current retirement rules. Test real native success/fallback/
 failure plus metadata Expired and missing-start/cutoff/ownership boundaries. T4's
 engine close/move/forced/final facts follow as separately bounded work; do not
 infer them from policy-stage or native callback completion.
+
+The selected ST2 [native policy plan](Mulligan-Native-Policy-Plan.md) fixes actual
+source points, one-use callback ownership, fixed bounds, failure isolation and
+behavior-based native/collector validation before implementation.
