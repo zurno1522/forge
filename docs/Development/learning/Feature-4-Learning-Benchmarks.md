@@ -143,7 +143,7 @@ call paths. No learner, coverage recording or benchmark campaign is authorized.
 
 #### F4-E1-T4: Review the existing London keep-count fix for the baseline
 
-Status: **In progress; existing upstream proposal reproduction/backport**.
+Status: **Complete (scoped), existing upstream proposal backport**.
 [Selected plan](Mulligan-Keep-Count-Backport-Plan.md). Prioritize
 before recording/benchmarking an affected mulligan-policy baseline.
 
@@ -158,8 +158,8 @@ with actual keep/rule modules, review London/Houston/Paris/free-count semantics
 and the supplied regressions, then backport the appropriate existing fix with
 provenance if still needed. Do not write a competing PR or silently reinterpret
 old recorded counts. Validate actual policy behavior and unchanged unaffected
-procedures; preserve original/corrected baseline identity. No runtime correction
-or independent reproduction is claimed by the inventory that created this item.
+procedures; preserve original/corrected baseline identity. The original inventory was source-only; native reproduction/backport and clean
+artifacts are now delivered in the completion receipt.
 
 **F4-E1-T5 — Audit native evaluation-worker lifecycle before affected baselines**
 — **Planned, source concern**. The [ST6 inventory repair](Reactive-Boundary-Inventory.md#st6-inventory-repair-threaded-heuristic-evaluation-and-inner-failures)
@@ -443,3 +443,21 @@ retains raw count two and five cards while scorers receive zero pending tucks.
 Fifteen dirty-source exports/seven paired artifact sets agree. No current defect
 remains. **T4 stays In progress** for committed clean-source export/old-header/
 receipt gate. No duplicate upstream PR, corpus, campaign or learner is selected.
+
+## Upstream keep-count backport complete / adjacent bottom audit prioritized
+
+**F4-E1-T4 Complete (scoped)**: [clean-source receipt](../assessments/F4-E1-T4/actual-validation.json),
+producer `c43ad1e28fd`, twenty clean actual module cases, two NORMAL exposed
+regression games, nineteen accepted/old-header-refused streams and nine matching
+five-artifact full/filtered sets. All 1,267 original native events equal the
+continuation control for those two games; shuffles stay before GAME_STARTED.
+The native loop/scorer/collector gate preserves raw count two/five cards with
+zero internal pending returns. No demonstrated current defect remains. Old
+artifacts keep producer pins; this is a new corrected baseline, not a campaign.
+
+Reprioritize **F4-E1-T6 before T5**: standard-bottom arithmetic directly shares
+the just-corrected mulligan baseline and should be qualified before the broader
+worker lifecycle audit. T6 checks actual mutated-hand land counts, identities,
+zero/full/large valid batches and upstream supersession, with its own plan,
+regressions/review/commit. T5 follows separately; neither task answers D1 or
+selects corpus/benchmark/model settings.
