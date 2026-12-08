@@ -3327,3 +3327,16 @@ pre-start administrative TIMEOUT artifact (consumer-only absence tests already
 exist), and reconcile the stale active-item pointers in the plan/feature index.
 Any demonstrated source defect returns to its current/prior owner before exit.
 T6 broader lineage and F2/F4/F5 learning/benchmark choices remain separate.
+
+## T5 pre-start actual-module acceptance
+
+F3-E4-T5-ST1 closes its identified pre-start validation gap at the module level:
+three actual Game/run/collector cases (both/full-only/filtered-only) preserve
+TIMEOUT, emit no invented start/question/procedure facts, allocate no input State,
+retire native frames and keep zero observed receipts with unknown opportunities.
+Four precommit streams export with absent start mapping and empty choices,
+examples and procedure artifacts. The active-item pointers were reconciled in
+the preceding plan update. No production change or current defect is required.
+Commit this validation increment independently, then rerun clean-source artifacts
+and finish the pinned source/witness/bounds/retirement/epic manifest. T5 remains
+In progress; no broader lineage, learning or benchmark scope is activated.
