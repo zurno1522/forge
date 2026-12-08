@@ -3064,3 +3064,25 @@ check old-reader header refusal before artifacts plus historical compatibility.
 Record source/artifact hashes and actual/unwitnessed limits; review/repair before
 closing this increment. T4 owns native stage/continuation/forced/final facts and
 T5 the final all-rule/rare-path manifest; do not conflate this gate with either.
+
+ST3 abort-path review identifies a prior shared-ledger loss under existing
+**F2-E5-T2** accounting: finishGame merges standalone/source-free snapshots only
+after healthy finalization, whereas reactive receipts already merge in finally.
+Select a bounded prerequisite follow-up now: reproduce with an actual combat
+producer and failing subscriber, retain closed source/write receipts even when
+finalization fails, preserve the original failure and run ABORTED status, and
+keep scope incomplete rather than certifying successful capture. Verify normal/
+timeout/failure finalization remains single-counted. Use the existing finite
+ledger; no schema, event/order, callback/native policy or denominator expansion.
+Commit separately before resuming ST3 activation. No new mulligan producer or
+header is needed to reproduce/validate this earlier-scope defect.
+
+The F2-E5-T2 [follow-up receipt](../assessments/F2-E5-T2/abort-accounting-validation.json)
+confirms this defect (22 cases/one red) and closes the bounded repair with 23
+passing focused cases. Actual choice/write receipts survive failed finalization;
+both ledgers are attempted independently, original/secondary failure identities
+and ABORTED status remain visible, scope stays incomplete, and normal/timeout/
+exception/idempotence units remain single-counted. Validation compiles the Run
+source without pending mulligan headers; no new activation is needed. No remaining
+demonstrated current-scope defect. Commit this prerequisite separately, then
+resume the already selected F3-E4-T3-ST3 paired activation and broader actual gate.

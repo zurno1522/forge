@@ -98,4 +98,29 @@ public class SimulationCombatChoiceTest extends AITest {
             Assert.assertEquals(((java.util.Map<?,?>)counts.get("choiceEvidence")).get("collectorReceived"),1L);
         } finally {game.closeEventObservations();Files.deleteIfExists(output);}
     }
+
+    @Test(groups = {"UnitTest", "fast"})
+    public void failedGameFinalizationRetainsActualSharedChoiceReceiptsRatherThanErasingWrittenRecords() throws Exception {
+        final Path output = Files.createTempFile("combat-abort-accounting-", ".jsonl"); final Game game = initAndCreateGame();
+        final var player = game.getPlayers().get(1); final var ai = (PlayerControllerAi) player.getController();
+        final var failure = new IllegalStateException("choice subscriber");
+        try {
+            try (var run = SimulationTraceRun.open(null, output.toString(), game.getRules(), game.getMatch().getPlayers(), "GAMES", 1, null, null, null, 19L, "HEURISTIC")) {
+                final var collector = run.beginGame(game, null, null, null);
+                game.fireEvent(new GameEventGameStarted(GameType.Constructed, player, game.getPlayers()));
+                game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, player); final var combat = new Combat(player); game.getPhaseHandler().setCombat(combat);
+                game.observeEventEmission(event -> { if (event instanceof AiChoiceEvent) { throw failure; } });
+                ai.declareAttackersWithContext(player, combat, new CombatDeclarationRequest(CombatDeclarationRequest.Origin.PHASE_ATTACK_DECLARATION, player, player, combat));
+                final var thrown = Assert.expectThrows(SimulationTraceRun.TraceFailure.class, () -> run.finishGame(collector, "NORMAL", null));
+                Assert.assertSame(thrown.getCause().getCause(), failure); run.finishAborted();
+            }
+            final var rows = read(output); final var end = rows.get(rows.size() - 1);
+            Assert.assertEquals(end.get("status").getAsString(), "ABORTED"); Assert.assertEquals(end.get("gamesFailed").getAsInt(), 1);
+            final var accounting = end.getAsJsonObject("observationAccounting"); Assert.assertEquals(accounting.get("gamesAccounted").getAsInt(), 1);
+            final var counts = accounting.getAsJsonObject("counts"); Assert.assertTrue(counts.get("closed").getAsBoolean()); Assert.assertFalse(counts.get("scopeComplete").getAsBoolean());
+            Assert.assertEquals(counts.get("collectorStarts").getAsLong(), rows.stream().filter(r -> r.has("choice") && r.getAsJsonObject("choice").get("status").getAsString().equals("STARTED")).count());
+            Assert.assertEquals(counts.get("collectorStarts").getAsLong(), 1L); Assert.assertEquals(counts.get("collectorTerminals").getAsLong(), 1L);
+            Assert.assertEquals(counts.getAsJsonObject("boundaries").getAsJsonObject("COMBAT_ATTACK_DECLARATION").get("finished").getAsLong(), 1L);
+        } finally { game.closeEventObservations(); Files.deleteIfExists(output); }
+    }
 }

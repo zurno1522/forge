@@ -213,21 +213,27 @@ final class SimulationTraceRun implements AutoCloseable {
                 case "EXCEPTION" -> gamesFailed++;
                 default -> throw new IllegalArgumentException("Unknown trace game status: " + status);
             }
-            try {
-                for (final Map<String, Object> snapshot : collector.accountingSnapshots()) { observationAccounting.merge(snapshot); }
-                gamesAccounted++;
-            } catch (RuntimeException failure) {
-                observationAccounting.incomplete();
-                priorityAccounting.incomplete();
-                throw new TraceFailure("Unable to finalize observation accounting", failure);
-            }
         } catch (RuntimeException | Error failure) {
+            observationAccounting.incomplete();
             priorityAccounting.incomplete();
             primary = failure;
             throw failure;
         } finally {
             // Source/receipt cutoffs exist even when output finalization reports a subscriber failure.
-            // Never erase already written parents from the run's independently counted receipts.
+            // Never erase already written choices/parents from independently counted receipts.
+            Throwable accountingFailure = null;
+            try {
+                final var snapshots = collector.accountingSnapshots();
+                if (snapshots.isEmpty()) { observationAccounting.incomplete(); }
+                else {
+                    for (final var snapshot : snapshots) { observationAccounting.merge(snapshot); }
+                    gamesAccounted++;
+                }
+            } catch (RuntimeException | Error failure) {
+                observationAccounting.incomplete();
+                priorityAccounting.incomplete();
+                accountingFailure = failure;
+            }
             try {
                 final var snapshots = collector.priorityAccountingSnapshots();
                 if (snapshots.isEmpty()) { priorityAccounting.incomplete(); }
@@ -237,8 +243,13 @@ final class SimulationTraceRun implements AutoCloseable {
                 }
             } catch (RuntimeException | Error failure) {
                 priorityAccounting.incomplete();
-                if (primary != null) { if (primary != failure) { primary.addSuppressed(failure); } }
-                else { throw failure; }
+                if (accountingFailure != null) { if (accountingFailure != failure) { accountingFailure.addSuppressed(failure); } }
+                else { accountingFailure = failure; }
+            }
+            if (accountingFailure != null) {
+                if (primary != null) { if (primary != accountingFailure) { primary.addSuppressed(accountingFailure); } }
+                else if (accountingFailure instanceof Error fatal) { throw fatal; }
+                else { throw new TraceFailure("Unable to finalize observation accounting", accountingFailure); }
             }
         }
     }

@@ -241,6 +241,16 @@ from an admission denominator alone.
 | F2-E5-T2: Account for original-controller capture/publication | Complete (scoped): COV-001A plus retained-parent target/search ledgers distinguish invocation/capture phases, callback outcomes and collector receipts without a global invocation registry. | [Standalone accounting](../Simulation-Invocation-Accounting.md), [target ledger](../Simulation-Target-Capture-Accounting.md), [search ledger](../Simulation-Search-Capture-Accounting.md). |
 | F2-E5-T3: Design, measure and implement bounded admission | Complete (scoped): COV-008 evidence, prefix-default V29 receipts and optional deterministic hash-four admission preserve fixed capture allowances and engine RNG independence. This does not certify every late-game view. | [Sustained availability design](../Simulation-Sustained-Availability-Design.md), [production contract](../Simulation-Production-Admission-Contract.md), [optional implementation](../Simulation-Optional-Hash-Admission.md). |
 
+F2-E5-T2's [failed-finalization follow-up](../assessments/F2-E5-T2/abort-accounting-validation.json)
+is Complete (scoped): an actual written combat choice exposed lost shared ledger
+receipts when finalization failed. Shared and reactive snapshots now merge
+independently in finally, preserving the original failure/ABORTED status and
+incomplete scope. The regression fails before repair; 23 focused actual
+combat/run/collector/reactive cases pass afterward, including simultaneous
+snapshot failures and normal/timeout status/idempotence. No schema, native policy,
+event-order or broader denominator claim changes. F3 mulligan activation remains
+a separate item; this repair is validated without its new headers.
+
 F2-E5-T3 has three completed historical engineering subtasks:
 **ST1** controlled/native availability and policy experiments
 ([controlled](../Simulation-Admission-Experiment-Assessment.md),

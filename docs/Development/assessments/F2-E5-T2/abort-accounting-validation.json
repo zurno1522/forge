@@ -1,0 +1,37 @@
+{
+  "task": "F2-E5-T2",
+  "scope": "retain actual shared choice source/write receipts after failed game finalization",
+  "baseline": "66dacb4162b",
+  "status": "Complete (scoped)",
+  "focusedRed": {
+    "total": 22,
+    "passed": 21,
+    "failed": 1,
+    "log": "/workspace/work/choice-abort-accounting-unit/red.log"
+  },
+  "focusedGreen": {
+    "total": 23,
+    "passed": 23,
+    "failed": 0,
+    "log": "/workspace/work/choice-abort-accounting-unit/green-final.log"
+  },
+  "newCases": 2,
+  "validation": "Isolated compilation of SimulationTraceRun and actual combat/run/collector-failure/reactive module tests. Pending mulligan header/factory-name changes explicitly excluded from the compiled/staged Run source; no new mulligan activation needed for reproduction.",
+  "command": "source /workspace/.forge-tools/env.sh\npython3 /workspace/work/choice-abort-accounting-unit/run.py green",
+  "sourceSha256": {
+    "forge-gui-desktop/src/main/java/forge/view/SimulationTraceRun.java": "98ba6eaefa1f1a53be1e9076ca8be2e95913150953c26a3c2a4ba8044c7f0814",
+    "forge-gui-desktop/src/test/java/forge/view/SimulationCombatChoiceTest.java": "3193ff8684c888866ed98c7c1fffcdaea863ea8fb618d5535f4b6e18430c9b70",
+    "forge-gui-desktop/src/test/java/forge/view/SimulationTraceRunTest.java": "9e615b6e956c9574245e39f0b2e805057c176c80fb1259619c984ab50a28972f"
+  },
+  "repair": [
+    "Move shared ledger merge to finalization finally alongside independent reactive accounting",
+    "Retain real closed source/write receipts while marking failed scope incomplete; preserve original primary failure and ABORTED status",
+    "Attempt both ledgers even if either snapshot/merge fails; retain secondary failure identities as suppressed",
+    "Normal, TIMEOUT, EXCEPTION and repeated run-finalization units still pass without double-counting"
+  ],
+  "review": {
+    "currentDemonstratedDefects": [],
+    "schemaOrGameplayChange": false,
+    "next": "Resume F3-E4-T3-ST3 activation and its broader actual gate"
+  }
+}

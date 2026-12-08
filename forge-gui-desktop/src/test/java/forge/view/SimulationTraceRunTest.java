@@ -20,6 +20,27 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SimulationTraceRunTest {
+    @Test(groups = { "UnitTest", "fast" })
+    public void failedFinalizationStillAttemptsBothLedgersAndPreservesPrimaryAndSecondaryFailures() throws Exception {
+        final Path file = Files.createTempFile("forge-sim-ledger-failures-", ".jsonl");
+        final var primary = new IOException("finalization"); final var shared = new IllegalStateException("shared snapshot"); final var reactive = new AssertionError("reactive snapshot");
+        try {
+            try (var run = open(file)) {
+                final var collector = Mockito.spy(run.beginGame(game(), null, null, null));
+                Mockito.doThrow(primary).when(collector).executionFinished("NORMAL", null);
+                Mockito.doThrow(shared).when(collector).accountingSnapshots(); Mockito.doThrow(reactive).when(collector).priorityAccountingSnapshots();
+                final var thrown = Assert.expectThrows(SimulationTraceRun.TraceFailure.class, () -> run.finishGame(collector, "NORMAL", null));
+                Assert.assertSame(thrown.getCause(), primary); Assert.assertEquals(thrown.getSuppressed().length, 1); Assert.assertSame(thrown.getSuppressed()[0], shared);
+                Assert.assertEquals(shared.getSuppressed().length, 1); Assert.assertSame(shared.getSuppressed()[0], reactive);
+                Mockito.verify(collector, Mockito.times(1)).accountingSnapshots(); Mockito.verify(collector, Mockito.times(1)).priorityAccountingSnapshots(); run.finishAborted();
+            }
+            final var rows = records(file); final var end = rows.get(rows.size() - 1);
+            Assert.assertEquals(end.get("status").getAsString(), "ABORTED");
+            Assert.assertFalse(end.getAsJsonObject("observationAccounting").getAsJsonObject("counts").get("scopeComplete").getAsBoolean());
+            Assert.assertFalse(end.getAsJsonObject("priorityObservationAccounting").getAsJsonObject("counts").get("scopeComplete").getAsBoolean());
+        } finally { Files.deleteIfExists(file); }
+    }
+
     @BeforeClass
     public void initializeLocalizer() {
         Localizer.getInstance().initialize("en-US", "../forge-gui/res/languages/");
