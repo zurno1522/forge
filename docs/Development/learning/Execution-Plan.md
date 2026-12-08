@@ -16,10 +16,13 @@ are Complete (scoped). F4-E1-T6 is now Complete (scoped): the
 reproduction, targeted upstream tally correction and unchanged recording semantics.
 **F4-E1-T5 is Complete (scoped), audit only**: the
 [worker review](Evaluation-Worker-Lifecycle-Review.md) confirms a native containment
-defect with recording disabled. **F4-E4-T2 is selected now, design only**,
-before affected baseline/execution qualification. Specify an actual ownership,
-failure/status/resource boundary before selecting a lifecycle repair; a trace
-cutoff or bounded join does not stop native mutation. D1 still needs a population
+defect with recording disabled. **F4-E4-T2 is Complete (scoped), design only**: its
+[containment proposal](Evaluation-Worker-Containment-Design.md) recommends strict
+benchmark-scoped abandonment and per-game process supervision. F4-E4-T3 is blocked
+on explicit execution-scope direction before the material lifecycle/failure
+contract or runtime changes. A trace cutoff or bounded join does not stop native
+mutation. Independent upstream review F4-E1-T8 can proceed under a bounded source
+plan; no canonical callback or strategic rewrite is selected. D1 still needs a population
 answer; no campaign/model is selected. F3-E4-T7 and F4-E1-T8 retain canonical count
 migration and additional upstream mulligan policy review.
 

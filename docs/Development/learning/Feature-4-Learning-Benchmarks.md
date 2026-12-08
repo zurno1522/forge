@@ -489,7 +489,8 @@ F3-E4-T7 and F4-E1-T8. F4-E1-T5 is the next independent audit.
 
 ## F4-E4-T2: design containment of abandoned native evaluation workers
 
-**In progress, selected design before affected execution or comparator qualification.**
+**Complete (scoped), reviewable design proposal.** See the
+[containment design](Evaluation-Worker-Containment-Design.md).
 Contribution to F4-E4: define a runtime ownership/failure boundary that prevents
 an abandoned evaluator from racing a continuing game or contaminating later
 scheduled games. F4-E1-T5's [native audit](Evaluation-Worker-Lifecycle-Review.md)
@@ -504,3 +505,17 @@ of worker death. No runtime lifecycle/status/budget change is selected merely
 by creating this item. Implementation follows an explicit design choice; D1 and
 campaign charter decisions remain separate. F4-E4-T1 consumes the selected
 boundary; F4-E3-T1 owns eventual scoring/disposition rules.
+
+## F4-E4-T3: strict worker containment contract and selected runtime increments
+
+**Blocked pending execution-scope direction**, before affected benchmark runtime
+qualification. F4-E4-T2's [proposal](Evaluation-Worker-Containment-Design.md)
+recommends benchmark-scoped game abandonment plus externally supervised per-game
+processes; alternatives retain explicit latency/isolation tradeoffs. Deliver
+fatal-propagation/catch and cleanup inventory, native completion ownership,
+strict-mode/supervisor/status/version/resource contract and bounded implementation
+increments before runtime changes. Acceptance: actual native callers cannot
+continue after abandonment, completed/partial results remain native, real process
+termination/reaping and immutable schedule disposition are proved, and unsupported
+readers refuse new semantics. Existing observer cutoff is not the safety fence.
+No engine-wide policy, numeric budget or campaign is selected by this task.
