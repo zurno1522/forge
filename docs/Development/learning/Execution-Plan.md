@@ -3267,3 +3267,23 @@ reserved close, callback snapshot closure, root release even without publication
 reentrancy/cutoff and actual failed-write receipts pass. No current demonstrated
 defect remains. **ST3 remains In progress** until the selected clean-source
 actual/module/export/native-order gate; ST4 scalar facts are not yet activated.
+
+## ST3 complete / ST4 selected
+
+**F3-E4-T4-ST3 is Complete (scoped)** after its
+[clean-source actual receipt](../assessments/F3-E4-T4/continuation-actual-validation.json):
+producer `a28bb983c56`, eight actual module cases, two NORMAL games, sixteen
+accepted/old-header-refused streams, eight equal full/filtered artifact sets,
+and all 1,267 original native events equal to the policy-stage control (including
+pre-start shuffles). Each question has its actual engine close; normal natural
+rows lose operation censoring, while trainingReady stays false. Fixtures retain
+their controlled-policy/administrative-timeout qualifications. No demonstrated
+current defect remains.
+
+Select **F3-E4-T4-ST4 — forced/final scalar procedure facts**, under the
+[bounded plan](Mulligan-Procedure-Facts-Plan.md). Capture actual no-ask forced
+selection and mirror final-hand event scalars without live hand traversal for
+decisions-only output. These records have no choice ID, admission, callback/
+evidence receipt or inferred selection/outcome. Review source/modules and then
+clean-source paired/export/order evidence before completion. T5 final manifest
+follows only after T4 completion; broader lineage and learning remain separate.
