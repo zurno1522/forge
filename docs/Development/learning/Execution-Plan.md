@@ -16,7 +16,7 @@ are Complete (scoped). F4-E1-T6 is now Complete (scoped): the
 reproduction, targeted upstream tally correction and unchanged recording semantics.
 **F4-E1-T5 is Complete (scoped), audit only**: the
 [worker review](Evaluation-Worker-Lifecycle-Review.md) confirms a native containment
-defect with recording disabled. **F4-E4-T2 is reprioritized next, design only**,
+defect with recording disabled. **F4-E4-T2 is selected now, design only**,
 before affected baseline/execution qualification. Specify an actual ownership,
 failure/status/resource boundary before selecting a lifecycle repair; a trace
 cutoff or bounded join does not stop native mutation. D1 still needs a population

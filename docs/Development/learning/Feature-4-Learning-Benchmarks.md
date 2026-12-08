@@ -489,7 +489,7 @@ F3-E4-T7 and F4-E1-T8. F4-E1-T5 is the next independent audit.
 
 ## F4-E4-T2: design containment of abandoned native evaluation workers
 
-**Planned, reprioritized before affected execution or comparator qualification.**
+**In progress, selected design before affected execution or comparator qualification.**
 Contribution to F4-E4: define a runtime ownership/failure boundary that prevents
 an abandoned evaluator from racing a continuing game or contaminating later
 scheduled games. F4-E1-T5's [native audit](Evaluation-Worker-Lifecycle-Review.md)
