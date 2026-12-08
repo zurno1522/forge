@@ -787,3 +787,24 @@ receipt defect is separately repaired under F2-E5-T2. **ST3/T3 remain In progres
 until the selected clean-source actual game/export/order/compatibility gate.
 UNKNOWN policy path and absent engine close remain honest censored diagnostics;
 native stages/procedure facts and the final manifest are still T4/T5.
+
+F3-E4-T3-ST3 and T3 are now **Complete (scoped)** after the
+[clean-source actual gate](../assessments/F3-E4-T3/actual-activation-validation.json):
+two NORMAL seeded games, four natural KEEP callbacks, controlled native BOTTOM,
+eight accepted/old-header-refused streams, three paired artifact comparisons and
+1,267 exact original engine events against pre-activation controls. Initial
+module/regression gates are 802 Java / 553 Python; ten module cases pass again
+with the clean producer. No demonstrated current-scope defect remains. Native
+paths/engine/procedure evidence and final all-rule manifest still belong to T4/T5.
+
+Select **F3-E4-T4-ST2 — actual native policy stages** (In progress), first a
+bounded source/binding inventory and implementation plan. Actual SMART/STANDARD/
+SMART_FALLBACK branch facts must come from the existing native methods, with one
+useSmartMulligan query, exact native virtual dispatch/fallback and no metadata
+Runtime inside its catch. A one-use native invocation binding must prevent plain,
+nested, foreign-thread or publisher-callback calls from borrowing a pending frame.
+Use the original admission/work/evidence allowance, existing paths/wire/receipts,
+finally cleanup and current retirement rules. Test real native success/fallback/
+failure plus metadata Expired and missing-start/cutoff/ownership boundaries. T4's
+engine close/move/forced/final facts follow as separately bounded work; do not
+infer them from policy-stage or native callback completion.

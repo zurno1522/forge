@@ -1,10 +1,10 @@
 # F3-E4-T3-ST3: paired mulligan activation
 
-**In progress; source/module increment Complete (scoped).** Baseline
+**ST3/T3 Complete (scoped).** Source/module baseline
 `94422cf8dc5`; [receipt](../assessments/F3-E4-T3/activation-validation.json).
 The strict consumer, inactive capture/recorder and primitive planning suppression
-precede this activation. Clean-source actual games/export/order review remains
-the next gate before ST3 or T3 can be closed.
+precede this activation. The clean-source actual gate below completes its scoped
+game/export/order acceptance; native evidence remains T4.
 
 ## Runtime boundary
 
@@ -55,3 +55,29 @@ and native event-order comparison before completion. T4 owns actual native polic
 stages/engine continuation/forced/final facts; T5 owns the final all-rule and rare
 native manifest. Broader lineage, learning inputs, policy audits and benchmarks
 retain their existing owners. Source activation alone closes none of those gaps.
+
+## Clean-source actual completion
+
+The [actual receipt](../assessments/F3-E4-T3/actual-activation-validation.json) and
+[examples](../assessments/F3-E4-T3/actual-activation-examples.json) pin clean producer
+`cc5e79d1a94`, commands/decks/sources and raw/export hashes. Two seeded heuristic
+Constructed games complete NORMAL and witness four actual London KEEP callbacks.
+Their **1,267 original engine events** match pre-activation producer `66dacb4162b`
+in sequence and value after excluding added AI rows/run envelopes and trace
+eventIndex/choice correlation IDs. Pre-start shuffles retain their original order.
+There is no Monte Carlo deadline-replay, performance or strength claim.
+
+The ten native module cases pass again with the clean producer. Four controlled
+module streams plus four actual game streams pass strict export; all eight refuse
+the prior reader at their actual mixed capability headers before artifacts.
+Three full/filtered pairs have identical dataset/choice/example/validation bytes.
+The reader tree is unchanged since the pinned ST1 historical 43-stream/300-byte-
+comparison gate; historical artifacts are not silently repinned to this producer.
+
+BOTTOM is witnessed by the controlled actual native/controller/collector fixture,
+not by these two natural games. Controlled TIMEOUT remains an administrative
+closure. All mulligan rows are censored, trainingReady=false, UNKNOWN policy path
+and without fabricated engine close/outcome labels. No forced/final procedure
+facts or opportunity denominator are claimed. No demonstrated current ST3 defect
+remains. This completes T3's paired runtime/reader contract; T4 must still supply
+actual policy paths and engine/procedure evidence, and T5 its full native manifest.

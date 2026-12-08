@@ -3109,3 +3109,41 @@ original engine sequence comparison including pre-GAME_STARTED shuffles. Reuse
 the unchanged reader's historical compatibility evidence at its pinned scope;
 do not silently repin historical game artifacts. Review/repair before closing
 ST3/T3; later T4/T5/T6 and F2/F4/F5 remain separate.
+
+## ST3/T3 actual completion / native policy stages selected
+
+The [actual activation receipt](../assessments/F3-E4-T3/actual-activation-validation.json)
+closes ST3/T3 **Complete (scoped)**: clean producer cc5e79d1a94, two NORMAL
+heuristic games/four natural London KEEP callbacks, controlled actual native
+BOTTOM, eight strict accepted/old-header-refused streams, three paired artifact
+comparisons and 1,267 exact original engine events versus pre-activation controls,
+including shuffles before GAME_STARTED. Initial gates pass 802 Java / 553 Python;
+ten native module cases pass again clean. Reader code is unchanged since ST1's
+pinned 43-stream/300-artifact historical gate. No demonstrated current defect.
+Natural BOTTOM/all-rule/deadline witnesses, known policy path and actual engine
+close/procedure facts are not claimed. Current rows remain censored/diagnostic.
+
+Select **F3-E4-T4-ST2 actual native policy stages**, now. Begin with a bounded
+native source/binding inventory and concrete implementation plan, then implement
+against it. The two existing PlayerControllerAi native methods must emit actual
+SMART/STANDARD/SMART_FALLBACK stages and retain the final path on their terminal,
+without extra useSmartMulligan/deck-plan/score/count queries or policy/RNG changes.
+Metadata Runtime/Expired must not reach the existing smart catch or replay native
+work; original native failures dominate secondary observation failures. Direct
+plain or nested native calls, STARTED/EVIDENCE subscriber reentrancy, foreign
+threads and an old completed pending frame cannot claim the actual invocation.
+Use a bounded one-use original native invocation binding, no global registry or
+new Game/request/owner ThreadLocal. Preserve subclass virtual behavior and finally
+release callback-only ownership. No new public IDs/keys/version/profile/budget.
+
+Policy evidence uses the existing 16-optional-fact/17-including-close envelope,
+same original 512 optional work/shared admission, consecutive ordinals and shared
+evidence/writer receipts. A fixed known native path may survive optional evidence
+missingness, but no event/health/work may revive after retirement or failed start.
+Only native callback execution may supply the path; UNKNOWN remains honest when
+not witnessed. Validate actual smart/standard/fallback/error keep and bottom,
+native versus observer Runtime/Expired, missing-start/writer/sink/cutoff, one-use/
+reentrant/publisher/foreign-thread binding and ordinary post-cleanup behavior.
+Review/repair and commit this increment separately. Remaining T4 engine close,
+move-routine and scalar forced/final facts require their own concrete selection;
+T5/T6/F2/F4/F5 remain unchanged. Stage facts alone cannot close an engine operation.
