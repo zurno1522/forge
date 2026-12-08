@@ -369,9 +369,9 @@ T2's bounded scope and acceptance are in the [execution plan](Execution-Plan.md#
 | Task | Contribution / dependencies | Acceptance / evidence |
 | --- | --- | --- |
 | **F3-E4-T2 — Add contextual built-in mulligan ingress** (Complete, scoped) | Native rule/request metadata, additive controller entries/shared context variants; depends F1-E4-T5 seam. | Real all-rule/default/custom dispatch once, short-circuit/no extra getters, London/Houston roles/counts and native view/exception/order. |
-| **F3-E4-T3 — Implement paired source-free mulligan recording/consumption** (In progress) | Bounded recorder/frame, strict V2 collector/reader/shared receipt/artifact migration; depends T2. | Pre-mutation hand, real keep/null/empty/prefix/batch, no forced parent, exact identity/retirement, source/sink failure, legacy bytes, old-reader refusal and all-file rollback. |
-| **F3-E4-T4 — Record actual native paths and procedure evidence** | Smart/fallback/planning marker, actual engine close/move routine and scalar forced/final facts; depends T3 and reusable F3-E3-T4 marker. | Actual native fallback isolated from observer error, no planning pseudo-choices or rechecks, post-outcome/cutoff and final fact without live hand traversal. |
-| **F3-E4-T5 — Validate initial mulligan manifest and epic gaps** | Real source-pinned examples plus all-rule/rare lifecycle fixtures; depends T4. | Full/filtered/legacy and source counts/unknowns, bounds/retirement, no-start/cancelled setup and preserved pre-start shuffle order. |
+| **F3-E4-T3 — Implement paired source-free mulligan recording/consumption** (Complete, scoped) | Bounded recorder/frame, strict V2 collector/reader/shared receipt/artifact migration; depends T2. | Pre-mutation hand, real keep/null/empty/prefix/batch, no forced parent, exact identity/retirement, source/sink failure, legacy bytes, old-reader refusal and all-file rollback. |
+| **F3-E4-T4 — Record actual native paths and procedure evidence** (Complete, scoped) | Smart/fallback/planning marker, actual engine close/move routine and scalar forced/final facts; depends T3 and reusable F3-E3-T4 marker. | Actual native fallback isolated from observer error, no planning pseudo-choices or rechecks, post-outcome/cutoff and final fact without live hand traversal. |
+| **F3-E4-T5 — Validate initial mulligan manifest and epic gaps** (In progress) | Real source-pinned examples plus all-rule/rare lifecycle fixtures; depends T4. | Full/filtered/legacy and source counts/unknowns, bounds/retirement, no-start/cancelled setup and preserved pre-start shuffle order. |
 | **F3-E4-T6 — Design broader mulligan transaction/planning-child lineage** | Later explicitly scoped redraw cause, true planning authority and movement success links. | Separate concrete design before extending initial diagnostics; no guessed source/parent or card/phase equality. |
 
 The [wire contract](Mulligan-Wire-Implementation-Contract.md#implementation-tasks-and-exit-review)
@@ -892,3 +892,22 @@ dirty-source streams export with six matching five-artifact pairs. **ST4 remains
 In progress** until its selected clean-source actual/module/game/export/order
 gate. No choice IDs/admission/receipts, policy or learning authority were added
 to procedure facts. T5 final manifest follows separately.
+
+## ST4/T4 complete / final mulligan manifest selected
+
+**F3-E4-T4-ST4 and T4 are Complete (scoped)** after the
+[clean-source actual receipt](../assessments/F3-E4-T4/procedure-actual-validation.json):
+producer `8b3eb81cc61`, nineteen real module cases, two NORMAL games, seventeen
+accepted/old-header-refused streams, eight matching five-artifact full/filtered
+sets and all 1,267 original native events equal to ST3 controls. Forced Houston
+selection precedes its independent bottom question; final mirrors retain actual
+event scalars and post-outcome censoring. No current demonstrated defect remains.
+
+Select **F3-E4-T5-ST1 — final initial mulligan manifest/epic review** (In progress),
+under the [manifest plan](Mulligan-Manifest-Plan.md). Preserve producer pins and
+natural/controlled/unwitnessed distinctions; audit exact scope, branch/receipt/
+compatibility/bounds/retirement evidence. Close the validation gap of an actual
+pre-start administrative TIMEOUT artifact (consumer-only absence tests already
+exist), and reconcile the stale active-item pointers in the plan/feature index.
+Any demonstrated source defect returns to its current/prior owner before exit.
+T6 broader lineage and F2/F4/F5 learning/benchmark choices remain separate.

@@ -10,21 +10,21 @@ implementation work.
 The latest user instruction authorizes continuing through the documented list
 until work cannot proceed, with a separate review/commit per item, repairs of
 current/prior-scope defects before progressing, and new gaps owned/reprioritized.
-**F3-E2-T2** is now Complete (scoped) after completed F1-E4-T5.
-**F3-E2-T2–T6** and the initial combat diagnostic epic are Complete (scoped),
-including clean-source actual full/filtered artifacts and the final manifest.
-**F3-E3-T2** contextual reactive priority ingress is Complete (scoped), without
-activation at that historical gate. Initial F3-E3 reactive diagnostics are now
-**Complete (scoped)** through T5-ST1/ST2's final manifest/epic review. Current
-selection is **F3-E4-T3-ST2**, remaining inactive recorder/pending-frame/native
-adapter after the completed capture-core increment. The
-prior-scope F3-E2-T3-ST2 combat authority-restoration follow-up is repaired. F3-E4-T3-ST1 strict consumer/procedure
-artifacts are Complete (scoped), without producer activation, as bounded below. F3-E4-T2 contextual engine ingress
-is Complete (scoped); T3 source/activation follow its concrete decomposition. Select each item before
-editing; routine review does not require pausing for approval.
-Model authority, training objective and benchmark campaigns still require their
-named prerequisite designs; no unsupported domain/permission is inferred.
+F3 inventory, initial combat and reactive diagnostics are Complete (scoped).
+Mulligan F3-E4-T1–T4 are Complete (scoped), including paired activation, actual
+policy/engine continuations and forced/final scalar facts. **Current selection:
+F3-E4-T5-ST1**, the [final initial mulligan manifest/exit review](Mulligan-Manifest-Plan.md).
+Its exact remaining work is the source/witness/resource/lifetime matrix, actual
+pre-start timeout absence artifact and epic/hierarchy review. Fix demonstrated
+current/prior defects first; keep independently reviewed commits. Routine work
+within that scope needs no approval pause.
 
+Broader lineage/learning inputs, model authority, training objective and benchmark
+campaigns retain their named prerequisite designs. F4-E1-T1 charter remains the
+next design candidate, not an authorized experiment. No unsupported domain or
+permission follows from these diagnostic completions.
+
+## Historical completion records
 
 Planning consolidation is **Complete (scoped)**: the feature/epic designs,
 completed-work mapping, governance and work-item template are delivered.
@@ -3308,3 +3308,22 @@ dirty-source streams export with six matching five-artifact pairs. **ST4 remains
 In progress** until its selected clean-source actual/module/game/export/order
 gate. No choice IDs/admission/receipts, policy or learning authority were added
 to procedure facts. T5 final manifest follows separately.
+
+## ST4/T4 complete / final mulligan manifest selected
+
+**F3-E4-T4-ST4 and T4 are Complete (scoped)** after the
+[clean-source actual receipt](../assessments/F3-E4-T4/procedure-actual-validation.json):
+producer `8b3eb81cc61`, nineteen real module cases, two NORMAL games, seventeen
+accepted/old-header-refused streams, eight matching five-artifact full/filtered
+sets and all 1,267 original native events equal to ST3 controls. Forced Houston
+selection precedes its independent bottom question; final mirrors retain actual
+event scalars and post-outcome censoring. No current demonstrated defect remains.
+
+Select **F3-E4-T5-ST1 — final initial mulligan manifest/epic review** (In progress),
+under the [manifest plan](Mulligan-Manifest-Plan.md). Preserve producer pins and
+natural/controlled/unwitnessed distinctions; audit exact scope, branch/receipt/
+compatibility/bounds/retirement evidence. Close the validation gap of an actual
+pre-start administrative TIMEOUT artifact (consumer-only absence tests already
+exist), and reconcile the stale active-item pointers in the plan/feature index.
+Any demonstrated source defect returns to its current/prior owner before exit.
+T6 broader lineage and F2/F4/F5 learning/benchmark choices remain separate.

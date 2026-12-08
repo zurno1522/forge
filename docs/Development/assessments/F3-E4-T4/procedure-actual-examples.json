@@ -1,0 +1,1655 @@
+{
+  "natural-KEEP_HAND-KEEP_APPLIED": {
+    "choiceDatasetSchemaVersion": 2,
+    "runId": "ecc9691e-7fe1-4a11-a512-3518d3230fb4",
+    "game": 1,
+    "choiceId": "choice:1",
+    "start": {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 18,
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:1",
+        "status": "STARTED",
+        "choiceType": "KEEP_HAND",
+        "boundary": "MULLIGAN_KEEP_HAND",
+        "origin": "SERVICE_KEEP",
+        "chooserPlayerId": 1,
+        "chooserKind": "AI",
+        "subjectPlayerId": 1,
+        "parentChoiceId": null,
+        "procedure": {
+          "timesMulliganed": 0,
+          "firstMulliganFree": false,
+          "firstPlayerId": 1,
+          "rule": "London"
+        },
+        "admission": {
+          "schemaVersion": 1,
+          "policy": "FIXED_SHARE_PREFIX_V1",
+          "denominator": 1,
+          "observationSeed": null,
+          "ordinal": 1,
+          "status": "ADMITTED"
+        },
+        "entry": {
+          "coverage": "COMPLETE",
+          "value": {
+            "gameStage": "Mulligan"
+          },
+          "reason": null
+        },
+        "request": {
+          "countMeaning": "RULE_TUCK_TOTAL",
+          "cardsToReturn": 0,
+          "hand": {
+            "coverage": "COMPLETE",
+            "value": [
+              {
+                "id": 56,
+                "type": "CARD"
+              },
+              {
+                "id": 70,
+                "type": "CARD"
+              },
+              {
+                "id": 85,
+                "type": "CARD"
+              },
+              {
+                "id": 50,
+                "type": "CARD"
+              },
+              {
+                "id": 58,
+                "type": "CARD"
+              },
+              {
+                "id": 76,
+                "type": "CARD"
+              },
+              {
+                "id": 95,
+                "type": "CARD"
+              }
+            ],
+            "reason": null
+          }
+        }
+      }
+    },
+    "terminal": {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 20,
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:1",
+        "status": "COMPLETED",
+        "result": {
+          "kind": "KEEP_RESULT",
+          "keep": true
+        },
+        "policyPath": "SMART",
+        "elapsedNanos": 85232488
+      }
+    },
+    "status": "COMPLETED",
+    "gameExecutionStatus": "NORMAL",
+    "postOutcome": false,
+    "censored": false,
+    "trainingReady": false,
+    "capability": "MULLIGAN_DIAGNOSTICS_V1",
+    "evidence": [
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 19,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:1",
+          "status": "EVIDENCE",
+          "ordinal": 1,
+          "tag": "POLICY_STAGE",
+          "body": {
+            "path": "SMART"
+          }
+        }
+      },
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 21,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:1",
+          "status": "EVIDENCE",
+          "ordinal": 2,
+          "tag": "ENGINE_CLOSE",
+          "body": {
+            "outcome": "KEEP_APPLIED",
+            "omittedEvidence": 0
+          }
+        }
+      }
+    ],
+    "diagnosticValidation": {
+      "batchCheck": "NOT_APPLICABLE",
+      "issues": []
+    }
+  },
+  "procedureExamples": {
+    "normal-FINAL_HAND_FACT": {
+      "mulliganProcedureDatasetSchemaVersion": 1,
+      "runId": "ecc9691e-7fe1-4a11-a512-3518d3230fb4",
+      "game": 1,
+      "sourceEventIndex": 27,
+      "postOutcome": false,
+      "censored": false,
+      "procedure": {
+        "handSize": 7,
+        "schemaVersion": 1,
+        "playerId": 1,
+        "kind": "FINAL_HAND_FACT"
+      }
+    },
+    "postOutcome-FINAL_HAND_FACT": {
+      "mulliganProcedureDatasetSchemaVersion": 1,
+      "runId": "2f6ad531-3198-4045-9794-215f59e228a3",
+      "game": 1,
+      "sourceEventIndex": 7,
+      "postOutcome": true,
+      "censored": true,
+      "procedure": {
+        "handSize": 7,
+        "kind": "FINAL_HAND_FACT",
+        "playerId": 1,
+        "schemaVersion": 1
+      }
+    },
+    "controlled-FORCED_KEEP_SELECTED": {
+      "mulliganProcedureDatasetSchemaVersion": 1,
+      "runId": "2f3f070e-c16e-4cf5-8c79-6596a64dc15a",
+      "game": 1,
+      "sourceEventIndex": 8,
+      "postOutcome": false,
+      "censored": true,
+      "procedure": {
+        "timesMulliganed": 0,
+        "firstPlayerId": 1,
+        "schemaVersion": 1,
+        "firstMulliganFree": false,
+        "rule": "Houston",
+        "kind": "FORCED_KEEP_SELECTED",
+        "playerId": 1
+      }
+    },
+    "controlled-FINAL_HAND_FACT": {
+      "mulliganProcedureDatasetSchemaVersion": 1,
+      "runId": "2f3f070e-c16e-4cf5-8c79-6596a64dc15a",
+      "game": 1,
+      "sourceEventIndex": 31,
+      "postOutcome": false,
+      "censored": true,
+      "procedure": {
+        "handSize": 7,
+        "kind": "FINAL_HAND_FACT",
+        "playerId": 1,
+        "schemaVersion": 1
+      }
+    }
+  },
+  "cancelled-after-ask-KEEP_HAND-CANCELLED": {
+    "choiceDatasetSchemaVersion": 2,
+    "runId": "2f6ad531-3198-4045-9794-215f59e228a3",
+    "game": 1,
+    "choiceId": "choice:15",
+    "start": {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 2,
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:15",
+        "status": "STARTED",
+        "choiceType": "KEEP_HAND",
+        "boundary": "MULLIGAN_KEEP_HAND",
+        "origin": "SERVICE_KEEP",
+        "chooserPlayerId": 1,
+        "chooserKind": "AI",
+        "subjectPlayerId": 1,
+        "parentChoiceId": null,
+        "procedure": {
+          "timesMulliganed": 0,
+          "rule": "London",
+          "firstPlayerId": 1,
+          "firstMulliganFree": false
+        },
+        "admission": {
+          "schemaVersion": 1,
+          "policy": "FIXED_SHARE_PREFIX_V1",
+          "denominator": 1,
+          "observationSeed": null,
+          "ordinal": 1,
+          "status": "ADMITTED"
+        },
+        "entry": {
+          "coverage": "COMPLETE",
+          "value": {
+            "gameStage": "Mulligan"
+          },
+          "reason": null
+        },
+        "request": {
+          "hand": {
+            "coverage": "COMPLETE",
+            "value": [
+              {
+                "type": "CARD",
+                "id": 1
+              },
+              {
+                "type": "CARD",
+                "id": 2
+              },
+              {
+                "type": "CARD",
+                "id": 3
+              },
+              {
+                "type": "CARD",
+                "id": 51
+              },
+              {
+                "type": "CARD",
+                "id": 52
+              },
+              {
+                "type": "CARD",
+                "id": 53
+              },
+              {
+                "type": "CARD",
+                "id": 54
+              }
+            ],
+            "reason": null
+          },
+          "cardsToReturn": 0,
+          "countMeaning": "RULE_TUCK_TOTAL"
+        }
+      }
+    },
+    "terminal": {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 5,
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:15",
+        "status": "COMPLETED",
+        "result": {
+          "kind": "KEEP_RESULT",
+          "keep": true
+        },
+        "policyPath": "SMART",
+        "elapsedNanos": 1332958
+      }
+    },
+    "status": "COMPLETED",
+    "gameExecutionStatus": "TIMEOUT",
+    "postOutcome": true,
+    "censored": true,
+    "trainingReady": false,
+    "capability": "MULLIGAN_DIAGNOSTICS_V1",
+    "evidence": [
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 3,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:15",
+          "status": "EVIDENCE",
+          "ordinal": 1,
+          "tag": "POLICY_STAGE",
+          "body": {
+            "path": "SMART"
+          }
+        }
+      },
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 6,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:15",
+          "status": "EVIDENCE",
+          "ordinal": 2,
+          "tag": "ENGINE_CLOSE",
+          "body": {
+            "omittedEvidence": 0,
+            "outcome": "CANCELLED"
+          }
+        }
+      }
+    ],
+    "diagnosticValidation": {
+      "batchCheck": "NOT_APPLICABLE",
+      "issues": []
+    }
+  },
+  "houston-keep-BOTTOM_BATCH-BATCH_ITERATED": {
+    "choiceDatasetSchemaVersion": 2,
+    "runId": "2f3f070e-c16e-4cf5-8c79-6596a64dc15a",
+    "game": 1,
+    "choiceId": "choice:9",
+    "start": {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 9,
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:9",
+        "status": "STARTED",
+        "choiceType": "BOTTOM_BATCH",
+        "boundary": "MULLIGAN_BOTTOM_BATCH",
+        "origin": "HOUSTON_KEEP_BOTTOM",
+        "chooserPlayerId": 1,
+        "chooserKind": "AI",
+        "subjectPlayerId": 1,
+        "parentChoiceId": null,
+        "procedure": {
+          "timesMulliganed": 0,
+          "rule": "Houston",
+          "firstPlayerId": 1,
+          "firstMulliganFree": false
+        },
+        "admission": {
+          "schemaVersion": 1,
+          "policy": "FIXED_SHARE_PREFIX_V1",
+          "denominator": 1,
+          "observationSeed": null,
+          "ordinal": 1,
+          "status": "ADMITTED"
+        },
+        "entry": {
+          "coverage": "COMPLETE",
+          "value": {
+            "gameStage": "Mulligan"
+          },
+          "reason": null
+        },
+        "request": {
+          "hand": {
+            "coverage": "COMPLETE",
+            "value": [
+              {
+                "type": "CARD",
+                "id": 1
+              },
+              {
+                "type": "CARD",
+                "id": 2
+              },
+              {
+                "type": "CARD",
+                "id": 3
+              },
+              {
+                "type": "CARD",
+                "id": 51
+              },
+              {
+                "type": "CARD",
+                "id": 52
+              },
+              {
+                "type": "CARD",
+                "id": 53
+              },
+              {
+                "type": "CARD",
+                "id": 54
+              },
+              {
+                "type": "CARD",
+                "id": 24
+              },
+              {
+                "type": "CARD",
+                "id": 25
+              },
+              {
+                "type": "CARD",
+                "id": 26
+              }
+            ],
+            "reason": null
+          },
+          "cardsToReturn": 3,
+          "countMeaning": "REQUESTED_BOTTOM_BATCH"
+        }
+      }
+    },
+    "terminal": {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 11,
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:9",
+        "status": "COMPLETED",
+        "result": {
+          "kind": "BATCH",
+          "items": {
+            "coverage": "COMPLETE",
+            "value": [
+              {
+                "type": "CARD",
+                "id": 1
+              },
+              {
+                "type": "CARD",
+                "id": 2
+              },
+              {
+                "type": "CARD",
+                "id": 3
+              }
+            ],
+            "reason": null
+          }
+        },
+        "policyPath": "SMART",
+        "elapsedNanos": 742773
+      }
+    },
+    "status": "COMPLETED",
+    "gameExecutionStatus": "TIMEOUT",
+    "postOutcome": false,
+    "censored": true,
+    "trainingReady": false,
+    "capability": "MULLIGAN_DIAGNOSTICS_V1",
+    "evidence": [
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 10,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:9",
+          "status": "EVIDENCE",
+          "ordinal": 1,
+          "tag": "POLICY_STAGE",
+          "body": {
+            "path": "SMART"
+          }
+        }
+      },
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 13,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:9",
+          "status": "EVIDENCE",
+          "ordinal": 2,
+          "tag": "MOVE_ROUTINE_RETURNED",
+          "body": {
+            "requested": {
+              "coverage": "COMPLETE",
+              "value": {
+                "kind": "CARD",
+                "card": {
+                  "type": "CARD",
+                  "id": 1
+                }
+              },
+              "reason": null
+            },
+            "returned": {
+              "coverage": "COMPLETE",
+              "value": {
+                "kind": "CARD",
+                "card": {
+                  "type": "CARD",
+                  "id": 1
+                }
+              },
+              "reason": null
+            }
+          }
+        }
+      },
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 15,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:9",
+          "status": "EVIDENCE",
+          "ordinal": 3,
+          "tag": "MOVE_ROUTINE_RETURNED",
+          "body": {
+            "requested": {
+              "coverage": "COMPLETE",
+              "value": {
+                "kind": "CARD",
+                "card": {
+                  "type": "CARD",
+                  "id": 2
+                }
+              },
+              "reason": null
+            },
+            "returned": {
+              "coverage": "COMPLETE",
+              "value": {
+                "kind": "CARD",
+                "card": {
+                  "type": "CARD",
+                  "id": 2
+                }
+              },
+              "reason": null
+            }
+          }
+        }
+      },
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 17,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:9",
+          "status": "EVIDENCE",
+          "ordinal": 4,
+          "tag": "MOVE_ROUTINE_RETURNED",
+          "body": {
+            "requested": {
+              "coverage": "COMPLETE",
+              "value": {
+                "kind": "CARD",
+                "card": {
+                  "type": "CARD",
+                  "id": 3
+                }
+              },
+              "reason": null
+            },
+            "returned": {
+              "coverage": "COMPLETE",
+              "value": {
+                "kind": "CARD",
+                "card": {
+                  "type": "CARD",
+                  "id": 3
+                }
+              },
+              "reason": null
+            }
+          }
+        }
+      },
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 18,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:9",
+          "status": "EVIDENCE",
+          "ordinal": 5,
+          "tag": "ENGINE_CLOSE",
+          "body": {
+            "omittedEvidence": 0,
+            "outcome": "BATCH_ITERATED"
+          }
+        }
+      }
+    ],
+    "diagnosticValidation": {
+      "batchCheck": "VALID_RECEIVED_BATCH",
+      "issues": []
+    }
+  },
+  "london-keep-KEEP_HAND-KEEP_APPLIED": {
+    "choiceDatasetSchemaVersion": 2,
+    "runId": "9d52ec72-b87b-41a4-b7f8-d1c260c152c6",
+    "game": 1,
+    "choiceId": "choice:7",
+    "start": {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 2,
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:7",
+        "status": "STARTED",
+        "choiceType": "KEEP_HAND",
+        "boundary": "MULLIGAN_KEEP_HAND",
+        "origin": "SERVICE_KEEP",
+        "chooserPlayerId": 1,
+        "chooserKind": "AI",
+        "subjectPlayerId": 1,
+        "parentChoiceId": null,
+        "procedure": {
+          "timesMulliganed": 0,
+          "rule": "London",
+          "firstPlayerId": 1,
+          "firstMulliganFree": false
+        },
+        "admission": {
+          "schemaVersion": 1,
+          "policy": "FIXED_SHARE_PREFIX_V1",
+          "denominator": 1,
+          "observationSeed": null,
+          "ordinal": 1,
+          "status": "ADMITTED"
+        },
+        "entry": {
+          "coverage": "COMPLETE",
+          "value": {
+            "gameStage": "Mulligan"
+          },
+          "reason": null
+        },
+        "request": {
+          "hand": {
+            "coverage": "COMPLETE",
+            "value": [
+              {
+                "type": "CARD",
+                "id": 1
+              },
+              {
+                "type": "CARD",
+                "id": 2
+              },
+              {
+                "type": "CARD",
+                "id": 3
+              },
+              {
+                "type": "CARD",
+                "id": 51
+              },
+              {
+                "type": "CARD",
+                "id": 52
+              },
+              {
+                "type": "CARD",
+                "id": 53
+              },
+              {
+                "type": "CARD",
+                "id": 54
+              }
+            ],
+            "reason": null
+          },
+          "cardsToReturn": 0,
+          "countMeaning": "RULE_TUCK_TOTAL"
+        }
+      }
+    },
+    "terminal": {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 4,
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:7",
+        "status": "COMPLETED",
+        "result": {
+          "kind": "KEEP_RESULT",
+          "keep": true
+        },
+        "policyPath": "SMART",
+        "elapsedNanos": 1465535
+      }
+    },
+    "status": "COMPLETED",
+    "gameExecutionStatus": "TIMEOUT",
+    "postOutcome": false,
+    "censored": true,
+    "trainingReady": false,
+    "capability": "MULLIGAN_DIAGNOSTICS_V1",
+    "evidence": [
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 3,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:7",
+          "status": "EVIDENCE",
+          "ordinal": 1,
+          "tag": "POLICY_STAGE",
+          "body": {
+            "path": "SMART"
+          }
+        }
+      },
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 5,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:7",
+          "status": "EVIDENCE",
+          "ordinal": 2,
+          "tag": "ENGINE_CLOSE",
+          "body": {
+            "omittedEvidence": 0,
+            "outcome": "KEEP_APPLIED"
+          }
+        }
+      }
+    ],
+    "diagnosticValidation": {
+      "batchCheck": "NOT_APPLICABLE",
+      "issues": []
+    }
+  },
+  "london-redraw-KEEP_HAND-MULLIGAN_SELECTED": {
+    "choiceDatasetSchemaVersion": 2,
+    "runId": "62374a04-36f4-4d45-9baa-42c2897aa3bf",
+    "game": 1,
+    "choiceId": "choice:11",
+    "start": {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 2,
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:11",
+        "status": "STARTED",
+        "choiceType": "KEEP_HAND",
+        "boundary": "MULLIGAN_KEEP_HAND",
+        "origin": "SERVICE_KEEP",
+        "chooserPlayerId": 1,
+        "chooserKind": "AI",
+        "subjectPlayerId": 1,
+        "parentChoiceId": null,
+        "procedure": {
+          "timesMulliganed": 0,
+          "rule": "London",
+          "firstPlayerId": 1,
+          "firstMulliganFree": false
+        },
+        "admission": {
+          "schemaVersion": 1,
+          "policy": "FIXED_SHARE_PREFIX_V1",
+          "denominator": 1,
+          "observationSeed": null,
+          "ordinal": 1,
+          "status": "ADMITTED"
+        },
+        "entry": {
+          "coverage": "COMPLETE",
+          "value": {
+            "gameStage": "Mulligan"
+          },
+          "reason": null
+        },
+        "request": {
+          "hand": {
+            "coverage": "COMPLETE",
+            "value": [
+              {
+                "type": "CARD",
+                "id": 1
+              },
+              {
+                "type": "CARD",
+                "id": 2
+              },
+              {
+                "type": "CARD",
+                "id": 3
+              },
+              {
+                "type": "CARD",
+                "id": 51
+              },
+              {
+                "type": "CARD",
+                "id": 52
+              },
+              {
+                "type": "CARD",
+                "id": 53
+              },
+              {
+                "type": "CARD",
+                "id": 54
+              }
+            ],
+            "reason": null
+          },
+          "cardsToReturn": 0,
+          "countMeaning": "RULE_TUCK_TOTAL"
+        }
+      }
+    },
+    "terminal": {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 4,
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:11",
+        "status": "COMPLETED",
+        "result": {
+          "kind": "KEEP_RESULT",
+          "keep": false
+        },
+        "policyPath": "SMART",
+        "elapsedNanos": 1315950
+      }
+    },
+    "status": "COMPLETED",
+    "gameExecutionStatus": "TIMEOUT",
+    "postOutcome": false,
+    "censored": true,
+    "trainingReady": false,
+    "capability": "MULLIGAN_DIAGNOSTICS_V1",
+    "evidence": [
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 3,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:11",
+          "status": "EVIDENCE",
+          "ordinal": 1,
+          "tag": "POLICY_STAGE",
+          "body": {
+            "path": "SMART"
+          }
+        }
+      },
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 5,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:11",
+          "status": "EVIDENCE",
+          "ordinal": 2,
+          "tag": "ENGINE_CLOSE",
+          "body": {
+            "omittedEvidence": 0,
+            "outcome": "MULLIGAN_SELECTED"
+          }
+        }
+      }
+    ],
+    "diagnosticValidation": {
+      "batchCheck": "NOT_APPLICABLE",
+      "issues": []
+    }
+  },
+  "london-redraw-BOTTOM_BATCH-BATCH_ITERATED": {
+    "choiceDatasetSchemaVersion": 2,
+    "runId": "62374a04-36f4-4d45-9baa-42c2897aa3bf",
+    "game": 1,
+    "choiceId": "choice:12",
+    "start": {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 21,
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:12",
+        "status": "STARTED",
+        "choiceType": "BOTTOM_BATCH",
+        "boundary": "MULLIGAN_BOTTOM_BATCH",
+        "origin": "LONDON_REDRAW_BOTTOM",
+        "chooserPlayerId": 1,
+        "chooserKind": "AI",
+        "subjectPlayerId": 1,
+        "parentChoiceId": null,
+        "procedure": {
+          "timesMulliganed": 1,
+          "rule": "London",
+          "firstPlayerId": 1,
+          "firstMulliganFree": false
+        },
+        "admission": {
+          "schemaVersion": 1,
+          "policy": "FIXED_SHARE_PREFIX_V1",
+          "denominator": 1,
+          "observationSeed": null,
+          "ordinal": 2,
+          "status": "ADMITTED"
+        },
+        "entry": {
+          "coverage": "COMPLETE",
+          "value": {
+            "gameStage": "Mulligan"
+          },
+          "reason": null
+        },
+        "request": {
+          "hand": {
+            "coverage": "COMPLETE",
+            "value": [
+              {
+                "type": "CARD",
+                "id": 28
+              },
+              {
+                "type": "CARD",
+                "id": 43
+              },
+              {
+                "type": "CARD",
+                "id": 26
+              },
+              {
+                "type": "CARD",
+                "id": 53
+              },
+              {
+                "type": "CARD",
+                "id": 24
+              },
+              {
+                "type": "CARD",
+                "id": 52
+              },
+              {
+                "type": "CARD",
+                "id": 37
+              }
+            ],
+            "reason": null
+          },
+          "cardsToReturn": 1,
+          "countMeaning": "REQUESTED_BOTTOM_BATCH"
+        }
+      }
+    },
+    "terminal": {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 23,
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:12",
+        "status": "COMPLETED",
+        "result": {
+          "kind": "BATCH",
+          "items": {
+            "coverage": "COMPLETE",
+            "value": [
+              {
+                "type": "CARD",
+                "id": 28
+              }
+            ],
+            "reason": null
+          }
+        },
+        "policyPath": "SMART",
+        "elapsedNanos": 1001698
+      }
+    },
+    "status": "COMPLETED",
+    "gameExecutionStatus": "TIMEOUT",
+    "postOutcome": false,
+    "censored": true,
+    "trainingReady": false,
+    "capability": "MULLIGAN_DIAGNOSTICS_V1",
+    "evidence": [
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 22,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:12",
+          "status": "EVIDENCE",
+          "ordinal": 1,
+          "tag": "POLICY_STAGE",
+          "body": {
+            "path": "SMART"
+          }
+        }
+      },
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 25,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:12",
+          "status": "EVIDENCE",
+          "ordinal": 2,
+          "tag": "MOVE_ROUTINE_RETURNED",
+          "body": {
+            "requested": {
+              "coverage": "COMPLETE",
+              "value": {
+                "kind": "CARD",
+                "card": {
+                  "type": "CARD",
+                  "id": 28
+                }
+              },
+              "reason": null
+            },
+            "returned": {
+              "coverage": "COMPLETE",
+              "value": {
+                "kind": "CARD",
+                "card": {
+                  "type": "CARD",
+                  "id": 28
+                }
+              },
+              "reason": null
+            }
+          }
+        }
+      },
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 26,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:12",
+          "status": "EVIDENCE",
+          "ordinal": 3,
+          "tag": "ENGINE_CLOSE",
+          "body": {
+            "omittedEvidence": 0,
+            "outcome": "BATCH_ITERATED"
+          }
+        }
+      }
+    ],
+    "diagnosticValidation": {
+      "batchCheck": "VALID_RECEIVED_BATCH",
+      "issues": []
+    }
+  },
+  "london-redraw-KEEP_HAND-KEEP_APPLIED": {
+    "choiceDatasetSchemaVersion": 2,
+    "runId": "62374a04-36f4-4d45-9baa-42c2897aa3bf",
+    "game": 1,
+    "choiceId": "choice:13",
+    "start": {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 28,
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:13",
+        "status": "STARTED",
+        "choiceType": "KEEP_HAND",
+        "boundary": "MULLIGAN_KEEP_HAND",
+        "origin": "SERVICE_KEEP",
+        "chooserPlayerId": 0,
+        "chooserKind": "AI",
+        "subjectPlayerId": 0,
+        "parentChoiceId": null,
+        "procedure": {
+          "timesMulliganed": 0,
+          "rule": "London",
+          "firstPlayerId": 1,
+          "firstMulliganFree": false
+        },
+        "admission": {
+          "schemaVersion": 1,
+          "policy": "FIXED_SHARE_PREFIX_V1",
+          "denominator": 1,
+          "observationSeed": null,
+          "ordinal": 1,
+          "status": "ADMITTED"
+        },
+        "entry": {
+          "coverage": "COMPLETE",
+          "value": {
+            "gameStage": "Mulligan"
+          },
+          "reason": null
+        },
+        "request": {
+          "hand": {
+            "coverage": "COMPLETE",
+            "value": [
+              {
+                "type": "CARD",
+                "id": 44
+              },
+              {
+                "type": "CARD",
+                "id": 45
+              },
+              {
+                "type": "CARD",
+                "id": 46
+              },
+              {
+                "type": "CARD",
+                "id": 47
+              },
+              {
+                "type": "CARD",
+                "id": 48
+              },
+              {
+                "type": "CARD",
+                "id": 49
+              },
+              {
+                "type": "CARD",
+                "id": 50
+              }
+            ],
+            "reason": null
+          },
+          "cardsToReturn": 0,
+          "countMeaning": "RULE_TUCK_TOTAL"
+        }
+      }
+    },
+    "terminal": {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 30,
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:13",
+        "status": "COMPLETED",
+        "result": {
+          "kind": "KEEP_RESULT",
+          "keep": true
+        },
+        "policyPath": "SMART",
+        "elapsedNanos": 1116875
+      }
+    },
+    "status": "COMPLETED",
+    "gameExecutionStatus": "TIMEOUT",
+    "postOutcome": false,
+    "censored": true,
+    "trainingReady": false,
+    "capability": "MULLIGAN_DIAGNOSTICS_V1",
+    "evidence": [
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 29,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:13",
+          "status": "EVIDENCE",
+          "ordinal": 1,
+          "tag": "POLICY_STAGE",
+          "body": {
+            "path": "SMART"
+          }
+        }
+      },
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 31,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:13",
+          "status": "EVIDENCE",
+          "ordinal": 2,
+          "tag": "ENGINE_CLOSE",
+          "body": {
+            "omittedEvidence": 0,
+            "outcome": "KEEP_APPLIED"
+          }
+        }
+      }
+    ],
+    "diagnosticValidation": {
+      "batchCheck": "NOT_APPLICABLE",
+      "issues": []
+    }
+  },
+  "original-keep-KEEP_HAND-KEEP_APPLIED": {
+    "choiceDatasetSchemaVersion": 2,
+    "runId": "a302c0bb-343b-47c0-9038-905ff414401f",
+    "game": 1,
+    "choiceId": "choice:1",
+    "start": {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 2,
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:1",
+        "status": "STARTED",
+        "choiceType": "KEEP_HAND",
+        "boundary": "MULLIGAN_KEEP_HAND",
+        "origin": "SERVICE_KEEP",
+        "chooserPlayerId": 1,
+        "chooserKind": "AI",
+        "subjectPlayerId": 1,
+        "parentChoiceId": null,
+        "procedure": {
+          "timesMulliganed": 0,
+          "rule": "Original",
+          "firstPlayerId": 1,
+          "firstMulliganFree": false
+        },
+        "admission": {
+          "schemaVersion": 1,
+          "policy": "FIXED_SHARE_PREFIX_V1",
+          "denominator": 1,
+          "observationSeed": null,
+          "ordinal": 1,
+          "status": "ADMITTED"
+        },
+        "entry": {
+          "coverage": "COMPLETE",
+          "value": {
+            "gameStage": "Mulligan"
+          },
+          "reason": null
+        },
+        "request": {
+          "hand": {
+            "coverage": "COMPLETE",
+            "value": [
+              {
+                "type": "CARD",
+                "id": 1
+              },
+              {
+                "type": "CARD",
+                "id": 2
+              },
+              {
+                "type": "CARD",
+                "id": 3
+              },
+              {
+                "type": "CARD",
+                "id": 51
+              },
+              {
+                "type": "CARD",
+                "id": 52
+              },
+              {
+                "type": "CARD",
+                "id": 53
+              },
+              {
+                "type": "CARD",
+                "id": 54
+              }
+            ],
+            "reason": null
+          },
+          "cardsToReturn": 0,
+          "countMeaning": "UNUSED_RULE_COUNT"
+        }
+      }
+    },
+    "terminal": {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 4,
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:1",
+        "status": "COMPLETED",
+        "result": {
+          "kind": "KEEP_RESULT",
+          "keep": true
+        },
+        "policyPath": "SMART",
+        "elapsedNanos": 29171477
+      }
+    },
+    "status": "COMPLETED",
+    "gameExecutionStatus": "TIMEOUT",
+    "postOutcome": false,
+    "censored": true,
+    "trainingReady": false,
+    "capability": "MULLIGAN_DIAGNOSTICS_V1",
+    "evidence": [
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 3,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:1",
+          "status": "EVIDENCE",
+          "ordinal": 1,
+          "tag": "POLICY_STAGE",
+          "body": {
+            "path": "SMART"
+          }
+        }
+      },
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 5,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:1",
+          "status": "EVIDENCE",
+          "ordinal": 2,
+          "tag": "ENGINE_CLOSE",
+          "body": {
+            "omittedEvidence": 0,
+            "outcome": "KEEP_APPLIED"
+          }
+        }
+      }
+    ],
+    "diagnosticValidation": {
+      "batchCheck": "NOT_APPLICABLE",
+      "issues": []
+    }
+  },
+  "paris-keep-KEEP_HAND-KEEP_APPLIED": {
+    "choiceDatasetSchemaVersion": 2,
+    "runId": "afd726d8-8912-498a-9544-2b154ac9222b",
+    "game": 1,
+    "choiceId": "choice:3",
+    "start": {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 2,
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:3",
+        "status": "STARTED",
+        "choiceType": "KEEP_HAND",
+        "boundary": "MULLIGAN_KEEP_HAND",
+        "origin": "SERVICE_KEEP",
+        "chooserPlayerId": 1,
+        "chooserKind": "AI",
+        "subjectPlayerId": 1,
+        "parentChoiceId": null,
+        "procedure": {
+          "timesMulliganed": 0,
+          "rule": "Paris",
+          "firstPlayerId": 1,
+          "firstMulliganFree": false
+        },
+        "admission": {
+          "schemaVersion": 1,
+          "policy": "FIXED_SHARE_PREFIX_V1",
+          "denominator": 1,
+          "observationSeed": null,
+          "ordinal": 1,
+          "status": "ADMITTED"
+        },
+        "entry": {
+          "coverage": "COMPLETE",
+          "value": {
+            "gameStage": "Mulligan"
+          },
+          "reason": null
+        },
+        "request": {
+          "hand": {
+            "coverage": "COMPLETE",
+            "value": [
+              {
+                "type": "CARD",
+                "id": 1
+              },
+              {
+                "type": "CARD",
+                "id": 2
+              },
+              {
+                "type": "CARD",
+                "id": 3
+              },
+              {
+                "type": "CARD",
+                "id": 51
+              },
+              {
+                "type": "CARD",
+                "id": 52
+              },
+              {
+                "type": "CARD",
+                "id": 53
+              },
+              {
+                "type": "CARD",
+                "id": 54
+              }
+            ],
+            "reason": null
+          },
+          "cardsToReturn": 0,
+          "countMeaning": "UNUSED_RULE_COUNT"
+        }
+      }
+    },
+    "terminal": {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 4,
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:3",
+        "status": "COMPLETED",
+        "result": {
+          "kind": "KEEP_RESULT",
+          "keep": true
+        },
+        "policyPath": "SMART",
+        "elapsedNanos": 1686718
+      }
+    },
+    "status": "COMPLETED",
+    "gameExecutionStatus": "TIMEOUT",
+    "postOutcome": false,
+    "censored": true,
+    "trainingReady": false,
+    "capability": "MULLIGAN_DIAGNOSTICS_V1",
+    "evidence": [
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 3,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:3",
+          "status": "EVIDENCE",
+          "ordinal": 1,
+          "tag": "POLICY_STAGE",
+          "body": {
+            "path": "SMART"
+          }
+        }
+      },
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 5,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:3",
+          "status": "EVIDENCE",
+          "ordinal": 2,
+          "tag": "ENGINE_CLOSE",
+          "body": {
+            "omittedEvidence": 0,
+            "outcome": "KEEP_APPLIED"
+          }
+        }
+      }
+    ],
+    "diagnosticValidation": {
+      "batchCheck": "NOT_APPLICABLE",
+      "issues": []
+    }
+  },
+  "vancouver-keep-KEEP_HAND-KEEP_APPLIED": {
+    "choiceDatasetSchemaVersion": 2,
+    "runId": "dd7b7213-186f-40a1-9336-338c0f3fc04c",
+    "game": 1,
+    "choiceId": "choice:5",
+    "start": {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 2,
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:5",
+        "status": "STARTED",
+        "choiceType": "KEEP_HAND",
+        "boundary": "MULLIGAN_KEEP_HAND",
+        "origin": "SERVICE_KEEP",
+        "chooserPlayerId": 1,
+        "chooserKind": "AI",
+        "subjectPlayerId": 1,
+        "parentChoiceId": null,
+        "procedure": {
+          "timesMulliganed": 0,
+          "rule": "Vancouver",
+          "firstPlayerId": 1,
+          "firstMulliganFree": false
+        },
+        "admission": {
+          "schemaVersion": 1,
+          "policy": "FIXED_SHARE_PREFIX_V1",
+          "denominator": 1,
+          "observationSeed": null,
+          "ordinal": 1,
+          "status": "ADMITTED"
+        },
+        "entry": {
+          "coverage": "COMPLETE",
+          "value": {
+            "gameStage": "Mulligan"
+          },
+          "reason": null
+        },
+        "request": {
+          "hand": {
+            "coverage": "COMPLETE",
+            "value": [
+              {
+                "type": "CARD",
+                "id": 1
+              },
+              {
+                "type": "CARD",
+                "id": 2
+              },
+              {
+                "type": "CARD",
+                "id": 3
+              },
+              {
+                "type": "CARD",
+                "id": 51
+              },
+              {
+                "type": "CARD",
+                "id": 52
+              },
+              {
+                "type": "CARD",
+                "id": 53
+              },
+              {
+                "type": "CARD",
+                "id": 54
+              }
+            ],
+            "reason": null
+          },
+          "cardsToReturn": 0,
+          "countMeaning": "UNUSED_RULE_COUNT"
+        }
+      }
+    },
+    "terminal": {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 4,
+      "choice": {
+        "choiceSchemaVersion": 2,
+        "choiceId": "choice:5",
+        "status": "COMPLETED",
+        "result": {
+          "kind": "KEEP_RESULT",
+          "keep": true
+        },
+        "policyPath": "SMART",
+        "elapsedNanos": 1654978
+      }
+    },
+    "status": "COMPLETED",
+    "gameExecutionStatus": "TIMEOUT",
+    "postOutcome": false,
+    "censored": true,
+    "trainingReady": false,
+    "capability": "MULLIGAN_DIAGNOSTICS_V1",
+    "evidence": [
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 3,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:5",
+          "status": "EVIDENCE",
+          "ordinal": 1,
+          "tag": "POLICY_STAGE",
+          "body": {
+            "path": "SMART"
+          }
+        }
+      },
+      {
+        "type": "AI_SUBORDINATE_CHOICE",
+        "game": 1,
+        "eventIndex": 5,
+        "choice": {
+          "choiceSchemaVersion": 2,
+          "choiceId": "choice:5",
+          "status": "EVIDENCE",
+          "ordinal": 2,
+          "tag": "ENGINE_CLOSE",
+          "body": {
+            "omittedEvidence": 0,
+            "outcome": "KEEP_APPLIED"
+          }
+        }
+      }
+    ],
+    "diagnosticValidation": {
+      "batchCheck": "NOT_APPLICABLE",
+      "issues": []
+    }
+  }
+}
