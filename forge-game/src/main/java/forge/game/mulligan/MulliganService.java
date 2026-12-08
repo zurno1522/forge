@@ -89,6 +89,8 @@ public class MulliganService {
                             MulliganDecisionRequest.Origin.SERVICE_KEEP, cardsToReturn, null);
                     try { keep = controller.mulliganKeepHandWithContext(firstPlayer, cardsToReturn, request); }
                     catch (RuntimeException | Error failure) { MulliganObservationSupport.failed(game, request, failure); throw failure; }
+                } else {
+                    MulliganObservationSupport.forced(game, mulligan.observationProcedure());
                 }
 
                 if (game.isGameOver()) {

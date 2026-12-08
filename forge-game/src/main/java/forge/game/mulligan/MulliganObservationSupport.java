@@ -9,6 +9,13 @@ import java.util.function.Function;
 final class MulliganObservationSupport {
     private MulliganObservationSupport() { }
 
+    static void forced(Game game, MulliganProcedure procedure) {
+        if (procedure == null) { return; }
+        try {
+            if (game.isRecordingAiDecisions()) { game.observeEngine(new MulliganObservationContext.ForcedKeep(procedure)); }
+        } catch (RuntimeException failure) { game.recordEventObservationFailure(failure); }
+    }
+
     static void emit(Game game, MulliganDecisionRequest request,
             Function<MulliganDecisionRequest, MulliganObservationContext> context) {
         if (request == null) { return; }

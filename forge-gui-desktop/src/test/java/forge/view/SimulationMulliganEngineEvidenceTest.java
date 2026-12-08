@@ -62,6 +62,10 @@ public class SimulationMulliganEngineEvidenceTest extends AITest {
             }
             final var raw = setup.read(full); final var filtered = setup.read(decisions); final var choices = setup.choices(raw); Assert.assertEquals(setup.choices(filtered), choices);
             final var starts = choices.stream().map(r -> r.getAsJsonObject("choice")).filter(c -> c.get("status").getAsString().equals("STARTED")).toList(); final var closes = evidence(choices, "ENGINE_CLOSE");
+            final var procedures = raw.stream().filter(r -> r.get("type").getAsString().equals("AI_MULLIGAN_PROCEDURE")).toList();
+            Assert.assertEquals(procedures.stream().filter(r -> r.getAsJsonObject("procedure").get("kind").getAsString().equals("FINAL_HAND_FACT")).count(), 2L);
+            Assert.assertEquals(procedures.stream().filter(r -> r.getAsJsonObject("procedure").get("kind").getAsString().equals("FORCED_KEEP_SELECTED")).count(), rule == MulliganRule.Houston ? 2L : 0L);
+            Assert.assertEquals(filtered.stream().filter(r -> r.get("type").getAsString().equals("AI_MULLIGAN_PROCEDURE")).toList(), procedures);
             Assert.assertEquals(starts.size(), reject ? 4 : 2); Assert.assertEquals(closes.size(), starts.size());
             for (var start : starts) {
                 final var owned = closes.stream().filter(c -> c.get("choiceId").equals(start.get("choiceId"))).toList(); Assert.assertEquals(owned.size(), 1); Assert.assertEquals(owned.get(0).getAsJsonObject("body").get("omittedEvidence").getAsLong(), 0L);
@@ -116,6 +120,10 @@ public class SimulationMulliganEngineEvidenceTest extends AITest {
             final int outcome = java.util.stream.IntStream.range(0, rows.size()).filter(i -> rows.get(i).get("type").getAsString().equals("GAME_OUTCOME")).findFirst().orElseThrow();
             final int close = java.util.stream.IntStream.range(0, rows.size()).filter(i -> rows.get(i).has("choice") && rows.get(i).getAsJsonObject("choice") == closes.get(0)).findFirst().orElseThrow(); Assert.assertTrue(outcome < close);
             Assert.assertEquals(choices.stream().filter(r -> r.getAsJsonObject("choice").get("status").getAsString().equals("STARTED")).count(), 1L);
+            final var finals = rows.stream().filter(r -> r.get("type").getAsString().equals("AI_MULLIGAN_PROCEDURE")).toList(); Assert.assertEquals(finals.size(), 2);
+            Assert.assertTrue(finals.stream().allMatch(r -> r.get("eventIndex").getAsLong() > rows.get(outcome).get("eventIndex").getAsLong()));
+            final String root = System.getProperty("forge.mulligan.engineArtifacts");
+            if (root != null) { final var dir = Path.of(root, "cancelled-after-ask"); Files.createDirectories(dir); Files.copy(file, dir.resolve("decisions.jsonl"), java.nio.file.StandardCopyOption.REPLACE_EXISTING); }
         } finally { f.game().closeEventObservations(); Files.deleteIfExists(file); }
     }
 }

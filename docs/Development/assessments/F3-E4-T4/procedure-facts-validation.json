@@ -1,0 +1,59 @@
+{
+  "task": "F3-E4-T4-ST4",
+  "increment": "Actual forced branch and scalar final-hand collector transport",
+  "baseRevision": "535a87d2d42",
+  "incrementStatus": "Complete (scoped)",
+  "taskStatus": "In progress: pinned clean-source actual gate remains",
+  "javaCases": 924,
+  "modules": {
+    "forge-game": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    "forge-gui-desktop": {
+      "passed": 913,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "newIngressCases": 12,
+  "newCollectorCases": 11,
+  "regressionLog": "/workspace/work/mulligan-procedure-final-regressions.log",
+  "pythonCases": 553,
+  "pythonLog": "/workspace/work/mulligan-final-consumer-tests.log",
+  "red": {
+    "total": 11,
+    "passed": 10,
+    "failed": 1,
+    "log": "/workspace/work/mulligan-procedure-start-cutoff-red.log",
+    "beforeSourceSha256": "8c331d5008b0f5e5f145e9b6dcdc2672e31f4ea0a1777fb6bef6db6716ada0e5"
+  },
+  "precommitFixtures": {
+    "dirty": true,
+    "root": "/workspace/work/mulligan-procedure-unit/fixtures",
+    "acceptedStreams": 13,
+    "pairedArtifactComparisons": 6,
+    "comparedArtifacts": [
+      "dataset.jsonl",
+      "choices.jsonl",
+      "examples.jsonl",
+      "validation.json",
+      "mulligan-procedure-facts.jsonl"
+    ]
+  },
+  "sourceSha256": {
+    "forge-game/src/main/java/forge/game/mulligan/MulliganObservationSupport.java": "39f864c196758dd0d96dca608552f0dd292a623793d863f26332e93c88cef45c",
+    "forge-game/src/main/java/forge/game/mulligan/MulliganService.java": "93314ef64520d90991d43abe160d3535275a2cb4849089901b6d371d7a016129",
+    "forge-gui-desktop/src/main/java/forge/view/SimulationTraceCollector.java": "049b1b5de339b1d443738e57ec21a8a095350eb4234d89868d8d62410adf2c9c",
+    "forge-gui-desktop/src/test/java/forge/game/mulligan/MulliganContinuationIngressTest.java": "13a115c6b2d6fa853803ce0a99ba4b18facb0bebe91cd894d8edd7dd757e5601",
+    "forge-gui-desktop/src/test/java/forge/view/SimulationMulliganEngineEvidenceTest.java": "3380eef16efa318fe4d90f370a64c71f2cf03cb2f4c99060312cbc7d1233525b",
+    "forge-gui-desktop/src/test/java/forge/game/mulligan/MulliganProcedureIngressTest.java": "d94fbd0cc6c335e9dbd03df3623b9037a923af10d71d0a31fce8c13a03e93828",
+    "forge-gui-desktop/src/test/java/forge/view/SimulationMulliganProcedureTest.java": "ce2014b35f5bb596b735027f0fca24c76a096ee8be39cf4e95e9e61c467fcfe3"
+  },
+  "review": {
+    "repairedCurrentBug": "Recording restoration during paused GAME_STARTED write could acquire a fresh scalar permission after capture began. Pin original permission before writer instead.",
+    "currentDemonstratedDefects": [],
+    "next": "Clean-source actual service/module/game facts/export/censoring/order gate before ST4/T4 completion; T5 final manifest follows."
+  }
+}

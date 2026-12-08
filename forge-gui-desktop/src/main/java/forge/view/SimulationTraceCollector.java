@@ -67,6 +67,8 @@ final class SimulationTraceCollector {
     private volatile IOException failure;
     private EventEmissionObserver.Subscription observation;
     private volatile boolean closed;
+    private volatile forge.game.ObservationPermission procedurePermission = forge.game.ObservationPermission.closed();
+    private volatile Set<Long> procedurePlayers;
 
     SimulationTraceCollector(final Game game, final SimulationTraceWriter writer, final int gameNumber,
             final Map<LobbyPlayer, Integer> participantIds, final Integer matchId,
@@ -121,13 +123,16 @@ final class SimulationTraceCollector {
             @Override public void capture(final forge.game.event.Event event, final EngineObservationContext context) {
                 final PreparedCombatEvidence prepared = prepareCombatEvidence(context, event);
                 final PreparedMulliganEvidence mulligan = prepareMulliganEvidence(context);
+                final Map<String, Object> procedure = prepareMulliganProcedure(context);
                 capture(event); // Original rules event first; no context or invented join enters EventBus.
                 writeCombatEvidence(prepared);
                 writeMulliganEvidence(mulligan);
+                publishMulliganProcedure(procedure);
             }
             @Override public void captureObservation(final EngineObservationContext context) {
                 writeCombatEvidence(prepareCombatEvidence(context, null));
                 writeMulliganEvidence(prepareMulliganEvidence(context));
+                publishMulliganProcedure(prepareMulliganProcedure(context));
             }
             @Override public void close() { retireCombatCaptures(); retirePriorityCaptures(); retireMulliganCaptures(); }
         });
@@ -135,6 +140,47 @@ final class SimulationTraceCollector {
 
     private record PreparedCombatEvidence(PlayerControllerAi source, AiChoiceEvent value) { }
     private record PreparedMulliganEvidence(PlayerControllerAi source, AiChoiceEvent value) { }
+
+    private boolean procedureOpen() {
+        return !closed && failure == null && procedurePermission.isOpen();
+    }
+
+    /** Fixed borrowed procedure fields only; never a rule/count/controller/hand query. */
+    private Map<String, Object> prepareMulliganProcedure(EngineObservationContext context) {
+        if (!procedureOpen() || !(context instanceof MulliganObservationContext.ForcedKeep forced)) { return null; }
+        final var p = forced.procedure();
+        if (p == null || p.rule() == null || p.ruleInstance() == null || p.subject() == null || p.firstPlayer() == null
+                || p.subject().getGame() != game || p.firstPlayer().getGame() != game
+                || !procedurePlayers.contains(p.subject().getId()) || !procedurePlayers.contains(p.firstPlayer().getId())
+                || !p.ruleInstance().matchesObservationProcedure(p)) { return null; }
+        final Class<?> nativeRule = switch (p.rule()) {
+            case Original -> forge.game.mulligan.OriginalMulligan.class;
+            case Paris -> forge.game.mulligan.ParisMulligan.class;
+            case Vancouver -> forge.game.mulligan.VancouverMulligan.class;
+            case London -> forge.game.mulligan.LondonMulligan.class;
+            case Houston -> forge.game.mulligan.HoustonMulligan.class;
+        };
+        if (p.ruleInstance().getClass() != nativeRule) { return null; }
+        return Map.of("schemaVersion", 1, "kind", "FORCED_KEEP_SELECTED", "playerId", p.subject().getId(),
+                "rule", p.rule().name(), "firstMulliganFree", p.firstMulliganFree(), "timesMulliganed", p.timesMulliganed(),
+                "firstPlayerId", p.firstPlayer().getId());
+    }
+
+    private void publishMulliganProcedure(Map<String, Object> procedure) {
+        if (procedure == null) { return; }
+        synchronized (this) {
+            if (!procedureOpen()) { return; }
+            try { writeMulliganProcedure(procedure); }
+            catch (IOException | RuntimeException error) { failure = new IOException("Unable to collect mulligan procedure fact", error); }
+        }
+        if (failure != null) { retireMulliganCaptures(); }
+    }
+
+    private void writeMulliganProcedure(Map<String, Object> procedure) throws IOException {
+        final Map<String, Object> record = scoped("AI_MULLIGAN_PROCEDURE", false);
+        record.put("procedure", procedure);
+        write(record);
+    }
 
     private PreparedMulliganEvidence prepareMulliganEvidence(EngineObservationContext context) {
         if (closed || failure != null || !(context instanceof MulliganObservationContext mulligan)) { return null; }
@@ -243,6 +289,7 @@ final class SimulationTraceCollector {
                 && !(event instanceof GameEventSpellAbilityCast) && !(event instanceof GameEventSpellResolved)
                 && !(event instanceof GameEventSpellRemovedFromStack) && !(event instanceof GameEventStackCountered)
                 && !(event instanceof GameEventStackRemovalCompleted)
+                && !(event instanceof GameEventStartingHandFinalized)
                 && !(event instanceof GameEventLandPlayed)) {
             return;
         }
@@ -289,7 +336,11 @@ final class SimulationTraceCollector {
             } else if (event instanceof GameEventMulligan e) {
                 mulligan(e);
             } else if (event instanceof GameEventStartingHandFinalized e) {
-                startingHandFinalized(e);
+                if (writer != null) { startingHandFinalized(e); }
+                if (procedureOpen() && e.player() != null && procedurePlayers.contains(e.player().getId())) {
+                    writeMulliganProcedure(Map.of("schemaVersion", 1, "kind", "FINAL_HAND_FACT",
+                            "playerId", e.player().getId(), "handSize", e.handSize()));
+                }
             } else if (event instanceof GameEventCardsDrawn e) {
                 cardsDrawn(e);
             } else if (event instanceof GameEventCardsShown e) {
@@ -490,6 +541,7 @@ final class SimulationTraceCollector {
     }
 
     private void gameStarted(final GameEventGameStarted event) throws IOException {
+        final var originalProcedurePermission = game.getObservationPermission();
         final Map<String, Object> record = scoped("GAME_STARTED", false);
         record.put("gameType", event.gameType().name());
         if (matchId != null) {
@@ -502,6 +554,7 @@ final class SimulationTraceCollector {
         record.put("firstPlayer", playerRef(event.firstTurn()));
 
         final List<Map<String, Object>> players = new ArrayList<>();
+        final Set<Long> knownProcedurePlayers = new HashSet<>();
         for (final Player player : game.getPlayers()) {
             final Map<String, Object> entry = new LinkedHashMap<>();
             final Integer participantId = participantIds.get(player.getRegisteredPlayer().getPlayer());
@@ -509,10 +562,15 @@ final class SimulationTraceCollector {
                 entry.put("participantId", participantId);
             }
             entry.put("player", playerRef(player.getView()));
+            knownProcedurePlayers.add(player.getId());
             players.add(entry);
         }
         record.put("players", players);
         write(record);
+        if (procedurePlayers == null) {
+            procedurePlayers = Set.copyOf(knownProcedurePlayers);
+            procedurePermission = originalProcedurePermission;
+        }
     }
 
     private void attackersDeclared(final GameEventAttackersDeclared event) throws IOException {
@@ -1106,7 +1164,7 @@ final class SimulationTraceCollector {
         if (writer != null) {
             writer.write(record);
         }
-        if (decisionWriter != null && List.of("GAME_STARTED", "AI_DECISION", "AI_ACTION_EXECUTION", "AI_SUBORDINATE_CHOICE", "GAME_OUTCOME",
+        if (decisionWriter != null && List.of("GAME_STARTED", "AI_DECISION", "AI_ACTION_EXECUTION", "AI_SUBORDINATE_CHOICE", "AI_MULLIGAN_PROCEDURE", "GAME_OUTCOME",
                 "GAME_FINISHED", "GAME_EXECUTION_FINISHED").contains(record.get("type"))) {
             decisionWriter.write(record);
         } else if (decisionWriter != null && (record.get("actionId") != null

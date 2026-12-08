@@ -29,7 +29,8 @@ public class MulliganContinuationIngressTest extends AITest {
         final var result = new ArrayList<MulliganObservationContext>();
         game.observeEventEmission(new EventEmissionObserver() {
             @Override public void capture(Event event) { }
-            @Override public void captureObservation(EngineObservationContext context) { if (context instanceof MulliganObservationContext c) { result.add(c); } }
+            // This fixture collects question continuations. Independent no-ask facts have their own ingress tests.
+            @Override public void captureObservation(EngineObservationContext context) { if (context instanceof MulliganObservationContext c && !(c instanceof MulliganObservationContext.ForcedKeep)) { result.add(c); } }
         });
         return result;
     }

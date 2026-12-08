@@ -878,3 +878,17 @@ decisions-only output. These records have no choice ID, admission, callback/
 evidence receipt or inferred selection/outcome. Review source/modules and then
 clean-source paired/export/order evidence before completion. T5 final manifest
 follows only after T4 completion; broader lineage and learning remain separate.
+
+## ST4 scalar source/module completion / actual gate
+
+The [scalar review](Mulligan-Procedure-Facts-Review.md) records **924 Java and
+553 consumer tests** passing. A new paused-startup writer regression reproduced
+permission acquisition after a disable/restore cutoff; pinning the original
+permission before writing fixes it. The review repair is Complete; no current
+demonstrated defect remains. Twelve new ingress and eleven collector cases test
+actual units, including no live-card walk for decisions-only output, non-AI
+participants, both fact-write failures and post-outcome finalization. Thirteen
+dirty-source streams export with six matching five-artifact pairs. **ST4 remains
+In progress** until its selected clean-source actual/module/game/export/order
+gate. No choice IDs/admission/receipts, policy or learning authority were added
+to procedure facts. T5 final manifest follows separately.
