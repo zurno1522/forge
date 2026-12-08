@@ -1,0 +1,59 @@
+{
+  "task": "F4-E1-T3-ST2",
+  "status": "Complete (scoped)",
+  "parentTaskStatus": "F4-E1-T3 Complete (scoped)",
+  "baseRevision": "dbfcea2e028",
+  "primaryRed": {
+    "cases": 32,
+    "passed": 15,
+    "failed": 17,
+    "log": "/workspace/work/adjacent-draw-audit/draw-isolated-red.log",
+    "classes": "/workspace/work/adjacent-draw-audit/isolated-red",
+    "beforeSourceSha256": "ddf20561b9723b0588f8d6798cf2948680ea1048242cd12a887f7e4e3e7226e2"
+  },
+  "reviewGapRed": {
+    "cases": 40,
+    "passed": 32,
+    "failed": 8,
+    "log": "/workspace/work/adjacent-draw-audit/draw-library-red.log",
+    "classes": "/workspace/work/adjacent-draw-audit/library-red",
+    "beforeSourceSha256": "0e430a381505b57449100ba8f506a0344d52606f646e34d7c68dd021ab2c789c"
+  },
+  "green": {
+    "newDrawAiCases": 40,
+    "selectedRegressionCases": 148,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "/workspace/work/adjacent-draw-audit/draw-final-regressions.log"
+  },
+  "excludedExploratoryLogs": [
+    "draw-red.log",
+    "draw-red-final.log",
+    "draw-green.log"
+  ],
+  "exclusionReason": "Early exploratory expected-value/child-record assertions and a shared-class-directory race. Final evidence uses isolated pinned before classes and a final Maven compilation after correction.",
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/ability/DrawAi.java": "68afb034fb3b811c2e7dd1d13370d60d54a8d1ef8113d2c3ea19a87d07c3ce47",
+    "forge-gui-desktop/src/test/java/forge/ai/DrawAiHandLimitTest.java": "372eba46fcb21558f43e8ab92237f9c6f4f563de79a6ae3329e17f5040e75012",
+    "forge-gui-desktop/src/test/java/forge/ai/AiDrawPolicyInputTest.java": "03d4a910b94c980de9dcd1c8b7018cc6ea3628e04151ac7d84062af324835168"
+  },
+  "upstreamReceipt": "docs/Development/assessments/F4-E1-T3/draw-upstream-review.json",
+  "review": {
+    "repairedCurrentGap": "Later library refinement could raise X above selected/affordable value or below zero; capped at existing X and zero. Eight actual new regressions fail before repair.",
+    "currentDemonstratedDefectsRemaining": [],
+    "recordingChange": "Native library refinement sequence deliberately changes 2->3 to 2->2; entry/reset/actual call count/result assertions retained.",
+    "preserved": [
+      "Finite ordinary hand/turn preferences",
+      "Real mana, library and life-safety checks",
+      "Native mandatory and cached drawback dispatch",
+      "Actual target and X writes and source parent/child identity"
+    ],
+    "limits": [
+      "No new simulation campaign, strength/timing/resource claim or learned pilot.",
+      "No original producer artifact relabeling; native baseline revision changes explicitly.",
+      "No rules-event/observation schema, ID, budget or RNG operation changes."
+    ],
+    "next": "F4-E1-T4 upstream London keep-count proposal reproduction/backport; T5/T6 worker/standard-bottom audits remain independent. D1 population stays open."
+  }
+}

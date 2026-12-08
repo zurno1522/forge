@@ -313,7 +313,8 @@ public class DrawAi extends SpellAbilityAi {
 
         int computerHandSize = ai.getCardsIn(ZoneType.Hand).size();
         final int computerLibrarySize = ai.getCardsIn(ZoneType.Library).size();
-        final int computerMaxHandSize = ai.getMaxHandSize();
+        final boolean unlimitedHandSize = ai.isUnlimitedHandSize();
+        final int computerMaxHandSize = unlimitedHandSize ? 0 : ai.getMaxHandSize();
 
         final SpellAbility root = sa.getRootAbility();
 
@@ -347,9 +348,11 @@ public class DrawAi extends SpellAbilityAi {
                 } else {
                     numCards = ComputerUtilCost.setMaxXValue(sa, ai, sa.isTrigger());
                     // try not to overdraw
-                    int safeDraw = Math.abs(Math.min(computerMaxHandSize - computerHandSize, computerLibrarySize - 3));
+                    final long libraryAllowance = (long) computerLibrarySize - 3;
+                    long safeDraw = Math.min(unlimitedHandSize ? libraryAllowance
+                            : (long) computerMaxHandSize - computerHandSize, libraryAllowance);
                     if (source.isInstant() || source.isSorcery()) { safeDraw++; } // card will be spent
-                    numCards = Math.min(numCards, safeDraw);
+                    numCards = (int) Math.max(0L, Math.min(numCards, safeDraw));
 
                     // assuming CostPayLife is the one with X
                     if (sa.getPayCosts().hasSpecificCostType(CostPayLife.class)) {
@@ -402,7 +405,7 @@ public class DrawAi extends SpellAbilityAi {
                             AiTargetChoiceRecorder.addSelected(ai, sa, players, "DRAW_PLAYER_POOL", oppA);
                             return true;
                         }
-                    } else if (computerHandSize + numCards <= computerMaxHandSize) {
+                    } else if (unlimitedHandSize || (long) computerHandSize + numCards <= computerMaxHandSize) {
                         AiTargetChoiceRecorder.addSelected(ai, sa, players, "DRAW_PLAYER_POOL", oppA);
                         return true;
                     }
@@ -477,7 +480,7 @@ public class DrawAi extends SpellAbilityAi {
             if (aiTarget && !ai.cantLose()) {
                 if (numCards >= computerLibrarySize - 3 && !forge.ai.simulation.DoomsdayPile.drawsThroughPile(ai, numCards)) {
                     if (xPaid) {
-                        numCards = computerLibrarySize - 1;
+                        numCards = Math.max(0, Math.min(numCards, computerLibrarySize - 1));
                         if (numCards <= 0 && !mandatory) {
                             // not drawing anything, so don't do it
                             return false;
@@ -512,12 +515,14 @@ public class DrawAi extends SpellAbilityAi {
             }
 
             if (aiTarget) {
-                if (!ai.isCardInPlay("Laboratory Maniac") && computerHandSize + numCards > computerMaxHandSize && game.getPhaseHandler().isPlayerTurn(ai)) {
+                if (!unlimitedHandSize && !ai.isCardInPlay("Laboratory Maniac")
+                        && (long) computerHandSize + numCards > computerMaxHandSize && game.getPhaseHandler().isPlayerTurn(ai)) {
                     if (xPaid) {
-                        numCards = computerMaxHandSize - computerHandSize;
+                        long allowance = (long) computerMaxHandSize - computerHandSize;
                         if (source.isInZone(ZoneType.Hand)) {
-                            numCards++; // the card will be spent
+                            allowance++; // the card will be spent
                         }
+                        numCards = (int) Math.max(0L, Math.min(numCards, allowance));
                         AiNumberChoiceRecorder.refineX(ai, root, numCards);
                     } else {
                         // Don't draw too many cards and then risk discarding cards at EOT
@@ -601,7 +606,7 @@ public class DrawAi extends SpellAbilityAi {
                 return false;
             }
 
-            if ((computerHandSize + numCards > computerMaxHandSize)) {
+            if (!unlimitedHandSize && (long) computerHandSize + numCards > computerMaxHandSize) {
                 // Don't draw too many cards and then risk discarding cards at EOT
                  if (game.getPhaseHandler().isPlayerTurn(ai)
                         && !sa.isTrigger()

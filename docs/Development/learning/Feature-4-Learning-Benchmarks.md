@@ -117,7 +117,7 @@ tracks possible upstream submission; no PR is created here.
 
 #### F4-E1-T3: Audit adjacent repeat-count and draw-policy hand-limit handling
 
-Status: **In progress; selected independent baseline audit.** See the
+Status: **Complete (scoped), native RepeatDraw/DrawAi correction.** See the
 [bounded plan](Adjacent-Draw-Policy-Audit-Plan.md). Prioritize before a
 benchmark includes these affected policy paths. This is not part of the completed
 OptionalDraw numeric fix and does not block F3's coverage inventory.
@@ -136,7 +136,8 @@ modules, check current upstream/PR overlap (including PR #12677), settle intende
 heuristics, and propose/implement only the demonstrated corrections with focused
 regressions. Preserve actual request bounds and engine RNG use, or explicitly
 version any intentional change. Record original/corrected baseline identities.
-This item currently records source concerns; it claims no reproduction or fix.
+Native reproductions and both scoped corrections are now delivered; the linked
+completion reviews and receipts qualify their evidence.
 Dependencies: F2 request/unit distinctions, F4 comparator scope, and actual script
 call paths. No learner, coverage recording or benchmark campaign is authorized.
 
@@ -409,3 +410,21 @@ claim. Review found no current ST1 defect.
 life guards, finite/unlimited and signed arithmetic cases, followed by an own
 regression-backed correction only where demonstrated. This remains independent
 of pending D1 population and selects no campaign, corpus or learned policy.
+
+## Adjacent draw audit complete / upstream mulligan baseline audit next
+
+**F4-E1-T3-ST2 and T3 Complete (scoped)**: [DrawAi review](Draw-Ai-Hand-Limit-Review.md),
+[receipt](../assessments/F4-E1-T3/draw-validation.json). Isolated primary native
+cases show 17 failures in 32; the current-item later-library refinement gap shows
+eight failures in 40 intermediate cases. All **40 new DrawAi cases and 148
+selected Java cases** pass after correction. Unlimited-hand guards and finite
+X arithmetic are repaired; later library safety cannot raise/negate selected X.
+Old recording expectations are intentionally updated for actual 2→2 refinement,
+with original entry, target reset and actual publication checks retained.
+
+No current T3 defect remains. Upstream source/PR #11486/#12677 overlaps do not
+supersede these corrections in the reviewed scope; PR-009/010 are local log
+entries only. **F4-E1-T4 is next:** recheck/reproduce the existing upstream
+London keep-count proposal, then backport the appropriate correction with
+provenance and real native tests. T5/T6 and D1 keep their own dependencies; no
+benchmark population, corpus or learner is inferred from these baseline fixes.

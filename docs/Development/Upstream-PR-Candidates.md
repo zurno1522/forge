@@ -14,6 +14,8 @@ PR-001/002/006 historical review and upstream validation: **2026-11-14**, upstre
 | PR-006 | Prevent startup stage writes from reviving a completed game | Reproduced locally; same unguarded source on fetched master; no superseding fix identified in scoped open-PR review | Separate engine lifecycle fix; adapt portable regression and rerun current upstream/CI before submission |
 | PR-007 | Respect unlimited hand size and avoid overflow in OptionalDraw number heuristic | Fixed locally; native regressions fail before/pass after; same defective branch on pinned master; no superseding fix identified in scoped PR review | Focused AI policy bug-fix candidate; rerun portable upstream tests/current PR check before submission |
 | PR-008 | Preserve selected attacker mapping on an immediate Monte Carlo winning return | Fixed locally; 3 native regressions fail before/pass after, 32 selected Java cases pass; same omitted field on pinned upstream blob | Focused native result-transport fix; refresh upstream review/portable tests before submission; no PR published |
+| PR-009 | Bound RepeatDraw repetition counts and respect active hand/library limits | Fixed locally; 18 native cases and 108-case gate pass; same branch on pinned upstream | Native AI numeric-policy candidate; refresh source/PR review and portability before submission |
+| PR-010 | Respect unlimited hands and retain nonnegative affordable X in DrawAi | Fixed locally; 40 new native cases and 148-case gate pass; relevant upstream overlaps reviewed | Native DrawAi guard/arithmetic candidate; retain baseline identity and review portable regressions |
 
 ## PR-001: temporary grants and expiry in copied games
 
@@ -254,3 +256,21 @@ and PR #12677 patch review identify no superseding correction; this is not an
 exhaustive open-branch or upstream-runtime claim. Strategic quality, card-format
 applicability and broader draw/replacement behavior remain qualified. Recheck
 before submission. No external PR or issue was created.
+
+## PR-010: DrawAi hand limits and nonincreasing X safety
+
+Native AI guard/arithmetic correction under F4-E1-T3-ST2:
+[review](learning/Draw-Ai-Hand-Limit-Review.md),
+[validation](assessments/F4-E1-T3/draw-validation.json). Ignore inactive hand
+maxima for unlimited hands; widen/clamp finite X allowances; never let later
+library safety increase selected X or write a negative amount. Real fixed/curse/
+targeted/X/cached/mandatory/library/life and recording units pass.
+
+Primary isolated regressions show 17 failures in 32 cases; the additional library
+review gap shows eight failures in 40 intermediate cases. All forty new cases
+and the 148-case draw/numeric gate pass after repair. Pinned upstream master
+`7940c81b91f53c965dad5bc7a26bdf43a6ffa72e` retains affected branches. Open #11486
+changes Converge and nearby X code, without superseding these guards; #12677 is
+wheel/planeswalker logic. Scoped searches/patch review are not exhaustive branch
+or upstream-runtime proof. Recheck and adapt portable tests before submission.
+No external PR/issue or learning-strength result is created by this log.

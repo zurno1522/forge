@@ -1,0 +1,56 @@
+{
+  "task": "F4-E1-T3-ST2",
+  "master": "7940c81b91f53c965dad5bc7a26bdf43a6ffa72e",
+  "drawBlob": "d5813480f873f05d122ad8ca2835f798d953b9e2",
+  "pr11486": {
+    "url": "https://github.com/Card-Forge/forge/pull/11486",
+    "state": "open",
+    "head": "186e8877426475197aaa6dc21ef3e1527a19423d",
+    "changedFiles": [
+      "forge-ai/src/main/java/forge/ai/ComputerUtilCost.java",
+      "forge-ai/src/main/java/forge/ai/ComputerUtilMana.java",
+      "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java",
+      "forge-ai/src/main/java/forge/ai/ability/ChangeZoneAi.java",
+      "forge-ai/src/main/java/forge/ai/ability/DamageAllAi.java",
+      "forge-ai/src/main/java/forge/ai/ability/DrawAi.java",
+      "forge-ai/src/main/java/forge/ai/ability/PermanentAi.java",
+      "forge-ai/src/main/java/forge/ai/ability/TokenAi.java",
+      "forge-game/src/main/java/forge/game/mana/ManaCostBeingPaid.java",
+      "forge-game/src/main/java/forge/game/player/PlayerController.java",
+      "forge-game/src/main/java/forge/game/spellability/SpellAbility.java",
+      "forge-gui-desktop/src/test/java/forge/ai/ability/ConvergePredictionTest.java",
+      "forge-gui/res/cardsfolder/b/bring_to_light.txt"
+    ],
+    "overlapDisposition": "Converge prediction/nearby NumCards X branch; no replacement of hand-limit, Math.abs or later library guards."
+  },
+  "pr12677": {
+    "head": "e0f4153b2335021201dd7dee589fb5dba47aefdf",
+    "overlapDisposition": "Wheel/planeswalker changes; no DrawAi hand-limit or numeric guard fix."
+  },
+  "queries": {
+    "draw_search_0": [
+      {
+        "number": 11486,
+        "title": "Let the AI count converge before it decides whether to cast",
+        "url": "https://github.com/Card-Forge/forge/pull/11486",
+        "state": "open"
+      },
+      {
+        "number": 13045,
+        "title": "Card script fixes for Rogue Commander",
+        "url": "https://github.com/Card-Forge/forge/pull/13045",
+        "state": "closed"
+      },
+      {
+        "number": 12264,
+        "title": "Add DanDan shared-zone matches with desktop and network play",
+        "url": "https://github.com/Card-Forge/forge/pull/12264",
+        "state": "closed"
+      }
+    ],
+    "draw_search_1": [],
+    "draw_search_2": []
+  },
+  "supersedingCorrectionIdentified": false,
+  "qualification": "Pinned source and relevant PR patch review with scoped text search, not exhaustive branch absence or upstream runtime testing."
+}

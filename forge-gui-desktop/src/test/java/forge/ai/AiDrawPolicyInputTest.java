@@ -39,7 +39,8 @@ public class AiDrawPolicyInputTest extends AITest {
     public void nativeEntryPrecedesAmountCalculationAndTargetResetWithLibrarySafetyRefinements(){
         final var f=fixture("Blue Sun's Zenith",12,4);f.ability.getTargets().add(f.opp);final var before=new ArrayList<Integer>();final var priorTargets=new ArrayList<Boolean>();
         f.game.observeEventEmission(e->{if(e instanceof AiChoiceEvent c&&"DRAW_POLICY_RESULT".equals(c.data().get("choiceType"))){before.add(f.ability.getXManaCostPaid());priorTargets.add(f.ability.getTargets().getFirstTargetedPlayer()==f.opp);}});
-        Assert.assertTrue(new DrawAi().chkDrawback(f.ai,f.ability).willingToPlay());Assert.assertEquals(before.size(),1);Assert.assertNull(before.get(0));Assert.assertEquals(priorTargets,List.of(true));Assert.assertEquals(refinements(f),List.of(2,3));Assert.assertEquals(f.ability.getXManaCostPaid(),Integer.valueOf(3));Assert.assertSame(f.ability.getTargets().getFirstTargetedPlayer(),f.ai);Assert.assertNull(f.game.getEventObservationFailure());
+        // The later library guard cannot increase the already selected affordable X.
+        Assert.assertTrue(new DrawAi().chkDrawback(f.ai,f.ability).willingToPlay());Assert.assertEquals(before.size(),1);Assert.assertNull(before.get(0));Assert.assertEquals(priorTargets,List.of(true));Assert.assertEquals(refinements(f),List.of(2,2));Assert.assertEquals(f.ability.getXManaCostPaid(),Integer.valueOf(2));Assert.assertSame(f.ability.getTargets().getFirstTargetedPlayer(),f.ai);Assert.assertNull(f.game.getEventObservationFailure());
     }
 
     @Test(groups={"UnitTest","fast"})

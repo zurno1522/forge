@@ -3418,3 +3418,29 @@ claim. Review found no current ST1 defect.
 life guards, finite/unlimited and signed arithmetic cases, followed by an own
 regression-backed correction only where demonstrated. This remains independent
 of pending D1 population and selects no campaign, corpus or learned policy.
+
+ST2 current-item review gap — library refinement must not increase X or become
+negative (In progress). The hand-limit audit also exposes a separate later
+`numCards = librarySize - 1` assignment. It can raise an affordable X at short
+library margins and become negative in a mandatory empty-library drawback.
+Reproduce through actual Blue Sun's Zenith/DrawAi/cost helpers; cap that later
+refinement at the already selected nonnegative X before closing ST2. Preserve
+actual optional/mandatory, library/life and normal finite-hand branches.
+
+## Adjacent draw audit complete / upstream mulligan baseline audit next
+
+**F4-E1-T3-ST2 and T3 Complete (scoped)**: [DrawAi review](Draw-Ai-Hand-Limit-Review.md),
+[receipt](../assessments/F4-E1-T3/draw-validation.json). Isolated primary native
+cases show 17 failures in 32; the current-item later-library refinement gap shows
+eight failures in 40 intermediate cases. All **40 new DrawAi cases and 148
+selected Java cases** pass after correction. Unlimited-hand guards and finite
+X arithmetic are repaired; later library safety cannot raise/negate selected X.
+Old recording expectations are intentionally updated for actual 2→2 refinement,
+with original entry, target reset and actual publication checks retained.
+
+No current T3 defect remains. Upstream source/PR #11486/#12677 overlaps do not
+supersede these corrections in the reviewed scope; PR-009/010 are local log
+entries only. **F4-E1-T4 is next:** recheck/reproduce the existing upstream
+London keep-count proposal, then backport the appropriate correction with
+provenance and real native tests. T5/T6 and D1 keep their own dependencies; no
+benchmark population, corpus or learner is inferred from these baseline fixes.
