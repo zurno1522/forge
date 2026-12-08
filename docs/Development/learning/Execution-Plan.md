@@ -3218,3 +3218,11 @@ Validate actual controller/service/collector/reader plus original event-order
 controls; review current/prior bugs before committing. **F3-E4-T4-ST4** scalar
 forced/final procedure facts is Planned afterward, with no live hand traversal
 for decisions-only output. T5/T6/F2/F4/F5 keep their prior scope.
+
+The [continuation source plan](Mulligan-Continuation-Plan.md) fixes the actual
+service/London/Houston context positions, native evaluation and failure ordering,
+callback-versus-continuation permit/identity/bounds and real module acceptance.
+Execute ST3 in two reviewed increments: typed native engine ingress first (no
+trace close before its bridge), then original-frame/collector/reader consumption
+and paired actual gate. Neither increment activates ST4 procedure scalars or a
+new input/profile/denominator/learning authority.

@@ -835,3 +835,7 @@ request identity after callback closure. ST4 supplies non-choice facts without
 an invented callback/parent or new live hand traversal. Both retain existing wire,
 limits, native behavior and separate acceptance/gap reviews. T5 still owns the
 final all-rule/rare/resource/lifetime completion manifest.
+
+ST3 follows the [engine continuation plan](Mulligan-Continuation-Plan.md): actual
+typed service/rule ingress first, then bounded original-frame/collector evidence
+and its actual export gate, each with independent review and commit boundaries.
