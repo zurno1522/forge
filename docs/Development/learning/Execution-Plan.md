@@ -3155,3 +3155,24 @@ cleanup, prepaid eight-unit optional rows under the existing allowance, failure/
 publication retirement semantics and actual-module acceptance. Implement against
 this inventory before any engine/procedure-fact work. This adds no wire IDs,
 versions, profile, extra native queries or native policy changes.
+
+## Native policy source/module increment completion / actual gate
+
+The [native policy review](Mulligan-Native-Policy-Review.md) records **838 Java
+cases**, including 35 native policy and 11 collector cases. Actual standard/smart/
+fallback/error/native-versus-observer Expired behavior, exact returns/queries,
+one-use thread/family/publisher/nested ownership, optional cutoff/exhaustion and
+writer receipts pass. The source review confirms native method bodies are
+unchanged after removing observation wrappers/hooks. A review-found validation
+gap (explicit native Expired versus observer Expired) is closed in this increment.
+No demonstrated current source/module defect remains. Callback elapsed time
+includes inline hook overhead, with no pure-policy CPU claim.
+
+Commit this bounded source/module increment independently with ST2 still In
+progress. Then execute its clean-source actual gate: actual native controlled
+SMART/fallback/error fixtures plus the two seeded heuristic controls, paired
+full/filtered strict exports/known path evidence/receipts, old-reader refusal,
+original native event order and source/artifact hashes. Do not overwrite the
+historical T3 UNKNOWN-path producer/examples. Review before closing ST2 or
+selecting later T4 engine/procedure-fact work; no engine close, new input profile,
+learner/objective, policy fix or benchmark claim is authorized by stage facts.

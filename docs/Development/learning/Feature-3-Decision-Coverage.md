@@ -812,3 +812,9 @@ infer them from policy-stage or native callback completion.
 The selected ST2 [native policy plan](Mulligan-Native-Policy-Plan.md) fixes actual
 source points, one-use callback ownership, fixed bounds, failure isolation and
 behavior-based native/collector validation before implementation.
+
+ST2's [native policy source/module review](Mulligan-Native-Policy-Review.md) passes
+838 Java cases (35 native policy / 11 collector). Original native behavior,
+Runtime/Expired/Error distinctions, one-use ownership, bounds/retirement and
+source-versus-writer receipt semantics pass. No current demonstrated defect;
+ST2 remains In progress for clean-source actual/paired-export/order validation.

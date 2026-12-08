@@ -1136,68 +1136,80 @@ public class PlayerControllerAi extends PlayerController {
 
     @Override
     public boolean mulliganKeepHand(Player firstPlayer, int cardsToReturn)  {
-        if (brains.useSmartMulligan()) {
-            try {
-                return OpeningHand.keep(player, player.getCardsIn(ZoneType.Hand), cardsToReturn,
-                        firstPlayer == player, brains.deckPlan(player), brains.getIntProperty(AiProps.MULLIGAN_THRESHOLD));
-            } catch (final RuntimeException e) {
-                // fall back to the standard rule below
-            }
-        }
-        return !ComputerUtil.wantMulligan(player, cardsToReturn);
+        final var observation = mulliganObservation;
+        final var invocation = observation == null ? null : observation.claimNative(false);
+        try {
+            if (brains.useSmartMulligan()) {
+                if (observation != null) { observation.nativePolicy(invocation, AiMulliganObservation.Path.SMART); }
+                try {
+                    return OpeningHand.keep(player, player.getCardsIn(ZoneType.Hand), cardsToReturn,
+                            firstPlayer == player, brains.deckPlan(player), brains.getIntProperty(AiProps.MULLIGAN_THRESHOLD));
+                } catch (final RuntimeException e) {
+                    // fall back to the standard rule below
+                }
+                if (observation != null) { observation.nativePolicy(invocation, AiMulliganObservation.Path.SMART_FALLBACK); }
+            } else if (observation != null) { observation.nativePolicy(invocation, AiMulliganObservation.Path.STANDARD); }
+            return !ComputerUtil.wantMulligan(player, cardsToReturn);
+        } finally { if (observation != null) { observation.releaseNative(invocation); } }
     }
 
     @Override
     public CardCollectionView tuckCardsViaMulligan(CardCollectionView hand, int cardsToReturn) {
-        if (brains.useSmartMulligan()) {
-            try {
-                return CardCollection.getView(OpeningHand.toBottom(player, hand, cardsToReturn,
-                        player.getGame().getStartingPlayer() == player,
-                        brains.deckPlan(player)));
-            } catch (final RuntimeException e) {
-                // fall back to the standard rule below
-            }
-        }
-        // TODO This is better than it was before, but still suboptimal (but fast).
-        // Maybe score a bunch of hands based on projected hand size and return the "duds"
-        int numLandsDesired = (player.getStartingHandSize() - cardsToReturn) / 2;
-
-        CardCollection toReturn = new CardCollection();
-        for (int i = 0; i < cardsToReturn; i++) {
-            hand.removeAll(toReturn);
-
-            CardCollection landsInHand = CardLists.filter(hand, CardPredicates.LANDS);
-            int numLandsInHand = landsInHand.size() - CardLists.count(toReturn, CardPredicates.LANDS);
-
-            // If we're flooding with lands, get rid of the worst land we have
-            if (numLandsInHand > 0 && numLandsInHand > numLandsDesired) {
-                CardCollection producingLands = CardLists.filter(landsInHand, CardPredicates.LANDS_PRODUCING_MANA);
-                CardCollection nonProducingLands = CardLists.filter(landsInHand, CardPredicates.LANDS_PRODUCING_MANA.negate());
-                Card worstLand = nonProducingLands.isEmpty() ? ComputerUtilCard.getWorstLand(producingLands)
-                        : ComputerUtilCard.getWorstLand(nonProducingLands);
-                toReturn.add(worstLand);
-                continue;
-            }
-
-            // See if we'd scry something to the bottom in this situation. If we want to, probably get rid of it.
-            CardCollection scryBottom = new CardCollection();
-            for (Card c : hand) {
-                // Lands are evaluated separately above, factoring in the number of cards to be returned to the library
-                if (!c.isLand() && !toReturn.contains(c) && !willPutCardOnTop(c)) {
-                    scryBottom.add(c);
+        final var observation = mulliganObservation;
+        final var invocation = observation == null ? null : observation.claimNative(true);
+        try {
+            if (brains.useSmartMulligan()) {
+                if (observation != null) { observation.nativePolicy(invocation, AiMulliganObservation.Path.SMART); }
+                try {
+                    return CardCollection.getView(OpeningHand.toBottom(player, hand, cardsToReturn,
+                            player.getGame().getStartingPlayer() == player,
+                            brains.deckPlan(player)));
+                } catch (final RuntimeException e) {
+                    // fall back to the standard rule below
                 }
-            }
-            if (!scryBottom.isEmpty()) {
-                CardLists.sortByCmcDesc(scryBottom);
-                toReturn.add(scryBottom.getFirst()); // assume the max CMC one is worse since we're not guaranteed to have lands for it
-                continue;
+                if (observation != null) { observation.nativePolicy(invocation, AiMulliganObservation.Path.SMART_FALLBACK); }
+            } else if (observation != null) { observation.nativePolicy(invocation, AiMulliganObservation.Path.STANDARD); }
+            // TODO This is better than it was before, but still suboptimal (but fast).
+            // Maybe score a bunch of hands based on projected hand size and return the "duds"
+            int numLandsDesired = (player.getStartingHandSize() - cardsToReturn) / 2;
+
+            CardCollection toReturn = new CardCollection();
+            for (int i = 0; i < cardsToReturn; i++) {
+                hand.removeAll(toReturn);
+
+                CardCollection landsInHand = CardLists.filter(hand, CardPredicates.LANDS);
+                int numLandsInHand = landsInHand.size() - CardLists.count(toReturn, CardPredicates.LANDS);
+
+                // If we're flooding with lands, get rid of the worst land we have
+                if (numLandsInHand > 0 && numLandsInHand > numLandsDesired) {
+                    CardCollection producingLands = CardLists.filter(landsInHand, CardPredicates.LANDS_PRODUCING_MANA);
+                    CardCollection nonProducingLands = CardLists.filter(landsInHand, CardPredicates.LANDS_PRODUCING_MANA.negate());
+                    Card worstLand = nonProducingLands.isEmpty() ? ComputerUtilCard.getWorstLand(producingLands)
+                            : ComputerUtilCard.getWorstLand(nonProducingLands);
+                    toReturn.add(worstLand);
+                    continue;
+                }
+
+                // See if we'd scry something to the bottom in this situation. If we want to, probably get rid of it.
+                CardCollection scryBottom = new CardCollection();
+                for (Card c : hand) {
+                    // Lands are evaluated separately above, factoring in the number of cards to be returned to the library
+                    if (!c.isLand() && !toReturn.contains(c) && !willPutCardOnTop(c)) {
+                        scryBottom.add(c);
+                    }
+                }
+                if (!scryBottom.isEmpty()) {
+                    CardLists.sortByCmcDesc(scryBottom);
+                    toReturn.add(scryBottom.getFirst()); // assume the max CMC one is worse since we're not guaranteed to have lands for it
+                    continue;
+                }
+
+                // If we don't want to scry anything to the bottom, remove the worst card that we have in order to satisfy the requirement
+                toReturn.add(ComputerUtilCard.getWorstAI(hand));
             }
 
-            // If we don't want to scry anything to the bottom, remove the worst card that we have in order to satisfy the requirement
-            toReturn.add(ComputerUtilCard.getWorstAI(hand));
-        }
-
-        return CardCollection.getView(toReturn);
+            return CardCollection.getView(toReturn);
+        } finally { if (observation != null) { observation.releaseNative(invocation); } }
     }
 
     @Override

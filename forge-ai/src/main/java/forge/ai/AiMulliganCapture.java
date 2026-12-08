@@ -135,6 +135,11 @@ final class AiMulliganCapture {
     long chooserId() { return chooserId; }
     int cardsToReturn() { return cardsToReturn; }
     int remainingWork() { return remaining; }
+    /** Prepay the bounded optional policy row/body/scalars/copies/publication, without another ticket. */
+    boolean policyEvidencePermit() {
+        for (int i = 0; i < 8; i++) { if (!work()) { return false; } }
+        return true;
+    }
     boolean admitted() { return "ADMITTED".equals(admission.get("status")); }
 
     /** Publication/engine association is separate from optional callback capture. */

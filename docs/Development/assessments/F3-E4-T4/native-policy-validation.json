@@ -1,0 +1,59 @@
+{
+  "task": "F3-E4-T4-ST2",
+  "increment": "native policy source and module gate",
+  "status": "Complete (scoped), source/module increment",
+  "taskStatus": "In progress: clean-source actual and paired-export gate remains",
+  "baseRevision": "62e6f7ddd64",
+  "javaCases": 838,
+  "modules": {
+    "forge-game": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    "forge-gui-desktop": {
+      "passed": 827,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "nativePolicyCases": 35,
+  "collectorCases": 11,
+  "newCases": 36,
+  "regressionLog": "/workspace/work/mulligan-native-policy-final-regressions.log",
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/AiMulliganCapture.java": "139c8f02cc5a4c8819de02e1fda96f4c821ee920b7dcf5ebf0f02f4c6f41a859",
+    "forge-ai/src/main/java/forge/ai/AiMulliganObservation.java": "61d2390b063df001255799f5daffd94a89aebc238c0ea81e3bd426ba84801409",
+    "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java": "4d70fca86c0320aa053f3955fb1894e1d6dac21faa8374c9685e6407238cbeab",
+    "forge-gui-desktop/src/test/java/forge/ai/AiMulliganNativePolicyTest.java": "5d59fdd39dd36322ae23df7a3dc988dc317edd8db9ae9cd410704fe88ae79535",
+    "forge-gui-desktop/src/test/java/forge/view/SimulationMulliganTraceTest.java": "487cdea39191e541fb4ff6dab25607b461a06045ce9f03952a219d29e879746c"
+  },
+  "nativeBodyReview": {
+    "task": "F3-E4-T4-ST2",
+    "baseline": "62e6f7ddd64",
+    "nativeBodiesUnchangedAfterRemovingObservationWrapperAndHooks": true,
+    "normalization": "Compare keep and bottom method sections with whitespace ignored after removing only added observation locals, outer try/finally and policy hooks. Actual native control flow is separately tested.",
+    "normalizedNativeBodiesSha256": "a97de6c08af0139701393fc2bf253546149c794d033832be11d4c51db0bebd15"
+  },
+  "acceptance": [
+    "Actual native standard/smart/fallback branches for keep and bottom; original booleans/views/mutation/Throwable identity and single native queries",
+    "Native smart Runtime/Expired follows existing fallback; native query Runtime/Expired escapes UNKNOWN; smart Error and standard failure escape with reached path",
+    "Metadata Runtime/Expired cannot enter smart catch or replay selection; failed publication retires uncertain association without ordinal gaps",
+    "Original thread/family/one-use permit rejects nested context, plain old-frame and STARTED/EVIDENCE/terminal publisher calls",
+    "Blocked optional stage return/Runtime cannot resume work/health/publication after retirement or recording restoration",
+    "Sampled/exhausted allowance and exhaustion between SMART/fallback retain known scalar path without new ticket or graph work",
+    "Actual collector stage writer failure retains only successful STARTED receipt while source return and evidence receipt remain distinct"
+  ],
+  "review": {
+    "currentDemonstratedDefects": [],
+    "validationGapRepaired": "Add explicit native Expired at query and smart catch to distinguish it from the observer Expired paths.",
+    "bounds": "Existing 512 optional work and shared admission, eight prepaid units per optional policy row, at most 16 optional facts plus reserved actual close; private empty native permit has no engine roots/public ID.",
+    "timing": "elapsedNanos brackets the instrumented callback, including inline policy-hook overhead; it is not pure uninstrumented policy compute time.",
+    "remainingOwners": {
+      "F3-E4-T4-ST2": "Clean-source actual native branch fixtures/games, paired exports, old-reader/order and final gap review",
+      "F3-E4-T4": "Actual engine continuation/close/movement and forced/final facts, separately selected after ST2",
+      "F3-E4-T5": "Final all-rule/rare-path/resource manifest",
+      "F2/F4/F5": "Learning input/objective/policy/benchmark authority unchanged"
+    }
+  }
+}

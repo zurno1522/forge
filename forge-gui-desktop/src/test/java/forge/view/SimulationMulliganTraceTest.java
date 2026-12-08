@@ -95,15 +95,21 @@ public class SimulationMulliganTraceTest extends AITest {
                 final var rows = read(Files.exists(decisions) ? decisions : full); final var header = rows.get(0);
                 for (String key : List.of("mulliganChoiceSchemaVersion", "mulliganProcedureSchemaVersion")) { Assert.assertEquals(header.get(key).getAsInt(), 1); }
                 Assert.assertEquals(header.get("choiceEventSchemaVersion").getAsInt(), 2); Assert.assertEquals(header.get("observationAccountingSchemaVersion").getAsInt(), 2);
-                final var choices = choices(rows); Assert.assertEquals(choices.size(), 4);
+                final var choiceRows = choices(rows);
+                final var choices = choiceRows.stream().filter(r -> !r.getAsJsonObject("choice").get("status").getAsString().equals("EVIDENCE")).toList(); Assert.assertEquals(choices.size(), 4);
                 Assert.assertEquals(choices.get(1).getAsJsonObject("choice").getAsJsonObject("result").get("keep").getAsBoolean(), returned);
                 Assert.assertEquals(choices.get(2).getAsJsonObject("choice").getAsJsonObject("admission").get("ordinal").getAsLong(), 2L);
-                Assert.assertEquals(choices.get(3).getAsJsonObject("choice").get("policyPath").getAsString(), "UNKNOWN");
+                for (int i : List.of(1, 3)) {
+                    final var terminal = choices.get(i).getAsJsonObject("choice");
+                    final var stages = choiceRows.stream().map(r -> r.getAsJsonObject("choice")).filter(c -> c.get("choiceId").equals(terminal.get("choiceId")) && c.get("status").getAsString().equals("EVIDENCE")).toList();
+                    Assert.assertFalse(stages.isEmpty()); Assert.assertEquals(terminal.get("policyPath"), stages.get(stages.size() - 1).getAsJsonObject("body").get("path"));
+                }
                 Assert.assertFalse(choices.get(0).has("turn")); Assert.assertFalse(choices.get(0).has("phase"));
                 final var finished = rows.get(rows.size() - 1); Assert.assertEquals(finished.get("status").getAsString(), "TIMEOUT");
                 final var counts = finished.getAsJsonObject("observationAccounting").getAsJsonObject("counts");
                 Assert.assertEquals(counts.get("collectorStarts").getAsLong(), 2L); Assert.assertEquals(counts.get("collectorTerminals").getAsLong(), 2L);
-                Assert.assertEquals(counts.getAsJsonObject("choiceEvidence").get("collectorReceived").getAsLong(), 0L);
+                final long stageCount = choiceRows.size() - choices.size();
+                for (String key : List.of("attempts", "returned", "collectorReceived")) { Assert.assertEquals(counts.getAsJsonObject("choiceEvidence").get(key).getAsLong(), stageCount); }
                 Assert.assertTrue(counts.get("closed").getAsBoolean()); Assert.assertTrue(counts.get("scopeComplete").getAsBoolean());
                 for (String boundary : List.of("MULLIGAN_KEEP_HAND", "MULLIGAN_BOTTOM_BATCH")) {
                     final var cell = counts.getAsJsonObject("boundaries").getAsJsonObject(boundary);
@@ -111,7 +117,7 @@ public class SimulationMulliganTraceTest extends AITest {
                 }
                 if (Files.exists(full)) {
                     final var raw = read(full); Assert.assertEquals(raw.get(1).get("type").getAsString(), "SHUFFLE"); Assert.assertEquals(raw.get(2).get("type").getAsString(), "GAME_STARTED");
-                    Assert.assertEquals(choices(raw), choices);
+                    Assert.assertEquals(choices(raw), choiceRows);
                 }
                 save("paired-" + mode.toLowerCase(), full, decisions);
             }
@@ -151,6 +157,30 @@ public class SimulationMulliganTraceTest extends AITest {
     }
 
     @Test(groups = {"UnitTest", "fast"})
+    public void failedPolicyStageWriteKeepsStartReceiptAndRetiresBeforeNativeTerminal() throws Exception {
+        final var f = fixture(); final Path output = Files.createTempFile("mulligan-stage-write-", ".jsonl");
+        try (var writer = SimulationTraceWriter.open(output.toString())) {
+            final var collector = new SimulationTraceCollector(f.game, writer, 1, Map.of(), null, null, null); collector.attach(); f.game.setRecordAiDecisions(true);
+            final var brain = Mockito.spy(f.ai.getAi()); Mockito.doReturn(false).when(brain).useSmartMulligan();
+            final var brains = PlayerControllerAi.class.getDeclaredField("brains"); brains.setAccessible(true); brains.set(f.ai, brain);
+            final boolean expected = !forge.ai.ComputerUtil.wantMulligan(f.player, 0);
+            f.game.observeEventEmission(event -> {
+                if (event instanceof AiChoiceEvent choice && choice.data().get("status").equals("STARTED")) {
+                    try { writer.close(); } catch (java.io.IOException e) { throw new IllegalStateException(e); }
+                }
+            });
+            Assert.assertEquals(f.ai.mulliganKeepHandWithContext(f.first, 0, keep(f)), expected); Mockito.verify(brain, Mockito.times(1)).useSmartMulligan();
+            assertRetired(field(f.ai, "mulliganObservation")); Assert.expectThrows(java.io.IOException.class, collector::checkHealthy);
+            Assert.expectThrows(java.io.IOException.class, () -> collector.executionFinished("NORMAL", null));
+            final var sources = collector.accountingSnapshots(); final var receipt = sources.get(sources.size() - 1);
+            Assert.assertEquals(receipt.get("collectorStarts"), 1L); Assert.assertEquals(receipt.get("collectorTerminals"), 0L);
+            Assert.assertEquals(((Map<?, ?>) receipt.get("choiceEvidence")).get("collectorReceived"), 0L);
+            final var evidence = (Map<?, ?>) sources.get(1).get("choiceEvidence"); Assert.assertEquals(evidence.get("attempts"), 1L); Assert.assertEquals(evidence.get("returned"), 1L);
+            final var written = choices(read(output)); Assert.assertEquals(written.size(), 1); Assert.assertEquals(written.get(0).getAsJsonObject("choice").get("status").getAsString(), "STARTED");
+        } finally { f.game.closeEventObservations(); Files.deleteIfExists(output); }
+    }
+
+    @Test(groups = {"UnitTest", "fast"})
     public void subscriberFailureRemainsVisibleInAbortedRunStatusAndPreservesActualWriteReceipts() throws Exception {
         final var f = fixture(); final Path file = Files.createTempFile("mulligan-run-failure-", ".jsonl"); final var failure = new IllegalStateException("subscriber");
         try {
@@ -162,7 +192,9 @@ public class SimulationMulliganTraceTest extends AITest {
             }
             final var rows = read(file); final var end = rows.get(rows.size() - 1); Assert.assertEquals(end.get("status").getAsString(), "ABORTED"); Assert.assertEquals(end.get("gamesFailed").getAsInt(), 1);
             final var counts = end.getAsJsonObject("observationAccounting").getAsJsonObject("counts"); Assert.assertEquals(counts.get("collectorStarts").getAsLong(), 1L); Assert.assertEquals(counts.get("collectorTerminals").getAsLong(), 1L);
-            Assert.assertFalse(counts.get("scopeComplete").getAsBoolean()); Assert.assertEquals(choices(rows).size(), 2);
+            Assert.assertFalse(counts.get("scopeComplete").getAsBoolean());
+            Assert.assertEquals(choices(rows).stream().filter(r -> !r.getAsJsonObject("choice").get("status").getAsString().equals("EVIDENCE")).count(), 2L);
+            Assert.assertEquals(counts.getAsJsonObject("choiceEvidence").get("collectorReceived").getAsLong(), choices(rows).size() - 2L);
         } finally { f.game.closeEventObservations(); Files.deleteIfExists(file); }
     }
 

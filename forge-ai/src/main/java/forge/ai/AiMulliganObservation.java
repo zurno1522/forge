@@ -12,8 +12,12 @@ import java.util.Objects;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 
-/** Inactive original-owner adapter. Production controller/configuration wiring is a separate gate. */
+/** Original-owner mulligan adapter, explicitly enabled by trace setup. */
 final class AiMulliganObservation {
+    enum Path { SMART, STANDARD, SMART_FALLBACK }
+
+    /** One-use native method permit. No engine/provider/frame back-reference or public wire ID. */
+    static final class NativeCall { private NativeCall() { } }
     private final Object lifetime = new Object();
     private volatile PlayerControllerAi owner;
     private volatile Game game;
@@ -78,7 +82,32 @@ final class AiMulliganObservation {
                 && frame.terminalReturned && frame.capture.matches(request);
     }
 
-    private Frame prepare(boolean bottom, MulliganDecisionRequest request, Lease lease,
+    private Frame pendingFrame() { synchronized (lifetime) { return pending; } }
+
+    NativeCall claimNative(boolean bottom) {
+        final var frame = pendingFrame();
+        if (frame == null) { return null; }
+        try { return frame.claimNative(bottom); }
+        catch (RuntimeException failure) { frame.metadataFailed(failure); return null; }
+        catch (Error failure) { frame.scope.failure(); throw failure; }
+    }
+
+    void nativePolicy(NativeCall call, Path path) {
+        if (call == null) { return; }
+        final var frame = pendingFrame();
+        if (frame == null) { return; }
+        try { frame.policy(call, path); }
+        catch (RuntimeException failure) { frame.stageDisabled = true; frame.omittedEvidence++; frame.metadataFailed(failure); }
+        catch (Error failure) { frame.scope.failure(); throw failure; }
+    }
+
+    void releaseNative(NativeCall call) {
+        if (call == null) { return; }
+        final var frame = pendingFrame();
+        if (frame != null && frame.nativeCall == call && frame.nativeThread == Thread.currentThread().getId()) { frame.methodOpen = false; }
+    }
+
+    private Frame prepare(boolean bottom, MulliganDecisionRequest request, Lease lease, AiObservationAccounting.Scope scope,
             java.util.function.Function<Lease, AiMulliganCapture> factory) {
         final Frame previous;
         synchronized (lifetime) {
@@ -91,7 +120,7 @@ final class AiMulliganObservation {
         try {
             capture = factory.apply(lease);
             if (capture == null) { return null; }
-            final Frame frame = new Frame(capture, bottom, request.origin().name(), lease);
+            final Frame frame = new Frame(capture, bottom, request.origin().name(), lease, scope);
             synchronized (lifetime) {
                 if (retired || preparing != lease || !lease.open()) { return null; }
                 pending = frame; preparing = null; bound = true;
@@ -128,7 +157,7 @@ final class AiMulliganObservation {
                 if (!alive(lease)) { scope.admissionClosed(); }
                 else if (AiPlanningSuppression.active() || !supports.getAsBoolean()) { scope.unsupported(); }
                 else {
-                    frame = prepare(bottom, request, lease, factory);
+                    frame = prepare(bottom, request, lease, scope, factory);
                     if (frame == null) { if (!alive(lease)) { scope.admissionClosed(); } else { scope.unsupported(); } }
                     else { planning = true; scope.prepared(); frame.start(original, scope); }
                 }
@@ -139,6 +168,7 @@ final class AiMulliganObservation {
                 scope.failure(); throw failure;
             }
             scope.callbackStarted(); nativeStarted = true;
+            if (frame != null) { frame.nativeActive = frame.startReturned && current(frame) && alive(frame.lease); }
             // Native scoring remains one question even if publication fails or retirement occurs.
             final boolean previousPlanning = planning && AiPlanningSuppression.enter(true);
             final long started = System.nanoTime();
@@ -148,6 +178,7 @@ final class AiMulliganObservation {
                 try { result = nativeCall.get(); }
                 finally {
                     elapsed = Math.max(0L, System.nanoTime() - started);
+                    if (frame != null) { frame.nativeActive = false; frame.methodOpen = false; }
                     if (planning) { AiPlanningSuppression.restore(previousPlanning); }
                 }
             }
@@ -173,11 +204,60 @@ final class AiMulliganObservation {
         final boolean bottom;
         final String origin;
         final Lease lease;
+        final AiObservationAccounting.Scope scope;
+        final NativeCall nativeCall = new NativeCall();
+        final long nativeThread = Thread.currentThread().getId();
         final String id = AiChoiceRecorder.nextChoiceId();
+        boolean nativeActive;
+        boolean nativeClaimed;
+        boolean methodOpen;
+        boolean publishing;
+        boolean stageDisabled;
+        int evidenceOrdinal;
+        long omittedEvidence;
+        Path policyPath;
         volatile boolean startReturned;
         volatile boolean terminalReturned;
-        Frame(AiMulliganCapture capture, boolean bottom, String origin, Lease lease) {
-            this.capture = capture; this.bottom = bottom; this.origin = origin; this.lease = lease;
+        Frame(AiMulliganCapture capture, boolean bottom, String origin, Lease lease, AiObservationAccounting.Scope scope) {
+            this.capture = capture; this.bottom = bottom; this.origin = origin; this.lease = lease; this.scope = scope;
+        }
+        NativeCall claimNative(boolean requestedBottom) {
+            if (nativeThread != Thread.currentThread().getId() || bottom != requestedBottom || !nativeActive
+                    || nativeClaimed || publishing || !current(this) || !alive(lease)) { return null; }
+            // A failed first metadata check must not let a later nested method repair/steal the claim.
+            nativeClaimed = true;
+            if (!capture.open()) { return null; }
+            methodOpen = true; return nativeCall;
+        }
+        boolean nativeOpen(NativeCall call) {
+            return nativeThread == Thread.currentThread().getId() && call == nativeCall && nativeActive && methodOpen
+                    && !publishing && current(this) && alive(lease) && capture.open();
+        }
+        void metadataFailed(RuntimeException failure) {
+            final Game original = game;
+            if (original != null && current(this)) { failed(original, lease, scope, failure); }
+        }
+        void policy(NativeCall call, Path path) {
+            if (!nativeOpen(call)) { return; }
+            if (policyPath != null && !(policyPath == Path.SMART && path == Path.SMART_FALLBACK)) {
+                throw new IllegalStateException("Contradictory native mulligan policy stages");
+            }
+            policyPath = path;
+            if (stageDisabled || evidenceOrdinal >= 16 || !capture.policyEvidencePermit()) { omittedEvidence++; return; }
+            final var value = record("EVIDENCE");
+            value.put("ordinal", evidenceOrdinal + 1); value.put("tag", "POLICY_STAGE"); value.put("body", Map.of("path", path.name()));
+            final var event = new AiChoiceEvent(value);
+            if (!nativeOpen(call)) { return; }
+            final Game original = game;
+            if (original == null) { return; }
+            publishing = true;
+            try {
+                evidenceOrdinal++; ledger.evidenceAttempt(); original.fireEvent(event); ledger.evidenceReturned();
+            } catch (RuntimeException failure) {
+                metadataFailed(failure);
+                // Delivery may be uncertain; do not publish an ordinal gap or later successful association.
+                discard(this);
+            } finally { publishing = false; }
         }
         private Map<String, Object> record(String status) {
             final Map<String, Object> result = new LinkedHashMap<>();
@@ -205,7 +285,7 @@ final class AiMulliganObservation {
                 if (!startReturned || !current(this) || !alive(lease) || !capture.open()) { return; }
                 final Map<String, Object> observed = status.equals("ERROR") ? null : bottom ? capture.batchResult((CardCollectionView) result)
                         : Map.of("kind", "KEEP_RESULT", "keep", (Boolean) result);
-                final var value = record(status); value.put("result", observed); value.put("policyPath", "UNKNOWN"); value.put("elapsedNanos", elapsed);
+                final var value = record(status); value.put("result", observed); value.put("policyPath", policyPath == null ? "UNKNOWN" : policyPath.name()); value.put("elapsedNanos", elapsed);
                 if (observed != null && bottom && observed.get("items") instanceof Map<?, ?> projection
                         && "CAPTURE_FAILED".equals(projection.get("reason"))) { scope.failure(); }
                 final var event = new AiChoiceEvent(value);
