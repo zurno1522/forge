@@ -1,6 +1,7 @@
 # F4-E1-T8-ST2: classic free-artifact source increment
 
-**Selected / In progress, bounded native audit/backport.** Contribution: stop the
+**Complete (scoped), bounded native audit/backport**;
+[completion review](Classic-Mulligan-Mana-Source-Review.md). Contribution: stop the
 classic baseline from treating an arbitrary zero-cost artifact as opening mana.
 The [ST1 inventory](Upstream-Mulligan-Policy-Inventory.md) establishes that merged
 #13098 already narrows scoreHand with OpeningHand.isFreeManaSource.

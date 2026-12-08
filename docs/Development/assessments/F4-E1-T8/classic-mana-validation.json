@@ -1,0 +1,70 @@
+{
+  "task": "F4-E1-T8-ST2",
+  "increment": "Classic free-artifact source only",
+  "incrementStatus": "Complete (scoped), targeted upstream backport",
+  "parentStatus": "Other policy subsets remain unselected/Planned",
+  "baseRevision": "8855f8e4e81",
+  "upstream": {
+    "pr": 13098,
+    "merged": true,
+    "mergeCommit": "4d1c49dfb093f1924e2d5dd4f9319951af7085ab",
+    "master": "7940c81b91f53c965dad5bc7a26bdf43a6ffa72e",
+    "computerUtilBlob": "beaedd65a63dc046f6876ff9dd513b00f701bba3",
+    "openingHandBlob": "6c055fd2eef6ca4548e210156264f3aaaa7c4477",
+    "adoption": "Only classic filter, isFreeManaSource and its two private supporting predicates; comments/imports adapted. No broad OpeningHand/LandPlanner/TapAi adoption."
+  },
+  "red": {
+    "cases": 21,
+    "passed": 9,
+    "failed": 12,
+    "skipped": 0,
+    "classes": "/workspace/work/classic-mulligan-source-audit/red-classes",
+    "log": "/workspace/work/classic-mulligan-source-audit-red.log"
+  },
+  "green": {
+    "cases": 360,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "newCases": 21,
+    "byClass": {
+      "forge.ai.simulation.OpeningHandTest": 14,
+      "forge.ai.FlatMonteCarloStormTest": 14,
+      "forge.ai.AiMulliganStandardBottomTest": 14,
+      "forge.ai.AiMulliganNativePolicyTest": 35,
+      "forge.ai.AiMulliganContinuationTest": 23,
+      "forge.ai.ClassicMulliganManaSourceTest": 21,
+      "forge.ai.AiMulliganKeepCountTest": 27,
+      "forge.ai.AiMulliganCaptureTest": 40,
+      "forge.ai.AiMulliganObservationTest": 58,
+      "forge.game.mulligan.MulliganProcedureIngressTest": 12,
+      "forge.game.mulligan.MulliganContinuationIngressTest": 32,
+      "forge.game.mulligan.MulliganContextIngressTest": 36,
+      "forge.view.SimulationMulliganTraceTest": 11,
+      "forge.view.SimulationMulliganManifestTest": 3,
+      "forge.view.SimulationMulliganEngineEvidenceTest": 9,
+      "forge.view.SimulationMulliganProcedureTest": 11
+    },
+    "log": "/workspace/work/classic-mulligan-source-audit/regressions.log"
+  },
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/ComputerUtil.java": "436e631a633ef54845b8832257865481da0472abd6d9f30816a89051b5da7df1",
+    "forge-ai/src/main/java/forge/ai/simulation/OpeningHand.java": "43eef937c7c1c2ad8dbcc291173b10d96d8163e015c8ec0cf7123f1d4db48a33",
+    "forge-gui-desktop/src/test/java/forge/ai/ClassicMulliganManaSourceTest.java": "8ac72aeb4f1d0add60aa23b3ef04200a7018cffe5a7b4eb38882b876ed66a4dc"
+  },
+  "review": {
+    "demonstratedCurrentDefectsRemaining": [],
+    "preserved": [
+      "Existing classic stopping, library assumptions and actual card identities",
+      "Existing smart source heuristic and native keep/bottom dispatch",
+      "Raw callback and trace semantics, caps, IDs, input mutation and ordering"
+    ],
+    "limitations": "Conservative script heuristic, not complete legal mana modelling or strength evidence. No new game cohort; existing actual-engine/capture/collector cases passed.",
+    "remainingOwners": {
+      "F4-E1-T8-ST2": "Other separately scoped policy subsets in source inventory",
+      "F3-E4-T7": "Canonical count contract migration",
+      "F4-E4-T3": "Worker containment execution-scope decision and contract",
+      "F4-E1-T1": "Population/remaining charter decisions"
+    }
+  }
+}

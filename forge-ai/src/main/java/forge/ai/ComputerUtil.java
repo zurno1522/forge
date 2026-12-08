@@ -22,6 +22,7 @@ import com.google.common.collect.*;
 import forge.ai.AiCardMemory.MemorySet;
 import forge.ai.ability.ProtectAi;
 import forge.ai.ability.TokenAi;
+import forge.ai.simulation.OpeningHand;
 import forge.card.CardStateName;
 import forge.card.CardType;
 import forge.card.ColorSet;
@@ -2199,7 +2200,7 @@ public class ComputerUtil {
         }
 
         final CardCollectionView lands = CardLists.filter(handList, c -> c.getManaCost().getCMC() <= 0 && !c.hasSVar("NeedsToPlay")
-                && (c.isLand() || c.isArtifact()));
+                && (c.isLand() || c.isArtifact() && OpeningHand.isFreeManaSource(c)));
 
         final int handSize = handList.size();
         final int landSize = lands.size();

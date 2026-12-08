@@ -22,9 +22,11 @@ benchmark-scoped abandonment and per-game process supervision. F4-E4-T3 is block
 on explicit execution-scope direction before the material lifecycle/failure
 contract or runtime changes. A trace cutoff or bounded join does not stop native
 mutation. **F4-E1-T8-ST1 is Complete (scoped)**, independent upstream policy source
-[dependency inventory](Upstream-Mulligan-Policy-Inventory.md). **ST2 classic zero-cost artifact source audit is current** under its
-[bounded plan](Classic-Mulligan-Mana-Source-Plan.md). Reproduce actual native keeps
-and port only the existing upstream predicate if confirmed. Canonical callback, broader mana strategy and variant adoption
+[dependency inventory](Upstream-Mulligan-Policy-Inventory.md). **ST2 classic zero-cost artifact correction is Complete (scoped)**;
+[native review](Classic-Mulligan-Mana-Source-Review.md) records 12 failures before
+and 360 Java cases passing after targeted upstream adoption. The next priority is
+F4-E4-T3, blocked on the pending worker-containment execution-scope choice; its
+material lifecycle changes are not selected by the diagnostic or policy audits. Canonical callback, broader mana strategy and variant adoption
 remain separate scope. D1 still needs a population
 answer; no campaign/model is selected. F3-E4-T7 and F4-E1-T8 retain canonical count
 migration and additional upstream mulligan policy review.

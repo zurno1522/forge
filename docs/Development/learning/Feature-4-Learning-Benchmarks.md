@@ -526,6 +526,8 @@ F4-E1-T8 subtasks: **F4-E1-T8-ST1** Complete (scoped) source/dependency inventor
 **F4-E1-T8-ST2** Planned native qualification and appropriate backport selection
 after canonical count and intended policy-subset decisions.
 
-F4-E1-T8-ST2 selected increment: [classic free-artifact source plan](Classic-Mulligan-Mana-Source-Plan.md).
+F4-E1-T8-ST2 **Complete (scoped) increment**: [classic free-artifact source review](Classic-Mulligan-Mana-Source-Review.md),
+21 native cases / 360-case gate. Other ST2 policy subsets remain Planned and
+require their own bounded adoption/qualification plan. Original [plan](Classic-Mulligan-Mana-Source-Plan.md).
 Audit/backport only the upstream classic predicate, preserving current smart
 source modelling, callback/recording contracts and input mutation.
