@@ -44,7 +44,7 @@ import java.util.Set;
 final class SimulationTraceCollector {
     private final List<AiObservationAccounting> accountingSources = new ArrayList<>();
     private final Map<Long, PlayerControllerAi> accountingPlayers = new HashMap<>();
-    private final AiObservationAccounting accountingReceipt = AiObservationAccounting.combatDiagnostics();
+    private final AiObservationAccounting accountingReceipt = AiObservationAccounting.sourceFreeDiagnostics();
     private final List<AiPriorityObservationAccounting> prioritySources = new ArrayList<>();
     private final AiPriorityObservationAccounting priorityReceipt = new AiPriorityObservationAccounting();
     private final Game game;
@@ -102,7 +102,7 @@ final class SimulationTraceCollector {
         for (final Player player : game.getPlayers()) {
             // Policy setup applies to every original AI; the source-ledger cap only limits accounting.
             final PlayerControllerAi ai = player.getController() instanceof PlayerControllerAi controller ? controller : null;
-            if (ai != null) { ai.configureInputCapture(inputCaptureConfig); ai.configureCombatCapture(); }
+            if (ai != null) { ai.configureInputCapture(inputCaptureConfig); ai.configureCombatCapture(); ai.configureMulliganCapture(); }
             if (participants++ >= 16) { accountingReceipt.incomplete(); priorityReceipt.incomplete(); continue; }
             if (ai != null) {
                 accountingPlayers.put(player.getId(), ai);
@@ -126,7 +126,7 @@ final class SimulationTraceCollector {
             @Override public void captureObservation(final EngineObservationContext context) {
                 writeCombatEvidence(prepareCombatEvidence(context, null));
             }
-            @Override public void close() { retireCombatCaptures(); retirePriorityCaptures(); }
+            @Override public void close() { retireCombatCaptures(); retirePriorityCaptures(); retireMulliganCaptures(); }
         });
     }
 
@@ -167,6 +167,10 @@ final class SimulationTraceCollector {
         for (final PlayerControllerAi ai : accountingPlayers.values()) { ai.retirePriorityCapture(); }
     }
 
+    private void retireMulliganCaptures() {
+        for (final PlayerControllerAi ai : accountingPlayers.values()) { ai.retireMulliganCapture(); }
+    }
+
     @Subscribe
     public void onGameEvent(final GameEvent event) {
         if (closed || failure != null) { return; }
@@ -177,7 +181,9 @@ final class SimulationTraceCollector {
                     || player.getController() != accountingPlayers.get(player.getId())) { accountingReceipt.incomplete(); priorityReceipt.incomplete(); }
             if (player != null) {
                 final PlayerControllerAi original = accountingPlayers.get(player.getId());
-                if (original != null && player.getController() != original) { original.retireCombatCapture(); original.retirePriorityCapture(); }
+                if (original != null && player.getController() != original) {
+                    original.retireCombatCapture(); original.retirePriorityCapture(); original.retireMulliganCapture();
+                }
             }
         }
         // Resolve tracker identity before taking our monitor. Tracker emission already holds
@@ -199,6 +205,7 @@ final class SimulationTraceCollector {
             }
         }
         synchronized (this) { captureGameEvent(event, action, targetChoiceProvenance); }
+        if (failure != null) { retireMulliganCaptures(); }
     }
 
     private void captureGameEvent(final GameEvent event, final AiActionReference action,
@@ -332,7 +339,13 @@ final class SimulationTraceCollector {
     }
 
     @Subscribe
-    public synchronized void onAiChoice(final AiChoiceEvent event) {
+    public void onAiChoice(final AiChoiceEvent event) {
+        captureAiChoice(event);
+        // Failed writes are authoritative for the new family, independent of source event return.
+        if (failure != null) { retireMulliganCaptures(); }
+    }
+
+    private synchronized void captureAiChoice(final AiChoiceEvent event) {
         if (closed || failure != null) { return; }
         try {
             final boolean started = "STARTED".equals(event.data().get("status"));
@@ -395,6 +408,7 @@ final class SimulationTraceCollector {
                 game.setRecordAiDecisions(false);
                 retireCombatCaptures();
                 retirePriorityCaptures();
+                retireMulliganCaptures();
                 game.closeEventObservations();
                 for (final AiObservationAccounting source : accountingSources) { source.close(); }
                 accountingReceipt.close();

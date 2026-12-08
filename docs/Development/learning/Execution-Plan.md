@@ -3086,3 +3086,26 @@ exception/idempotence units remain single-counted. Validation compiles the Run
 source without pending mulligan headers; no new activation is needed. No remaining
 demonstrated current-scope defect. Commit this prerequisite separately, then
 resume the already selected F3-E4-T3-ST3 paired activation and broader actual gate.
+
+## ST3 paired source/module increment completion / actual gate
+
+The [activation review](Mulligan-Activation-Review.md) records **802 Java / 553
+Python** cases and ten final native controller/collector/writer module cases.
+Four strict module streams export with paired artifact equality and old-reader
+refusal at the actual mixed header. Setup shares one ledger without reset;
+direct/control/execution/failed-writer cutoff retires native frame roots, native
+virtual methods remain single calls, and subscriber failures retain actual
+receipts/ABORTED status through the separately repaired F2-E5-T2 prerequisite.
+No demonstrated current source/module defect remains. The initial compatibility
+guard already explicitly refuses the new family; retain container 2 and both
+family version-1 keys. No new protocol/profile/policy or worker is introduced.
+
+Commit this independently reviewable paired source/module increment now, with
+ST3/T3 still In progress. Then run the already selected clean-source actual gate:
+two seeded heuristic games against saved pre-activation controls, actual full/
+filtered strict exports and old-header refusal, immutable diagnostic examples/
+receipt/source hashes, honest missing native policy/engine evidence, and exact
+original engine sequence comparison including pre-GAME_STARTED shuffles. Reuse
+the unchanged reader's historical compatibility evidence at its pinned scope;
+do not silently repin historical game artifacts. Review/repair before closing
+ST3/T3; later T4/T5/T6 and F2/F4/F5 remain separate.

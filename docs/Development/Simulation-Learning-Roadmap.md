@@ -84,8 +84,9 @@ the initial-family feature gate is reviewed. General trainingReady stays false.
 
 F3-E4-T3-ST2's inactive mulligan recorder/capture is
 [Complete (scoped)](learning/Mulligan-Recorder-Review.md), with 629 Java cases.
-Primitive planning suppression is selected as an activation prerequisite before
-paired ST3 controller/collector/header recording. Native engine evidence and
+Primitive planning suppression is complete; paired ST3 controller/collector/header
+recording passes its source/module gate, with clean-source actual validation next.
+Native engine evidence and
 actual manifest work remain separate; no learning policy is activated.
 
 The [legacy work map](learning/Legacy-Work-Map.md) assigns existing COV/HARD/OPT

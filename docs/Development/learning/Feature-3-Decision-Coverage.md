@@ -778,3 +778,12 @@ recording. Nested children retain the existing UNCLASSIFIED/unsupported accounti
 No current demonstrated defect remains. **F3-E4-T3-ST3 is selected next**, paired
 activation and its actual writer/export/order/compatibility acceptance; remaining
 T4 policy/procedure evidence is not closed by this prerequisite.
+
+F3-E4-T3-ST3's [paired source/module increment](Mulligan-Activation-Review.md) is
+**Complete (scoped)** with 802 Java / 553 Python cases, ten final module cases and
+four strict exported native streams. Controller/collector/header/receipt and
+authoritative retirement wiring is active together. A prior shared aborted-run
+receipt defect is separately repaired under F2-E5-T2. **ST3/T3 remain In progress**
+until the selected clean-source actual game/export/order/compatibility gate.
+UNKNOWN policy path and absent engine close remain honest censored diagnostics;
+native stages/procedure facts and the final manifest are still T4/T5.

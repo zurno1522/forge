@@ -47,7 +47,7 @@ final class SimulationTraceRun implements AutoCloseable {
     private int gamesTimedOut;
     private int gamesFailed;
     private boolean finished;
-    private final AiObservationAccounting observationAccounting = AiObservationAccounting.combatDiagnostics();
+    private final AiObservationAccounting observationAccounting = AiObservationAccounting.sourceFreeDiagnostics();
     private final AiPriorityObservationAccounting priorityAccounting = new AiPriorityObservationAccounting();
     private final AiInputCaptureConfig inputCaptureConfig;
     private long gamesAccounted;
@@ -130,6 +130,8 @@ final class SimulationTraceRun implements AutoCloseable {
         record.put("actionEventSchemaVersion", 1);
         record.put("choiceEventSchemaVersion", 2);
         record.put("combatChoiceSchemaVersion", 1);
+        record.put("mulliganChoiceSchemaVersion", 1);
+        record.put("mulliganProcedureSchemaVersion", 1);
         record.put("observationAccountingSchemaVersion", 2);
         record.put("decisionEventSchemaVersion", 2);
         record.put("reactivePrioritySchemaVersion", 1);

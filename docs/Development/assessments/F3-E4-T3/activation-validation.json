@@ -1,0 +1,62 @@
+{
+  "task": "F3-E4-T3-ST3",
+  "increment": "paired contextual source/controller/collector/header activation",
+  "baseRevision": "94422cf8dc5",
+  "incrementStatus": "Complete (scoped), source/module gate",
+  "taskStatus": "In progress: clean-source actual games/export/order/compatibility gate remains",
+  "javaCases": 802,
+  "modules": {
+    "forge-game": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    "forge-gui-desktop": {
+      "passed": 791,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "finalFocusedCases": 10,
+  "pythonCases": 553,
+  "logs": [
+    "/workspace/work/mulligan-activation-regressions.log",
+    "/workspace/work/mulligan-activation-unit/validation.log",
+    "/workspace/work/mulligan-activation-python.log"
+  ],
+  "qualification": "Broad gate preceded fixture-only tightening (named decks and actual administrative draw/finish). Final ten module cases and four strict exported fixture streams pass after tightening; production sources unchanged. Controlled TIMEOUT fixtures are administrative closure, not natural wall-clock timeout games.",
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java": "a219fe19db28ecc9c7138152ce3bb69afc65abd9751e45879c692814138fff1a",
+    "forge-gui-desktop/src/main/java/forge/view/SimulationTraceCollector.java": "335114d44764ae2ea05e6a28fe623db4ec17601337d87e442a84185a749f6852",
+    "forge-gui-desktop/src/main/java/forge/view/SimulationTraceRun.java": "349d6ac989f5261b763975bc5aa8810d1d707412d123908c00ec6219b91d003c",
+    "forge-gui-desktop/src/test/java/forge/view/SimulationMulliganTraceTest.java": "780aa7e5a8acc6d979651afa44371b3dac8492a7cdc0a7f9f87c1f9208c2ce02"
+  },
+  "moduleExportReceipt": "/workspace/work/mulligan-activation-artifacts/fixture-export-validation.json",
+  "acceptance": [
+    "Both family header versions 1 with existing choice container 2/shared accounting 2; combat/reactive coexist unchanged",
+    "Contextual entry delegates existing virtual native keep/bottom exactly once; off/plain/custom/copy/unsupported gates retained",
+    "Original owner setup shares one source-free ledger in either combat/mulligan order; repeated setup does not reset state or revive retired source",
+    "Actual full-only/filtered-only/paired transport; pre-start shuffle precedes GAME_STARTED; no synthetic turn/phase",
+    "Successful writes alone create receipts; failed STARTED writer returns source attempt but retires frame without receipt or terminal",
+    "Direct Game close, execution cutoff while hand projection paused, and actual controller replacement retire pending native roots",
+    "Generic subscriber failure reports ABORTED/incomplete status with actual receipts retained by prior shared-ledger fix",
+    "Four actual module streams export; paired choice/dataset/example/validation bytes equal; prior reader refuses actual mixed headers before artifacts"
+  ],
+  "review": {
+    "demonstratedCurrentDefects": [],
+    "repairedPriorDefect": "F2-E5-T2 shared ledger receipts lost after failed game finalization, separately committed 94422cf8dc5",
+    "remaining": {
+      "F3-E4-T3-ST3": "Clean-source actual seeded game/export/order/old-reader and final gap gate",
+      "F3-E4-T4": "Actual native SMART/STANDARD/fallback stages, engine close/move and scalar forced/final evidence",
+      "F3-E4-T5": "Final all-rule/rare native completion manifest",
+      "F3-E4-T6": "Broader cross-question/planning lineage"
+    },
+    "noClaims": [
+      "learning/model inputs or rewards",
+      "policy correction",
+      "engine close or movement success from callback terminal",
+      "source-wide forced/finalization denominator",
+      "natural wall-clock timeout witness"
+    ]
+  }
+}

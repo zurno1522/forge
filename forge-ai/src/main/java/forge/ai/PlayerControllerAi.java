@@ -68,6 +68,7 @@ public class PlayerControllerAi extends PlayerController {
     private AiInputCaptureConfig inputCaptureConfig = AiInputCaptureConfig.prefix();
     private boolean inputCaptureConfigured;
     private volatile AiObservationAccounting observationAccounting;
+    private volatile AiMulliganObservation mulliganObservation;
     private boolean combatCaptureConfigured;
     private AiCombatRecorder pendingCombat;
     private volatile long combatNativeThread;
@@ -114,9 +115,27 @@ public class PlayerControllerAi extends PlayerController {
             throw new IllegalStateException("Combat capture must be configured on the original controller before recording");
         }
         if (combatCaptureConfigured) { return; }
-        if (observationAccounting != null) { throw new IllegalStateException("Combat accounting must be selected before callback intake"); }
-        observationAccounting = AiObservationAccounting.combatDiagnostics();
+        if (observationAccounting != null && !observationAccounting.supportsSourceFreeDiagnostics()) {
+            throw new IllegalStateException("Combat accounting must be selected before callback intake");
+        }
+        if (observationAccounting == null) { observationAccounting = AiObservationAccounting.sourceFreeDiagnostics(); }
         combatCaptureConfigured = true;
+    }
+
+    /** Explicit trace setup before callback intake; shares the existing source-free ledger. */
+    public synchronized void configureMulliganCapture() {
+        if (!ownsInputContext() || inputContextGame.isSimulationCopy() || inputContextGame.isRecordingAiDecisions()) {
+            throw new IllegalStateException("Mulligan capture must be configured on the original controller before recording");
+        }
+        if (mulliganObservation != null) { return; }
+        if (observationAccounting == null) { observationAccounting = AiObservationAccounting.sourceFreeDiagnostics(); }
+        mulliganObservation = new AiMulliganObservation(this, observationAccounting);
+    }
+
+    /** Authoritative observation cutoff; never waits for a factory/getter/native callback. */
+    public void retireMulliganCapture() {
+        final var current = mulliganObservation;
+        if (current != null) { current.retire(); }
     }
 
     synchronized boolean combatCaptureConfigured() { return combatCaptureConfigured; }
@@ -1097,6 +1116,22 @@ public class PlayerControllerAi extends PlayerController {
     public String chooseRollSwapValue(List<String> swapChoices, Integer currentResult, int power, int toughness) {
         //TODO create AI logic for this
         return Aggregates.random(swapChoices);
+    }
+
+    @Override
+    public boolean mulliganKeepHandWithContext(Player firstPlayer, int cardsToReturn,
+            forge.game.mulligan.MulliganDecisionRequest request) {
+        final var observation = mulliganObservation;
+        return observation == null ? mulliganKeepHand(firstPlayer, cardsToReturn)
+                : observation.keep(firstPlayer, cardsToReturn, request, () -> mulliganKeepHand(firstPlayer, cardsToReturn));
+    }
+
+    @Override
+    public CardCollectionView tuckCardsViaMulliganWithContext(CardCollectionView hand, int cardsToReturn,
+            forge.game.mulligan.MulliganDecisionRequest request) {
+        final var observation = mulliganObservation;
+        return observation == null ? tuckCardsViaMulligan(hand, cardsToReturn)
+                : observation.bottom(hand, cardsToReturn, request, () -> tuckCardsViaMulligan(hand, cardsToReturn));
     }
 
     @Override
