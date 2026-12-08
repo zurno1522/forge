@@ -235,3 +235,22 @@ after, with 32 selected Java cases passing. See
 [validation](assessments/F4-E1-T7/validation.json). Winning spells retain their
 existing choice/target and null attack map; winning attacks now retain the exact
 native mapping. No change to win-confirmation policy, RNG or sampling.
+
+## PR-009: RepeatDraw count bounds, hand limits and arithmetic
+
+Local native AI-policy correction under F4-E1-T3-ST1:
+[review](learning/Repeat-Draw-Policy-Review.md),
+[validation](assessments/F4-E1-T3/repeat-validation.json). Trade Secrets asks its
+target for additional two-card repetitions. The original count can escape the
+received min/max, overflow, use an inactive unlimited-hand maximum and request
+more mandatory cards than remain. The correction widens arithmetic, respects
+repeat units/request/library bounds and ignores inactive hand limits, retaining
+exactly the existing RNG draw and normal safe finite choices.
+
+Eighteen actual native cases show thirteen failures before repair and all pass
+after; the 108-case adjacent regression gate passes. Pinned upstream master
+`7940c81b91f53c965dad5bc7a26bdf43a6ffa72e` retains the same branch. Scoped search
+and PR #12677 patch review identify no superseding correction; this is not an
+exhaustive open-branch or upstream-runtime claim. Strategic quality, card-format
+applicability and broader draw/replacement behavior remain qualified. Recheck
+before submission. No external PR or issue was created.

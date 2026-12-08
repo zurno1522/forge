@@ -1,0 +1,84 @@
+{
+  "master": "7940c81b91f53c965dad5bc7a26bdf43a6ffa72e",
+  "pinnedFiles": {
+    "DrawAi": "d5813480f873f05d122ad8ca2835f798d953b9e2",
+    "AiController": "16e0d058c5f1c254f89645e3fc8815904cd7cbab"
+  },
+  "pr12677": {
+    "url": "https://github.com/Card-Forge/forge/pull/12677",
+    "state": "open",
+    "head": "e0f4153b2335021201dd7dee589fb5dba47aefdf",
+    "changedFiles": [
+      "forge-ai/src/main/java/forge/ai/ComputerUtilAbility.java",
+      "forge-ai/src/main/java/forge/ai/ComputerUtilCost.java",
+      "forge-ai/src/main/java/forge/ai/SpecialCardAi.java",
+      "forge-ai/src/main/java/forge/ai/ability/DiscardAi.java",
+      "forge-gui/res/cardsfolder/r/reforge_the_soul.txt",
+      "forge-gui/res/cardsfolder/w/wheel_of_fortune.txt"
+    ]
+  },
+  "searches": {
+    "repeat_search": [],
+    "hand_search": [
+      {
+        "number": 12677,
+        "title": "AI planeswalker and wheel logic improvements",
+        "url": "https://github.com/Card-Forge/forge/pull/12677",
+        "state": "open"
+      },
+      {
+        "number": 12713,
+        "title": "AI mulligan: stop counting tucked cards twice",
+        "url": "https://github.com/Card-Forge/forge/pull/12713",
+        "state": "open"
+      },
+      {
+        "number": 9863,
+        "title": "feat: make \"Auto\" mulligan button smarter",
+        "url": "https://github.com/Card-Forge/forge/pull/9863",
+        "state": "open"
+      },
+      {
+        "number": 12741,
+        "title": "Adventure: items can start cards in hand and raise maximum hand size",
+        "url": "https://github.com/Card-Forge/forge/pull/12741",
+        "state": "closed"
+      },
+      {
+        "number": 13053,
+        "title": "Don't rescale card images below 3x3 after aspect fit",
+        "url": "https://github.com/Card-Forge/forge/pull/13053",
+        "state": "closed"
+      },
+      {
+        "number": 9638,
+        "title": "YECL: Aquatic Subtlety",
+        "url": "https://github.com/Card-Forge/forge/pull/9638",
+        "state": "closed"
+      },
+      {
+        "number": 10660,
+        "title": "Route opponent-hand reveal and discard through FloatingZone on desktop",
+        "url": "https://github.com/Card-Forge/forge/pull/10660",
+        "state": "closed"
+      },
+      {
+        "number": 2947,
+        "title": "fix to allow Serum Powder to draw cards after exiling hand",
+        "url": "https://github.com/Card-Forge/forge/pull/2947",
+        "state": "closed"
+      }
+    ],
+    "unlimited_search": [
+      {
+        "number": 11740,
+        "title": "Implement Rulebreaker (+Partial implementation of DeckRule)",
+        "url": "https://github.com/Card-Forge/forge/pull/11740",
+        "state": "closed"
+      }
+    ],
+    "trade_search": []
+  },
+  "qualification": "Pinned source and six-file PR patch review, scoped PR text searches; no exhaustive branch absence or upstream runtime execution.",
+  "supersedingCorrectionIdentified": false
+}

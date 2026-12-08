@@ -3402,3 +3402,19 @@ four-player Commander or two-player Constructed), already requested. Campaign
 readiness stays false; arm/opponent/runtime/precision/scoring decisions follow
 explicitly. F4 is In progress; F5 stays last. Do not select a default because
 the question has been pending. All completed work keeps separate commits.
+
+## Adjacent draw audit: ST1 complete / ST2 selected
+
+**F4-E1-T3-ST1 Complete (scoped)**: [RepeatDraw review](Repeat-Draw-Policy-Review.md),
+[receipt](../assessments/F4-E1-T3/repeat-validation.json). Eighteen real native
+cases produce thirteen failures before/pass after; **108 selected Java cases**
+pass. Request/library repeat bounds, wide arithmetic and unlimited-hand invariant
+are corrected while the original RNG draw and safe finite preference remain.
+Current upstream retains the branch; scoped PR review found no supersession.
+PR-009 logs the native-policy candidate, with no external submission or strength
+claim. Review found no current ST1 defect.
+
+**F4-E1-T3-ST2 is current**: actual DrawAi targeted/nontargeted/X/drawback/library/
+life guards, finite/unlimited and signed arithmetic cases, followed by an own
+regression-backed correction only where demonstrated. This remains independent
+of pending D1 population and selects no campaign, corpus or learned policy.

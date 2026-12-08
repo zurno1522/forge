@@ -1,0 +1,49 @@
+{
+  "task": "F4-E1-T3-ST1",
+  "status": "Complete (scoped)",
+  "baseRevision": "90a89c8c828",
+  "nativeRed": {
+    "cases": 18,
+    "passed": 5,
+    "failed": 13,
+    "log": "/workspace/work/adjacent-draw-audit/repeat-red.log"
+  },
+  "nativeGreen": {
+    "cases": 18,
+    "passed": 18,
+    "failed": 0,
+    "log": "/workspace/work/adjacent-draw-audit/repeat-green.log"
+  },
+  "regressions": {
+    "cases": 108,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "/workspace/work/adjacent-draw-audit/repeat-regressions.log"
+  },
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/AiController.java": "698f01e4d6ced5fa66e0b96a3825f61fa74aa9d8047cd5c387fb658743543d56",
+    "forge-gui-desktop/src/test/java/forge/ai/RepeatDrawNumberTest.java": "abe2a0e7119ff58e9d590e30be9685068053344daa986b3f9be1e852c3128c3a",
+    "forge-game/src/main/java/forge/game/ability/effects/ChooseNumberEffect.java": "86537f1ebdbf722641d97c05e7399a9c9e1737e24c412edbcd0b6c191541e0ac",
+    "forge-game/src/main/java/forge/game/ability/effects/RepeatEffect.java": "ac87b8996ccf2a258de610a15451373a37a416cd538d7910a32eea7a4e9ddcda",
+    "forge-gui/res/cardsfolder/t/trade_secrets.txt": "320a8f1288e8ee04ed6183028c1b19b5108d4dacbf20d5afe27df82774ffb93d"
+  },
+  "beforeSourceSha256": "ebe7179c5a93c63dcb806d4b2160636b30e0175e421754d8964e5b76b0761529",
+  "upstreamReceipt": "docs/Development/assessments/F4-E1-T3/upstream-review.json",
+  "review": {
+    "currentDemonstratedDefectsRemaining": [],
+    "preserved": [
+      "Normal finite two-card/jitter preference when in range and library-safe",
+      "Exactly original nextInt(3), including unlimited and singleton requests",
+      "Actual received minimum/maximum in repetition units",
+      "Recording-off native controller and real Trade Secrets ChooseNumber/Repeat effect results"
+    ],
+    "qualification": [
+      "Only current AILogic RepeatDraw card is Trade Secrets; native prompt defaults 0..99, not a claim of all rules-legal counts.",
+      "Largest library-safe unlimited count is the documented bounded native heuristic; opponent benefit/replacement/alternative-win strategy remains unqualified.",
+      "No natural games, benchmark campaign, learner, recording schema/event/identity changes or playing-strength claim.",
+      "Prior source-pinned artifacts keep their original producer identity."
+    ],
+    "next": "F4-E1-T3-ST2 DrawAi hand-limit/X/target audit, independently reviewed before correction. D1 population remains open."
+  }
+}

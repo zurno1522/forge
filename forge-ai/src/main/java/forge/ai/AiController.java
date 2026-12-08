@@ -3666,9 +3666,14 @@ public class AiController {
             final long cappedDraw = Math.min(Math.min(handAllowance, max), cardsInLib);
             return (int) Math.max(min, cappedDraw);
         } else if ("RepeatDraw".equals(logic)) {
-            int remaining = player.getMaxHandSize() - player.getCardsIn(ZoneType.Hand).size()
-                    + MyRandom.getRandom().nextInt(3);
-            return Math.max(remaining, min) / 2;
+            final boolean unlimited = player.isUnlimitedHandSize();
+            final long headroom = unlimited ? 0L
+                    : (long) player.getMaxHandSize() - player.getCardsIn(ZoneType.Hand).size();
+            final int jitter = MyRandom.getRandom().nextInt(3); // Retain the native draw even with no hand limit.
+            // Trade Secrets asks for repetitions of a mandatory two-card draw, not a card count.
+            final long desiredRepeats = unlimited ? max : (headroom + jitter) / 2;
+            final long safeRepeats = Math.min(desiredRepeats, player.getCardsIn(ZoneType.Library).size() / 2);
+            return (int) Math.max(min, Math.min(max, safeRepeats));
         } else if ("LowestLoseLife".equals(logic)) {
             return MyRandom.getRandom().nextInt(Math.min(player.getLife() / 3, player.getWeakestOpponent().getLife())) + 1;
         } else if ("HighestLoseLife".equals(logic)) {
