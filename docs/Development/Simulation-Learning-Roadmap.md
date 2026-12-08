@@ -82,12 +82,13 @@ batch is now complete (scoped), with typed native requests and strict reader
 support. V31 hand-limit capture/reader and F2-E4-T3 scoped eligibility/export are complete;
 the initial-family feature gate is reviewed. General trainingReady stays false.
 
-F3-E4-T3-ST2's inactive mulligan recorder/capture is
+The earlier F3-E4-T3-ST2 inactive mulligan recorder/capture increment is
 [Complete (scoped)](learning/Mulligan-Recorder-Review.md), with 629 Java cases.
 Primitive planning suppression and paired ST3 controller/collector/header recording
 are Complete (scoped), including clean-source actual game/export/order validation.
-Native engine evidence and
-actual manifest work remain separate; no learning policy is activated.
+Actual native policy, engine continuations and scalar procedure facts are now
+also delivered. The [initial mulligan manifest](learning/Mulligan-Diagnostic-Completion-Manifest.md)
+closes T5 and initial F3 diagnostic coverage; no learning policy is activated.
 
 The [legacy work map](learning/Legacy-Work-Map.md) assigns existing COV/HARD/OPT
 capabilities to primary work items. Technical contracts and measured evidence
@@ -95,7 +96,8 @@ retain their original revisions/limits. Completing a design, recording a fact,
 passing an integration fixture or measuring a profiler graph cannot silently
 close a broader feature or make learning examples ready.
 
-F4-E1-T1's [benchmark charter proposal](learning/Benchmark-Charter-Draft.md) is delivered (scoped), with execution decisions still open. F3's branch and
+F4-E1-T1's [benchmark charter proposal](learning/Benchmark-Charter-Draft.md) is
+delivered (scoped), with execution decisions still open. F3's branch and
 family designs follow their applicable F2 contracts; F5 remains last and blocked
 on its required earlier milestones. Any change to that sequence/scope is a plan
 decision before implementation, not an implicit consequence of finishing a

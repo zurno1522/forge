@@ -20,7 +20,8 @@ an answer or start a corpus/campaign/model on the user's behalf. Source/harness
 findings retain named E2/E3/E4 and baseline-audit owners; no current gap is unowned.
 
 Broader lineage/learning inputs, model authority, training objective and benchmark
-campaigns retain their named prerequisite designs. F4-E1-T1 is a delivered design proposal, not an authorized experiment. No unsupported domain or
+campaigns retain their named prerequisite designs. F4-E1-T1 is a delivered design
+proposal, not an authorized experiment. No unsupported domain or
 permission follows from these diagnostic completions.
 
 ## Historical completion records

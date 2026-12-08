@@ -362,8 +362,9 @@ Concrete F3-E4-T1 design gaps from ST3, all **Planned** before instrumentation:
   strict V2/shared receipts, transactional procedure artifacts and F2-E1-T6
   future learning permission; no fake spell/card or borrowed later view.
 
-Concrete runtime work from ST3: **T2 Complete (scoped)**; **T3-ST1 selected**.
-T3 source/activation increments and T4–T6 follow their concrete dependency gates.
+Concrete runtime work from ST3: **T2–T5 Complete (scoped)**, including paired
+activation, actual native policy/engine/procedure evidence and the final manifest.
+T6 broader lineage retains its separate design gate.
 T2's bounded scope and acceptance are in the [execution plan](Execution-Plan.md#f3-e3-t5-st2-completion--f3-e4-t2-selection).
 
 | Task | Contribution / dependencies | Acceptance / evidence |
