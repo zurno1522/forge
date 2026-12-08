@@ -1,6 +1,7 @@
 # F4-E1-T8: additional upstream mulligan policy review
 
-**Selected ST1 / In progress, source inventory only.** Contribution: identify
+**ST1 Complete (scoped), source inventory**;
+[dependency review](Upstream-Mulligan-Policy-Inventory.md). Contribution: identify
 which merged policy changes would alter the baseline beyond the completed count
 and tally corrections, before choosing a larger backport.
 

@@ -1,0 +1,66 @@
+{
+  "task": "F4-E1-T8-ST1",
+  "status": "Complete (scoped), source inventory only",
+  "localRevision": "9e62987fbc1",
+  "master": "7940c81b91f53c965dad5bc7a26bdf43a6ffa72e",
+  "files": {
+    "forge-ai/src/main/java/forge/ai/ComputerUtil.java": {
+      "upstreamBlob": "beaedd65a63dc046f6876ff9dd513b00f701bba3",
+      "localSha256": "caeb1c88861f9534ef8b839064222ca7d0c6c35fdb2637b29b9cb4fabb666020"
+    },
+    "forge-ai/src/main/java/forge/ai/simulation/OpeningHand.java": {
+      "upstreamBlob": "6c055fd2eef6ca4548e210156264f3aaaa7c4477",
+      "localSha256": "9511d66c6b4cf980e83d83de2240e60c4a977552780708dafc44c76c629641d1"
+    },
+    "forge-ai/src/main/java/forge/ai/LandPlanner.java": {
+      "upstreamBlob": "099c95efcb3edc5d345f32b182f568b424893085",
+      "localSha256": "271dacbdf74ba1071ff1cbc1dc45cd1c1d875794d3dc242d69c2409683ade6cf"
+    },
+    "forge-ai/src/main/java/forge/ai/ability/TapAi.java": {
+      "upstreamBlob": "839520567f85e0ecf63682821a55730fa1cce6e8",
+      "localSha256": "c7f5e2898d2aa0da1dbd05c54724ae8f222f3b40996727c3247dc1cb77c16e88"
+    },
+    "forge-gui-desktop/src/test/java/forge/ai/simulation/OpeningHandTest.java": {
+      "upstreamBlob": "0257a708ab5dc0f19c1ae29400bba92a68e1f350",
+      "localSha256": "89dfed16017631b9a9d74a75fe1f25af31932425e0fa22224a4f625e176f1a70"
+    },
+    "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java": {
+      "upstreamBlob": "d43010b1ab213cdc2383c2d7bdfc962ba4cd97a0",
+      "localSha256": "dac66309a3025cbee8e0dfeb74d0ec691edab674d43c0acd6ea6198ee5cbc405"
+    }
+  },
+  "prs": {
+    "12809": {
+      "state": "closed",
+      "merged": true,
+      "head_sha": "114199a193df96f6e0532a90687982cfd04138cf",
+      "merge_commit_sha": "4772bbf95e8ff060ba4ea9cec75cb3d9a591461e",
+      "patchSha256": "b9a7c1a56aa3fa7ed95e229611bf6894b5c4c851d610cfd72d980dd225f81b18"
+    },
+    "13098": {
+      "state": "closed",
+      "merged": true,
+      "head_sha": "7da85ae2ecf0d3aace99845116f44aa296977ffc",
+      "merge_commit_sha": "4d1c49dfb093f1924e2d5dd4f9319951af7085ab",
+      "patchSha256": "cd748e6707db027cc34595def65555294cb83af2a53d9de88f0d4cc9ee24daef"
+    }
+  },
+  "queries": [
+    "mulligan \"aura\"",
+    "mulligan \"artifact\"",
+    "\"classicMulligan\""
+  ],
+  "validation": "Inspected actual source, relevant full PR file patches and test additions; hierarchy/link/whitespace review. No tests or games executed for source inventory.",
+  "originLimits": "Current classic helper/aura source is pinned; introducing commit not established. Not introduced by #13098 ComputerUtil patch or #12809 controller patch.",
+  "ownedFindings": {
+    "F3-E4-T7": "Canonical pending-count migration",
+    "F4-E1-T6": "Already completed remaining-land tally",
+    "F4-E1-T8-ST2": [
+      "Independent classic free-artifact source qualification/backport candidate",
+      "MDFC policy adoption qualification",
+      "Retained-hand/aura/nonmutating helper qualification",
+      "Broader mana planner and basic-land variant policy not selected"
+    ]
+  },
+  "nextBoundedIncrement": "Classic zero-cost artifact source audit only; no wholesale smart helper/land/tap rewrite or changed callback/trace semantics."
+}

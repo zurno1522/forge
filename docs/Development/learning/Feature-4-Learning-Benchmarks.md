@@ -466,7 +466,8 @@ selects corpus/benchmark/model settings.
 
 ## F4-E1-T8: review additional merged upstream mulligan policy changes
 
-**In progress, ST1 source inventory** under the
+**ST1 Complete (scoped), source inventory**;
+[dependency review](Upstream-Mulligan-Policy-Inventory.md), under the
 [bounded plan](Upstream-Mulligan-Policy-Review-Plan.md); native ST2 remains separate. Follow-up supersession
 review identified merged #13098's canonical keep caller and additional classic
 keep/free-artifact/aura-related policy work, plus the modern nonmutating classic
@@ -521,6 +522,6 @@ termination/reaping and immutable schedule disposition are proved, and unsupport
 readers refuse new semantics. Existing observer cutoff is not the safety fence.
 No engine-wide policy, numeric budget or campaign is selected by this task.
 
-F4-E1-T8 subtasks: **F4-E1-T8-ST1** current source/dependency inventory;
+F4-E1-T8 subtasks: **F4-E1-T8-ST1** Complete (scoped) source/dependency inventory;
 **F4-E1-T8-ST2** Planned native qualification and appropriate backport selection
 after canonical count and intended policy-subset decisions.
