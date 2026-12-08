@@ -117,7 +117,8 @@ tracks possible upstream submission; no PR is created here.
 
 #### F4-E1-T3: Audit adjacent repeat-count and draw-policy hand-limit handling
 
-Status: **Planned; source finding from F4-E1-T2 review.** Prioritize before a
+Status: **In progress; selected independent baseline audit.** See the
+[bounded plan](Adjacent-Draw-Policy-Audit-Plan.md). Prioritize before a
 benchmark includes these affected policy paths. This is not part of the completed
 OptionalDraw numeric fix and does not block F3's coverage inventory.
 
@@ -386,3 +387,9 @@ immediate prerequisite for concrete F4-E2-T1 corpus/seat and corresponding E3
 metric designs; remaining arm/runtime/precision choices stay explicit. Do not
 substitute a default answer or silently implement the existing-harness repairs.
 F4 remains In progress, not complete; F5 remains last and unselected.
+
+F4-E1-T3 selected subtasks: **F4-E1-T3-ST1** actual RepeatDraw caller/unit/range/
+hand-limit/RNG audit and demonstrated corrections (In progress), followed by
+**F4-E1-T3-ST2** DrawAi target/X/draw policy audit and independently reviewed
+corrections. These native baseline audits can proceed while D1 population waits;
+they select no corpus, search resource, model or learning objective.

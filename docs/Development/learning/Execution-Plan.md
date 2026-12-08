@@ -10,14 +10,17 @@ implementation work.
 The latest user instruction authorizes continuing through the documented list
 until work cannot proceed, with a separate review/commit per item, repairs of
 current/prior-scope defects before progressing, and new gaps owned/reprioritized.
-F3 initial combat/reactive/mulligan diagnostics are Complete (scoped).
-**F4-E1-T1-ST1→ST2→ST3 and T1 are now Complete (scoped), charter proposal only**:
-[benchmark charter draft V1](Benchmark-Charter-Draft.md). No campaign is ready or
-selected. The current handoff waits on **D1, the pending population choice**,
-before concrete F4-E2-T1 corpus/seat and corresponding metric design. Remaining
-arm/resource/precision/scoring choices are explicit in the draft. Do not assume
-an answer or start a corpus/campaign/model on the user's behalf. Source/harness
-findings retain named E2/E3/E4 and baseline-audit owners; no current gap is unowned.
+F3 initial diagnostics and the F4-E1-T1 charter proposal are Complete (scoped).
+D1 population remains unanswered: no corpus, seat schedule, campaign or model
+is selected. The user's renewed continuation selects the independent planned
+**F4-E1-T3 adjacent draw-policy baseline audit**, under its bounded
+[plan](Adjacent-Draw-Policy-Audit-Plan.md). First RepeatDraw actual caller/range/
+unlimited/arithmetic/library/RNG audit, then DrawAi native finite-hand guards.
+Check current upstream/PR supersession; reproduce through real native modules.
+Correct only demonstrated rule/range/arithmetic defects with explicit baseline
+identity and actual unit tests; keep strategic questions and wider policy changes
+owned/deferred. Separate reviewed commits per increment. This work does not
+answer the pending population question or activate a benchmark/learner.
 
 Broader lineage/learning inputs, model authority, training objective and benchmark
 campaigns retain their named prerequisite designs. F4-E1-T1 is a delivered design
