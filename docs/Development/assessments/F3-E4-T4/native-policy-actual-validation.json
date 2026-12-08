@@ -1,0 +1,559 @@
+{
+  "task": "F3-E4-T4-ST2",
+  "status": "Complete (scoped)",
+  "producerRevision": "264c01aa1fc16ac1811c76b8713275a5f4448d45",
+  "dirty": false,
+  "javaCases": 838,
+  "nativePolicyCases": 35,
+  "collectorCases": 11,
+  "cleanModuleCases": 11,
+  "controlledArtifactCaseGroups": 4,
+  "actual": {
+    "task": "F3-E4-T4-ST2",
+    "producerRevision": "264c01aa1fc16ac1811c76b8713275a5f4448d45",
+    "dirty": false,
+    "acceptedStreams": 16,
+    "oldHeaderRefusals": 16,
+    "pairedArtifactComparisons": 7,
+    "results": {
+      "games/12121": {
+        "engineControl": {
+          "baselineRevision": "cc5e79d1a9417e11f9a2c2104c3017989370b669",
+          "nativeEvents": 556,
+          "exact": true,
+          "normalization": "Exclude AI_* and run/execution envelopes; recursively omit eventIndex, choiceId and *ChoiceId correlation keys only.",
+          "sha256": "e8ca5b16da7cca67de10b5e6c22d096a5314732dfffa6a083c221622f9c12854"
+        },
+        "streams": {
+          "decisions": {
+            "sourceSha256": "74a18a9f8f71c70a80116fbe93d143d7f80c749ec4463c08ba87191f4d852b54",
+            "mulliganChoices": 2,
+            "paths": {
+              "SMART": 2
+            },
+            "stageEvidence": 2,
+            "runStatus": "NORMAL",
+            "sourceEvidence": {
+              "collectorReceived": 132,
+              "scopeComplete": true,
+              "attempts": 132,
+              "overflowed": false,
+              "returned": 132
+            }
+          },
+          "full": {
+            "sourceSha256": "2cf2013e12da91ea0f10b68d7293dc3d9660f3707be8c9edf37b1310f89c4346",
+            "mulliganChoices": 2,
+            "paths": {
+              "SMART": 2
+            },
+            "stageEvidence": 2,
+            "runStatus": "NORMAL",
+            "sourceEvidence": {
+              "collectorReceived": 132,
+              "scopeComplete": true,
+              "attempts": 132,
+              "overflowed": false,
+              "returned": 132
+            }
+          }
+        },
+        "artifacts": {
+          "decisions": {
+            "manifest.json": "56516537f7abf2277f89b089be79e6082cc2847b32d106773191380d11573856",
+            "coverage.md": "c38446cc12c1cd8473eb1f29dfe77da7dedca3cc7431b1bc0ce68caecacaf973",
+            "coverage.json": "b1856155ab3659c844b5aa769afa096b0180ef96a5dd6b766adbdcc412ce6de5",
+            "mulligan-procedure-facts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "examples.jsonl": "ddf34b814abbcdbf789b07d9bd196cfd6457f0683a197b2559e215cde10b9e82",
+            "validation.json": "48769a893f11f41d37369333bd751a9f304aeb6e205d36692b8c413c93ba0a04",
+            "dataset.jsonl": "853268b10c7aec1176ec4152b01d3462500a21c9561a11ad8163a2ba567a9475",
+            "choices.jsonl": "40bc76b19805cb9fb31729a31a137640cbf888406061c0ca42436756af67df06"
+          },
+          "full": {
+            "manifest.json": "f47d464c09e0ffcd6481c9b3f98eb011e525e6ca3b61f0aeba016e69e348ac64",
+            "coverage.md": "4223d1f99e10fd027562a7df77dee82f95b240bafa9379dce3bffb947a950156",
+            "coverage.json": "e44201e76aab5843248959f8cfd5af98a9f38e9bf2ab12c34dfcf573d92ffb83",
+            "mulligan-procedure-facts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "examples.jsonl": "ddf34b814abbcdbf789b07d9bd196cfd6457f0683a197b2559e215cde10b9e82",
+            "validation.json": "48769a893f11f41d37369333bd751a9f304aeb6e205d36692b8c413c93ba0a04",
+            "dataset.jsonl": "853268b10c7aec1176ec4152b01d3462500a21c9561a11ad8163a2ba567a9475",
+            "choices.jsonl": "40bc76b19805cb9fb31729a31a137640cbf888406061c0ca42436756af67df06"
+          }
+        }
+      },
+      "games/12124": {
+        "engineControl": {
+          "baselineRevision": "cc5e79d1a9417e11f9a2c2104c3017989370b669",
+          "nativeEvents": 711,
+          "exact": true,
+          "normalization": "Exclude AI_* and run/execution envelopes; recursively omit eventIndex, choiceId and *ChoiceId correlation keys only.",
+          "sha256": "63f70487e85d5f596151bcf076596ad725d587e2dd22d9d784742d279b1a8d4b"
+        },
+        "streams": {
+          "decisions": {
+            "sourceSha256": "14b38ecdc55f75d5718340178ce01415312082d14c143d96d5c10460df8706cd",
+            "mulliganChoices": 2,
+            "paths": {
+              "SMART": 2
+            },
+            "stageEvidence": 2,
+            "runStatus": "NORMAL",
+            "sourceEvidence": {
+              "overflowed": false,
+              "returned": 164,
+              "collectorReceived": 164,
+              "scopeComplete": true,
+              "attempts": 164
+            }
+          },
+          "full": {
+            "sourceSha256": "75e5d666e6dd88569b7418c650218190270d8d04e832f861f1b898f6373e2b76",
+            "mulliganChoices": 2,
+            "paths": {
+              "SMART": 2
+            },
+            "stageEvidence": 2,
+            "runStatus": "NORMAL",
+            "sourceEvidence": {
+              "overflowed": false,
+              "returned": 164,
+              "collectorReceived": 164,
+              "scopeComplete": true,
+              "attempts": 164
+            }
+          }
+        },
+        "artifacts": {
+          "decisions": {
+            "manifest.json": "6fdd0b780b8bb8ad308041109822c4fcb1be3281f6b651df636a417fb9a85cd7",
+            "coverage.md": "e75e8189419b9b730610557e71d388a1ffa570ffc2fb316117ea688d7a3e260b",
+            "coverage.json": "270fcd47cd923f32b555d3a35995796027d69baecc6f550634df5b3d881d40a2",
+            "mulligan-procedure-facts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "examples.jsonl": "0eabf0985146a2ba795a0799ceacb77d2db33a14c4bb013ae2aafe9118186429",
+            "validation.json": "987d6788ca32431fac24f2baaa93172a732662907e0bdb4c8cfa8a8e0dfc2bfd",
+            "dataset.jsonl": "f8fb28b6349503b1549139a1290fd59ef4ccc6041e1446278ffba3ee7743b13d",
+            "choices.jsonl": "ecb0bd6fa5dc7811820b53b68058cfcb2f55966168349414d770513797be82ad"
+          },
+          "full": {
+            "manifest.json": "72940f4e1d381ccdf2023f2b15334ed732e3678df5c196ce45356b1297b53ddc",
+            "coverage.md": "efc7496b8bd6fb7eb6c5be03d40fc7998c3b5e9c31a32bd2e652857321b23943",
+            "coverage.json": "1f2f7787fc409ba266bee7a3b9888b3da1310fed2714a1fcc6b20eee66e42b62",
+            "mulligan-procedure-facts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "examples.jsonl": "0eabf0985146a2ba795a0799ceacb77d2db33a14c4bb013ae2aafe9118186429",
+            "validation.json": "987d6788ca32431fac24f2baaa93172a732662907e0bdb4c8cfa8a8e0dfc2bfd",
+            "dataset.jsonl": "f8fb28b6349503b1549139a1290fd59ef4ccc6041e1446278ffba3ee7743b13d",
+            "choices.jsonl": "ecb0bd6fa5dc7811820b53b68058cfcb2f55966168349414d770513797be82ad"
+          }
+        }
+      },
+      "controlled/native-expired-fallback": {
+        "engineControl": null,
+        "streams": {
+          "decisions": {
+            "sourceSha256": "c197e3131925f085b474cd1fcce419349895f5d270c7840a7d4454d44f3e3ef2",
+            "mulliganChoices": 2,
+            "paths": {
+              "SMART_FALLBACK": 2
+            },
+            "stageEvidence": 4,
+            "runStatus": "TIMEOUT",
+            "sourceEvidence": {
+              "returned": 4,
+              "collectorReceived": 4,
+              "scopeComplete": true,
+              "attempts": 4,
+              "overflowed": false
+            }
+          },
+          "full": {
+            "sourceSha256": "f1748c53820a2a7a2878fb6330b81131b1cc5255ae206133a2488354cd0bf3ef",
+            "mulliganChoices": 2,
+            "paths": {
+              "SMART_FALLBACK": 2
+            },
+            "stageEvidence": 4,
+            "runStatus": "TIMEOUT",
+            "sourceEvidence": {
+              "returned": 4,
+              "collectorReceived": 4,
+              "scopeComplete": true,
+              "attempts": 4,
+              "overflowed": false
+            }
+          }
+        },
+        "artifacts": {
+          "decisions": {
+            "manifest.json": "c229b5e48c3b0156281f19f50079641f602cbdc14f73360320ff96f74f2487d8",
+            "coverage.md": "28ecea17cbeebe15c99e1debdc2c136362cb7e4dc2f11096b46b600d0426d0be",
+            "coverage.json": "225bec1328c4d58851552615cc146d47f0535ec3abb00be468a0421cb6a3ac8c",
+            "mulligan-procedure-facts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "validation.json": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+            "dataset.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "choices.jsonl": "e1598ecba82cc32e9179f4e839114a4f5877a473806decba4f24e8980ce5e3d8"
+          },
+          "full": {
+            "manifest.json": "c981e3d36b015270abec6c25a094fa7a7f36fbee59e9edfb96c220aa1d8194aa",
+            "coverage.md": "75791fa43697b19d37e16ad1ed7da33813d54f7babbc65c85f1ddc9f508ad182",
+            "coverage.json": "225bec1328c4d58851552615cc146d47f0535ec3abb00be468a0421cb6a3ac8c",
+            "mulligan-procedure-facts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "validation.json": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+            "dataset.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "choices.jsonl": "e1598ecba82cc32e9179f4e839114a4f5877a473806decba4f24e8980ce5e3d8"
+          }
+        }
+      },
+      "controlled/smart": {
+        "engineControl": null,
+        "streams": {
+          "decisions": {
+            "sourceSha256": "47640a4fc227e043aae52aed2293740b46e6f5d1f68d69fab2e6d78d8a1c9806",
+            "mulliganChoices": 2,
+            "paths": {
+              "SMART": 2
+            },
+            "stageEvidence": 2,
+            "runStatus": "TIMEOUT",
+            "sourceEvidence": {
+              "returned": 2,
+              "collectorReceived": 2,
+              "scopeComplete": true,
+              "attempts": 2,
+              "overflowed": false
+            }
+          },
+          "full": {
+            "sourceSha256": "b53207ec6c68bf562bdf8470ee0a1ad9e4f80703e072fee3e3a3e54fed2bd546",
+            "mulliganChoices": 2,
+            "paths": {
+              "SMART": 2
+            },
+            "stageEvidence": 2,
+            "runStatus": "TIMEOUT",
+            "sourceEvidence": {
+              "returned": 2,
+              "collectorReceived": 2,
+              "scopeComplete": true,
+              "attempts": 2,
+              "overflowed": false
+            }
+          }
+        },
+        "artifacts": {
+          "decisions": {
+            "manifest.json": "1aad084fc50378ef13abf7d29eb3fea4efce3410fc7d4271a5accfbfb5e53bcf",
+            "coverage.md": "96ba9984317819c458636aca5a6846fe05d30e07ec9d16a66921f1231759a0c1",
+            "coverage.json": "8d3f81c22aa2806a2bb1ac84b9f8201a3dd4e6cd0463a27ef465463df20776e1",
+            "mulligan-procedure-facts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "validation.json": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+            "dataset.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "choices.jsonl": "ec3e9001e7c198e432668f7acc45216b130dc6c9f095448590103c94ee15bbac"
+          },
+          "full": {
+            "manifest.json": "7974bf44317d6c8f3a595359cd2c4515d928bd6fbf40561a1c06eaa86db63177",
+            "coverage.md": "6eda55162dcb12d154557ce5234236e18fb99d75cb8ad6c705fbd8805247dae7",
+            "coverage.json": "8d3f81c22aa2806a2bb1ac84b9f8201a3dd4e6cd0463a27ef465463df20776e1",
+            "mulligan-procedure-facts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "validation.json": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+            "dataset.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "choices.jsonl": "ec3e9001e7c198e432668f7acc45216b130dc6c9f095448590103c94ee15bbac"
+          }
+        }
+      },
+      "controlled/smart-error": {
+        "engineControl": null,
+        "streams": {
+          "decisions": {
+            "sourceSha256": "20d634e1542a639ff52a3b4682bffc9fdf962fd89210981f05abd446a8e3a0b2",
+            "mulliganChoices": 1,
+            "paths": {
+              "SMART": 1
+            },
+            "stageEvidence": 1,
+            "runStatus": "EXCEPTION",
+            "sourceEvidence": {
+              "returned": 1,
+              "collectorReceived": 1,
+              "scopeComplete": true,
+              "attempts": 1,
+              "overflowed": false
+            }
+          },
+          "full": {
+            "sourceSha256": "86cab7c8aaed0e83ced8e9973fa57a525168e011830f75245b4f9a9a5313299f",
+            "mulliganChoices": 1,
+            "paths": {
+              "SMART": 1
+            },
+            "stageEvidence": 1,
+            "runStatus": "EXCEPTION",
+            "sourceEvidence": {
+              "returned": 1,
+              "collectorReceived": 1,
+              "scopeComplete": true,
+              "attempts": 1,
+              "overflowed": false
+            }
+          }
+        },
+        "artifacts": {
+          "decisions": {
+            "manifest.json": "022e54d1f2fa720cff608e89c783ce6a424372e4bdaa99fbe57e149f29030172",
+            "coverage.md": "36183542c38e5fb12dd205b31acd860dc3840d709e44f529b37706471dfa3e9b",
+            "coverage.json": "fd8f617e1e946675f134478c5fc972d917e033047d6e3b2f9467d50890b7f0da",
+            "mulligan-procedure-facts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "validation.json": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+            "dataset.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "choices.jsonl": "6a558dccdcbaa7df3fa9f2d6a959f3f0ac109f72cc1fe2ed7ce9fea09cbc5d44"
+          },
+          "full": {
+            "manifest.json": "477020560c5aaed27977631867ee1c21e54820940e48d08183989e9610bc6766",
+            "coverage.md": "243848beab8be8ce99c6fd4ac75b5622567fb785d9401663ae3ad1fafe59ecca",
+            "coverage.json": "fd8f617e1e946675f134478c5fc972d917e033047d6e3b2f9467d50890b7f0da",
+            "mulligan-procedure-facts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "validation.json": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+            "dataset.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "choices.jsonl": "6a558dccdcbaa7df3fa9f2d6a959f3f0ac109f72cc1fe2ed7ce9fea09cbc5d44"
+          }
+        }
+      },
+      "controlled/standard": {
+        "engineControl": null,
+        "streams": {
+          "decisions": {
+            "sourceSha256": "0701b2695ffc51d4db799c3a0504e99398c0e633d32b2b172c58f172d15fcd5f",
+            "mulliganChoices": 2,
+            "paths": {
+              "STANDARD": 2
+            },
+            "stageEvidence": 2,
+            "runStatus": "TIMEOUT",
+            "sourceEvidence": {
+              "returned": 2,
+              "collectorReceived": 2,
+              "scopeComplete": true,
+              "attempts": 2,
+              "overflowed": false
+            }
+          },
+          "full": {
+            "sourceSha256": "da829563a1a1e85bc2a28f16db7a659b0d967a9d16ffc92d9da08a687a4f4424",
+            "mulliganChoices": 2,
+            "paths": {
+              "STANDARD": 2
+            },
+            "stageEvidence": 2,
+            "runStatus": "TIMEOUT",
+            "sourceEvidence": {
+              "returned": 2,
+              "collectorReceived": 2,
+              "scopeComplete": true,
+              "attempts": 2,
+              "overflowed": false
+            }
+          }
+        },
+        "artifacts": {
+          "decisions": {
+            "manifest.json": "bfb85961edc0dcd6db87cb1cf0d0042f5ab84efb0afa970b55c5ef31ab54db3d",
+            "coverage.md": "7ce66ce90460830eb9a06dec4b0e85efa34eb91a9d5c7442b6ce996077a26f49",
+            "coverage.json": "e75cf264af8b9df59d9f3408845025700319c95611c45fa2fd43a6c3aa21622a",
+            "mulligan-procedure-facts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "validation.json": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+            "dataset.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "choices.jsonl": "bb6b4644b17162a08bea5a8e4d4e08115d034ca305190a96b5cf4b0a4516b816"
+          },
+          "full": {
+            "manifest.json": "e001fb3f71ff6e7231a1fec17844a9366ecaada3503e70d4b9da69097d47e7d2",
+            "coverage.md": "c3b3da4fe9d1615ef865c589beffc969c6178a132c0e0a11f673d73929e91acf",
+            "coverage.json": "e75cf264af8b9df59d9f3408845025700319c95611c45fa2fd43a6c3aa21622a",
+            "mulligan-procedure-facts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "validation.json": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+            "dataset.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "choices.jsonl": "bb6b4644b17162a08bea5a8e4d4e08115d034ca305190a96b5cf4b0a4516b816"
+          }
+        }
+      },
+      "clean-fixtures/paired-both": {
+        "engineControl": null,
+        "streams": {
+          "decisions": {
+            "sourceSha256": "c2fe0db21ae56034e32a6dc49eac95ad35b3cc58d934c15b1f96162dcee2c62e",
+            "mulliganChoices": 2,
+            "paths": {
+              "SMART": 2
+            },
+            "stageEvidence": 2,
+            "runStatus": "TIMEOUT",
+            "sourceEvidence": {
+              "collectorReceived": 2,
+              "returned": 2,
+              "overflowed": false,
+              "attempts": 2,
+              "scopeComplete": true
+            }
+          },
+          "full": {
+            "sourceSha256": "30095531d0d1c9a89fe3de4728b2deab1469c89de587734f3a3f3de292592904",
+            "mulliganChoices": 2,
+            "paths": {
+              "SMART": 2
+            },
+            "stageEvidence": 2,
+            "runStatus": "TIMEOUT",
+            "sourceEvidence": {
+              "collectorReceived": 2,
+              "returned": 2,
+              "overflowed": false,
+              "attempts": 2,
+              "scopeComplete": true
+            }
+          }
+        },
+        "artifacts": {
+          "decisions": {
+            "manifest.json": "a57f5ba40ebeedf8659e50c4dcc0efe794d2c1cb037a3a6f2ea701aa526c94b6",
+            "coverage.md": "c0316f6483423bc297526dfde6803150388e6912fe524eed52399bedd2879dbf",
+            "coverage.json": "b12753e828c498de8fedb64ed1cfbacb700bc63b0af0d3fa5f34c0eb30db6808",
+            "mulligan-procedure-facts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "validation.json": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+            "dataset.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "choices.jsonl": "e23d7c454851fed975569f243848f71879bd5aaefb59c25b25424721361e381f"
+          },
+          "full": {
+            "manifest.json": "e780bc801dcf0b1d8d17c8154eeb09ad115adad9024a10b44ea40614d0733421",
+            "coverage.md": "50a62bdd576f8bf1abd6f82a3573038bc320df1ce366323e8f98bd866e2b9023",
+            "coverage.json": "6998a58a1900f09379f964d7d3a308722820d7b3b768e58db988af6bf8974121",
+            "mulligan-procedure-facts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "validation.json": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+            "dataset.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "choices.jsonl": "e23d7c454851fed975569f243848f71879bd5aaefb59c25b25424721361e381f"
+          }
+        }
+      },
+      "clean-fixtures/paired-filtered_only": {
+        "engineControl": null,
+        "streams": {
+          "decisions": {
+            "sourceSha256": "038a2be2a5e211529c33da1c7dbe86ac056008626b8bbc54c47bddcb5b5d44c6",
+            "mulliganChoices": 2,
+            "paths": {
+              "SMART": 2
+            },
+            "stageEvidence": 2,
+            "runStatus": "TIMEOUT",
+            "sourceEvidence": {
+              "collectorReceived": 2,
+              "returned": 2,
+              "overflowed": false,
+              "attempts": 2,
+              "scopeComplete": true
+            }
+          }
+        },
+        "artifacts": {
+          "decisions": {
+            "manifest.json": "6dca4f1c7c4e3cbb6719c7ab4f6e8d7edbfb3eebb650662382ac90041cf313b8",
+            "coverage.md": "b49f61ded418220e599c3a26647dfbe99bffffc1e9ce31c13b36ce378fd51f71",
+            "coverage.json": "dffa8ad5dd8cb81ad8b0937df615cf80e88f8698f04aac440eb23ac4c3997496",
+            "mulligan-procedure-facts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "validation.json": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+            "dataset.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "choices.jsonl": "f4df06ec0fbaf1db239fc9964582169324092a0c9afac605b0a27d6e3a1b5ea6"
+          }
+        }
+      },
+      "clean-fixtures/paired-full_only": {
+        "engineControl": null,
+        "streams": {
+          "full": {
+            "sourceSha256": "bb81b496153e2a5d9560478e7b0dba3f20f655f845f37c750f32cb78e28aa850",
+            "mulliganChoices": 2,
+            "paths": {
+              "SMART": 2
+            },
+            "stageEvidence": 2,
+            "runStatus": "TIMEOUT",
+            "sourceEvidence": {
+              "collectorReceived": 2,
+              "returned": 2,
+              "overflowed": false,
+              "attempts": 2,
+              "scopeComplete": true
+            }
+          }
+        },
+        "artifacts": {
+          "full": {
+            "manifest.json": "af8f5ed98232fc7afacf968c9346eff529c1ce68e10bf03a9459dade8568cae2",
+            "coverage.md": "9f02161f29621b815784a7236a3d80601149680e051630338705e00589e888f5",
+            "coverage.json": "212538d736afbb3a26da57a5988ac095784eee54410ff52be0a8b21ef51f4985",
+            "mulligan-procedure-facts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "validation.json": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+            "dataset.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "choices.jsonl": "a2ac5088db2d380b02a0813c917bb20833870c1f3ad11eb33d56c675b3d0f165"
+          }
+        }
+      }
+    }
+  },
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/AiMulliganCapture.java": "139c8f02cc5a4c8819de02e1fda96f4c821ee920b7dcf5ebf0f02f4c6f41a859",
+    "forge-ai/src/main/java/forge/ai/AiMulliganObservation.java": "61d2390b063df001255799f5daffd94a89aebc238c0ea81e3bd426ba84801409",
+    "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java": "4d70fca86c0320aa053f3955fb1894e1d6dac21faa8374c9685e6407238cbeab",
+    "forge-gui-desktop/src/test/java/forge/ai/AiMulliganNativePolicyTest.java": "5d59fdd39dd36322ae23df7a3dc988dc317edd8db9ae9cd410704fe88ae79535",
+    "forge-gui-desktop/src/test/java/forge/view/SimulationMulliganTraceTest.java": "487cdea39191e541fb4ff6dab25607b461a06045ce9f03952a219d29e879746c"
+  },
+  "artifactDriverSha256": {
+    "/workspace/work/mulligan-policy-artifacts/MulliganPolicyArtifactFixture.java": "d1d588cbcfc24035108390402d99bfdb30af90615fcb6d1ee79427df06c4d1f2",
+    "/workspace/work/mulligan-policy-artifacts/controlled.py": "cc5391c274455475d98de14686d7e5a86184b2b7d25ae7854b6c22570bb71094",
+    "/workspace/work/mulligan-policy-artifacts/validate.py": "2603eaa4e578d334b8629586a052a30e7000f15dc8eebc81dbe5167ac7b5b414"
+  },
+  "commands": [
+    "/workspace/work/mulligan-policy-artifacts/controlled-command.json",
+    "/workspace/work/mulligan-policy-artifacts/command.json",
+    "/workspace/work/mulligan-policy-artifacts/games/12121/command.json",
+    "/workspace/work/mulligan-policy-artifacts/games/12124/command.json"
+  ],
+  "logs": [
+    "/workspace/work/mulligan-native-policy-final-regressions.log",
+    "/workspace/work/mulligan-policy-artifacts/controlled.log",
+    "/workspace/work/mulligan-policy-artifacts/module.log",
+    "/workspace/work/mulligan-policy-artifacts/games.log",
+    "/workspace/work/mulligan-policy-artifacts/validation.log"
+  ],
+  "review": {
+    "demonstratedCurrentDefects": [],
+    "actualWitnesses": [
+      "Two NORMAL seeded heuristic games witness four natural SMART keep callbacks.",
+      "Controlled actual native controller/catch/recorder/collector/writer fixtures witness STANDARD, SMART, native-Expired SMART_FALLBACK for keep/bottom, and smart Error with native ERROR terminal.",
+      "Sixteen streams export and refuse the old reader at the header; seven pairs have byte-equal dataset/choice/example/validation.",
+      "1,267 original native engine events exactly match the T3 control producer cc5e79d1a94 after the declared transport/join normalization, including pre-start shuffles."
+    ],
+    "qualification": [
+      "Controlled smart collaborators are explicit native branch probes, not natural rare-path game witnesses. Native TIMEOUT fixtures use administrative draw/finish, not natural wall-clock timeout.",
+      "Source callback timing includes inline instrumentation. No new performance, strength, model input/objective, policy fix or opportunity denominator is inferred.",
+      "All mulligan rows remain censored/trainingReady=false without actual engine close, which is later T4 work.",
+      "Prior T3 UNKNOWN-path and historical artifact evidence remains pinned to its own producer."
+    ],
+    "remainingOwners": {
+      "F3-E4-T4-ST3": "Actual engine continuation/close and per-move routine facts; selected next with explicit callback-versus-continuation lifetime/bounds.",
+      "F3-E4-T4-ST4": "Forced keep/final-hand scalar procedure facts; planned after ST3.",
+      "F3-E4-T5": "Final all-rule/rare-path/resource/lifetime manifest.",
+      "F3-E4-T6": "Broader cross-question/planning lineage, outside initial scope.",
+      "F2/F4/F5": "Training contract/benchmark/learner authority unchanged."
+    }
+  }
+}

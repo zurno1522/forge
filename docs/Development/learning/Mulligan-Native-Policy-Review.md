@@ -1,6 +1,6 @@
 # F3-E4-T4-ST2: actual native policy stages
 
-**In progress; source/module increment Complete (scoped).** Baseline
+**ST2 Complete (scoped), including actual gate.** Source/module baseline
 `62e6f7ddd64`; [plan](Mulligan-Native-Policy-Plan.md),
 [receipt](../assessments/F3-E4-T4/native-policy-validation.json).
 
@@ -47,3 +47,28 @@ order comparison are selected next before ST2 completion. Engine close/movement/
 forced/final facts remain later T4 work; the all-rule/rare/resource manifest is T5.
 Current stage facts do not prove engine operation completion and rows remain
 censored without actual close. Broader learning/benchmark authority is unchanged.
+
+## Clean-source actual completion
+
+The [actual receipt](../assessments/F3-E4-T4/native-policy-actual-validation.json)
+and [examples](../assessments/F3-E4-T4/native-policy-actual-examples.json) pin clean
+producer `264c01aa1fc`, commands/driver/source and raw/export hashes. Two NORMAL
+seeded heuristic games naturally witness four SMART keep callbacks. Controlled
+actual controller/catch/source/collector/writer probes supply STANDARD, SMART,
+native-Expired SMART_FALLBACK for both families and smart Error with native ERROR.
+Their smart collaborators are explicitly controlled, not natural rare witnesses.
+
+All **16 streams** pass strict export and old-reader header refusal before
+artifacts. Seven full/filtered pairs have identical dataset/choice/example/
+validation bytes. The **1,267 original native engine events** match the T3 control
+producer exactly after the declared transport/join normalization, preserving
+pre-GAME_STARTED shuffles. Eleven module cases pass again on the clean producer.
+No demonstrated current ST2 bug or unassigned current gap remains.
+
+Native fallback legitimately reads the threshold in both smart argument evaluation
+and standard scoreHand; the controlled driver verifies that existing two-read
+behavior, rather than treating it as an added observation query. No native policy
+is changed. TIMEOUT probes remain administrative, callback timing instrumented,
+and all mulligan examples remain censored/trainingReady=false without real engine
+close. Actual engine continuation/move facts are selected next under T4-ST3;
+forced/final scalars follow as T4-ST4, then T5's initial manifest.

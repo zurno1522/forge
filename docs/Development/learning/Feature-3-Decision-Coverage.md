@@ -818,3 +818,20 @@ ST2's [native policy source/module review](Mulligan-Native-Policy-Review.md) pas
 Runtime/Expired/Error distinctions, one-use ownership, bounds/retirement and
 source-versus-writer receipt semantics pass. No current demonstrated defect;
 ST2 remains In progress for clean-source actual/paired-export/order validation.
+
+F3-E4-T4-ST2 is **Complete (scoped)** after its
+[actual gate](../assessments/F3-E4-T4/native-policy-actual-validation.json): clean
+native policy paths, 16 accepted/old-header-refused streams, seven paired artifact
+comparisons and 1,267 original engine events equal to the control. Two NORMAL
+games witness SMART keep naturally; controlled real native paths supply standard,
+Expired fallback and Error. All rows still lack engine-close evidence and remain
+censored. No demonstrated current defect remains.
+
+Remaining bounded T4 items: **F3-E4-T4-ST3 — actual engine close and move-routine
+continuations** (selected/In progress), and **F3-E4-T4-ST4 — forced/final scalar
+procedure facts** (Planned). ST3 supplies actual rule-branch/keep/iteration/error/
+cancel completion and movement return facts, with one original permit and exact
+request identity after callback closure. ST4 supplies non-choice facts without
+an invented callback/parent or new live hand traversal. Both retain existing wire,
+limits, native behavior and separate acceptance/gap reviews. T5 still owns the
+final all-rule/rare/resource/lifetime completion manifest.

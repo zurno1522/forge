@@ -3176,3 +3176,45 @@ original native event order and source/artifact hashes. Do not overwrite the
 historical T3 UNKNOWN-path producer/examples. Review before closing ST2 or
 selecting later T4 engine/procedure-fact work; no engine close, new input profile,
 learner/objective, policy fix or benchmark claim is authorized by stage facts.
+
+## Native policy actual completion / engine continuation selected
+
+F3-E4-T4-ST2 is **Complete (scoped)** after its
+[clean-source receipt](../assessments/F3-E4-T4/native-policy-actual-validation.json):
+838 Java cases, eleven module cases rerun clean, two NORMAL natural SMART-keep
+games, controlled actual standard/smart/native-Expired fallback/Error, sixteen
+accepted/old-header-refused streams, seven paired artifact comparisons and
+1,267 original engine events equal to T3 controls. No current demonstrated defect
+or unassigned current gap remains. Timing/controlled-collaborator/administrative-
+timeout qualifications and original producer pins remain explicit; all current
+mulligan rows are censored without actual engine close.
+
+Select **F3-E4-T4-ST3 actual engine close and move-routine continuations**, now.
+First inventory exact MulliganService/London/Houston source positions and native
+receiver/count/view/iterator/error order in a bounded implementation plan. Use
+the already typed borrowed contexts and intrinsic request identity, no new public
+keys, registry, profile or budget. Observe actual true-keep routine return,
+false-keep branch before redraw (closing before London bottom), callback or
+continuation Error/Runtime, post-ask cancellation, moveToLibrary return and actual
+foreach exhaustion. No move destination, future library order, full redraw
+transaction or forced human/AI question is inferred.
+
+Keep callback-closed snapshots separate from the still-original continuation
+permit: same admission/512 allowance, bounded per-card optional facts and reserved
+mandatory actual close, no late hand repair or revived permission. A missing
+start/terminal cannot acquire an orphan close; actual matching close must still
+release native roots. Preserve native primary Throwable over secondary observer
+errors, all method/query/iterator counts and original rules event sequence.
+Collector prepares detached facts outside publication locks and records only
+successful writes as receipts. Actual close retires only that frame, allowing
+the next independent native question on the same original State.
+
+Meaningful acceptance: actual all-rule service paths, London false keep -> bottom,
+Houston bottom without a keep parent, zero/free/signed count, null/alias/mutating
+iterator, real move routine/returned value versus destination, native callback/
+continuation failures and cancellation, missing publication, sampled/exhausted
+prefix/close, control/restoration/cutoff and paused returned/throwing metadata.
+Validate actual controller/service/collector/reader plus original event-order
+controls; review current/prior bugs before committing. **F3-E4-T4-ST4** scalar
+forced/final procedure facts is Planned afterward, with no live hand traversal
+for decisions-only output. T5/T6/F2/F4/F5 keep their prior scope.
