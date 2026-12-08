@@ -16,6 +16,7 @@ PR-001/002/006 historical review and upstream validation: **2026-11-14**, upstre
 | PR-008 | Preserve selected attacker mapping on an immediate Monte Carlo winning return | Fixed locally; 3 native regressions fail before/pass after, 32 selected Java cases pass; same omitted field on pinned upstream blob | Focused native result-transport fix; refresh upstream review/portable tests before submission; no PR published |
 | PR-009 | Bound RepeatDraw repetition counts and respect active hand/library limits | Fixed locally; 18 native cases and 108-case gate pass; same branch on pinned upstream | Native AI numeric-policy candidate; refresh source/PR review and portability before submission |
 | PR-010 | Respect unlimited hands and retain nonnegative affordable X in DrawAi | Fixed locally; 40 new native cases and 148-case gate pass; relevant upstream overlaps reviewed | Native DrawAi guard/arithmetic candidate; retain baseline identity and review portable regressions |
+| PR-011 | Contain native evaluation workers that survive timeout cancellation | Native late mutation reproduced with recording disabled; current upstream retains boundary; repair/design choice pending | Known engine lifecycle concern; review existing upstream work, choose containment and qualify portable implementation before any submission |
 
 ## PR-001: temporary grants and expiry in copied games
 
@@ -274,3 +275,31 @@ changes Converge and nearby X code, without superseding these guards; #12677 is
 wheel/planeswalker logic. Scoped searches/patch review are not exhaustive branch
 or upstream-runtime proof. Recheck and adapt portable tests before submission.
 No external PR/issue or learning-strength result is created by this log.
+
+## PR-011: evaluation workers surviving timeout cancellation
+
+F4-E1-T5's [native audit](learning/Evaluation-Worker-Lifecycle-Review.md) proves
+that on executed JDK 21 a noncooperative worker can remain alive after helper
+return and later run native cleanup on the same game-owned ability. Recording
+is disabled in the reproduction. The cooperative and partial-approval controls
+and existing native worker regressions pass in a 77-case gate. This is an engine
+lifecycle concern, not a learned-policy or trace-only defect.
+
+Pinned current master `7940c81b91f53c965dad5bc7a26bdf43a6ffa72e` retains the
+bounded join/stop fallback. Merged #11161/#11861 improve cancellation but do not
+contain arbitrary noncooperation; closed unmerged #11718/#11895 and open #11314
+were also reviewed. Their patch/source disposition is in the audit; do not file
+a competing fix based only on their titles or descriptions.
+
+No repair is claimed ready. The [containment proposal](learning/Evaluation-Worker-Containment-Design.md)
+recommends a benchmark-scoped abandon/process boundary; F4-E4-T3 needs explicit
+scope direction and a qualified contract before runtime work. A benchmark-only
+implementation may remain branch-specific rather than be appropriate upstream.
+Recheck upstream and agree classification/scope after implementation evidence.
+No external PR or issue was created.
+
+Already-merged mulligan corrections are not new PR candidates: F4-E1-T6's
+remaining-land tally is present in pinned upstream, and F4-E1-T8's classic
+free-artifact predicate comes from merged #13098. Canonical count migration and
+other policy adoption keep their own source/contract review, with no duplicate
+upstream proposal inferred from these local compatibility backports.

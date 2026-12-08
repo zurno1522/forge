@@ -26,9 +26,9 @@ mutation. **F4-E1-T8-ST1 is Complete (scoped)**, independent upstream policy sou
 [native review](Classic-Mulligan-Mana-Source-Review.md) records 12 failures before
 and 360 Java cases passing after targeted upstream adoption. The next priority is
 F4-E4-T3, blocked on the pending worker-containment execution-scope choice; its
-material lifecycle changes are not selected by the diagnostic or policy audits. Canonical callback, broader mana strategy and variant adoption
-remain separate scope. D1 still needs a population
-answer; no campaign/model is selected. F3-E4-T7 and F4-E1-T8 retain canonical count
+material lifecycle changes are not selected by the diagnostic or policy audits.
+Canonical callback, broader mana strategy and variant adoption remain separate
+scope. D1 still needs a population answer; no campaign/model is selected. F3-E4-T7 and F4-E1-T8 retain canonical count
 migration and additional upstream mulligan policy review.
 
 Broader lineage/learning inputs, model authority, training objective and benchmark
