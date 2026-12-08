@@ -10,19 +10,17 @@ implementation work.
 The latest user instruction authorizes continuing through the documented list
 until work cannot proceed, with a separate review/commit per item, repairs of
 current/prior-scope defects before progressing, and new gaps owned/reprioritized.
-F3 inventory and initial combat/reactive/mulligan diagnostics are Complete
-(scoped), through [F3-E4-T5-ST1's final review](Mulligan-Diagnostic-Completion-Manifest.md).
-Select **F4-E1-T1 — benchmark-charter design**, its already defined ST1→ST2→ST3
-sequence, now. Deliver a source/evidence inventory, explicit comparison/workload/
-resource options, then a reviewable versioned draft with unresolved choices and
-owned campaign prerequisites. This is documentation/source review only: no new
-simulations, policy fixes, benchmark population/arm selection, training or model
-authority. The population question is pending user input; independent source and
-proposal work can proceed while dependent corpus/campaign work waits.
+F3 initial combat/reactive/mulligan diagnostics are Complete (scoped).
+**F4-E1-T1-ST1→ST2→ST3 and T1 are now Complete (scoped), charter proposal only**:
+[benchmark charter draft V1](Benchmark-Charter-Draft.md). No campaign is ready or
+selected. The current handoff waits on **D1, the pending population choice**,
+before concrete F4-E2-T1 corpus/seat and corresponding metric design. Remaining
+arm/resource/precision/scoring choices are explicit in the draft. Do not assume
+an answer or start a corpus/campaign/model on the user's behalf. Source/harness
+findings retain named E2/E3/E4 and baseline-audit owners; no current gap is unowned.
 
 Broader lineage/learning inputs, model authority, training objective and benchmark
-campaigns retain their named prerequisite designs. F4-E1-T1 charter remains the
-next design candidate, not an authorized experiment. No unsupported domain or
+campaigns retain their named prerequisite designs. F4-E1-T1 is a delivered design proposal, not an authorized experiment. No unsupported domain or
 permission follows from these diagnostic completions.
 
 ## Historical completion records
@@ -3384,3 +3382,19 @@ MC off can retain smart mulligans, per-player controls already exist, zero-expos
 assigned games stay in the population and the existing fixed option is still timed.
 No new unowned design gap remains. **ST3 versioned charter draft is current**;
 population input and later E2/E3/E4 prerequisites still block campaign execution.
+
+## Benchmark charter proposal complete / dependent work waits on population
+
+**F4-E1-T1-ST3 and T1 Complete (scoped), design proposal**: the
+[versioned draft](Benchmark-Charter-Draft.md) and
+[receipt](../assessments/F4-E1-T1/charter-review.json) state settings/claims,
+status/resource/schedule requirements, D1–D9 choices and E2/E3/E4/native-baseline
+prerequisites. Review found no unowned current design gap. Source findings are
+not claimed as new runtime reproductions or silently fixed. No production, tests,
+campaign, held-out set, numeric limits or learner changed in this design batch.
+
+The next dependent step needs the user's population answer (two-player Commander,
+four-player Commander or two-player Constructed), already requested. Campaign
+readiness stays false; arm/opponent/runtime/precision/scoring decisions follow
+explicitly. F4 is In progress; F5 stays last. Do not select a default because
+the question has been pending. All completed work keeps separate commits.

@@ -1,6 +1,6 @@
 # F4: Establish learning benchmarks
 
-Status: **In progress, charter design only**. Existing seeded games and resource studies are supporting
+Status: **In progress, charter proposal delivered**. Existing seeded games and resource studies are supporting
 evidence; a formal learning benchmark has not been delivered. This feature's
 design may proceed alongside F2 and F3. This document defines the work and does
 not select a corpus, authorize a campaign or report a learned-policy result.
@@ -43,7 +43,7 @@ Future benchmark versions or broader deck/control claims are separately scoped.
 
 ### F4-E1: Benchmark charter and baseline comparators
 
-Status: **In progress, charter proposal**.
+Status: **In progress: charter design delivered; decisions/baseline qualification remain**.
 
 Contribution: establish what an experiment is trying to measure and which
 comparisons can answer it. This prevents a faster or more permissive pilot from
@@ -68,7 +68,7 @@ missing-data rules for family-specific analysis; F5 policy identity when added.
 
 #### F4-E1-T1: Specify the versioned benchmark charter
 
-Status: **In progress**; selected after the initial F3 diagnostic completion. A bounded design task that can proceed in parallel with F2.
+Status: **Complete (scoped), reviewable design proposal**: [charter draft V1](Benchmark-Charter-Draft.md). Selected after initial F3 diagnostic completion; campaign readiness remains false.
 It does not authorize game execution or a trained-policy comparison.
 
 Scope: produce the first reviewable charter, an evidence inventory, a dependency
@@ -83,7 +83,7 @@ Subtasks:
   historical cohorts; label their original purpose, ownership and limitations.
 - **F4-E1-T1-ST2 — Complete (scoped), proposal:** [comparison options](Benchmark-Comparison-Options.md); propose the comparison arms, workload/participant scope and
   resource-policy choices, documenting tradeoffs and required decisions.
-- **F4-E1-T1-ST3:** assemble the versioned charter and its dependencies on
+- **F4-E1-T1-ST3 — Complete (scoped), proposal:** [charter draft V1](Benchmark-Charter-Draft.md); assemble the versioned charter and its dependencies on
   F4-E2/E3, F2 and the applicable F3 milestone; record what prevents execution.
 
 Done means the charter is reviewable and unresolved decisions are assigned. It
@@ -370,3 +370,19 @@ MC off can retain smart mulligans, per-player controls already exist, zero-expos
 assigned games stay in the population and the existing fixed option is still timed.
 No new unowned design gap remains. **ST3 versioned charter draft is current**;
 population input and later E2/E3/E4 prerequisites still block campaign execution.
+
+## F4-E1-T1 proposal completion and dependency handoff
+
+ST1/ST2/ST3 and T1 are Complete (scoped), design only:
+[charter draft](Benchmark-Charter-Draft.md), [review receipt](../assessments/F4-E1-T1/charter-review.json).
+Actual controller/CLI/harness sources and historical evidence were inventoried;
+options and an explicit D1–D9 decision register are delivered. No games, runtime
+tests, baseline corrections, corpus/seed assignments, numeric limits or learning
+model/objective were selected or run. Link/ID/scope/dependency/whitespace review
+passes; current findings have E2/E3/E4 or existing baseline-audit owners.
+
+**Campaign ready: NO.** D1 population is pending the user response. It is the
+immediate prerequisite for concrete F4-E2-T1 corpus/seat and corresponding E3
+metric designs; remaining arm/runtime/precision choices stay explicit. Do not
+substitute a default answer or silently implement the existing-harness repairs.
+F4 remains In progress, not complete; F5 remains last and unselected.

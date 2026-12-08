@@ -21,7 +21,7 @@ then follow the [planning and gap-review rules](learning/Plan-Governance.md).
 | [F1 — Record subordinate choices](learning/Feature-1-Subordinate-Choices.md) | Observe who chose, actual offered diagnostic alternatives/returns and supported commitment/execution links. | **Complete (scoped)** for audited target/entity/mode/numeric/X/payment families and recording integrity. This is not every Forge choice or a legal-action mask. |
 | [F2 — Define the training input/action contract](learning/Feature-2-Training-Contract.md) | Specify permitted model inputs, action meaning/domains/bindings and scoped example validity. | **Complete (scoped), initial DRAW_COUNT_REQUEST_V1 only.** Native domain/binding, permitted V31 inputs and scoped eligibility/export pass the feature gate. Broader families remain separate scope; general exports stay trainingReady=false. |
 | [F3 — Expand decision coverage](learning/Feature-3-Decision-Coverage.md) | Observe combat, reactive-priority and mulligan decisions rather than only their final engine facts. | **Complete (scoped), initial diagnostics.** Inventory, combat/reactive/mulligan native recording, paired consumers, actual artifacts and final manifests are delivered. Broader lineage and safe learning contracts remain separately owned; diagnostics stay trainingReady=false. |
-| [F4 — Establish learning benchmarks](learning/Feature-4-Learning-Benchmarks.md) | Define reproducible, fair baseline/held-out comparisons with seat/budget/status/uncertainty rules. | **Planned.** Historical seeded games/resources are supporting evidence, not a completed learning benchmark. Design can proceed alongside F2/F3. |
+| [F4 — Establish learning benchmarks](learning/Feature-4-Learning-Benchmarks.md) | Define reproducible, fair baseline/held-out comparisons with seat/budget/status/uncertainty rules. | **In progress: charter proposal delivered.** F4-E1-T1 inventory/options/draft are Complete (scoped), design only. Population and comparator/resource/precision choices, corpus/metrics, baseline qualification and execution remain; no campaign has run. |
 | [F5 — Build a narrow learned pilot](learning/Feature-5-Narrow-Learned-Pilot.md) | Train/version/run one supported policy component with engine legality and heuristic fallback, then evaluate it. | **Planned; prerequisite work blocked.** No learner or trained policy has been built. This remains the last feature. |
 
 ## Epics and what each contributes
@@ -95,7 +95,7 @@ retain their original revisions/limits. Completing a design, recording a fact,
 passing an integration fixture or measuring a profiler graph cannot silently
 close a broader feature or make learning examples ready.
 
-F4-E1-T1's benchmark charter is a proposed parallel design task. F3's branch and
+F4-E1-T1's [benchmark charter proposal](learning/Benchmark-Charter-Draft.md) is delivered (scoped), with execution decisions still open. F3's branch and
 family designs follow their applicable F2 contracts; F5 remains last and blocked
 on its required earlier milestones. Any change to that sequence/scope is a plan
 decision before implementation, not an implicit consequence of finishing a

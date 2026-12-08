@@ -1,0 +1,55 @@
+{
+  "task": "F4-E1-T1-ST3",
+  "status": "Complete (scoped), reviewable design proposal",
+  "parentTaskStatus": "F4-E1-T1 Complete (scoped), charter proposal only",
+  "charter": "BENCHMARK_CHARTER_DRAFT_V1",
+  "campaignReady": false,
+  "sourceInventoryRevision": "3f52c7b10dd",
+  "inventoryCommit": "216b30284d3",
+  "optionsCommit": "47bc6d34633",
+  "newGames": 0,
+  "newRuntimeTests": 0,
+  "productionChanges": false,
+  "chosenPopulation": null,
+  "chosenArms": null,
+  "chosenBudgets": null,
+  "chosenCorpus": null,
+  "chosenSampleSize": null,
+  "chosenModelOrObjective": null,
+  "validation": [
+    "Source/option/decision-owner review against F4-E1-T1 acceptance",
+    "Local link/anchor and hierarchy-parent validation",
+    "Whitespace and production diff review"
+  ],
+  "sourceSha256": {
+    "docs/Development/learning/Benchmark-Evidence-Inventory.md": "4f12bb30d72d1bb8f9738b7e82773c9c0685950cd7a74908c67fe3c7b06775c3",
+    "docs/Development/learning/Benchmark-Comparison-Options.md": "b4f260fa89466f126440662e621445a539580575698d9b0cfa7a8f4eedb35ec9",
+    "docs/Development/learning/Benchmark-Charter-Draft.md": "2c082c68ffaf5635fdd6ed7fd26553900b348e1d2a5929dd69053fea211133df",
+    "forge-core/src/main/java/forge/util/MyRandom.java": "658501f0f800653af6de4f07fc2f75ed71927399603feae9545535199c837777"
+  },
+  "review": {
+    "currentUnownedGaps": [],
+    "findingsDisposition": {
+      "drawTimeoutErrorConflation": "Source finding, no new runtime reproduction; F4-E3-T1/F4-E4-T1 before campaign use.",
+      "fixedStillTimed": "F4-E4-T1 actual resource/reached-work qualification.",
+      "participantAuthority": "Reuse existing profiles/controller overrides, qualify effective settings/activity under F4-E4-T1.",
+      "seatVersusStart": "F4-E2-T1 explicit observed start/seat schedule.",
+      "nativePolicyAudit": "F4-E1-T3\u2013T6 remain Planned; completed T2/T7 identities stay separate."
+    },
+    "nextRequiredDecision": "D1: two-player Commander, four-player Commander or two-player Constructed; user question pending. No default submitted/assumed.",
+    "remainingDecisions": [
+      "Claim/generalization",
+      "Comparator/opponent mix",
+      "Allowed runtime/resource interpretation and numeric caps",
+      "Precision/meaningful effect/stopping objective",
+      "Population-specific scoring/censoring/uncertainty",
+      "Capture/execution/corpus manifests"
+    ],
+    "nextOwners": [
+      "F4-E2-T1",
+      "F4-E3-T1",
+      "F4-E4-T1"
+    ],
+    "qualification": "Design proposal completed independently; campaign and dependent corpus assignments cannot proceed with unresolved choices. No historical cohort promoted to held-out evidence; no learned pilot activated."
+  }
+}
