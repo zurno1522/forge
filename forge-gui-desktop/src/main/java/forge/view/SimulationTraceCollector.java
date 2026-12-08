@@ -120,17 +120,42 @@ final class SimulationTraceCollector {
             }
             @Override public void capture(final forge.game.event.Event event, final EngineObservationContext context) {
                 final PreparedCombatEvidence prepared = prepareCombatEvidence(context, event);
+                final PreparedMulliganEvidence mulligan = prepareMulliganEvidence(context);
                 capture(event); // Original rules event first; no context or invented join enters EventBus.
                 writeCombatEvidence(prepared);
+                writeMulliganEvidence(mulligan);
             }
             @Override public void captureObservation(final EngineObservationContext context) {
                 writeCombatEvidence(prepareCombatEvidence(context, null));
+                writeMulliganEvidence(prepareMulliganEvidence(context));
             }
             @Override public void close() { retireCombatCaptures(); retirePriorityCaptures(); retireMulliganCaptures(); }
         });
     }
 
     private record PreparedCombatEvidence(PlayerControllerAi source, AiChoiceEvent value) { }
+    private record PreparedMulliganEvidence(PlayerControllerAi source, AiChoiceEvent value) { }
+
+    private PreparedMulliganEvidence prepareMulliganEvidence(EngineObservationContext context) {
+        if (closed || failure != null || !(context instanceof MulliganObservationContext mulligan)) { return null; }
+        final forge.game.mulligan.MulliganDecisionRequest request;
+        if (mulligan instanceof MulliganObservationContext.KeepApplied c) { request = c.request(); }
+        else if (mulligan instanceof MulliganObservationContext.MulliganSelected c) { request = c.request(); }
+        else if (mulligan instanceof MulliganObservationContext.MoveReturned c) { request = c.request(); }
+        else if (mulligan instanceof MulliganObservationContext.BatchIterated c) { request = c.request(); }
+        else if (mulligan instanceof MulliganObservationContext.Close c) { request = c.request(); }
+        else { return null; }
+        if (request == null || request.chooser() == null) { return null; }
+        final PlayerControllerAi source = accountingPlayers.get(request.chooser().getId());
+        if (source == null) { return null; }
+        final var value = source.captureMulliganEvidence(mulligan);
+        return value == null ? null : new PreparedMulliganEvidence(source, value);
+    }
+
+    private void writeMulliganEvidence(PreparedMulliganEvidence prepared) {
+        if (prepared == null) { return; }
+        onAiChoice(prepared.value()); prepared.source().mulliganEvidencePublicationReturned();
+    }
 
     /** Capture borrowed graphs outside our publication monitor, without recursive Game.fireEvent. */
     private PreparedCombatEvidence prepareCombatEvidence(final EngineObservationContext context, final forge.game.event.Event event) {

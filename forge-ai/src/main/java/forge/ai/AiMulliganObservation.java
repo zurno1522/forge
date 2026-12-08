@@ -3,6 +3,7 @@ package forge.ai;
 import forge.game.Game;
 import forge.game.ObservationPermission;
 import forge.game.card.CardCollectionView;
+import forge.game.event.MulliganObservationContext;
 import forge.game.mulligan.MulliganDecisionRequest;
 import forge.game.player.Player;
 
@@ -107,11 +108,38 @@ final class AiMulliganObservation {
         if (frame != null && frame.nativeCall == call && frame.nativeThread == Thread.currentThread().getId()) { frame.methodOpen = false; }
     }
 
+    static MulliganDecisionRequest question(MulliganObservationContext context) {
+        if (context instanceof MulliganObservationContext.KeepApplied c) { return c.request(); }
+        if (context instanceof MulliganObservationContext.MulliganSelected c) { return c.request(); }
+        if (context instanceof MulliganObservationContext.MoveReturned c) { return c.request(); }
+        if (context instanceof MulliganObservationContext.BatchIterated c) { return c.request(); }
+        if (context instanceof MulliganObservationContext.Close c) { return c.request(); }
+        return null;
+    }
+
+    AiChoiceEvent engineEvidence(MulliganObservationContext context) {
+        final var frame = pendingFrame(); final var request = question(context);
+        if (frame == null || frame.nativeThread != Thread.currentThread().getId() || frame.publishing || frame.observingEngine || !frame.capture.callbackClosed()
+                || !frame.capture.sameQuestion(request) || !frame.accepts(context)) { return null; }
+        final boolean close = !(context instanceof MulliganObservationContext.MoveReturned);
+        frame.observingEngine = true;
+        try {
+            if (!frame.startReturned || !frame.terminalReturned || !current(frame) || !alive(frame.lease) || !frame.capture.open()) { return null; }
+            return frame.engineEvidence(context, close);
+        } catch (RuntimeException failure) {
+            frame.continuationFailed(failure); frame.omitEvidence(); return null;
+        } catch (Error failure) { ledger.evidenceIncomplete(); throw failure; }
+        finally { frame.observingEngine = false; if (close && current(frame)) { discard(frame); } }
+    }
+
+    void evidencePublicationReturned() { ledger.evidenceReturned(); }
+
     private Frame prepare(boolean bottom, MulliganDecisionRequest request, Lease lease, AiObservationAccounting.Scope scope,
             java.util.function.Function<Lease, AiMulliganCapture> factory) {
         final Frame previous;
         synchronized (lifetime) {
-            if (retired || !lease.open() || preparing != null || pending != null && !pending.capture.callbackClosed()) { return null; }
+            if (retired || !lease.open() || preparing != null || pending != null
+                    && (!pending.capture.callbackClosed() || pending.observingEngine || pending.publishing)) { return null; }
             previous = pending; pending = null; preparing = lease;
         }
         if (previous != null) { previous.capture.retire(); }
@@ -212,10 +240,14 @@ final class AiMulliganObservation {
         boolean nativeClaimed;
         boolean methodOpen;
         boolean publishing;
+        boolean observingEngine;
         boolean stageDisabled;
         int evidenceOrdinal;
         long omittedEvidence;
         Path policyPath;
+        boolean nativeError;
+        Boolean nativeKeep;
+        boolean nullBatch;
         volatile boolean startReturned;
         volatile boolean terminalReturned;
         Frame(AiMulliganCapture capture, boolean bottom, String origin, Lease lease, AiObservationAccounting.Scope scope) {
@@ -237,13 +269,50 @@ final class AiMulliganObservation {
             final Game original = game;
             if (original != null && current(this)) { failed(original, lease, scope, failure); }
         }
+        void omitEvidence() { if (omittedEvidence != Long.MAX_VALUE) { omittedEvidence++; } }
+        void continuationFailed(RuntimeException failure) {
+            final Game original = game;
+            if (original != null && current(this) && alive(lease)) { ledger.evidenceIncomplete(); original.recordEventObservationFailure(failure); }
+        }
+        boolean accepts(MulliganObservationContext context) {
+            if (context instanceof MulliganObservationContext.Close c) {
+                return c.outcome() == MulliganObservationContext.CloseOutcome.ERROR
+                        || c.outcome() == MulliganObservationContext.CloseOutcome.CANCELLED && !nativeError;
+            }
+            if (nativeError) { return false; }
+            if (context instanceof MulliganObservationContext.KeepApplied) { return !bottom && Boolean.TRUE.equals(nativeKeep); }
+            if (context instanceof MulliganObservationContext.MulliganSelected) { return !bottom && Boolean.FALSE.equals(nativeKeep); }
+            return bottom && !nullBatch && (context instanceof MulliganObservationContext.MoveReturned || context instanceof MulliganObservationContext.BatchIterated);
+        }
+        AiChoiceEvent engineEvidence(MulliganObservationContext context, boolean close) {
+            final Map<String, Object> body;
+            final String tag;
+            if (!close) {
+                if (evidenceOrdinal >= 16 || !capture.continuationEvidencePermit()) { omitEvidence(); return null; }
+                final var move = (MulliganObservationContext.MoveReturned) context;
+                final var requested = capture.continuationCard(move.requestedCard());
+                final var returned = capture.continuationCard(move.returnedCard());
+                if ("CAPTURE_FAILED".equals(requested.get("reason")) || "CAPTURE_FAILED".equals(returned.get("reason"))) { ledger.evidenceIncomplete(); }
+                body = Map.of("requested", requested, "returned", returned); tag = "MOVE_ROUTINE_RETURNED";
+            } else {
+                final String outcome = context instanceof MulliganObservationContext.KeepApplied ? "KEEP_APPLIED"
+                        : context instanceof MulliganObservationContext.MulliganSelected ? "MULLIGAN_SELECTED"
+                        : context instanceof MulliganObservationContext.BatchIterated ? "BATCH_ITERATED"
+                        : ((MulliganObservationContext.Close) context).outcome().name();
+                body = Map.of("outcome", outcome, "omittedEvidence", omittedEvidence); tag = "ENGINE_CLOSE";
+            }
+            final var value = record("EVIDENCE"); value.put("ordinal", evidenceOrdinal + 1); value.put("tag", tag); value.put("body", body);
+            final var event = new AiChoiceEvent(value);
+            if (!current(this) || !alive(lease) || !capture.open()) { return null; }
+            evidenceOrdinal++; ledger.evidenceAttempt(); return event;
+        }
         void policy(NativeCall call, Path path) {
             if (!nativeOpen(call)) { return; }
             if (policyPath != null && !(policyPath == Path.SMART && path == Path.SMART_FALLBACK)) {
                 throw new IllegalStateException("Contradictory native mulligan policy stages");
             }
             policyPath = path;
-            if (stageDisabled || evidenceOrdinal >= 16 || !capture.policyEvidencePermit()) { omittedEvidence++; return; }
+            if (stageDisabled || evidenceOrdinal >= 16 || !capture.policyEvidencePermit()) { omitEvidence(); return; }
             final var value = record("EVIDENCE");
             value.put("ordinal", evidenceOrdinal + 1); value.put("tag", "POLICY_STAGE"); value.put("body", Map.of("path", path.name()));
             final var event = new AiChoiceEvent(value);
@@ -282,6 +351,7 @@ final class AiMulliganObservation {
         }
         void finish(Game original, String status, Object result, long elapsed, AiObservationAccounting.Scope scope) {
             try {
+                nativeError = status.equals("ERROR"); nativeKeep = !bottom && !nativeError ? (Boolean) result : null; nullBatch = bottom && result == null;
                 if (!startReturned || !current(this) || !alive(lease) || !capture.open()) { return; }
                 final Map<String, Object> observed = status.equals("ERROR") ? null : bottom ? capture.batchResult((CardCollectionView) result)
                         : Map.of("kind", "KEEP_RESULT", "keep", (Boolean) result);

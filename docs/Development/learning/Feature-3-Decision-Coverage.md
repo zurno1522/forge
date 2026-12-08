@@ -846,3 +846,15 @@ error-close bug repaired before commit. Actual native contexts now identify
 keep/selection/cancel/error/move-return/iteration boundaries. The collector bridge
 is still the selected remaining ST3 increment; no new trace close/move fact or
 ST4 procedure scalar is claimed by ingress alone.
+
+## ST3 original-frame bridge source/module gate
+
+The [continuation bridge review](Mulligan-Continuation-Bridge-Review.md) records
+the completed source/module increment: **901 Java cases**, including 23 new
+continuation units and eight actual service/collector cases. Twelve dirty-source
+fixture streams export successfully; all four derived artifacts match for six
+full/filtered pairs. Exact intrinsic identity, original remaining allowance,
+reserved close, callback snapshot closure, root release even without publication,
+reentrancy/cutoff and actual failed-write receipts pass. No current demonstrated
+defect remains. **ST3 remains In progress** until the selected clean-source
+actual/module/export/native-order gate; ST4 scalar facts are not yet activated.

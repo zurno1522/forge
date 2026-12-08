@@ -1,0 +1,45 @@
+{
+  "task": "F3-E4-T4-ST3",
+  "increment": "Original-frame continuation permit and detached collector bridge",
+  "baseRevision": "333fb4130cb",
+  "incrementStatus": "Complete (scoped)",
+  "taskStatus": "In progress: clean-source paired actual/export/order gate remains",
+  "javaCases": 901,
+  "modules": {
+    "forge-game": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    "forge-gui-desktop": {
+      "passed": 890,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "newContinuationUnitCases": 23,
+  "newActualServiceCollectorCases": 8,
+  "regressionLog": "/workspace/work/mulligan-continuation-bridge-regressions.log",
+  "precommitFixtures": {
+    "dirty": true,
+    "root": "/workspace/work/mulligan-engine-evidence-artifacts/module-fixtures",
+    "acceptedStreams": 12,
+    "pairedArtifactComparisons": 6,
+    "qualification": "Actual five-rule service/controllers/action/collector/writer; controlled smart policy; administrative timeout, not natural wall clock."
+  },
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/AiMulliganCapture.java": "cde2fd92cda4bbea3c50c6ed9a87136beaa38661cc8f82bcdcf27fcab8ffaaca",
+    "forge-ai/src/main/java/forge/ai/AiMulliganObservation.java": "dcd3f6dcf5af932c7a3539e2d350068534a626a8b48494777c91d28cb10d4511",
+    "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java": "47a64ce0aaa303862c8b4b03b6b55414e186b8651ce8412702b5cfa88954176a",
+    "forge-gui-desktop/src/main/java/forge/view/SimulationTraceCollector.java": "a5345742275428ec40446921bcc2ab729fb2fb050b8ade485b6d0cf865f110c9",
+    "forge-gui-desktop/src/test/java/forge/ai/AiMulliganNativePolicyTest.java": "f7d462f4806d55d77da70b85767523591aedce6d7f98f3eeed27a92a1c267665",
+    "forge-gui-desktop/src/test/java/forge/view/SimulationMulliganTraceTest.java": "248573a446c438548f8e1246957a8ac29f5a8eaa0e7200f906da3d8ace70b4fa",
+    "forge-gui-desktop/src/test/java/forge/ai/AiMulliganContinuationTest.java": "a8ba46780520242d86632bb988948dd8b5f43d497d007886998a4eaf0e44d9bd",
+    "forge-gui-desktop/src/test/java/forge/view/SimulationMulliganEngineEvidenceTest.java": "72fd47050662eda92050704610d04e569d62d7da6b84d5b080572b68410531f9"
+  },
+  "review": {
+    "currentDemonstratedDefects": [],
+    "hardening": "Guard continuation projection reentrancy against nested close/replacement; real getter test.",
+    "next": "Committed clean-source module and seeded game exports, exact native order control and old-header refusal. ST4/T5 remain separate."
+  }
+}

@@ -42,11 +42,11 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 /** Actual contextual controller -> collector -> writer, with paired headers, receipts and cutoff. */
 public class SimulationMulliganTraceTest extends AITest {
-    private record Fixture(Game game, Player player, Player first, PlayerControllerAi ai, MulliganProcedure procedure) { }
-    private Object field(Object object, String name) throws Exception {
+    record Fixture(Game game, Player player, Player first, PlayerControllerAi ai, MulliganProcedure procedure) { }
+    Object field(Object object, String name) throws Exception {
         final var field = object.getClass().getDeclaredField(name); field.setAccessible(true); return field.get(object);
     }
-    private Fixture fixture() throws Exception {
+    Fixture fixture() throws Exception {
         final var players = List.of(new RegisteredPlayer(new Deck("Mulligan first")).setPlayer(new forge.ai.LobbyPlayerAi("first", null)),
                 new RegisteredPlayer(new Deck("Mulligan chooser")).setPlayer(new forge.ai.LobbyPlayerAi("chooser", null)));
         final var rules = new GameRules(GameType.Constructed); final var game = new Game(players, rules, new Match(rules, players, "Mulligan trace"));
@@ -62,8 +62,8 @@ public class SimulationMulliganTraceTest extends AITest {
         return new Fixture(game, player, first, (PlayerControllerAi) player.getController(), (MulliganProcedure) snapshot.invoke(rule));
     }
     private MulliganDecisionRequest keep(Fixture f) { return new MulliganDecisionRequest(MulliganDecisionRequest.Kind.KEEP, MulliganDecisionRequest.Origin.SERVICE_KEEP, f.procedure, f.player, 0, null); }
-    private List<JsonObject> read(Path path) throws Exception { return Files.readAllLines(path).stream().map(s -> JsonParser.parseString(s).getAsJsonObject()).toList(); }
-    private List<JsonObject> choices(List<JsonObject> rows) { return rows.stream().filter(r -> r.get("type").getAsString().equals("AI_SUBORDINATE_CHOICE")).toList(); }
+    List<JsonObject> read(Path path) throws Exception { return Files.readAllLines(path).stream().map(s -> JsonParser.parseString(s).getAsJsonObject()).toList(); }
+    List<JsonObject> choices(List<JsonObject> rows) { return rows.stream().filter(r -> r.get("type").getAsString().equals("AI_SUBORDINATE_CHOICE")).toList(); }
     private void save(String name, Path full, Path decisions) throws Exception {
         final String root = System.getProperty("forge.mulligan.testArtifacts"); if (root == null) { return; }
         final Path directory = Path.of(root, name); Files.createDirectories(directory);

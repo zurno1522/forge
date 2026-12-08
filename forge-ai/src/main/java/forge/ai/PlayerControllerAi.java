@@ -138,6 +138,17 @@ public class PlayerControllerAi extends PlayerController {
         if (current != null) { current.retire(); }
     }
 
+    /** Borrowed engine context; the original question identity and remaining permit stay with the source. */
+    public AiChoiceEvent captureMulliganEvidence(forge.game.event.MulliganObservationContext context) {
+        final var observation = mulliganObservation;
+        return observation == null ? null : observation.engineEvidence(context);
+    }
+
+    public void mulliganEvidencePublicationReturned() {
+        final var observation = mulliganObservation;
+        if (observation != null) { observation.evidencePublicationReturned(); }
+    }
+
     synchronized boolean combatCaptureConfigured() { return combatCaptureConfigured; }
 
     /** Explicit trace setup; native reactive recording stays disabled until this is called. */

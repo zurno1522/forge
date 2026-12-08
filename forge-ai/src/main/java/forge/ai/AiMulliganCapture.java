@@ -149,7 +149,8 @@ final class AiMulliganCapture {
                 && currentOwner != null && currentGame != null && currentGame.isRecordingAiDecisions()
                 && !currentGame.isSimulationCopy() && currentOwner.ownsInputContext() && currentOwner.getAi() == brain;
     }
-    boolean matches(MulliganDecisionRequest actual) { return actual != null && requestIdentity == actual.identity() && open(); }
+    boolean sameQuestion(MulliganDecisionRequest actual) { return actual != null && requestIdentity == actual.identity(); }
+    boolean matches(MulliganDecisionRequest actual) { return sameQuestion(actual) && open(); }
     void finishCallback() { synchronized (lifetime) { callbackClosed = true; request = null; entryBindings = null; } }
     boolean callbackClosed() { return callbackClosed; }
 
@@ -161,9 +162,10 @@ final class AiMulliganCapture {
         }
     }
 
-    private boolean readable() {
+    private boolean readable() { return readable(false); }
+    private boolean readable(boolean continuation) {
         final Game currentGame = game;
-        if (!coordinatorThread() || callbackClosed || !open() || currentGame == null) { return false; }
+        if (!coordinatorThread() || !continuation && callbackClosed || !open() || currentGame == null) { return false; }
         if (Thread.currentThread().isInterrupted()) {
             if (stopReason == null) { stopReason = "INTERRUPTED"; }
             return false;
@@ -178,11 +180,53 @@ final class AiMulliganCapture {
         return stopReason == null ? "QUESTION_LIMIT" : stopReason;
     }
     private boolean work() {
-        if (!readable()) { return false; }
+        return work(false);
+    }
+    private boolean work(boolean continuation) {
+        if (!readable(continuation)) { return false; }
         if (remaining == 0) { stopReason = "QUESTION_LIMIT"; return false; }
         final var currentState = state;
         if (currentState == null || !currentState.acquireWork()) { stopReason = "BUDGET_EXHAUSTED"; return false; }
         remaining--; return true;
+    }
+    private String continuationReason() {
+        if (!coordinatorThread()) { return "UNSUPPORTED"; }
+        if (!open()) { return "CLOSED"; }
+        if (Thread.currentThread().isInterrupted()) { return "INTERRUPTED"; }
+        return stopReason == null ? "QUESTION_LIMIT" : stopReason;
+    }
+    boolean continuationEvidencePermit() {
+        for (int i = 0; i < 8; i++) { if (!work(true)) { return false; } }
+        return true;
+    }
+    private <T> T continuationRead(Supplier<T> getter) {
+        if (!work(true)) { throw new Missing(continuationReason()); }
+        return getter.get();
+    }
+    /** Only actual routine arguments/returns; never reopens a callback hand/result or resolves a whole Game. */
+    Map<String, Object> continuationCard(Card card) {
+        try {
+            if (!work(true)) { throw new Missing(continuationReason()); } // Projection container.
+            final Map<String, Object> value;
+            if (card == null) {
+                if (!work(true)) { throw new Missing(continuationReason()); }
+                value = Map.of("kind", "NULL_CARD");
+            } else {
+                if (!work(true)) { throw new Missing(continuationReason()); } // Reference binding slot.
+                final Game expected = game;
+                if (continuationRead(card::getGame) != expected || continuationRead(card::isLKI)) { throw new Missing("UNBOUND_REFERENCE"); }
+                final long id = continuationRead(card::getId);
+                if (!work(true) || !work(true)) { throw new Missing(continuationReason()); }
+                value = Map.of("kind", "CARD", "card", Map.of("type", "CARD", "id", id));
+            }
+            if (!work(true)) { throw new Missing(continuationReason()); }
+            return readable(true) ? projection("COMPLETE", value, null) : unavailable(continuationReason());
+        } catch (Missing missing) { return unavailable(missing.reason); }
+        catch (RuntimeException failure) {
+            final Game original = game;
+            if (original != null && readable(true)) { original.recordEventObservationFailure(failure); return unavailable("CAPTURE_FAILED"); }
+            return unavailable(continuationReason());
+        }
     }
     private <T> T read(Supplier<T> getter) {
         if (!work()) { throw new Missing(reason()); }

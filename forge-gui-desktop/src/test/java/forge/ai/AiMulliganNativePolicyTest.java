@@ -40,7 +40,7 @@ import java.util.concurrent.atomic.AtomicLong;
 
 /** Real contextual/native controller, recorder and ledger; smart collaborators control the native catch. */
 public class AiMulliganNativePolicyTest extends AITest {
-    private static final class TraceGame extends Game {
+    static final class TraceGame extends Game {
         RuntimeException stageFailure;
         TraceGame(List<RegisteredPlayer> players, GameRules rules, Match match) { super(players, rules, match); }
         @Override public void fireEvent(Event event) {
@@ -48,16 +48,16 @@ public class AiMulliganNativePolicyTest extends AITest {
             super.fireEvent(event);
         }
     }
-    private record Fixture(TraceGame game, Player player, Player first, PlayerControllerAi ai, AiController brain,
+    record Fixture(TraceGame game, Player player, Player first, PlayerControllerAi ai, AiController brain,
                            MulliganProcedure procedure, AiMulliganObservation source, AiObservationAccounting ledger,
                            List<Map<String, Object>> events) { }
-    private Object field(Object object, String name) throws Exception {
+    Object field(Object object, String name) throws Exception {
         final var f = object.getClass().getDeclaredField(name); f.setAccessible(true); return f.get(object);
     }
-    private void set(Object object, String name, Object value) throws Exception {
+    void set(Object object, String name, Object value) throws Exception {
         final var f = object.getClass().getDeclaredField(name); f.setAccessible(true); f.set(object, value);
     }
-    private Fixture fixture(boolean smart) throws Exception {
+    Fixture fixture(boolean smart) throws Exception {
         final var players = List.of(new RegisteredPlayer(new Deck("native first")).setPlayer(new LobbyPlayerAi("first", null)),
                 new RegisteredPlayer(new Deck("native chooser")).setPlayer(new LobbyPlayerAi("chooser", null)));
         final var rules = new GameRules(GameType.Constructed); final var game = new TraceGame(players, rules, new Match(rules, players, "Native policy")); game.setAge(GameStage.Mulligan);
@@ -77,7 +77,7 @@ public class AiMulliganNativePolicyTest extends AITest {
         game.setRecordAiDecisions(true);
         return new Fixture(game, player, first, ai, brain, (MulliganProcedure) snapshot.invoke(rule), source, ai.configureObservationAccounting(), events);
     }
-    private MulliganDecisionRequest request(Fixture f, boolean bottom, CardCollectionView hand) {
+    MulliganDecisionRequest request(Fixture f, boolean bottom, CardCollectionView hand) {
         return new MulliganDecisionRequest(bottom ? MulliganDecisionRequest.Kind.BOTTOM : MulliganDecisionRequest.Kind.KEEP,
                 bottom ? MulliganDecisionRequest.Origin.LONDON_REDRAW_BOTTOM : MulliganDecisionRequest.Origin.SERVICE_KEEP,
                 f.procedure, f.player, bottom ? 2 : 0, hand);
@@ -89,7 +89,7 @@ public class AiMulliganNativePolicyTest extends AITest {
     private Map<String, Object> terminal(Fixture f) { return f.events.get(f.events.size() - 1); }
     private Map<?, ?> cell(Fixture f, boolean bottom) { return (Map<?, ?>) ((Map<?, ?>) f.ledger.snapshot().get("boundaries")).get(bottom ? "MULLIGAN_BOTTOM_BATCH" : "MULLIGAN_KEEP_HAND"); }
     private RuntimeException expired() throws Exception { final var c = AITimeoutTracker.Expired.class.getDeclaredConstructor(); c.setAccessible(true); return c.newInstance(); }
-    private void close(Fixture f) { f.ai.retireMulliganCapture(); f.game.closeEventObservations(); f.ledger.close(); }
+    void close(Fixture f) { f.ai.retireMulliganCapture(); f.game.closeEventObservations(); f.ledger.close(); }
 
     @DataProvider public Object[][] nativePaths() { return new Object[][] {{false, "STANDARD"}, {false, "SMART"}, {false, "SMART_FALLBACK"}, {false, "SMART_FALLBACK_EXPIRED"}, {true, "STANDARD"}, {true, "SMART"}, {true, "SMART_FALLBACK"}, {true, "SMART_FALLBACK_EXPIRED"}}; }
     @Test(dataProvider = "nativePaths", groups = {"UnitTest", "fast"})
