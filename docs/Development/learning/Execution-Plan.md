@@ -10,17 +10,15 @@ implementation work.
 The latest user instruction authorizes continuing through the documented list
 until work cannot proceed, with a separate review/commit per item, repairs of
 current/prior-scope defects before progressing, and new gaps owned/reprioritized.
-F3 initial diagnostics and the F4-E1-T1 charter proposal are Complete (scoped).
-D1 population remains unanswered: no corpus, seat schedule, campaign or model
-is selected. The user's renewed continuation selects the independent planned
-**F4-E1-T3 adjacent draw-policy baseline audit**, under its bounded
-[plan](Adjacent-Draw-Policy-Audit-Plan.md). First RepeatDraw actual caller/range/
-unlimited/arithmetic/library/RNG audit, then DrawAi native finite-hand guards.
-Check current upstream/PR supersession; reproduce through real native modules.
-Correct only demonstrated rule/range/arithmetic defects with explicit baseline
-identity and actual unit tests; keep strategic questions and wider policy changes
-owned/deferred. Separate reviewed commits per increment. This work does not
-answer the pending population question or activate a benchmark/learner.
+F3 initial diagnostics, the F4 charter proposal and F4-E1-T3 adjacent draw-policy
+audit are Complete (scoped). D1 population remains unanswered; no corpus/campaign
+or learner is selected. **F4-E1-T4 is current**, the existing upstream London
+keep-count proposal review/reproduction/backport under the
+[bounded plan](Mulligan-Keep-Count-Backport-Plan.md). Apply the reviewed correction
+with provenance and its companion tutor-storm behavior preservation, retaining
+local observation hooks and raw native request metadata. Validate actual engine/
+policy and collector units; review/fix gaps before proceeding. T5/T6 remain
+separately owned native baseline audits.
 
 Broader lineage/learning inputs, model authority, training objective and benchmark
 campaigns retain their named prerequisite designs. F4-E1-T1 is a delivered design

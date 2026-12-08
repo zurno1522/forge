@@ -143,7 +143,8 @@ call paths. No learner, coverage recording or benchmark campaign is authorized.
 
 #### F4-E1-T4: Review the existing London keep-count fix for the baseline
 
-Status: **Planned; known upstream proposal, not a duplicate fix.** Prioritize
+Status: **In progress; existing upstream proposal reproduction/backport**.
+[Selected plan](Mulligan-Keep-Count-Backport-Plan.md). Prioritize
 before recording/benchmarking an affected mulligan-policy baseline.
 
 Evidence: [F3's mulligan source audit](Mulligan-Boundary-Inventory.md) shows London
