@@ -1,0 +1,60 @@
+{
+  "task": "F4-E1-T1-ST1",
+  "status": "Complete (scoped), source/design inventory",
+  "baseRevision": "3f52c7b10dd",
+  "newGames": 0,
+  "newTests": 0,
+  "productionChanges": false,
+  "sourceSha256": {
+    "forge-gui-desktop/src/main/java/forge/view/SimulateMatch.java": "a2173be5e5a45c254d4ac6c139d6f1d8e079d2e82baa79012f31d750aef7fde0",
+    "forge-gui-desktop/src/main/java/forge/view/SimulationTraceRun.java": "349d6ac989f5261b763975bc5aa8810d1d707412d123908c00ec6219b91d003c",
+    "forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloBenchmark.java": "4dfd7410f397263d151c108a0df1218d8f22b9dd86feec1cb120261359f77c8c",
+    "forge-ai/src/main/java/forge/ai/AiController.java": "ebe7179c5a93c63dcb806d4b2160636b30e0175e421754d8964e5b76b0761529",
+    "forge-ai/src/main/java/forge/ai/AiProps.java": "f16e9c392bcb210c137bfa36cfd0b467f08df2ee3045870069663c5f83fcf984",
+    "forge-ai/src/main/java/forge/ai/AiProfileUtil.java": "585fbe7e66c15d19f178678c19d819f712409232fa94e6b4f51cddaeb2a91d7d",
+    "forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloStats.java": "200689ff79d40b1f4c5703eaea98b88af72c12fc5c09b307544d80e36e335d62",
+    "forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java": "41051cd2139a1fbbb92b1997e9a34c0f3f2e28cede08ec3ed91979d7d6d0b1b0",
+    "forge-gui/res/ai/Default.ai": "fb32c2067f30cb8820eff33024e3597a036d476ef35fb312459d0106a0c82f7d",
+    "forge-game/src/main/java/forge/game/GameRules.java": "7ad9143e5cf20f37ad1c46311a1883143279e5a5070c87d51c3cae7840a72405",
+    "docs/Development/assessments/OPT-005-native-resources/metadata.json": "615bbcd8ca4a50db195f4d2f3edeb411bf9ee5f37b7a2eca42f7172f43b3bd49",
+    "docs/Development/assessments/F3-E4-T5/manifest-review.json": "6947098da506183cfd1f96935fefb821f2ea35ea703ddf3c84594e9d82ffec7d"
+  },
+  "findings": [
+    {
+      "finding": "Existing opt-in benchmark counts natural draw, timeout and ExecutionException -1 results as draws.",
+      "owners": [
+        "F4-E3-T1",
+        "F4-E4-T1"
+      ],
+      "qualification": "Source finding; no new runtime defect reproduction or patch selected."
+    },
+    {
+      "finding": "fixed budget profile still sets millisecond limits, not a deterministic no-deadline work budget.",
+      "owners": [
+        "F4-E4-T1"
+      ]
+    },
+    {
+      "finding": "Per-player overrides already exist; CLI global mode and aggregate stats do not alone establish per-participant actual policy.",
+      "owners": [
+        "F4-E4-T1"
+      ]
+    },
+    {
+      "finding": "Seat/deck swap schedule does not itself establish observed first-player balance.",
+      "owners": [
+        "F4-E2-T1"
+      ]
+    },
+    {
+      "finding": "MC off does not disable independent default smart mulligan policy.",
+      "owners": [
+        "F4-E1-T1-ST2"
+      ]
+    }
+  ],
+  "review": {
+    "currentDesignDefects": [],
+    "next": "ST2 comparison/population/resource options, then ST3 draft charter. Population question pending; no execution or population/default selection."
+  }
+}

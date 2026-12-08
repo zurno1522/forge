@@ -1,6 +1,6 @@
 # F4: Establish learning benchmarks
 
-Status: **Planned**. Existing seeded games and resource studies are supporting
+Status: **In progress, charter design only**. Existing seeded games and resource studies are supporting
 evidence; a formal learning benchmark has not been delivered. This feature's
 design may proceed alongside F2 and F3. This document defines the work and does
 not select a corpus, authorize a campaign or report a learned-policy result.
@@ -43,7 +43,7 @@ Future benchmark versions or broader deck/control claims are separately scoped.
 
 ### F4-E1: Benchmark charter and baseline comparators
 
-Status: **Planned**.
+Status: **In progress, charter proposal**.
 
 Contribution: establish what an experiment is trying to measure and which
 comparisons can answer it. This prevents a faster or more permissive pilot from
@@ -68,7 +68,7 @@ missing-data rules for family-specific analysis; F5 policy identity when added.
 
 #### F4-E1-T1: Specify the versioned benchmark charter
 
-Status: **Planned**; a bounded design task that can proceed in parallel with F2.
+Status: **In progress**; selected after the initial F3 diagnostic completion. A bounded design task that can proceed in parallel with F2.
 It does not authorize game execution or a trained-policy comparison.
 
 Scope: produce the first reviewable charter, an evidence inventory, a dependency
@@ -79,7 +79,7 @@ to fill a template; explain the precision/stopping objective.
 
 Subtasks:
 
-- **F4-E1-T1-ST1:** inventory usable current pilot settings, provenance and
+- **F4-E1-T1-ST1 — Complete (scoped):** [source/evidence inventory](Benchmark-Evidence-Inventory.md); inventory usable current pilot settings, provenance and
   historical cohorts; label their original purpose, ownership and limitations.
 - **F4-E1-T1-ST2:** propose the comparison arms, workload/participant scope and
   resource-policy choices, documenting tradeoffs and required decisions.
@@ -314,3 +314,46 @@ baseline configurations, budget comparison, precision/stopping objective and
 whether multiplayer is in the first benchmark version. Then create the needed
 F4-E2/E3 design tasks from those concrete decisions. Do not instantiate a large
 campaign, implementation subtasks or a learned-policy success claim in advance.
+
+## Charter source-review findings and concrete follow-ups
+
+F4-E1-T1-ST1 inventories the existing per-player overrides and opt-in
+FlatMonteCarloBenchmark; no missing-controller-API claim is made. Its native
+draw/timeout/ExecutionException results all become -1 and then reported draws;
+its fixed option increases millisecond ceilings rather than removing deadlines.
+These are source findings, not newly reproduced runtime defects or a selected
+policy patch. Keep their qualification in these concrete campaign prerequisites:
+
+- **F4-E2-T1 — Design corpus partitions and seat/starting-player schedule**
+  (Planned; waits for population/arms). Deliver canonical deck/family/seed/split
+  identities and balanced arm/deck/seat exposure with separately observed
+  starting player. Existing seat swaps do not alone prove balanced first-player
+  exposure. Acceptance: schedule and overlap audit before candidate outcomes,
+  all game decisions remain in one partition and multiplayer blocks have a
+  defined analysis unit. No decks/seeds or held-out corpus are selected yet.
+- **F4-E3-T1 — Specify benchmark dispositions, scoring and uncertainty**
+  (Planned; waits for population/comparison/precision). Separate natural draws,
+  timeout, exception, rejected trace and incomplete schedule; retain reliability
+  denominators and conditional-strength qualifications. Define whole-game/block
+  units, multiplayer/draw scoring, precision/stopping and censoring treatment
+  before results. Validate actual analysis with controlled known outcomes/status
+  cases; never relabel timeout/error as a draw reward.
+- **F4-E4-T1 — Qualify the execution path and participant-arm provenance**
+  (Planned; waits for charter/E2/E3). Evaluate reuse/adaptation of standard
+  SimulateMatch, per-player overrides and the existing A/B harness. Deliver a
+  concrete runner/provenance design before code: resolved per-participant profiles/
+  overrides/search settings, actual activity, source/seed/deck/seat/command hashes,
+  distinct execution statuses and complete schedule accounting. Require actual
+  module regressions before any selected harness repair, including timeout/error
+  distinctions, native cancellation/worker limits and nonbinding-budget checks
+  if fixed-effort behavior is claimed. A global pilotMode or aggregate rollout
+  counter cannot prove that every assigned seat used its declared policy.
+
+These findings precede a campaign, not the independently deliverable charter
+proposal. F4-E1-T3–T6 native baseline audits retain their own scope/priority before
+an affected comparator is frozen; F4-E1-T2/T7 completed repairs remain pinned.
+
+F4-E1-T1-ST1 is Complete (scoped), documentation/source review only:
+[source receipt](../assessments/F4-E1-T1/inventory.json). No games or runtime
+reproduction were run. Source findings have named E2/E3/E4 owners; ST2 proposes
+comparison/population/resource options next, without selecting a campaign.

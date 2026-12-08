@@ -10,12 +10,15 @@ implementation work.
 The latest user instruction authorizes continuing through the documented list
 until work cannot proceed, with a separate review/commit per item, repairs of
 current/prior-scope defects before progressing, and new gaps owned/reprioritized.
-F3 inventory and initial combat/reactive/mulligan diagnostics are now Complete
+F3 inventory and initial combat/reactive/mulligan diagnostics are Complete
 (scoped), through [F3-E4-T5-ST1's final review](Mulligan-Diagnostic-Completion-Manifest.md).
-No current recording defect remains unassigned. The next documented item is
-**F4-E1-T1**, a reviewable benchmark-charter design with explicit unresolved
-population/arm/resource/precision choices. No campaign or trained-policy
-comparison is selected by completing the recording milestone.
+Select **F4-E1-T1 — benchmark-charter design**, its already defined ST1→ST2→ST3
+sequence, now. Deliver a source/evidence inventory, explicit comparison/workload/
+resource options, then a reviewable versioned draft with unresolved choices and
+owned campaign prerequisites. This is documentation/source review only: no new
+simulations, policy fixes, benchmark population/arm selection, training or model
+authority. The population question is pending user input; independent source and
+proposal work can proceed while dependent corpus/campaign work waits.
 
 Broader lineage/learning inputs, model authority, training objective and benchmark
 campaigns retain their named prerequisite designs. F4-E1-T1 charter remains the
@@ -3357,3 +3360,14 @@ benchmark design and F5 objective/pilot retain their explicit owners. No current
 recording defect blocks the next design work. **F4-E1-T1 benchmark-charter design**
 is next in feature order; actual population/arms/resources/precision remain
 choices, with no campaign or model authority inferred from diagnostic completion.
+
+## F4-E1-T1 charter selection / ST1 complete
+
+The already planned ST1→ST2→ST3 design sequence is selected after F3 completion.
+[ST1 inventory](Benchmark-Evidence-Inventory.md) is Complete (scoped): current
+CLI/profiles/controller overrides, existing two-player A/B harness and historical
+cohort limits reviewed. Native draw/timeout/error conflation, still-timed fixed
+option, observed start versus seat and per-participant activity/provenance gaps
+have F4-E2-T1/F4-E3-T1/F4-E4-T1 owners. No new runtime bug is claimed reproduced
+or fixed. **ST2 options are current**, followed by the ST3 versioned draft.
+Population input is pending; no arm/deck/seed/budget/campaign/model is selected.
