@@ -1,12 +1,11 @@
 # F3 — Expand decision coverage
 
-Status: **In progress**. The source-pinned inventory and three family diagnostic
-contracts are complete (scoped). Initial combat and reactive diagnostic epics are
-Complete (scoped), including native evidence, paired consumers and final manifests.
-F3-E4-T2 contextual mulligan ingress is Complete (scoped); paired mulligan
-consumer work T3-ST1 is Complete (scoped) without producer activation.
-The earlier combat authority-restoration defect is repaired; inactive mulligan
-capture core is delivered, with remaining T3-ST2 recorder/frame work selected.
+Status: **Complete (scoped), initial diagnostic coverage.** Source inventory,
+initial combat/reactive diagnostics and initial mulligan diagnostics are delivered,
+including native evidence, paired consumers and final manifests. The
+[mulligan completion manifest](Mulligan-Diagnostic-Completion-Manifest.md) closes
+F3-E4-T1–T5. Broader transaction/planning lineage and safe learning contracts
+retain their named owners; diagnostic exports remain trainingReady=false.
 
 ## Feature outcome
 
@@ -305,9 +304,10 @@ subsequent initial-scope runtime delivery.
 
 ## F3-E4 — Pregame keep/mulligan and bottoming choices
 
-Status: **In progress**. Design T1 is Complete (scoped); contextual engine
-ingress T2 is Complete (scoped). Paired recording/consumption T3 is selected,
-starting with strict consumer ST1; later runtime tasks retain their own gates.
+Status: **Complete (scoped), initial MULLIGAN_DIAGNOSTICS_V1**. T1–T5 deliver
+source contracts, typed native ingress, paired recording/consumption, native
+policy/engine/procedure facts and the final manifest. T6 broader lineage and
+F2 learning contracts remain separate.
 
 **Contribution:** record the AI's opening-hand decisions and actual bottoming
 procedure without leaking library knowledge or reconstructing choices from a
@@ -371,7 +371,7 @@ T2's bounded scope and acceptance are in the [execution plan](Execution-Plan.md#
 | **F3-E4-T2 — Add contextual built-in mulligan ingress** (Complete, scoped) | Native rule/request metadata, additive controller entries/shared context variants; depends F1-E4-T5 seam. | Real all-rule/default/custom dispatch once, short-circuit/no extra getters, London/Houston roles/counts and native view/exception/order. |
 | **F3-E4-T3 — Implement paired source-free mulligan recording/consumption** (Complete, scoped) | Bounded recorder/frame, strict V2 collector/reader/shared receipt/artifact migration; depends T2. | Pre-mutation hand, real keep/null/empty/prefix/batch, no forced parent, exact identity/retirement, source/sink failure, legacy bytes, old-reader refusal and all-file rollback. |
 | **F3-E4-T4 — Record actual native paths and procedure evidence** (Complete, scoped) | Smart/fallback/planning marker, actual engine close/move routine and scalar forced/final facts; depends T3 and reusable F3-E3-T4 marker. | Actual native fallback isolated from observer error, no planning pseudo-choices or rechecks, post-outcome/cutoff and final fact without live hand traversal. |
-| **F3-E4-T5 — Validate initial mulligan manifest and epic gaps** (In progress) | Real source-pinned examples plus all-rule/rare lifecycle fixtures; depends T4. | Full/filtered/legacy and source counts/unknowns, bounds/retirement, no-start/cancelled setup and preserved pre-start shuffle order. |
+| **F3-E4-T5 — Validate initial mulligan manifest and epic gaps** (Complete, scoped) | Real source-pinned examples plus all-rule/rare lifecycle fixtures; depends T4. | Full/filtered/legacy and source counts/unknowns, bounds/retirement, no-start/cancelled setup and preserved pre-start shuffle order. |
 | **F3-E4-T6 — Design broader mulligan transaction/planning-child lineage** | Later explicitly scoped redraw cause, true planning authority and movement success links. | Separate concrete design before extending initial diagnostics; no guessed source/parent or card/phase equality. |
 
 The [wire contract](Mulligan-Wire-Implementation-Contract.md#implementation-tasks-and-exit-review)
@@ -924,3 +924,22 @@ the preceding plan update. No production change or current defect is required.
 Commit this validation increment independently, then rerun clean-source artifacts
 and finish the pinned source/witness/bounds/retirement/epic manifest. T5 remains
 In progress; no broader lineage, learning or benchmark scope is activated.
+
+## Initial mulligan/F3 diagnostic completion
+
+**F3-E4-T5-ST1, T5 and initial F3-E4 are Complete (scoped)** after the
+[final manifest](Mulligan-Diagnostic-Completion-Manifest.md) and
+[receipt](../assessments/F3-E4-T5/manifest-review.json). The final source/witness/
+transport/unknowns/bounds/retirement review found no unassigned current defect.
+Three new actual pre-start cases/four clean accepted and old-header-refused
+streams close the absence-validation gap; startup mapping and opportunities stay
+unknown, with no example/choice/procedure invented. Production still matches
+`8b3eb81cc61`: the 924-case Java gate and 553 consumer cases remain current;
+three new focused cases are additional, not a fictional single-suite rerun.
+
+F3's initial inventory/combat/reactive/mulligan diagnostic milestone is now
+Complete (scoped). T6 broader lineage, F2 learning contracts, F4 baseline audits/
+benchmark design and F5 objective/pilot retain their explicit owners. No current
+recording defect blocks the next design work. **F4-E1-T1 benchmark-charter design**
+is next in feature order; actual population/arms/resources/precision remain
+choices, with no campaign or model authority inferred from diagnostic completion.

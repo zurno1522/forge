@@ -1,0 +1,112 @@
+[
+  {
+    "type": "RUN_STARTED",
+    "schemaVersion": 1,
+    "actionEventSchemaVersion": 1,
+    "choiceEventSchemaVersion": 2,
+    "combatChoiceSchemaVersion": 1,
+    "mulliganChoiceSchemaVersion": 1,
+    "mulliganProcedureSchemaVersion": 1,
+    "observationAccountingSchemaVersion": 2,
+    "decisionEventSchemaVersion": 2,
+    "reactivePrioritySchemaVersion": 1,
+    "priorityObservationAccountingSchemaVersion": 1,
+    "runId": "e8f8c44c-4148-4517-9c3d-606095f8ab52",
+    "pilotMode": "HEURISTIC",
+    "engineRevision": "20bc12e539ca61df3e0249f11511f67005776985",
+    "engineDirty": "false",
+    "forgeVersion": "GIT",
+    "runMode": "GAMES",
+    "gameType": "Constructed",
+    "requestedGames": 1,
+    "seed": 12129,
+    "participants": [
+      {
+        "participantId": 1,
+        "deckName": "Mulligan first",
+        "aiProfile": "",
+        "deck": {}
+      },
+      {
+        "participantId": 2,
+        "deckName": "Mulligan chooser",
+        "aiProfile": "",
+        "deck": {}
+      }
+    ],
+    "streamKind": "AI_DECISIONS",
+    "eventIndexMode": "SHARED_WITH_GAME_TRACE"
+  },
+  {
+    "type": "GAME_OUTCOME",
+    "game": 1,
+    "eventIndex": 1,
+    "endReason": "Draw",
+    "draw": true,
+    "lastTurnNumber": 0,
+    "winners": []
+  },
+  {
+    "type": "GAME_FINISHED",
+    "game": 1,
+    "eventIndex": 2
+  },
+  {
+    "type": "GAME_EXECUTION_FINISHED",
+    "game": 1,
+    "eventIndex": 3,
+    "status": "TIMEOUT"
+  },
+  {
+    "type": "RUN_FINISHED",
+    "status": "TIMEOUT",
+    "gamesAttempted": 1,
+    "gamesNormal": 0,
+    "gamesTimedOut": 1,
+    "gamesFailed": 0,
+    "observationAccounting": {
+      "scope": "ORIGINAL_AI_STANDALONE_CALLBACKS",
+      "schemaVersion": 2,
+      "cutoff": "GAME_CAPTURE_CLOSED",
+      "gamesAccounted": 1,
+      "counts": {
+        "scopeComplete": true,
+        "closed": true,
+        "boundaries": {},
+        "overflowed": false,
+        "collectorStarts": 0,
+        "collectorTerminals": 0,
+        "choiceEvidence": {
+          "collectorReceived": 0,
+          "returned": 0,
+          "overflowed": false,
+          "attempts": 0,
+          "scopeComplete": true
+        }
+      }
+    },
+    "priorityObservationAccounting": {
+      "scope": "ORIGINAL_AI_ENGINE_REACTIVE_PRIORITY",
+      "schemaVersion": 1,
+      "cutoff": "GAME_CAPTURE_CLOSED",
+      "gamesAccounted": 1,
+      "counts": {
+        "entered": 0,
+        "prepared": 0,
+        "omittedUnsupported": 0,
+        "omittedClosed": 0,
+        "omittedFailure": 0,
+        "callbackStarted": 0,
+        "callbackReturned": 0,
+        "callbackThrew": 0,
+        "finished": 0,
+        "publicationAttempts": 0,
+        "publicationReturned": 0,
+        "collectorReceived": 0,
+        "observationFailures": 0,
+        "overflowed": false,
+        "scopeComplete": true
+      }
+    }
+  }
+]

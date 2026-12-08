@@ -10,14 +10,12 @@ implementation work.
 The latest user instruction authorizes continuing through the documented list
 until work cannot proceed, with a separate review/commit per item, repairs of
 current/prior-scope defects before progressing, and new gaps owned/reprioritized.
-F3 inventory, initial combat and reactive diagnostics are Complete (scoped).
-Mulligan F3-E4-T1–T4 are Complete (scoped), including paired activation, actual
-policy/engine continuations and forced/final scalar facts. **Current selection:
-F3-E4-T5-ST1**, the [final initial mulligan manifest/exit review](Mulligan-Manifest-Plan.md).
-Its exact remaining work is the source/witness/resource/lifetime matrix, actual
-pre-start timeout absence artifact and epic/hierarchy review. Fix demonstrated
-current/prior defects first; keep independently reviewed commits. Routine work
-within that scope needs no approval pause.
+F3 inventory and initial combat/reactive/mulligan diagnostics are now Complete
+(scoped), through [F3-E4-T5-ST1's final review](Mulligan-Diagnostic-Completion-Manifest.md).
+No current recording defect remains unassigned. The next documented item is
+**F4-E1-T1**, a reviewable benchmark-charter design with explicit unresolved
+population/arm/resource/precision choices. No campaign or trained-policy
+comparison is selected by completing the recording milestone.
 
 Broader lineage/learning inputs, model authority, training objective and benchmark
 campaigns retain their named prerequisite designs. F4-E1-T1 charter remains the
@@ -3340,3 +3338,22 @@ the preceding plan update. No production change or current defect is required.
 Commit this validation increment independently, then rerun clean-source artifacts
 and finish the pinned source/witness/bounds/retirement/epic manifest. T5 remains
 In progress; no broader lineage, learning or benchmark scope is activated.
+
+## Initial mulligan/F3 diagnostic completion
+
+**F3-E4-T5-ST1, T5 and initial F3-E4 are Complete (scoped)** after the
+[final manifest](Mulligan-Diagnostic-Completion-Manifest.md) and
+[receipt](../assessments/F3-E4-T5/manifest-review.json). The final source/witness/
+transport/unknowns/bounds/retirement review found no unassigned current defect.
+Three new actual pre-start cases/four clean accepted and old-header-refused
+streams close the absence-validation gap; startup mapping and opportunities stay
+unknown, with no example/choice/procedure invented. Production still matches
+`8b3eb81cc61`: the 924-case Java gate and 553 consumer cases remain current;
+three new focused cases are additional, not a fictional single-suite rerun.
+
+F3's initial inventory/combat/reactive/mulligan diagnostic milestone is now
+Complete (scoped). T6 broader lineage, F2 learning contracts, F4 baseline audits/
+benchmark design and F5 objective/pilot retain their explicit owners. No current
+recording defect blocks the next design work. **F4-E1-T1 benchmark-charter design**
+is next in feature order; actual population/arms/resources/precision remain
+choices, with no campaign or model authority inferred from diagnostic completion.

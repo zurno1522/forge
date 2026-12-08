@@ -1,0 +1,130 @@
+{
+  "task": "F3-E4-T5-ST1",
+  "producerRevision": "20bc12e539ca61df3e0249f11511f67005776985",
+  "dirty": false,
+  "cleanActualModuleCases": 3,
+  "acceptedStreams": 4,
+  "oldHeaderRefusals": 4,
+  "pairedFiveArtifactComparisons": 1,
+  "qualification": "Actual Game/run/collector/writers administratively terminated before GAME_STARTED; not natural wall-clock timeout or a zero opportunity denominator.",
+  "results": {
+    "timeout-before-start-both": {
+      "sources": {
+        "decisions": {
+          "sourceSha256": "ade0be2f4a63948e65ca0829676f714a678d856bcd5e576e8cc02c23831ec876",
+          "records": 5,
+          "types": [
+            "RUN_STARTED",
+            "GAME_OUTCOME",
+            "GAME_FINISHED",
+            "GAME_EXECUTION_FINISHED",
+            "RUN_FINISHED"
+          ],
+          "runStatus": "TIMEOUT",
+          "opportunities": null,
+          "observedChoices": 0,
+          "procedureFacts": 0
+        },
+        "full": {
+          "sourceSha256": "f411f7815dfc333a97339747844ac868a592ac248e5e53115865e556359e8ab1",
+          "records": 5,
+          "types": [
+            "RUN_STARTED",
+            "GAME_OUTCOME",
+            "GAME_FINISHED",
+            "GAME_EXECUTION_FINISHED",
+            "RUN_FINISHED"
+          ],
+          "runStatus": "TIMEOUT",
+          "opportunities": null,
+          "observedChoices": 0,
+          "procedureFacts": 0
+        }
+      },
+      "artifacts": {
+        "decisions": {
+          "manifest.json": "e20fbe0de46fd48cf4f0c63fc0ee1a6e8e70e311eeb97c5a68402e7b5274c6bd",
+          "coverage.md": "e0bdf2ea346c49416858490d81dcf7359f74784eac4592107fe64305a02d1057",
+          "coverage.json": "1e6756df2616d5538edb6c0ffaa9626f87beebc57aa449b3fba1135888e87b5a",
+          "mulligan-procedure-facts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+          "dataset.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "choices.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "full": {
+          "manifest.json": "bfa20a3fe23d5d602bce6b984fa4a2a574395aeb93d67f740e9fd7df2116287e",
+          "coverage.md": "76b0c39664068bb81db95fbf4395fbb00c00b9b5250e3483acf6255e68a8458f",
+          "coverage.json": "1e6756df2616d5538edb6c0ffaa9626f87beebc57aa449b3fba1135888e87b5a",
+          "mulligan-procedure-facts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+          "dataset.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "choices.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "timeout-before-start-filtered_only": {
+      "sources": {
+        "decisions": {
+          "sourceSha256": "693935bd2b0c0bb0867471c949e9b0fad2018c9b3b72c7eea5fce6b9a7525bd0",
+          "records": 5,
+          "types": [
+            "RUN_STARTED",
+            "GAME_OUTCOME",
+            "GAME_FINISHED",
+            "GAME_EXECUTION_FINISHED",
+            "RUN_FINISHED"
+          ],
+          "runStatus": "TIMEOUT",
+          "opportunities": null,
+          "observedChoices": 0,
+          "procedureFacts": 0
+        }
+      },
+      "artifacts": {
+        "decisions": {
+          "manifest.json": "23ca8942104c738e0ec0d8567c058c3863cbc095529c0b59d14b0716e0fa779d",
+          "coverage.md": "d5cec5ab6c4792ba7b9409b0af4601a403109c837dd87835d8ad56c5b1e118bd",
+          "coverage.json": "d816fd50d55fc19c796501434310b5db5cdcee0104b5954e727ef55fc24f396e",
+          "mulligan-procedure-facts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+          "dataset.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "choices.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "timeout-before-start-full_only": {
+      "sources": {
+        "full": {
+          "sourceSha256": "6cda3a300def6ed2bf5fefeba39d59f830bcfa665dd2647cb2f17e0137007320",
+          "records": 5,
+          "types": [
+            "RUN_STARTED",
+            "GAME_OUTCOME",
+            "GAME_FINISHED",
+            "GAME_EXECUTION_FINISHED",
+            "RUN_FINISHED"
+          ],
+          "runStatus": "TIMEOUT",
+          "opportunities": null,
+          "observedChoices": 0,
+          "procedureFacts": 0
+        }
+      },
+      "artifacts": {
+        "full": {
+          "manifest.json": "f70aec265f7ec8aa810a87225cc484f6a505dd4b2af216a881487afe63eef99e",
+          "coverage.md": "d779291b642c73dfad525c81c533757815ac66465c072f3ddc1c8910fb684664",
+          "coverage.json": "9fac6166aac7ccd69779895709e3662e345073025a1372190ce338a4000f00fd",
+          "mulligan-procedure-facts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "validation.json": "8aa4ea8192df07789c17a0757bdb622e8dd0ad3313fd5d83561ae13c79d9edd9",
+          "dataset.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "choices.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  }
+}
