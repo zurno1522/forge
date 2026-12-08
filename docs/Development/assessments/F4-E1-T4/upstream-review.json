@@ -1,0 +1,30 @@
+{
+  "pr": 12713,
+  "url": "https://github.com/Card-Forge/forge/pull/12713",
+  "state": "open",
+  "merged": false,
+  "head": "02022a35170d0616261e12690e5915e080eef900",
+  "repository": "fuzzy1450/forge",
+  "master": "7940c81b91f53c965dad5bc7a26bdf43a6ffa72e",
+  "masterControllerBlob": "16e0d058c5f1c254f89645e3fc8815904cd7cbab",
+  "changedFiles": [
+    "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java",
+    "forge-ai/src/main/java/forge/ai/simulation/ComboPlan.java",
+    "forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloStormTest.java",
+    "forge-gui-desktop/src/test/java/forge/ai/simulation/OpeningHandTest.java"
+  ],
+  "patchSha256": "137eb639022d2f6c6c0037e3f6983a519c9d8feb6f4429a81392d1613c9bbfb5",
+  "searchResults": [
+    {
+      "number": 12713,
+      "title": "AI mulligan: stop counting tucked cards twice",
+      "url": "https://github.com/Card-Forge/forge/pull/12713"
+    },
+    {
+      "number": 2677,
+      "title": "Speed up London Mulligan when you just want to mulligan again.",
+      "url": "https://github.com/Card-Forge/forge/pull/2677"
+    }
+  ],
+  "qualification": "Pinned source, current open proposal and complete four-file patch review plus scoped search; no exhaustive branch absence or upstream runtime execution."
+}

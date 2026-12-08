@@ -1150,18 +1150,29 @@ public class PlayerControllerAi extends PlayerController {
         final var observation = mulliganObservation;
         final var invocation = observation == null ? null : observation.claimNative(false);
         try {
+            final int stillToReturn = cardsStillToReturn(cardsToReturn);
             if (brains.useSmartMulligan()) {
                 if (observation != null) { observation.nativePolicy(invocation, AiMulliganObservation.Path.SMART); }
                 try {
-                    return OpeningHand.keep(player, player.getCardsIn(ZoneType.Hand), cardsToReturn,
+                    return OpeningHand.keep(player, player.getCardsIn(ZoneType.Hand), stillToReturn,
                             firstPlayer == player, brains.deckPlan(player), brains.getIntProperty(AiProps.MULLIGAN_THRESHOLD));
                 } catch (final RuntimeException e) {
                     // fall back to the standard rule below
                 }
                 if (observation != null) { observation.nativePolicy(invocation, AiMulliganObservation.Path.SMART_FALLBACK); }
             } else if (observation != null) { observation.nativePolicy(invocation, AiMulliganObservation.Path.STANDARD); }
-            return !ComputerUtil.wantMulligan(player, cardsToReturn);
+            return !ComputerUtil.wantMulligan(player, stillToReturn);
         } finally { if (observation != null) { observation.releaseNative(invocation); } }
+    }
+
+    /**
+     * Pending part of the service's whole rule tuck. London already tucked while drawing;
+     * an overfull Houston-style hand still has cards above the starting maximum to return.
+     * Backported from upstream PR #12713, retaining raw callback/observation arguments.
+     */
+    private int cardsStillToReturn(final int cardsToReturn) {
+        final long overMaximum = (long) player.getCardsIn(ZoneType.Hand).size() - player.getMaxHandSize();
+        return (int) Math.max(0L, Math.min(cardsToReturn, overMaximum));
     }
 
     @Override

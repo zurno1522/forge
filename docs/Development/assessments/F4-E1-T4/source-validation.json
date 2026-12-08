@@ -1,0 +1,57 @@
+{
+  "task": "F4-E1-T4",
+  "incrementStatus": "Complete (scoped), source/module",
+  "taskStatus": "In progress: clean-source paired export gate remains",
+  "baseRevision": "182a111e854",
+  "upstreamHead": "02022a35170d0616261e12690e5915e080eef900",
+  "red": {
+    "cases": 55,
+    "passed": 35,
+    "failed": 20,
+    "log": "/workspace/work/mulligan-keep-count-backport/red.log"
+  },
+  "green": {
+    "javaCases": 369,
+    "engineCases": 11,
+    "desktopCases": 358,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "/workspace/work/mulligan-keep-count-backport/regressions.log"
+  },
+  "newCases": {
+    "controller": 27,
+    "upstreamEngineService": 1,
+    "twoRedrawCollector": 1
+  },
+  "precommitArtifacts": {
+    "streams": 15,
+    "pairedFiveArtifactSets": 7,
+    "rawSecondTuckCount": 2,
+    "entryHandSize": 5,
+    "qualification": "Dirty-source fixtures, actual service/collector with controlled smart policy; administrative timeout."
+  },
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/PlayerControllerAi.java": "3f7196902578159d2d1ff4185899d98c4ccbcb36cca0fc4098ba05b1feeba1a4",
+    "forge-ai/src/main/java/forge/ai/simulation/ComboPlan.java": "ff82ac66971b7e3c03d07100f463e15b93a745f6ff04c53b8359670163edeeae",
+    "forge-gui-desktop/src/test/java/forge/ai/AiMulliganKeepCountTest.java": "24546dde4852e3af1d1192640c82ae37d3757b27f9f1cc33a11400d7d72757d0",
+    "forge-gui-desktop/src/test/java/forge/ai/simulation/OpeningHandTest.java": "89dfed16017631b9a9d74a75fe1f25af31932425e0fa22224a4f625e176f1a70",
+    "forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloStormTest.java": "d3ae3c8dc485ebb8ab6572b6e688b880a673a1d76539a9f08d641c45703ec7b5",
+    "forge-gui-desktop/src/test/java/forge/view/SimulationMulliganEngineEvidenceTest.java": "f62ba117119ae741e77ad9d67e05fb9671b71c48b0d8273a91a1aed77416657a"
+  },
+  "review": {
+    "currentDemonstratedDefectsRemaining": [],
+    "adaptations": [
+      "Existing observation/native method/path/finally hooks retained",
+      "Wide hand-minus-maximum subtraction",
+      "Explicit London setup/restoration in upstream regression"
+    ],
+    "preserved": [
+      "Public callback and frozen RULE_TUCK_TOTAL remain raw",
+      "Same computed pending count through smart fallback",
+      "Existing human/rule/default/custom dispatch",
+      "Independent keep/bottom questions, actual closes/moves/source/writer receipts"
+    ],
+    "next": "Clean committed module/export/old-header/paired gate before T4 completion; no campaign or population selection."
+  }
+}

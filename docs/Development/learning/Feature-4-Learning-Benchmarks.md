@@ -429,3 +429,17 @@ entries only. **F4-E1-T4 is next:** recheck/reproduce the existing upstream
 London keep-count proposal, then backport the appropriate correction with
 provenance and real native tests. T5/T6 and D1 keep their own dependencies; no
 benchmark population, corpus or learner is inferred from these baseline fixes.
+
+## Upstream mulligan backport source/module gate
+
+F4-E1-T4 source/module increment is Complete (scoped):
+[review](Mulligan-Keep-Count-Backport-Review.md),
+[receipt](../assessments/F4-E1-T4/source-validation.json). Existing upstream
+#12713 head `02022a35170d0616261e12690e5915e080eef900` supplies normalization
+and companion tutor-storm behavior; local hooks/raw requests are preserved and
+subtraction widened. Twenty failures in 55 pre-backport native cases reproduce
+the problem; **369 Java cases** now pass. Two-redraw native/collector coverage
+retains raw count two and five cards while scorers receive zero pending tucks.
+Fifteen dirty-source exports/seven paired artifact sets agree. No current defect
+remains. **T4 stays In progress** for committed clean-source export/old-header/
+receipt gate. No duplicate upstream PR, corpus, campaign or learner is selected.
