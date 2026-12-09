@@ -63,3 +63,20 @@ actual lists, partitions and seed identities remain unfrozen. F4-E2-T1-ST2 owns
 preflight against historical effective seeds, seat/opponent coverage, schedule
 identity and split leakage. F4-E4-T1-ST2 owns observed starting-player and
 participant evidence. Preserve incomplete games in assigned denominators.
+
+## Preflight command
+
+Run `python3 tools/commander-benchmark/schedule.py plan.json` to print the
+materialized schedule. Supply version COMMANDER_PLAN_V1, four distinct canonical
+SHA-256 strings in decks (focal first), partition development/calibration/evaluation,
+condition H/H or H/M, excludedSeeds covering historical and other partitions,
+and a nonempty blocks array. Each block supplies a signed Java long seed,
+opponentOrder (uniform pre-sample 0 through 5 in permutation order of the three
+opponents) and a pre-sampled boolean candidateFirst. Launch order alternates
+within the block. Preserve the sampling provenance with the frozen plan.
+The tool checks supplied identities and effective seed overlap. Corpus curation
+still owns completeness of the exclusion set, deck resolution and the independent
+sampling procedure. The plan digest scopes slot IDs to their exact assignment.
+
+[Schedule materializer](../../../tools/commander-benchmark/schedule.py) ·
+[Behavioral tests](../../../tools/commander-benchmark/test_schedule.py)

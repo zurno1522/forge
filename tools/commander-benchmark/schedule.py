@@ -1,0 +1,93 @@
+"""Materialize a known-matchup schedule from a predeclared V1 design."""
+import argparse
+import hashlib
+import itertools
+import json
+import re
+from pathlib import Path
+
+
+def digest(value):
+    encoded = json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
+
+
+def load_json(path):
+    def unique_fields(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"duplicate JSON field: {key}")
+            result[key] = value
+        return result
+
+    with path.open(encoding="utf-8") as stream:
+        return json.load(stream, object_pairs_hook=unique_fields)
+
+
+def effective_seed(seed):
+    if type(seed) is not int or not -(2**63) <= seed < 2**63:
+        raise ValueError("game seed must be a signed Java long")
+    return seed % (2**48)
+
+
+def build_schedule(plan):
+    """Each block has an independently supplied seed and pre-sampled opponent order."""
+    fields = {"version", "decks", "partition", "condition", "excludedSeeds", "blocks"}
+    if not isinstance(plan, dict) or plan.keys() != fields or plan["version"] != "COMMANDER_PLAN_V1":
+        raise ValueError("expected a COMMANDER_PLAN_V1 plan with all required fields")
+    if plan["partition"] not in ("development", "calibration", "evaluation"):
+        raise ValueError("unknown partition")
+    if plan["condition"] not in ("H/H", "H/M"):
+        raise ValueError("unknown comparison condition")
+    decks = plan["decks"]
+    if (not isinstance(decks, list) or len(decks) != 4
+            or not all(isinstance(d, str) and re.fullmatch("[a-f0-9]{64}", d) for d in decks)
+            or len(set(decks)) != 4):
+        raise ValueError("expected four distinct canonical deck SHA-256 digests, focal first")
+    if not isinstance(plan["excludedSeeds"], list):
+        raise ValueError("excludedSeeds must list previously used or reserved game seeds")
+    reserved = {effective_seed(seed) for seed in plan["excludedSeeds"]}
+    blocks = plan["blocks"]
+    if not isinstance(blocks, list) or not blocks:
+        raise ValueError("expected at least one block")
+    slots = []
+    orders = list(itertools.permutations(decks[1:]))
+    for index, block in enumerate(blocks):
+        if not isinstance(block, dict) or block.keys() != {"seed", "opponentOrder", "candidateFirst"}:
+            raise ValueError(f"invalid block {index}")
+        seed = effective_seed(block["seed"])
+        if seed in reserved:
+            raise ValueError(f"effective Java game seed reused in block {index}")
+        reserved.add(seed)
+        order = block["opponentOrder"]
+        if type(order) is not int or not 0 <= order < len(orders) or type(block["candidateFirst"]) is not bool:
+            raise ValueError(f"invalid opponent/arm order in block {index}")
+        seats = [decks[0], *orders[order]]
+        for rotation in range(4):
+            arms = ["control", "candidate"]
+            if block["candidateFirst"] != bool(rotation % 2):
+                arms.reverse()
+            for arm in arms:
+                policies = ["H"] * 4
+                if arm == "candidate" and plan["condition"] == "H/M":
+                    policies[rotation] = "M"
+                slots.append({"id": f"{index}/{rotation}/{arm}", "block": index,
+                              "rotation": rotation, "arm": arm, "seed": block["seed"],
+                              "seats": seats.copy(), "focalSeat": rotation + 1, "policies": policies})
+            seats = seats[-1:] + seats[:-1]
+    return {"version": "COMMANDER_SCHEDULE_V1", "planDigest": digest(plan), "slots": slots}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("plan", type=Path)
+    args = parser.parse_args()
+    try:
+        print(json.dumps(build_schedule(load_json(args.plan)), indent=2))
+    except (OSError, ValueError) as error:
+        parser.exit(2, f"{error}\n")
+
+
+if __name__ == "__main__":
+    main()
