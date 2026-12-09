@@ -1,0 +1,65 @@
+# First known-matchup corpus and seat schedule
+
+F4-E2-T1 design. Use a single focal list A and three opponents B, C and D.
+Record exact main/commander sections, quantities, resolved card versions,
+canonical deck digests and the shipped rules/card-script revision. Verify
+regular four-player Commander registration, legality, starting life and
+banlist snapshot. A partner pair remains one deck/participant. Exclude planes.
+The public format condition is a pickup pod without added pregame disclosures.
+Personal observations from previous games do not carry across assignments.
+
+## Partition and power review
+
+Tag archive games and already inspected seeds as development. Select four
+lists with a written comparable-power rationale. Keep baseline-only development
+observations of game length, functional opening hands, plan execution, interaction
+and wins by deck/starting position. Consistent early wins merit investigating
+the matchup, the pilot and timeout rates before attributing them to deck power.
+Deck provenance (including precon) alone cannot decide the bracket. Record list
+changes and rationale. Freeze the pod before sampling the evaluation schedule.
+Evaluation with these lists estimates performance in a known matchup on fresh
+seeds. Future unseen-deck claims need separately held-out deck families.
+
+Keep calibration and evaluation seed sets disjoint from development and each
+other. Assign complete blocks, plus their games, traces, decisions and replays,
+to one partition. Check effective RNG seeds as well as manifest IDs: the current
+CLI initializes java.util.Random from a long, whose internal seed uses 48 bits.
+Longs differing only above bit 47 generate the same initial Random stream.
+Replays and full/filtered outputs remain attached to the original slot. Record
+seed generator/version, sampling provenance and arm-order randomization.
+
+## A block of eight assigned games
+
+Sample a fresh seed and an opponent order uniformly from the six permutations
+of B/C/D before running either policy. For order B,C,D the rows are:
+
+| Rotation | Seats 1 through 4 | Focal seat | Arms |
+| --- | --- | ---: | --- |
+| 0 | A B C D | 1 | H, M |
+| 1 | D A B C | 2 | H, M |
+| 2 | C D A B | 3 | H, M |
+| 3 | B C D A | 4 | H, M |
+
+Use the same seed and seating in both arms of each row. Within a block,
+rotation reuses that seed intentionally. Both arms get every focal seat and the
+same cyclic neighbors. Randomizing opponent order across blocks allows different
+neighbors. Interleave arms according to a predeclared balanced order to limit
+machine drift. The independent sample size is the number of blocks. H/H integrity
+qualification uses the identical schedule machinery with equal policies in the
+two distinct arm slots.
+
+Let the engine select the first player normally. The coin-toss recipient, seat 1
+and player who actually takes the first turn can differ. Observe the original
+game's first turn and report the seat/deck/start cross-tab by arm, missing starts
+and within-pair disagreement. Do not resample a game after seeing who started,
+override a legitimate card effect, or claim exact observed balance from rotation.
+If exact first-player balancing is required for a later claim, qualify a separate
+pregame assignment intervention. This design balances assigned seats and targets
+balanced starts in expectation under seat symmetry.
+
+**Review.** Rotation alone would leave opponents in a single cyclic order.
+Block-level permutation addresses that design gap. Numeric precision, budget,
+actual lists, partitions and seed identities remain unfrozen. F4-E2-T1-ST2 owns
+preflight against historical effective seeds, seat/opponent coverage, schedule
+identity and split leakage. F4-E4-T1-ST2 owns observed starting-player and
+participant evidence. Preserve incomplete games in assigned denominators.

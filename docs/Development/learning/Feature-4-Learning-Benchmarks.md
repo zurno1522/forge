@@ -331,7 +331,7 @@ These are source findings, not newly reproduced runtime defects or a selected
 policy patch. Keep their qualification in these concrete campaign prerequisites:
 
 - **F4-E2-T1 — Design corpus partitions and seat/starting-player schedule**
-  (Planned; waits for population/arms). Deliver canonical deck/family/seed/split
+  (In progress). **F4-E2-T1-ST1 Complete (scoped)** for the [corpus and rotation design](Commander-Corpus-and-Rotation.md). **F4-E2-T1-ST2 Planned** for schedule materialization/preflight. Deliver canonical deck/family/seed/split
   identities and balanced arm/deck/seat exposure with separately observed
   starting player. Existing seat swaps do not alone prove balanced first-player
   exposure. Acceptance: schedule and overlap audit before candidate outcomes,
