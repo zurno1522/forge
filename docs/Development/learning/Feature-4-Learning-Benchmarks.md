@@ -345,7 +345,7 @@ policy patch. Keep their qualification in these concrete campaign prerequisites:
   before results. Validate actual analysis with controlled known outcomes/status
   cases; never relabel timeout/error as a draw reward.
 - **F4-E4-T1 — Qualify the execution path and participant-arm provenance**
-  (Planned; waits for charter/E2/E3). Evaluate reuse/adaptation of standard
+  (In progress). **F4-E4-T1-ST1 Complete (scoped)** for the [runner and calibration design](Commander-Runner-Qualification.md). **F4-E4-T1-ST2 Planned** for four-seat policy binding and native evidence. **F4-E4-T1-ST3 Planned** for reference-machine qualification after strict containment and corpus selection. Evaluate reuse/adaptation of standard
   SimulateMatch, per-player overrides and the existing A/B harness. Deliver a
   concrete runner/provenance design before code: resolved per-participant profiles/
   overrides/search settings, actual activity, source/seed/deck/seat/command hashes,

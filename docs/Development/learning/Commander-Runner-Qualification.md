@@ -1,0 +1,71 @@
+# Qualifying the Commander comparison runner
+
+F4-E4-T1 design increment. Implement a dedicated one-game benchmark entry using
+the normal Commander registration and match engine. Reuse Default profile
+loading, RegisteredPlayer.forCommander, Match.createGame and native controller
+overrides. The legacy simulator wraps a game in a timeout that invokes
+finishAsDraw both on expiry and during finalization. A strict child must own its
+lifecycle separately. The duel A/B harness has a different format, outcome
+convention and registration scheme.
+
+## Evidence required for a result
+
+1. Freeze the parent manifest before launch. Bind run and unique attempt IDs,
+   block/rotation/arm, ordered canonical deck digests, focal deck, format/rules
+   and information condition, seed, source/build/script/profile fingerprints,
+   exact child arguments and runtime limits. Reserve a fresh attempt directory.
+2. Register exactly four distinct participants and resolve each seat by its
+   actual RegisteredPlayer. Use the same identity for profile loading, setting
+   the controller overrides, winner mapping and observing the first turn.
+   Reject missing, duplicate or unexpected entries before play. Store participant
+   IDs from the registration map, never parse a player display name.
+3. Before any chooser runs, record the resolved game flags, profile/default
+   properties and per-player override values for all four seats. At the native
+   gates attribute reached search, completion, fallback and unavailable activity
+   evidence by participant. A frozen assignment can legitimately have no reached
+   search. Distinguish measured zero from unavailable measurement.
+4. At natural completion require four-seat binding, actual starting participant
+   (or explicit pre-start termination), native outcome and authenticated attempt
+   identity by parent-owned path plus manifest digest. Validate the required
+   child receipt after exit, then publish the parent disposition once. Engine
+   events remain in emitted order. Optional full/filtered tracing can supply
+   diagnostics from the same game. Each attempt still counts once.
+5. Keep host/runner reliability, duration and all scheduled slots visible even
+   if the child dies before opening its trace. An exit code of zero alone is
+   insufficient. Refuse unknown versions and mismatched/partial receipts. An
+   unknown start on a censored slot remains unknown.
+
+## Resource calibration
+
+Use serialized, isolated children first. Record host model, effective CPU quota
+and affinity, memory limit, OS/JDK, GC/heap flags, build and storage. Classify
+results by actual machine. A cloud result does not establish a typical home
+machine's capacity. Start with the intended personal/reference system when
+available. A second representative configuration is needed for distribution
+claims. Avoid prescribing a replacement computer from this design.
+
+Measure parent monotonic launch-to-reap wall time, child initialization,
+gameplay, terminal cleanup, process CPU and peak resident memory with units and
+measurement source. Mark unsupported measures missing. Count cache warmup and
+setup separately, interleave H/H and H/M on development seeds, and retain cold
+starts, failures and short circuits. Keep trace mode fixed. For each proposed
+operating limit report completed/assigned, reached work, median and tail duration,
+memory and the fraction censored by cause for each arm. Record timeout durations
+as censored; they cannot estimate the uncapped tail by themselves.
+
+Use those observations to propose common game/wall/heap/concurrency limits and
+the number of independent blocks affordable within a stated session budget.
+Include startup, failed attempts and reap in total cost. If limits mostly censor
+one arm, revise on development data or narrow the experiment before freezing.
+Publish the limits, measurement precision and claim scope together. No numeric
+budget or average-user benchmark has been measured in this design.
+
+**Review.** The existing trace maps lobby identity to 1-based participant ID,
+but the controller can disable or pause MC midgame. A settings snapshot alone
+cannot establish participation in actual decisions. F4-E4-T1-ST2 owns the
+four-seat registration/assignment and exposure evidence. F4-E4-T1-ST3 owns actual
+development calibration after containment, a runnable matchup and a designated
+reference system are available.
+
+[Simulation source inventory](Benchmark-Evidence-Inventory.md) ·
+[Participant identity map](../../../forge-gui-desktop/src/main/java/forge/view/SimulationTraceRun.java)
