@@ -7,59 +7,23 @@ implementation work.
 
 ## Current authorization envelope
 
-The user has paused isolated implementation to settle decisions that could cause
-rework. **Current work is F4-E1-T1 decision reconciliation and discussion**, recorded
-in [Benchmark-Scope-Decisions](Benchmark-Scope-Decisions.md). Accepted: four-player
-regular Commander as the primary target, known decks/matchups initially, and
-benchmark-scoped abandonment with externally supervised per-game processes.
-Planechase stays excluded. No repeated scope approval is needed for that accepted
-containment approach; **F4-E4-T3's execution-scope blocker is removed**. Its fatal
-propagation/completion/status/resource/interface contract is still to be designed
-before bounded runtime increments.
+Development has resumed. Work the four-player Commander comparison designs in
+order and review each increment separately. The initial pod uses four known
+decklists judged to occupy a similar power bracket. Select the actual lists in
+development play before freezing the evaluation schedule. No named bracket or
+individual deck has been selected. See the [scope decisions](Benchmark-Scope-Decisions.md).
 
-D3 is partial: deck/archetype-sensitive play is desired, but exact opponent and
-H/MC configurations remain open. D4 is partial: personal hardware with an
-average-user distribution goal needs measured reference/budget proposals. D5/D7
-retain win-oriented success plus investigation of intermediate advantage; no
-weights, statistical targets or training objective were selected. D6 and other
-D8 details follow the concrete multiplayer comparison design. F5 is unselected.
+1. F4-E1-T9 defines the [native policy comparison](Commander-Pod-Comparison.md).
+2. F4-E3-T1 specifies the paired win comparison, incomplete results and uncertainty.
+3. F4-E4-T1 specifies participant provenance and a reference-machine calibration.
+4. F4-E4-T3 specifies the strict single-game child and worker completion boundary.
+5. F4-E2-T1 specifies the corpus, partitions, seat rotations and observed starts.
 
-Prioritize the cross-cutting designs before more isolated policy work: deck-aware
-comparison F4-E1-T9, multiplayer metrics/advantage F4-E3-T1, resource/runner design
-F4-E4-T1 and accepted containment contract F4-E4-T3. F4-E2-T1 can now design four
-seats, with final opponents/schedule still dependent on D3. F2-E1-T7 owns proposed
-card/deck representation design under permitted-view constraints. These are
-owned design dependencies, not authorization for a campaign, new heuristics,
-representation capture, learner or arbitrary parameter selection in this turn.
-
-Current discussion refinement: the layered deck profile is accepted in principle.
-F4-E1-T9 clarifies pilot instance versus reusable policy/version versus deck plan;
-F5-E1-T1 still owns the shared/per-deck learned-weight choice. F4-E3-T1 must include
-the user's multiplayer tradeoff: eliminating a weak opponent versus retaining
-their possible interaction against a stronger rival. Record uncertain information,
-timing and each opponent's own incentives; select no cooperation reward or
-automatic elimination/spare rule. See the expanded scope decision record.
-
-The user additionally identifies familiar-pod knowledge: an opponent's winning
-plan and likely key cards may be known imperfectly from earlier play, without
-knowledge of the full current 99. F2-E1-T8 now owns the permitted prior/belief
-contract before opponent-aware inputs are implemented. F4-E2-T1 binds equivalent
-observer-specific starting familiarity and any separately selected history/update
-protocol. Pod power is acknowledged as important but its range is still unset.
-No full-list inspection, shared private knowledge or runtime memory is selected.
-
-Opponent knowledge also covers LGS pickup games: baseline format/commander
-expertise and public pregame power/win-condition disclosures do not require
-personal familiarity. F2-E1-T8 distinguishes these sources from private history
-and current facts, including uncertain claims and multiple commander archetypes.
-F4-E2-T1 must declare starting knowledge/disclosures for fair comparisons; no
-conversation engine, hidden-list inspection or trust-weight implementation follows.
-
-Completed source-pinned baseline work remains: draw/repeat-count, keep-count,
-bottom tally and classic free-artifact corrections. F4-E1-T5's worker audit
-confirmed the still-open native containment defect. F3-E4-T7 owns canonical
-count migration; F4-E1-T8 owns other upstream policy subsets. Initial F1/F2/F3
-scopes remain delivered; diagnostic completion does not widen model inputs.
+Keep design deliveries separate from qualification of the actual runner. The
+accepted execution scope is benchmark-only game abandonment with external
+per-game supervision. F2-E1-T8 owns additional opponent-belief inputs. F5 still
+requires a separately selected family and objective. Development/calibration
+material, including the Doctor Who deck, stays outside held-out seed evidence.
 
 ## Historical completion records
 

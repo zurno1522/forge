@@ -538,7 +538,7 @@ source modelling, callback/recording contracts and input mutation.
 
 ## F4-E1-T9: deck-aware comparator and opponent policy design
 
-**Planned design**, following [accepted scope and clarifications](Benchmark-Scope-Decisions.md).
+**Complete (scoped), comparator design.** See the [working matchup and source review](Commander-Pod-Comparison.md), following [accepted scope and clarifications](Benchmark-Scope-Decisions.md).
 Contribution to the comparator charter: distinguish deck/archetype strategy from
 Monte Carlo resource settings, and define a reproducible four-player opponent
 population. Reuse/audit DeckPlan, CommanderPlan, ComboPlan and existing per-player

@@ -27,17 +27,16 @@ creates an explicit version change, not a gain credited to learning.
 
 The primary target is now **four-player regular Commander**. Duels can serve as
 cheaper development checks, without establishing multiplayer performance.
-Planechase remains excluded. Exact rules/life/banlist and intended pod power range
-still need a declared configuration. General Magic heuristics remain useful
+Planechase remains excluded. The initial four lists should be of comparable power. Exact lists and the rules/life/banlist snapshot are due at corpus qualification. General Magic heuristics remain useful
 foundations, with specific strategy and evaluation geared toward Commander.
 
 ## Decision register
 
 | Decision | Current state / proposal | Decision owner / dependency |
 | --- | --- | --- |
-| D1: population/player count | **ACCEPTED: four-player regular Commander.** Duels are development checks; Planechase excluded. Exact rules/pod power range remain. | User scope choice recorded in [current decisions](Benchmark-Scope-Decisions.md); F4-E2-T1 can design four-seat corpus/rotation. |
+| D1: population/player count | **ACCEPTED: four-player regular Commander.** Duels are development checks; Planechase excluded. Use a matched-power pod. Exact lists and rules remain. | User scope choice recorded in [current decisions](Benchmark-Scope-Decisions.md); F4-E2-T1 can design four-seat corpus/rotation. |
 | D2: claim/generalization | **ACCEPTED initial scope: known decks and matchups.** Use new declared evaluation seeds/partitions; similarity/transfer is an investigation, not a result. | F4-E2-T1 and proposed F2-E1-T7 representation design. |
-| D3: arms/opponents | **PARTIAL:** deck/archetype-sensitive play preferred; opponents can differ. Propose holding each assigned opponent policy stable across comparisons. Exact H/MC configurations and mixture remain open. | F4-E1-T9 comparator/strategy design, then F4-E4-T1 binding. |
+| D3: arms/opponents | **PARTIAL:** deck/archetype-sensitive play preferred; opponents can differ. Propose holding each assigned opponent policy stable across comparisons. The [working comparison](Commander-Pod-Comparison.md) fixes three H opponents and varies only the focal MC master switch. | F4-E1-T9 comparator/strategy design, then F4-E4-T1 binding. |
 | D4: resource meaning/limits | **PARTIAL:** personal hardware first, consider average-user distribution. No numeric limits or reference machine supplied. | F4-E4-T1 calibration/resource proposal; distinguish initialization, evaluation and cleanup costs. |
 | D5: precision/meaningful gain/runtime cap | **OPEN:** win-oriented intent accepted; useful effect, confidence and runtime/stopping limits still unset. | F4-E3-T1 design after concrete opponent/resource proposals. |
 | D6: corpus/partitions/rotation | UNMATERIALIZED. Four-player known-deck scope accepted; deck/pod/seed roles and balanced seat/start blocks need design. | F4-E2-T1; final schedule also depends on D3/resources. |
