@@ -106,6 +106,20 @@ new eligibility or demonstrated generalization is selected. Depends on the
 selected F5 family/objective and relevant F2 capability for runtime adoption;
 F4-E2-T1 owns deck-family partition/leakage rules, not this representation.
 
+**F2-E1-T8 — Specify familiar-opponent knowledge and belief inputs** — **Planned design**, from the user's [familiar-pod clarification](Benchmark-Scope-Decisions.md#familiar-pod-knowledge-and-uncertainty).
+Contribution: represent approved prior strategy/card familiarity and current
+observations without upgrading uncertain or stale knowledge to hidden-state facts.
+Deliver observer-local provenance, current-versus-historical semantics, permitted
+prior sources, uncertainty/staleness and update/forgetting rules, plus versioned
+capability/refusal boundaries before runtime inputs. Distinguish deck membership,
+current location and inferred likelihood. No full hidden-list/hand/order lookup,
+shared private knowledge, automatic eligibility or memory architecture is selected.
+Acceptance: changed decks and stale/wrong memories, equivalent-information policy
+comparisons, private/public observer separation and future-information refusal
+are specified for actual-module validation. F4-E2-T1 owns familiarity conditions,
+history partitions and any cross-game adaptation schedule; F5-E1-T1 owns eventual
+learning updates. Existing diagnostic captures are not promoted by this task.
+
 COV-003 typed-request receipt implementation has its primary home in F2-E2-T1;
 this epic reuses it as a dependency. Privacy/timing-specific repairs remain in
 F2-E1-T1, including

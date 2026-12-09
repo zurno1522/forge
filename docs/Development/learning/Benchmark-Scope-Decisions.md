@@ -77,6 +77,47 @@ view: knowing a matchup in the experiment manifest does not grant the policy
 access to opponents' hidden hands or complete decklists. Any broader observation
 requires its own F2 contract, versioning and eligibility work before training.
 
+## Familiar-pod knowledge and uncertainty
+
+The user agrees that pod power needs consideration; no particular power range
+has been selected. They clarify that regular pod members may know an opponent's
+winning plan and likely key/game-changing cards without knowing the full current
+99. Record this as the intended familiar-pod scenario for design, not permission
+to read current hidden deck state or to assume remembered cards are still present.
+
+F2-E1-T8 owns a proposed knowledge contract distinguishing current observed facts,
+general commander/archetype priors, and observer-specific familiarity from approved
+earlier games or explicitly declared pregame knowledge. Each remembered/inferred
+claim needs a source and uncertainty/staleness meaning. A previously seen card
+is evidence about possible deck contents, not proof it is in the current deck,
+hand or a particular library position. Deck updates may invalidate old beliefs.
+An unobserved card is not thereby absent. Inference from public clues is allowed
+only under its declared contract; the actual hidden list is not a lookup oracle.
+
+Knowledge is local to the observing pilot: one participant's private observation
+or familiarity must not silently become the whole pod's shared knowledge. Public
+current-game reveals can update supported beliefs; a card revealed earlier need
+not remain in its revealed location after subsequent game actions. Opponents'
+strategies and willingness to answer a shared threat remain uncertain even when
+their general plan is familiar. A pilot may prepare for a likely answer without
+claiming the opponent currently holds it.
+
+F4-E2-T1 must bind the declared familiarity condition and starting knowledge to
+each observer before comparisons. Proposed initial qualification gives compared
+policy versions equivalent starting information and keeps hidden runtime changes
+from rewriting their priors. Priors must be sourced without inspecting the
+upcoming hidden decklist or future test outcomes. Cross-game memory updates,
+if later enabled, require an explicit adaptation/history protocol and partitions;
+they are distinct from ordinary within-game observation and model-weight updates.
+
+Review distinction: unfamiliar, publicly inferred and historically familiar
+opponents are different evaluation conditions. Exact prior construction,
+confidence/decay, memory representation and update rules remain design choices.
+No new runtime feature, model input eligibility, exact card-count probability or
+online-learning mechanism is selected. Validate future contracts with stale or
+wrong memories, changed hidden lists, asymmetric observers and future-information
+refusal rather than tests that simply reproduce a supplied hidden decklist.
+
 ## Wins, position value and learning feedback
 
 **Accepted design principle:** the user explicitly agrees to keep outcomes and

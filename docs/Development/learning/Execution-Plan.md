@@ -40,6 +40,14 @@ their possible interaction against a stronger rival. Record uncertain informatio
 timing and each opponent's own incentives; select no cooperation reward or
 automatic elimination/spare rule. See the expanded scope decision record.
 
+The user additionally identifies familiar-pod knowledge: an opponent's winning
+plan and likely key cards may be known imperfectly from earlier play, without
+knowledge of the full current 99. F2-E1-T8 now owns the permitted prior/belief
+contract before opponent-aware inputs are implemented. F4-E2-T1 binds equivalent
+observer-specific starting familiarity and any separately selected history/update
+protocol. Pod power is acknowledged as important but its range is still unset.
+No full-list inspection, shared private knowledge or runtime memory is selected.
+
 Completed source-pinned baseline work remains: draw/repeat-count, keep-count,
 bottom tally and classic free-artifact corrections. F4-E1-T5's worker audit
 confirmed the still-open native containment defect. F3-E4-T7 owns canonical
