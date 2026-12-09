@@ -559,3 +559,12 @@ D5/D7/D8 remain partial/open as recorded in the current charter; D9 is unselecte
 The user's current priority is this design reconciliation, not more isolated
 native-policy changes. F4-E3-T1 will separate game wins, diagnostic advantage
 estimates and eventual F5 training feedback; no combined reward weight is implied.
+
+F4-E1-T9 clarification from the user's follow-up: distinguish one active pilot
+instance per seat from a reusable policy/version and its deck profile. Categorize
+policy method/version/configuration separately from deck archetype; shared versus
+per-deck learned weights remains F5-E1-T1. F4-E3-T1 must consider both benefits of
+eliminating an opponent and the loss of their potential interaction against a
+stronger rival, with uncertain capability, timing and self-interested behavior.
+The [recorded enchantment example](Benchmark-Scope-Decisions.md) is a required
+future scenario family, not a rule to spare weak players or grant hidden knowledge.

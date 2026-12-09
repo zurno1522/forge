@@ -23,6 +23,22 @@ and still-open opponent/resource choices. F5's family/objective remains separate
 
 ## Deck-aware strategy and stable comparisons
 
+The user accepts the layered deck-profile direction (general strategy, engines,
+winning routes, card roles and search settings). Exact schema, classifiers and
+parameters remain design work. Their follow-up asks whether one deck has one
+pilot and whether pilots themselves are categorized; that question does not
+select separate learned weights for every deck or multiple mandatory pilot styles.
+
+Use explicit proposed terminology: a pilot instance controls one player's deck
+in a game; a pilot policy/version is the decision-making implementation that can
+be reused across instances; a deck profile supplies strategy/context. Comparing
+baseline and candidate on one deck means assigning different policy versions
+in separate games, not two pilots making competing decisions for one seat.
+F4-E1-T9/E4-T1 must identify policy method/version, configuration and assigned
+deck separately. Deck archetypes and policy identity are different dimensions.
+F5-E1-T1 still decides shared deck-conditioned versus deck-specific learned
+weights; no one-model-per-deck architecture is inferred from a seat assignment.
+
 An opponent's configuration comprises its deck, strategy/profile, search settings
 and supported information policy. These can differ across the three opponents.
 An aggressive token deck, a controlling spells deck and a combo deck need not
@@ -82,6 +98,35 @@ and calibrated, describe current evaluator output as a heuristic position score.
 Candidate factors include usable mana, deployable cards, board quality, available
 interaction, commander/engine access, combo progress and opponents' immediate
 winning threats. Context and multiplayer incentives can reverse their value.
+
+The user's multiplayer counterexample adds a required contextual evaluation:
+eliminating an opponent reduces competition but also removes that opponent's
+potential interaction with the remaining players. A mono-black player may be
+able to eliminate a weak green/white player while another white/blue player's
+enchantment hinders the pod. Whether to eliminate now depends on the full
+continuation, including the weak player's chance and incentive to answer the
+enchantment, their opportunity to act, the benefits they gain if it is removed,
+the cost/exposure of eliminating them, and the remaining players' winning threats.
+Preserving that player is an option with costs and uncertainty, not a general
+instruction to spare weak opponents. Eliminating them is likewise not an
+unconditional advantage bonus or a reward for the pilot independently of winning.
+
+F4-E3-T1 owns diagnostic specification/validation of these competing interests;
+F4-E1-T9 owns declared opponent behavior assumptions; F5-E1-T1 owns any future
+learned action/value objective. Opponents retain their own win-oriented incentives:
+potential shared benefit is not an alliance or an obligation to help. Colors and
+archetypes are uncertain capability priors, not proof of a specific answer in
+hand; public/revealed evidence and actual timing/mana constraints matter. Known
+matchup manifests do not authorize hidden-hand/deck access. Mono-black is not
+assumed categorically unable to answer an enchantment.
+
+Future meaningful scenario qualification must include both directions: eliminating
+the weak player improves the focal player's prospects, or preserving them retains
+valuable interaction against a stronger rival. Include answer availability,
+timing, incentives and recovery/exposure variants under the supported permitted
+view. Do not manufacture fixed action labels from colors or require the pilot to
+save the weak player in every version. No payoff matrix, numeric probability,
+new heuristic, negotiation protocol or cooperation reward is selected here.
 
 To judge an action, compare alternatives from the same permitted decision state
 using a qualified evaluator/search; report uncertainty and supported action scope.

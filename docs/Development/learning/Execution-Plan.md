@@ -32,6 +32,14 @@ card/deck representation design under permitted-view constraints. These are
 owned design dependencies, not authorization for a campaign, new heuristics,
 representation capture, learner or arbitrary parameter selection in this turn.
 
+Current discussion refinement: the layered deck profile is accepted in principle.
+F4-E1-T9 clarifies pilot instance versus reusable policy/version versus deck plan;
+F5-E1-T1 still owns the shared/per-deck learned-weight choice. F4-E3-T1 must include
+the user's multiplayer tradeoff: eliminating a weak opponent versus retaining
+their possible interaction against a stronger rival. Record uncertain information,
+timing and each opponent's own incentives; select no cooperation reward or
+automatic elimination/spare rule. See the expanded scope decision record.
+
 Completed source-pinned baseline work remains: draw/repeat-count, keep-count,
 bottom tally and classic free-artifact corrections. F4-E1-T5's worker audit
 confirmed the still-open native containment defect. F3-E4-T7 owns canonical
