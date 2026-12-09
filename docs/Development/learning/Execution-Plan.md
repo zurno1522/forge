@@ -7,34 +7,36 @@ implementation work.
 
 ## Current authorization envelope
 
-The latest user instruction authorizes continuing through the documented list
-until work cannot proceed, with a separate review/commit per item, repairs of
-current/prior-scope defects before progressing, and new gaps owned/reprioritized.
-F3 initial diagnostics, charter proposal and F4-E1-T3/T4 baseline corrections
-are Complete (scoped). F4-E1-T6 is now Complete (scoped): the
-[standard-bottom review](Standard-Mulligan-Bottom-Review.md) records the native
-reproduction, targeted upstream tally correction and unchanged recording semantics.
-**F4-E1-T5 is Complete (scoped), audit only**: the
-[worker review](Evaluation-Worker-Lifecycle-Review.md) confirms a native containment
-defect with recording disabled. **F4-E4-T2 is Complete (scoped), design only**: its
-[containment proposal](Evaluation-Worker-Containment-Design.md) recommends strict
-benchmark-scoped abandonment and per-game process supervision. F4-E4-T3 is blocked
-on explicit execution-scope direction before the material lifecycle/failure
-contract or runtime changes. A trace cutoff or bounded join does not stop native
-mutation. **F4-E1-T8-ST1 is Complete (scoped)**, independent upstream policy source
-[dependency inventory](Upstream-Mulligan-Policy-Inventory.md). **ST2 classic zero-cost artifact correction is Complete (scoped)**;
-[native review](Classic-Mulligan-Mana-Source-Review.md) records 12 failures before
-and 360 Java cases passing after targeted upstream adoption. The next priority is
-F4-E4-T3, blocked on the pending worker-containment execution-scope choice; its
-material lifecycle changes are not selected by the diagnostic or policy audits.
-Canonical callback, broader mana strategy and variant adoption remain separate
-scope. D1 still needs a population answer; no campaign/model is selected. F3-E4-T7 and F4-E1-T8 retain canonical count
-migration and additional upstream mulligan policy review.
+The user has paused isolated implementation to settle decisions that could cause
+rework. **Current work is F4-E1-T1 decision reconciliation and discussion**, recorded
+in [Benchmark-Scope-Decisions](Benchmark-Scope-Decisions.md). Accepted: four-player
+regular Commander as the primary target, known decks/matchups initially, and
+benchmark-scoped abandonment with externally supervised per-game processes.
+Planechase stays excluded. No repeated scope approval is needed for that accepted
+containment approach; **F4-E4-T3's execution-scope blocker is removed**. Its fatal
+propagation/completion/status/resource/interface contract is still to be designed
+before bounded runtime increments.
 
-Broader lineage/learning inputs, model authority, training objective and benchmark
-campaigns retain their named prerequisite designs. F4-E1-T1 is a delivered design
-proposal, not an authorized experiment. No unsupported domain or
-permission follows from these diagnostic completions.
+D3 is partial: deck/archetype-sensitive play is desired, but exact opponent and
+H/MC configurations remain open. D4 is partial: personal hardware with an
+average-user distribution goal needs measured reference/budget proposals. D5/D7
+retain win-oriented success plus investigation of intermediate advantage; no
+weights, statistical targets or training objective were selected. D6 and other
+D8 details follow the concrete multiplayer comparison design. F5 is unselected.
+
+Prioritize the cross-cutting designs before more isolated policy work: deck-aware
+comparison F4-E1-T9, multiplayer metrics/advantage F4-E3-T1, resource/runner design
+F4-E4-T1 and accepted containment contract F4-E4-T3. F4-E2-T1 can now design four
+seats, with final opponents/schedule still dependent on D3. F2-E1-T7 owns proposed
+card/deck representation design under permitted-view constraints. These are
+owned design dependencies, not authorization for a campaign, new heuristics,
+representation capture, learner or arbitrary parameter selection in this turn.
+
+Completed source-pinned baseline work remains: draw/repeat-count, keep-count,
+bottom tally and classic free-artifact corrections. F4-E1-T5's worker audit
+confirmed the still-open native containment defect. F3-E4-T7 owns canonical
+count migration; F4-E1-T8 owns other upstream policy subsets. Initial F1/F2/F3
+scopes remain delivered; diagnostic completion does not widen model inputs.
 
 ## Historical completion records
 

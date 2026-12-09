@@ -5,8 +5,11 @@ Document identity: BENCHMARK_CHARTER_DRAFT_V1. Source inventory baseline
 `3f52c7b10dd`; options delivered in `47bc6d34633`.
 [Inventory](Benchmark-Evidence-Inventory.md), [comparison options](Benchmark-Comparison-Options.md),
 [review receipt](../assessments/F4-E1-T1/charter-review.json).
-This document selects no population, deck/seed list, comparator, numeric budget,
-model/objective or experiment. A completed proposal is not an approved campaign.
+The original V1 proposal and its receipt remain historical design evidence.
+[Current user decisions](Benchmark-Scope-Decisions.md) select four-player regular
+Commander, known decks/matchups initially, and benchmark-scoped abandon/process
+containment. Deck/seed lists, exact comparator/resources/metrics and a learning
+objective remain unresolved. A completed proposal is not an approved campaign.
 
 ## Question and proposed stages
 
@@ -22,25 +25,24 @@ common heuristic settings, decks/rules, nonfocal policies and observation policy
 frozen across the comparison. Changing a baseline bug/preset/resource bundle
 creates an explicit version change, not a gain credited to learning.
 
-The candidate first populations are two-player Commander, four-player Commander
-and two-player Constructed. Two-player Commander is the proposed smaller starting
-point for the user's decks; that recommendation is not the population decision.
-Use regular Commander first if Commander is selected; Planechase is excluded.
-Declare rules/life/banlist and player count rather than silently adopting a
-different format convention.
+The primary target is now **four-player regular Commander**. Duels can serve as
+cheaper development checks, without establishing multiplayer performance.
+Planechase remains excluded. Exact rules/life/banlist and intended pod power range
+still need a declared configuration. General Magic heuristics remain useful
+foundations, with specific strategy and evaluation geared toward Commander.
 
 ## Decision register
 
 | Decision | Current state / proposal | Decision owner / dependency |
 | --- | --- | --- |
-| D1: population/player count | **OPEN; user question pending.** Three explicit options above. | User scope choice; blocks concrete F4-E2-T1 corpus/seat design. |
-| D2: claim/generalization | OPEN. Propose familiar-deck/new-seed evaluation first; separately held-out deck-family evaluation is a broader claim. | User intent + F4-E2-T1; no exposed seeds relabeled test. |
-| D3: arms/opponents | OPEN. Propose H versus one frozen MC configuration after same-policy qualification; eventual learned focal arm is separate F5 work. | F4-E1 / F4-E4-T1; choose MC on/default versus max explicitly. |
-| D4: resource meaning/limits | OPEN. Recommend common allowed operational limits and report actual compute; fixed effort needs additional qualification. No numeric limits chosen. | User acceptable runtime + F4-E1/E4; historical 90/45-second arms are not an equal-limit benchmark. |
-| D5: precision/meaningful gain/runtime cap | OPEN. Fix interval-width or other justified precision objective and stopping plan before sample size. No arbitrary game count or threshold. | User claim/runtime + F4-E3-T1. |
-| D6: corpus/partitions/rotation | UNMATERIALIZED. Canonical decks/families, new game identities, train/selection/final-test roles and balanced observed seat/start blocks. | F4-E2-T1 after D1–D3. |
-| D7: outcome scoring/uncertainty | UNSET. Normal wins/losses/draws, multiplayer scoring and independent block unit need population-specific specification. | F4-E3-T1 after D1/D3/D5. |
-| D8: capture/runtime manifest | OPEN. Same explicit capture policy/version/settings across arms; declare process isolation and actual resource boundaries. | F4-E4-T1 after settled charter/E2/E3; no implementation selected here. |
+| D1: population/player count | **ACCEPTED: four-player regular Commander.** Duels are development checks; Planechase excluded. Exact rules/pod power range remain. | User scope choice recorded in [current decisions](Benchmark-Scope-Decisions.md); F4-E2-T1 can design four-seat corpus/rotation. |
+| D2: claim/generalization | **ACCEPTED initial scope: known decks and matchups.** Use new declared evaluation seeds/partitions; similarity/transfer is an investigation, not a result. | F4-E2-T1 and proposed F2-E1-T7 representation design. |
+| D3: arms/opponents | **PARTIAL:** deck/archetype-sensitive play preferred; opponents can differ. Propose holding each assigned opponent policy stable across comparisons. Exact H/MC configurations and mixture remain open. | F4-E1-T9 comparator/strategy design, then F4-E4-T1 binding. |
+| D4: resource meaning/limits | **PARTIAL:** personal hardware first, consider average-user distribution. No numeric limits or reference machine supplied. | F4-E4-T1 calibration/resource proposal; distinguish initialization, evaluation and cleanup costs. |
+| D5: precision/meaningful gain/runtime cap | **OPEN:** win-oriented intent accepted; useful effect, confidence and runtime/stopping limits still unset. | F4-E3-T1 design after concrete opponent/resource proposals. |
+| D6: corpus/partitions/rotation | UNMATERIALIZED. Four-player known-deck scope accepted; deck/pod/seed roles and balanced seat/start blocks need design. | F4-E2-T1; final schedule also depends on D3/resources. |
+| D7: outcome scoring/uncertainty | **PARTIAL:** winning is best; user wants to investigate good-play/advantage evaluation. No weighted metric or training reward selected. | F4-E3-T1: game outcome versus position estimate; F5-E1-T1: eventual objective. |
+| D8: capture/runtime manifest | **PARTIAL:** benchmark-scoped abandonment plus per-game process supervision accepted. Capture policy, resources and supervisor/status contract remain. | F4-E4-T3 scope permission resolved; F4-E4-T1 overall qualification. |
 | D9: learned family/objective/checkpoint | NOT SELECTED / not a current arm. | F5-E1-T1 with applicable F2 capability and accepted F4 protocol. |
 
 These are scope/measurement choices, not an implicit permission to fill values
@@ -126,8 +128,8 @@ full/filtered views of one run from becoming duplicate samples.
 
 | Gate | Owner / state | Acceptance before a campaign |
 | --- | --- | --- |
-| Population and comparison choices | D1–D5 OPEN | Actual selections and intended claim/runtime, not merely this proposal. |
-| Applicable native baseline behavior | F4-E1-T3–T6 Planned; T2/T7 repaired | Recheck upstream, reproduce/classify and resolve applicable draw/mulligan/worker concerns before freezing affected baselines. Keep source/repair identities separate. |
+| Population and comparison choices | D1/D2 accepted; D3–D5 partial/open | Actual selections and intended claim/runtime, not merely this proposal. |
+| Applicable native baseline behavior | T2/T3/T4/T6/T7 scoped corrections delivered; T5 audit confirms open containment defect | Recheck upstream, reproduce/classify and resolve applicable draw/mulligan/worker concerns before freezing affected baselines. Keep source/repair identities separate. |
 | Corpus/schedule | F4-E2-T1 Planned | Accepted partitions, overlap checks and verified arm/deck/seat/start balance. |
 | Scoring/dispositions/uncertainty | F4-E3-T1 Planned | Population-specific metrics, honest status/censor handling and justified stopping/precision. |
 | Execution/provenance | F4-E4-T1 Planned | Real module qualification before selected runner changes; distinct native draw/timeout/error, per-participant settings/activity and complete schedule receipts. |
@@ -141,6 +143,7 @@ are reusable. No new current charter gap remains unowned.
 
 Design completion means this proposal, evidence inventory, options, explicit
 choices and dependency owners are reviewable. It does not close F4 or authorize
-a campaign. The immediate next dependency is D1, the pending population choice;
-then select the corresponding E2/E3 design work with the remaining decisions
-still visible. F5 stays last.
+a campaign. Current next work is reconciling accepted scope, deck-aware comparison and
+multiplayer metrics/resource designs before the containment implementation
+contract. D1 is resolved; exact opponents, limits and scoring remain visible.
+F5 stays last.

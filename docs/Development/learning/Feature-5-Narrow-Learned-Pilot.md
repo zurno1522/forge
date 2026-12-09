@@ -25,6 +25,14 @@ granting hidden-information access, inferring all legal actions from heuristic
 candidate lists, updating weights silently during a game or promising a minimum
 win-rate gain before the benchmark design exists.
 
+The user's [current direction](Benchmark-Scope-Decisions.md) targets four-player
+Commander and initially known decks/matchups, with winning as the best outcome
+and interest in deck-aware advantage/transfer. This does not yet select a learned
+family, architecture, card taxonomy or weighted reward. F2-E1-T7 owns proposed
+representations; F4-E1-T9 owns native/comparator opponent strategy; F4-E3-T1 owns
+benchmark outcome versus diagnostic value. F5-E1-T1 must justify any intermediate
+training signal and check for proxy exploitation before training.
+
 ## Epic tree
 
 ### F5-E1: Bounded pilot scope and learning objective

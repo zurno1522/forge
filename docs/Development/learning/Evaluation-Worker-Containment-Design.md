@@ -1,6 +1,8 @@
 # F4-E4-T2: evaluation-worker containment design
 
-**Complete (scoped), reviewable design proposal. Runtime repair not selected.**
+**Complete (scoped), approach now accepted; runtime repair not implemented.**
+The user accepted benchmark-scoped abandonment/process supervision in the
+[scope decision record](Benchmark-Scope-Decisions.md).
 Contribution: specify the ownership/failure boundary needed to qualify an
 affected benchmark execution path. The [native audit](Evaluation-Worker-Lifecycle-Review.md)
 demonstrates real late cleanup with recording disabled; its 77-case gate is
@@ -132,13 +134,12 @@ process isolation alone does not prevent current-game continuation, and Future
 cancellation is not the native completion witness. Both are incorporated above.
 No runtime behavior has been implemented or claimed validated by this design.
 
-**F4-E4-T3 — Blocked pending execution-scope choice:** inventory fatal propagation
+**F4-E4-T3 — Scope accepted; contract design remains:** inventory fatal propagation
 and define/version the strict-mode/supervisor interface, then select bounded
-runtime increments with the acceptance above. The required choice is whether to
-use the recommended benchmark-scoped abandon/process boundary, accept cooperative
-completion with potentially unbounded cleanup, or undertake broader speculative
-state isolation. This materially changes lifecycle/failure/resource behavior;
-the [planning rules](Plan-Governance.md#execute-only-the-selected-work) require
-explicit direction before dependent runtime work. F4-E3-T1 and F4-E4-T1 retain
-scoring and overall runner qualification; D1 and the remaining charter decisions
-still block campaign execution. F3-E4-T7 and F4-E1-T8 remain independent work.
+runtime increments with the acceptance above. The user accepted the recommended
+benchmark-scoped abandon/process boundary; do not request that permission again.
+Numeric resource limits, completion/catch/cleanup/status details and actual
+implementation qualification remain. Current user direction prioritizes decision
+review before more implementation. F4-E3-T1 and F4-E4-T1 retain scoring and overall
+runner qualification; four-player scope is accepted but remaining charter choices
+still prevent a campaign. F3-E4-T7 and F4-E1-T8 retain independent ownership.

@@ -92,6 +92,20 @@ positive/refused examples and behavior-based producer/reader validation plan.
 No earlier/later hand reconstruction, default draw-profile permission or global
 readiness flip. Separate future scope beyond completed DRAW_COUNT_REQUEST_V1.
 
+**F2-E1-T7 — Design reusable card/deck role representations** — **Planned design**,
+from the user's [scope discussion](Benchmark-Scope-Decisions.md). Contribution:
+specify representations that may support transfer across similar cards/decks
+without leaking information or duplicating existing native classifiers. Audit
+engine definitions, DeckPlan/CommanderPlan/ComboPlan and permitted static/contextual
+attributes; compare multi-role tags and future learned representations. Own-deck,
+public and hidden-opponent information must remain explicitly distinguished.
+Deliver a versioned representation proposal, provenance/visibility boundaries,
+contextual-role/unknown cases and meaningful validation design before any new
+capture/model input. No card taxonomy implementation, embedding architecture,
+new eligibility or demonstrated generalization is selected. Depends on the
+selected F5 family/objective and relevant F2 capability for runtime adoption;
+F4-E2-T1 owns deck-family partition/leakage rules, not this representation.
+
 COV-003 typed-request receipt implementation has its primary home in F2-E2-T1;
 this epic reuses it as a dependency. Privacy/timing-specific repairs remain in
 F2-E1-T1, including

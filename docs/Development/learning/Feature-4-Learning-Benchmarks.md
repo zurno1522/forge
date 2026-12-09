@@ -52,9 +52,10 @@ being mistaken for a better policy.
 Deliverable: a versioned charter naming the decision/format/deck population,
 heuristic and optional Monte Carlo reference configurations, candidate-pilot
 metadata requirements, resource comparison policy, success criteria, stopping
-rule and unsupported claims. The initial population and whether Monte Carlo is
-a primary or secondary comparator remain open decisions, not defaults selected
-by this document.
+rule and unsupported claims. Four-player regular Commander is now the accepted
+primary population in the [scope decisions](Benchmark-Scope-Decisions.md). Whether
+Monte Carlo is a primary or secondary comparator and its exact configuration
+remain open.
 
 Acceptance: a reviewer can reconstruct every arm's settings and say which
 comparison supports each proposed conclusion. Wall-clock limits, search effort,
@@ -386,7 +387,9 @@ tests, baseline corrections, corpus/seed assignments, numeric limits or learning
 model/objective were selected or run. Link/ID/scope/dependency/whitespace review
 passes; current findings have E2/E3/E4 or existing baseline-audit owners.
 
-**Campaign ready: NO.** D1 population is pending the user response. It is the
+**Historical proposal handoff; campaign ready: NO.** D1 was pending at original
+completion and is now resolved by the [scope decisions](Benchmark-Scope-Decisions.md).
+At that original handoff it was the
 immediate prerequisite for concrete F4-E2-T1 corpus/seat and corresponding E3
 metric designs; remaining arm/runtime/precision choices stay explicit. Do not
 substitute a default answer or silently implement the existing-harness repairs.
@@ -510,10 +513,11 @@ boundary; F4-E3-T1 owns eventual scoring/disposition rules.
 
 ## F4-E4-T3: strict worker containment contract and selected runtime increments
 
-**Blocked pending execution-scope direction**, before affected benchmark runtime
-qualification. F4-E4-T2's [proposal](Evaluation-Worker-Containment-Design.md)
-recommends benchmark-scoped game abandonment plus externally supervised per-game
-processes; alternatives retain explicit latency/isolation tradeoffs. Deliver
+**Planned contract; execution scope accepted.** The user's decision recorded in
+[scope decisions](Benchmark-Scope-Decisions.md) accepts benchmark-scoped game
+abandonment plus externally supervised per-game processes. The scope-permission
+blocker is removed; source/catch/completion/interface design remains before
+implementation. Deliver
 fatal-propagation/catch and cleanup inventory, native completion ownership,
 strict-mode/supervisor/status/version/resource contract and bounded implementation
 increments before runtime changes. Acceptance: actual native callers cannot
@@ -531,3 +535,27 @@ F4-E1-T8-ST2 **Complete (scoped) increment**: [classic free-artifact source revi
 require their own bounded adoption/qualification plan. Original [plan](Classic-Mulligan-Mana-Source-Plan.md).
 Audit/backport only the upstream classic predicate, preserving current smart
 source modelling, callback/recording contracts and input mutation.
+
+## F4-E1-T9: deck-aware comparator and opponent policy design
+
+**Planned design**, following [accepted scope and clarifications](Benchmark-Scope-Decisions.md).
+Contribution to the comparator charter: distinguish deck/archetype strategy from
+Monte Carlo resource settings, and define a reproducible four-player opponent
+population. Reuse/audit DeckPlan, CommanderPlan, ComboPlan and existing per-player
+controls. Opponents can have distinct deck-specific configurations; hold each
+assigned policy or declared distribution stable across focal comparisons.
+
+Deliver a supported strategy/profile/search matrix, opponent/deck/power-band
+proposal, one explicit primary comparator configuration and dependency handoff to
+F4-E2-T1/E4-T1. Identify native versus learner permitted information and unknown
+matchup behavior. No universal opponent profile, automated role classifier,
+heuristic weight changes or new policy authority is selected. Acceptance: distinct
+deck-aware opponents are allowed, treatment attribution and seat/start rotation
+are explicit, runtime calibration remains separate, and remaining scope choices
+are reviewable before implementation.
+
+Current D1/D2 are accepted and containment scope permission is resolved. D3/D4/
+D5/D7/D8 remain partial/open as recorded in the current charter; D9 is unselected.
+The user's current priority is this design reconciliation, not more isolated
+native-policy changes. F4-E3-T1 will separate game wins, diagnostic advantage
+estimates and eventual F5 training feedback; no combined reward weight is implied.

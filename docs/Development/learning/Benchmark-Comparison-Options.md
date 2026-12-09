@@ -1,5 +1,10 @@
 # F4-E1-T1-ST2: benchmark population, comparisons and resource options
 
+Historical proposal: [current scope decisions](Benchmark-Scope-Decisions.md) now
+select four-player regular Commander and known decks/matchups initially. The
+two-player-first recommendation below is superseded; other options remain design
+background, not unanswered population scope or automatically selected settings.
+
 **Complete (scoped), proposal with decisions open.** Depends on the
 [source inventory](Benchmark-Evidence-Inventory.md). No option below is a selected
 campaign, corpus, numeric budget, success threshold or F5 objective. The pending
