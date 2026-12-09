@@ -48,6 +48,13 @@ observer-specific starting familiarity and any separately selected history/updat
 protocol. Pod power is acknowledged as important but its range is still unset.
 No full-list inspection, shared private knowledge or runtime memory is selected.
 
+Opponent knowledge also covers LGS pickup games: baseline format/commander
+expertise and public pregame power/win-condition disclosures do not require
+personal familiarity. F2-E1-T8 distinguishes these sources from private history
+and current facts, including uncertain claims and multiple commander archetypes.
+F4-E2-T1 must declare starting knowledge/disclosures for fair comparisons; no
+conversation engine, hidden-list inspection or trust-weight implementation follows.
+
 Completed source-pinned baseline work remains: draw/repeat-count, keep-count,
 bottom tally and classic free-artifact corrections. F4-E1-T5's worker audit
 confirmed the still-open native containment defect. F3-E4-T7 owns canonical

@@ -85,6 +85,22 @@ winning plan and likely key/game-changing cards without knowing the full current
 99. Record this as the intended familiar-pod scenario for design, not permission
 to read current hidden deck state or to assume remembered cards are still present.
 
+The user further clarifies that this knowledge is also relevant to LGS pickup
+games with strangers. Format experience and publicly visible commander/card
+knowledge are a baseline source of strategy and likely-card expectations;
+personal familiarity is optional additional evidence, not a prerequisite for
+opponent modelling. Knowing a commander's printed abilities is a fact, while
+inferring which of its possible strategies this particular deck follows is a
+belief that can change as play unfolds.
+
+Distinguish general format/commander knowledge, public pregame disclosures of
+power or winning routes, private historical familiarity, and current-game
+observations. A pregame statement is a sourced player claim that may be approximate
+or incomplete, not an automatic verified decklist or knowledge of current card
+locations. Publicly shared claims can be available to the whole pod, while
+private memories/observations retain their observer boundaries. No natural-language
+negotiation system or automatic trust weighting is selected by this distinction.
+
 F2-E1-T8 owns a proposed knowledge contract distinguishing current observed facts,
 general commander/archetype priors, and observer-specific familiarity from approved
 earlier games or explicitly declared pregame knowledge. Each remembered/inferred
@@ -111,7 +127,11 @@ if later enabled, require an explicit adaptation/history protocol and partitions
 they are distinct from ordinary within-game observation and model-weight updates.
 
 Review distinction: unfamiliar, publicly inferred and historically familiar
-opponents are different evaluation conditions. Exact prior construction,
+opponents are different evaluation conditions. Public pregame-disclosure scenarios
+must also be explicit; a disclosed scenario input is different from silently
+deriving an opponent profile from its hidden current list. Pickup-game knowledge
+must remain useful without an opponent's identity or any personal history.
+Exact prior construction,
 confidence/decay, memory representation and update rules remain design choices.
 No new runtime feature, model input eligibility, exact card-count probability or
 online-learning mechanism is selected. Validate future contracts with stale or
