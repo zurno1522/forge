@@ -55,6 +55,11 @@ class OutcomeAnalysisTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             analyze(self.plan, dict(self.results, planDigest="foreign"), .05)
 
+    def test_results_from_different_execution_config_cannot_be_pooled(self):
+        revised = dict(self.plan, executionConfigDigest="f" * 64)
+        with self.assertRaisesRegex(ValueError, "exact schedule"):
+            analyze(revised, self.results, .05)
+
     def test_confidence_radius_uses_blocks_not_eight_times_as_many_games(self):
         import math
         self.plan["blocks"] = [dict(self.plan["blocks"][0], seed=i) for i in range(32)]

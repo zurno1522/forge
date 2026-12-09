@@ -5,7 +5,7 @@ from schedule import build_schedule
 
 
 def pod_plan():
-    return {"version": "COMMANDER_PLAN_V1", "decks": [c * 64 for c in "abcd"],
+    return {"version": "COMMANDER_PLAN_V1", "executionConfigDigest": "e" * 64, "decks": [c * 64 for c in "abcd"],
             "partition": "development", "condition": "H/M", "excludedSeeds": [-1],
             "blocks": [{"seed": 19, "opponentOrder": 0, "candidateFirst": True}]}
 

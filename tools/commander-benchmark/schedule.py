@@ -33,13 +33,16 @@ def effective_seed(seed):
 
 def build_schedule(plan):
     """Each block has an independently supplied seed and pre-sampled opponent order."""
-    fields = {"version", "decks", "partition", "condition", "excludedSeeds", "blocks"}
+    fields = {"version", "executionConfigDigest", "decks", "partition", "condition", "excludedSeeds", "blocks"}
     if not isinstance(plan, dict) or plan.keys() != fields or plan["version"] != "COMMANDER_PLAN_V1":
         raise ValueError("expected a COMMANDER_PLAN_V1 plan with all required fields")
     if plan["partition"] not in ("development", "calibration", "evaluation"):
         raise ValueError("unknown partition")
     if plan["condition"] not in ("H/H", "H/M"):
         raise ValueError("unknown comparison condition")
+    config = plan["executionConfigDigest"]
+    if not isinstance(config, str) or not re.fullmatch("[a-f0-9]{64}", config):
+        raise ValueError("expected a frozen execution configuration SHA-256 digest")
     decks = plan["decks"]
     if (not isinstance(decks, list) or len(decks) != 4
             or not all(isinstance(d, str) and re.fullmatch("[a-f0-9]{64}", d) for d in decks)

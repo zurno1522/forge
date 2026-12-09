@@ -69,7 +69,7 @@ participant evidence. Preserve incomplete games in assigned denominators.
 Run `python3 tools/commander-benchmark/schedule.py plan.json` to print the
 materialized schedule. Supply version COMMANDER_PLAN_V1, four distinct canonical
 SHA-256 strings in decks (focal first), partition development/calibration/evaluation,
-condition H/H or H/M, excludedSeeds covering historical and other partitions,
+condition H/H or H/M, executionConfigDigest (SHA-256 of the frozen engine, policies, resource, rules and information manifest), excludedSeeds covering historical and other partitions,
 and a nonempty blocks array. Each block supplies a signed Java long seed,
 opponentOrder (uniform pre-sample 0 through 5 in permutation order of the three
 opponents) and a pre-sampled boolean candidateFirst. Launch order alternates
@@ -80,3 +80,5 @@ sampling procedure. The plan digest scopes slot IDs to their exact assignment.
 
 [Schedule materializer](../../../tools/commander-benchmark/schedule.py) ·
 [Behavioral tests](../../../tools/commander-benchmark/test_schedule.py)
+
+Review of the report handoff found that two schedules with identical seeds and seats could otherwise pool results across different builds or operating limits. The required configuration digest now scopes the plan and each result to that execution contract. Reuse the exporter’s deckSha256 for names, counts and sections. Bind exact deck files, printings and ruleset separately in the execution manifest.
