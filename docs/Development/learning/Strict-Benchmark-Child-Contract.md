@@ -1,0 +1,80 @@
+# Strict benchmark child and disposition V1
+
+F4-E4-T3 design for a dedicated supervised JVM running exactly one Commander
+game. Desktop matches, general simulation, multi-game and tournament entry
+points keep their existing lifecycle. The parent binds a unique attempt ID,
+protocol version, manifest digest, child executable and limits before launch.
+A new attempt directory is exclusively created. Only the parent publishes a
+terminal disposition. Restart recovery must fail closed on an existing attempt.
+
+## Native ownership and terminal transfer
+
+Use the existing FutureTask, native deadline and cancellation/join allowance.
+A successful get follows completion of the entire callable, including the
+worker-side cleanup and observer finally. Keep the actual result, including an
+approved prefix returned on worker-caught Expired. On failed get, request cancel,
+join with the existing allowance and check for termination of that *specific*
+dedicated thread. Observed thread death after start is a conservative completion
+witness, including cancellation before run. A still-live thread might have ended
+its callable. To avoid aborting on Future bookkeeping, publish an independent
+completion flag in the outermost callable finally, after all native and observer
+cleanup. If the thread is alive and completion unproved, the strict child must
+terminate. Skip Thread.stop in strict mode. Re-establish interruption when the
+waiting thread was interrupted. Do not read mutable game state for diagnostics
+after losing exclusive access.
+
+Use a process terminal transfer at the failing native boundary in the dedicated
+child. Reserve exit code 86 for EVALUATION_ABANDONED in V1. Runtime.halt avoids
+unwinding through fallback or shutdown hooks using the invalid game. Enable
+only inside the dedicated supervised entry before starting the game and apply
+to nested evaluators in that process. No desktop preference or ordinary profile
+may switch this on. If terminal transfer cannot complete the caller must stay
+parked until external kill. The parent deadline handles a stuck JVM. Do not rely
+on printing, flushing a trace or allocating another game object before abort.
+
+| Source boundary inspected | Strict path requirement |
+| --- | --- |
+| AiController single-choice wrapper, ETB/heuristic, main MC pool and reactive pool/fallback | Terminate at the shared worker boundary before an empty approval or refinement can return to any wrapper. |
+| Native canPlay/assessment finally, worker Expired and worker stats finally | Publish completion outside all of them. Observer failure cannot bypass cancellation/termination. |
+| Main/refinement RuntimeException catch, helper RuntimeException/Error observer callbacks, Future execution exception | A process transfer bypasses catches. Failure in pre-cancel diagnostics must still enter cleanup. A regular thrown sentinel crossing these catches is insufficient. |
+| SimulateMatch timed future, onTimeout cleanup, unconditional finally/finishAsDraw, log and trace close | Strict child runs the match directly with an independent watchdog/parent. Never call the legacy draw-finalization path on a lost worker or game timeout. |
+| Child bootstrap, scheduler and reporter | Only a parent-verified terminal envelope may contribute an outcome. Process exit by itself cannot authenticate a normal win. |
+
+## Supervisor and status
+
+First qualify on Linux with a direct child JVM, a parent-owned kill boundary
+covering all descendants (e.g. delegated cgroup v2), monotonic wall timeout
+from launch, and separate gameplay timeout from observed match start. Bound
+administrative cleanup time. Schedule at most one child initially. Other
+platforms require equivalent verified cleanup. A process group alone cannot
+prove termination of descendants allowed to start new sessions. If a deployment
+cannot enforce its process boundary, refuse strict qualification there.
+
+Freeze the attempt after the child has exited, been waited for, and the
+containment boundary is empty. On reap/containment failure stop further launches.
+Keep all observed causes. Use first applicable primary disposition in this order:
+
+| Parent disposition | Evidence |
+| --- | --- |
+| SUPERVISOR_FAILURE | Startup/lifecycle enforcement, durable publication or reap failed. Quarantine any unresolved child. |
+| EVALUATION_ABANDONED | Reserved strict child exit 86 observed. Retain a simultaneous timeout as an additional cause. |
+| TIMEOUT | Parent observed the gameplay or wall deadline before verified completion. Record the clock and any child exit. |
+| CHILD_FAILURE | Abnormal child exit without a more specific disposition. |
+| INVALID_EVIDENCE | Clean exit with missing, foreign, contradictory or unsupported required receipts. |
+| NORMAL | Verified matching assignment, clean exit, valid engine outcome and required receipts. |
+
+Slots never launched are UNSCHEDULED only in informal planning. Once assigned,
+report them as UNSTARTED. A pending slot cannot become a natural draw. If a kill
+prevents observation of the child reason, only report observed causes. A replay
+has its own identity. Preserve incomplete traces verbatim and keep schedule
+records outside the native event stream.
+
+**Review and implementation order.** Source review found diagnostic work on the
+failed-get path *before* cancel/join (including decision callbacks and stack
+printing). F4-E4-T3-ST2 must guarantee cleanup even if it fails, and qualify
+cooperative, noncooperative, pre-start and partial-result native paths.
+F4-E4-T3-ST3 owns the process boundary, child entry, real kill/reap tests,
+reserved exit and immutable versioned receipts. Expose strict mode only with
+both ends qualified. F4-E4-T1-ST2 binds actual four-seat policy evidence.
+Use the [native reproduction](Evaluation-Worker-Lifecycle-Review.md) and the
+[caller/process test matrix](Evaluation-Worker-Containment-Design.md#meaningful-implementation-acceptance).

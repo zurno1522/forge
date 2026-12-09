@@ -16,7 +16,7 @@ individual deck has been selected. See the [scope decisions](Benchmark-Scope-Dec
 1. F4-E1-T9 defines the [native policy comparison](Commander-Pod-Comparison.md).
 2. F4-E3-T1-ST1 delivers the [paired win and uncertainty specification](Commander-Outcome-Analysis.md). Actual reporting and numeric study targets remain.
 3. F4-E4-T1-ST1 delivers the [runner and resource calibration design](Commander-Runner-Qualification.md). Runtime participant evidence and calibration remain.
-4. F4-E4-T3 specifies the strict single-game child and worker completion boundary.
+4. F4-E4-T3-ST1 delivers the [strict child and disposition contract](Strict-Benchmark-Child-Contract.md). A real containment boundary and native termination tests precede activation.
 5. F4-E2-T1 specifies the corpus, partitions, seat rotations and observed starts.
 
 Keep design deliveries separate from qualification of the actual runner. The
