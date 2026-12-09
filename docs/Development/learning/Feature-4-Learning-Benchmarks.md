@@ -338,7 +338,7 @@ policy patch. Keep their qualification in these concrete campaign prerequisites:
   all game decisions remain in one partition and multiplayer blocks have a
   defined analysis unit. No decks/seeds or held-out corpus are selected yet.
 - **F4-E3-T1 — Specify benchmark dispositions, scoring and uncertainty**
-  (Planned; waits for population/comparison/precision). Separate natural draws,
+  (In progress). **F4-E3-T1-ST1 Complete (scoped)** for the [outcome and uncertainty design](Commander-Outcome-Analysis.md). **F4-E3-T1-ST2 Planned** for actual schedule-to-report validation, after the receipt interface. Reliability, confidence, useful improvement and resource targets await calibration. Separate natural draws,
   timeout, exception, rejected trace and incomplete schedule; retain reliability
   denominators and conditional-strength qualifications. Define whole-game/block
   units, multiplayer/draw scoring, precision/stopping and censoring treatment

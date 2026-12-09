@@ -14,7 +14,7 @@ development play before freezing the evaluation schedule. No named bracket or
 individual deck has been selected. See the [scope decisions](Benchmark-Scope-Decisions.md).
 
 1. F4-E1-T9 defines the [native policy comparison](Commander-Pod-Comparison.md).
-2. F4-E3-T1 specifies the paired win comparison, incomplete results and uncertainty.
+2. F4-E3-T1-ST1 delivers the [paired win and uncertainty specification](Commander-Outcome-Analysis.md). Actual reporting and numeric study targets remain.
 3. F4-E4-T1 specifies participant provenance and a reference-machine calibration.
 4. F4-E4-T3 specifies the strict single-game child and worker completion boundary.
 5. F4-E2-T1 specifies the corpus, partitions, seat rotations and observed starts.
