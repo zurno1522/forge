@@ -79,7 +79,8 @@ requires its own F2 contract, versioning and eligibility work before training.
 
 ## Wins, position value and learning feedback
 
-Keep three explicit outputs: actual game results for benchmark strength,
+**Accepted design principle:** the user explicitly agrees to keep outcomes and
+action assessments distinct. Keep three explicit outputs: actual game results for benchmark strength,
 intermediate advantage estimates for diagnosis/search, and an independently
 justified training objective. The user's interest in advantage does not select
 weights or make an existing heuristic score a ground-truth label.

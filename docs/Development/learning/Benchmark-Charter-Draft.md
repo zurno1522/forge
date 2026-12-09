@@ -41,7 +41,7 @@ foundations, with specific strategy and evaluation geared toward Commander.
 | D4: resource meaning/limits | **PARTIAL:** personal hardware first, consider average-user distribution. No numeric limits or reference machine supplied. | F4-E4-T1 calibration/resource proposal; distinguish initialization, evaluation and cleanup costs. |
 | D5: precision/meaningful gain/runtime cap | **OPEN:** win-oriented intent accepted; useful effect, confidence and runtime/stopping limits still unset. | F4-E3-T1 design after concrete opponent/resource proposals. |
 | D6: corpus/partitions/rotation | UNMATERIALIZED. Four-player known-deck scope accepted; deck/pod/seed roles and balanced seat/start blocks need design. | F4-E2-T1; final schedule also depends on D3/resources. |
-| D7: outcome scoring/uncertainty | **PARTIAL:** winning is best; user wants to investigate good-play/advantage evaluation. No weighted metric or training reward selected. | F4-E3-T1: game outcome versus position estimate; F5-E1-T1: eventual objective. |
+| D7: outcome scoring/uncertainty | **PARTIAL:** winning is best; separation of actual outcomes and action assessments is explicitly accepted. Investigate good-play/advantage evaluation. Numeric metrics, weights and training rewards remain unselected. | F4-E3-T1: game outcome versus position estimate; F5-E1-T1: eventual objective. |
 | D8: capture/runtime manifest | **PARTIAL:** benchmark-scoped abandonment plus per-game process supervision accepted. Capture policy, resources and supervisor/status contract remain. | F4-E4-T3 scope permission resolved; F4-E4-T1 overall qualification. |
 | D9: learned family/objective/checkpoint | NOT SELECTED / not a current arm. | F5-E1-T1 with applicable F2 capability and accepted F4 protocol. |
 
