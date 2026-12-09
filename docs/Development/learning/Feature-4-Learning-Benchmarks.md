@@ -513,7 +513,7 @@ boundary; F4-E3-T1 owns eventual scoring/disposition rules.
 
 ## F4-E4-T3: strict worker containment contract and selected runtime increments
 
-**In progress. F4-E4-T3-ST1 Complete (scoped)** for the [strict child contract](Strict-Benchmark-Child-Contract.md). **F4-E4-T3-ST2 Planned** for the native termination boundary and **F4-E4-T3-ST3 Planned** for supervisor/child integration and qualification. The user's decision recorded in
+**In progress. F4-E4-T3-ST1 Complete (scoped)** for the [strict child contract](Strict-Benchmark-Child-Contract.md). **F4-E4-T3-ST2 Planned** for the native termination boundary and **F4-E4-T3-ST3 In progress** for supervisor/child integration. The Linux process boundary qualifies live-supervisor reap of detached descendants. **F4-E4-T3-ST4 Planned** for outer ownership across supervisor death and crash recovery. The user's decision recorded in
 [scope decisions](Benchmark-Scope-Decisions.md) accepts benchmark-scoped game
 abandonment plus externally supervised per-game processes. The scope-permission
 blocker is removed; source/catch/completion/interface design remains before

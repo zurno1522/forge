@@ -1,0 +1,113 @@
+"""Measure and reap one Linux benchmark child and its descendants.
+
+Run in a fresh, single-purpose supervisor process. The JSON result is process
+evidence only. The caller still owns the schedule and validation of game receipts.
+"""
+import argparse
+import ctypes
+import json
+import math
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import time
+
+
+def become_subreaper():
+    if sys.platform != "linux" or len(list(Path("/proc/self/task").iterdir())) != 1:
+        raise RuntimeError("requires a fresh single-threaded Linux supervisor")
+    signal.signal(signal.SIGCHLD, signal.SIG_DFL)
+    try:
+        os.waitid(os.P_ALL, 0, os.WEXITED | os.WNOHANG | os.WNOWAIT)
+    except ChildProcessError:
+        pass
+    else:
+        raise RuntimeError("supervisor already owns a child")
+    # Linux reparents orphaned descendants to this process, including processes
+    # that started a new session. No other children may be launched here.
+    pr_set_child_subreaper = 36
+    libc = ctypes.CDLL(None, use_errno=True)
+    if libc.prctl(pr_set_child_subreaper, 1, 0, 0, 0) != 0:
+        code = ctypes.get_errno()
+        raise OSError(code, os.strerror(code))
+
+
+def direct_children():
+    children_file = Path("/proc/thread-self/children")
+    if children_file.exists():
+        return [int(value) for value in children_file.read_text().split()]
+    # Some Linux kernels omit the optional per-task children file.
+    mine = f"PPid:\t{os.getpid()}"
+    children = []
+    for entry in Path("/proc").iterdir():
+        if entry.name.isdecimal():
+            try:
+                if mine in (entry / "status").read_text(errors="replace").splitlines():
+                    children.append(int(entry.name))
+            except (FileNotFoundError, ProcessLookupError, PermissionError):
+                continue
+    return children
+
+
+def reap_descendants(deadline):
+    reaped = 0
+    while True:
+        try:
+            pid, _ = os.waitpid(-1, os.WNOHANG)
+        except ChildProcessError:
+            return reaped
+        if pid:
+            reaped += 1
+        else:
+            # Only signal our own unwaited children. A child that exits during
+            # this pass remains a zombie and its PID cannot be recycled.
+            for child_pid in direct_children():
+                try:
+                    os.kill(child_pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+            time.sleep(0.01)
+        if time.monotonic() >= deadline:
+            raise RuntimeError("descendant termination could not be verified before cleanup deadline")
+
+
+def supervise(command, wall_seconds, cleanup_seconds):
+    if not all(math.isfinite(x) and x > 0 for x in (wall_seconds, cleanup_seconds)):
+        raise ValueError("wall and cleanup limits must be finite and positive")
+    become_subreaper()
+    start = time.monotonic()
+    child = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=sys.stderr, start_new_session=True)
+    timeout = False
+    try:
+        child.wait(timeout=max(0, start + wall_seconds - time.monotonic()))
+    except subprocess.TimeoutExpired:
+        timeout = True
+    finally:
+        deadline = time.monotonic() + cleanup_seconds
+        if child.poll() is None:
+            child.kill()
+            child.wait(timeout=max(0, deadline - time.monotonic()))
+        descendants = reap_descendants(deadline)
+    return {"version": "COMMANDER_PROCESS_V1", "exitCode": child.returncode, "wallTimeout": timeout,
+            "descendantsReaped": descendants, "launchToReapSeconds": time.monotonic() - start}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--wall-seconds", type=float, required=True)
+    parser.add_argument("--cleanup-seconds", type=float, required=True)
+    parser.add_argument("command", nargs=argparse.REMAINDER)
+    args = parser.parse_args()
+    command = args.command[1:] if args.command[:1] == ["--"] else args.command
+    if not command:
+        parser.error("a direct child executable is required")
+    try:
+        print(json.dumps(supervise(command, args.wall_seconds, args.cleanup_seconds)))
+    except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as error:
+        parser.exit(2, f"supervisor failure: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

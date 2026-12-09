@@ -78,3 +78,29 @@ reserved exit and immutable versioned receipts. Expose strict mode only with
 both ends qualified. F4-E4-T1-ST2 binds actual four-seat policy evidence.
 Use the [native reproduction](Evaluation-Worker-Lifecycle-Review.md) and the
 [caller/process test matrix](Evaluation-Worker-Containment-Design.md#meaningful-implementation-acceptance).
+
+## Linux process boundary qualification increment
+
+[process_boundary.py](../../../tools/commander-benchmark/process_boundary.py) runs
+one direct process with wall and cleanup limits. A dedicated single-threaded
+Linux subreaper adopts orphaned descendants, including those that start new
+sessions. After the direct child exits or times out, it kills and waits for
+adopted children until the kernel reports ECHILD. If that proof fails, the
+command exits unsuccessfully and supplies no verified termination record.
+On success it emits process evidence including the child's actual exit code
+and observed timeout. This module does not classify a game as NORMAL.
+
+[Actual subprocess tests](../../../tools/commander-benchmark/test_process_boundary.py)
+exercise exit 0, reserved exit 86, deadline kill and detached grandchild
+termination on both clean exit and timeout. The first detached test uncovered a
+kernel without /proc/thread-self/children. The fallback locates direct children
+by kernel PPid and still requires the independent waitpid completion proof.
+
+A subreaper suffices for cleanup while the supervisor lives. If that supervisor
+itself is killed, its status and remaining children need an enclosing process
+owner. F4-E4-T3-ST4 owns fail-closed restart and proof of subtree cleanup across
+supervisor loss before campaign qualification. The selected Cloud host mounts
+cgroup v2 read-only and disallows creating a new user/PID namespace. A delegated
+cgroup or equivalent outer job boundary must be qualified on a supporting host
+for crash recovery. ST3 still needs the dedicated game child, gameplay clock,
+durable attempt publication and validated artifact handoff.
