@@ -73,3 +73,19 @@ losing games. The assigned-slot bounds account for that possibility. F4-E4-T1
 owns evidence requirements, F4-E2-T1 owns block construction, and F4-E3-T1-ST2
 owns testing the actual report against these examples. Runtime calibration and
 owner acceptance of the quantitative success criteria precede final evaluation.
+
+## Running the analysis
+
+Run `python3 tools/commander-benchmark/report.py plan.json dispositions.json --alpha ALPHA`.
+The parent-verified summary envelope has version COMMANDER_DISPOSITIONS_V1,
+planDigest from the schedule, and an attempts array. Each row contains id,
+status, outcome (WIN, DRAW or null), winnerSeat (1–4 or null) and startingSeat
+(1–4 or null if unobserved). The parent retains the raw lifecycle causes and
+receipts separately. Missing parent receipts remain unknown with a distinct
+MISSING_RECEIPT count. Rejected/duplicate/foreign rows fail the report.
+The script reports descriptive bounds and an interval conditional on the
+independent-block sampling design. Claim approval still requires the frozen
+confidence, precision, reliability and resource gates.
+
+[Report command](../../../tools/commander-benchmark/report.py) ·
+[Outcome tests](../../../tools/commander-benchmark/test_report.py)
