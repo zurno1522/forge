@@ -22,6 +22,8 @@ class ProcessBoundaryTest(unittest.TestCase):
             self.assertEqual(evidence["exitCode"], code)
             self.assertFalse(evidence["wallTimeout"])
             self.assertEqual(evidence["descendantsReaped"], 0)
+            self.assertGreater(evidence["largestChildMaxRssKiB"], 0)
+            self.assertGreater(evidence["userCpuSeconds"] + evidence["systemCpuSeconds"], 0)
 
     def test_detached_grandchild_is_reaped_on_both_clean_exit_and_timeout(self):
         code = """

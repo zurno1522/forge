@@ -93,3 +93,9 @@ desktop classpath with arguments `--inspect output.json deck1.dck deck2.dck
 deck3.dck deck4.dck`. Use a fresh output file and the ordinary Forge working
 directory for assets. Inspection resolves defaults and snapshots without playing.
 F4-E2-T1-ST3 still owns list legality, power qualification and split history.
+
+The Linux supervisor measures reaped-child user/system CPU via RUSAGE_CHILDREN
+deltas and reports the largest individual child peak RSS in KiB when the
+supervisor has no earlier child high-water mark. Simultaneous process-tree
+peak RSS requires separate measurement. F4-E4-T1-ST3 still needs a declared
+personal/reference host and calibrated operating limits.
