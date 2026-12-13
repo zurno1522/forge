@@ -104,3 +104,20 @@ cgroup v2 read-only and disallows creating a new user/PID namespace. A delegated
 cgroup or equivalent outer job boundary must be qualified on a supporting host
 for crash recovery. ST3 still needs the dedicated game child, gameplay clock,
 durable attempt publication and validated artifact handoff.
+
+## Native worker boundary implemented
+
+F4-E4-T3-ST2 installs a process-lifetime opt-in in the AI helper. The completed
+callable publishes its witness after the final observer callback. On failed
+get, cleanup runs even if diagnostics throw, and the strict boundary checks
+worker ownership even if cancellation throws. An unproved live worker triggers
+exit 86 before normal fallback. Interactive and general simulation entry points
+do not enable the process boundary.
+
+The [forked regression](../../../forge-gui-desktop/src/test/java/forge/ai/BenchmarkEvaluationBoundaryTest.java)
+runs the real native worker with success, partial expiry, cooperative cancellation
+and a surviving evaluator in one disposable JVM. It observes the completed
+controls and the actual reserved exit code. The Maven reactor gate passed 36
+native helper, worker-recording and simulation finalization cases on JDK 21.
+This qualifies the native helper increment. End-to-end caller/child evidence and
+safe recovery after supervisor loss remain prerequisites for a campaign.

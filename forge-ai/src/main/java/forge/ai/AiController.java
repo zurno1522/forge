@@ -3276,7 +3276,7 @@ public class AiController {
         Boolean joinInterrupted = null, aliveAtCheck = null, stopAttempted = null, stopUnsupported = null;
         List<SpellAbility> chosen;
         try {
-            FutureTask<List<SpellAbility>> future = new FutureTask<>(() -> {
+            Callable<List<SpellAbility>> evaluate = () -> {
                 int workerOutcome = 3;
                 if (sink != null) { sink.enterWorker(); }
                 try {
@@ -3431,6 +3431,14 @@ public class AiController {
                         switch (workerOutcome) { case 1 -> sink.returned(); case 2 -> sink.expired(); default -> sink.threw(); }
                     }
                 }
+            };
+            final AtomicBoolean completed = BenchmarkEvaluationBoundary.completionWitness();
+            FutureTask<List<SpellAbility>> future = new FutureTask<>(completed == null ? evaluate : () -> {
+                try {
+                    return evaluate.call();
+                } finally {
+                    completed.set(true);
+                }
             });
             Thread t = new Thread(future, "Game AI Eval");
             t.setDaemon(true);
@@ -3442,48 +3450,57 @@ public class AiController {
             } catch (InterruptedException | ExecutionException | TimeoutException e) {
                 getOutcome = e instanceof InterruptedException ? AiPriorityWorkers.GetOutcome.INTERRUPTED
                         : e instanceof ExecutionException ? AiPriorityWorkers.GetOutcome.ERROR : AiPriorityWorkers.GetOutcome.TIMED_OUT;
-                if (sink != null) { sink.stopScalarReads(); }
-                if (decision != null) {
-                    decision.interrupted(e instanceof ExecutionException ? "EVALUATION_ERROR" : "EVALUATION_TIMEOUT");
-                }
-                e.printStackTrace();
-                if (e instanceof TimeoutException) {
-                    // log where the eval thread currently is - each timeout doubles as a
-                    // profiler sample for diagnosing remaining AI slowdowns from user logs
-                    StringBuilder sb = new StringBuilder("AI eval thread at timeout:");
-                    StackTraceElement[] evalStack = t.getStackTrace();
-                    for (int i = 0; i < Math.min(30, evalStack.length); i++) {
-                        sb.append("\n\tat ").append(evalStack[i]);
-                    }
-                    System.out.println(sb);
-                }
-                // ask the eval thread to exit at the next SpellAbility check first: a brutal
-                // Thread.stop() mid-evaluation can leave partially mutated shared state behind
-                cancelRequested = true;
-                future.cancel(true);
-                joinInterrupted = false;
                 try {
-                    // join returns as soon as the eval thread exits, so the common case costs nothing. The full 2 s only matters
-                    // for a thread inside code without check() (mana payment, threat prediction, simulation): giving up earlier
-                    // just starts the stop() fallback sooner, and on Java 20+/Android stop() throws, so the thread would keep
-                    // running next to the game thread
-                    t.join(2000); // 2 seconds wait
-                } catch (InterruptedException ie) {
-                    joinInterrupted = true;
-                    Thread.currentThread().interrupt();
-                }
-                final boolean alive = t.isAlive();
-                aliveAtCheck = alive;
-                if (alive) {
-                    // last resort, see #8302: the eval thread may be stuck inside a single
-                    // evaluation or an infinite loop and never reach the cooperative exit
-                    stopAttempted = true;
+                    if (sink != null) { sink.stopScalarReads(); }
+                    if (decision != null) {
+                        decision.interrupted(e instanceof ExecutionException ? "EVALUATION_ERROR" : "EVALUATION_TIMEOUT");
+                    }
+                    e.printStackTrace();
+                    if (e instanceof TimeoutException) {
+                        // log where the eval thread currently is - each timeout doubles as a
+                        // profiler sample for diagnosing remaining AI slowdowns from user logs
+                        StringBuilder sb = new StringBuilder("AI eval thread at timeout:");
+                        StackTraceElement[] evalStack = t.getStackTrace();
+                        for (int i = 0; i < Math.min(30, evalStack.length); i++) {
+                            sb.append("\n\tat ").append(evalStack[i]);
+                        }
+                        System.out.println(sb);
+                    }
+                } finally {
+                    // ask the eval thread to exit at the next SpellAbility check first: a brutal
+                    // Thread.stop() mid-evaluation can leave partially mutated shared state behind
+                    cancelRequested = true;
                     try {
-                        t.stop();
-                        stopUnsupported = false;
-                    } catch (UnsupportedOperationException | NoSuchMethodError ex) {
-                        stopUnsupported = true;
-                        // Stop support: dropped by Android and Java 20 / 26 removed it completely - so sadly thread will keep running
+                        future.cancel(true);
+                        joinInterrupted = false;
+                        try {
+                            t.join(2000);
+                        } catch (InterruptedException interrupted) {
+                            joinInterrupted = true;
+                            Thread.currentThread().interrupt();
+                        }
+                    } finally {
+                        aliveAtCheck = t.isAlive();
+                        if (completed != null) {
+                            if (aliveAtCheck && !completed.get()) {
+                                BenchmarkEvaluationBoundary.abandon();
+                            }
+                            if (e instanceof InterruptedException) {
+                                Thread.currentThread().interrupt();
+                            }
+                        }
+                    }
+                    if (completed == null && aliveAtCheck) {
+                        // last resort, see #8302: the eval thread may be stuck inside a single
+                        // evaluation or an infinite loop and never reach the cooperative exit
+                        stopAttempted = true;
+                        try {
+                            t.stop();
+                            stopUnsupported = false;
+                        } catch (UnsupportedOperationException | NoSuchMethodError ex) {
+                            stopUnsupported = true;
+                            // Stop support: dropped by Android and Java 20 / 26 removed it completely - so sadly thread will keep running
+                        }
                     }
                 }
                 // TODO mark some as skipped to increase chance to find something playable next priority

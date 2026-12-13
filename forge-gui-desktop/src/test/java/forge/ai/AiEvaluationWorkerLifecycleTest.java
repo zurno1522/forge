@@ -75,6 +75,10 @@ public class AiEvaluationWorkerLifecycleTest extends AITest {
         if (ignoresCancellation && Runtime.version().feature() < 20) {
             throw new SkipException("This late-worker reproduction requires unsupported Thread.stop (JDK 20+)");
         }
+        exerciseTimedNativeEvaluation(ignoresCancellation);
+    }
+
+    void exerciseTimedNativeEvaluation(boolean ignoresCancellation) throws Throwable {
         final var game = initAndCreateGame();
         final var player = game.getPlayers().get(1);
         final var owner = (PlayerControllerAi) player.getController();
