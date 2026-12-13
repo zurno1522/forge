@@ -69,3 +69,27 @@ reference system are available.
 
 [Simulation source inventory](Benchmark-Evidence-Inventory.md) ·
 [Participant identity map](../../../forge-gui-desktop/src/main/java/forge/view/SimulationTraceRun.java)
+
+## Dedicated development child
+
+The [child JVM](../../../forge-gui-desktop/src/main/java/forge/view/CommanderBenchmarkChild.java)
+uses normal Commander registration (40 starting life), the native match engine,
+a seeded Java Random and explicit per-seat controller overrides. Its first-turn
+observer listens to GameEventTurnBegan on the original game. GameEventGameStarted
+precedes opening-hand actions and can name a different player. Supplying a
+startGameHook would also change engine priority behavior. Neither is used as a
+substitute for observing the first turn.
+
+The assigned record contains actual section/card counts and all resolved
+AiProps. The terminal record includes per-original-controller picker entries,
+returned reasons, rollouts and choices decided by rollouts. These counts cover
+native main, reactive, land and attack picker calls. A returned search choice
+can still be rejected by subsequent native validation. The outcome record only
+claims search participation. Detailed downstream fallback/commit attribution
+retains its existing trace owners.
+
+For inspecting four local lists before any study, run the child on the built
+desktop classpath with arguments `--inspect output.json deck1.dck deck2.dck
+deck3.dck deck4.dck`. Use a fresh output file and the ordinary Forge working
+directory for assets. Inspection resolves defaults and snapshots without playing.
+F4-E2-T1-ST3 still owns list legality, power qualification and split history.

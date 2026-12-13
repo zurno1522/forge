@@ -1,0 +1,170 @@
+package forge.view;
+
+import forge.GuiDesktop;
+import forge.ai.AiController;
+import forge.ai.AiProps;
+import forge.ai.BenchmarkEvaluationBoundary;
+import forge.ai.LobbyPlayerAi;
+import forge.ai.PlayerControllerAi;
+import forge.deck.Deck;
+import forge.deck.io.DeckSerializer;
+import forge.game.Game;
+import forge.game.GameRules;
+import forge.game.GameType;
+import forge.game.Match;
+import forge.game.event.GameEventTurnBegan;
+import forge.game.player.Player;
+import forge.game.player.RegisteredPlayer;
+import forge.gui.GuiBase;
+import forge.model.FModel;
+import forge.util.MyRandom;
+
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+
+/** One externally timed Commander attempt. A parent validates the emitted evidence after exit. */
+public final class CommanderBenchmarkChild {
+    private CommanderBenchmarkChild() {}
+
+    public static void main(String[] args) {
+        try {
+            play(args);
+        } catch (Exception failure) {
+            failure.printStackTrace(System.err);
+            System.exit(1);
+        }
+        System.exit(0);
+    }
+
+    private static void play(String[] args) throws IOException, InterruptedException {
+        final boolean inspect = args.length == 6 && args[0].equals("--inspect");
+        if (!inspect && (args.length != 9 || !args[1].matches("[a-f0-9]{64}")
+                || !args[2].matches("[0-9]+/[0-3]/(control|candidate)"))) {
+            throw new IllegalArgumentException("expected output-file plan-digest slot seed MC-seat(0=none) deck1 deck2 deck3 deck4");
+        }
+        final long seed = inspect ? 0L : Long.parseLong(args[3]);
+        final int mcSeat = inspect ? 0 : Integer.parseInt(args[4]);
+        if (mcSeat < 0 || mcSeat > 4) {
+            throw new IllegalArgumentException("invalid MC seat");
+        }
+        BenchmarkEvaluationBoundary.enableForDedicatedProcess();
+        if (System.getProperty("java.awt.headless") == null) {
+            System.setProperty("java.awt.headless", "true");
+        }
+        GuiBase.setInterface(new GuiDesktop());
+        FModel.initialize(null, null);
+        MyRandom.setRandom(new Random(seed));
+        final List<RegisteredPlayer> registrations = new ArrayList<>();
+        for (int seat = 1; seat <= 4; seat++) {
+            final Deck deck = DeckSerializer.fromFile(Path.of(args[(inspect ? 1 : 4) + seat]).toFile());
+            if (deck == null || deck.getCommanders().isEmpty()) {
+                throw new IllegalArgumentException("missing Commander deck at seat " + seat);
+            }
+            final LobbyPlayerAi pilot = new LobbyPlayerAi("Seat " + seat, null);
+            pilot.setAiProfile("Default");
+            registrations.add(RegisteredPlayer.forCommander(deck).setPlayer(pilot));
+        }
+        final GameRules rules = new GameRules(GameType.Commander);
+        rules.setAppliedVariants(EnumSet.of(GameType.Commander));
+        final Match match = new Match(rules, registrations, "Commander benchmark");
+        final Game game = match.createGame();
+        game.setNoGUIUser();
+        game.AI_FLAT_MONTE_CARLO = false;
+        game.AI_FLAT_MONTE_CARLO_MAX = false;
+        game.AI_FLAT_MONTE_CARLO_LITE = false;
+        final Map<RegisteredPlayer, Integer> seats = new IdentityHashMap<>();
+        for (int i = 0; i < registrations.size(); i++) {
+            seats.put(registrations.get(i), i + 1);
+        }
+        final Map<Long, Integer> playerSeats = new HashMap<>();
+        final Map<Integer, AiController.BenchmarkSearchActivity> activity = new LinkedHashMap<>();
+        final List<Map<String, Object>> participants = new ArrayList<>();
+        for (Player player : game.getRegisteredPlayers()) {
+            final RegisteredPlayer registration = player.getRegisteredPlayer();
+            final Integer seat = seats.get(registration);
+            final AiController brain = ((PlayerControllerAi) player.getController()).getAi();
+            if (seat == null || activity.put(seat, brain.observeBenchmarkSearch()) != null || playerSeats.put(player.getId(), seat) != null) {
+                throw new IllegalStateException("unrecognized or duplicate participant");
+            }
+            brain.setFlatMonteCarloOverride(seat == mcSeat);
+            brain.setFlatMonteCarloMaxOverride(false);
+            brain.setFlatMonteCarloAttackOverride(false);
+            if (brain.flatMonteCarloActive() != (seat == mcSeat)) {
+                throw new IllegalStateException("native MC assignment did not take effect at seat " + seat);
+            }
+            final Map<String, String> properties = new LinkedHashMap<>();
+            for (AiProps property : AiProps.values()) {
+                properties.put(property.name(), brain.getProperty(property));
+            }
+            participants.add(Map.of("seat", seat, "mcEnabled", brain.flatMonteCarloActive(),
+                    "maxOverride", false, "attackOverride", false, "startingLife", registration.getStartingLife(),
+                    "profile", ((LobbyPlayerAi) registration.getPlayer()).getAiProfile(), "properties", properties,
+                    "deck", SimulationTraceRun.deckSnapshot(registration.getDeck())));
+        }
+        if (activity.size() != 4) {
+            throw new IllegalStateException("expected four registered participants");
+        }
+        final int[] firstSeat = {0};
+        final Path output = Path.of(args[inspect ? 1 : 0]);
+        try (BufferedWriter out = Files.newBufferedWriter(output, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
+             var subscription = game.observeEventEmission(event -> {
+                 if (firstSeat[0] == 0 && event instanceof GameEventTurnBegan turn) {
+                     firstSeat[0] = playerSeats.get(turn.turnOwner().getId());
+                 }
+             })) {
+            if (inspect) {
+                write(out, Map.of("version", "COMMANDER_INSPECTION_V1", "participants", participants));
+                return;
+            }
+            write(out, Map.of("version", "COMMANDER_CHILD_V1", "kind", "ASSIGNED", "planDigest", args[1],
+                    "id", args[2], "seed", seed, "participants", participants));
+            Files.createFile(output.resolveSibling("ready"));
+            final Path release = output.resolveSibling("go");
+            while (!Files.isRegularFile(release)) {
+                Thread.sleep(10);
+            }
+            match.startGame(game);
+            if (game.getEventObservationFailure() != null || game.getOutcome() == null) {
+                throw new IllegalStateException("incomplete game evidence", game.getEventObservationFailure());
+            }
+            Integer winner = null;
+            for (RegisteredPlayer registration : registrations) {
+                if (game.getOutcome().isWinner(registration)) {
+                    if (winner != null) {
+                        throw new IllegalStateException("multiple winners in a single-winner comparison");
+                    }
+                    winner = seats.get(registration);
+                }
+            }
+            if ((winner == null) != game.getOutcome().isDraw()) {
+                throw new IllegalStateException("winner is not a registered participant");
+            }
+            final Map<String, Object> result = new LinkedHashMap<>();
+            result.put("kind", "OUTCOME");
+            result.put("startingSeat", firstSeat[0] == 0 ? null : firstSeat[0]);
+            result.put("outcome", winner == null ? "DRAW" : "WIN");
+            result.put("winnerSeat", winner);
+            final List<Map<String, Object>> observations = new ArrayList<>();
+            activity.forEach((seat, counter) -> observations.add(Map.of("seat", seat, "search", counter.snapshot())));
+            result.put("activity", observations);
+            write(out, result);
+        }
+    }
+
+    private static void write(BufferedWriter out, Map<String, ?> record) throws IOException {
+        SimulationTraceWriter.appendJson(out, record);
+        out.newLine();
+        out.flush();
+    }
+}

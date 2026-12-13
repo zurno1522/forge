@@ -1756,9 +1756,10 @@ public class AiController {
         for (final Card c : combat.getAttackers()) {
             before.put(c, combat.getDefenderByAttacker(c));
         }
+        if (benchmarkActivity != null) { benchmarkActivity.started++; }
         final FlatMonteCarloPicker.Result result = FlatMonteCarloPicker.chooseAttack(player, combat, cfg);
         lastFlatMcResult = result;
-        FlatMonteCarloStats.record(result);
+        recordSearchResult(result);
         flatMcTurnSpentNanos += result.elapsedNanos;
         noteFlatMcOutcome(result.reason);
         final boolean changed = result.decidedByRollouts && result.attackers != null && !result.attackers.equals(before);
@@ -1976,10 +1977,11 @@ public class AiController {
         cfg.extraCandidates = 0;
         if (decisionRecorder != null) { decisionRecorder.landSearchCandidates(candidates); }
         try {
+            if (benchmarkActivity != null) { benchmarkActivity.started++; }
             final FlatMonteCarloPicker.Result result = FlatMonteCarloPicker.choose(player, candidates, Collections.emptyList(), cfg, null,
                     FlatMonteCarloPicker.Mode.MAIN);
             lastFlatMcResult = result;
-            FlatMonteCarloStats.record(result);
+            recordSearchResult(result);
             FlatMonteCarloStats.noteLandChoice(result.decidedByRollouts, result.choice != candidates.get(0));
             flatMcTurnSpentNanos += result.elapsedNanos;
             noteFlatMcOutcome(result.reason);
@@ -2809,11 +2811,12 @@ public class AiController {
         // The heuristics are asked again before a line is rolled out, and that can aim the play somewhere else (at the
         // legend that is already in play): such a line is not simulated, and never played either (see below).
         if (source != null) { source.offered(approved, extras); }
+        if (benchmarkActivity != null) { benchmarkActivity.started++; }
         final FlatMonteCarloPicker.Result result = FlatMonteCarloPicker.choose(player, approved, extras, cfg,
                 sa -> playDecisionStable(sa) == AiPlayDecision.WillPlay && guardProblem(sa, null, saveCantrips) == null, mode);
         if (source != null) { source.searchResult(result); }
         lastFlatMcResult = result;
-        FlatMonteCarloStats.record(result);
+        recordSearchResult(result);
         flatMcTurnSpentNanos += result.elapsedNanos;
         noteFlatMcOutcome(result.reason);
         if (result.hold) {
@@ -2930,6 +2933,39 @@ public class AiController {
                         () -> playDecisionStable(sa, source, assessment) == AiPlayDecision.WillPlay);
         if (source != null) { source.finalRecheck(accepted); }
         return accepted;
+    }
+
+    /** Counters on this particular controller, attached only for a dedicated benchmark game. */
+    public static final class BenchmarkSearchActivity {
+        private long started, returned, rollouts, decidedByRollouts;
+        private final Map<String, Long> reasons = new TreeMap<>();
+
+        public Map<String, Object> snapshot() {
+            return Map.of("started", started, "returned", returned, "rollouts", rollouts,
+                    "decidedByRollouts", decidedByRollouts, "returnedReasons", Map.copyOf(reasons));
+        }
+    }
+
+    private BenchmarkSearchActivity benchmarkActivity;
+
+    public BenchmarkSearchActivity observeBenchmarkSearch() {
+        if (benchmarkActivity != null) {
+            throw new IllegalStateException("benchmark activity is already attached");
+        }
+        benchmarkActivity = new BenchmarkSearchActivity();
+        return benchmarkActivity;
+    }
+
+    private void recordSearchResult(final FlatMonteCarloPicker.Result result) {
+        FlatMonteCarloStats.record(result);
+        if (benchmarkActivity != null) {
+            benchmarkActivity.returned++;
+            benchmarkActivity.rollouts += result.rollouts;
+            if (result.decidedByRollouts) {
+                benchmarkActivity.decidedByRollouts++;
+            }
+            benchmarkActivity.reasons.merge(result.reason, 1L, Long::sum);
+        }
     }
 
     /** Forces Monte Carlo on or off for this player only (null: follow the game setting). Used for A/B comparisons. */

@@ -55,7 +55,7 @@ final class SimulationTraceWriter implements AutoCloseable {
         if (failure != null) { throw failure; }
     }
 
-    private static void appendJson(final Appendable out, final Object value) throws IOException {
+    static void appendJson(final Appendable out, final Object value) throws IOException {
         if (value == null) {
             out.append("null");
         } else if (value instanceof String s) {

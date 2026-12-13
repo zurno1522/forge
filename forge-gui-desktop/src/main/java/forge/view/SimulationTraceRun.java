@@ -322,7 +322,7 @@ final class SimulationTraceRun implements AutoCloseable {
         }
     }
 
-    private static Map<String, Object> deckSnapshot(final Deck deck) {
+    static Map<String, Object> deckSnapshot(final Deck deck) {
         final Map<String, Object> snapshot = new LinkedHashMap<>();
         for (final Map.Entry<DeckSection, CardPool> section : deck) {
             if (section.getValue() == null || section.getValue().isEmpty()) {
