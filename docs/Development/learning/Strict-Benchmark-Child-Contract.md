@@ -121,3 +121,10 @@ controls and the actual reserved exit code. The Maven reactor gate passed 36
 native helper, worker-recording and simulation finalization cases on JDK 21.
 This qualifies the native helper increment. End-to-end caller/child evidence and
 safe recovery after supervisor loss remain prerequisites for a campaign.
+
+The integrated supervisor supports a ready/release handshake. The child flushes
+the assignment and marks ready after initialization. The parent starts a monotonic
+game deadline before releasing play, inside the launch-to-reap wall envelope.
+A real subprocess test waits through initialization longer than the game budget
+and then verifies the game deadline kills the released child. Both clock causes
+are distinct from native exit 86.

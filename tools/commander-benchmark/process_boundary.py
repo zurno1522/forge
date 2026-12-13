@@ -73,24 +73,54 @@ def reap_descendants(deadline):
             raise RuntimeError("descendant termination could not be verified before cleanup deadline")
 
 
-def supervise(command, wall_seconds, cleanup_seconds):
+def wait_for_game(child, start, wall_seconds, ready, go, game_seconds):
+    wall_deadline = start + wall_seconds
+    game_start = None
+    while True:
+        now = time.monotonic()
+        deadline = wall_deadline if game_start is None else min(wall_deadline, game_start + game_seconds)
+        if now >= deadline:
+            return ("WALL" if deadline == wall_deadline else "GAME"), game_start
+        if game_start is None and ready.is_file():
+            # Start the parent's clock before releasing the child's match thread.
+            game_start = now
+            go.touch(exist_ok=False)
+            continue
+        try:
+            child.wait(timeout=min(0.05, deadline - now))
+            return None, game_start
+        except subprocess.TimeoutExpired:
+            pass
+
+
+def supervise(command, wall_seconds, cleanup_seconds, *, handshake=None, cwd=None, log=None):
     if not all(math.isfinite(x) and x > 0 for x in (wall_seconds, cleanup_seconds)):
         raise ValueError("wall and cleanup limits must be finite and positive")
+    if handshake:
+        ready, go, game_seconds = handshake
+        if ready.exists() or go.exists() or not math.isfinite(game_seconds) or game_seconds <= 0:
+            raise ValueError("expected fresh handshake paths and a finite positive game limit")
     become_subreaper()
     start = time.monotonic()
-    child = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=sys.stderr, start_new_session=True)
-    timeout = False
+    child = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=log or sys.stderr, stderr=log, cwd=cwd, start_new_session=True)
+    timeout = None
+    game_start = None
     try:
-        child.wait(timeout=max(0, start + wall_seconds - time.monotonic()))
+        if handshake:
+            timeout, game_start = wait_for_game(child, start, wall_seconds, *handshake)
+        else:
+            child.wait(timeout=max(0, start + wall_seconds - time.monotonic()))
     except subprocess.TimeoutExpired:
-        timeout = True
+        timeout = "WALL"
     finally:
         deadline = time.monotonic() + cleanup_seconds
         if child.poll() is None:
             child.kill()
             child.wait(timeout=max(0, deadline - time.monotonic()))
         descendants = reap_descendants(deadline)
-    return {"version": "COMMANDER_PROCESS_V1", "exitCode": child.returncode, "wallTimeout": timeout,
+    return {"version": "COMMANDER_PROCESS_V1", "exitCode": child.returncode, "wallTimeout": timeout == "WALL",
+            "gameTimeout": timeout == "GAME",
+            "launchToGameSeconds": None if game_start is None else game_start - start,
             "descendantsReaped": descendants, "launchToReapSeconds": time.monotonic() - start}
 
 

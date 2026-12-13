@@ -40,3 +40,31 @@ time.sleep(float(sys.argv[2]))
                 self.assertFalse(Path("/proc", pidfile.read_text()).exists())
                 self.assertEqual(evidence["exitCode"], -9 if hang else 0)
                 pidfile.unlink()
+
+    def test_game_deadline_begins_at_parent_release_after_initialization(self):
+        child_code = """
+import pathlib, sys, time
+root = pathlib.Path(sys.argv[1])
+time.sleep(.3)
+(root / 'ready').touch()
+while not (root / 'go').exists():
+    time.sleep(.005)
+time.sleep(5)
+"""
+        driver = """
+from pathlib import Path
+import json, sys
+from process_boundary import supervise
+root = Path(sys.argv[1])
+print(json.dumps(supervise([sys.executable, '-c', sys.argv[2], str(root)], 4, 2,
+                           handshake=(root/'ready', root/'go', .1))))
+"""
+        with tempfile.TemporaryDirectory() as work:
+            completed = subprocess.run([sys.executable, "-c", driver, work, child_code],
+                                       cwd=Path(__file__).parent, capture_output=True, text=True,
+                                       timeout=10, check=True)
+            result = json.loads(completed.stdout)
+            self.assertTrue(result["gameTimeout"])
+            self.assertFalse(result["wallTimeout"])
+            self.assertGreaterEqual(result["launchToGameSeconds"], .3)
+            self.assertEqual(result["exitCode"], -9)
