@@ -8,19 +8,20 @@ from pathlib import Path
 
 
 def digest(value):
-    encoded = json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    encoded = json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False, ensure_ascii=False)
     return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
 
 
-def load_json(path):
-    def unique_fields(pairs):
-        result = {}
-        for key, value in pairs:
-            if key in result:
-                raise ValueError(f"duplicate JSON field: {key}")
-            result[key] = value
-        return result
+def unique_fields(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON field: {key}")
+        result[key] = value
+    return result
 
+
+def load_json(path):
     with path.open(encoding="utf-8") as stream:
         return json.load(stream, object_pairs_hook=unique_fields)
 

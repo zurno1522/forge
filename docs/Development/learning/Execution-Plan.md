@@ -16,7 +16,7 @@ individual deck has been selected. See the [scope decisions](Benchmark-Scope-Dec
 1. F4-E1-T9 defines the [native policy comparison](Commander-Pod-Comparison.md).
 2. F4-E3-T1-ST1 delivers the [paired win and uncertainty specification](Commander-Outcome-Analysis.md). ST2 now reports from parent-verified V1 summaries. Parent evidence production and numeric study targets remain.
 3. F4-E4-T1-ST1 delivers the [runner and resource calibration design](Commander-Runner-Qualification.md). ST2 now binds actual seat, start and search evidence. Reference-machine calibration remains.
-4. F4-E4-T3-ST1 delivers the [strict child and disposition contract](Strict-Benchmark-Child-Contract.md). ST3 now has a real Linux direct-child/descendant termination boundary. ST2 qualifies the native worker boundary with a real forked-JVM exit. Child integration and supervisor-loss recovery remain.
+4. F4-E4-T3-ST1 delivers the [strict child and disposition contract](Strict-Benchmark-Child-Contract.md). ST3 now has a real Linux direct-child/descendant termination boundary. ST2 qualifies the native worker boundary with a real forked-JVM exit. ST3 integrates the development child and durable attempt receipts. ST4 still requires outer ownership across supervisor loss.
 5. F4-E2-T1-ST1 delivers the [corpus and seat schedule](Commander-Corpus-and-Rotation.md). ST2 now materializes and validates the paired schedule. Actual corpus/power and seed selection remain under ST3.
 
 Keep design deliveries separate from qualification of the actual runner. The

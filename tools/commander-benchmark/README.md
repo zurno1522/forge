@@ -1,0 +1,55 @@
+# Four-player Commander development runner
+
+Use Python 3.11+ on Linux with procfs, a built Forge desktop classpath and its
+normal assets/working directory. Use an isolated development output directory.
+The single-game child and live supervisor are qualified for development. The
+campaign gate includes outer ownership across supervisor loss, full build and
+host qualification, power-matched list selection and frozen evaluation splits.
+
+1. Run the dedicated JVM class `forge.view.CommanderBenchmarkChild` with
+   `--inspect inspection.json deckA.dck deckB.dck deckC.dck deckD.dck`. Supply
+   absolute paths and a fresh output. This resolves the native deck snapshots
+   and Default properties. Use the focal list first.
+2. Prepare a config JSON with the fields below. Pin files for the exact local
+   runtime. The runner checks the supplied list of files before launch and
+   before accepting a normal result. Completeness of that inventory is a
+   separate qualification. Use JVM flags in javaCommand and supply the classpath separately. Package build output directories as JARs before freezing the config (for example, `jar --create --file desktop.jar -C forge-gui-desktop/target/classes .`).
+3. Prepare a [V1 plan](../../docs/Development/learning/Commander-Corpus-and-Rotation.md#preflight-command)
+   using the config digest, inspection deck digests in seat order, partition
+   development and the predeclared block/arm order. The schedule command prints
+   the slots in intended launch order. Run each slot in order to compare arms.
+   Separate runs of a single slot are development diagnostics only.
+4. The same run root serializes launches across plans and preserves each
+   attempt. After a disrupted supervisor the active marker retains the affected
+   slot. Recovery requires establishing termination of its entire process tree.
+   Replays need separate identities. The report shows missing slots at any
+   point and works independently of full event or decision tracing.
+
+| Config field | Value |
+| --- | --- |
+| version | COMMANDER_DEV_EXECUTION_V1 |
+| javaCommand | Array beginning with the direct Java executable, followed by its JVM options |
+| classPath | Ordered array of absolute JAR path/sha256 entries, including dependencies. The parent copies and verifies them before launch. |
+| workingDirectory | Absolute Forge directory from which assets resolve |
+| wallSeconds, gameSeconds, cleanupSeconds | Positive finite wall, released-game and administrative cleanup limits |
+| propertiesDigest | SHA-256 of the canonical inspected properties object, common to all seats |
+| deckFiles | Object keyed by canonical inspected deck digest, each value containing an absolute path and its raw file sha256 |
+| buildFiles | Nonempty array of path/sha256 entries for the executable build and resources used |
+
+For canonical JSON digests use `schedule.digest(value)` (UTF-8, sorted keys,
+compact separators, literal Unicode). Use `run_slot.file_hash(path)` for raw
+files. Each attempt retains the assignment, command, native log, child JSONL,
+process evidence and parent disposition. A nonzero runner exit retains its
+observed failure. Exit 2 also covers invalid input or a refused launch.
+
+```bash
+python3 tools/commander-benchmark/schedule.py plan.json
+python3 tools/commander-benchmark/run_slot.py plan.json config.json 0/0/control runs
+python3 tools/commander-benchmark/run_slot.py plan.json config.json 0/0/candidate runs
+python3 tools/commander-benchmark/report.py plan.json runs --alpha 0.05
+python3 -B -m unittest discover -s tools/commander-benchmark
+```
+
+The confidence level above is an example. The [outcome analysis](../../docs/Development/learning/Commander-Outcome-Analysis.md)
+specifies the independent-block assumption and the decisions required before a
+strength claim.

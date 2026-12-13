@@ -97,6 +97,22 @@ def analyze(plan, results, alpha):
             "alpha": alpha, "independentBlockInterval": [max(-1, lower - radius), min(1, upper + radius)]}
 
 
+def collect_attempts(plan, runs):
+    schedule = build_schedule(plan)
+    plan_digest = schedule["planDigest"]
+    base = runs / plan_digest
+    if not base.is_dir():
+        raise ValueError("no attempt directory for this plan")
+    attempts = []
+    for path in sorted(base.glob("*/*/*/attempt.json")):
+        receipt = load_json(path)
+        if (receipt["version"] != "COMMANDER_ATTEMPT_V1" or receipt["planDigest"] != plan_digest
+                or receipt["result"]["id"] != path.parent.relative_to(base).as_posix()):
+            raise ValueError(f"foreign attempt record: {path}")
+        attempts.append(receipt["result"])
+    return {"version": "COMMANDER_DISPOSITIONS_V1", "planDigest": plan_digest, "attempts": attempts}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path)
@@ -104,8 +120,10 @@ def main():
     parser.add_argument("--alpha", type=float, required=True)
     args = parser.parse_args()
     try:
-        print(json.dumps(analyze(load_json(args.plan), load_json(args.dispositions), args.alpha), indent=2))
-    except (OSError, ValueError) as error:
+        plan = load_json(args.plan)
+        results = collect_attempts(plan, args.dispositions) if args.dispositions.is_dir() else load_json(args.dispositions)
+        print(json.dumps(analyze(plan, results, args.alpha), indent=2))
+    except (KeyError, TypeError, OSError, ValueError) as error:
         parser.exit(2, f"{error}\n")
 
 

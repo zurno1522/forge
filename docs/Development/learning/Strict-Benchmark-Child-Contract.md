@@ -128,3 +128,22 @@ game deadline before releasing play, inside the launch-to-reap wall envelope.
 A real subprocess test waits through initialization longer than the game budget
 and then verifies the game deadline kills the released child. Both clock causes
 are distinct from native exit 86.
+
+## Parent-to-child development integration
+
+The [single-slot runner](../../../tools/commander-benchmark/README.md) binds the
+frozen plan, ordered JARs, resolved properties and deck fingerprints to one real
+child. It checks the release handshake, exit, four seat identities, MC activity
+and winner. An independently readable parent receipt records the result. The
+critical section covers all plans using the same run root. A competing or
+interrupted parent cannot consume the waiting slot or overwrite prior evidence.
+The report can read those parent receipts directly without native event logs.
+
+F4-E4-T3-ST3 is complete for **development under a live Linux supervisor**.
+The failure review found two gaps. Resolved bytecode can disappear from live
+build directories; F4-E4-T1-ST4 freezes it. An interrupted supervisor can leave
+children after its own death; the active marker refuses subsequent launches,
+and F4-E4-T3-ST4 owns actual outer cleanup and restart qualification. Hosted
+campaign execution stays gated on that latter proof and the corpus/resource
+decisions. The development command is deliberately limited to its qualified
+partition.

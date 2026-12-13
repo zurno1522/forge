@@ -77,7 +77,7 @@ owner acceptance of the quantitative success criteria precede final evaluation.
 ## Running the analysis
 
 Run `python3 tools/commander-benchmark/report.py plan.json dispositions.json --alpha ALPHA`.
-The parent-verified summary envelope has version COMMANDER_DISPOSITIONS_V1,
+You may also supply the run root in place of dispositions.json to collect immutable parent receipts. The parent-verified summary envelope has version COMMANDER_DISPOSITIONS_V1,
 planDigest from the schedule, and an attempts array. Each row contains id,
 status, outcome (WIN, DRAW or null), winnerSeat (1–4 or null) and startingSeat
 (1–4 or null if unobserved). The parent retains the raw lifecycle causes and

@@ -1,6 +1,6 @@
 # F4: Establish learning benchmarks
 
-Status: **In progress, charter proposal delivered**. Existing seeded games and resource studies are supporting
+Status: **In progress, native four-player development path delivered**. Existing seeded games and resource studies are supporting
 evidence; a formal learning benchmark has not been delivered. This feature's
 design may proceed alongside F2 and F3. This document defines the work and does
 not select a corpus, authorize a campaign or report a learned-policy result.
@@ -226,7 +226,7 @@ benchmark campaign was created. Resume F3-E2-T4-ST3.
 
 ### F4-E2: Held-out corpus and seat design
 
-Status: **Planned**.
+Status: **In progress**.
 
 Contribution: make results evaluate the intended generalization rather than
 memorization, repeated-game leakage or a favorable starting position.
@@ -249,7 +249,7 @@ are created after the manifest/schedule design is settled, not prefilled now.
 
 ### F4-E3: Evaluation eligibility, metrics and uncertainty
 
-Status: **Planned**.
+Status: **In progress**.
 
 Contribution: ensure improvements are measured against the declared objective
 without counting administrative outcomes, hiding unreliable runs or assigning
@@ -278,7 +278,7 @@ It does not select F5's training objective or reward shaping.
 
 ### F4-E4: Reproducible campaign execution and reporting
 
-Status: **Planned**.
+Status: **In progress**.
 
 Contribution: make an accepted comparison independently inspectable and prevent
 changing source files, partial matrices or discarded failures from producing a
@@ -513,7 +513,7 @@ boundary; F4-E3-T1 owns eventual scoring/disposition rules.
 
 ## F4-E4-T3: strict worker containment contract and selected runtime increments
 
-**In progress. F4-E4-T3-ST1 Complete (scoped)** for the [strict child contract](Strict-Benchmark-Child-Contract.md). **F4-E4-T3-ST2 Complete (scoped)** for the native termination boundary and forked worker regression and **F4-E4-T3-ST3 In progress** for supervisor/child integration. The Linux process boundary qualifies live-supervisor reap of detached descendants. **F4-E4-T3-ST4 Planned** for outer ownership across supervisor death and crash recovery. The user's decision recorded in
+**In progress. F4-E4-T3-ST1 Complete (scoped)** for the [strict child contract](Strict-Benchmark-Child-Contract.md). **F4-E4-T3-ST2 Complete (scoped)** for the native termination boundary and forked worker regression and **F4-E4-T3-ST3 Complete (scoped)** for a single development slot under a live Linux supervisor. The Linux process boundary qualifies live-supervisor reap of detached descendants. **F4-E4-T3-ST4 Planned** for outer ownership across supervisor death and crash recovery. The user's decision recorded in
 [scope decisions](Benchmark-Scope-Decisions.md) accepts benchmark-scoped game
 abandonment plus externally supervised per-game processes. The scope-permission
 blocker is removed; source/catch/completion/interface design remains before
@@ -556,8 +556,7 @@ are reviewable before implementation.
 
 Current D1/D2 are accepted and containment scope permission is resolved. D3/D4/
 D5/D7/D8 remain partial/open as recorded in the current charter; D9 is unselected.
-The user's current priority is this design reconciliation, not more isolated
-native-policy changes. F4-E3-T1 will separate game wins, diagnostic advantage
+The [execution plan](Execution-Plan.md) records the delivered design and development increments and the outstanding qualification gates. F4-E3-T1 will separate game wins, diagnostic advantage
 estimates and eventual F5 training feedback; no combined reward weight is implied.
 
 F4-E1-T9 clarification from the user's follow-up: distinguish one active pilot

@@ -10,14 +10,12 @@ not run a campaign, implement a learner or assign numeric scoring weights.
 | --- | --- | --- |
 | D1 population | Four-player regular Commander is the primary target. General Magic heuristics can provide foundations; specific evaluation should suit a normal Commander pod. Prior regular-Commander-first instruction keeps Planechase excluded. | Select four lists expected to fall in the same power bracket. Exact lists, rules/life/banlist snapshot and matchup remain for corpus qualification. Duels remain development checks, without multiplayer performance claims. |
 | D2 initial generalization | Begin with known decks and known matchups. | New seed/schedule/partition identities before evaluation. Existing exposed runs remain development evidence. Transfer to similar cards/decks is a goal to investigate, not established capability. |
-| D3 policies/opponents | User prefers deck/archetype-sensitive play and asks how fixed opponents relate to Monte Carlo settings. | Explain and design distinct per-deck strategy versus search resource settings. Exact heuristic/MC comparators, opponent mixture and configurations remain unselected. |
+| D3 policies/opponents | User prefers deck/archetype-sensitive play and asks how fixed opponents relate to Monte Carlo settings. | The [initial comparison](Commander-Pod-Comparison.md) freezes three H opponents and varies standard MC only at the focal seat. Alternative mixtures remain separate. |
 | Containment / part of D8 | User accepts benchmark-scoped game abandonment with externally supervised per-game processes. | F4-E4-T3 fatal propagation/completion/status/supervisor contract and implementation increments. The execution-scope approval blocker is removed; no engine-wide rewrite or repaired-runtime claim follows. |
 | D4 hardware/resources | Personal use first, with an average-user hardware case considered if distributed. | Define a measurable reference environment, wall/memory/concurrency policy and calibration. No hardware specs, numeric limits, batch runtime or equal-effort claim was supplied. |
 | D5/D7 success/advantage | Winning is the best outcome. Investigate how to assess good play and deck-dependent advantage. | Final metrics, uncertainty, acceptable improvement, weights and training objective remain open. No combined win/position reward or elimination-order scoring is selected. |
 
-F4-E4-T3 is no longer blocked on scope permission. The current user request
-prioritizes decision/design discussion before more isolated implementation, so
-the next work is concrete contract design after this reconciliation. D6 corpus,
+F4-E4-T3 is no longer blocked on scope permission. The [execution plan](Execution-Plan.md) now records the development runner and remaining campaign gates. D6 corpus,
 seat/start rotations and D7 analysis derive from the accepted multiplayer scope
 and still-open opponent/resource choices. F5's family/objective remains separate.
 

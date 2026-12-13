@@ -1,0 +1,204 @@
+"""Run one predeclared development slot and persist its parent disposition."""
+import argparse
+import json
+import math
+import os
+from pathlib import Path
+import re
+import sys
+
+from runtime_inputs import file_hash, snapshot_classpath
+from process_boundary import supervise
+from report import classify, valid_seat
+from schedule import build_schedule, digest, load_json, unique_fields
+
+
+def write_once(path, value):
+    # A reader sees a complete document. The final link can never replace a prior receipt.
+    temporary = path.with_suffix(".pending")
+    with temporary.open("x", encoding="utf-8") as stream:
+        json.dump(value, stream, allow_nan=False)
+        stream.write("\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.link(temporary, path)
+    temporary.unlink()
+
+
+def check_activity(rows, slot):
+    if not isinstance(rows, list) or len(rows) != 4:
+        raise ValueError("missing participant search evidence")
+    seen = set()
+    for row in rows:
+        seat = row["seat"]
+        if not valid_seat(seat) or seat in seen:
+            raise ValueError("invalid search participant")
+        seen.add(seat)
+        facts = row["search"]
+        started, returned, rollouts, decided = (facts[k] for k in
+                                                ("started", "returned", "rollouts", "decidedByRollouts"))
+        reasons = facts["returnedReasons"]
+        if (not isinstance(reasons, dict) or
+                any(type(n) is not int or n < 0 for n in (started, returned, rollouts, decided, *reasons.values()))
+                or not decided <= returned <= started or decided > rollouts or sum(reasons.values()) != returned
+                or (rollouts and not returned) or (slot["policies"][seat - 1] == "H" and started)):
+            raise ValueError("inconsistent per-participant search evidence")
+
+
+def verified_result(path, plan_digest, slot, properties_digest):
+    with path.open(encoding="utf-8") as stream:
+        rows = [json.loads(line, object_pairs_hook=unique_fields) for line in stream]
+    if len(rows) != 2:
+        raise ValueError("incomplete or repeated child outcome")
+    assigned, terminal = rows
+    if (assigned["version"] != "COMMANDER_CHILD_V1" or assigned["kind"] != "ASSIGNED"
+            or assigned["planDigest"] != plan_digest or assigned["id"] != slot["id"]
+            or type(assigned["seed"]) is not int or assigned["seed"] != slot["seed"]
+            or terminal["kind"] != "OUTCOME"):
+        raise ValueError("child identity does not match the scheduled slot")
+    seats = set()
+    for participant in assigned["participants"]:
+        seat = participant["seat"]
+        if not valid_seat(seat) or seat in seats:
+            raise ValueError("invalid registration")
+        seats.add(seat)
+        if (digest(participant["deck"]) != slot["seats"][seat - 1]
+                or participant["mcEnabled"] is not (slot["policies"][seat - 1] == "M")
+                or participant["maxOverride"] is not False or participant["attackOverride"] is not False
+                or participant["startingLife"] != 40 or participant["profile"] != "Default"
+                or digest(participant["properties"]) != properties_digest):
+            raise ValueError("registered deck, policy or rules differ from assignment")
+    if len(seats) != 4:
+        raise ValueError("expected four registered participants")
+    check_activity(terminal["activity"], slot)
+    result = {"id": slot["id"], "status": "NORMAL", "startingSeat": terminal["startingSeat"],
+              "winnerSeat": terminal["winnerSeat"], "outcome": terminal["outcome"]}
+    classify(result, slot["focalSeat"])
+    return result
+
+
+def checked_config(plan, config):
+    if (plan["partition"] != "development" or config.get("version") != "COMMANDER_DEV_EXECUTION_V1"
+            or digest(config) != plan["executionConfigDigest"]):
+        raise ValueError("expected development plan and matching frozen execution config")
+    prefix = config["javaCommand"]
+    if not isinstance(prefix, list) or not prefix or not all(isinstance(s, str) and s for s in prefix):
+        raise ValueError("javaCommand must be an argument array for the direct JVM")
+    if any(arg in ("-cp", "-classpath", "--class-path", "-jar") for arg in prefix):
+        raise ValueError("supply the frozen classPath separately from javaCommand")
+    jars = config["classPath"]
+    if not isinstance(jars, list) or not jars:
+        raise ValueError("expected an ordered, nonempty list of runtime JARs")
+    for jar in jars:
+        path = Path(jar["path"])
+        if not path.is_absolute() or path.suffix != ".jar" or not re.fullmatch("[a-f0-9]{64}", jar["sha256"]):
+            raise ValueError("classPath requires absolute JAR paths and digests")
+    if not re.fullmatch("[a-f0-9]{64}", config["propertiesDigest"]):
+        raise ValueError("expected digest of resolved Default properties")
+    for key in ("wallSeconds", "gameSeconds", "cleanupSeconds"):
+        n = config[key]
+        if type(n) not in (int, float) or not math.isfinite(n) or n <= 0:
+            raise ValueError(f"invalid {key}")
+    deck_files = config["deckFiles"]
+    if set(deck_files) != set(plan["decks"]):
+        raise ValueError("config must supply exactly the four planned decks")
+    for files in (deck_files.values(), config["buildFiles"]):
+        if not files:
+            raise ValueError("missing frozen input files")
+        for item in files:
+            path = Path(item["path"])
+            if not path.is_absolute() or file_hash(path) != item["sha256"]:
+                raise ValueError(f"frozen input differs: {path}")
+
+
+def run_slot(plan, config, key, root):
+    schedule = build_schedule(plan)
+    slots = {s["id"]: s for s in schedule["slots"]}
+    if key not in slots:
+        raise ValueError("unknown slot")
+    slot = slots[key]
+    checked_config(plan, config)
+    runs = root.resolve()
+    root = runs / schedule["planDigest"]
+    root.mkdir(parents=True, exist_ok=True)
+    work = root / key
+    child_file = work / "child.jsonl"
+    child_args = ["forge.view.CommanderBenchmarkChild", str(child_file),
+               schedule["planDigest"], key, str(slot["seed"]),
+               str(next((i for i, p in enumerate(slot["policies"], 1) if p == "M"), 0)),
+               *(config["deckFiles"][d]["path"] for d in slot["seats"])]
+    result = {"id": key, "status": "SUPERVISOR_FAILURE", "outcome": None, "winnerSeat": None, "startingSeat": None}
+    evidence = {"version": "COMMANDER_ATTEMPT_V1", "planDigest": schedule["planDigest"], "result": result}
+    # Serialize all plans sharing this run directory. An interrupted parent
+    # leaves its identity here until recovery has established cleanup.
+    active = runs / "active"
+    with active.open("x", encoding="utf-8") as marker:
+        marker.write(f"{schedule['planDigest']}/{key}\n")
+        marker.flush()
+        os.fsync(marker.fileno())
+    try:
+        for filename, value in (("plan.json", plan), ("config.json", config)):
+            frozen = root / filename
+            if not frozen.exists():
+                write_once(frozen, value)
+            elif load_json(frozen) != value:
+                raise ValueError(f"frozen {filename} differs")
+        classpath = snapshot_classpath(config["classPath"], root / "runtime")
+        command = [*config["javaCommand"], "-cp", classpath, *child_args]
+        work.mkdir(parents=True, exist_ok=False)
+        write_once(work / "assignment.json", {"slot": slot, "planDigest": schedule["planDigest"], "command": command})
+    except BaseException:
+        active.unlink()
+        raise
+    try:
+        with (work / "child.log").open("xb") as log:
+            process = supervise(command, config["wallSeconds"], config["cleanupSeconds"], cwd=config["workingDirectory"],
+                                handshake=(work / "ready", work / "go", config["gameSeconds"]), log=log)
+        evidence["process"] = process
+        if process["exitCode"] == 86:
+            result["status"] = "EVALUATION_ABANDONED"
+        elif process["gameTimeout"] or process["wallTimeout"]:
+            result["status"] = "TIMEOUT"
+        elif process["exitCode"] != 0:
+            result["status"] = "CHILD_FAILURE"
+        else:
+            try:
+                if process["launchToGameSeconds"] is None:
+                    raise ValueError("child never received gameplay release")
+                checked_config(plan, config)
+                for jar in config["classPath"]:
+                    if file_hash(root / "runtime" / (jar["sha256"] + ".jar")) != jar["sha256"]:
+                        raise ValueError("staged runtime changed during play")
+                evidence["result"] = verified_result(child_file, schedule["planDigest"], slot, config["propertiesDigest"])
+            except (KeyError, TypeError, ValueError, OSError) as failure:
+                result["status"] = "INVALID_EVIDENCE"
+                evidence["error"] = str(failure)
+    except Exception as failure:
+        evidence["error"] = str(failure)
+        write_once(work / "attempt.json", evidence)
+        raise
+    if child_file.is_file():
+        evidence["childSha256"] = file_hash(child_file)
+    write_once(work / "attempt.json", evidence)
+    active.unlink()
+    return evidence
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("plan", type=Path)
+    parser.add_argument("config", type=Path)
+    parser.add_argument("slot")
+    parser.add_argument("root", type=Path)
+    args = parser.parse_args()
+    try:
+        evidence = run_slot(load_json(args.plan), load_json(args.config), args.slot, args.root)
+        print(json.dumps(evidence))
+        if evidence["result"]["status"] != "NORMAL":
+            sys.exit(1)
+    except (OSError, KeyError, ValueError, TypeError, RuntimeError) as error:
+        parser.exit(2, f"attempt failed: {error}\n")
+
+
+if __name__ == "__main__":
+    main()
