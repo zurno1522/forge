@@ -99,3 +99,13 @@ deltas and reports the largest individual child peak RSS in KiB when the
 supervisor has no earlier child high-water mark. Simultaneous process-tree
 peak RSS requires separate measurement. F4-E4-T1-ST3 still needs a declared
 personal/reference host and calibrated operating limits.
+
+**F4-E4-T1-ST4, executable classpath review.** A development game launched
+against loose target/classes directories lost forge.game.player.PlayerOutcome
+during a concurrent reactor compile. The JVM exited 1 and the parent preserved
+CHILD_FAILURE. The corrected runtime accepts an ordered digest-pinned JAR list,
+copies it into the execution directory and launches from the verified copies.
+The [snapshot regression](../../../tools/commander-benchmark/test_runtime_inputs.py)
+changes the build after staging, checks that the launch bytes remain intact and
+exercises rejection and retry of a changed source. Full assets, environment and
+reference-host provenance still require qualification before held-out evaluation.
