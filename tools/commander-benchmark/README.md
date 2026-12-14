@@ -9,7 +9,7 @@ host qualification, power-matched list selection and frozen evaluation splits.
 1. Run the dedicated JVM class `forge.view.CommanderBenchmarkChild` with
    `--inspect inspection.json deckA.dck deckB.dck deckC.dck deckD.dck`. Supply
    absolute paths and a fresh output. This resolves the native deck snapshots
-   and Default properties. Use the focal list first.
+   and Default properties. Inspect formatChecks for the native deck-conformance problem and format-rejected cards at each seat. Use the focal list first.
 2. Prepare a config JSON with the fields below. Pin files for the exact local
    runtime. The runner checks the supplied list of files before launch and
    before accepting a normal result. Completeness of that inventory is a

@@ -40,3 +40,8 @@ semantics. In a separate eight-second gameplay-timeout diagnostic of rotation
 1, the real JVM emitted seat 2 and exited by deadline kill (−9). The parent
 reported TIMEOUT, startingSeat 2, no winner and no game outcome. That replay
 does not change either original V1 timeout.
+
+The [per-slot receipt](../assessments/F4-E4-T1/commander-development-rotations.json)
+includes deck and child digests, registered-seat rollouts, status, wall/CPU
+measurements and peak RSS for all 16 assignments. Both reports and all 14 NORMAL
+results were independently reconstructed against their original V1 child files.

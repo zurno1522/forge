@@ -82,3 +82,20 @@ sampling procedure. The plan digest scopes slot IDs to their exact assignment.
 [Behavioral tests](../../../tools/commander-benchmark/test_schedule.py)
 
 Review of the report handoff found that two schedules with identical seeds and seats could otherwise pool results across different builds or operating limits. The required configuration digest now scopes the plan and each result to that execution contract. Reuse the exporter’s deckSha256 for names, counts and sections. Bind exact deck files, printings and ruleset separately in the execution manifest.
+
+## Inspecting candidate decklists
+
+Inspection V2 reports the loaded engine's commander, count, color-identity and
+copy-limit conformance result alongside the list of regular-pool cards rejected
+by its Commander card filter. Both checks are needed: a structurally legal deck
+can contain a banned card. The regular pool covers main, commanders and sideboard.
+The Doctor Who file's separate Planes section does not participate in these
+regular Commander games.
+
+All four development lists passed both native checks. The Doctor/Yasmin deck had
+98 main cards, and Emmara, The Ur-Dragon and Atarka had 99 each. Their resolved
+identities, file digests, conformance checks and per-slot outcomes are in the
+[development rotation receipt](../assessments/F4-E4-T1/commander-development-rotations.json).
+F4-E2-T1-ST3 still needs a curator's matched-power rationale and the frozen
+corpus, split and historical-seed audit for the accepted lists. A successful
+format check is solely evidence for legal construction under this Forge build.

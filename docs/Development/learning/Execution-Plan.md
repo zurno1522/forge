@@ -21,8 +21,8 @@ individual deck has been selected. See the [scope decisions](Benchmark-Scope-Dec
 
 The [development rotation review](Commander-Rotation-Development-Review.md)
 reconciles all 16 assignments. F4-E4-T1-ST5 now preserves an observed
-first turn across timeout and is verified in a real killed game. Next, F4-E2-T1-ST3 inspects the candidate
-lists against Forge's actual Commander rules. Outer supervisor-loss qualification
+first turn across timeout and is verified in a real killed game. F4-E2-T1-ST3 now exposes native list conformance and has checked all four
+development lists. Power selection and the final split audit remain. Outer supervisor-loss qualification
 and reference-host calibration remain campaign gates.
 
 Keep design deliveries separate from qualification of the actual runner. The

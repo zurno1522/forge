@@ -1,0 +1,511 @@
+{
+  "scope": "Known-matchup development qualification; one seed block per condition",
+  "runnerRevision": "2b738a3f550dbeace7d222fff97976da3175012c",
+  "gameLimitSeconds": 90,
+  "wallLimitSeconds": 120,
+  "decks": [
+    {
+      "deckSha256": "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+      "fileSha256": "7e53bc5153ad98abc9a0eae4aa2a7c6d35b97b5db64af788c0ad99b6d8537f16",
+      "commanders": [
+        "The Thirteenth Doctor",
+        "Yasmin Khan"
+      ],
+      "forgeFormatChecks": {
+        "deckConformanceProblem": null,
+        "cardsOutsideFormat": [],
+        "mainCount": 98,
+        "commanders": 2
+      }
+    },
+    {
+      "deckSha256": "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+      "fileSha256": "cb2d754374fb31cf1f61c5d08123576909b735174239feab197c1ce2f8dec093",
+      "commanders": [
+        "Emmara, Soul of the Accord"
+      ],
+      "forgeFormatChecks": {
+        "deckConformanceProblem": null,
+        "cardsOutsideFormat": [],
+        "mainCount": 99,
+        "commanders": 1
+      }
+    },
+    {
+      "deckSha256": "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb",
+      "fileSha256": "a50909153f7f07ea9077df668e452408b5762cf8fb9a9d43001282fe6deae86c",
+      "commanders": [
+        "The Ur-Dragon"
+      ],
+      "forgeFormatChecks": {
+        "deckConformanceProblem": null,
+        "cardsOutsideFormat": [],
+        "mainCount": 99,
+        "commanders": 1
+      }
+    },
+    {
+      "deckSha256": "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a",
+      "fileSha256": "7d509281d97c35c730e3ce817be9b4d481e6ef2921bcff2a8c8356a38f12c95b",
+      "commanders": [
+        "Atarka, World Render"
+      ],
+      "forgeFormatChecks": {
+        "deckConformanceProblem": null,
+        "cardsOutsideFormat": [],
+        "mainCount": 99,
+        "commanders": 1
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "condition": "H/H",
+      "planSha256": "0800986fcd55aee3159a1eae2b8c5a11f7f14b919fbc099760e5a7bf168b79a4",
+      "seed": 12051301,
+      "deckOrderAtRotationZero": [
+        "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+        "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb",
+        "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+        "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a"
+      ],
+      "attempts": [
+        {
+          "id": "0/0/control",
+          "status": "NORMAL",
+          "startingSeat": 2,
+          "winnerSeat": 2,
+          "outcome": "WIN",
+          "focalSeat": 1,
+          "rolloutsBySeat": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "process": {
+            "version": "COMMANDER_PROCESS_V1",
+            "userCpuSeconds": 129.977303,
+            "systemCpuSeconds": 7.209432,
+            "largestChildMaxRssKiB": 917724,
+            "exitCode": 0,
+            "wallTimeout": false,
+            "gameTimeout": false,
+            "launchToGameSeconds": 12.422737328975927,
+            "descendantsReaped": 0,
+            "launchToReapSeconds": 73.26197409495944
+          },
+          "childSha256": "b5699f0bd9cb7c51dd61b07d80d098b80251176f5a1911f79361ee6ab5218a45"
+        },
+        {
+          "id": "0/0/candidate",
+          "status": "NORMAL",
+          "startingSeat": 2,
+          "winnerSeat": 2,
+          "outcome": "WIN",
+          "focalSeat": 1,
+          "rolloutsBySeat": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "process": {
+            "version": "COMMANDER_PROCESS_V1",
+            "userCpuSeconds": 133.28883,
+            "systemCpuSeconds": 4.525029,
+            "largestChildMaxRssKiB": 689528,
+            "exitCode": 0,
+            "wallTimeout": false,
+            "gameTimeout": false,
+            "launchToGameSeconds": 10.869682407006621,
+            "descendantsReaped": 0,
+            "launchToReapSeconds": 72.10690535797039
+          },
+          "childSha256": "294ef3cbd9314da69b037f969635d83b6bfc3af2f81868008cf00c7965177501"
+        },
+        {
+          "id": "0/1/candidate",
+          "status": "TIMEOUT",
+          "outcome": null,
+          "winnerSeat": null,
+          "startingSeat": null,
+          "focalSeat": 2,
+          "rolloutsBySeat": null,
+          "process": {
+            "version": "COMMANDER_PROCESS_V1",
+            "userCpuSeconds": 175.084729,
+            "systemCpuSeconds": 6.382811,
+            "largestChildMaxRssKiB": 803532,
+            "exitCode": -9,
+            "wallTimeout": false,
+            "gameTimeout": true,
+            "launchToGameSeconds": 12.753256727010012,
+            "descendantsReaped": 0,
+            "launchToReapSeconds": 102.78687114600325
+          },
+          "childSha256": "486a47aab2afa9dec94d5fde7217cddecbf19f951646ec84cbbf5a9b64904b40"
+        },
+        {
+          "id": "0/1/control",
+          "status": "TIMEOUT",
+          "outcome": null,
+          "winnerSeat": null,
+          "startingSeat": null,
+          "focalSeat": 2,
+          "rolloutsBySeat": null,
+          "process": {
+            "version": "COMMANDER_PROCESS_V1",
+            "userCpuSeconds": 174.976621,
+            "systemCpuSeconds": 6.216093,
+            "largestChildMaxRssKiB": 822852,
+            "exitCode": -9,
+            "wallTimeout": false,
+            "gameTimeout": true,
+            "launchToGameSeconds": 11.108630210044794,
+            "descendantsReaped": 0,
+            "launchToReapSeconds": 101.14140878600301
+          },
+          "childSha256": "a61978e082f17c18e2929dbfe38ad04f006568b257dbd83e23864edf27e6167b"
+        },
+        {
+          "id": "0/2/control",
+          "status": "NORMAL",
+          "startingSeat": 2,
+          "winnerSeat": 2,
+          "outcome": "WIN",
+          "focalSeat": 3,
+          "rolloutsBySeat": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "process": {
+            "version": "COMMANDER_PROCESS_V1",
+            "userCpuSeconds": 73.892953,
+            "systemCpuSeconds": 4.85925,
+            "largestChildMaxRssKiB": 558648,
+            "exitCode": 0,
+            "wallTimeout": false,
+            "gameTimeout": false,
+            "launchToGameSeconds": 14.635518128983676,
+            "descendantsReaped": 0,
+            "launchToReapSeconds": 40.504653800977394
+          },
+          "childSha256": "9bf41e61ffad97b9f9733a36fea18301cb3ecebb7be9dfffa986c9fbbe61f794"
+        },
+        {
+          "id": "0/2/candidate",
+          "status": "NORMAL",
+          "startingSeat": 2,
+          "winnerSeat": 2,
+          "outcome": "WIN",
+          "focalSeat": 3,
+          "rolloutsBySeat": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "process": {
+            "version": "COMMANDER_PROCESS_V1",
+            "userCpuSeconds": 53.951908,
+            "systemCpuSeconds": 5.16277,
+            "largestChildMaxRssKiB": 758092,
+            "exitCode": 0,
+            "wallTimeout": false,
+            "gameTimeout": false,
+            "launchToGameSeconds": 12.101565763005055,
+            "descendantsReaped": 0,
+            "launchToReapSeconds": 31.285663836984895
+          },
+          "childSha256": "c29345e877219eb73ea8fc16b37ee26030bf6425ba97fe05ab146f9f13ad833d"
+        },
+        {
+          "id": "0/3/candidate",
+          "status": "NORMAL",
+          "startingSeat": 2,
+          "winnerSeat": 2,
+          "outcome": "WIN",
+          "focalSeat": 4,
+          "rolloutsBySeat": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "process": {
+            "version": "COMMANDER_PROCESS_V1",
+            "userCpuSeconds": 180.338558,
+            "systemCpuSeconds": 9.626709,
+            "largestChildMaxRssKiB": 657804,
+            "exitCode": 0,
+            "wallTimeout": false,
+            "gameTimeout": false,
+            "launchToGameSeconds": 17.039557075011544,
+            "descendantsReaped": 0,
+            "launchToReapSeconds": 98.7535586640006
+          },
+          "childSha256": "e3754d7dbf0861041b6424fde2fd8bb2a4359baf2d4342d382d9e446988980eb"
+        },
+        {
+          "id": "0/3/control",
+          "status": "NORMAL",
+          "startingSeat": 2,
+          "winnerSeat": 2,
+          "outcome": "WIN",
+          "focalSeat": 4,
+          "rolloutsBySeat": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "process": {
+            "version": "COMMANDER_PROCESS_V1",
+            "userCpuSeconds": 115.837553,
+            "systemCpuSeconds": 6.562847,
+            "largestChildMaxRssKiB": 674880,
+            "exitCode": 0,
+            "wallTimeout": false,
+            "gameTimeout": false,
+            "launchToGameSeconds": 21.38325817498844,
+            "descendantsReaped": 0,
+            "launchToReapSeconds": 62.84567724599037
+          },
+          "childSha256": "98d43a6706f4f830266e5dcffd5898ec54bb1be7cba34acdeea0f28b5e51973c"
+        }
+      ]
+    },
+    {
+      "condition": "H/M",
+      "planSha256": "e80ebc54ca231afa4258f91f294bea803695f3b3c9c14cbb00e6236847f1bb2d",
+      "seed": 12051302,
+      "deckOrderAtRotationZero": [
+        "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+        "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a",
+        "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+        "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb"
+      ],
+      "attempts": [
+        {
+          "id": "0/0/candidate",
+          "status": "NORMAL",
+          "startingSeat": 1,
+          "winnerSeat": 4,
+          "outcome": "WIN",
+          "focalSeat": 1,
+          "rolloutsBySeat": [
+            206,
+            0,
+            0,
+            0
+          ],
+          "process": {
+            "version": "COMMANDER_PROCESS_V1",
+            "userCpuSeconds": 173.014427,
+            "systemCpuSeconds": 6.701982,
+            "largestChildMaxRssKiB": 888948,
+            "exitCode": 0,
+            "wallTimeout": false,
+            "gameTimeout": false,
+            "launchToGameSeconds": 10.816706899029668,
+            "descendantsReaped": 0,
+            "launchToReapSeconds": 96.37429603200871
+          },
+          "childSha256": "c90d4651a7e3ddb4441a4ad38b3677316639e50494b2be3b7e955f9216cd4e0e"
+        },
+        {
+          "id": "0/0/control",
+          "status": "NORMAL",
+          "startingSeat": 1,
+          "winnerSeat": 4,
+          "outcome": "WIN",
+          "focalSeat": 1,
+          "rolloutsBySeat": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "process": {
+            "version": "COMMANDER_PROCESS_V1",
+            "userCpuSeconds": 115.4131,
+            "systemCpuSeconds": 6.724979,
+            "largestChildMaxRssKiB": 781844,
+            "exitCode": 0,
+            "wallTimeout": false,
+            "gameTimeout": false,
+            "launchToGameSeconds": 16.591222547984216,
+            "descendantsReaped": 0,
+            "launchToReapSeconds": 64.02152347500669
+          },
+          "childSha256": "374acab09b16aaa2437afff6d194d79198537f519aa56790eb42517115190da7"
+        },
+        {
+          "id": "0/1/control",
+          "status": "NORMAL",
+          "startingSeat": 1,
+          "winnerSeat": 1,
+          "outcome": "WIN",
+          "focalSeat": 2,
+          "rolloutsBySeat": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "process": {
+            "version": "COMMANDER_PROCESS_V1",
+            "userCpuSeconds": 145.758614,
+            "systemCpuSeconds": 5.666524,
+            "largestChildMaxRssKiB": 698272,
+            "exitCode": 0,
+            "wallTimeout": false,
+            "gameTimeout": false,
+            "launchToGameSeconds": 10.920987404999323,
+            "descendantsReaped": 0,
+            "launchToReapSeconds": 77.0629368830123
+          },
+          "childSha256": "a1b1bdf84ad0564d21c88d45063a4b2303c0c8b2877d274d96422f7a338e820e"
+        },
+        {
+          "id": "0/1/candidate",
+          "status": "NORMAL",
+          "startingSeat": 1,
+          "winnerSeat": 1,
+          "outcome": "WIN",
+          "focalSeat": 2,
+          "rolloutsBySeat": [
+            0,
+            48,
+            0,
+            0
+          ],
+          "process": {
+            "version": "COMMANDER_PROCESS_V1",
+            "userCpuSeconds": 158.113535,
+            "systemCpuSeconds": 5.69517,
+            "largestChildMaxRssKiB": 716428,
+            "exitCode": 0,
+            "wallTimeout": false,
+            "gameTimeout": false,
+            "launchToGameSeconds": 11.21792986895889,
+            "descendantsReaped": 0,
+            "launchToReapSeconds": 83.09033992997138
+          },
+          "childSha256": "12df014ea79c27023594efb48629f8212b1506b956b620c3257a41ea316476bd"
+        },
+        {
+          "id": "0/2/candidate",
+          "status": "NORMAL",
+          "startingSeat": 1,
+          "winnerSeat": 4,
+          "outcome": "WIN",
+          "focalSeat": 3,
+          "rolloutsBySeat": [
+            0,
+            0,
+            7,
+            0
+          ],
+          "process": {
+            "version": "COMMANDER_PROCESS_V1",
+            "userCpuSeconds": 131.954667,
+            "systemCpuSeconds": 5.981473,
+            "largestChildMaxRssKiB": 635844,
+            "exitCode": 0,
+            "wallTimeout": false,
+            "gameTimeout": false,
+            "launchToGameSeconds": 14.052926095959265,
+            "descendantsReaped": 0,
+            "launchToReapSeconds": 70.42978387296898
+          },
+          "childSha256": "d7e0784d857c020749bdd7b16112f30b884a479fd79d551193abbac906bc7f2b"
+        },
+        {
+          "id": "0/2/control",
+          "status": "NORMAL",
+          "startingSeat": 1,
+          "winnerSeat": 2,
+          "outcome": "WIN",
+          "focalSeat": 3,
+          "rolloutsBySeat": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "process": {
+            "version": "COMMANDER_PROCESS_V1",
+            "userCpuSeconds": 65.457711,
+            "systemCpuSeconds": 4.944628,
+            "largestChildMaxRssKiB": 760680,
+            "exitCode": 0,
+            "wallTimeout": false,
+            "gameTimeout": false,
+            "launchToGameSeconds": 12.073075693973806,
+            "descendantsReaped": 0,
+            "launchToReapSeconds": 36.574337782978546
+          },
+          "childSha256": "f2a2a46b511bdfb7758f2e8c537e57bb5d167b5e103d434fb718648b5adc4ced"
+        },
+        {
+          "id": "0/3/control",
+          "status": "NORMAL",
+          "startingSeat": 1,
+          "winnerSeat": 3,
+          "outcome": "WIN",
+          "focalSeat": 4,
+          "rolloutsBySeat": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "process": {
+            "version": "COMMANDER_PROCESS_V1",
+            "userCpuSeconds": 107.188312,
+            "systemCpuSeconds": 4.683022,
+            "largestChildMaxRssKiB": 771472,
+            "exitCode": 0,
+            "wallTimeout": false,
+            "gameTimeout": false,
+            "launchToGameSeconds": 10.035753500007559,
+            "descendantsReaped": 0,
+            "launchToReapSeconds": 56.92559111001901
+          },
+          "childSha256": "5c6cb762e9537a0e782e26842a6c0498ad2a147b505879558c3663448d400b8a"
+        },
+        {
+          "id": "0/3/candidate",
+          "status": "NORMAL",
+          "startingSeat": 1,
+          "winnerSeat": 1,
+          "outcome": "WIN",
+          "focalSeat": 4,
+          "rolloutsBySeat": [
+            0,
+            0,
+            0,
+            21
+          ],
+          "process": {
+            "version": "COMMANDER_PROCESS_V1",
+            "userCpuSeconds": 168.639711,
+            "systemCpuSeconds": 6.581389,
+            "largestChildMaxRssKiB": 731352,
+            "exitCode": 0,
+            "wallTimeout": false,
+            "gameTimeout": false,
+            "launchToGameSeconds": 15.740001452038996,
+            "descendantsReaped": 0,
+            "launchToReapSeconds": 90.54475028603338
+          },
+          "childSha256": "6f4732b91debb619e80e95697f197096928ae293835f8cfd54ee51f938d731a0"
+        }
+      ]
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import forge.ai.BenchmarkEvaluationBoundary;
 import forge.ai.LobbyPlayerAi;
 import forge.ai.PlayerControllerAi;
 import forge.deck.Deck;
+import forge.deck.DeckFormat;
 import forge.deck.io.DeckSerializer;
 import forge.game.Game;
 import forge.game.GameRules;
@@ -33,6 +34,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.TreeSet;
 
 /** One externally timed Commander attempt. A parent validates the emitted evidence after exit. */
 public final class CommanderBenchmarkChild {
@@ -130,7 +132,12 @@ public final class CommanderBenchmarkChild {
                  }
              })) {
             if (inspect) {
-                write(out, Map.of("version", "COMMANDER_INSPECTION_V1", "participants", participants));
+                final List<Map<String, Object>> formatChecks = new ArrayList<>();
+                for (RegisteredPlayer registration : registrations) {
+                    formatChecks.add(Map.of("seat", seats.get(registration), "rules", inspectFormat(registration.getDeck())));
+                }
+                write(out, Map.of("version", "COMMANDER_INSPECTION_V2", "participants", participants,
+                        "formatChecks", formatChecks));
                 return;
             }
             write(out, Map.of("version", "COMMANDER_CHILD_V2", "kind", "ASSIGNED", "planDigest", args[1],
@@ -166,6 +173,23 @@ public final class CommanderBenchmarkChild {
             result.put("activity", observations);
             write(out, result);
         }
+    }
+
+    static Map<String, Object> inspectFormat(final Deck deck) {
+        final DeckFormat format = GameType.Commander.getDeckFormat();
+        final var rejected = new TreeSet<String>();
+        // The regular pool includes commanders, main and sideboard. Planes stay in their extra section.
+        for (final var entry : deck.getAllCardsInASinglePool()) {
+            if (!format.isLegalCard(entry.getKey())) {
+                rejected.add(entry.getKey().getName());
+            }
+        }
+        final Map<String, Object> checks = new LinkedHashMap<>();
+        checks.put("deckConformanceProblem", format.getDeckConformanceProblem(deck));
+        checks.put("cardsOutsideFormat", List.copyOf(rejected));
+        checks.put("mainCount", deck.getMain().countAll());
+        checks.put("commanders", deck.getCommanders().size());
+        return checks;
     }
 
     private static void write(BufferedWriter out, Map<String, ?> record) throws IOException {
