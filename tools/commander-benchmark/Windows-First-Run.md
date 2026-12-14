@@ -1,0 +1,112 @@
+# Run your first four-player Forge benchmark on Windows 11
+
+Start with one game. Forge will play all four decks and save the result. You can then run the same matchup with a different pilot and compare the two receipts. Allow time for the initial download and build. After that, each game has a 90-second gameplay limit and a 120-second overall limit.
+
+## 1. Install Ubuntu inside Windows
+
+WSL2 lets Windows run Linux programs. Ubuntu is the Linux environment we'll use. Open **Start**, type **PowerShell**, choose **Run as administrator**, and accept the Windows prompt. Run this in **PowerShell**:
+
+```powershell
+wsl --install -d Ubuntu-24.04
+```
+
+Restart Windows if prompted. Open **Ubuntu 24.04** from Start. On its first launch, choose a Linux username and password. Typing the password shows no characters. Press Enter when done. Keep this password for the Ubuntu installation commands below.
+
+In a **regular PowerShell** window, check the installation:
+
+```powershell
+wsl --list --verbose
+```
+
+Look for `Ubuntu-24.04` with `2` in the VERSION column. If it says `1`, run `wsl --set-version Ubuntu-24.04 2` and check again. If Ubuntu 24.04 was already installed, you can start at this check. If Windows reports that a required feature is missing, restart once after installation and check again. To open the right shell at any time, run `wsl -d Ubuntu-24.04` in PowerShell. A prompt ending in `$` is typical for Ubuntu. [Microsoft's WSL installation help](https://learn.microsoft.com/windows/wsl/install)
+
+## 2. Install and check the Linux tools
+
+**Run every remaining block in Ubuntu.** Paste one block at a time. Wait for the prompt to return and check the stated result before moving on. Ubuntu has its own Java installation. You can leave Windows Java as it is.
+
+```bash
+sudo apt update
+sudo apt install -y git openjdk-21-jdk maven python3 xvfb xauth
+```
+
+```bash
+java -version
+mvn -version
+python3 --version
+nproc
+free -h
+df -h ~
+```
+
+Look for Java 21 in **both** Java and Maven output, Maven 3.8.1 or newer, and Python 3.11 or newer. Ubuntu 24.04 typically supplies Python 3.12. `nproc` counts logical processors available inside WSL. In the `Mem:` row, `total` is RAM visible to Ubuntu and `available` is its estimate of usable headroom. `df` shows disk space for the checkout, dependencies and results. Leave several GiB free. The Windows hardware report describes the physical host. For comparing runs, retain these Ubuntu readings too.
+
+## 3. Download the benchmark branch and build Forge
+
+This makes a separate checkout in your Linux home folder. The benchmark and four development decks are included. From Ubuntu:
+
+```bash
+cd ~
+git clone --depth 1 --branch goldfish-trace https://github.com/zurno1522/forge.git forge-benchmark
+cd ~/forge-benchmark
+git branch --show-current
+git rev-parse --short HEAD
+```
+
+Expect `goldfish-trace` and a short revision. Keep that revision with your results. If you already have this Linux checkout, enter it with `cd ~/forge-benchmark`, check the branch, and use `git pull --ff-only` to update it.
+
+```bash
+xvfb-run -a mvn -B -pl forge-gui-desktop -am -Dtest=CommanderPodInspectionTest -Dsurefire.failIfNoSpecifiedTests=false test
+```
+
+Maven downloads dependencies, builds the desktop engine and runs a deck-inspection test. The virtual display lets the test run from a terminal. Wait for **BUILD SUCCESS**. If the build fails, keep the first Maven error and stop here. Repeat this build after changing Forge revisions.
+
+## 4. Prepare the four decks and the two pilot settings
+
+```bash
+cd ~/forge-benchmark
+python3 tools/commander-benchmark/prepare_first_run.py ~/forge-first-run
+```
+
+Wait for **Prepared four decks**. The helper uses Forge to inspect the Doctor/Yasmin, Emmara, Ur-Dragon and Atarka lists. It saves the local runtime settings in `config.json` and the deck, seat, seed and pilot assignments in `plan.json`. Keep the checkout and output directory in place while running the comparison. An existing output directory is protected. If preparation fails during deck inspection, read `tail -40 ~/forge-first-run/inspection.log`. To repeat a failed **preparation** after fixing its cause, choose a fresh folder such as `~/forge-first-run-2` and use that same name in the remaining commands.
+
+## 5. Play one game and read its receipt
+
+```bash
+cd ~/forge-benchmark
+python3 tools/commander-benchmark/run_slot.py ~/forge-first-run/plan.json ~/forge-first-run/config.json 0/0/candidate ~/forge-first-run/runs
+```
+
+The terminal may stay quiet while Forge plays. Leave Ubuntu open and let the command return. This first assignment seats Doctor/Yasmin with Monte Carlo search enabled at seat 1 and the three opponents on their usual heuristics. The slot ID identifies block 0, seat rotation 0 and the candidate pilot. Read the saved result in a more readable form:
+
+```bash
+python3 -m json.tool ~/forge-first-run/runs/*/0/0/candidate/attempt.json
+```
+
+| In the receipt | What to look for |
+| --- | --- |
+| `result.status` | `NORMAL` means the parent verified a finished game. `TIMEOUT` means a deadline elapsed. Keep that result when assessing your machine. |
+| `result.winnerSeat` | On a normal win this identifies the winning seat. A timeout has no winner. |
+| `process.launchToReapSeconds` | Total elapsed time including startup and cleanup. `process.gameTimeout` and `process.wallTimeout` identify the deadline hit. |
+| `process.largestChildMaxRssKiB` | Peak child memory when available. Divide by 1024 to get MiB. |
+
+If you see `CHILD_FAILURE`, read `tail -40 ~/forge-first-run/runs/*/0/0/candidate/child.log`. If the runner refuses the launch, keep its terminal error. An already-used slot cannot be overwritten. An `active` marker after an interruption needs investigation before another launch. Leave that run directory intact.
+
+## 6. Compare with the heuristic pilot and open the results in Windows
+
+Once the first command returns with a recorded normal game or timeout, run the matching control. It uses the same seed, decks and seats. All four pilots now use heuristics.
+
+```bash
+cd ~/forge-benchmark
+python3 tools/commander-benchmark/run_slot.py ~/forge-first-run/plan.json ~/forge-first-run/config.json 0/0/control ~/forge-first-run/runs
+python3 tools/commander-benchmark/report.py ~/forge-first-run/plan.json ~/forge-first-run/runs --alpha 0.05 > ~/forge-first-run/report.json
+python3 -m json.tool ~/forge-first-run/report.json
+```
+
+The plan contains eight slots. After this pair, expect three `MISSING_RECEIPT` entries **per arm** for the other three rotations. A timeout has its own status. This pair gives an initial completion and timing comparison. A strength estimate needs more games.
+
+```bash
+cd ~/forge-first-run
+explorer.exe .
+```
+
+File Explorer opens your Linux results folder. To have someone compare the runs, share **report.json** and the **attempt.json** from each of the `candidate` and `control` folders under `runs/<plan digest>/0/0/`. Include **child.jsonl** from each game for rollout counts in the final `OUTCOME` record of a completed game. A rollout is a simulated continuation the pilot used to evaluate a choice. Keep the arm names with the files so the two receipts are easy to distinguish.

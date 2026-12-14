@@ -1,5 +1,7 @@
 # Four-player Commander development runner
 
+**Starting from Windows 11?** Follow the [first-run walkthrough](Windows-First-Run.md) to install Ubuntu, build Forge, play the Doctor Who matchup and open the results in Windows.
+
 Use Python 3.11+ on Linux with procfs, a built Forge desktop classpath and its
 normal assets/working directory. Use an isolated development output directory.
 The single-game child and live supervisor are qualified for development. The
