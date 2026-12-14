@@ -73,24 +73,32 @@ def reap_descendants(deadline):
             raise RuntimeError("descendant termination could not be verified before cleanup deadline")
 
 
-def wait_for_game(child, start, wall_seconds, ready, go, game_seconds):
-    wall_deadline = start + wall_seconds
+def wait_for_child(child, start, wall_seconds, handshake):
+    deadline = start + wall_seconds
+    clock = "WALL"
     game_start = None
     while True:
         now = time.monotonic()
-        deadline = wall_deadline if game_start is None else min(wall_deadline, game_start + game_seconds)
         if now >= deadline:
-            return ("WALL" if deadline == wall_deadline else "GAME"), game_start
-        if game_start is None and ready.is_file():
-            # Start the parent's clock before releasing the child's match thread.
-            game_start = now
-            go.touch(exist_ok=False)
-            continue
+            return clock, game_start
+        waiting_for_ready = handshake is not None and game_start is None
+        if waiting_for_ready:
+            ready, go, game_seconds = handshake
+            if ready.is_file():
+                game_start = now
+                if now + game_seconds < deadline:
+                    deadline = now + game_seconds
+                    clock = "GAME"
+                go.touch(exist_ok=False)
+                continue
+        remaining = deadline - now
         try:
-            child.wait(timeout=min(0.05, deadline - now))
-            return None, game_start
+            child.wait(timeout=min(.05, remaining) if waiting_for_ready else remaining)
         except subprocess.TimeoutExpired:
-            pass
+            continue
+        # wait() can return a clean exit after its timeout if the OS suspended
+        # the supervisor. We can attest only to when completion was observed.
+        return (clock if time.monotonic() >= deadline else None), game_start
 
 
 def supervise(command, wall_seconds, cleanup_seconds, *, handshake=None, cwd=None, log=None):
@@ -108,15 +116,8 @@ def supervise(command, wall_seconds, cleanup_seconds, *, handshake=None, cwd=Non
     before = resource.getrusage(resource.RUSAGE_CHILDREN)
     start = time.monotonic()
     child = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=log or sys.stderr, stderr=log, cwd=cwd, start_new_session=True)
-    timeout = None
-    game_start = None
     try:
-        if handshake:
-            timeout, game_start = wait_for_game(child, start, wall_seconds, *handshake)
-        else:
-            child.wait(timeout=max(0, start + wall_seconds - time.monotonic()))
-    except subprocess.TimeoutExpired:
-        timeout = "WALL"
+        timeout, game_start = wait_for_child(child, start, wall_seconds, handshake)
     finally:
         deadline = time.monotonic() + cleanup_seconds
         if child.poll() is None:

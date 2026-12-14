@@ -578,3 +578,5 @@ and maximum heap in the child assignment. Expose the same JVM facts in inspectio
 so operators can check limits before playing. Validate with two real JVM resource
 configurations. Resource ceilings, host designation and success criteria still
 belong to ST3/E3.
+
+**F4-E4-T3-ST5 Complete (scoped)** repairs the reproduced supervisor wait/exit deadline race. The actual suspension/exit regression and [strict contract](Strict-Benchmark-Child-Contract.md) require a late-observed clean exit to retain its expired clock.

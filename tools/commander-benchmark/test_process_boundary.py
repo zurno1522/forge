@@ -1,4 +1,7 @@
 import json
+import os
+import signal
+import time
 from pathlib import Path
 import subprocess
 import sys
@@ -70,3 +73,46 @@ print(json.dumps(supervise([sys.executable, '-c', sys.argv[2], str(root)], 4, 2,
             self.assertFalse(result["wallTimeout"])
             self.assertGreaterEqual(result["launchToGameSeconds"], .3)
             self.assertEqual(result["exitCode"], -9)
+
+    def test_exit_first_observed_after_a_suspended_supervisors_deadline_stays_censored(self):
+        child_code = """
+import os, pathlib, sys, time
+root = pathlib.Path(sys.argv[1])
+(root / 'entered').write_text(str(os.getpid()))
+while not (root / 'finish').exists():
+    time.sleep(.005)
+"""
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            cmd = [sys.executable, str(Path(__file__).with_name("process_boundary.py")),
+                   "--wall-seconds", "0.8", "--cleanup-seconds", "2", "--",
+                   sys.executable, "-c", child_code, work]
+            parent = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            try:
+                startup_limit = time.monotonic() + 5
+                while not (root / "entered").exists():
+                    if parent.poll() is not None or time.monotonic() > startup_limit:
+                        self.fail("child did not enter the controlled wait")
+                    time.sleep(.005)
+                os.kill(parent.pid, signal.SIGSTOP)
+                _, status = os.waitpid(parent.pid, os.WUNTRACED)
+                self.assertTrue(os.WIFSTOPPED(status))
+                time.sleep(.85)
+                (root / "finish").touch()
+                # Wait for the genuine child exit (zombie until the owner resumes).
+                pid = int((root / "entered").read_text())
+                status_file = Path("/proc", str(pid), "status")
+                exit_limit = time.monotonic() + 3
+                while "State:\tZ" not in status_file.read_text():
+                    if time.monotonic() > exit_limit:
+                        self.fail("child did not exit while its supervisor was suspended")
+                    time.sleep(.005)
+            finally:
+                (root / "finish").touch(exist_ok=True)
+                if parent.poll() is None:
+                    os.kill(parent.pid, signal.SIGCONT)
+                stdout, stderr = parent.communicate(timeout=5)
+            self.assertEqual(parent.returncode, 0, stderr)
+            proof = json.loads(stdout)
+            self.assertTrue(proof["wallTimeout"])
+            self.assertEqual(proof["exitCode"], 0)

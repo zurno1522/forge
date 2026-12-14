@@ -171,3 +171,14 @@ scope is empty, and preserves or publishes exactly one disposition before anothe
 slot is admitted. A PID disappearance, timeout, recycled process name or marker
 age supplies no such proof. A missing original terminal result remains unknown.
 Until qualified, retain an unresolved marker and its artifacts.
+
+**F4-E4-T3-ST5 Complete (scoped), late completion observation.** Review of
+supervisor suspension reproduced a deadline race. The regression stops the real
+supervisor, lets its real child exit successfully after the wall deadline, then
+resumes the supervisor. Previously wait() returned exit 0 and wallTimeout was
+false. The common game/wall wait path now checks the monotonic deadline after
+observing exit. The record retains both exit 0 and the expired clock. This
+conservatively censors any completion first witnessed late, including cases in
+which the exact child exit time cannot be established. Expired deadlines take
+precedence over a normal-looking outcome. Older receipts retain their original
+measurement semantics.
