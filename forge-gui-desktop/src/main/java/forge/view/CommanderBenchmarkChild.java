@@ -118,6 +118,10 @@ public final class CommanderBenchmarkChild {
         if (activity.size() != 4) {
             throw new IllegalStateException("expected four registered participants");
         }
+        final Runtime runtime = Runtime.getRuntime();
+        final Map<String, Object> jvm = Map.of("runtimeVersion", System.getProperty("java.runtime.version"),
+                "vmName", System.getProperty("java.vm.name"), "availableProcessors", runtime.availableProcessors(),
+                "maxHeapBytes", runtime.maxMemory());
         final int[] firstSeat = {0};
         final Path output = Path.of(args[inspect ? 1 : 0]);
         try (BufferedWriter out = Files.newBufferedWriter(output, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
@@ -137,11 +141,11 @@ public final class CommanderBenchmarkChild {
                     formatChecks.add(Map.of("seat", seats.get(registration), "rules", inspectFormat(registration.getDeck())));
                 }
                 write(out, Map.of("version", "COMMANDER_INSPECTION_V2", "participants", participants,
-                        "formatChecks", formatChecks));
+                        "formatChecks", formatChecks, "jvm", jvm));
                 return;
             }
             write(out, Map.of("version", "COMMANDER_CHILD_V2", "kind", "ASSIGNED", "planDigest", args[1],
-                    "id", args[2], "seed", seed, "participants", participants));
+                    "id", args[2], "seed", seed, "participants", participants, "jvm", jvm));
             Files.createFile(output.resolveSibling("ready"));
             final Path release = output.resolveSibling("go");
             while (!Files.isRegularFile(release)) {

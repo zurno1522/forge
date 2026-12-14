@@ -109,3 +109,13 @@ The [snapshot regression](../../../tools/commander-benchmark/test_runtime_inputs
 changes the build after staging, checks that the launch bytes remain intact and
 exercises rejection and retry of a changed source. Full assets, environment and
 reference-host provenance still require qualification before held-out evaluation.
+
+For reference-host calibration, process evidence now includes the Linux kernel,
+architecture and launch affinity count. Child inspection and assignment records
+include the actual VM name/version, available processors and maximum heap. In
+two native inspections on the same three-CPU affinity mask, JVM processor limits
+of one and two produced counts of one and two; the observed heap maxima were
+778,502,144 and 1,073,741,824 bytes. These are OS/JVM observations, not measured
+throughput or a claim about average-user machines. Retain external container
+quotas, GC/heap arguments and machine identity in the reference configuration.
+Older rotation receipts lack these fields and retain unknown host values.

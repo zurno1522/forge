@@ -569,3 +569,12 @@ The [recorded enchantment example](Benchmark-Scope-Decisions.md) is a required
 future scenario family, not a rule to spare weak players or grant hidden knowledge.
 
 **F4-E4-T1-ST5 Complete (scoped), first-turn evidence for interrupted attempts.** The development rotation exposed two lost starts. Persist the actual first turn independently of the terminal record. Recover it only from a verified matching assignment and completed first-turn record. Never promote a failed attempt to a normal outcome. Review V1 compatibility, pre-start expiry, mismatches, and a real supervised game timeout.
+
+**F4-E4-T1-ST6 Complete (scoped), measurement provenance for a reference machine.** The original
+16 rotation receipts lack the execution host/JVM facts needed to characterize
+those measurements after an environment restart. Capture OS/kernel/architecture
+and launch affinity at the parent, then the actual Java runtime, processor count
+and maximum heap in the child assignment. Expose the same JVM facts in inspection
+so operators can check limits before playing. Validate with two real JVM resource
+configurations. Resource ceilings, host designation and success criteria still
+belong to ST3/E3.

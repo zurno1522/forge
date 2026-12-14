@@ -101,6 +101,9 @@ def supervise(command, wall_seconds, cleanup_seconds, *, handshake=None, cwd=Non
         if ready.exists() or go.exists() or not math.isfinite(game_seconds) or game_seconds <= 0:
             raise ValueError("expected fresh handshake paths and a finite positive game limit")
     become_subreaper()
+    system = os.uname()
+    host = {"os": system.sysname, "kernel": system.release, "architecture": system.machine,
+            "affinityCpuCount": len(os.sched_getaffinity(0))}
     import resource
     before = resource.getrusage(resource.RUSAGE_CHILDREN)
     start = time.monotonic()
@@ -121,7 +124,7 @@ def supervise(command, wall_seconds, cleanup_seconds, *, handshake=None, cwd=Non
             child.wait(timeout=max(0, deadline - time.monotonic()))
         descendants = reap_descendants(deadline)
     after = resource.getrusage(resource.RUSAGE_CHILDREN)
-    return {"version": "COMMANDER_PROCESS_V1",
+    return {"version": "COMMANDER_PROCESS_V1", "host": host,
             "userCpuSeconds": after.ru_utime - before.ru_utime,
             "systemCpuSeconds": after.ru_stime - before.ru_stime,
             "largestChildMaxRssKiB": after.ru_maxrss if before.ru_maxrss == 0 else None, "exitCode": child.returncode, "wallTimeout": timeout == "WALL",
