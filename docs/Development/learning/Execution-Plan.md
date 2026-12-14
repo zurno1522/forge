@@ -19,6 +19,12 @@ individual deck has been selected. See the [scope decisions](Benchmark-Scope-Dec
 4. F4-E4-T3-ST1 delivers the [strict child and disposition contract](Strict-Benchmark-Child-Contract.md). ST3 now has a real Linux direct-child/descendant termination boundary. ST2 qualifies the native worker boundary with a real forked-JVM exit. ST3 integrates the development child and durable attempt receipts. ST4 still requires outer ownership across supervisor loss.
 5. F4-E2-T1-ST1 delivers the [corpus and seat schedule](Commander-Corpus-and-Rotation.md). ST2 now materializes and validates the paired schedule. Actual corpus/power and seed selection remain under ST3.
 
+The [development rotation review](Commander-Rotation-Development-Review.md)
+reconciles all 16 assignments. First priority is F4-E4-T1-ST5, preserving an
+observed first turn across timeout. Next, F4-E2-T1-ST3 inspects the candidate
+lists against Forge's actual Commander rules. Outer supervisor-loss qualification
+and reference-host calibration remain campaign gates.
+
 Keep design deliveries separate from qualification of the actual runner. The
 accepted execution scope is benchmark-only game abandonment with external
 per-game supervision. F2-E1-T8 owns additional opponent-belief inputs. F5 still
