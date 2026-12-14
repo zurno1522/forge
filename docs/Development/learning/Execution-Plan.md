@@ -20,8 +20,8 @@ individual deck has been selected. See the [scope decisions](Benchmark-Scope-Dec
 5. F4-E2-T1-ST1 delivers the [corpus and seat schedule](Commander-Corpus-and-Rotation.md). ST2 now materializes and validates the paired schedule. Actual corpus/power and seed selection remain under ST3.
 
 The [development rotation review](Commander-Rotation-Development-Review.md)
-reconciles all 16 assignments. First priority is F4-E4-T1-ST5, preserving an
-observed first turn across timeout. Next, F4-E2-T1-ST3 inspects the candidate
+reconciles all 16 assignments. F4-E4-T1-ST5 now preserves an observed
+first turn across timeout and is verified in a real killed game. Next, F4-E2-T1-ST3 inspects the candidate
 lists against Forge's actual Commander rules. Outer supervisor-loss qualification
 and reference-host calibration remain campaign gates.
 

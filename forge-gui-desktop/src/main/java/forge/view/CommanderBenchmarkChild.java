@@ -21,6 +21,7 @@ import forge.util.MyRandom;
 
 import java.io.BufferedWriter;
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
@@ -121,13 +122,18 @@ public final class CommanderBenchmarkChild {
              var subscription = game.observeEventEmission(event -> {
                  if (firstSeat[0] == 0 && event instanceof GameEventTurnBegan turn) {
                      firstSeat[0] = playerSeats.get(turn.turnOwner().getId());
+                     try {
+                         write(out, Map.of("kind", "FIRST_TURN", "startingSeat", firstSeat[0]));
+                     } catch (IOException ex) {
+                         throw new UncheckedIOException(ex);
+                     }
                  }
              })) {
             if (inspect) {
                 write(out, Map.of("version", "COMMANDER_INSPECTION_V1", "participants", participants));
                 return;
             }
-            write(out, Map.of("version", "COMMANDER_CHILD_V1", "kind", "ASSIGNED", "planDigest", args[1],
+            write(out, Map.of("version", "COMMANDER_CHILD_V2", "kind", "ASSIGNED", "planDigest", args[1],
                     "id", args[2], "seed", seed, "participants", participants));
             Files.createFile(output.resolveSibling("ready"));
             final Path release = output.resolveSibling("go");

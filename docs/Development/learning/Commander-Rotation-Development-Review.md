@@ -31,3 +31,12 @@ F4-E4-T1-ST5 owns an independently observable first-turn record and its reader
 before further corpus work. F4-E2-T1-ST3 owns actual list conformance and power
 review. F4-E4-T3-ST4 still needs an external owner that can verify termination
 after loss of the supervisor.
+
+**F4-E4-T1-ST5 complete.** Child V2 flushes FIRST_TURN when the original
+game emits its first GameEventTurnBegan. On a clean finish the terminal seat
+must agree. On failure the parent can retain the complete, verified prefix
+without decoding a truncated terminal line. V1 results retain their prior
+semantics. In a separate eight-second gameplay-timeout diagnostic of rotation
+1, the real JVM emitted seat 2 and exited by deadline kill (−9). The parent
+reported TIMEOUT, startingSeat 2, no winner and no game outcome. That replay
+does not change either original V1 timeout.

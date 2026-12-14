@@ -568,4 +568,4 @@ stronger rival, with uncertain capability, timing and self-interested behavior.
 The [recorded enchantment example](Benchmark-Scope-Decisions.md) is a required
 future scenario family, not a rule to spare weak players or grant hidden knowledge.
 
-**F4-E4-T1-ST5 Ready, first-turn evidence for interrupted attempts.** The development rotation exposed two lost starts. Persist the actual first turn independently of the terminal record. Recover it only from a verified matching assignment and completed first-turn record. Never promote a failed attempt to a normal outcome. Review V1 compatibility, pre-start expiry, mismatches, and a real supervised game timeout.
+**F4-E4-T1-ST5 Complete (scoped), first-turn evidence for interrupted attempts.** The development rotation exposed two lost starts. Persist the actual first turn independently of the terminal record. Recover it only from a verified matching assignment and completed first-turn record. Never promote a failed attempt to a normal outcome. Review V1 compatibility, pre-start expiry, mismatches, and a real supervised game timeout.

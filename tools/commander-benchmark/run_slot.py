@@ -45,16 +45,11 @@ def check_activity(rows, slot):
             raise ValueError("inconsistent per-participant search evidence")
 
 
-def verified_result(path, plan_digest, slot, properties_digest):
-    with path.open(encoding="utf-8") as stream:
-        rows = [json.loads(line, object_pairs_hook=unique_fields) for line in stream]
-    if len(rows) != 2:
-        raise ValueError("incomplete or repeated child outcome")
-    assigned, terminal = rows
-    if (assigned["version"] != "COMMANDER_CHILD_V1" or assigned["kind"] != "ASSIGNED"
-            or assigned["planDigest"] != plan_digest or assigned["id"] != slot["id"]
-            or type(assigned["seed"]) is not int or assigned["seed"] != slot["seed"]
-            or terminal["kind"] != "OUTCOME"):
+def verify_assignment(assigned, plan_digest, slot, properties_digest):
+    if (assigned["version"] not in ("COMMANDER_CHILD_V1", "COMMANDER_CHILD_V2")
+            or assigned["kind"] != "ASSIGNED" or assigned["planDigest"] != plan_digest
+            or assigned["id"] != slot["id"] or type(assigned["seed"]) is not int
+            or assigned["seed"] != slot["seed"]):
         raise ValueError("child identity does not match the scheduled slot")
     seats = set()
     for participant in assigned["participants"]:
@@ -70,6 +65,45 @@ def verified_result(path, plan_digest, slot, properties_digest):
             raise ValueError("registered deck, policy or rules differ from assignment")
     if len(seats) != 4:
         raise ValueError("expected four registered participants")
+
+
+def first_turn(row):
+    if row["kind"] != "FIRST_TURN" or not valid_seat(row["startingSeat"]):
+        raise ValueError("invalid first-turn receipt")
+    return row["startingSeat"]
+
+
+def interrupted_start(path, plan_digest, slot, properties_digest):
+    # A kill may truncate the next UTF-8 record. Decode only complete prefix lines.
+    with path.open("rb") as stream:
+        header, start = stream.readline(), stream.readline()
+    if not header.endswith(b"\n") or not start.endswith(b"\n"):
+        return None
+    assigned = json.loads(header, object_pairs_hook=unique_fields)
+    verify_assignment(assigned, plan_digest, slot, properties_digest)
+    if assigned["version"] == "COMMANDER_CHILD_V1":
+        return None
+    row = json.loads(start, object_pairs_hook=unique_fields)
+    return None if row["kind"] == "OUTCOME" else first_turn(row)
+
+
+def verified_result(path, plan_digest, slot, properties_digest):
+    with path.open("rb") as stream:
+        rows = []
+        for line in stream:
+            if len(rows) == 3 or not line.endswith(b"\n"):
+                raise ValueError("unexpected trailing or partial child record")
+            rows.append(json.loads(line, object_pairs_hook=unique_fields))
+    if len(rows) < 2 or rows[-1]["kind"] != "OUTCOME":
+        raise ValueError("incomplete child outcome")
+    assigned, terminal = rows[0], rows[-1]
+    verify_assignment(assigned, plan_digest, slot, properties_digest)
+    if assigned["version"] == "COMMANDER_CHILD_V2":
+        observed = first_turn(rows[1]) if len(rows) == 3 else None
+        if terminal["startingSeat"] != observed:
+            raise ValueError("terminal starting seat contradicts first-turn evidence")
+    elif len(rows) != 2:
+        raise ValueError("unexpected V1 child record")
     check_activity(terminal["activity"], slot)
     result = {"id": slot["id"], "status": "NORMAL", "startingSeat": terminal["startingSeat"],
               "winnerSeat": terminal["winnerSeat"], "outcome": terminal["outcome"]}
@@ -173,6 +207,11 @@ def run_slot(plan, config, key, root):
             except (KeyError, TypeError, ValueError, OSError) as failure:
                 result["status"] = "INVALID_EVIDENCE"
                 evidence["error"] = str(failure)
+        if result["status"] in ("TIMEOUT", "CHILD_FAILURE", "EVALUATION_ABANDONED") and process["launchToGameSeconds"] is not None:
+            try:
+                result["startingSeat"] = interrupted_start(child_file, schedule["planDigest"], slot, config["propertiesDigest"])
+            except (KeyError, TypeError, ValueError, OSError) as failure:
+                evidence["startEvidenceError"] = str(failure)
     except Exception as failure:
         evidence["error"] = str(failure)
         write_once(work / "attempt.json", evidence)

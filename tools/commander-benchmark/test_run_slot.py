@@ -28,11 +28,21 @@ for seat, name in enumerate(files, 1):
 assigned = dict(version='COMMANDER_CHILD_V1', kind='ASSIGNED', planDigest=plan, id=slot,
                 seed=int(seed), participants=participants)
 with path.open('x') as stream:
+    if mode.startswith('v2'):
+        assigned['version'] = 'COMMANDER_CHILD_V2'
+    if mode == 'v2-foreign':
+        assigned['id'] = 'foreign'
     print(json.dumps(assigned), file=stream, flush=True)
     path.with_name('ready').touch()
     while not path.with_name('go').exists():
         time.sleep(.005)
     row = dict(kind='OUTCOME', outcome='WIN', winnerSeat=2, startingSeat=1, activity=activity)
+    if mode.startswith('v2') and mode != 'v2-before-turn':
+        print(json.dumps(dict(kind='FIRST_TURN', startingSeat=2 if mode=='v2-conflict' else 1)), file=stream, flush=True)
+    if mode in ('v2-timeout', 'v2-foreign', 'v2-before-turn'):
+        stream.write('{"partial":')
+        stream.flush()
+        time.sleep(5)
     if mode == 'wrong-seat':
         activity[1]['search'].update(started=1, returned=1, returnedReasons={'test':1})
     print(json.dumps(row), file=stream)
@@ -60,7 +70,7 @@ class SlotTest(unittest.TestCase):
     def configure(self, mode):
         cfg = {"version": "COMMANDER_DEV_EXECUTION_V1", "javaCommand": [sys.executable, "-c", PEER, mode],
                "classPath": [{"path": str(self.jar), "sha256": file_hash(self.jar)}],
-               "workingDirectory": str(self.work), "wallSeconds": 6, "gameSeconds": 3, "cleanupSeconds": 2,
+               "workingDirectory": str(self.work), "wallSeconds": 6, "gameSeconds": .2 if mode.startswith("v2") else 3, "cleanupSeconds": 2,
                "propertiesDigest": digest({"test": "value"}), "buildFiles": [next(iter(self.files.values()))],
                "deckFiles": self.files}
         self.plan["executionConfigDigest"] = digest(cfg)
@@ -100,3 +110,17 @@ class SlotTest(unittest.TestCase):
         self.assertEqual(self.run_attempt().returncode, 2)
         self.assertFalse((base / "0/0/candidate").exists())
         self.assertEqual((base.parent / "active").read_text(), "older unresolved attempt")
+
+    def test_first_turn_survives_timeout_only_after_verified_assignment_and_event(self):
+        for mode, status, start in [
+                ("v2-normal", "NORMAL", 1), ("v2-timeout", "TIMEOUT", 1),
+                ("v2-before-turn", "TIMEOUT", None), ("v2-foreign", "TIMEOUT", None),
+                ("v2-conflict", "INVALID_EVIDENCE", None)]:
+            with self.subTest(mode=mode):
+                self.configure(mode)
+                run = self.run_attempt()
+                result = json.loads(run.stdout)["result"]
+                self.assertEqual((result["status"], result["startingSeat"]), (status, start))
+                if status != "NORMAL":
+                    self.assertIsNone(result["winnerSeat"])
+                    self.assertIsNone(result["outcome"])
