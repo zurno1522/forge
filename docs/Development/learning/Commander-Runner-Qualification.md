@@ -119,3 +119,5 @@ of one and two produced counts of one and two; the observed heap maxima were
 throughput or a claim about average-user machines. Retain external container
 quotas, GC/heap arguments and machine identity in the reference configuration.
 Older rotation receipts lack these fields and retain unknown host values.
+
+For F4-E4-T1-ST3 reference-host selection, the [Windows hardware report](../../../tools/commander-benchmark/Get-ForgeHardwareReport.ps1) compares physical cores and installed RAM with the proposed four-core, 8 GiB single-game reference. It records the CPU model and available memory for interpretation. Timed games on the selected execution host still establish completion and rollout rates.

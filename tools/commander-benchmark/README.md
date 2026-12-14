@@ -53,3 +53,14 @@ python3 -B -m unittest discover -s tools/commander-benchmark
 The confidence level above is an example. The [outcome analysis](../../docs/Development/learning/Commander-Outcome-Analysis.md)
 specifies the independent-block assumption and the decisions required before a
 strength claim.
+
+## Windows host sizing
+
+Run [Get-ForgeHardwareReport.ps1](Get-ForgeHardwareReport.ps1) in Windows
+PowerShell 5.1 or PowerShell 7 on Windows. It prints shareable JSON with OS,
+CPU topology, memory and the Java version available on PATH. Save the output
+with `Set-Content -Encoding UTF8 forge-hardware.json` in a pipeline. The sizing
+reference is four physical cores and 8 GiB of installed RAM for one game at a
+time. The comparison covers those two quantities. A timed matchup measures
+completion and rollout throughput. When running through WSL2, its assigned CPU
+and memory limits also apply to the existing Linux benchmark runner.
