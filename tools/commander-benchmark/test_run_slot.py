@@ -39,6 +39,9 @@ with path.open('x') as stream:
     row = dict(kind='OUTCOME', outcome='WIN', winnerSeat=2, startingSeat=1, activity=activity)
     if mode.startswith('v2') and mode != 'v2-before-turn':
         print(json.dumps(dict(kind='FIRST_TURN', startingSeat=2 if mode=='v2-conflict' else 1)), file=stream, flush=True)
+    if mode == 'wait-for-owner':
+        path.with_name('in-game').touch()
+        time.sleep(12)
     if mode in ('v2-timeout', 'v2-foreign', 'v2-before-turn'):
         stream.write('{"partial":')
         stream.flush()
@@ -124,3 +127,39 @@ class SlotTest(unittest.TestCase):
                 if status != "NORMAL":
                     self.assertIsNone(result["winnerSeat"])
                     self.assertIsNone(result["outcome"])
+
+    def test_actual_supervisor_loss_quarantines_slot_until_external_owner_reaps(self):
+        self.configure("wait-for-owner")
+        runner = Path(__file__).with_name("run_slot.py").resolve()
+        # Run the kill probe under the production Linux subreaper so even an
+        # assertion failure cannot leave the orphaned game process behind.
+        driver = """
+from pathlib import Path
+import subprocess, sys, time
+argv = [sys.executable, sys.argv[1], 'plan.json', 'config.json']
+owner = subprocess.Popen([*argv, '0/0/candidate', 'runs'])
+try:
+    limit = time.monotonic() + 5
+    while not list(Path('runs').glob('*/0/0/candidate/in-game')):
+        if owner.poll() is not None or time.monotonic() >= limit:
+            raise RuntimeError('first game did not enter gameplay')
+        time.sleep(.01)
+finally:
+    owner.kill()
+    owner.wait()
+retry = subprocess.run([*argv, '0/0/control', 'runs'], capture_output=True)
+if retry.returncode != 2 or not Path('runs/active').is_file():
+    raise RuntimeError('unresolved supervisor loss admitted another game')
+"""
+        outer = subprocess.run([sys.executable, str(runner.with_name("process_boundary.py")),
+                                "--wall-seconds", "9", "--cleanup-seconds", "3", "--",
+                                sys.executable, "-c", driver, str(runner)],
+                               cwd=self.work, capture_output=True, text=True, timeout=15, check=True)
+        proof = json.loads(outer.stdout)
+        self.assertEqual(proof["exitCode"], 0, outer.stderr)
+        self.assertFalse(proof["wallTimeout"])
+        self.assertEqual(proof["descendantsReaped"], 1)
+        base = self.work / "runs" / digest(self.plan)
+        self.assertTrue((base / "0/0/candidate/assignment.json").exists())
+        self.assertFalse((base / "0/0/candidate/attempt.json").exists())
+        self.assertFalse((base / "0/0/control").exists())

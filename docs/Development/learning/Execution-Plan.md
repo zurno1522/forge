@@ -14,16 +14,25 @@ development play before freezing the evaluation schedule. No named bracket or
 individual deck has been selected. See the [scope decisions](Benchmark-Scope-Decisions.md).
 
 1. F4-E1-T9 defines the [native policy comparison](Commander-Pod-Comparison.md).
-2. F4-E3-T1-ST1 delivers the [paired win and uncertainty specification](Commander-Outcome-Analysis.md). ST2 now reports from parent-verified V1 summaries. Parent evidence production and numeric study targets remain.
+2. F4-E3-T1-ST1 delivers the [paired win and uncertainty specification](Commander-Outcome-Analysis.md). ST2 now reports from parent-verified V1 summaries. The development parent now produces verified evidence. Numeric study targets remain.
 3. F4-E4-T1-ST1 delivers the [runner and resource calibration design](Commander-Runner-Qualification.md). ST2 now binds actual seat, start and search evidence. Reference-machine calibration remains.
-4. F4-E4-T3-ST1 delivers the [strict child and disposition contract](Strict-Benchmark-Child-Contract.md). ST3 now has a real Linux direct-child/descendant termination boundary. ST2 qualifies the native worker boundary with a real forked-JVM exit. ST3 integrates the development child and durable attempt receipts. ST4 still requires outer ownership across supervisor loss.
+4. F4-E4-T3-ST1 delivers the [strict child and disposition contract](Strict-Benchmark-Child-Contract.md). ST3 now has a real Linux direct-child/descendant termination boundary. ST2 qualifies the native worker boundary with a real forked-JVM exit. ST3 integrates the development child and durable attempt receipts. ST4 verifies loss of the slot supervisor under a live outer owner. Recovery after outer-owner loss remains open.
 5. F4-E2-T1-ST1 delivers the [corpus and seat schedule](Commander-Corpus-and-Rotation.md). ST2 now materializes and validates the paired schedule. Actual corpus/power and seed selection remain under ST3.
 
 The [development rotation review](Commander-Rotation-Development-Review.md)
 reconciles all 16 assignments. F4-E4-T1-ST5 now preserves an observed
 first turn across timeout and is verified in a real killed game. F4-E2-T1-ST3 now exposes native list conformance and has checked all four
-development lists. Power selection and the final split audit remain. Outer supervisor-loss qualification
-and reference-host calibration remain campaign gates.
+development lists. Power selection and the final split audit remain. The remaining gates, in dependency order, are:
+
+1. F4-E4-T3-ST4: select a deployment host with an enforceable outer process scope;
+   prove cleanup and immutable recovery after outer-owner loss.
+2. F4-E2-T1-ST3: select four comparably powered lists and record the matchup
+   rationale, rules snapshot, immutable splits and effective-seed exclusions.
+   The development pod passed Forge format checks. Its power has not been established.
+3. F4-E4-T1-ST3: calibrate that matchup on the designated reference host with
+   repeated development blocks. ST6 now records actual OS/JVM resource views.
+4. F4-E3-T1: predeclare the minimum useful improvement, precision, reliability
+   and affordable block count using those measurements before held-out execution.
 
 Keep design deliveries separate from qualification of the actual runner. The
 accepted execution scope is benchmark-only game abandonment with external

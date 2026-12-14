@@ -147,3 +147,27 @@ and F4-E4-T3-ST4 owns actual outer cleanup and restart qualification. Hosted
 campaign execution stays gated on that latter proof and the corpus/resource
 decisions. The development command is deliberately limited to its qualified
 partition.
+
+## Supervisor-loss review
+
+The [slot lifecycle regression](../../../tools/commander-benchmark/test_run_slot.py)
+starts the real slot supervisor, waits for its child to enter gameplay, then
+kills that supervisor. A second slot on the same run root is refused and its
+directory is never reserved. The original assignment survives without a terminal
+receipt. A separately running Linux subreaper adopts, kills and waits for the
+orphaned child. The outer process reports one reaped descendant. These are
+different guarantees supplied by the durable marker and the living outer owner.
+
+**F4-E4-T3-ST4 is partially qualified.** The deployment gate is recovery when
+the outer owner itself is lost. Select the intended host's externally owned
+process scope and demonstrate recovery there. On Linux a delegated cgroup or
+service-manager unit can supply this scope. In the current Cloud workspace the
+cgroup v2 mount is read-only and there is no user service-manager connection.
+A different target OS needs an equivalent tested process lifetime boundary.
+
+The acceptance case kills the outer owner during an active game with a detached
+descendant, reopens the original assignment after restart, verifies the specific
+scope is empty, and preserves or publishes exactly one disposition before another
+slot is admitted. A PID disappearance, timeout, recycled process name or marker
+age supplies no such proof. A missing original terminal result remains unknown.
+Until qualified, retain an unresolved marker and its artifacts.
