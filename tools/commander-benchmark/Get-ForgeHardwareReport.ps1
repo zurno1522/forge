@@ -42,6 +42,11 @@ $os = Read-HardwareClass Win32_OperatingSystem @('Caption', 'BuildNumber', 'OSAr
 $cores = Get-PositiveTotal $processors NumberOfCores
 $threads = Get-PositiveTotal $processors NumberOfLogicalProcessors
 $installedBytes = Get-PositiveTotal $modules Capacity
+$installedRamGiB = if ($null -ne $installedBytes) { [math]::Round($installedBytes / 1GB, 2) }
+# The two OS memory counters are in KiB. Free RAM is a point-in-time observation.
+$windowsUsableRamGiB = if ($os.TotalVisibleMemorySize -gt 0) { [math]::Round($os.TotalVisibleMemorySize / 1MB, 2) }
+$windowsFreeRamGiB = if ($null -ne $os.FreePhysicalMemory) { [math]::Round($os.FreePhysicalMemory / 1MB, 2) }
+
 $coreTarget = 4
 $memoryTargetGiB = 8
 $coreCheck = if ($null -ne $cores) { $cores -ge $coreTarget }
@@ -76,10 +81,9 @@ $javaVersion = if ($java) {
     )
     physicalCores = $cores
     logicalProcessors = $threads
-    installedRamGiB = if ($null -ne $installedBytes) { [math]::Round($installedBytes / 1GB, 2) }
-    # The two OS memory counters are in KiB. Free RAM is a point-in-time observation.
-    windowsUsableRamGiB = if ($os.TotalVisibleMemorySize -gt 0) { [math]::Round($os.TotalVisibleMemorySize / 1MB, 2) }
-    windowsFreeRamGiB = if ($null -ne $os.FreePhysicalMemory) { [math]::Round($os.FreePhysicalMemory / 1MB, 2) }
+    installedRamGiB = $installedRamGiB
+    windowsUsableRamGiB = $windowsUsableRamGiB
+    windowsFreeRamGiB = $windowsFreeRamGiB
     javaVersionOnPath = $javaVersion
     singleGameReference = [ordered]@{
         physicalCoreTarget = $coreTarget
