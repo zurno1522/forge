@@ -2,23 +2,37 @@
 
 Start with one game. Forge will play all four decks and save the result. You can then run the same matchup with a different pilot and compare the two receipts. Allow time for the initial download and build. After that, each game has a 90-second gameplay limit and a 120-second overall limit.
 
-## 1. Install Ubuntu inside Windows
+## 1. Find and open Ubuntu in WSL
 
-WSL2 lets Windows run Linux programs. Ubuntu is the Linux environment we'll use. Open **Start**, type **PowerShell**, choose **Run as administrator**, and accept the Windows prompt. Run this in **PowerShell**:
-
-```powershell
-wsl --install -d Ubuntu-24.04
-```
-
-Restart Windows if prompted. Open **Ubuntu 24.04** from Start. On its first launch, choose a Linux username and password. Typing the password shows no characters. Press Enter when done. Keep this password for the Ubuntu installation commands below.
-
-In a **regular PowerShell** window, check the installation:
+Windows Subsystem for Linux (WSL) runs Ubuntu as a Linux distribution. You can launch it directly from PowerShell even if Ubuntu has no Start menu shortcut. Open **PowerShell** with your usual Windows account and run
 
 ```powershell
 wsl --list --verbose
 ```
 
-Look for `Ubuntu-24.04` with `2` in the VERSION column. If it says `1`, run `wsl --set-version Ubuntu-24.04 2` and check again. If Ubuntu 24.04 was already installed, you can start at this check. If Windows reports that a required feature is missing, restart once after installation and check again. To open the right shell at any time, run `wsl -d Ubuntu-24.04` in PowerShell. A prompt ending in `$` is typical for Ubuntu. [Microsoft's WSL installation help](https://learn.microsoft.com/windows/wsl/install)
+**If Ubuntu is listed**, use the exact name in the `NAME` column. Ignore the `*` marking the default distribution. `Stopped` means Ubuntu is installed and will start when you open it. The `VERSION` column shows the WSL version. If it says `1`, first run `wsl --set-version Ubuntu 2` with your distribution's exact name, then check the list again.
+
+| Name in the list | Launch command in PowerShell |
+| --- | --- |
+| `Ubuntu` | `wsl -d Ubuntu` |
+| `Ubuntu-24.04` | `wsl -d Ubuntu-24.04` |
+
+**If Ubuntu is missing**, finish any pending Windows restart and check the list again under the same Windows account. If you still need to install Ubuntu, open PowerShell as administrator and run
+
+```powershell
+wsl --install -d Ubuntu-24.04
+```
+
+Restart Windows if prompted. If Ubuntu hasn't opened automatically, use the list and launch commands above in regular PowerShell. [Microsoft's WSL installation help](https://learn.microsoft.com/windows/wsl/install)
+
+**Inside Ubuntu**, complete any first-launch prompts for a Linux username and password. Password entry shows no characters. Press Enter when done. You'll use this password for `sudo` in step 2. Once the Linux prompt appears (usually ending in `$`), check the Ubuntu release and move to your Linux home directory.
+
+```bash
+cat /etc/os-release
+cd ~
+```
+
+This guide uses Ubuntu 24.04. If your `PRETTY_NAME` shows another release, check the tool versions in step 2 carefully. To return to PowerShell later, type `exit`.
 
 ## 2. Install and check the Linux tools
 
