@@ -18,6 +18,7 @@ import forge.game.Game;
 import forge.game.GameEndReason;
 import forge.game.GameLogEntry;
 import forge.game.GameLogEntryType;
+import forge.game.GameOutcome;
 import forge.game.GameRules;
 import forge.game.GameType;
 import forge.game.Match;
@@ -319,7 +320,7 @@ public class SimulateMatch {
                     mc.getRules().getSimTimeout(), TimeUnit.SECONDS, () -> finishAsDraw(g1));
         } catch (TimeoutException e) {
             executionStatus = "TIMEOUT";
-            System.out.println("Stopping slow match as draw");
+            System.out.println("Game exceeded the simulation time limit.");
             if (e.getSuppressed().length > 0) {
                 executionStatus = "EXCEPTION";
                 executionError = e;
@@ -351,12 +352,20 @@ public class SimulateMatch {
             System.out.println(l);
         }
 
-        // If both players life totals to 0 in a single turn, the game should end in a draw
-        if (g1.getOutcome().isDraw()) {
-            System.out.printf("\nGame Result: Game %d ended in a Draw! Took %d ms.%n", 1 + iGame, sw.getTime());
-        } else {
-            System.out.printf("\nGame Result: Game %d ended in %d ms. %s has won!\n%n", 1 + iGame, sw.getTime(), g1.getOutcome().getWinningLobbyPlayer().getName());
+        System.out.println(gameResult(1 + iGame, sw.getTime(), executionStatus, g1.getOutcome()));
+    }
+
+    static String gameResult(final int number, final long millis, final String status, final GameOutcome outcome) {
+        // Cleanup can assign an administrative draw, or preserve a late winner.
+        // Only a normal completion supplies a game result for the CLI.
+        if (!"NORMAL".equals(status)) {
+            return String.format("%nGame Result: Game %d execution %s. Took %d ms.", number, status, millis);
         }
+        if (outcome.isDraw()) {
+            return String.format("%nGame Result: Game %d ended in a Draw! Took %d ms.", number, millis);
+        }
+        return String.format("%nGame Result: Game %d ended in %d ms. %s has won!%n",
+                number, millis, outcome.getWinningLobbyPlayer().getName());
     }
 
     static void finishAsDraw(final Game game) {

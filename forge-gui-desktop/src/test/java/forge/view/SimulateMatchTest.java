@@ -106,6 +106,10 @@ public class SimulateMatchTest {
         Assert.assertSame(winner.getOutcome(), win);
         Assert.assertTrue(winner.getOutcome().hasWon());
         Assert.assertSame(loser.getOutcome(), loss);
+        Assert.assertTrue(SimulateMatch.gameResult(2, 100, "NORMAL", completed)
+                .contains(winner.getLobbyPlayer().getName() + " has won!"));
+        Assert.assertEquals(SimulateMatch.gameResult(2, 100, "EXCEPTION", completed).trim(),
+                "Game Result: Game 2 execution EXCEPTION. Took 100 ms.");
     }
 
     @Test(groups = { "UnitTest", "fast" })
@@ -154,6 +158,11 @@ public class SimulateMatchTest {
             Assert.assertTrue(outcome.get("draw").getAsBoolean());
             Assert.assertEquals(outcome.getAsJsonArray("winners").size(), 0);
             Assert.assertEquals(records.get(6).get("status").getAsString(), "TIMEOUT");
+            final String status = records.get(6).get("status").getAsString();
+            Assert.assertEquals(SimulateMatch.gameResult(1, 1000, status, match.game.getOutcome()).trim(),
+                    "Game Result: Game 1 execution TIMEOUT. Took 1000 ms.");
+            Assert.assertEquals(SimulateMatch.gameResult(1, 1000, "NORMAL", match.game.getOutcome()).trim(),
+                    "Game Result: Game 1 ended in a Draw! Took 1000 ms.");
             final JsonObject finished = records.get(7);
             Assert.assertEquals(finished.get("status").getAsString(), "TIMEOUT");
             Assert.assertEquals(finished.get("gamesAttempted").getAsInt(), 1);

@@ -580,3 +580,14 @@ configurations. Resource ceilings, host designation and success criteria still
 belong to ST3/E3.
 
 **F4-E4-T3-ST5 Complete (scoped)** repairs the reproduced supervisor wait/exit deadline race. The actual suspension/exit regression and [strict contract](Strict-Benchmark-Child-Contract.md) require a late-observed clean exit to retain its expired clock.
+
+**F4-E4-T1-ST7 Complete (scoped), CLI execution status.** A traced development run ended at its
+game deadline. The engine finished it as an administrative draw and the CLI
+presented that cleanup as the game result, even though the run's final trace
+status correctly read TIMEOUT. Require the CLI summary to identify TIMEOUT and
+EXCEPTION explicitly. Retain natural result text, elapsed time, trace ordering
+and the engine cleanup outcome. The HARD-001 measurement reader must also
+refuse failed executions when tracing is disabled.
+The Java timeout regression verified cancellation, trace ordering and the
+status-aware summary. The untraced timing reader accepts normal wins and draws
+and rejects an entire mixed batch when a game fails or reaches its deadline.

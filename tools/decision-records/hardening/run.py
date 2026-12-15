@@ -15,6 +15,17 @@ import threading
 import time
 
 
+def normal_game_millis(results, label):
+    """Only normal game summaries are timing evidence, even without a trace."""
+    durations = []
+    for line in results:
+        match = re.fullmatch(r'Game Result: Game \d+ ended in (?:(\d+) ms\. .+ has won!|a Draw! Took (\d+) ms\.)', line)
+        if not match:
+            raise RuntimeError(f'{label}: benchmark did not complete normally: {line}')
+        durations.append(int(match[1] or match[2]))
+    return durations
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--classpath-file', type=Path, required=True)
@@ -103,8 +114,7 @@ def main():
                 results = [line for line in lines if line.startswith('Game Result:')]
                 if not outcome or len(results) != games:
                     raise RuntimeError(f'{label}: missing outcome/result evidence')
-                game_millis = [int(m.group(1)) for line in results
-                               if (m := re.search(r'(?:ended in\s+|Took\s+)(\d+)\s+ms', line))]
+                game_millis = normal_game_millis(results, label)
                 if mode != 'NONE':
                     with (root / (label + '.jsonl')).open() as trace:
                         terminal = next((json.loads(line) for line in trace if '"type":"RUN_FINISHED"' in line), None)
