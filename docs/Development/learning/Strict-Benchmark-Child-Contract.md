@@ -184,3 +184,14 @@ conservatively censors any completion first witnessed late, including cases in
 which the exact child exit time cannot be established. Expired deadlines take
 precedence over a normal-looking outcome. Older receipts retain their original
 measurement semantics.
+
+**ST4 Linux service implementation, pending deployment qualification.** A
+development slot can record its systemd user service invocation, cgroup and host
+identity before launch. Recovery takes the same run-directory lock, verifies
+the original subtree is empty or removed, and preserves the existing disposition
+or publishes an unknown result before releasing admission. Local tests exercise
+actual supervisor loss during receipt publication and refusal during contention.
+The service acceptance test kills the main process during gameplay with a
+detached descendant and exercises the restart command, receipt and next launch.
+It requires a working user manager. Cross-boot recovery and older unbound slots
+remain quarantined. [Service commands](../../../tools/commander-benchmark/README.md#recovering-an-interrupted-linux-service)

@@ -5,8 +5,11 @@ import math
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
+import tempfile
 
+from service_scope import exclusive_root, identify_service, verify_empty
 from runtime_inputs import file_hash, snapshot_classpath
 from process_boundary import supervise
 from report import classify, valid_seat
@@ -15,14 +18,16 @@ from schedule import build_schedule, digest, load_json, unique_fields
 
 def write_once(path, value):
     # A reader sees a complete document. The final link can never replace a prior receipt.
-    temporary = path.with_suffix(".pending")
-    with temporary.open("x", encoding="utf-8") as stream:
-        json.dump(value, stream, allow_nan=False)
-        stream.write("\n")
-        stream.flush()
-        os.fsync(stream.fileno())
-    os.link(temporary, path)
-    temporary.unlink()
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
+        temporary = Path(stream.name)
+        try:
+            json.dump(value, stream, allow_nan=False)
+            stream.write("\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+            os.link(temporary, path)
+        finally:
+            temporary.unlink()
 
 
 def check_activity(rows, slot):
@@ -145,14 +150,21 @@ def checked_config(plan, config):
                 raise ValueError(f"frozen input differs: {path}")
 
 
-def run_slot(plan, config, key, root):
+def run_slot(plan, config, key, root, service_unit=None):
+    runs = root.resolve()
+    runs.mkdir(parents=True, exist_ok=True)
+    with exclusive_root(runs):
+        scope = identify_service(service_unit) if service_unit else None
+        return run_locked(plan, config, key, runs, scope)
+
+
+def run_locked(plan, config, key, runs, scope):
     schedule = build_schedule(plan)
     slots = {s["id"]: s for s in schedule["slots"]}
     if key not in slots:
         raise ValueError("unknown slot")
     slot = slots[key]
     checked_config(plan, config)
-    runs = root.resolve()
     root = runs / schedule["planDigest"]
     root.mkdir(parents=True, exist_ok=True)
     work = root / key
@@ -166,10 +178,16 @@ def run_slot(plan, config, key, root):
     # Serialize all plans sharing this run directory. An interrupted parent
     # leaves its identity here until recovery has established cleanup.
     active = runs / "active"
-    with active.open("x", encoding="utf-8") as marker:
-        marker.write(f"{schedule['planDigest']}/{key}\n")
-        marker.flush()
-        os.fsync(marker.fileno())
+    if scope is not None:
+        if work.exists():
+            raise FileExistsError(f"slot already reserved: {work}")
+        write_once(active, {"version": "COMMANDER_SERVICE_MARKER_V1", "planDigest": schedule["planDigest"],
+                            "slot": key, "serviceScope": scope})
+    else:
+        with active.open("x", encoding="utf-8") as marker:
+            marker.write(f"{schedule['planDigest']}/{key}\n")
+            marker.flush()
+            os.fsync(marker.fileno())
     try:
         for filename, value in (("plan.json", plan), ("config.json", config)):
             frozen = root / filename
@@ -180,9 +198,13 @@ def run_slot(plan, config, key, root):
         classpath = snapshot_classpath(config["classPath"], root / "runtime")
         command = [*config["javaCommand"], "-cp", classpath, *child_args]
         work.mkdir(parents=True, exist_ok=False)
-        write_once(work / "assignment.json", {"slot": slot, "planDigest": schedule["planDigest"], "command": command})
+        assignment = {"slot": slot, "planDigest": schedule["planDigest"], "command": command}
+        if scope is not None:
+            assignment["serviceScope"] = scope
+        write_once(work / "assignment.json", assignment)
     except BaseException:
-        active.unlink()
+        if scope is None:
+            active.unlink()
         raise
     try:
         with (work / "child.log").open("xb") as log:
@@ -223,19 +245,78 @@ def run_slot(plan, config, key, root):
     return evidence
 
 
+def recover_slot(plan, key, root):
+    schedule = build_schedule(plan)
+    slot = next((s for s in schedule["slots"] if s["id"] == key), None)
+    if slot is None:
+        raise ValueError("unknown slot")
+    plan_id = schedule["planDigest"]
+    with exclusive_root(root):
+        active = root / "active"
+        marker = load_json(active)
+        if (marker["version"] != "COMMANDER_SERVICE_MARKER_V1" or marker["planDigest"] != plan_id
+                or marker["slot"] != key):
+            raise ValueError("active marker belongs to a different attempt")
+        scope = marker["serviceScope"]
+        verify_empty(scope)
+        work = root / plan_id / key
+        work.mkdir(parents=True, exist_ok=True)
+        assignment_path = work / "assignment.json"
+        if assignment_path.exists():
+            assignment = load_json(assignment_path)
+            if (assignment["planDigest"] != plan_id or assignment["slot"] != slot
+                    or assignment.get("serviceScope") != scope):
+                raise ValueError("service assignment differs from interrupted slot")
+        else:
+            write_once(assignment_path, {"slot": slot, "planDigest": plan_id, "serviceScope": scope,
+                                         "command": None})
+        receipt = work / "attempt.json"
+        if receipt.exists():
+            evidence = load_json(receipt)
+            if (evidence["version"] != "COMMANDER_ATTEMPT_V1" or evidence["planDigest"] != plan_id
+                    or evidence["result"]["id"] != key):
+                raise ValueError("existing receipt identity differs from the interrupted slot")
+            classify(evidence["result"], slot["focalSeat"])
+        else:
+            result = {"id": key, "status": "SUPERVISOR_FAILURE", "outcome": None,
+                      "winnerSeat": None, "startingSeat": None}
+            evidence = {"version": "COMMANDER_ATTEMPT_V1", "planDigest": plan_id, "result": result,
+                        "error": "interrupted supervisor; service subtree verified empty"}
+            child = work / "child.jsonl"
+            if child.is_file():
+                evidence["childSha256"] = file_hash(child)
+                try:
+                    config = load_json(root / plan_id / "config.json")
+                    if digest(config) != plan["executionConfigDigest"]:
+                        raise ValueError("frozen config digest differs")
+                    result["startingSeat"] = interrupted_start(child, plan_id, slot, config["propertiesDigest"])
+                except (OSError, KeyError, TypeError, ValueError) as error:
+                    evidence["startEvidenceError"] = str(error)
+            write_once(receipt, evidence)
+        active.unlink()
+        return evidence
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path)
     parser.add_argument("config", type=Path)
     parser.add_argument("slot")
     parser.add_argument("root", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--service-unit", help="record the containing systemd user service for recovery")
+    mode.add_argument("--recover", action="store_true", help="resolve an interrupted service-bound slot")
     args = parser.parse_args()
     try:
-        evidence = run_slot(load_json(args.plan), load_json(args.config), args.slot, args.root)
+        plan = load_json(args.plan)
+        if args.recover:
+            evidence = recover_slot(plan, args.slot, args.root)
+        else:
+            evidence = run_slot(plan, load_json(args.config), args.slot, args.root, args.service_unit)
         print(json.dumps(evidence))
         if evidence["result"]["status"] != "NORMAL":
             sys.exit(1)
-    except (OSError, KeyError, ValueError, TypeError, RuntimeError) as error:
+    except (OSError, KeyError, ValueError, TypeError, RuntimeError, subprocess.SubprocessError) as error:
         parser.exit(2, f"attempt failed: {error}\n")
 
 

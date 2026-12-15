@@ -1,4 +1,10 @@
 import json
+import os
+import signal
+import shutil
+import time
+import uuid
+from unittest.mock import patch
 from pathlib import Path
 import subprocess
 import sys
@@ -7,6 +13,8 @@ import unittest
 
 from report import analyze, collect_attempts
 from runtime_inputs import file_hash
+from run_slot import recover_slot, run_slot
+from service_scope import exclusive_root, host_identity
 from schedule import digest
 from test_schedule import pod_plan
 
@@ -39,6 +47,11 @@ with path.open('x') as stream:
     row = dict(kind='OUTCOME', outcome='WIN', winnerSeat=2, startingSeat=1, activity=activity)
     if mode.startswith('v2') and mode != 'v2-before-turn':
         print(json.dumps(dict(kind='FIRST_TURN', startingSeat=2 if mode=='v2-conflict' else 1)), file=stream, flush=True)
+    if mode == 'v2-service-loss':
+        import subprocess
+        detached = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'], start_new_session=True)
+        path.with_name('detached').write_text(str(detached.pid))
+        time.sleep(60)
     if mode == 'wait-for-owner':
         path.with_name('in-game').touch()
         time.sleep(12)
@@ -163,3 +176,112 @@ if retry.returncode != 2 or not Path('runs/active').is_file():
         self.assertTrue((base / "0/0/candidate/assignment.json").exists())
         self.assertFalse((base / "0/0/candidate/attempt.json").exists())
         self.assertFalse((base / "0/0/control").exists())
+
+    def test_restart_checks_kernel_scope_and_preserves_an_already_published_receipt(self):
+        self.configure("normal")
+        group = self.work / "groups" / "forge-benchmark-unit.service"
+        group.mkdir(parents=True)
+        events = group / "cgroup.events"
+        info = group.stat()
+        scope = {"unit": group.name, "group": "/" + group.name, "host": host_identity(),
+                 "inode": info.st_ino, "parentInode": group.parent.stat().st_ino, "device": info.st_dev}
+        runs = self.work / "runs"
+        slot = "0/0/candidate"
+        base = runs / digest(self.plan) / slot
+        # Use the actual slot launcher and publisher, then reproduce death in the
+        # interval after the final link but before removing its admission marker.
+        pid = os.fork()
+        if pid == 0:
+            try:
+                with patch("run_slot.identify_service", return_value=scope), patch("run_slot.Path.unlink",
+                        autospec=True, side_effect=self.interrupt_at_release()):
+                    run_slot(self.plan, json.loads((self.work / "config.json").read_text()), slot, runs, group.name)
+            finally:
+                os._exit(2)
+        self.assertEqual(os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1]), -signal.SIGKILL)
+        original = (base / "attempt.json").read_bytes()
+        with patch("service_scope.CGROUP", group.parent):
+            with exclusive_root(runs), self.assertRaises(BlockingIOError):
+                recover_slot(self.plan, slot, runs)
+            events.write_text("populated 1\n")
+            with self.assertRaisesRegex(ValueError, "still owns"):
+                recover_slot(self.plan, slot, runs)
+            self.assertTrue((runs / "active").exists())
+            events.write_text("populated 0\n")
+            self.assertEqual(recover_slot(self.plan, slot, runs)["result"]["status"], "NORMAL")
+        self.assertEqual((base / "attempt.json").read_bytes(), original)
+        self.assertFalse((runs / "active").exists())
+        self.assertEqual(self.run_attempt("0/0/control").returncode, 0)
+
+    def test_interrupted_reservation_is_counted_once_even_before_child_launch(self):
+        self.configure("normal")
+        runs = self.work / "runs"
+        group = self.work / "groups" / "forge-benchmark-reservation.service"
+        group.mkdir(parents=True)
+        scope = {"group": "/" + group.name, "unit": group.name, "host": host_identity(),
+                 "parentInode": group.parent.stat().st_ino, "device": group.stat().st_dev,
+                 "inode": group.stat().st_ino}
+        key = "0/0/candidate"
+        with patch("run_slot.identify_service", return_value=scope), patch("run_slot.snapshot_classpath",
+                side_effect=OSError("interrupted staging")), self.assertRaisesRegex(OSError, "staging"):
+            run_slot(self.plan, json.loads((self.work / "config.json").read_text()), key, runs, group.name)
+        self.assertTrue((runs / "active").exists())
+        with patch("service_scope.CGROUP", group.parent):
+            with self.assertRaisesRegex(ValueError, "different attempt"):
+                recover_slot(self.plan, "0/0/control", runs)
+            group.rmdir()
+            result = recover_slot(self.plan, key, runs)["result"]
+            self.assertEqual((result["status"], result["winnerSeat"]), ("SUPERVISOR_FAILURE", None))
+        self.assertEqual(collect_attempts(self.plan, runs)["attempts"], [result])
+        self.assertEqual(self.run_attempt().returncode, 2)
+
+    @staticmethod
+    def interrupt_at_release():
+        unlink = Path.unlink
+        def interrupt(path, *args, **kwargs):
+            if path.name == "active":
+                os.kill(os.getpid(), signal.SIGKILL)
+            return unlink(path, *args, **kwargs)
+        return interrupt
+
+    def test_real_service_manager_cleans_detached_game_and_restart_publishes_unknown(self):
+        if (not shutil.which("systemd-run") or not shutil.which("systemctl") or
+                subprocess.run(["systemctl", "--user", "show", "--property=Version"],
+                               capture_output=True).returncode):
+            self.skipTest("requires a Linux systemd user manager")
+        self.configure("v2-service-loss")
+        cfg = json.loads((self.work / "config.json").read_text())
+        cfg.update(wallSeconds=60, gameSeconds=50)
+        self.plan["executionConfigDigest"] = digest(cfg)
+        (self.work / "config.json").write_text(json.dumps(cfg))
+        (self.work / "plan.json").write_text(json.dumps(self.plan))
+        unit = f"forge-benchmark-{uuid.uuid4().hex}.service"
+        runner = Path(__file__).with_name("run_slot.py").resolve()
+        key = "0/0/candidate"
+        runs = self.work / "runs"
+        work = runs / digest(self.plan) / key
+        args = [sys.executable, str(runner), "plan.json", "config.json", key, "runs"]
+        subprocess.run(["systemd-run", "--user", "--service-type=exec", "--unit", unit,
+                        "--working-directory", str(self.work), "--property=KillMode=control-group",
+                        "--", *args, "--service-unit", unit], check=True, timeout=15)
+        self.addCleanup(subprocess.run, ["systemctl", "--user", "stop", unit], capture_output=True, timeout=15)
+        deadline = time.monotonic() + 15
+        while not (work / "detached").exists() and time.monotonic() < deadline:
+            time.sleep(.02)
+        self.assertTrue((work / "detached").is_file())
+        self.assertEqual(self.run_attempt("0/0/control").returncode, 2)
+        subprocess.run(["systemctl", "--user", "kill", "--kill-who=main", "--signal=KILL", unit], check=True)
+        deadline = time.monotonic() + 15
+        while True:
+            recovered = subprocess.run([*args, "--recover"], cwd=self.work, capture_output=True, text=True)
+            if recovered.returncode != 2 or time.monotonic() >= deadline:
+                break
+            time.sleep(.05)
+        self.assertEqual(recovered.returncode, 1, recovered.stderr)
+        result = json.loads(recovered.stdout)["result"]
+        self.assertEqual((result["status"], result["startingSeat"], result["winnerSeat"], result["outcome"]),
+                         ("SUPERVISOR_FAILURE", 1, None, None))
+        self.assertFalse((runs / "active").exists())
+        self.assertEqual(self.run_attempt().returncode, 2)
+        self.configure("normal")
+        self.assertEqual(self.run_attempt("0/0/control").returncode, 0)

@@ -66,3 +66,31 @@ The [single-game benchmark reference](../../docs/Development/learning/Commander-
 uses three visible logical CPUs, a two-CPU sustained quota and an 8 GiB
 environment memory limit. Windows reports host hardware. Check WSL2 and
 container limits inside Linux when comparing timed runs.
+
+## Recovering an interrupted Linux service
+
+A development host with a functioning systemd user manager and a unified cgroup
+v2 mount can run a slot as the main process of a dedicated service. From the
+checkout, with the walkthrough files prepared, run the following in Bash.
+
+```bash
+unit="forge-benchmark-$(cat /proc/sys/kernel/random/uuid).service"
+runner="$(pwd)/tools/commander-benchmark/run_slot.py"
+slot=( "$HOME/forge-first-run/plan.json" "$HOME/forge-first-run/config.json" 0/0/candidate "$HOME/forge-first-run/runs" )
+systemd-run --user --wait --pipe --service-type=exec --unit="$unit" --property=KillMode=control-group -- python3 "$runner" "${slot[@]}" --service-unit "$unit"
+```
+
+After an interrupted run, use the original slot arguments from the same user,
+boot and namespace view. If the service still owns processes, let systemd
+finish stopping that specific unit before retrying recovery.
+
+```bash
+python3 "$runner" "${slot[@]}" --recover
+```
+
+Recovery verifies the recorded cgroup and preserves any published receipt. An
+interrupted attempt without a receipt gets SUPERVISOR_FAILURE and an unknown
+game outcome (exit 1). A refusal exits 2 and leaves the run quarantined.
+Ordinary slots and older markers lack service identity and remain quarantined
+after supervisor loss. This path needs the live service test on the intended
+deployment host before use for an unattended campaign.

@@ -25,7 +25,13 @@ first turn across timeout and is verified in a real killed game. F4-E2-T1-ST3 no
 development lists. Power selection and the final split audit remain. The remaining gates, in dependency order, are:
 
 1. F4-E4-T3-ST4: select a deployment host with an enforceable outer process scope;
-   prove cleanup and immutable recovery after outer-owner loss.
+   prove cleanup and immutable recovery after outer-owner loss. The Linux
+   implementation binds a development slot to its systemd user service and recovers
+   its original receipt under exclusive admission once the service is empty.
+   Local contention, interrupted reservation and receipt replay are covered.
+   Deployment qualification still needs the live service-death test on a host
+   supporting user services. Review found an earlier staging defect: F4-E4-T1-ST4
+   must tolerate a partial JAR copy left by a dead supervisor before the next run.
 2. F4-E2-T1-ST3: select four comparably powered lists and record the matchup
    rationale, rules snapshot, immutable splits and effective-seed exclusions.
    The development pod passed Forge format checks. Its power has not been established.
