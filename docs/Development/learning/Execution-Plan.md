@@ -72,8 +72,11 @@ development lists. Power selection and the final split audit remain. The remaini
    F4-E4-T1-ST9 now summarizes [costs by arm and observed host](Commander-Runner-Qualification.md#development-cost-report).
    The first pinned pair reconciled with its original receipts and retained
    three missing slots per arm. Mixed outcomes, absent process evidence and
-   inconsistent clocks are covered. Setup costs and separate gameplay and
-   cleanup clocks still need measurement before ST3 qualification.
+   inconsistent clocks are covered. Review added a ST9 correction for
+   concurrent worker abandonment and deadline expiry. Count one disposition
+   and retain the observed clock. F4-E4-T1-ST10 will capture and report
+   setup, native match and supervisor cleanup times. Verify ordinary and
+   interrupted cases, preserving unknown values for earlier receipts.
 4. F4-E3-T1: predeclare the minimum useful improvement, precision, reliability
    and affordable block count using those measurements before held-out execution.
 

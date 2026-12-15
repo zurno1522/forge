@@ -162,6 +162,8 @@ original process evidence. A dispositions-only export cannot supply them.
   isolate gameplay. Keep timed-out costs in the overall distribution and
   the clock counts separate. They supply no uncensored completion time.
   Reserved exit 86 retains worker-abandonment precedence over a deadline.
+  The clock remains in `timeoutClocks` as a secondary observation. Never add
+  clock counts to the status totals.
 
 The first pinned development pair on seed 12051302 completed with seat 1
 starting and seat 4 (The Ur-Dragon) winning in both arms. The candidate made

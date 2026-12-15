@@ -47,7 +47,7 @@ def measurement(process, status):
         raise ValueError("invalid peak RSS")
     return {"wall": elapsed, "startup": startup, "peak": peak, "status": status,
             "cpu": seconds(process["userCpuSeconds"]) + seconds(process["systemCpuSeconds"]),
-            "timeoutClock": ("game" if game else "wall") if status == "TIMEOUT" else None}
+            "timeoutClock": "game" if game else "wall" if wall else None}
 
 
 def observed_costs(rows):

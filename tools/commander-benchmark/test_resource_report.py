@@ -62,7 +62,8 @@ class ResourceReportTest(unittest.TestCase):
         views = arms["control"]["byHostView"]
         self.assertEqual([v["observedProcesses"] for v in views], [1, 1, 1])
         self.assertEqual(views[2]["statuses"], {"EVALUATION_ABANDONED": 1})
-        self.assertEqual(views[2]["timeoutClocks"], {})
+        self.assertEqual(views[2]["timeoutClocks"], {"game": 1})
+        self.assertNotIn("TIMEOUT", arms["control"]["statuses"])
         self.assertEqual(arms["candidate"]["byHostView"], [])
 
     def test_invalid_process_evidence_cannot_contribute_to_costs(self):
