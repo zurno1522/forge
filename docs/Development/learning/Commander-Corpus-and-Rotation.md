@@ -93,7 +93,14 @@ Review of the report handoff found that two schedules with identical seeds and s
 
 ## Inspecting candidate decklists
 
-Inspection V2 reports the loaded engine's commander, count, color-identity and
+Inspection V3 adds a per-seat `resolvedPrintings` inventory to `formatChecks`.
+Each section lists Forge card requests (including edition and collector number),
+art indexes and quantities. The existing name/count deck digest continues to
+identify the list across printing variations. Archive the inspection for each
+prospective list. Seed-dependent printing selection still needs verification
+against each actual registration before a corpus freeze.
+
+The V2 rules check retained in V3 reports the loaded engine's commander, count, color-identity and
 copy-limit conformance result alongside the list of regular-pool cards rejected
 by its Commander card filter. Both checks are needed: a structurally legal deck
 can contain a banned card. The regular pool covers main, commanders and sideboard.

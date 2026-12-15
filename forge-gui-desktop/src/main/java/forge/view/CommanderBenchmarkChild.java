@@ -6,6 +6,7 @@ import forge.ai.AiProps;
 import forge.ai.BenchmarkEvaluationBoundary;
 import forge.ai.LobbyPlayerAi;
 import forge.ai.PlayerControllerAi;
+import forge.card.CardDb;
 import forge.deck.Deck;
 import forge.deck.DeckFormat;
 import forge.deck.io.DeckSerializer;
@@ -17,6 +18,7 @@ import forge.game.event.GameEventTurnBegan;
 import forge.game.player.Player;
 import forge.game.player.RegisteredPlayer;
 import forge.gui.GuiBase;
+import forge.item.PaperCard;
 import forge.model.FModel;
 import forge.util.MyRandom;
 
@@ -27,6 +29,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
@@ -138,9 +141,10 @@ public final class CommanderBenchmarkChild {
             if (inspect) {
                 final List<Map<String, Object>> formatChecks = new ArrayList<>();
                 for (RegisteredPlayer registration : registrations) {
-                    formatChecks.add(Map.of("seat", seats.get(registration), "rules", inspectFormat(registration.getDeck())));
+                    formatChecks.add(Map.of("seat", seats.get(registration), "rules", inspectFormat(registration.getDeck()),
+                            "resolvedPrintings", resolvedPrintings(registration.getDeck())));
                 }
-                write(out, Map.of("version", "COMMANDER_INSPECTION_V2", "participants", participants,
+                write(out, Map.of("version", "COMMANDER_INSPECTION_V3", "participants", participants,
                         "formatChecks", formatChecks, "jvm", jvm));
                 return;
             }
@@ -177,6 +181,29 @@ public final class CommanderBenchmarkChild {
             result.put("activity", observations);
             write(out, result);
         }
+    }
+
+    static Map<String, List<Map<String, Object>>> resolvedPrintings(final Deck deck) {
+        final Map<String, List<Map<String, Object>>> sections = new LinkedHashMap<>();
+        final Comparator<PaperCard> byPrinting = Comparator
+                .comparing((PaperCard card) -> CardDb.CardRequest.compose(card))
+                .thenComparingInt(PaperCard::getArtIndex);
+        for (final var section : deck) {
+            if (section.getValue().isEmpty()) {
+                continue;
+            }
+            final List<Map<String, Object>> cards = new ArrayList<>();
+            final List<Map.Entry<PaperCard, Integer>> entries = new ArrayList<>();
+            section.getValue().forEach(entries::add);
+            entries.sort(Map.Entry.comparingByKey(byPrinting));
+            for (final var entry : entries) {
+                final PaperCard card = entry.getKey();
+                cards.add(Map.of("request", CardDb.CardRequest.compose(card),
+                        "artIndex", card.getArtIndex(), "count", entry.getValue()));
+            }
+            sections.put(section.getKey().name(), cards);
+        }
+        return sections;
     }
 
     static Map<String, Object> inspectFormat(final Deck deck) {

@@ -38,7 +38,10 @@ development lists. Power selection and the final split audit remain. The remaini
    While deployment qualification is pending, review development-only games for
    opening mana, plan execution and interaction. Audit the proposed plan's
    effective exclusions with the implemented prior-plan and prior-trace preflight.
-   Complete the source inventory before freezing splits.
+   Complete the source inventory before freezing splits. Inspection V3 now records resolved
+   printings per section. Mixed-edition and foil tests passed, and the four
+   real inspections reproduced the earlier list digests and format checks.
+   Check actual registration against the inventory before freezing the corpus.
 3. F4-E4-T1-ST3: calibrate that matchup on the [selected Codex allocation](Commander-Runner-Qualification.md#resource-calibration) with
    repeated development blocks, running one game at a time. ST6 now records actual OS/JVM resource views.
 4. F4-E3-T1: predeclare the minimum useful improvement, precision, reliability
