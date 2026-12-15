@@ -39,10 +39,16 @@ convention and registration scheme.
 
 Use serialized, isolated children first. Record host model, effective CPU quota
 and affinity, memory limit, OS/JDK, GC/heap flags, build and storage. Classify
-results by actual machine. A cloud result does not establish a typical home
-machine's capacity. Start with the intended personal/reference system when
-available. A second representative configuration is needed for distribution
-claims. Avoid prescribing a replacement computer from this design.
+results by actual machine. For F4-E4-T1-ST3, use the observed Codex Linux
+allocation as the reference for a possible public release. Run one four-player
+Commander game at a time with three logical CPUs in the affinity mask, a shared
+sustained quota of two CPUs (`cpu.max` of `200000 100000`) and an 8 GiB
+environment memory limit (`memory.max` of `8589934592`). The sampled VM
+reported an Intel Xeon Platinum 8573C. Record the effective limits alongside
+each calibration run because cloud allocations can change. Earlier game timings
+lack contemporaneous quota evidence. Personal-PC and parallel training runs
+can be measured separately. Release throughput and minimum PC specifications
+still require workload measurements.
 
 Measure parent monotonic launch-to-reap wall time, child initialization,
 gameplay, terminal cleanup, process CPU and peak resident memory with units and
@@ -97,8 +103,7 @@ F4-E2-T1-ST3 still owns list legality, power qualification and split history.
 The Linux supervisor measures reaped-child user/system CPU via RUSAGE_CHILDREN
 deltas and reports the largest individual child peak RSS in KiB when the
 supervisor has no earlier child high-water mark. Simultaneous process-tree
-peak RSS requires separate measurement. F4-E4-T1-ST3 still needs a declared
-personal/reference host and calibrated operating limits.
+peak RSS requires separate measurement. F4-E4-T1-ST3 still needs calibrated operating limits on the selected reference.
 
 **F4-E4-T1-ST4, executable classpath review.** A development game launched
 against loose target/classes directories lost forge.game.player.PlayerOutcome
@@ -120,4 +125,4 @@ throughput or a claim about average-user machines. Retain external container
 quotas, GC/heap arguments and machine identity in the reference configuration.
 Older rotation receipts lack these fields and retain unknown host values.
 
-For F4-E4-T1-ST3 reference-host selection, the [Windows hardware report](../../../tools/commander-benchmark/Get-ForgeHardwareReport.ps1) compares physical cores and installed RAM with the proposed four-core, 8 GiB single-game reference. It records the CPU model and available memory for interpretation. Timed games on the selected execution host still establish completion and rollout rates.
+The [Windows hardware report](../../../tools/commander-benchmark/Get-ForgeHardwareReport.ps1) records physical host specifications for optional comparisons. Measure WSL and container allocations on the Linux side.

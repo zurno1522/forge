@@ -61,8 +61,8 @@ strength claim.
 Run [Get-ForgeHardwareReport.ps1](Get-ForgeHardwareReport.ps1) in Windows
 PowerShell 5.1 or PowerShell 7 on Windows. It prints shareable JSON with OS,
 CPU topology, memory and the Java version available on PATH. Save the output
-with `Set-Content -Encoding UTF8 forge-hardware.json` in a pipeline. The sizing
-reference is four physical cores and 8 GiB of installed RAM for one game at a
-time. The comparison covers those two quantities. A timed matchup measures
-completion and rollout throughput. When running through WSL2, its assigned CPU
-and memory limits also apply to the existing Linux benchmark runner.
+with `Set-Content -Encoding UTF8 forge-hardware.json` in a pipeline.
+The [single-game benchmark reference](../../docs/Development/learning/Commander-Runner-Qualification.md#resource-calibration)
+uses three visible logical CPUs, a two-CPU sustained quota and an 8 GiB
+environment memory limit. Windows reports host hardware. Check WSL2 and
+container limits inside Linux when comparing timed runs.

@@ -3,8 +3,8 @@
 .SYNOPSIS
     Report Windows hardware for sizing one headless Forge Commander simulation.
 .DESCRIPTION
-    Prints JSON locally. The reference is 4 physical cores and 8 GiB of installed
-    RAM. Completion within a game deadline must be measured on the intended host.
+    Prints Windows host inventory and the selected Codex single-game reference.
+    Measure the effective Linux allocation and game timing on the execution host.
 .EXAMPLE
     .\Get-ForgeHardwareReport.ps1 | Set-Content -Encoding UTF8 .\forge-hardware.json
 #>
@@ -47,18 +47,6 @@ $installedRamGiB = if ($null -ne $installedBytes) { [math]::Round($installedByte
 $windowsUsableRamGiB = if ($os.TotalVisibleMemorySize -gt 0) { [math]::Round($os.TotalVisibleMemorySize / 1MB, 2) }
 $windowsFreeRamGiB = if ($null -ne $os.FreePhysicalMemory) { [math]::Round($os.FreePhysicalMemory / 1MB, 2) }
 
-$coreTarget = 4
-$memoryTargetGiB = 8
-$coreCheck = if ($null -ne $cores) { $cores -ge $coreTarget }
-$memoryCheck = if ($null -ne $installedBytes) { $installedBytes -ge ($memoryTargetGiB * 1GB) }
-$comparison = if ($false -eq $coreCheck -or $false -eq $memoryCheck) {
-    'Below the proposed reference on at least one measured specification'
-} elseif ($null -eq $coreCheck -or $null -eq $memoryCheck) {
-    'Insufficient hardware information to compare'
-} else {
-    'Meets the proposed core-count and installed-memory targets'
-}
-
 $java = Get-Command java.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
 $javaVersion = if ($java) {
     # Java prints its version on stderr. Return only the version token to the report.
@@ -86,10 +74,9 @@ $javaVersion = if ($java) {
     windowsFreeRamGiB = $windowsFreeRamGiB
     javaVersionOnPath = $javaVersion
     singleGameReference = [ordered]@{
-        physicalCoreTarget = $coreTarget
-        installedRamTargetGiB = $memoryTargetGiB
-        meetsCoreCount = $coreCheck
-        meetsInstalledRam = $memoryCheck
-        assessment = $comparison
+        visibleLogicalProcessors = 3
+        sustainedCpuQuota = 2
+        environmentMemoryLimitGiB = 8
+        concurrentGames = 1
     }
 } | ConvertTo-Json -Depth 4
