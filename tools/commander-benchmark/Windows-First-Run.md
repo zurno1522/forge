@@ -117,16 +117,24 @@ cd ~/forge-benchmark
 python3 tools/commander-benchmark/run_slot.py ~/forge-first-run/plan.json ~/forge-first-run/config.json 0/0/control ~/forge-first-run/runs
 python3 tools/commander-benchmark/report.py ~/forge-first-run/plan.json ~/forge-first-run/runs --alpha 0.05 > ~/forge-first-run/report.json
 python3 -m json.tool ~/forge-first-run/report.json
+python3 tools/commander-benchmark/resource_report.py ~/forge-first-run/plan.json ~/forge-first-run/runs > ~/forge-first-run/resources.json
+python3 -m json.tool ~/forge-first-run/resources.json
 ```
 
 The plan contains eight slots. After this pair, expect three `MISSING_RECEIPT` entries **per arm** for the other three rotations. A timeout has its own status. This pair gives an initial completion and timing comparison. A strength estimate needs more games.
+
+In **resources.json**, open each arm's `byHostView` section. Compare
+`totalLaunchToReapSeconds` for elapsed time and `largestChildMaxRssKiB` for
+memory. With one game per arm, the median, p95 and maximum for each observed
+measurement will all be the same. A null value means the measurement is
+unavailable. Timed-out games still use CPU time and count toward the total.
 
 ```bash
 cd ~/forge-first-run
 explorer.exe .
 ```
 
-File Explorer opens your Linux results folder. To have someone compare the runs, share **report.json** and the **attempt.json** from each of the `candidate` and `control` folders under `runs/<plan digest>/0/0/`. Include **child.jsonl** from each game for rollout counts in the final `OUTCOME` record of a completed game. A rollout is a simulated continuation the pilot used to evaluate a choice. Keep the arm names with the files so the two receipts are easy to distinguish.
+File Explorer opens your Linux results folder. To have someone compare the runs, share **report.json**, **resources.json** and the **attempt.json** from each of the `candidate` and `control` folders under `runs/<plan digest>/0/0/`. Include **child.jsonl** from each game for rollout counts in the final `OUTCOME` record of a completed game. A rollout is a simulated continuation the pilot used to evaluate a choice. Keep the arm names with the files so the two receipts are easy to distinguish.
 
 ## WSL2 startup checks
 

@@ -97,20 +97,32 @@ def analyze(plan, results, alpha):
             "alpha": alpha, "independentBlockInterval": [max(-1, lower - radius), min(1, upper + radius)]}
 
 
-def collect_attempts(plan, runs):
-    schedule = build_schedule(plan)
+def parent_attempts(schedule, runs):
+    """Load each immutable parent record under its original assignment."""
     plan_digest = schedule["planDigest"]
     base = runs / plan_digest
     if not base.is_dir():
         raise ValueError("no attempt directory for this plan")
-    attempts = []
+    attempts = {}
+    seats = {slot["id"]: slot["focalSeat"] for slot in schedule["slots"]}
     for path in sorted(base.glob("*/*/*/attempt.json")):
         receipt = load_json(path)
         if (receipt["version"] != "COMMANDER_ATTEMPT_V1" or receipt["planDigest"] != plan_digest
                 or receipt["result"]["id"] != path.parent.relative_to(base).as_posix()):
             raise ValueError(f"foreign attempt record: {path}")
-        attempts.append(receipt["result"])
-    return {"version": "COMMANDER_DISPOSITIONS_V1", "planDigest": plan_digest, "attempts": attempts}
+        key = receipt["result"]["id"]
+        if key not in seats or key in attempts:
+            raise ValueError(f"unknown or duplicate scheduled slot: {key}")
+        classify(receipt["result"], seats[key])
+        attempts[key] = receipt
+    return attempts
+
+
+def collect_attempts(plan, runs):
+    schedule = build_schedule(plan)
+    attempts = parent_attempts(schedule, runs)
+    return {"version": "COMMANDER_DISPOSITIONS_V1", "planDigest": schedule["planDigest"],
+            "attempts": [row["result"] for row in attempts.values()]}
 
 
 def main():

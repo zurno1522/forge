@@ -137,3 +137,35 @@ quotas, GC/heap arguments and machine identity in the reference configuration.
 Older rotation receipts lack these fields and retain unknown host values.
 
 The [Windows hardware report](../../../tools/commander-benchmark/Get-ForgeHardwareReport.ps1) records physical host specifications for optional comparisons. Measure WSL and container allocations on the Linux side.
+
+## Development cost report
+
+Run [resource_report.py](../../../tools/commander-benchmark/resource_report.py)
+on one plan and its parent receipt directory. The outcome and cost reports
+use the same slot, plan, path and disposition checks. Costs require the
+original process evidence. A dispositions-only export cannot supply them.
+
+* Completion uses **all** assignments in an arm. Missing receipts, confirmed
+  unstarted slots and a recovered supervisor failure without measurements
+  count separately. Unknown costs never contribute a zero-duration sample.
+* Each distinct observed host object gets its own group. An older receipt
+  with no host data remains in an unknown group. Identical OS and quota
+  observations cannot establish physical machine identity or idle capacity.
+* The elapsed total sums measured launch through final reap, including failed
+  attempts. CPU sums child user and system seconds. Neither includes setup
+  before launch or report processing. Peak RSS is per attempt in KiB.
+* The median uses the midpoint for even counts. The nearest-rank 95th
+  percentile takes sorted item ceil(0.95 n) starting at one. Always check
+  the observed count. A missing peak, release or completion contributes no
+  value to the corresponding distribution.
+* Normal release-to-reap time includes termination and cleanup. It cannot
+  isolate gameplay. Keep timed-out costs in the overall distribution and
+  the clock counts separate. They supply no uncensored completion time.
+  Reserved exit 86 retains worker-abandonment precedence over a deadline.
+
+The first pinned development pair on seed 12051302 completed with seat 1
+starting and seat 4 (The Ur-Dragon) winning in both arms. The candidate made
+85 rollouts on seat 1 alone. Candidate and control launch-to-reap costs were
+78.67 and 65.91 seconds respectively. Each arm had three other unplayed
+rotations. Use this as a reporting check only. ST3 still requires qualified
+containment, a selected matchup, setup costs, repeated blocks and limits.

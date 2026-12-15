@@ -56,12 +56,19 @@ python3 tools/commander-benchmark/schedule.py plan.json
 python3 tools/commander-benchmark/run_slot.py plan.json config.json 0/0/control runs
 python3 tools/commander-benchmark/run_slot.py plan.json config.json 0/0/candidate runs
 python3 tools/commander-benchmark/report.py plan.json runs --alpha 0.05
+python3 tools/commander-benchmark/resource_report.py plan.json runs
 python3 -B -m unittest discover -s tools/commander-benchmark
 ```
 
 The confidence level above is an example. The [outcome analysis](../../docs/Development/learning/Commander-Outcome-Analysis.md)
 specifies the independent-block assumption and the decisions required before a
 strength claim.
+
+The resource report reads the parent attempt directory. It preserves missing
+assignments, groups observed process costs by arm and visible host settings,
+and separates normal completion times from the elapsed cost of all attempts.
+See [resource accounting](../../docs/Development/learning/Commander-Runner-Qualification.md#development-cost-report)
+for units and limits.
 
 ## Windows host sizing
 

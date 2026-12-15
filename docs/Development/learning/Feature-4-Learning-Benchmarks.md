@@ -599,3 +599,10 @@ names that may contain usernames. A prior systemctl query also sets a process
 high-water mark. Report child peak RSS only when the new measurement can be
 attributed to the benchmark. Verify both directions with actual children.
 This supports ST3 calibration. It cannot detect all host contention.
+
+**F4-E4-T1-ST9 Complete (scoped), development cost reporting.** Deliver a separate
+[resource summary](Commander-Runner-Qualification.md#development-cost-report)
+from original parent receipts. Preserve the scheduled denominators, group
+measured costs by arm and observed host settings, and distinguish incomplete
+clocks from finished games. Check failure spending, missing evidence, mixed
+quotas and the first pinned pair. Qualification and budgets remain with ST3.
