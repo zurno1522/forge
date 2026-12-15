@@ -19,6 +19,20 @@ F4-E4-T3 is no longer blocked on scope permission. The [execution plan](Executio
 seat/start rotations and D7 analysis derive from the accepted multiplayer scope
 and still-open opponent/resource choices. F5's family/objective remains separate.
 
+## Benchmark setup
+
+Guided setup is acceptable for the first pass. The existing [Windows
+walkthrough](../../../tools/commander-benchmark/Windows-First-Run.md) covers
+installation and running a supervised game through WSL2.
+
+The preferred follow-up under F4-E4 is a single setup command. It should detect
+the execution environment, reuse installed prerequisites and install missing
+ones on supported hosts, prompting when administrator approval or a restart is
+needed. Running setup again should pick up where it left off. Check readiness
+for a supervised game independently of the crash-recovery capabilities needed
+for unattended batches. Linux and Windows through WSL2 are the initial proposed
+paths. The macOS execution path remains open.
+
 ## Deck-aware strategy and stable comparisons
 
 The user accepts the layered deck-profile direction (general strategy, engines,
