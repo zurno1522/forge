@@ -83,12 +83,36 @@ def build_schedule(plan):
     return {"version": "COMMANDER_SCHEDULE_V1", "planDigest": digest(plan), "slots": slots}
 
 
+def audit_seed_history(plan, prior_plans, prior_traces):
+    """Require the frozen exclusion list to cover each supplied historical seed."""
+    excluded = {effective_seed(seed) for seed in plan["excludedSeeds"]}
+    for path in prior_plans:
+        previous = load_json(path)
+        build_schedule(previous)
+        for block in previous["blocks"]:
+            if effective_seed(block["seed"]) not in excluded:
+                raise ValueError(f"{path}: prior block seed {block['seed']} missing from excludedSeeds")
+    for path in prior_traces:
+        with path.open(encoding="utf-8") as stream:
+            header = json.loads(stream.readline(), object_pairs_hook=unique_fields)
+        if not isinstance(header, dict) or header.get("type") != "RUN_STARTED":
+            raise ValueError(f"{path}: expected a RUN_STARTED trace header")
+        seed = header.get("seed")
+        if effective_seed(seed) not in excluded:
+            raise ValueError(f"{path}: prior trace seed {seed} missing from excludedSeeds")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path)
+    parser.add_argument("--prior-plan", type=Path, action="append", default=[], help="verify exclusions against all blocks")
+    parser.add_argument("--prior-trace", type=Path, action="append", default=[], help="verify exclusion of a recorded run seed")
     args = parser.parse_args()
     try:
-        print(json.dumps(build_schedule(load_json(args.plan)), indent=2))
+        plan = load_json(args.plan)
+        schedule = build_schedule(plan)
+        audit_seed_history(plan, args.prior_plan, args.prior_trace)
+        print(json.dumps(schedule, indent=2))
     except (OSError, ValueError) as error:
         parser.exit(2, f"{error}\n")
 

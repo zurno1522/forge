@@ -1,3 +1,8 @@
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
 import unittest
 from copy import deepcopy
 
@@ -57,3 +62,30 @@ class ScheduleTest(unittest.TestCase):
         copy = deepcopy(plan)
         copy["decks"].reverse()
         self.assertNotEqual(build_schedule(plan)["planDigest"], build_schedule(copy)["planDigest"])
+
+    def test_preflight_checks_prior_blocks_and_trace_seeds_before_emitting_slots(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            plan = pod_plan()
+            old = deepcopy(plan)
+            old["blocks"][0]["seed"] = 55
+            old["blocks"].append(dict(old["blocks"][0], seed=56))
+            (root / "old.json").write_text(json.dumps(old))
+            # A timed-out or truncated development game still exposes its seed.
+            trace = root / "trace.jsonl"
+            trace.write_text('{"type":"RUN_STARTED","seed":60}\n{"partial":')
+            args = [sys.executable, str(Path(__file__).with_name("schedule.py")), "new.json",
+                    "--prior-plan", "old.json", "--prior-trace", trace.name]
+            plan["excludedSeeds"] = [(1 << 48) + 55]
+            for missing in (56, 60):
+                (root / "new.json").write_text(json.dumps(plan))
+                rejected = subprocess.run(args, cwd=root, capture_output=True, text=True)
+                self.assertEqual(rejected.returncode, 2)
+                self.assertIn(f"seed {missing} missing", rejected.stderr)
+                self.assertEqual(rejected.stdout, "")
+                plan["excludedSeeds"].append(missing)
+            (root / "new.json").write_text(json.dumps(plan))
+            accepted = subprocess.run(args, cwd=root, capture_output=True, text=True, check=True)
+            self.assertEqual(json.loads(accepted.stdout), build_schedule(plan))
+            trace.write_text('{"type":"RUN_STARTED","seed":null}\n')
+            self.assertEqual(subprocess.run(args, cwd=root, capture_output=True).returncode, 2)

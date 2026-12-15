@@ -74,6 +74,13 @@ and a nonempty blocks array. Each block supplies a signed Java long seed,
 opponentOrder (uniform pre-sample 0 through 5 in permutation order of the three
 opponents) and a pre-sampled boolean candidateFirst. Launch order alternates
 within the block. Preserve the sampling provenance with the frozen plan.
+For a prospective plan, pass repeatable `--prior-plan PATH` and
+`--prior-trace PATH` arguments to the same command. It checks every block of
+each listed plan and the run seed of each supplied trace against the proposed
+exclusions, counting truncated runs as exposures. Missing exclusions or an
+unknown trace seed stop schedule publication. The curator still inventories
+which historical runs and other partitions to supply.
+
 The tool checks supplied identities and effective seed overlap. Corpus curation
 still owns completeness of the exclusion set, deck resolution and the independent
 sampling procedure. The plan digest scopes slot IDs to their exact assignment.
