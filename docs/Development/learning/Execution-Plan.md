@@ -30,8 +30,8 @@ development lists. Power selection and the final split audit remain. The remaini
    its original receipt under exclusive admission once the service is empty.
    Local contention, interrupted reservation and receipt replay are covered.
    Deployment qualification still needs the live service-death test on a host
-   supporting user services. Review found an earlier staging defect: F4-E4-T1-ST4
-   must tolerate a partial JAR copy left by a dead supervisor before the next run.
+   supporting user services. The F4-E4-T1-ST4 follow-up now retries interrupted JAR staging with
+   an independent temporary file and verifies its digest before publication.
 2. F4-E2-T1-ST3: select four comparably powered lists and record the matchup
    rationale, rules snapshot, immutable splits and effective-seed exclusions.
    The development pod passed Forge format checks. Its power has not been established.

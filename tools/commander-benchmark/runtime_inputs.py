@@ -3,6 +3,7 @@ import hashlib
 import os
 from pathlib import Path
 import shutil
+import tempfile
 
 
 def file_hash(path):
@@ -18,8 +19,8 @@ def snapshot_classpath(jars, root):
     for jar in jars:
         dest = root / (jar["sha256"] + ".jar")
         if not dest.exists():
-            pending = dest.with_suffix(".pending")
-            with pending.open("xb") as target:
+            with tempfile.NamedTemporaryFile(dir=root, delete=False) as target:
+                pending = Path(target.name)
                 try:
                     with Path(jar["path"]).open("rb") as source:
                         shutil.copyfileobj(source, target)
