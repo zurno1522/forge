@@ -35,8 +35,9 @@ development lists. Power selection and the final split audit remain. The remaini
 2. F4-E2-T1-ST3: select four comparably powered lists and record the matchup
    rationale, rules snapshot, immutable splits and effective-seed exclusions.
    The development pod passed Forge format checks. Its power has not been established.
-   While deployment qualification is pending, review development-only games for
-   opening mana, plan execution and interaction. Audit the proposed plan's
+   The [first traced power review](Commander-Corpus-and-Rotation.md#development-power-review)
+   retains this provisional pod. Prioritize independent seeds and varied neighbors
+   to check the observed starting-seat and Dragon deck patterns. Audit the proposed plan's
    effective exclusions with the implemented prior-plan and prior-trace preflight.
    Complete the source inventory before freezing splits. Inspection V3 now records resolved
    printings per section. Mixed-edition and foil tests passed, and the four

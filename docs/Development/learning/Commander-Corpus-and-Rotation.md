@@ -114,3 +114,37 @@ identities, file digests, conformance checks and per-slot outcomes are in the
 F4-E2-T1-ST3 still needs a curator's matched-power rationale and the frozen
 corpus, split and historical-seed audit for the accepted lists. A successful
 format check is solely evidence for legal construction under this Forge build.
+
+## Development power review
+
+F4-E2-T1-ST3 retains Doctor/Yasmin, Emmara, The Ur-Dragon and Atarka as the
+provisional matchup. We rotated that order right once per row, using regular
+Commander, the Default profile on every seat, MC off and full game tracing.
+Reserve seed `614738025139` and its 48-bit aliases for development. The four
+traces recorded unknown engine revision and working-tree state. Use them for
+matchup diagnostics only. The [rotation summary](../assessments/F4-E2-T1/heuristic-rotation.json)
+records trace hashes and per-deck play counts. All four traces ended normally.
+
+| Rotation | First to play | Winner | Last turn | Spells cast by Doctor / Emmara / Ur-Dragon / Atarka |
+| --- | --- | --- | ---: | --- |
+| 0 | Doctor | Doctor | 46 | 14 / 14 / 7 / 14 |
+| 1 | Atarka | Atarka | 35 | 12 / 11 / 7 / 9 |
+| 2 | Ur-Dragon | Ur-Dragon | 39 | 12 / 9 / 11 / 8 |
+| 3 | Emmara | Atarka | 33 | 13 / 7 / 9 / 10 |
+
+All sixteen seat appearances reached seven or more personal turns. Fifteen
+recorded three land plays in the first three personal turns. Emmara recorded
+two in rotation 0 and still cast fourteen spells including Citywide Bust,
+which destroyed creatures across three opposing boards. The Doctor deck
+cast both partners in every game and removed permanents with Wreck and Rebuild.
+Atarka reached its commander in every rotation. The Ur-Dragon won rotation 2
+without casting its commander, consistent with its command-zone ability
+and Dragon threats such as Utvara Hellkite. These observations support
+further testing of a pod where each deck can develop and interact.
+
+Three winners also started. Emmara lost all four games here but won a
+completed pair in the earlier H/H block. The Ur-Dragon won all four heuristic
+controls in the earlier H/M block. Recheck these patterns on independent
+development seeds with varied neighbors before accepting or replacing a list.
+The three seeds provide limited evidence for comparable power. The four new
+games share one seed and supply no independent policy pairs.
