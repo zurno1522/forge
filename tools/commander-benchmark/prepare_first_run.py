@@ -47,6 +47,36 @@ def build_classpath(work, jar):
     return jars
 
 
+def pinned_decks(inspection, work):
+    if inspection["version"] != "COMMANDER_INSPECTION_V3":
+        raise ValueError("rebuild Forge to inspect resolved deck printings")
+    participants = sorted(inspection["participants"], key=lambda p: p["seat"])
+    checks = sorted(inspection["formatChecks"], key=lambda check: check["seat"])
+    for rows in (participants, checks):
+        if [row["seat"] for row in rows] != [1, 2, 3, 4]:
+            raise ValueError("expected exactly four inspected seats")
+    decks = {}
+    for participant, check in zip(participants, checks):
+        rules = check["rules"]
+        if rules["deckConformanceProblem"] or rules["cardsOutsideFormat"]:
+            raise ValueError(f"deck failed inspection at seat {check['seat']}: {rules}")
+        deck_id = digest(participant["deck"])
+        inventory = check["resolvedPrintings"]
+        if not inventory or inventory.keys() != participant["deck"].keys():
+            raise ValueError(f"incomplete printing inventory at seat {check['seat']}")
+        # CardPool can randomize unspecified artwork. Use Forge's own requests
+        # with explicit collector numbers when reloading under each game seed.
+        path = work / f"seat-{check['seat']}.dck"
+        with path.open("x", encoding="utf-8") as stream:
+            print("[metadata]", f"Name={deck_id}", sep="\n", file=stream)
+            for section, cards in inventory.items():
+                print(f"[{section}]", file=stream)
+                for card in cards:
+                    print(card["count"], card["request"], file=stream)
+        decks[deck_id] = {**file_entry(path), "printingsDigest": digest(inventory)}
+    return decks
+
+
 def prepare(work):
     java = shutil.which("java")
     if java is None:
@@ -66,23 +96,18 @@ def prepare(work):
     if completed.returncode:
         raise ValueError(f"Forge deck inspection exited with {completed.returncode}. See {log_path}")
     result = load_json(inspection)
-    for check in result["formatChecks"]:
-        rules = check["rules"]
-        if rules["deckConformanceProblem"] or rules["cardsOutsideFormat"]:
-            raise ValueError(f"deck failed inspection at seat {check['seat']}: {rules}")
-    participants = sorted(result["participants"], key=lambda p: p["seat"])
-    if [p["seat"] for p in participants] != [1, 2, 3, 4]:
-        raise ValueError("expected four inspected seats")
-    properties = {digest(p["properties"]) for p in participants}
+    decks = pinned_decks(result, work)
+    properties = {digest(p["properties"]) for p in result["participants"]}
     if len(properties) != 1:
         raise ValueError("expected the same AI properties at every seat")
-    decks = {digest(p["deck"]): file_entry(path) for p, path in zip(participants, DECKS)}
     scripts = ["run_slot.py", "service_scope.py", "process_boundary.py", "runtime_inputs.py", "schedule.py", "report.py"]
-    config = {"version": "COMMANDER_DEV_EXECUTION_V1", "javaCommand": command,
+    config = {"version": "COMMANDER_DEV_EXECUTION_V2", "javaCommand": command,
               "classPath": [file_entry(path) for path in jars], "workingDirectory": str(DESKTOP),
               "wallSeconds": 120, "gameSeconds": 90, "cleanupSeconds": 8,
               "deckFiles": decks, "propertiesDigest": properties.pop(),
               "buildFiles": [file_entry(REPO / "forge-gui/res/ai/Default.ai"),
+                             file_entry(REPO / "forge-gui/res/formats/Casual/Commander.txt"),
+                             file_entry(inspection), *(file_entry(deck) for deck in DECKS),
                              *(file_entry(TOOLS / name) for name in scripts)]}
     # Replay the published H/M development block, including its launch order.
     plan = {"version": "COMMANDER_PLAN_V1", "executionConfigDigest": digest(config),
@@ -100,6 +125,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         prepare(args.directory.resolve())
-    except (OSError, ValueError, subprocess.CalledProcessError, ET.ParseError) as error:
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError, ET.ParseError) as error:
         parser.exit(2, f"Preparation failed: {error}\n")
     print(f"Prepared four decks, config.json and plan.json in {args.directory.resolve()}")

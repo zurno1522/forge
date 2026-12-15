@@ -29,14 +29,21 @@ host qualification, power-matched list selection and frozen evaluation splits.
 
 | Config field | Value |
 | --- | --- |
-| version | COMMANDER_DEV_EXECUTION_V1 |
+| version | COMMANDER_DEV_EXECUTION_V2 for inspected printings. V1 supports earlier development runs. |
 | javaCommand | Array beginning with the direct Java executable, followed by its JVM options |
 | classPath | Ordered array of absolute JAR path/sha256 entries, including dependencies. The parent copies and verifies them before launch. |
 | workingDirectory | Absolute Forge directory from which assets resolve |
 | wallSeconds, gameSeconds, cleanupSeconds | Positive finite wall, released-game and administrative cleanup limits |
 | propertiesDigest | SHA-256 of the canonical inspected properties object, common to all seats |
-| deckFiles | Object keyed by canonical inspected deck digest, each value containing an absolute path and its raw file sha256 |
+| deckFiles | Object keyed by canonical inspected deck digest, each value containing an absolute path, raw file sha256 and (in V2) printingsDigest for the inspected resolvedPrintings object |
 | buildFiles | Nonempty array of path/sha256 entries for the executable build and resources used |
+
+The first-run helper uses Forge's inspected collector numbers to write a copy
+of each deck in the work directory. V2 checks the registered cards and their
+printings against the scheduled deck at each seat before starting the game.
+A mismatch produces INVALID_EVIDENCE. Use a new directory after rebuilding.
+The new configuration has a separate identity because resolving artwork can
+consume random numbers during deck loading.
 
 For canonical JSON digests use `schedule.digest(value)` (UTF-8, sorted keys,
 compact separators, literal Unicode). Use `run_slot.file_hash(path)` for raw

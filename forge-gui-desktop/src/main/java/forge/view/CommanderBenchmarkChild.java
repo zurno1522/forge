@@ -113,10 +113,19 @@ public final class CommanderBenchmarkChild {
             for (AiProps property : AiProps.values()) {
                 properties.put(property.name(), brain.getProperty(property));
             }
-            participants.add(Map.of("seat", seat, "mcEnabled", brain.flatMonteCarloActive(),
-                    "maxOverride", false, "attackOverride", false, "startingLife", registration.getStartingLife(),
-                    "profile", ((LobbyPlayerAi) registration.getPlayer()).getAiProfile(), "properties", properties,
-                    "deck", SimulationTraceRun.deckSnapshot(registration.getDeck())));
+            final Map<String, Object> participant = new LinkedHashMap<>();
+            participant.put("seat", seat);
+            participant.put("mcEnabled", brain.flatMonteCarloActive());
+            participant.put("maxOverride", false);
+            participant.put("attackOverride", false);
+            participant.put("startingLife", registration.getStartingLife());
+            participant.put("profile", ((LobbyPlayerAi) registration.getPlayer()).getAiProfile());
+            participant.put("properties", properties);
+            participant.put("deck", SimulationTraceRun.deckSnapshot(registration.getDeck()));
+            if (!inspect) {
+                participant.put("resolvedPrintings", resolvedPrintings(registration.getDeck()));
+            }
+            participants.add(participant);
         }
         if (activity.size() != 4) {
             throw new IllegalStateException("expected four registered participants");
@@ -148,7 +157,7 @@ public final class CommanderBenchmarkChild {
                         "formatChecks", formatChecks, "jvm", jvm));
                 return;
             }
-            write(out, Map.of("version", "COMMANDER_CHILD_V2", "kind", "ASSIGNED", "planDigest", args[1],
+            write(out, Map.of("version", "COMMANDER_CHILD_V3", "kind", "ASSIGNED", "planDigest", args[1],
                     "id", args[2], "seed", seed, "participants", participants, "jvm", jvm));
             Files.createFile(output.resolveSibling("ready"));
             final Path release = output.resolveSibling("go");

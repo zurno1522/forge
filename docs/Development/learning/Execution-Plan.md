@@ -42,7 +42,21 @@ development lists. Power selection and the final split audit remain. The remaini
    Complete the source inventory before freezing splits. Inspection V3 now records resolved
    printings per section. Mixed-edition and foil tests passed, and the four
    real inspections reproduced the earlier list digests and format checks.
-   Check actual registration against the inventory before freezing the corpus.
+   F4-E2-T1-ST3 registration increment: prepare pinned copies using the inspected
+   Forge requests. Verify actual per-deck printings before play, at completion
+   and on interrupted receipts. Check rotated seats, differing prints and legacy
+   V1 configuration behavior. The supervisor already rejected a clean exit
+   without release. Review added the corresponding guard to recovery.
+   Tests with actual child processes and replayed interrupted records passed.
+   Review found a reporting gap in rotation 1 of seed 173614750875403. The
+   trace recorded TIMEOUT while the CLI summarized a draw. Prioritize
+   F4-E4-T1-ST7 before analyzing more games. Verify the final console result
+   and untraced measurement handling on timeout or error while preserving
+   the engine's administrative draw, event ordering and normal output.
+   Follow up with two four-rotation development diagnostics on fresh seeds
+   173614750875403 and 26668192293484. Vary the Doctor's neighbors with
+   opponent orders Ur-Dragon/Atarka/Emmara and Atarka/Emmara/Ur-Dragon.
+   Check openings, interaction and wins by starter. Keep each seed reserved.
 3. F4-E4-T1-ST3: calibrate that matchup on the [selected Codex allocation](Commander-Runner-Qualification.md#resource-calibration) with
    repeated development blocks, running one game at a time. ST6 now records actual OS/JVM resource views.
 4. F4-E3-T1: predeclare the minimum useful improvement, precision, reliability

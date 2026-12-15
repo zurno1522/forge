@@ -38,14 +38,26 @@ assigned = dict(version='COMMANDER_CHILD_V1', kind='ASSIGNED', planDigest=plan, 
 with path.open('x') as stream:
     if mode.startswith('v2'):
         assigned['version'] = 'COMMANDER_CHILD_V2'
+    if mode.startswith('pinned'):
+        assigned['version'] = 'COMMANDER_CHILD_V3'
+        for participant in participants:
+            name = participant['deck']['Commander'][0]['name']
+            participant['resolvedPrintings'] = {'Commander': [{'request': name+'|M10|[1]', 'artIndex': 1, 'count': 1}]}
+        if mode == 'pinned-other-art':
+            participants[1]['resolvedPrintings']['Commander'][0]['artIndex'] = 2
     if mode == 'v2-foreign':
         assigned['id'] = 'foreign'
     print(json.dumps(assigned), file=stream, flush=True)
-    path.with_name('ready').touch()
-    while not path.with_name('go').exists():
-        time.sleep(.005)
+    if mode != 'pinned-skip-release':
+        path.with_name('ready').touch()
+        while not path.with_name('go').exists():
+            time.sleep(.005)
     row = dict(kind='OUTCOME', outcome='WIN', winnerSeat=2, startingSeat=1, activity=activity)
-    if mode.startswith('v2') and mode != 'v2-before-turn':
+    if mode == 'pinned-after-release':
+        participants[1]['resolvedPrintings']['Commander'][0]['artIndex'] = 2
+        stream.seek(0)
+        print(json.dumps(assigned), file=stream, flush=True)
+    if mode.startswith(('v2', 'pinned')) and mode != 'v2-before-turn':
         print(json.dumps(dict(kind='FIRST_TURN', startingSeat=2 if mode=='v2-conflict' else 1)), file=stream, flush=True)
     if mode == 'v2-service-loss':
         import subprocess
@@ -55,7 +67,7 @@ with path.open('x') as stream:
     if mode == 'wait-for-owner':
         path.with_name('in-game').touch()
         time.sleep(12)
-    if mode in ('v2-timeout', 'v2-foreign', 'v2-before-turn'):
+    if mode in ('v2-timeout', 'v2-foreign', 'v2-before-turn', 'pinned-timeout'):
         stream.write('{"partial":')
         stream.flush()
         time.sleep(5)
@@ -140,6 +152,64 @@ class SlotTest(unittest.TestCase):
                 if status != "NORMAL":
                     self.assertIsNone(result["winnerSeat"])
                     self.assertIsNone(result["outcome"])
+
+    def test_pinned_printings_follow_decks_through_rotation_and_block_changed_art(self):
+        key = "0/2/candidate"
+        for mode, expected, released in (("pinned", "NORMAL", True),
+                                         ("pinned-other-art", "INVALID_EVIDENCE", False),
+                                         ("pinned-after-release", "INVALID_EVIDENCE", True),
+                                         ("pinned-skip-release", "INVALID_EVIDENCE", False),
+                                         ("pinned-timeout", "TIMEOUT", True),
+                                         ("v2-normal", "INVALID_EVIDENCE", False)):
+            with self.subTest(mode=mode):
+                self.configure(mode)
+                path = self.work / "config.json"
+                cfg = json.loads(path.read_text())
+                cfg.update(version="COMMANDER_DEV_EXECUTION_V2", gameSeconds=.4)
+                for entry in cfg["deckFiles"].values():
+                    card = Path(entry["path"]).name
+                    entry["printingsDigest"] = digest({"Commander": [
+                        {"request": card + "|M10|[1]", "artIndex": 1, "count": 1}]})
+                path.write_text(json.dumps(cfg))
+                self.plan["executionConfigDigest"] = digest(cfg)
+                (self.work / "plan.json").write_text(json.dumps(self.plan))
+                run = self.run_attempt(key)
+                self.assertEqual(run.returncode, 0 if expected == "NORMAL" else 1, run.stderr)
+                attempt = json.loads(run.stdout)
+                self.assertEqual(attempt["result"]["status"], expected)
+                self.assertEqual((self.work / "runs" / digest(self.plan) / key / "go").exists(), released)
+                self.assertEqual(attempt["process"]["launchToGameSeconds"] is not None, released)
+                if expected == "INVALID_EVIDENCE":
+                    self.assertIsNone(attempt["result"]["winnerSeat"])
+                    self.assertIn("release" if mode == "pinned-skip-release" else "printings", attempt["error"])
+                else:
+                    self.assertEqual(attempt["result"]["startingSeat"], 1)
+
+    def test_crash_recovery_only_credits_a_first_turn_after_release(self):
+        self.configure("v2-normal")
+        key = "0/0/candidate"
+        completed = self.run_attempt(key)
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        plan_id = digest(self.plan)
+        original = self.work / "runs" / plan_id / key
+        for released in (False, True):
+            with self.subTest(released=released):
+                # Reconstruct an interrupted attempt with a complete first turn
+                # and no receipt. Only the parent can attest to release.
+                root = self.work / str(released)
+                work = root / plan_id / key
+                work.mkdir(parents=True)
+                (root / "active").write_text(json.dumps(dict(
+                    version="COMMANDER_SERVICE_MARKER_V1", planDigest=plan_id, slot=key, serviceScope={})))
+                shutil.copy(self.work / "config.json", root / plan_id)
+                shutil.copy(original / "child.jsonl", work)
+                if released:
+                    shutil.copy(original / "go", work)
+                with patch("run_slot.verify_empty"):
+                    result = recover_slot(self.plan, key, root)["result"]
+                self.assertEqual(result["status"], "SUPERVISOR_FAILURE")
+                self.assertEqual(result["startingSeat"], 1 if released else None)
+                self.assertIsNone(result["winnerSeat"])
 
     def test_actual_supervisor_loss_quarantines_slot_until_external_owner_reaps(self):
         self.configure("wait-for-owner")

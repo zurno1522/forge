@@ -97,8 +97,14 @@ Inspection V3 adds a per-seat `resolvedPrintings` inventory to `formatChecks`.
 Each section lists Forge card requests (including edition and collector number),
 art indexes and quantities. The existing name/count deck digest continues to
 identify the list across printing variations. Archive the inspection for each
-prospective list. Seed-dependent printing selection still needs verification
-against each actual registration before a corpus freeze.
+prospective list. The first-run helper writes copies from the inspected card requests and pins
+the originals, inspection and Commander format file. Execution V2 binds each
+inventory digest to its canonical deck ID across seat rotations. Child V3
+returns the actual inventory for each registration. The supervisor checks it
+before releasing play and again when validating a terminal or interrupted
+record. A legacy V1 configuration retains its original list-level checks.
+Pinning collector numbers changes deck-loading RNG consumption, so reserve
+these runs separately from comparisons on older builds.
 
 The V2 rules check retained in V3 reports the loaded engine's commander, count, color-identity and
 copy-limit conformance result alongside the list of regular-pool cards rejected

@@ -73,7 +73,7 @@ def reap_descendants(deadline):
             raise RuntimeError("descendant termination could not be verified before cleanup deadline")
 
 
-def wait_for_child(child, start, wall_seconds, handshake):
+def wait_for_child(child, start, wall_seconds, handshake, validate_ready=None):
     deadline = start + wall_seconds
     clock = "WALL"
     game_start = None
@@ -85,6 +85,11 @@ def wait_for_child(child, start, wall_seconds, handshake):
         if waiting_for_ready:
             ready, go, game_seconds = handshake
             if ready.is_file():
+                if validate_ready is not None and not validate_ready():
+                    return None, None
+                now = time.monotonic()
+                if now >= deadline:
+                    return clock, None
                 game_start = now
                 if now + game_seconds < deadline:
                     deadline = now + game_seconds
@@ -101,7 +106,7 @@ def wait_for_child(child, start, wall_seconds, handshake):
         return (clock if time.monotonic() >= deadline else None), game_start
 
 
-def supervise(command, wall_seconds, cleanup_seconds, *, handshake=None, cwd=None, log=None):
+def supervise(command, wall_seconds, cleanup_seconds, *, handshake=None, validate_ready=None, cwd=None, log=None):
     if not all(math.isfinite(x) and x > 0 for x in (wall_seconds, cleanup_seconds)):
         raise ValueError("wall and cleanup limits must be finite and positive")
     if handshake:
@@ -117,7 +122,7 @@ def supervise(command, wall_seconds, cleanup_seconds, *, handshake=None, cwd=Non
     start = time.monotonic()
     child = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=log or sys.stderr, stderr=log, cwd=cwd, start_new_session=True)
     try:
-        timeout, game_start = wait_for_child(child, start, wall_seconds, handshake)
+        timeout, game_start = wait_for_child(child, start, wall_seconds, handshake, validate_ready)
     finally:
         deadline = time.monotonic() + cleanup_seconds
         if child.poll() is None:

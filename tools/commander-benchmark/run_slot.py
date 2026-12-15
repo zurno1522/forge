@@ -50,8 +50,8 @@ def check_activity(rows, slot):
             raise ValueError("inconsistent per-participant search evidence")
 
 
-def verify_assignment(assigned, plan_digest, slot, properties_digest):
-    if (assigned["version"] not in ("COMMANDER_CHILD_V1", "COMMANDER_CHILD_V2")
+def verify_assignment(assigned, plan_digest, slot, properties_digest, deck_files=None):
+    if (assigned["version"] not in ("COMMANDER_CHILD_V1", "COMMANDER_CHILD_V2", "COMMANDER_CHILD_V3")
             or assigned["kind"] != "ASSIGNED" or assigned["planDigest"] != plan_digest
             or assigned["id"] != slot["id"] or type(assigned["seed"]) is not int
             or assigned["seed"] != slot["seed"]):
@@ -62,7 +62,13 @@ def verify_assignment(assigned, plan_digest, slot, properties_digest):
         if not valid_seat(seat) or seat in seats:
             raise ValueError("invalid registration")
         seats.add(seat)
-        if (digest(participant["deck"]) != slot["seats"][seat - 1]
+        deck_id = slot["seats"][seat - 1]
+        if deck_files is not None and "printingsDigest" in deck_files[deck_id]:
+            expected = deck_files[deck_id]["printingsDigest"]
+            actual = participant.get("resolvedPrintings")
+            if assigned["version"] != "COMMANDER_CHILD_V3" or not actual or digest(actual) != expected:
+                raise ValueError(f"registered printings differ from inspection at seat {seat}")
+        if (digest(participant["deck"]) != deck_id
                 or participant["mcEnabled"] is not (slot["policies"][seat - 1] == "M")
                 or participant["maxOverride"] is not False or participant["attackOverride"] is not False
                 or participant["startingLife"] != 40 or participant["profile"] != "Default"
@@ -78,21 +84,21 @@ def first_turn(row):
     return row["startingSeat"]
 
 
-def interrupted_start(path, plan_digest, slot, properties_digest):
+def interrupted_start(path, plan_digest, slot, properties_digest, deck_files=None):
     # A kill may truncate the next UTF-8 record. Decode only complete prefix lines.
     with path.open("rb") as stream:
         header, start = stream.readline(), stream.readline()
     if not header.endswith(b"\n") or not start.endswith(b"\n"):
         return None
     assigned = json.loads(header, object_pairs_hook=unique_fields)
-    verify_assignment(assigned, plan_digest, slot, properties_digest)
+    verify_assignment(assigned, plan_digest, slot, properties_digest, deck_files)
     if assigned["version"] == "COMMANDER_CHILD_V1":
         return None
     row = json.loads(start, object_pairs_hook=unique_fields)
     return None if row["kind"] == "OUTCOME" else first_turn(row)
 
 
-def verified_result(path, plan_digest, slot, properties_digest):
+def verified_result(path, plan_digest, slot, properties_digest, deck_files=None):
     with path.open("rb") as stream:
         rows = []
         for line in stream:
@@ -102,8 +108,8 @@ def verified_result(path, plan_digest, slot, properties_digest):
     if len(rows) < 2 or rows[-1]["kind"] != "OUTCOME":
         raise ValueError("incomplete child outcome")
     assigned, terminal = rows[0], rows[-1]
-    verify_assignment(assigned, plan_digest, slot, properties_digest)
-    if assigned["version"] == "COMMANDER_CHILD_V2":
+    verify_assignment(assigned, plan_digest, slot, properties_digest, deck_files)
+    if assigned["version"] != "COMMANDER_CHILD_V1":
         observed = first_turn(rows[1]) if len(rows) == 3 else None
         if terminal["startingSeat"] != observed:
             raise ValueError("terminal starting seat contradicts first-turn evidence")
@@ -117,7 +123,8 @@ def verified_result(path, plan_digest, slot, properties_digest):
 
 
 def checked_config(plan, config):
-    if (plan["partition"] != "development" or config.get("version") != "COMMANDER_DEV_EXECUTION_V1"
+    if (plan["partition"] != "development"
+            or config.get("version") not in ("COMMANDER_DEV_EXECUTION_V1", "COMMANDER_DEV_EXECUTION_V2")
             or digest(config) != plan["executionConfigDigest"]):
         raise ValueError("expected development plan and matching frozen execution config")
     prefix = config["javaCommand"]
@@ -141,6 +148,12 @@ def checked_config(plan, config):
     deck_files = config["deckFiles"]
     if set(deck_files) != set(plan["decks"]):
         raise ValueError("config must supply exactly the four planned decks")
+    for entry in deck_files.values():
+        if config["version"] == "COMMANDER_DEV_EXECUTION_V2":
+            if not re.fullmatch("[a-f0-9]{64}", entry.get("printingsDigest", "")):
+                raise ValueError("missing or invalid inspected printing digest")
+        elif "printingsDigest" in entry:
+            raise ValueError("printing verification requires COMMANDER_DEV_EXECUTION_V2")
     for files in (deck_files.values(), config["buildFiles"]):
         if not files:
             raise ValueError("missing frozen input files")
@@ -206,15 +219,34 @@ def run_locked(plan, config, key, runs, scope):
         if scope is None:
             active.unlink()
         raise
+
+    registration = (schedule["planDigest"], slot, config["propertiesDigest"], config["deckFiles"])
+
+    def validate_registration():
+        try:
+            with child_file.open("rb") as stream:
+                header = stream.readline()
+                if not header.endswith(b"\n") or stream.read(1):
+                    raise ValueError("expected only a complete assignment before gameplay")
+            verify_assignment(json.loads(header, object_pairs_hook=unique_fields), *registration)
+        except (KeyError, TypeError, ValueError, OSError) as failure:
+            evidence["error"] = str(failure)
+            return False
+        return True
+
+    ready_check = validate_registration if config["version"] == "COMMANDER_DEV_EXECUTION_V2" else None
     try:
         with (work / "child.log").open("xb") as log:
             process = supervise(command, config["wallSeconds"], config["cleanupSeconds"], cwd=config["workingDirectory"],
-                                handshake=(work / "ready", work / "go", config["gameSeconds"]), log=log)
+                                handshake=(work / "ready", work / "go", config["gameSeconds"]), log=log,
+                                validate_ready=ready_check)
         evidence["process"] = process
         if process["exitCode"] == 86:
             result["status"] = "EVALUATION_ABANDONED"
         elif process["gameTimeout"] or process["wallTimeout"]:
             result["status"] = "TIMEOUT"
+        elif "error" in evidence:
+            result["status"] = "INVALID_EVIDENCE"
         elif process["exitCode"] != 0:
             result["status"] = "CHILD_FAILURE"
         else:
@@ -225,13 +257,13 @@ def run_locked(plan, config, key, runs, scope):
                 for jar in config["classPath"]:
                     if file_hash(root / "runtime" / (jar["sha256"] + ".jar")) != jar["sha256"]:
                         raise ValueError("staged runtime changed during play")
-                evidence["result"] = verified_result(child_file, schedule["planDigest"], slot, config["propertiesDigest"])
+                evidence["result"] = verified_result(child_file, *registration)
             except (KeyError, TypeError, ValueError, OSError) as failure:
                 result["status"] = "INVALID_EVIDENCE"
                 evidence["error"] = str(failure)
         if result["status"] in ("TIMEOUT", "CHILD_FAILURE", "EVALUATION_ABANDONED") and process["launchToGameSeconds"] is not None:
             try:
-                result["startingSeat"] = interrupted_start(child_file, schedule["planDigest"], slot, config["propertiesDigest"])
+                result["startingSeat"] = interrupted_start(child_file, *registration)
             except (KeyError, TypeError, ValueError, OSError) as failure:
                 evidence["startEvidenceError"] = str(failure)
     except Exception as failure:
@@ -289,7 +321,9 @@ def recover_slot(plan, key, root):
                     config = load_json(root / plan_id / "config.json")
                     if digest(config) != plan["executionConfigDigest"]:
                         raise ValueError("frozen config digest differs")
-                    result["startingSeat"] = interrupted_start(child, plan_id, slot, config["propertiesDigest"])
+                    if (work / "go").is_file():
+                        result["startingSeat"] = interrupted_start(
+                            child, plan_id, slot, config["propertiesDigest"], config["deckFiles"])
                 except (OSError, KeyError, TypeError, ValueError) as error:
                     evidence["startEvidenceError"] = str(error)
             write_once(receipt, evidence)
