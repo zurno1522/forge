@@ -83,9 +83,21 @@ def build_schedule(plan):
     return {"version": "COMMANDER_SCHEDULE_V1", "planDigest": digest(plan), "slots": slots}
 
 
-def audit_seed_history(plan, prior_plans, prior_traces):
+def audit_seed_history(plan, prior_plans, prior_traces, prior_inventories=()):
     """Require the frozen exclusion list to cover each supplied historical seed."""
     excluded = {effective_seed(seed) for seed in plan["excludedSeeds"]}
+    for path in prior_inventories:
+        history = load_json(path)
+        if (not isinstance(history, dict) or history.keys() != {"version", "sources"}
+                or history["version"] != "COMMANDER_SEED_HISTORY_V1"
+                or not isinstance(history["sources"], dict) or not history["sources"]):
+            raise ValueError(f"{path}: expected a nonempty COMMANDER_SEED_HISTORY_V1 inventory")
+        for source, seeds in history["sources"].items():
+            if not source.strip() or not isinstance(seeds, list) or not seeds:
+                raise ValueError(f"{path}: each named source must list its exposed seeds")
+            for seed in seeds:
+                if effective_seed(seed) not in excluded:
+                    raise ValueError(f"{path}: {source} seed {seed} missing from excludedSeeds")
     for path in prior_plans:
         previous = load_json(path)
         build_schedule(previous)
@@ -107,11 +119,13 @@ def main():
     parser.add_argument("plan", type=Path)
     parser.add_argument("--prior-plan", type=Path, action="append", default=[], help="verify exclusions against all blocks")
     parser.add_argument("--prior-trace", type=Path, action="append", default=[], help="verify exclusion of a recorded run seed")
+    parser.add_argument("--prior-inventory", type=Path, action="append", default=[],
+                        help="verify exclusions against a curated inventory of exposed seeds")
     args = parser.parse_args()
     try:
         plan = load_json(args.plan)
         schedule = build_schedule(plan)
-        audit_seed_history(plan, args.prior_plan, args.prior_trace)
+        audit_seed_history(plan, args.prior_plan, args.prior_trace, args.prior_inventory)
         print(json.dumps(schedule, indent=2))
     except (OSError, ValueError) as error:
         parser.exit(2, f"{error}\n")

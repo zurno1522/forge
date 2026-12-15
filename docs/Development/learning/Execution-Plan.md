@@ -61,9 +61,9 @@ development lists. Power selection and the final split audit remain. The remaini
    F4-E2-T1-ST3 review adds two checks before power selection. Investigate
    Unleash Fury's Double warnings in the baseline before attributing weakness
    to Atarka (PR-012). Keep policy changes separate from these observations.
-   For seed preflight, capture known development exposures from retained
-   reports that lack raw traces. Verify the exclusions by source, including
-   48-bit aliases, and reject malformed inventories before emitting a schedule.
+   The [initial inventory](Commander-Corpus-and-Rotation.md#retained-seed-inventory)
+   reserves 38 seeds. Preflight checks all named sources, effective aliases
+   and malformed inventories. Check additional local histories before freeze.
 3. F4-E4-T1-ST3: calibrate that matchup on the [selected Codex allocation](Commander-Runner-Qualification.md#resource-calibration) with
    repeated development blocks, running one game at a time. ST6 now records actual OS/JVM resource views.
    F4-E4-T1-ST8 now captures visible cgroup v2 quotas at launch. Nested

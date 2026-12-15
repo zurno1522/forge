@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from copy import deepcopy
 
-from schedule import build_schedule
+from schedule import audit_seed_history, build_schedule
 
 
 def pod_plan():
@@ -89,3 +89,20 @@ class ScheduleTest(unittest.TestCase):
             self.assertEqual(json.loads(accepted.stdout), build_schedule(plan))
             trace.write_text('{"type":"RUN_STARTED","seed":null}\n')
             self.assertEqual(subprocess.run(args, cwd=root, capture_output=True).returncode, 2)
+
+    def test_inventory_audit_checks_each_source_and_rejects_unusable_history(self):
+        plan = pod_plan()
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "history.json"
+            history = {"version": "COMMANDER_SEED_HISTORY_V1",
+                       "sources": {"timed out": [(1 << 48) - 1], "archived": [55, 56]}}
+            path.write_text(json.dumps(history))
+            plan["excludedSeeds"].append(55)
+            with self.assertRaisesRegex(ValueError, "archived seed 56 missing"):
+                audit_seed_history(plan, [], [], [path])
+            plan["excludedSeeds"].append(56)
+            audit_seed_history(plan, [], [], [path])
+            for sources in ({}, {"unavailable": []}, {"": [55]}, {"bad": [True]}, {"bad": [None]}):
+                with self.subTest(sources=sources), self.assertRaises(ValueError):
+                    path.write_text(json.dumps(dict(history, sources=sources)))
+                    audit_seed_history(plan, [], [], [path])

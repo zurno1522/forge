@@ -195,3 +195,25 @@ without full tracing under an idle host before adding more seeds. Preserve
 the original dispositions and count replays as diagnostics for the same seeds.
 The Atarka pump assessment warning is tracked in
 [PR-012](../Upstream-PR-Candidates.md#pr-012--unleash-fury-in-commander-development-play).
+
+### Retained seed inventory
+
+The [development history](../assessments/F4-E2-T1/development-seeds.json)
+groups 38 reserved game seeds by evidence source. This includes numeric
+`seed` fields across the retained assessment JSON files, the prompt-input
+and reactive-source reviews and the earlier reservation in prepare_first_run.
+It conservatively includes earlier formats. The observation sampler uses a
+different domain. Keep private or unarchived game histories in additional
+inventories. A source audit still needs those records before the split freeze.
+
+For a new plan include these values or effective aliases in `excludedSeeds`.
+Pass one or more `--prior-inventory` files alongside prior plans and raw traces.
+Each inventory has version COMMANDER_SEED_HISTORY_V1 and a nonempty `sources`
+object mapping evidence labels to nonempty lists of signed Java longs.
+Preflight only checks supplied histories. The published development examples
+intentionally replay reserved seeds and cannot qualify as new samples.
+
+```bash
+python3 tools/commander-benchmark/schedule.py plan.json \
+  --prior-inventory docs/Development/assessments/F4-E2-T1/development-seeds.json
+```
