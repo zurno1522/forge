@@ -25,7 +25,7 @@ wsl --install -d Ubuntu-24.04
 
 If the download hangs at 0%, try `wsl --install --web-download -d Ubuntu-24.04`. If the installer says Ubuntu is already installed but the list is still empty, check that you're using the same Windows account that installed it. Save the full install message and the output of `wsl --status` for troubleshooting.
 
-Restart Windows if prompted. If Ubuntu hasn't opened automatically, use the list and launch commands above in regular PowerShell. [Microsoft's WSL installation help](https://learn.microsoft.com/windows/wsl/install)
+Restart Windows if prompted. If Ubuntu hasn't opened automatically, use the list and launch commands above in regular PowerShell. If registration fails with `HCS_E_HYPERV_NOT_INSTALLED`, follow the [WSL2 startup checks](#wsl2-startup-checks) below. [Microsoft's WSL installation help](https://learn.microsoft.com/windows/wsl/install)
 
 **Inside Ubuntu**, complete any first-launch prompts for a Linux username and password. Password entry shows no characters. Press Enter when done. You'll use this password for `sudo` in step 2. Once the Linux prompt appears (usually ending in `$`), check the Ubuntu release and move to your Linux home directory.
 
@@ -126,3 +126,20 @@ explorer.exe .
 ```
 
 File Explorer opens your Linux results folder. To have someone compare the runs, share **report.json** and the **attempt.json** from each of the `candidate` and `control` folders under `runs/<plan digest>/0/0/`. Include **child.jsonl** from each game for rollout counts in the final `OUTCOME` record of a completed game. A rollout is a simulated continuation the pilot used to evaluate a choice. Keep the arm names with the files so the two receipts are easy to distinguish.
+
+## WSL2 startup checks
+
+Use these checks if Ubuntu downloaded but Windows failed to create the virtual machine. Once Ubuntu opens, continue with step 2.
+
+1. Press **Ctrl+Shift+Esc** and open **Performance → CPU**. Check **Virtualization**. If it reads **Enabled**, proceed to the next step. If it reads **Disabled** on a physical PC, use **Windows Settings → System → Recovery → Advanced startup → Restart now**, then **Troubleshoot → Advanced options → UEFI Firmware Settings → Restart**. Enable CPU virtualization, save and exit. On AMD Ryzen boards this setting is commonly called **SVM Mode** or **AMD-V**. Consult your motherboard manual if the menu differs.
+2. In **PowerShell as administrator**, run `wsl.exe --install --no-distribution` to enable the Windows prerequisites. Save your work and **restart Windows**.
+3. In regular PowerShell run `wsl.exe --list --verbose`. If Ubuntu appears, launch it by its listed name. If the list is empty, retry `wsl.exe --install -d Ubuntu-24.04` under your usual Windows account.
+
+If the same error persists with virtualization enabled, check the Windows feature and boot settings in **PowerShell as administrator**.
+
+```powershell
+Get-WindowsOptionalFeature -Online -FeatureName VirtualMachinePlatform | Select-Object FeatureName, State
+bcdedit.exe /enum '{current}' | Select-String hypervisorlaunchtype
+```
+
+The feature should say `Enabled`. If the second command explicitly shows `Off`, the Windows hypervisor is disabled at boot. An empty result alone is inconclusive. [Microsoft's WSL troubleshooting guide](https://learn.microsoft.com/windows/wsl/troubleshooting)
