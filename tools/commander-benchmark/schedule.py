@@ -93,8 +93,8 @@ def audit_seed_history(plan, prior_plans, prior_traces):
             if effective_seed(block["seed"]) not in excluded:
                 raise ValueError(f"{path}: prior block seed {block['seed']} missing from excludedSeeds")
     for path in prior_traces:
-        with path.open(encoding="utf-8") as stream:
-            header = json.loads(stream.readline(), object_pairs_hook=unique_fields)
+        with path.open("rb") as stream:
+            header = json.loads(stream.readline().decode("utf-8"), object_pairs_hook=unique_fields)
         if not isinstance(header, dict) or header.get("type") != "RUN_STARTED":
             raise ValueError(f"{path}: expected a RUN_STARTED trace header")
         seed = header.get("seed")

@@ -73,7 +73,7 @@ class ScheduleTest(unittest.TestCase):
             (root / "old.json").write_text(json.dumps(old))
             # A timed-out or truncated development game still exposes its seed.
             trace = root / "trace.jsonl"
-            trace.write_text('{"type":"RUN_STARTED","seed":60}\n{"partial":')
+            trace.write_bytes(b'{"type":"RUN_STARTED","seed":60}\n{"partial":"\xff')
             args = [sys.executable, str(Path(__file__).with_name("schedule.py")), "new.json",
                     "--prior-plan", "old.json", "--prior-trace", trace.name]
             plan["excludedSeeds"] = [(1 << 48) + 55]

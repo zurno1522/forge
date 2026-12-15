@@ -78,7 +78,8 @@ For a prospective plan, pass repeatable `--prior-plan PATH` and
 `--prior-trace PATH` arguments to the same command. It checks every block of
 each listed plan and the run seed of each supplied trace against the proposed
 exclusions, counting truncated runs as exposures. Missing exclusions or an
-unknown trace seed stop schedule publication. The curator still inventories
+unknown trace seed stop schedule publication. Only the header is decoded, so a
+damaged later record cannot mask an exposed seed. The curator still inventories
 which historical runs and other partitions to supply.
 
 The tool checks supplied identities and effective seed overlap. Corpus curation
