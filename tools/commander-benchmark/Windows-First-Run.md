@@ -103,6 +103,7 @@ python3 -m json.tool ~/forge-first-run/runs/*/0/0/candidate/attempt.json
 | `result.status` | `NORMAL` means the parent verified a finished game. `TIMEOUT` means a deadline elapsed. Keep that result when assessing your machine. |
 | `result.winnerSeat` | On a normal win this identifies the winning seat. A timeout has no winner. |
 | `process.launchToReapSeconds` | Total elapsed time including startup and cleanup. `process.gameTimeout` and `process.wallTimeout` identify the deadline hit. |
+| `process.host.cgroupV2Limits` | Linux CPU and RAM limits, starting with the current group. Check parent groups too. A null value means unavailable. |
 | `process.largestChildMaxRssKiB` | Peak child memory when available. Divide by 1024 to get MiB. |
 
 If you see `CHILD_FAILURE`, read `tail -40 ~/forge-first-run/runs/*/0/0/candidate/child.log`. If the runner refuses the launch, keep its terminal error. An already-used slot cannot be overwritten. An `active` marker after an interruption needs investigation before another launch. Leave that run directory intact.

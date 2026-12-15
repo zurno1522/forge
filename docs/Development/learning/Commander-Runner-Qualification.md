@@ -102,8 +102,9 @@ F4-E2-T1-ST3 still owns list legality, power qualification and split history.
 
 The Linux supervisor measures reaped-child user/system CPU via RUSAGE_CHILDREN
 deltas and reports the largest individual child peak RSS in KiB when the
-supervisor has no earlier child high-water mark. Simultaneous process-tree
-peak RSS requires separate measurement. F4-E4-T1-ST3 still needs calibrated operating limits on the selected reference.
+benchmark sets a new child high-water mark. A preceding helper such as
+systemctl can leave the peak unchanged. In that case the benchmark's peak
+is unknown. Simultaneous process-tree peak RSS requires separate measurement. F4-E4-T1-ST3 still needs calibrated operating limits on the selected reference.
 
 **F4-E4-T1-ST4, executable classpath review.** A development game launched
 against loose target/classes directories lost forge.game.player.PlayerOutcome
@@ -116,7 +117,17 @@ exercises rejection and retry of a changed source. Full assets, environment and
 reference-host provenance still require qualification before held-out evaluation.
 
 For reference-host calibration, process evidence now includes the Linux kernel,
-architecture and launch affinity count. Child inspection and assignment records
+architecture and launch affinity count. The supervisor records
+`host.cgroupV2Limits` at launch, from its own group up to the visible mount
+root. Each level preserves the kernel's `cpu.max` (quota and period in
+microseconds) and `memory.max` (bytes). `max` means unlimited at that level.
+Null denotes unavailable information. Inspect the tightest visible limits
+across levels, allowing for shared capacity and ancestors hidden by namespaces.
+A launch snapshot cannot establish exclusive use or unchanged limits throughout
+a game. The local process check found three affinity CPUs, `200000 100000`
+and `8589934592`. Older receipts cannot be assigned these values retroactively.
+
+Child inspection and assignment records
 include the actual VM name/version, available processors and maximum heap. In
 two native inspections on the same three-CPU affinity mask, JVM processor limits
 of one and two produced counts of one and two; the observed heap maxima were

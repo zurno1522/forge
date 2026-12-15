@@ -8,6 +8,8 @@ import sys
 import tempfile
 import unittest
 
+from process_boundary import visible_limits
+
 
 @unittest.skipUnless(sys.platform == "linux", "Linux child subreaper")
 class ProcessBoundaryTest(unittest.TestCase):
@@ -27,6 +29,45 @@ class ProcessBoundaryTest(unittest.TestCase):
             self.assertEqual(evidence["descendantsReaped"], 0)
             self.assertGreater(evidence["largestChildMaxRssKiB"], 0)
             self.assertGreater(evidence["userCpuSeconds"] + evidence["systemCpuSeconds"], 0)
+
+    def test_service_quota_inherits_ancestor_caps_and_preserves_missing_limits(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            member = root / "membership"
+            leaf = root / "slice" / "unit.service"
+            leaf.mkdir(parents=True)
+            (leaf / "cgroup.controllers").touch()
+            (leaf / "cpu.max").write_text("max 100000\n")
+            (leaf.parent / "cpu.max").write_text("200000 100000\n")
+            (leaf.parent / "memory.max").write_text("max\n")
+            (root / "memory.max").write_text("8589934592\n")
+            member.write_text("0::/slice/unit.service\n")
+            self.assertEqual(visible_limits(member, root), [
+                {"cpu.max": "max 100000", "memory.max": None},
+                {"cpu.max": "200000 100000", "memory.max": "max"},
+                {"cpu.max": None, "memory.max": "8589934592"}])
+            for entry in ("1:cpu:/slice", "0::/../hidden", "0::/missing"):
+                member.write_text(entry)
+                self.assertIsNone(visible_limits(member, root))
+
+    def test_prior_helper_peak_is_never_charged_to_the_benchmark(self):
+        driver = """
+import json, subprocess, sys
+from process_boundary import supervise
+def child(mib):
+    return [sys.executable, '-c', 'pages = bytearray(' + mib + ' * 1024 * 1024)']
+subprocess.run(child(sys.argv[1]), check=True)
+print(json.dumps(supervise(child(sys.argv[2]), 5, 2)))
+"""
+        for helper, game in (("1", "48"), ("48", "1")):
+            run = subprocess.run([sys.executable, "-c", driver, helper, game], cwd=Path(__file__).parent,
+                                 capture_output=True, text=True, timeout=10, check=True)
+            process = json.loads(run.stdout)
+            self.assertEqual(process["exitCode"], 0)
+            if game == "48":
+                self.assertGreaterEqual(process["largestChildMaxRssKiB"], 48 * 1024)
+            else:
+                self.assertIsNone(process["largestChildMaxRssKiB"])
 
     def test_detached_grandchild_is_reaped_on_both_clean_exit_and_timeout(self):
         code = """

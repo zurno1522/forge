@@ -591,3 +591,11 @@ refuse failed executions when tracing is disabled.
 The Java timeout regression verified cancellation, trace ordering and the
 status-aware summary. The untraced timing reader accepts normal wins and draws
 and rejects an entire mixed batch when a game fails or reaches its deadline.
+
+**F4-E4-T1-ST8 Complete (scoped), resource limits at launch.** Record the visible CPU and memory
+limits for the supervisor's Linux cgroup and its ancestors. Preserve unavailable
+values and unlimited settings separately. Keep the record independent of path
+names that may contain usernames. A prior systemctl query also sets a process
+high-water mark. Report child peak RSS only when the new measurement can be
+attributed to the benchmark. Verify both directions with actual children.
+This supports ST3 calibration. It cannot detect all host contention.

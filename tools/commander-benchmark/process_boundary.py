@@ -106,6 +106,33 @@ def wait_for_child(child, start, wall_seconds, handshake, validate_ready=None):
         return (clock if time.monotonic() >= deadline else None), game_start
 
 
+def visible_limits(membership=Path("/proc/self/cgroup"), root=Path("/sys/fs/cgroup")):
+    """Raw cgroup v2 limits, leaf first. Hidden ancestors remain unknown."""
+    try:
+        groups = [line[3:] for line in membership.read_text().splitlines() if line.startswith("0::")]
+        if len(groups) != 1 or not groups[0].startswith("/") or ".." in Path(groups[0]).parts:
+            return None
+        current = root / groups[0].lstrip("/")
+        if not (current / "cgroup.controllers").is_file():
+            return None
+    except (OSError, UnicodeError):
+        return None
+
+    def read_limit(path):
+        try:
+            return path.read_text().strip() or None
+        except (OSError, UnicodeError):
+            return None
+
+    levels = []
+    while True:
+        levels.append({"cpu.max": read_limit(current / "cpu.max"),
+                       "memory.max": read_limit(current / "memory.max")})
+        if current == root:
+            return levels
+        current = current.parent
+
+
 def supervise(command, wall_seconds, cleanup_seconds, *, handshake=None, validate_ready=None, cwd=None, log=None):
     if not all(math.isfinite(x) and x > 0 for x in (wall_seconds, cleanup_seconds)):
         raise ValueError("wall and cleanup limits must be finite and positive")
@@ -116,7 +143,7 @@ def supervise(command, wall_seconds, cleanup_seconds, *, handshake=None, validat
     become_subreaper()
     system = os.uname()
     host = {"os": system.sysname, "kernel": system.release, "architecture": system.machine,
-            "affinityCpuCount": len(os.sched_getaffinity(0))}
+            "affinityCpuCount": len(os.sched_getaffinity(0)), "cgroupV2Limits": visible_limits()}
     import resource
     before = resource.getrusage(resource.RUSAGE_CHILDREN)
     start = time.monotonic()
@@ -133,7 +160,9 @@ def supervise(command, wall_seconds, cleanup_seconds, *, handshake=None, validat
     return {"version": "COMMANDER_PROCESS_V1", "host": host,
             "userCpuSeconds": after.ru_utime - before.ru_utime,
             "systemCpuSeconds": after.ru_stime - before.ru_stime,
-            "largestChildMaxRssKiB": after.ru_maxrss if before.ru_maxrss == 0 else None, "exitCode": child.returncode, "wallTimeout": timeout == "WALL",
+            # A preceding systemctl query may already have set a high-water mark.
+            "largestChildMaxRssKiB": after.ru_maxrss if after.ru_maxrss > before.ru_maxrss else None,
+            "exitCode": child.returncode, "wallTimeout": timeout == "WALL",
             "gameTimeout": timeout == "GAME",
             "launchToGameSeconds": None if game_start is None else game_start - start,
             "descendantsReaped": descendants, "launchToReapSeconds": time.monotonic() - start}
