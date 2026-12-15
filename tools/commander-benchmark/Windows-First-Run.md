@@ -17,11 +17,13 @@ wsl --list --verbose
 | `Ubuntu` | `wsl -d Ubuntu` |
 | `Ubuntu-24.04` | `wsl -d Ubuntu-24.04` |
 
-**If Ubuntu is missing**, finish any pending Windows restart and check the list again under the same Windows account. If you still need to install Ubuntu, open PowerShell as administrator and run
+**If you see “Windows Subsystem for Linux has no installed distributions”**, WSL has no distribution registered for this Windows account. Finish any pending Windows restart and check the list again. If it's still empty, install Ubuntu from PowerShell under your usual account. Approve elevation if prompted.
 
 ```powershell
 wsl --install -d Ubuntu-24.04
 ```
+
+If the download hangs at 0%, try `wsl --install --web-download -d Ubuntu-24.04`. If the installer says Ubuntu is already installed but the list is still empty, check that you're using the same Windows account that installed it. Save the full install message and the output of `wsl --status` for troubleshooting.
 
 Restart Windows if prompted. If Ubuntu hasn't opened automatically, use the list and launch commands above in regular PowerShell. [Microsoft's WSL installation help](https://learn.microsoft.com/windows/wsl/install)
 
