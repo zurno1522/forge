@@ -40,7 +40,7 @@ convention and registration scheme.
 Use serialized, isolated children first. Record host model, effective CPU quota
 and affinity, memory limit, OS/JDK, GC/heap flags, build and storage. Classify
 results by actual machine. For F4-E4-T1-ST3, use the observed Codex Linux
-allocation as the reference for a possible public release. Run one four-player
+allocation as the staging reference for repeatable single-game comparisons. Run one four-player
 Commander game at a time with three logical CPUs in the affinity mask, a shared
 sustained quota of two CPUs (`cpu.max` of `200000 100000`) and an 8 GiB
 environment memory limit (`memory.max` of `8589934592`). The sampled VM

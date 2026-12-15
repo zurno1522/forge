@@ -160,7 +160,9 @@ different guarantees supplied by the durable marker and the living outer owner.
 
 **F4-E4-T3-ST4 is partially qualified.** The deployment gate is recovery when
 the outer owner itself is lost. Select the intended host's externally owned
-process scope and demonstrate recovery there. On Linux a delegated cgroup or
+process scope and demonstrate recovery there. Linux is an acceptable target for
+unattended jobs. Choose the mechanism based on the host that will run those jobs.
+On Linux a delegated cgroup or
 service-manager unit can supply this scope. In the current Cloud workspace the
 cgroup v2 mount is read-only and there is no user service-manager connection.
 A different target OS needs an equivalent tested process lifetime boundary.
