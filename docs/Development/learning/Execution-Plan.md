@@ -52,10 +52,18 @@ development lists. Power selection and the final split audit remain. The remaini
    trace recorded TIMEOUT while the CLI summarized a draw. F4-E4-T1-ST7
    now distinguishes failures in the CLI and rejects failed measurements
    even without a trace. Engine cleanup and event order are unchanged.
-   Follow up with two four-rotation development diagnostics on fresh seeds
-   173614750875403 and 26668192293484. Vary the Doctor's neighbors with
-   opponent orders Ur-Dragon/Atarka/Emmara and Atarka/Emmara/Ur-Dragon.
-   Check openings, interaction and wins by starter. Keep each seed reserved.
+   The [varied-neighbor review](Commander-Corpus-and-Rotation.md#varied-neighbors)
+   found two natural wins and six timeouts. Reserve both seeds and their
+   aliases. Prioritize development-only replays of the two orders under
+   single-game supervision with tracing off, retaining all original outcomes.
+   Compare starts and completion before adding seeds. Pinned artwork and the
+   separate launcher can change RNG use, so isolate claims to the new runs.
+   F4-E2-T1-ST3 review adds two checks before power selection. Investigate
+   Unleash Fury's Double warnings in the baseline before attributing weakness
+   to Atarka (PR-012). Keep policy changes separate from these observations.
+   For seed preflight, capture known development exposures from retained
+   reports that lack raw traces. Verify the exclusions by source, including
+   48-bit aliases, and reject malformed inventories before emitting a schedule.
 3. F4-E4-T1-ST3: calibrate that matchup on the [selected Codex allocation](Commander-Runner-Qualification.md#resource-calibration) with
    repeated development blocks, running one game at a time. ST6 now records actual OS/JVM resource views.
    F4-E4-T1-ST8 now captures visible cgroup v2 quotas at launch. Nested

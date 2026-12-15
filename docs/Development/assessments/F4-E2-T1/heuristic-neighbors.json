@@ -1,0 +1,471 @@
+{
+  "purpose": "Development-only regular Commander, Default heuristics, full tracing, original unpinned decks. Overlapping build/test load. Exclude from calibration.",
+  "sourceRevisionInTrace": "380cce3aa5d",
+  "gameLimitSeconds": 90,
+  "games": [
+    {
+      "seed": 173614750875403,
+      "rotation": 0,
+      "traceSha256": "11d4090f036f3d9e59e7d97efd2fccb7c6ea732907ba75a6489e8b62fb05b87b",
+      "seats": [
+        "The Thirteenth Doctor",
+        "The Ur-Dragon",
+        "Atarka, World Render",
+        "Emmara, Soul of the Accord"
+      ],
+      "plays": {
+        "The Thirteenth Doctor": {
+          "turns": 10,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 9,
+          "commandersCast": [
+            "Yasmin Khan",
+            "The Thirteenth Doctor"
+          ],
+          "mulligans": 1,
+          "kept": 7
+        },
+        "The Ur-Dragon": {
+          "turns": 9,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 8,
+          "commandersCast": [],
+          "mulligans": 0,
+          "kept": 7
+        },
+        "Atarka, World Render": {
+          "turns": 7,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 8,
+          "commandersCast": [
+            "Atarka, World Render"
+          ],
+          "mulligans": 0,
+          "kept": 7
+        },
+        "Emmara, Soul of the Accord": {
+          "turns": 7,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 8,
+          "commandersCast": [
+            "Emmara, Soul of the Accord"
+          ],
+          "mulligans": 0,
+          "kept": 7
+        }
+      },
+      "first": "Emmara, Soul of the Accord",
+      "status": "NORMAL",
+      "winner": "The Thirteenth Doctor",
+      "lastTurn": 33
+    },
+    {
+      "seed": 173614750875403,
+      "rotation": 1,
+      "traceSha256": "a0af64faf4e4636b6c52721c7a1cc211dd8e50770a005070257c0fea5e904e4c",
+      "seats": [
+        "Emmara, Soul of the Accord",
+        "The Thirteenth Doctor",
+        "The Ur-Dragon",
+        "Atarka, World Render"
+      ],
+      "plays": {
+        "Emmara, Soul of the Accord": {
+          "turns": 11,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 15,
+          "commandersCast": [
+            "Emmara, Soul of the Accord",
+            "Emmara, Soul of the Accord"
+          ],
+          "mulligans": 0,
+          "kept": 7
+        },
+        "The Thirteenth Doctor": {
+          "turns": 9,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 9,
+          "commandersCast": [
+            "Yasmin Khan",
+            "The Thirteenth Doctor"
+          ],
+          "mulligans": 0,
+          "kept": 7
+        },
+        "The Ur-Dragon": {
+          "turns": 11,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 9,
+          "commandersCast": [
+            "The Ur-Dragon"
+          ],
+          "mulligans": 0,
+          "kept": 7
+        },
+        "Atarka, World Render": {
+          "turns": 11,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 9,
+          "commandersCast": [
+            "Atarka, World Render"
+          ],
+          "mulligans": 0,
+          "kept": 7
+        }
+      },
+      "first": "Atarka, World Render",
+      "status": "TIMEOUT",
+      "winner": null,
+      "lastTurn": 42
+    },
+    {
+      "seed": 173614750875403,
+      "rotation": 2,
+      "traceSha256": "ed01bc0c4fb3f592659b300b6542548020360df796efda47e4cc5201932c917e",
+      "seats": [
+        "Atarka, World Render",
+        "Emmara, Soul of the Accord",
+        "The Thirteenth Doctor",
+        "The Ur-Dragon"
+      ],
+      "plays": {
+        "Atarka, World Render": {
+          "turns": 7,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 3,
+          "commandersCast": [],
+          "mulligans": 0,
+          "kept": 7
+        },
+        "Emmara, Soul of the Accord": {
+          "turns": 7,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 12,
+          "commandersCast": [
+            "Emmara, Soul of the Accord"
+          ],
+          "mulligans": 0,
+          "kept": 7
+        },
+        "The Thirteenth Doctor": {
+          "turns": 6,
+          "landsPlayedFirstThreeOwnTurns": 2,
+          "spellsCast": 4,
+          "commandersCast": [],
+          "mulligans": 0,
+          "kept": 7
+        },
+        "The Ur-Dragon": {
+          "turns": 8,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 6,
+          "commandersCast": [
+            "The Ur-Dragon"
+          ],
+          "mulligans": 2,
+          "kept": 6
+        }
+      },
+      "first": "The Ur-Dragon",
+      "status": "TIMEOUT",
+      "winner": null,
+      "lastTurn": 28
+    },
+    {
+      "seed": 173614750875403,
+      "rotation": 3,
+      "traceSha256": "af95c1f938cdfb61c54a088b0618c93fdbed1574c62b69da8910ca9de788bea4",
+      "seats": [
+        "The Ur-Dragon",
+        "Atarka, World Render",
+        "Emmara, Soul of the Accord",
+        "The Thirteenth Doctor"
+      ],
+      "plays": {
+        "The Ur-Dragon": {
+          "turns": 12,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 14,
+          "commandersCast": [
+            "The Ur-Dragon",
+            "The Ur-Dragon"
+          ],
+          "mulligans": 0,
+          "kept": 7
+        },
+        "Atarka, World Render": {
+          "turns": 12,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 14,
+          "commandersCast": [
+            "Atarka, World Render"
+          ],
+          "mulligans": 2,
+          "kept": 6
+        },
+        "Emmara, Soul of the Accord": {
+          "turns": 12,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 14,
+          "commandersCast": [
+            "Emmara, Soul of the Accord",
+            "Emmara, Soul of the Accord",
+            "Emmara, Soul of the Accord"
+          ],
+          "mulligans": 0,
+          "kept": 7
+        },
+        "The Thirteenth Doctor": {
+          "turns": 12,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 15,
+          "commandersCast": [
+            "The Thirteenth Doctor",
+            "Yasmin Khan"
+          ],
+          "mulligans": 0,
+          "kept": 7
+        }
+      },
+      "first": "The Thirteenth Doctor",
+      "status": "TIMEOUT",
+      "winner": null,
+      "lastTurn": 48
+    },
+    {
+      "seed": 26668192293484,
+      "rotation": 0,
+      "traceSha256": "43dadbdcba9b0af03d95bbf6d1cf11253dfe69e2220f2fb884080e39ae630a4f",
+      "seats": [
+        "The Thirteenth Doctor",
+        "Atarka, World Render",
+        "Emmara, Soul of the Accord",
+        "The Ur-Dragon"
+      ],
+      "plays": {
+        "The Thirteenth Doctor": {
+          "turns": 10,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 16,
+          "commandersCast": [
+            "Yasmin Khan",
+            "The Thirteenth Doctor",
+            "Yasmin Khan",
+            "The Thirteenth Doctor"
+          ],
+          "mulligans": 0,
+          "kept": 7
+        },
+        "Atarka, World Render": {
+          "turns": 10,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 10,
+          "commandersCast": [
+            "Atarka, World Render",
+            "Atarka, World Render"
+          ],
+          "mulligans": 0,
+          "kept": 7
+        },
+        "Emmara, Soul of the Accord": {
+          "turns": 10,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 12,
+          "commandersCast": [
+            "Emmara, Soul of the Accord",
+            "Emmara, Soul of the Accord"
+          ],
+          "mulligans": 0,
+          "kept": 7
+        },
+        "The Ur-Dragon": {
+          "turns": 10,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 12,
+          "commandersCast": [
+            "The Ur-Dragon"
+          ],
+          "mulligans": 0,
+          "kept": 7
+        }
+      },
+      "first": "The Ur-Dragon",
+      "status": "TIMEOUT",
+      "winner": null,
+      "lastTurn": 40
+    },
+    {
+      "seed": 26668192293484,
+      "rotation": 1,
+      "traceSha256": "1871f7959f591985eda295c898a9977f17ea702c88fa9ed194957ee444ed7a69",
+      "seats": [
+        "The Ur-Dragon",
+        "The Thirteenth Doctor",
+        "Atarka, World Render",
+        "Emmara, Soul of the Accord"
+      ],
+      "plays": {
+        "The Ur-Dragon": {
+          "turns": 10,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 7,
+          "commandersCast": [],
+          "mulligans": 0,
+          "kept": 7
+        },
+        "The Thirteenth Doctor": {
+          "turns": 7,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 13,
+          "commandersCast": [
+            "The Thirteenth Doctor",
+            "Yasmin Khan"
+          ],
+          "mulligans": 0,
+          "kept": 7
+        },
+        "Atarka, World Render": {
+          "turns": 10,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 8,
+          "commandersCast": [
+            "Atarka, World Render"
+          ],
+          "mulligans": 0,
+          "kept": 7
+        },
+        "Emmara, Soul of the Accord": {
+          "turns": 10,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 11,
+          "commandersCast": [
+            "Emmara, Soul of the Accord",
+            "Emmara, Soul of the Accord"
+          ],
+          "mulligans": 2,
+          "kept": 6
+        }
+      },
+      "first": "Emmara, Soul of the Accord",
+      "status": "TIMEOUT",
+      "winner": null,
+      "lastTurn": 37
+    },
+    {
+      "seed": 26668192293484,
+      "rotation": 2,
+      "traceSha256": "8495d89d2d3b0f6f30f4be5818bc0c23c2a0103aa5dc4b9592896cdee8e5c812",
+      "seats": [
+        "Emmara, Soul of the Accord",
+        "The Ur-Dragon",
+        "The Thirteenth Doctor",
+        "Atarka, World Render"
+      ],
+      "plays": {
+        "Emmara, Soul of the Accord": {
+          "turns": 10,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 10,
+          "commandersCast": [
+            "Emmara, Soul of the Accord"
+          ],
+          "mulligans": 1,
+          "kept": 7
+        },
+        "The Ur-Dragon": {
+          "turns": 6,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 5,
+          "commandersCast": [],
+          "mulligans": 3,
+          "kept": 5
+        },
+        "The Thirteenth Doctor": {
+          "turns": 8,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 10,
+          "commandersCast": [
+            "Yasmin Khan"
+          ],
+          "mulligans": 0,
+          "kept": 7
+        },
+        "Atarka, World Render": {
+          "turns": 10,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 8,
+          "commandersCast": [
+            "Atarka, World Render",
+            "Atarka, World Render"
+          ],
+          "mulligans": 0,
+          "kept": 7
+        }
+      },
+      "first": "Atarka, World Render",
+      "status": "NORMAL",
+      "winner": "Emmara, Soul of the Accord",
+      "lastTurn": 34
+    },
+    {
+      "seed": 26668192293484,
+      "rotation": 3,
+      "traceSha256": "f99b9f780b1553874b501f3977712e3025c47bccd4fb1d734e28ab62fe1b0be9",
+      "seats": [
+        "Atarka, World Render",
+        "Emmara, Soul of the Accord",
+        "The Ur-Dragon",
+        "The Thirteenth Doctor"
+      ],
+      "plays": {
+        "Atarka, World Render": {
+          "turns": 10,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 12,
+          "commandersCast": [
+            "Atarka, World Render",
+            "Atarka, World Render"
+          ],
+          "mulligans": 0,
+          "kept": 7
+        },
+        "Emmara, Soul of the Accord": {
+          "turns": 7,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 7,
+          "commandersCast": [
+            "Emmara, Soul of the Accord",
+            "Emmara, Soul of the Accord"
+          ],
+          "mulligans": 0,
+          "kept": 7
+        },
+        "The Ur-Dragon": {
+          "turns": 9,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 10,
+          "commandersCast": [
+            "The Ur-Dragon"
+          ],
+          "mulligans": 1,
+          "kept": 7
+        },
+        "The Thirteenth Doctor": {
+          "turns": 11,
+          "landsPlayedFirstThreeOwnTurns": 3,
+          "spellsCast": 16,
+          "commandersCast": [
+            "The Thirteenth Doctor",
+            "Yasmin Khan"
+          ],
+          "mulligans": 0,
+          "kept": 7
+        }
+      },
+      "first": "The Thirteenth Doctor",
+      "status": "TIMEOUT",
+      "winner": null,
+      "lastTurn": 37
+    }
+  ]
+}

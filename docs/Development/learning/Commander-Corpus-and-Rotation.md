@@ -154,3 +154,44 @@ controls in the earlier H/M block. Recheck these patterns on independent
 development seeds with varied neighbors before accepting or replacing a list.
 The three seeds provide limited evidence for comparable power. The four new
 games share one seed and supply no independent policy pairs.
+
+### Varied neighbors
+
+[Eight additional diagnostics](../assessments/F4-E2-T1/heuristic-neighbors.json)
+used two fresh 48-bit seeds from Python's secrets.randbits. The opponent orders
+were chosen deliberately to change the Doctor's neighbors. Each row rotates
+the preceding seating one place right within its seed. These regular Commander
+games used the original deck files, Default heuristic play, full tracing and
+a 90-second game limit. They predate the printing pins. The CLI revision was
+supplied at launch for the staged build. Development builds and tests shared
+the machine during this series. Exclude these timings from resource calibration.
+
+| Seed | Rotation | First | Verified winner | Last turn | Spells by Doctor / Emmara / Ur-Dragon / Atarka |
+| --- | ---: | --- | --- | ---: | --- |
+| 173614750875403 | 0 | Emmara | Doctor | 33 | 9 / 8 / 8 / 8 |
+| 173614750875403 | 1 | Atarka | Unknown (timeout) | 42 | 9 / 15 / 9 / 9 |
+| 173614750875403 | 2 | Ur-Dragon | Unknown (timeout) | 28 | 4 / 12 / 6 / 3 |
+| 173614750875403 | 3 | Doctor | Unknown (timeout) | 48 | 15 / 14 / 14 / 14 |
+| 26668192293484 | 0 | Ur-Dragon | Unknown (timeout) | 40 | 16 / 12 / 12 / 10 |
+| 26668192293484 | 1 | Emmara | Unknown (timeout) | 37 | 13 / 11 / 7 / 8 |
+| 26668192293484 | 2 | Atarka | Emmara | 34 | 10 / 10 / 5 / 8 |
+| 26668192293484 | 3 | Doctor | Unknown (timeout) | 37 | 16 / 7 / 10 / 12 |
+
+Each deck started twice. Each seat reached at least six personal turns and
+31 of 32 recorded three land plays in their first three turns. Emmara cast
+its commander in all eight games. Atarka did so in seven, the Doctor in six
+and the Ur-Dragon in five. In the second seed's rotation 1, Citywide Bust
+destroyed five creatures, including Hellkite Charger and Intet, the Dreamer.
+That game still reached its deadline. Spells count uncopied spell additions
+to the stack through the observed cutoff. Counts include partial games.
+
+Both normal games had a winner other than the starter. The six timeouts
+are unknown despite the old CLI's draw summaries. For every row the final
+execution and run statuses agreed. Retain both seeds and their aliases in
+development. These results show plausible openings and interaction across
+different neighbors. They offer too few completed games to freeze a power
+bracket or conclude that one deck dominates. Check these same rotations
+without full tracing under an idle host before adding more seeds. Preserve
+the original dispositions and count replays as diagnostics for the same seeds.
+The Atarka pump assessment warning is tracked in
+[PR-012](../Upstream-PR-Candidates.md#pr-012--unleash-fury-in-commander-development-play).

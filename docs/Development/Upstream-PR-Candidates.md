@@ -17,6 +17,7 @@ PR-001/002/006 historical review and upstream validation: **2026-11-14**, upstre
 | PR-009 | Bound RepeatDraw repetition counts and respect active hand/library limits | Fixed locally; 18 native cases and 108-case gate pass; same branch on pinned upstream | Native AI numeric-policy candidate; refresh source/PR review and portability before submission |
 | PR-010 | Respect unlimited hands and retain nonnegative affordable X in DrawAi | Fixed locally; 40 new native cases and 148-case gate pass; relevant upstream overlaps reviewed | Native DrawAi guard/arithmetic candidate; retain baseline identity and review portable regressions |
 | PR-011 | Contain native evaluation workers that survive timeout cancellation | Native late mutation reproduced with recording disabled; current upstream retains boundary; repair/design choice pending | Known engine lifecycle concern; review existing upstream work, choose containment and qualify portable implementation before any submission |
+| PR-012 | Investigate target-dependent power estimates for Unleash Fury | Seven missing Double variable warnings during an Atarka game. Native resolution has explicit Double handling. AI impact unconfirmed. | Reproduce the AI assessment under controlled combat and verify upstream status before changing the baseline. |
 
 ## PR-001: temporary grants and expiry in copied games
 
@@ -303,3 +304,15 @@ remaining-land tally is present in pinned upstream, and F4-E1-T8's classic
 free-artifact predicate comes from merged #13098. Canonical count migration and
 other policy adoption keep their own source/contract review, with no duplicate
 upstream proposal inferred from these local compatibility backports.
+
+## PR-012 — Unleash Fury in Commander development play
+
+Seed `26668192293484`, rotation 2 of the varied-neighbor review, produced seven
+pairs of missing `Double` lookup warnings. The trace includes the spell in
+Atarka's hand and no cast. That observation alone cannot establish a missed
+play or explain the winner. The script uses `NumAtt$ Double`. PumpEffect
+handles that token per target on resolution. PumpAi has a TODO at the generic
+amount lookup before target selection. Verify the caller with a controlled
+combat state and tracing disabled, compare target powers and lethal damage,
+and include a fixed-size pump control. Keep any policy repair separately
+versioned for future comparisons. Upstream status has not been checked.
