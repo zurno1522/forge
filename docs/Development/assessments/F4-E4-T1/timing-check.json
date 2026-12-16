@@ -1,0 +1,39 @@
+{
+  "version": "COMMANDER_ATTEMPT_V1",
+  "planDigest": "f9151b3362a25df30ed473d91dd2c0b48e0d528ae7270bc49a1b78c14567c47d",
+  "result": {
+    "id": "0/0/control",
+    "status": "NORMAL",
+    "startingSeat": 1,
+    "winnerSeat": 4,
+    "outcome": "WIN"
+  },
+  "process": {
+    "version": "COMMANDER_PROCESS_V1",
+    "host": {
+      "os": "Linux",
+      "kernel": "6.18.64",
+      "architecture": "x86_64",
+      "affinityCpuCount": 3,
+      "cgroupV2Limits": [
+        {
+          "cpu.max": "200000 100000",
+          "memory.max": "8589934592"
+        }
+      ]
+    },
+    "userCpuSeconds": 122.282433,
+    "systemCpuSeconds": 6.35884,
+    "largestChildMaxRssKiB": 783416,
+    "exitCode": 0,
+    "wallTimeout": false,
+    "gameTimeout": false,
+    "launchToGameSeconds": 20.0397582789883,
+    "descendantsReaped": 0,
+    "launchToReapSeconds": 73.87463278698851,
+    "supervisorCleanupSeconds": 0.00046792899956926703,
+    "slotPreparationSeconds": 0.11839778698049486,
+    "nativeMatchNanos": 53771194609
+  },
+  "childSha256": "51b11cc7950d7b86b97cc7273c178ee4c07cb21be30cf04494c3341f01b039d0"
+}

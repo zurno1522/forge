@@ -12,6 +12,7 @@ import tempfile
 import unittest
 
 from report import analyze, collect_attempts
+from resource_report import summarize
 from runtime_inputs import file_hash
 from run_slot import recover_slot, run_slot
 from service_scope import exclusive_root, host_identity
@@ -53,6 +54,9 @@ with path.open('x') as stream:
         while not path.with_name('go').exists():
             time.sleep(.005)
     row = dict(kind='OUTCOME', outcome='WIN', winnerSeat=2, startingSeat=1, activity=activity)
+    if mode == 'pinned':
+        time.sleep(.025)
+        row['nativeMatchNanos'] = 20000000
     if mode == 'pinned-after-release':
         participants[1]['resolvedPrintings']['Commander'][0]['artIndex'] = 2
         stream.seek(0)
@@ -179,6 +183,14 @@ class SlotTest(unittest.TestCase):
                 self.assertEqual(attempt["result"]["status"], expected)
                 self.assertEqual((self.work / "runs" / digest(self.plan) / key / "go").exists(), released)
                 self.assertEqual(attempt["process"]["launchToGameSeconds"] is not None, released)
+                if mode in ("pinned", "pinned-timeout"):
+                    costs = summarize(self.plan, self.work / "runs")["arms"]["candidate"]["byHostView"][0]
+                    self.assertGreater(costs["slotPreparationSeconds"]["median"], 0)
+                    self.assertGreater(costs["supervisorCleanupSeconds"]["median"], 0)
+                    if mode == "pinned":
+                        self.assertEqual(costs["nativeMatchSeconds"]["median"], .02)
+                    else:
+                        self.assertIsNone(costs["nativeMatchSeconds"]["median"])
                 if expected == "INVALID_EVIDENCE":
                     self.assertIsNone(attempt["result"]["winnerSeat"])
                     self.assertIn("release" if mode == "pinned-skip-release" else "printings", attempt["error"])

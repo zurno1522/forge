@@ -171,3 +171,31 @@ starting and seat 4 (The Ur-Dragon) winning in both arms. The candidate made
 78.67 and 65.91 seconds respectively. Each arm had three other unplayed
 rotations. Use this as a reporting check only. ST3 still requires qualified
 containment, a selected matchup, setup costs, repeated blocks and limits.
+
+### Timing boundaries
+
+F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep
+missing values. The outcome report works independently of these fields.
+
+| Measurement | Scope |
+| --- | --- |
+| `slotPreparationSeconds` | Supervisor schedule and file checks, staging or reuse, and slot reservation after admission through opening the child log. Excludes service/lock setup, the earlier Maven build and inspection. |
+| `launchToGameSeconds` | Parent launch through the decision to signal release. Includes JVM and deck initialization and registration checks. |
+| `nativeMatchSeconds` | Java's elapsed time inside Match.startGame for a verified normal game, converted from the terminal record's nativeMatchNanos. A killed JVM provides no completed match time. |
+| `supervisorCleanupSeconds` | From the end of the supervisor wait through any necessary kill, wait and descendant reap. Normal JVM shutdown occurs before the parent observes exit. |
+| `launchToReapSeconds` | Entire process window including launch, handshake, play, JVM exit and supervisor cleanup. Excludes final evidence checking and receipt publication. |
+
+Setup precedes launch. The other component times overlap the process window.
+Do not add them to launch-to-reap cost. The report checks that native gameplay
+fits inside the released window before supervisor cleanup begins. Only elapsed
+durations are compared across processes. Neither monotonic clock needs a
+common epoch. End-to-end campaign timing must also account for costs outside
+these windows.
+
+The [verified timing check](../assessments/F4-E4-T1/timing-check.json)
+used the corrected Double heuristic, first-run seed 12051302 and slot
+`0/0/control`. Preparation took 0.118 s. The process window lasted 73.875 s,
+including 20.040 s to release, 53.771 s in Match.startGame and 0.468 ms in
+supervisor cleanup. The terminal nanoseconds matched the parent record.
+The eight earlier heuristic replays retained zero observations for all
+three new durations. This single check does not establish throughput.

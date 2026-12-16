@@ -607,6 +607,12 @@ measured costs by arm and observed host settings, and distinguish incomplete
 clocks from finished games. Check failure spending, missing evidence, mixed
 quotas and the first pinned pair. Qualification and budgets remain with ST3.
 
+**F4-E4-T1-ST10 Complete (scoped), timing boundaries.** A release-to-reap measurement includes
+handshake and JVM exit overhead. Separate supervisor preparation and cleanup
+from the native game call. Record match time on verified normal exits and
+retain unknowns when killed. Check earlier receipts and inconsistent intervals
+against the [timing boundaries](Commander-Runner-Qualification.md#timing-boundaries).
+
 ## F4-E1-T10 — Correct target-dependent Double estimates
 
 **Complete (scoped).** The original Atarka game exposed a missing-variable

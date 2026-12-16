@@ -129,6 +129,12 @@ memory. With one game per arm, the median, p95 and maximum for each observed
 measurement will all be the same. A null value means the measurement is
 unavailable. Timed-out games still use CPU time and count toward the total.
 
+On newer builds you can also compare `nativeMatchSeconds` for time inside
+the game, `slotPreparationSeconds` for setting up that attempt and
+`supervisorCleanupSeconds` for cleanup after the supervisor stops waiting.
+The elapsed time already includes gameplay and cleanup. Older runs may show
+null for all three measurements. Keep those original results for comparison.
+
 ```bash
 cd ~/forge-first-run
 explorer.exe .

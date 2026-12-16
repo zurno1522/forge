@@ -48,6 +48,8 @@ class ResourceReportTest(unittest.TestCase):
         self.assertEqual(host["normalReleaseToReapSeconds"]["p95"], 16)
         self.assertEqual(host["largestChildMaxRssKiB"]["observed"], 1)
         self.assertEqual(host["timeoutClocks"], {"game": 1})
+        for field in ("slotPreparationSeconds", "supervisorCleanupSeconds", "nativeMatchSeconds"):
+            self.assertIsNone(host[field]["median"])
         expired, = arms["candidate"]["byHostView"]
         self.assertEqual(expired["timeoutClocks"], {"wall": 1})
         self.assertIsNone(expired["normalLaunchToReapSeconds"]["p95"])
@@ -69,7 +71,9 @@ class ResourceReportTest(unittest.TestCase):
     def test_invalid_process_evidence_cannot_contribute_to_costs(self):
         for change in (dict(launchToGameSeconds=21), dict(launchToReapSeconds=float("nan")),
                        dict(gameTimeout=True), dict(userCpuSeconds=True), dict(exitCode=-9),
-                       dict(largestChildMaxRssKiB=-1)):
+                       dict(largestChildMaxRssKiB=-1), dict(nativeMatchNanos=True),
+                       dict(slotPreparationSeconds=-1), dict(supervisorCleanupSeconds=17),
+                       dict(supervisorCleanupSeconds=1, nativeMatchNanos=16_000_000_000)):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 self.receipt("0/0/control", "NORMAL", **change)
                 summarize(self.plan, self.runs)

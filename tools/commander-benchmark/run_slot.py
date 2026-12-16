@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 
 from service_scope import exclusive_root, identify_service, verify_empty
 from runtime_inputs import file_hash, snapshot_classpath
@@ -98,7 +99,7 @@ def interrupted_start(path, plan_digest, slot, properties_digest, deck_files=Non
     return None if row["kind"] == "OUTCOME" else first_turn(row)
 
 
-def verified_result(path, plan_digest, slot, properties_digest, deck_files=None):
+def verified_result(path, plan_digest, slot, properties_digest, deck_files=None, *, process=None):
     with path.open("rb") as stream:
         rows = []
         for line in stream:
@@ -119,6 +120,9 @@ def verified_result(path, plan_digest, slot, properties_digest, deck_files=None)
     result = {"id": slot["id"], "status": "NORMAL", "startingSeat": terminal["startingSeat"],
               "winnerSeat": terminal["winnerSeat"], "outcome": terminal["outcome"]}
     classify(result, slot["focalSeat"])
+    if process is not None and "nativeMatchNanos" in terminal:
+        # Optional timing is checked by the resource report independently of scoring.
+        process["nativeMatchNanos"] = terminal["nativeMatchNanos"]
     return result
 
 
@@ -172,6 +176,7 @@ def run_slot(plan, config, key, root, service_unit=None):
 
 
 def run_locked(plan, config, key, runs, scope):
+    preparation_start = time.monotonic()
     schedule = build_schedule(plan)
     slots = {s["id"]: s for s in schedule["slots"]}
     if key not in slots:
@@ -237,9 +242,11 @@ def run_locked(plan, config, key, runs, scope):
     ready_check = validate_registration if config["version"] == "COMMANDER_DEV_EXECUTION_V2" else None
     try:
         with (work / "child.log").open("xb") as log:
+            preparation = time.monotonic() - preparation_start
             process = supervise(command, config["wallSeconds"], config["cleanupSeconds"], cwd=config["workingDirectory"],
                                 handshake=(work / "ready", work / "go", config["gameSeconds"]), log=log,
                                 validate_ready=ready_check)
+        process["slotPreparationSeconds"] = preparation
         evidence["process"] = process
         if process["exitCode"] == 86:
             result["status"] = "EVALUATION_ABANDONED"
@@ -257,7 +264,7 @@ def run_locked(plan, config, key, runs, scope):
                 for jar in config["classPath"]:
                     if file_hash(root / "runtime" / (jar["sha256"] + ".jar")) != jar["sha256"]:
                         raise ValueError("staged runtime changed during play")
-                evidence["result"] = verified_result(child_file, *registration)
+                evidence["result"] = verified_result(child_file, *registration, process=process)
             except (KeyError, TypeError, ValueError, OSError) as failure:
                 result["status"] = "INVALID_EVIDENCE"
                 evidence["error"] = str(failure)

@@ -164,7 +164,9 @@ public final class CommanderBenchmarkChild {
             while (!Files.isRegularFile(release)) {
                 Thread.sleep(10);
             }
+            final long matchStart = System.nanoTime();
             match.startGame(game);
+            final long matchNanos = System.nanoTime() - matchStart;
             if (game.getEventObservationFailure() != null || game.getOutcome() == null) {
                 throw new IllegalStateException("incomplete game evidence", game.getEventObservationFailure());
             }
@@ -182,6 +184,7 @@ public final class CommanderBenchmarkChild {
             }
             final Map<String, Object> result = new LinkedHashMap<>();
             result.put("kind", "OUTCOME");
+            result.put("nativeMatchNanos", matchNanos);
             result.put("startingSeat", firstSeat[0] == 0 ? null : firstSeat[0]);
             result.put("outcome", winner == null ? "DRAW" : "WIN");
             result.put("winnerSeat", winner);

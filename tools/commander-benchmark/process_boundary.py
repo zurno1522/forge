@@ -151,11 +151,13 @@ def supervise(command, wall_seconds, cleanup_seconds, *, handshake=None, validat
     try:
         timeout, game_start = wait_for_child(child, start, wall_seconds, handshake, validate_ready)
     finally:
-        deadline = time.monotonic() + cleanup_seconds
+        cleanup_start = time.monotonic()
+        deadline = cleanup_start + cleanup_seconds
         if child.poll() is None:
             child.kill()
             child.wait(timeout=max(0, deadline - time.monotonic()))
         descendants = reap_descendants(deadline)
+    reaped = time.monotonic()
     after = resource.getrusage(resource.RUSAGE_CHILDREN)
     return {"version": "COMMANDER_PROCESS_V1", "host": host,
             "userCpuSeconds": after.ru_utime - before.ru_utime,
@@ -165,7 +167,8 @@ def supervise(command, wall_seconds, cleanup_seconds, *, handshake=None, validat
             "exitCode": child.returncode, "wallTimeout": timeout == "WALL",
             "gameTimeout": timeout == "GAME",
             "launchToGameSeconds": None if game_start is None else game_start - start,
-            "descendantsReaped": descendants, "launchToReapSeconds": time.monotonic() - start}
+            "descendantsReaped": descendants, "launchToReapSeconds": reaped - start,
+            "supervisorCleanupSeconds": reaped - cleanup_start}
 
 
 def main():

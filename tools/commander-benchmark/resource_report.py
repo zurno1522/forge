@@ -42,10 +42,26 @@ def measurement(process, status):
         raise ValueError("release follows reap")
     if (game and startup is None) or (status == "NORMAL" and (startup is None or process["exitCode"] != 0)):
         raise ValueError("missing release or successful exit")
+    prep = process.get("slotPreparationSeconds")
+    cleanup = process.get("supervisorCleanupSeconds")
+    match = process.get("nativeMatchNanos")
+    if prep is not None:
+        seconds(prep)
+    # Allow for floating-point subtraction of the parent's monotonic readings.
+    released = elapsed - (startup or 0)
+    if cleanup is not None and seconds(cleanup) > released + 1e-6:
+        raise ValueError("supervisor cleanup exceeds measured duration")
+    if match is not None:
+        if status != "NORMAL" or type(match) is not int or not 0 <= match < 2**63:
+            raise ValueError("invalid native match time")
+        match /= 1_000_000_000
+        if match > released - (cleanup or 0) + 1e-6:
+            raise ValueError("native match exceeds release window")
     peak = process["largestChildMaxRssKiB"]
     if peak is not None and (type(peak) is not int or peak < 0):
         raise ValueError("invalid peak RSS")
     return {"wall": elapsed, "startup": startup, "peak": peak, "status": status,
+            "prep": prep, "cleanup": cleanup, "match": match,
             "cpu": seconds(process["userCpuSeconds"]) + seconds(process["systemCpuSeconds"]),
             "timeoutClock": "game" if game else "wall" if wall else None}
 
@@ -60,6 +76,9 @@ def observed_costs(rows):
             "normalLaunchToReapSeconds": distribution(r["wall"] for r in rows if r["status"] == "NORMAL"),
             "normalReleaseToReapSeconds": distribution(r["wall"] - r["startup"] for r in rows
                                                        if r["status"] == "NORMAL"),
+            "slotPreparationSeconds": distribution(r["prep"] for r in rows),
+            "nativeMatchSeconds": distribution(r["match"] for r in rows),
+            "supervisorCleanupSeconds": distribution(r["cleanup"] for r in rows),
             "launchToGameSeconds": distribution(r["startup"] for r in rows),
             "childCpuSeconds": distribution(r["cpu"] for r in rows),
             "largestChildMaxRssKiB": distribution(r["peak"] for r in rows)}
