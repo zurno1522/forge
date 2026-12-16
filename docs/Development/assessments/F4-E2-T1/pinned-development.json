@@ -1,0 +1,508 @@
+{
+  "purpose": "Development only. Pinned registrations and previously used seeds. Missing arms and repeated seeds cannot contribute independent comparisons.",
+  "firstPair": {
+    "planDigest": "52d5b41f04877426d45de26048a6e3e97b319c0a2493c3650ec443ee49130ab7",
+    "condition": "H/M",
+    "rulesSha256": "b3e40e75dafba37c76dd115bdb795cdf7d6932bc43e76a1ad50a8d359c550315",
+    "printingsByDeck": {
+      "The Thirteenth Doctor": "62ea34b15d4c4c8306cfc998783ec74e3803642fd4a115a651f8faa0561522fa",
+      "Emmara, Soul of the Accord": "78819e2f4dac3ad1cc2a6eea01522d27d73166d6ff1698e4dc588df03dcb1fab",
+      "The Ur-Dragon": "874829b835b86defe626cacfee768f83e281b614924427779d9ae0c856b32707",
+      "Atarka, World Render": "371dbc089369213b6e88fc024b508f6996bd26dd99b152d9038bb8edc0f07add"
+    },
+    "gameLimitSeconds": 90,
+    "wallLimitSeconds": 120,
+    "jvm": {
+      "vmName": "OpenJDK 64-Bit Server VM",
+      "availableProcessors": 2,
+      "maxHeapBytes": 1073741824,
+      "runtimeVersion": "21.0.12.1+1-1-deb13u1-Debian"
+    },
+    "observedSlots": [
+      {
+        "id": "0/0/candidate",
+        "seed": 12051302,
+        "seats": [
+          "The Thirteenth Doctor",
+          "Atarka, World Render",
+          "Emmara, Soul of the Accord",
+          "The Ur-Dragon"
+        ],
+        "first": "The Thirteenth Doctor",
+        "winner": "The Ur-Dragon",
+        "status": "NORMAL",
+        "rolloutsBySeat": {
+          "1": 85,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "childSha256": "adb516c4b235ea62738d892ffe01dd00ed562b19f1fa7f8ea1a59d600d8a34d7",
+        "attemptSha256": "e7c980cb6dcb77f2535b09d3fd61395befe7e16db2adeac7bcdaae1850a70e29",
+        "launchToReapSeconds": 78.67041863999475,
+        "unleashFuryWarnings": 65
+      },
+      {
+        "id": "0/0/control",
+        "seed": 12051302,
+        "seats": [
+          "The Thirteenth Doctor",
+          "Atarka, World Render",
+          "Emmara, Soul of the Accord",
+          "The Ur-Dragon"
+        ],
+        "first": "The Thirteenth Doctor",
+        "winner": "The Ur-Dragon",
+        "status": "NORMAL",
+        "rolloutsBySeat": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "childSha256": "dbf6c1900e94cd231ce5ad4c618fd5af04ea7f70c71d42790b97711de834c1d2",
+        "attemptSha256": "38066931ae7a6761d0d6715150ae0b17ba9f4b0ea9559e0e7f423311ab4615d5",
+        "launchToReapSeconds": 65.90723104600329,
+        "unleashFuryWarnings": 74
+      }
+    ],
+    "arms": {
+      "control": {
+        "assigned": 4,
+        "completed": 1,
+        "completionRate": 0.25,
+        "statuses": {
+          "NORMAL": 1,
+          "MISSING_RECEIPT": 3
+        },
+        "withoutProcessEvidence": 3,
+        "byHostView": [
+          {
+            "host": {
+              "os": "Linux",
+              "kernel": "6.18.64",
+              "architecture": "x86_64",
+              "affinityCpuCount": 3,
+              "cgroupV2Limits": [
+                {
+                  "cpu.max": "200000 100000",
+                  "memory.max": "8589934592"
+                }
+              ]
+            },
+            "observedProcesses": 1,
+            "statuses": {
+              "NORMAL": 1
+            },
+            "timeoutClocks": {},
+            "totalLaunchToReapSeconds": 65.90723104600329,
+            "totalChildCpuSeconds": 123.725645,
+            "launchToReapSeconds": {
+              "observed": 1,
+              "median": 65.90723104600329,
+              "p95": 65.90723104600329,
+              "maximum": 65.90723104600329
+            },
+            "normalLaunchToReapSeconds": {
+              "observed": 1,
+              "median": 65.90723104600329,
+              "p95": 65.90723104600329,
+              "maximum": 65.90723104600329
+            },
+            "normalReleaseToReapSeconds": {
+              "observed": 1,
+              "median": 55.15416814900527,
+              "p95": 55.15416814900527,
+              "maximum": 55.15416814900527
+            },
+            "launchToGameSeconds": {
+              "observed": 1,
+              "median": 10.753062896998017,
+              "p95": 10.753062896998017,
+              "maximum": 10.753062896998017
+            },
+            "childCpuSeconds": {
+              "observed": 1,
+              "median": 123.725645,
+              "p95": 123.725645,
+              "maximum": 123.725645
+            },
+            "largestChildMaxRssKiB": {
+              "observed": 1,
+              "median": 810540,
+              "p95": 810540,
+              "maximum": 810540
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "assigned": 4,
+        "completed": 1,
+        "completionRate": 0.25,
+        "statuses": {
+          "NORMAL": 1,
+          "MISSING_RECEIPT": 3
+        },
+        "withoutProcessEvidence": 3,
+        "byHostView": [
+          {
+            "host": {
+              "os": "Linux",
+              "kernel": "6.18.64",
+              "architecture": "x86_64",
+              "affinityCpuCount": 3,
+              "cgroupV2Limits": [
+                {
+                  "cpu.max": "200000 100000",
+                  "memory.max": "8589934592"
+                }
+              ]
+            },
+            "observedProcesses": 1,
+            "statuses": {
+              "NORMAL": 1
+            },
+            "timeoutClocks": {},
+            "totalLaunchToReapSeconds": 78.67041863999475,
+            "totalChildCpuSeconds": 148.58356600000002,
+            "launchToReapSeconds": {
+              "observed": 1,
+              "median": 78.67041863999475,
+              "p95": 78.67041863999475,
+              "maximum": 78.67041863999475
+            },
+            "normalLaunchToReapSeconds": {
+              "observed": 1,
+              "median": 78.67041863999475,
+              "p95": 78.67041863999475,
+              "maximum": 78.67041863999475
+            },
+            "normalReleaseToReapSeconds": {
+              "observed": 1,
+              "median": 64.23030899700098,
+              "p95": 64.23030899700098,
+              "maximum": 64.23030899700098
+            },
+            "launchToGameSeconds": {
+              "observed": 1,
+              "median": 14.440109642993775,
+              "p95": 14.440109642993775,
+              "maximum": 14.440109642993775
+            },
+            "childCpuSeconds": {
+              "observed": 1,
+              "median": 148.58356600000002,
+              "p95": 148.58356600000002,
+              "maximum": 148.58356600000002
+            },
+            "largestChildMaxRssKiB": {
+              "observed": 1,
+              "median": 805780,
+              "p95": 805780,
+              "maximum": 805780
+            }
+          }
+        ]
+      }
+    },
+    "forgeJarDigests": {
+      "forge-gui-desktop.jar": "17ea9f6e3f522f90ed34694262164fd840da9226fb75b16f659bbcfc6417a262",
+      "forge-core.jar": "76d76292d00f8f60b1e5e69b09a698fb575cce838e9593bfc4f067cbc75e949b",
+      "forge-game.jar": "09e1729570d12569f1a29b03e68842ceab391249ce1ccc6157619df0acd56543",
+      "forge-ai.jar": "41274b2e2163374e473af63b653752da220b9c3ab1eba1de2f2ab9c964c84e6d",
+      "forge-gui.jar": "1cf9ab31dcb57be8976fbd3a819292d861443b5d61acf2d9c2f6ab2a98d5f2a6"
+    }
+  },
+  "replay": {
+    "planDigest": "26e34ba5a74a3d23a7bb57b0527a273fd31777b4a64f1d184ebfb8e84b2dae62",
+    "condition": "H/H",
+    "rulesSha256": "b3e40e75dafba37c76dd115bdb795cdf7d6932bc43e76a1ad50a8d359c550315",
+    "printingsByDeck": {
+      "The Thirteenth Doctor": "62ea34b15d4c4c8306cfc998783ec74e3803642fd4a115a651f8faa0561522fa",
+      "Emmara, Soul of the Accord": "78819e2f4dac3ad1cc2a6eea01522d27d73166d6ff1698e4dc588df03dcb1fab",
+      "The Ur-Dragon": "874829b835b86defe626cacfee768f83e281b614924427779d9ae0c856b32707",
+      "Atarka, World Render": "371dbc089369213b6e88fc024b508f6996bd26dd99b152d9038bb8edc0f07add"
+    },
+    "gameLimitSeconds": 90,
+    "wallLimitSeconds": 120,
+    "jvm": {
+      "runtimeVersion": "21.0.12.1+1-1-deb13u1-Debian",
+      "vmName": "OpenJDK 64-Bit Server VM",
+      "availableProcessors": 2,
+      "maxHeapBytes": 1073741824
+    },
+    "observedSlots": [
+      {
+        "id": "0/0/control",
+        "seed": 173614750875403,
+        "seats": [
+          "The Thirteenth Doctor",
+          "The Ur-Dragon",
+          "Atarka, World Render",
+          "Emmara, Soul of the Accord"
+        ],
+        "first": "Emmara, Soul of the Accord",
+        "winner": "The Ur-Dragon",
+        "status": "NORMAL",
+        "rolloutsBySeat": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "childSha256": "4543189ec127b66309e3b4c0fbc073fbc3016604628dc4e4d494fb52a0523e78",
+        "attemptSha256": "9e0da8f2c75c193d52fa142734ccc3fb852c5c2ed2485967c78eb19f42312c1a",
+        "launchToReapSeconds": 72.39216077799938,
+        "unleashFuryWarnings": 0
+      },
+      {
+        "id": "0/1/control",
+        "seed": 173614750875403,
+        "seats": [
+          "Emmara, Soul of the Accord",
+          "The Thirteenth Doctor",
+          "The Ur-Dragon",
+          "Atarka, World Render"
+        ],
+        "first": "Atarka, World Render",
+        "winner": "Atarka, World Render",
+        "status": "NORMAL",
+        "rolloutsBySeat": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "childSha256": "d8c2370bb09590483b3093a48ee2d474f628543154d37ae10d1dd278b743b7b2",
+        "attemptSha256": "091819d27fc19bf702dbe7091edd3d336ef54656886594b7c73b8cd90306d6ba",
+        "launchToReapSeconds": 81.43064199000219,
+        "unleashFuryWarnings": 0
+      },
+      {
+        "id": "0/2/control",
+        "seed": 173614750875403,
+        "seats": [
+          "Atarka, World Render",
+          "Emmara, Soul of the Accord",
+          "The Thirteenth Doctor",
+          "The Ur-Dragon"
+        ],
+        "first": "The Ur-Dragon",
+        "winner": "The Ur-Dragon",
+        "status": "NORMAL",
+        "rolloutsBySeat": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "childSha256": "15ae20e06c4eb16d90cf76d1f4bfae921ccd5f04cb2d05ae9b130a59b2567af9",
+        "attemptSha256": "9e7eb2a78178335839eb316e3cc664ce7b517ee1e52fea04ecf09203f3441be8",
+        "launchToReapSeconds": 49.16290740399563,
+        "unleashFuryWarnings": 0
+      },
+      {
+        "id": "0/3/control",
+        "seed": 173614750875403,
+        "seats": [
+          "The Ur-Dragon",
+          "Atarka, World Render",
+          "Emmara, Soul of the Accord",
+          "The Thirteenth Doctor"
+        ],
+        "first": "The Thirteenth Doctor",
+        "winner": "The Thirteenth Doctor",
+        "status": "NORMAL",
+        "rolloutsBySeat": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "childSha256": "75f476d64a85c247468ad9c0af7f0a98bf32fbb338416fd1f82a628a2b84dbd1",
+        "attemptSha256": "598f2e9bba693fc6d8fd5032cfc194f082d70060913e968df18e0652aa825a19",
+        "launchToReapSeconds": 93.82494487199438,
+        "unleashFuryWarnings": 0
+      },
+      {
+        "id": "1/0/control",
+        "seed": 26668192293484,
+        "seats": [
+          "The Thirteenth Doctor",
+          "Atarka, World Render",
+          "Emmara, Soul of the Accord",
+          "The Ur-Dragon"
+        ],
+        "first": "The Ur-Dragon",
+        "winner": "The Ur-Dragon",
+        "status": "NORMAL",
+        "rolloutsBySeat": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "childSha256": "97be23c3b7545fd6f3a65f87b74d685c898f7a5328c3d7ca034af28c4a6e0eec",
+        "attemptSha256": "d033ab7827df74e24a2b45a338e97666932b900435304d39840c00102f256517",
+        "launchToReapSeconds": 99.39779508100037,
+        "unleashFuryWarnings": 0
+      },
+      {
+        "id": "1/1/control",
+        "seed": 26668192293484,
+        "seats": [
+          "The Ur-Dragon",
+          "The Thirteenth Doctor",
+          "Atarka, World Render",
+          "Emmara, Soul of the Accord"
+        ],
+        "first": "Emmara, Soul of the Accord",
+        "winner": "Atarka, World Render",
+        "status": "NORMAL",
+        "rolloutsBySeat": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "childSha256": "72ca496b547f6500c6919f041f8144f897388f0c58a006341501f62dc8eaa611",
+        "attemptSha256": "d114aeb6fd2ab00fae5aa7045b25afef2eac101d7bcbf2b6ff85404717562a14",
+        "launchToReapSeconds": 85.60974955800339,
+        "unleashFuryWarnings": 0
+      },
+      {
+        "id": "1/2/control",
+        "seed": 26668192293484,
+        "seats": [
+          "Emmara, Soul of the Accord",
+          "The Ur-Dragon",
+          "The Thirteenth Doctor",
+          "Atarka, World Render"
+        ],
+        "first": "Atarka, World Render",
+        "winner": "Emmara, Soul of the Accord",
+        "status": "NORMAL",
+        "rolloutsBySeat": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "childSha256": "f654b61f4fe50374091a13de271e696d877bd426994aec73620228c9595aad47",
+        "attemptSha256": "8fabd48d2100dbebe78265bb0f0d9d85e237b5859cd4289497da4f5406ce6fe4",
+        "launchToReapSeconds": 69.42527965300542,
+        "unleashFuryWarnings": 5
+      },
+      {
+        "id": "1/3/control",
+        "seed": 26668192293484,
+        "seats": [
+          "Atarka, World Render",
+          "Emmara, Soul of the Accord",
+          "The Ur-Dragon",
+          "The Thirteenth Doctor"
+        ],
+        "first": "The Thirteenth Doctor",
+        "winner": null,
+        "status": "TIMEOUT",
+        "rolloutsBySeat": null,
+        "childSha256": "af2f4438cc28fcbaae429e09b7277d07f3007136dfb9fe2504f2fc1ba695b9b8",
+        "attemptSha256": "0304b68b8b27368bbad8cd6a142d8b92c980dc7866b805fd8de5a5f7ece7a442",
+        "launchToReapSeconds": 114.13201527600177,
+        "unleashFuryWarnings": 0
+      }
+    ],
+    "arms": {
+      "control": {
+        "assigned": 8,
+        "completed": 7,
+        "completionRate": 0.875,
+        "statuses": {
+          "NORMAL": 7,
+          "TIMEOUT": 1
+        },
+        "withoutProcessEvidence": 0,
+        "byHostView": [
+          {
+            "host": {
+              "os": "Linux",
+              "kernel": "6.18.64",
+              "architecture": "x86_64",
+              "affinityCpuCount": 3,
+              "cgroupV2Limits": [
+                {
+                  "cpu.max": "200000 100000",
+                  "memory.max": "8589934592"
+                }
+              ]
+            },
+            "observedProcesses": 8,
+            "statuses": {
+              "NORMAL": 7,
+              "TIMEOUT": 1
+            },
+            "timeoutClocks": {
+              "game": 1
+            },
+            "totalLaunchToReapSeconds": 665.3754946120025,
+            "totalChildCpuSeconds": 1155.785709,
+            "launchToReapSeconds": {
+              "observed": 8,
+              "median": 83.52019577400279,
+              "p95": 114.13201527600177,
+              "maximum": 114.13201527600177
+            },
+            "normalLaunchToReapSeconds": {
+              "observed": 7,
+              "median": 81.43064199000219,
+              "p95": 99.39779508100037,
+              "maximum": 99.39779508100037
+            },
+            "normalReleaseToReapSeconds": {
+              "observed": 7,
+              "median": 64.9422031810027,
+              "p95": 86.78375761400093,
+              "maximum": 86.78375761400093
+            },
+            "launchToGameSeconds": {
+              "observed": 8,
+              "median": 13.983974055499857,
+              "p95": 24.066017746001307,
+              "maximum": 24.066017746001307
+            },
+            "childCpuSeconds": {
+              "observed": 8,
+              "median": 144.340252,
+              "p95": 183.650269,
+              "maximum": 183.650269
+            },
+            "largestChildMaxRssKiB": {
+              "observed": 8,
+              "median": 737730.0,
+              "p95": 990048,
+              "maximum": 990048
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "assigned": 8,
+        "completed": 0,
+        "completionRate": 0.0,
+        "statuses": {
+          "MISSING_RECEIPT": 8
+        },
+        "withoutProcessEvidence": 8,
+        "byHostView": []
+      }
+    },
+    "forgeJarDigests": {
+      "forge-gui-desktop.jar": "17ea9f6e3f522f90ed34694262164fd840da9226fb75b16f659bbcfc6417a262",
+      "forge-core.jar": "76d76292d00f8f60b1e5e69b09a698fb575cce838e9593bfc4f067cbc75e949b",
+      "forge-game.jar": "09e1729570d12569f1a29b03e68842ceab391249ce1ccc6157619df0acd56543",
+      "forge-ai.jar": "41274b2e2163374e473af63b653752da220b9c3ab1eba1de2f2ab9c964c84e6d",
+      "forge-gui.jar": "1cf9ab31dcb57be8976fbd3a819292d861443b5d61acf2d9c2f6ab2a98d5f2a6"
+    }
+  }
+}

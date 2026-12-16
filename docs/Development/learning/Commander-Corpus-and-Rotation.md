@@ -217,3 +217,27 @@ intentionally replay reserved seeds and cannot qualify as new samples.
 python3 tools/commander-benchmark/schedule.py plan.json \
   --prior-inventory docs/Development/assessments/F4-E2-T1/development-seeds.json
 ```
+
+### Pinned development replay
+
+The [parent-verified summaries](../assessments/F4-E2-T1/pinned-development.json)
+retain the first H/M pair separately from eight heuristic replays. Both used
+the same five Forge module JARs and inventories, before the targeted Double
+correction. Replay used just the control slots of two development H/H blocks,
+one game at a time with full tracing off. The report retains the unused arm
+as missing. These games add no independent seeds.
+
+| Seed | Winners by rotation 0, 1, 2, 3 | Completed | Same starter as original |
+| --- | --- | ---: | ---: |
+| 173614750875403 | Ur-Dragon, Atarka, Ur-Dragon, Doctor | 4/4 | 4/4 |
+| 26668192293484 | Ur-Dragon, Atarka, Emmara, unknown | 3/4 | 4/4 |
+
+All four decks won at least once. Seven games completed. The final game
+reached the 90-second gameplay deadline. Of the two original
+games with a known winner, Emmara won its replay again. The Ur-Dragon won
+the replay of the Doctor's victory despite the same starter. The dedicated
+launcher, printing selection, tracing and background load differed. Some
+replays shared resources with development checks. The higher completion
+count cannot isolate tracing overhead or establish throughput. Preserve the
+original six unknowns, keep this pod provisional and reassess power under the
+corrected AI before freezing lists or budgets.
