@@ -121,8 +121,10 @@ deployment host before use for an unattended campaign.
 
 For new assignments, include the [retained development seeds](../../docs/Development/assessments/F4-E2-T1/development-seeds.json)
 and any additional local exposures in the plan's excludedSeeds. Check the plan
-with repeated `--prior-inventory`, `--prior-plan` and `--prior-trace` options
-as appropriate. The Windows walkthrough deliberately replays a development
+with repeated `--prior-inventory`, `--prior-plan`, `--prior-trace` and
+`--prior-manifest` options as appropriate. A decision export manifest can
+supply the original run seeds when the raw trace is unavailable. Both
+`.jsonl.gz` traces and `.json.gz` manifests are accepted. The Windows walkthrough deliberately replays a development
 seed, so this fresh-sample check would reject that example.
 
 ```bash

@@ -1,10 +1,12 @@
 """Materialize a known-matchup schedule from a predeclared V1 design."""
 import argparse
+import gzip
 import hashlib
 import itertools
 import json
 import re
 from pathlib import Path
+import zlib
 
 
 def digest(value):
@@ -83,7 +85,23 @@ def build_schedule(plan):
     return {"version": "COMMANDER_SCHEDULE_V1", "planDigest": digest(plan), "slots": slots}
 
 
-def audit_seed_history(plan, prior_plans, prior_traces, prior_inventories=()):
+def history_stream(path):
+    return gzip.open(path, "rb") if path.suffix == ".gz" else path.open("rb")
+
+
+def check_run_seed(header, source, excluded):
+    if not isinstance(header, dict) or header.get("type") != "RUN_STARTED":
+        raise ValueError(f"{source}: expected a RUN_STARTED trace header")
+    seed = header.get("seed")
+    try:
+        effective = effective_seed(seed)
+    except ValueError as error:
+        raise ValueError(f"{source}: {error}") from error
+    if effective not in excluded:
+        raise ValueError(f"{source} seed {seed} missing from excludedSeeds")
+
+
+def audit_seed_history(plan, prior_plans, prior_traces, prior_inventories=(), prior_manifests=()):
     """Require the frozen exclusion list to cover each supplied historical seed."""
     excluded = {effective_seed(seed) for seed in plan["excludedSeeds"]}
     for path in prior_inventories:
@@ -105,13 +123,18 @@ def audit_seed_history(plan, prior_plans, prior_traces, prior_inventories=()):
             if effective_seed(block["seed"]) not in excluded:
                 raise ValueError(f"{path}: prior block seed {block['seed']} missing from excludedSeeds")
     for path in prior_traces:
-        with path.open("rb") as stream:
+        with history_stream(path) as stream:
             header = json.loads(stream.readline().decode("utf-8"), object_pairs_hook=unique_fields)
-        if not isinstance(header, dict) or header.get("type") != "RUN_STARTED":
-            raise ValueError(f"{path}: expected a RUN_STARTED trace header")
-        seed = header.get("seed")
-        if effective_seed(seed) not in excluded:
-            raise ValueError(f"{path}: prior trace seed {seed} missing from excludedSeeds")
+        check_run_seed(header, f"{path}: prior trace", excluded)
+    for path in prior_manifests:
+        with history_stream(path) as stream:
+            manifest = json.load(stream, object_pairs_hook=unique_fields)
+        if (not isinstance(manifest, dict) or type(manifest.get("datasetSchemaVersion")) is not int
+                or manifest["datasetSchemaVersion"] not in (1, 2)
+                or not isinstance(manifest.get("inputs"), list) or not manifest["inputs"]):
+            raise ValueError(f"{path}: expected a V1 or V2 decision manifest with run inputs")
+        for index, header in enumerate(manifest["inputs"]):
+            check_run_seed(header, f"{path}: input {index}", excluded)
 
 
 def main():
@@ -119,15 +142,17 @@ def main():
     parser.add_argument("plan", type=Path)
     parser.add_argument("--prior-plan", type=Path, action="append", default=[], help="verify exclusions against all blocks")
     parser.add_argument("--prior-trace", type=Path, action="append", default=[], help="verify exclusion of a recorded run seed")
+    parser.add_argument("--prior-manifest", type=Path, action="append", default=[],
+                        help="check all run inputs of a decision export manifest (.json or .json.gz)")
     parser.add_argument("--prior-inventory", type=Path, action="append", default=[],
                         help="verify exclusions against a curated inventory of exposed seeds")
     args = parser.parse_args()
     try:
         plan = load_json(args.plan)
         schedule = build_schedule(plan)
-        audit_seed_history(plan, args.prior_plan, args.prior_trace, args.prior_inventory)
+        audit_seed_history(plan, args.prior_plan, args.prior_trace, args.prior_inventory, args.prior_manifest)
         print(json.dumps(schedule, indent=2))
-    except (OSError, ValueError) as error:
+    except (OSError, EOFError, zlib.error, ValueError) as error:
         parser.exit(2, f"{error}\n")
 
 

@@ -74,11 +74,14 @@ and a nonempty blocks array. Each block supplies a signed Java long seed,
 opponentOrder (uniform pre-sample 0 through 5 in permutation order of the three
 opponents) and a pre-sampled boolean candidateFirst. Launch order alternates
 within the block. Preserve the sampling provenance with the frozen plan.
-For a prospective plan, pass repeatable `--prior-plan PATH` and
-`--prior-trace PATH` arguments to the same command. It checks every block of
+For a prospective plan, pass repeatable `--prior-plan PATH`,
+`--prior-trace PATH` and `--prior-manifest PATH` arguments to the same command.
+The latter checks each RUN_STARTED input in a V1 or V2 decision dataset
+manifest. Both trace and manifest files can be gzip-compressed with a .gz
+suffix. An observation sampler seed cannot substitute for the game seed. It checks every block of
 each listed plan and the run seed of each supplied trace against the proposed
 exclusions, counting truncated runs as exposures. Missing exclusions or an
-unknown trace seed stop schedule publication. Only the header is decoded, so a
+unknown trace seed stop schedule publication. For raw traces only the header is decoded, so a
 damaged later record cannot mask an exposed seed. The curator still inventories
 which historical runs and other partitions to supply.
 
@@ -214,12 +217,22 @@ The Atarka pump assessment warning is tracked in
 ### Retained seed inventory
 
 The [development history](../assessments/F4-E2-T1/development-seeds.json)
-groups 38 reserved game seeds by evidence source. This includes numeric
+groups 62 reserved game seeds by evidence source. This includes numeric
 `seed` fields across the retained assessment JSON files, the prompt-input
 and reactive-source reviews and the earlier reservation in prepare_first_run.
 It conservatively includes earlier formats. The observation sampler uses a
 different domain. Keep private or unarchived game histories in additional
 inventories. A source audit still needs those records before the split freeze.
+
+The local history review added 23 distinct game seeds to the original 38.
+It reconciled 1,074 raw trace headers and 2,079 manifest inputs, including
+compressed and archived files. These are exposures with duplicates across
+exports, not independent games. Preflight read all 1,074 raw headers and
+1,911 standalone manifests directly. The wider inventory also checked bundled
+inputs, nine earlier plan blocks and 23 child assignments. Empty outputs
+(including writer-failure fixtures) contain no seed evidence. Check surrounding
+launch records when available. The corrected pod review reserves the remaining
+new seed, 62798860865694. All reservations cover Java's effective 48-bit aliases.
 
 For a new plan include these values or effective aliases in `excludedSeeds`.
 Pass one or more `--prior-inventory` files alongside prior plans and raw traces.

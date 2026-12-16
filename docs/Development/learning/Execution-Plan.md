@@ -57,9 +57,11 @@ development lists. Power selection and the final split audit remain. The remaini
    Add a reproducible seat-to-deck breakdown to avoid manual rotation errors.
    Verify it with rotated seats, unknown outcomes and the actual receipts.
    Further hardware testing is deferred by user direction.
-   The [initial inventory](Commander-Corpus-and-Rotation.md#retained-seed-inventory)
-   reserves 38 seeds. Preflight checks all named sources, effective aliases
-   and malformed inventories. Check additional local histories before freeze.
+   The [seed inventory](Commander-Corpus-and-Rotation.md#retained-seed-inventory)
+   now reserves 62 seeds. Local history review found 23 additional exposures
+   and reserved the fresh rotation. Preflight checks gzip traces and every
+   V1/V2 export input. Externally retained histories and empty outputs still
+   require source review before freezing any evaluation split.
 3. F4-E4-T1-ST3: calibrate that matchup on the [selected Codex allocation](Commander-Runner-Qualification.md#resource-calibration) with
    repeated development blocks, running one game at a time. ST6 now records actual OS/JVM resource views.
    F4-E4-T1-ST8 now captures visible cgroup v2 quotas at launch. Nested

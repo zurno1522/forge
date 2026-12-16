@@ -1,3 +1,4 @@
+import gzip
 import json
 from pathlib import Path
 import subprocess
@@ -106,3 +107,36 @@ class ScheduleTest(unittest.TestCase):
                 with self.subTest(sources=sources), self.assertRaises(ValueError):
                     path.write_text(json.dumps(dict(history, sources=sources)))
                     audit_seed_history(plan, [], [], [path])
+
+    def test_preflight_checks_compressed_traces_and_every_export_input(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            trace = root / "raw.jsonl.gz"
+            trace.write_bytes(gzip.compress(b'{"type":"RUN_STARTED","seed":48}\n{"partial":"\xff'))
+            inputs = [{"type": "RUN_STARTED", "seed": 49, "observationSeed": 111},
+                      {"type": "RUN_STARTED", "seed": 50}]
+            manifest = root / "manifest.json.gz"
+            manifest.write_bytes(gzip.compress(json.dumps({"datasetSchemaVersion": 2, "inputs": inputs}).encode()))
+            args = [sys.executable, str(Path(__file__).with_name("schedule.py")), "new.json",
+                    "--prior-trace", trace.name, "--prior-manifest", manifest.name]
+            plan = pod_plan()
+            for seed in (48, 49, 50):
+                (root / "new.json").write_text(json.dumps(plan))
+                run = subprocess.run(args, cwd=root, capture_output=True, text=True)
+                self.assertEqual(run.returncode, 2)
+                self.assertIn(f"seed {seed} missing", run.stderr)
+                self.assertEqual(run.stdout, "")
+                plan["excludedSeeds"].append((1 << 48) + seed)
+            (root / "new.json").write_text(json.dumps(plan))
+            output = subprocess.check_output(args, cwd=root)
+            self.assertEqual(json.loads(output), build_schedule(plan))
+
+    def test_incomplete_or_unknown_dataset_inputs_block_preflight(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "manifest.json"
+            known = {"type": "RUN_STARTED", "seed": -1}
+            for inputs in ([], [known, {"type": "RUN_STARTED", "seed": None}],
+                           [known, {"type": "RUN_FINISHED", "seed": -1}]):
+                path.write_text(json.dumps({"datasetSchemaVersion": 1, "inputs": inputs}))
+                with self.subTest(inputs=inputs), self.assertRaises(ValueError):
+                    audit_seed_history(pod_plan(), [], [], prior_manifests=[path])
