@@ -329,3 +329,8 @@ retained the generic amount lookup and TODO. Open PR searches for Unleash
 Fury, PumpAi and NumAtt with Double returned no matching fix. Diffs of
 #11746, #11499, #8323 and #11373 showed no superseding Double calculation.
 This was a scoped search. No PR was opened.
+
+The [corrected development replay](learning/Commander-Corpus-and-Rotation.md#corrected-heuristic-rotations)
+used identical printings for seed 26668192293484. In rotation 2, the five
+missing-variable warnings in the pinned pre-fix replay fell to zero. Emmara
+won both times. None of the eight corrected logs contained the warning.

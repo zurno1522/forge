@@ -285,3 +285,45 @@ replays shared resources with development checks. The higher completion
 count cannot isolate tracing overhead or establish throughput. Preserve the
 original six unknowns, keep this pod provisional and reassess power under the
 corrected AI before freezing lists or budgets.
+
+### Corrected heuristic rotations
+
+The [corrected results](../assessments/F4-E2-T1/corrected-rotations.json)
+cover eight serial controls with the same printings and Commander format
+as the pinned development replay. All 32 seat registrations matched their
+scheduled lists, Default profiles and disabled Monte Carlo settings. The
+verified normal results recorded zero searches. Both blocks left their
+candidate slots unplayed. The rotation report and outcome report agreed
+on every disposition count. The archived plan reflects exclusions at launch.
+Subsequent history review found no overlap with the fresh seed.
+
+| Seed and opponent order | First players in rotation order | Winners in rotation order |
+| --- | --- | --- |
+| 26668192293484, order 4 | Ur-Dragon, Emmara, Atarka, Doctor | Ur-Dragon, Atarka, Emmara, unknown |
+| 62798860865694, order 2 | Doctor, Atarka, Emmara, Ur-Dragon | Ur-Dragon, unknown, unknown, Atarka |
+
+The replay matched all four previous starts and dispositions. Rotation 2
+previously logged five missing Double lookups on Unleash Fury. No corrected
+game logged that warning. A controlled lethal position remains the evidence
+for the [targeting fix](../Upstream-PR-Candidates.md#pr-012--unleash-fury-in-commander-development-play).
+The second block adds one development seed sampled with Python secrets.randbits(48).
+Its order was drawn from the previously unused orders 1, 2 and 5 to vary
+the neighbors. Neither block supplies paired policy evidence.
+
+The three unknowns hit the 90-second game deadline. The replay's final game
+logged three native evaluation timeouts. Two stack samples included PumpAllAi,
+shouldPumpCard and combat prediction. The same rotation timed out before the
+fix without those messages. Neither fresh-seed timeout logged them. Treat
+the samples as a lead for F4-E4-T1-ST3 when calibration resumes. Check how
+often native evaluation timeouts occur in both completed and censored games
+before attributing cost to a particular effect or changing play.
+
+**Pod decision.** Retain these four lists for development. Earlier traces
+showed functional openings, board development and interaction from all four.
+Each started twice here, and four of five wins went to the two Dragon lists.
+The Doctor deck had no verified wins, with three unresolved games that
+could change that assessment. Only one seed is new. Keep the matchup
+provisional and check whether the Dragon advantage persists under comparable
+completion rates on independent development blocks before selecting lists.
+Preserve the original deadlines and outcomes. These runs predate resource
+tree checks and shared the host with development work.

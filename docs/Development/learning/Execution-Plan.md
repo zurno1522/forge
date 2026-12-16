@@ -47,16 +47,13 @@ development lists. Power selection and the final split audit remain. The remaini
    seeds in development. The launchers and background workloads differed.
    F4-E1-T10 corrected Double inputs to the native creature-target filter
    after PR-012 reproduced missed lethal with two different creatures.
-   Keep older results separate. Reassess matchup power with the corrected
-   build before freezing the corpus or choosing resource limits.
-   F4-E2-T1-ST3 next checks the four heuristic control rotations for
-   development seed 26668192293484 (opponent order 4) and fresh seed
-   62798860865694 (order 2) using the corrected build. Keep replays
-   separate and reserve the new seed. Review winners and actual starters
-   by list, timeouts, and any recurrence of the Double warning.
-   Add a reproducible seat-to-deck breakdown to avoid manual rotation errors.
-   Verify it with rotated seats, unknown outcomes and the actual receipts.
-   Further hardware testing is deferred by user direction.
+   The [corrected rotation review](Commander-Corpus-and-Rotation.md#corrected-heuristic-rotations)
+   verified all eight starts and five wins. The replay matched the earlier
+   outcomes without the Double warning. The two Dragon lists took four wins.
+   Keep these lists for development. Three unknowns and only one fresh
+   seed leave power selection open. Reassess on independent blocks after
+   qualifying the runner and checking completion rates. Keep all earlier
+   results separate. Further hardware testing is deferred by user direction.
    The [seed inventory](Commander-Corpus-and-Rotation.md#retained-seed-inventory)
    now reserves 62 seeds. Local history review found 23 additional exposures
    and reserved the fresh rotation. Preflight checks gzip traces and every
@@ -82,7 +79,10 @@ development lists. Power selection and the final split audit remain. The remaini
    F4-E4-T1-ST10 now records [preparation, native gameplay and cleanup](Commander-Runner-Qualification.md#timing-boundaries).
    One corrected control completed normally. Interrupted and legacy receipts
    retain unknown match durations. End-to-end setup and reference calibration
-   still require separate measurements.
+   still require separate measurements. On resuming calibration, distinguish
+   native evaluation timeouts from game deadlines across completed and
+   interrupted runs. PumpAllAi appeared in two stack samples during one
+   timeout. Check recurrence before considering changes to combat prediction.
 4. F4-E3-T1: predeclare the minimum useful improvement, precision, reliability
    and affordable block count using those measurements before held-out execution.
 

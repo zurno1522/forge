@@ -5,7 +5,7 @@
     "F4-E4-T1/commander-development-rotations.json": [12051301, 12051302],
     "F4-E2-T1/heuristic-rotation.json": [614738025139],
     "F4-E2-T1/heuristic-neighbors.json": [173614750875403, 26668192293484],
-    "Corrected Commander rotation, order 2": [62798860865694],
+    "F4-E2-T1/corrected-rotations.json, fresh seed only": [62798860865694],
     "Additional local simulation trace and manifest seeds": [41, 51, 123, 12001, 12052, 12062, 12063, 12064, 12065, 12066, 12067, 12069, 12071, 12081, 12082, 12091, 12092, 12101, 12124, 12125, 12127, 12128, 12131],
     "Earlier assessments, including two-player and constructed diagnostics": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 7451, 12031, 12032, 12061, 12073, 12074, 12111, 12112, 12129, 13001, 31002, 31003, 31004, 31009, 31010],
     "Simulation-Prompt-Input-Context.md": [12041, 12045],
