@@ -373,8 +373,12 @@ public abstract class PumpAiBase extends SpellAbilityAi {
     protected CardCollection getPumpCreatures(final Player ai, final SpellAbility sa, final int defense, final int attack,
             final List<String> keywords, final boolean immediately) {
         CardCollection list = CardLists.getTargetableCards(ai.getCreaturesInPlay(), sa);
-        list = CardLists.filter(list, c -> ComputerUtilCard.shouldPumpCard(ai, sa, c, defense, attack, keywords, immediately));
-        return list;
+        // PumpEffect adds the target's current stat once for each Double parameter.
+        final boolean doublePower = "Double".equals(sa.getParam("NumAtt"));
+        final boolean doubleToughness = "Double".equals(sa.getParam("NumDef"));
+        return CardLists.filter(list, c -> ComputerUtilCard.shouldPumpCard(ai, sa, c,
+                doubleToughness ? c.getNetToughness() : defense,
+                doublePower ? c.getNetPower() : attack, keywords, immediately));
     }
 
     /**

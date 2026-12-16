@@ -36,31 +36,19 @@ development lists. Power selection and the final split audit remain. The remaini
    rationale, rules snapshot, immutable splits and effective-seed exclusions.
    The development pod passed Forge format checks. Its power has not been established.
    The [first traced power review](Commander-Corpus-and-Rotation.md#development-power-review)
-   retains this provisional pod. Prioritize independent seeds and varied neighbors
-   to check the observed starting-seat and Dragon deck patterns. Audit the proposed plan's
-   effective exclusions with the implemented prior-plan and prior-trace preflight.
-   Complete the source inventory before freezing splits. Inspection V3 now records resolved
-   printings per section. Mixed-edition and foil tests passed, and the four
-   real inspections reproduced the earlier list digests and format checks.
-   F4-E2-T1-ST3 registration now pins the inspected Forge requests and
-   verifies per-deck printings before play, at completion and on interrupted
-   receipts. All four decks reloaded with matching inventories in rotated seats.
-   Differing printings and legacy V1 behavior are covered. The supervisor already rejected a clean exit
-   without release. Review added the corresponding guard to recovery.
-   Tests with actual child processes and replayed interrupted records passed.
-   Review found a reporting gap in rotation 1 of seed 173614750875403. The
-   trace recorded TIMEOUT while the CLI summarized a draw. F4-E4-T1-ST7
-   now distinguishes failures in the CLI and rejects failed measurements
-   even without a trace. Engine cleanup and event order are unchanged.
+   retained this provisional pod. Inspection V3 and execution V2 now bind
+   inspected printings to actual registrations. All four lists reloaded with
+   matching inventories under rotation. Recovery checks for release before
+   crediting an interrupted start. Legacy V1 behavior remains covered.
+   F4-E4-T1-ST7 distinguishes failed CLI runs even with tracing off.
    The [varied-neighbor review](Commander-Corpus-and-Rotation.md#varied-neighbors)
-   found two natural wins and six timeouts. Reserve both seeds and their
-   aliases. Prioritize development-only replays of the two orders under
-   single-game supervision with tracing off, retaining all original outcomes.
-   Compare starts and completion before adding seeds. Pinned artwork and the
-   separate launcher can change RNG use, so isolate claims to the new runs.
-   F4-E2-T1-ST3 review adds two checks before power selection. Investigate
-   Unleash Fury's Double warnings in the baseline before attributing weakness
-   to Atarka (PR-012). Keep policy changes separate from these observations.
+   found two natural wins and six timeouts. The [pinned replays](Commander-Corpus-and-Rotation.md#pinned-development-replay)
+   completed seven of eight. Retain all original dispositions and both
+   seeds in development. The launchers and background workloads differed.
+   F4-E1-T10 corrected Double inputs to the native creature-target filter
+   after PR-012 reproduced missed lethal with two different creatures.
+   Keep older results separate. Reassess matchup power with the corrected
+   build before freezing the corpus or choosing resource limits.
    The [initial inventory](Commander-Corpus-and-Rotation.md#retained-seed-inventory)
    reserves 38 seeds. Preflight checks all named sources, effective aliases
    and malformed inventories. Check additional local histories before freeze.

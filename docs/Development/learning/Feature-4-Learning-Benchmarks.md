@@ -606,3 +606,14 @@ from original parent receipts. Preserve the scheduled denominators, group
 measured costs by arm and observed host settings, and distinguish incomplete
 clocks from finished games. Check failure spending, missing evidence, mixed
 quotas and the first pinned pair. Qualification and budgets remain with ST3.
+
+## F4-E1-T10 — Correct target-dependent Double estimates
+
+**Complete (scoped).** The original Atarka game exposed a missing-variable
+warning. The beneficial creature filter now assesses Double using each
+target's current power or toughness, matching PumpEffect. Three of five
+regression cases failed before the fix. All five now pass, including two
+lethal attacks and a blocked trade. The targeted Java suite passed 21 cases.
+Target restrictions, scripted fixed amounts and resolution are unchanged. Other effects and unobserved strategic
+tradeoffs remain outside this fix. Separate receipts produced before and
+after the repair. See [PR-012](../Upstream-PR-Candidates.md#pr-012--unleash-fury-in-commander-development-play).
