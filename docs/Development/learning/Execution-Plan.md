@@ -62,6 +62,13 @@ development lists. Power selection and the final split audit remain. The remaini
    and reserved the fresh rotation. Preflight checks gzip traces and every
    V1/V2 export input. Externally retained histories and empty outputs still
    require source review before freezing any evaluation split.
+   F4-E2-T1-ST3 rules snapshot review found that an edited card script
+   can leave the deck, artwork and Commander.txt digests unchanged.
+   First-run configurations now pin eight shipped resource trees across
+   inspection and normal play. Tests cover content edits, additions,
+   deletions, renames, refusal before launch and invalidation after play.
+   File-only configurations retain their earlier checks. Campaign provenance
+   must still account for local inputs and edits between scans.
 3. F4-E4-T1-ST3: calibrate that matchup on the [selected Codex allocation](Commander-Runner-Qualification.md#resource-calibration) with
    repeated development blocks, running one game at a time. ST6 now records actual OS/JVM resource views.
    F4-E4-T1-ST8 now captures visible cgroup v2 quotas at launch. Nested

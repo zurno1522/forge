@@ -7,7 +7,7 @@ import shutil
 import subprocess
 import xml.etree.ElementTree as ET
 
-from runtime_inputs import file_hash
+from runtime_inputs import file_hash, tree_hash, verify_inputs
 from schedule import build_schedule, digest, load_json
 
 TOOLS = Path(__file__).resolve().parent
@@ -21,6 +21,13 @@ DECKS = [FIXTURES / "doctor-who.dck", PRECONS / "Token Triumph [SCD] [2022].dck"
 
 def file_entry(path):
     return {"path": str(path), "sha256": file_hash(path)}
+
+
+def rules_inputs(resources):
+    # Git desktop builds resolve ../forge-gui/res relative to the desktop module.
+    directories = ("cardsfolder", "tokenscripts", "editions", "setlookup", "blockdata", "formats", "ai", "lists")
+    return [{"kind": "DIRECTORY_TREE_V1", "path": str(resources / name), "sha256": tree_hash(resources / name)}
+            for name in directories]
 
 
 def build_classpath(work, jar):
@@ -87,6 +94,9 @@ def prepare(work):
     command = [str(java), "-Xms256m", "-Xmx1g", f"-Duser.home={work}",
                *(f"--add-opens=java.base/java.{name}=ALL-UNNAMED"
                  for name in ("util", "lang", "lang.reflect", "text", "time"))]
+    resources = REPO / "forge-gui/res"
+    inputs = [*rules_inputs(resources), file_entry(resources / "ai/Default.ai"),
+              file_entry(resources / "formats/Casual/Commander.txt"), *(file_entry(deck) for deck in DECKS)]
     inspection = work / "inspection.json"
     log_path = work / "inspection.log"
     with log_path.open("w") as log:
@@ -95,6 +105,7 @@ def prepare(work):
         completed = subprocess.run(inspect_command, cwd=DESKTOP, stdout=log, stderr=subprocess.STDOUT)
     if completed.returncode:
         raise ValueError(f"Forge deck inspection exited with {completed.returncode}. See {log_path}")
+    verify_inputs(inputs)
     result = load_json(inspection)
     decks = pinned_decks(result, work)
     properties = {digest(p["properties"]) for p in result["participants"]}
@@ -105,10 +116,7 @@ def prepare(work):
               "classPath": [file_entry(path) for path in jars], "workingDirectory": str(DESKTOP),
               "wallSeconds": 120, "gameSeconds": 90, "cleanupSeconds": 8,
               "deckFiles": decks, "propertiesDigest": properties.pop(),
-              "buildFiles": [file_entry(REPO / "forge-gui/res/ai/Default.ai"),
-                             file_entry(REPO / "forge-gui/res/formats/Casual/Commander.txt"),
-                             file_entry(inspection), *(file_entry(deck) for deck in DECKS),
-                             *(file_entry(TOOLS / name) for name in scripts)]}
+              "buildFiles": [*inputs, file_entry(inspection), *(file_entry(TOOLS / name) for name in scripts)]}
     # Replay the published H/M development block, including its launch order.
     plan = {"version": "COMMANDER_PLAN_V1", "executionConfigDigest": digest(config),
             "decks": list(decks), "partition": "development", "condition": "H/M",

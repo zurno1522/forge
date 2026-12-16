@@ -2,7 +2,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from runtime_inputs import file_hash, snapshot_classpath
+from runtime_inputs import file_hash, snapshot_classpath, tree_hash
 
 
 class ClasspathTest(unittest.TestCase):
@@ -36,3 +36,27 @@ class ClasspathTest(unittest.TestCase):
             self.assertEqual(frozen.read_bytes(), jar.read_bytes())
             self.assertEqual(frozen.name, ref["sha256"] + ".jar")
             self.assertEqual(leftover.read_bytes(), b"complete")
+
+
+class RulesTreeTest(unittest.TestCase):
+    def test_resource_identity_follows_relative_paths_and_bytes_across_checkouts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            first = Path(tmp) / "original"
+            second = Path(tmp) / "other"
+            for folder, order in ((first, ["a", "b"]), (second, ["b", "a"])):
+                for name in order:
+                    (folder / name).mkdir(parents=True)
+                    (folder / name / "card.txt").write_bytes(name.encode())
+            expected = tree_hash(first)
+            self.assertEqual(tree_hash(second), expected)
+            card = second / "a" / "card.txt"
+            card.write_bytes(b"b")
+            self.assertNotEqual(tree_hash(second), expected)
+            card.write_bytes(b"a")
+            renamed = card.rename(second / "a" / "renamed.txt")
+            self.assertNotEqual(tree_hash(second), expected)
+            renamed.unlink()
+            self.assertNotEqual(tree_hash(second), expected)
+            card.symlink_to(first / "a" / "card.txt")
+            with self.assertRaisesRegex(ValueError, "symbolic link"):
+                tree_hash(second)

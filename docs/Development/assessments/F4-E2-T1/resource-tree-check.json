@@ -1,0 +1,33 @@
+{
+  "scope": "First-run inspection and one development control with shipped resources checked. No independent seed or comparison.",
+  "resourcesBase": "forge-gui/res",
+  "kind": "DIRECTORY_TREE_V1",
+  "trees": {
+    "cardsfolder": "f616ca4c9858c3334a9f0daca931a2a3f278298637a2ae8218f2481c24d93c21",
+    "tokenscripts": "382bc212b9e614043ee37b03c294cee59d4b5cfead1b1f8ec836f36f393b06a2",
+    "editions": "2ebb0df1594bb2d6f0800de0fe7949b3c82d309b0ead662f1caa71564430a2e8",
+    "setlookup": "a448b25ee1b7f7213f9597d04425d8e8934a254324c1a5b1f5ea89df82844df1",
+    "blockdata": "f826e23e9bc584d9f518551ffb20ac4c3323feb3a080137855f51fc0e5d55bb7",
+    "formats": "9f64370b95ad2d433f6e7c00f480445195e5e30ac60158a809739de67d508815",
+    "ai": "65c5ce2943e3fcf4a3b5096d2a104710e74f877ab4ec02d220a3297723eea40f",
+    "lists": "b0da3a8846d932b5df1899e7a232dc37b379329363ff99e3ab287e50c29dd754"
+  },
+  "planDigest": "5d2b1a0239b68aeee68da582e3eed1dab8027471fcc6fe684c6c3c969e9cac9e",
+  "seed": 12051302,
+  "seatDeckDigests": [
+    "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+    "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a",
+    "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+    "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb"
+  ],
+  "inspectionSha256": "35bcc435f5a324c49023eda6654cea1beac76f7cc75dc253f06e3964bcfcb978",
+  "attemptSha256": "8f6fd7477ed3886fc62dad8faa384d3093f1bcea1a204aa292d7cb35b1f41751",
+  "childSha256": "bbac77ddf72eb4c99537efd6054f312177602fe1cb0af524b1c90a139359ed51",
+  "result": {
+    "id": "0/0/control",
+    "status": "NORMAL",
+    "startingSeat": 1,
+    "winnerSeat": 4,
+    "outcome": "WIN"
+  }
+}

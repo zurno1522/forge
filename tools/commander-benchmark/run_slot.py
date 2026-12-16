@@ -11,7 +11,7 @@ import tempfile
 import time
 
 from service_scope import exclusive_root, identify_service, verify_empty
-from runtime_inputs import file_hash, snapshot_classpath
+from runtime_inputs import file_hash, snapshot_classpath, verify_inputs
 from process_boundary import supervise
 from report import classify, valid_seat
 from schedule import build_schedule, digest, load_json, unique_fields
@@ -158,13 +158,10 @@ def checked_config(plan, config):
                 raise ValueError("missing or invalid inspected printing digest")
         elif "printingsDigest" in entry:
             raise ValueError("printing verification requires COMMANDER_DEV_EXECUTION_V2")
-    for files in (deck_files.values(), config["buildFiles"]):
-        if not files:
-            raise ValueError("missing frozen input files")
-        for item in files:
-            path = Path(item["path"])
-            if not path.is_absolute() or file_hash(path) != item["sha256"]:
-                raise ValueError(f"frozen input differs: {path}")
+    if any(entry.get("kind", "FILE") != "FILE" for entry in deck_files.values()):
+        raise ValueError("expected individual deck files")
+    verify_inputs(deck_files.values())
+    verify_inputs(config["buildFiles"])
 
 
 def run_slot(plan, config, key, root, service_unit=None):

@@ -124,6 +124,22 @@ record. A legacy V1 configuration retains its original list-level checks.
 Pinning collector numbers changes deck-loading RNG consumption, so reserve
 these runs separately from comparisons on older builds.
 
+New first-run configurations include a DIRECTORY_TREE_V1 SHA-256 for each of
+cardsfolder, tokenscripts, editions, setlookup, blockdata, formats, ai and
+lists under forge-gui/res. Traverse each directory in sorted name order,
+depth first. For each file hash its UTF-8 relative path with slash separators,
+a zero byte and the raw SHA-256 of its contents into the running digest.
+Reject symbolic links and special files. Empty directories contribute no bytes.
+The helper verifies the same inputs before and after inspection. The runner
+checks them before reserving a slot and before accepting a normal result.
+An edit reverted between checks can escape detection. These checks cover
+the listed shipped resources only. Custom profiles, other local assets and
+the JVM still need separate provenance for campaign qualification. Earlier
+file-only configurations keep their original verification scope.
+A [first-run control](../assessments/F4-E2-T1/resource-tree-check.json)
+on development seed 12051302 passed inspection, registration and the
+post-game checks across all eight trees.
+
 The V2 rules check retained in V3 reports the loaded engine's commander, count, color-identity and
 copy-limit conformance result alongside the list of regular-pool cards rejected
 by its Commander card filter. Both checks are needed: a structurally legal deck

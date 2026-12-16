@@ -36,7 +36,7 @@ host qualification, power-matched list selection and frozen evaluation splits.
 | wallSeconds, gameSeconds, cleanupSeconds | Positive finite wall, released-game and administrative cleanup limits |
 | propertiesDigest | SHA-256 of the canonical inspected properties object, common to all seats |
 | deckFiles | Object keyed by canonical inspected deck digest, each value containing an absolute path, raw file sha256 and (in V2) printingsDigest for the inspected resolvedPrintings object |
-| buildFiles | Nonempty array of path/sha256 entries for the executable build and resources used |
+| buildFiles | Nonempty array of absolute path/sha256 entries. Omit kind for a file or use DIRECTORY_TREE_V1 for a resource directory. |
 
 The first-run helper uses Forge's inspected collector numbers to write a copy
 of each deck in the work directory. V2 checks the registered cards and their
@@ -44,6 +44,14 @@ printings against the scheduled deck at each seat before starting the game.
 A mismatch produces INVALID_EVIDENCE. Use a new directory after rebuilding.
 The new configuration has a separate identity because resolving artwork can
 consume random numbers during deck loading.
+
+New first-run configs also bind the shipped card scripts, tokens, editions,
+set lookups, block data, formats, AI and list files. Use
+`runtime_inputs.tree_hash(path)` for a directory. Preparation checks the
+same trees on both sides of inspection. An edit before launch refuses the
+slot. An edit detected after play invalidates an otherwise normal result.
+Keep the checkout unchanged throughout. Older file-only configs retain their
+original checks. Prepare a fresh directory to include the new checks.
 
 For canonical JSON digests use `schedule.digest(value)` (UTF-8, sorted keys,
 compact separators, literal Unicode). Use `run_slot.file_hash(path)` for raw

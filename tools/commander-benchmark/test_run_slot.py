@@ -13,7 +13,7 @@ import unittest
 
 from report import analyze, collect_attempts
 from resource_report import summarize
-from runtime_inputs import file_hash
+from runtime_inputs import file_hash, tree_hash
 from run_slot import recover_slot, run_slot
 from service_scope import exclusive_root, host_identity
 from schedule import digest
@@ -75,6 +75,8 @@ with path.open('x') as stream:
         stream.write('{"partial":')
         stream.flush()
         time.sleep(5)
+    if mode == 'change-rules':
+        pathlib.Path('cardsfolder/new.txt').write_text('new card')
     if mode == 'wrong-seat':
         activity[1]['search'].update(started=1, returned=1, returnedReasons={'test':1})
     print(json.dumps(row), file=stream)
@@ -133,6 +135,33 @@ class SlotTest(unittest.TestCase):
             outcome = json.loads(result.stdout)["result"]
             self.assertEqual(outcome["status"], expected)
             self.assertIsNone(outcome["winnerSeat"])
+
+    def test_changed_card_scripts_block_launch_or_invalidate_a_completed_game(self):
+        self.configure("change-rules")
+        folder = self.work / "cardsfolder"
+        folder.mkdir()
+        card = folder / "card.txt"
+        card.write_text("original")
+        path = self.work / "config.json"
+        cfg = json.loads(path.read_text())
+        cfg["buildFiles"].append(dict(kind="DIRECTORY_TREE_V1", path=str(folder), sha256=tree_hash(folder)))
+        path.write_text(json.dumps(cfg))
+        self.plan["executionConfigDigest"] = digest(cfg)
+        (self.work / "plan.json").write_text(json.dumps(self.plan))
+
+        card.write_text("modified")
+        refused = self.run_attempt()
+        self.assertEqual(refused.returncode, 2)
+        self.assertIn("frozen input differs", refused.stderr)
+        self.assertFalse((self.work / "runs" / digest(self.plan) / "0/0/candidate").exists())
+
+        card.write_text("original")
+        changed = self.run_attempt()
+        self.assertEqual(changed.returncode, 1, changed.stderr)
+        receipt = json.loads(changed.stdout)
+        self.assertIn("frozen input differs", receipt["error"])
+        self.assertEqual(receipt["result"]["status"], "INVALID_EVIDENCE")
+        self.assertIsNone(receipt["result"]["winnerSeat"])
 
     def test_active_marker_prevents_launch_without_consuming_the_waiting_slot(self):
         self.configure("normal")
