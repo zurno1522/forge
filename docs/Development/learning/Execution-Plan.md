@@ -49,6 +49,14 @@ development lists. Power selection and the final split audit remain. The remaini
    after PR-012 reproduced missed lethal with two different creatures.
    Keep older results separate. Reassess matchup power with the corrected
    build before freezing the corpus or choosing resource limits.
+   F4-E2-T1-ST3 next checks the four heuristic control rotations for
+   development seed 26668192293484 (opponent order 4) and fresh seed
+   62798860865694 (order 2) using the corrected build. Keep replays
+   separate and reserve the new seed. Review winners and actual starters
+   by list, timeouts, and any recurrence of the Double warning.
+   Add a reproducible seat-to-deck breakdown to avoid manual rotation errors.
+   Verify it with rotated seats, unknown outcomes and the actual receipts.
+   Further hardware testing is deferred by user direction.
    The [initial inventory](Commander-Corpus-and-Rotation.md#retained-seed-inventory)
    reserves 38 seeds. Preflight checks all named sources, effective aliases
    and malformed inventories. Check additional local histories before freeze.

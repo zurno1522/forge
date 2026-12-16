@@ -57,12 +57,20 @@ python3 tools/commander-benchmark/run_slot.py plan.json config.json 0/0/control 
 python3 tools/commander-benchmark/run_slot.py plan.json config.json 0/0/candidate runs
 python3 tools/commander-benchmark/report.py plan.json runs --alpha 0.05
 python3 tools/commander-benchmark/resource_report.py plan.json runs
+python3 tools/commander-benchmark/rotation_report.py plan.json runs inspection.json
 python3 -B -m unittest discover -s tools/commander-benchmark
 ```
 
 The confidence level above is an example. The [outcome analysis](../../docs/Development/learning/Commander-Outcome-Analysis.md)
 specifies the independent-block assumption and the decisions required before a
 strength claim.
+
+The rotation report matches the four inspected decklists by digest, then
+uses the schedule to translate each starter and winner into a deck. Labels
+A through D follow the plan's deck order, with A as the focal list. Check
+`arms.control.games` and `arms.candidate.games` for individual results.
+A known starter can survive a timeout. A missing winner must be interpreted
+alongside the status and outcome.
 
 The resource report reads the parent attempt directory. It preserves missing
 assignments, groups observed process costs by arm and visible host settings,

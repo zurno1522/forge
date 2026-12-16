@@ -91,6 +91,21 @@ sampling procedure. The plan digest scopes slot IDs to their exact assignment.
 
 Review of the report handoff found that two schedules with identical seeds and seats could otherwise pool results across different builds or operating limits. The required configuration digest now scopes the plan and each result to that execution contract. Reuse the exporter’s deckSha256 for names, counts and sections. Bind exact deck files, printings and ruleset separately in the execution manifest.
 
+## Reviewing seat rotations
+
+Run `python3 tools/commander-benchmark/rotation_report.py plan.json runs inspection.json`
+to generate COMMANDER_ROTATIONS_V1. It uses the same immutable parent receipts
+as the outcome report and preserves every slot in each arm. The four canonical
+deck IDs map to A through D in plan order. A partner pair shares a single
+label. Two lists with the same commander keep distinct IDs. Inspection supplies
+names only after its deck digests match the plan. Each game's seat order
+comes from the scheduled block permutation and rotation.
+
+Use `byDeck` to compare starts, wins, wins when starting and unresolved games
+with an observed starter. Missing starts are counted separately. Natural draws
+are verified games. A timeout can supply a start but never a win or draw.
+The report is descriptive. Its rows do not increase the independent seed count.
+
 ## Inspecting candidate decklists
 
 Inspection V3 adds a per-seat `resolvedPrintings` inventory to `formatChecks`.
