@@ -633,8 +633,9 @@ after the repair. See [PR-012](../Upstream-PR-Candidates.md#pr-012--unleash-fury
 **ST3 Complete (scoped), design only.** The [feasibility review](Commander-Outcome-Analysis.md#planning-an-evaluation-for-a-weekly-pod)
 records the three evidence levels, weekly time constraint and full-run yield
 goal. The worked comparison shows why completion and precision need separate
-criteria. **ST4 Planned** for paired interval validation under known effects
-and missing outcomes before selecting numeric criteria. The existing report
+criteria. **ST4 Complete (scoped)** for a [paired interval comparison](Commander-Outcome-Analysis.md#paired-block-interval-review)
+under known effects, correlated rotations and missing outcomes. Representative
+calibration remains open. The existing report
 and held-out evaluation rules remain in force.
 
 ## F4-E4-T4 — File-based campaign management

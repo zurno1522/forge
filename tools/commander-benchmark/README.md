@@ -139,3 +139,17 @@ seed, so this fresh-sample check would reject that example.
 python3 tools/commander-benchmark/schedule.py plan.json \
   --prior-inventory docs/Development/assessments/F4-E2-T1/development-seeds.json
 ```
+
+## Comparing intervals on a fixed schedule
+
+```bash
+python3 tools/commander-benchmark/paired_report.py plan.json runs --alpha .05
+python3 tools/commander-benchmark/study_intervals.py > synthetic.json
+```
+
+The first command also accepts a V1 dispositions file in place of runs.
+It retains the V1 baseline, counts complete seed blocks and reports a
+development-only mixture interval with all assigned blocks. Array order
+follows plan order. The second command simulates known effects without
+starting Forge. See the [method and limitations](../../docs/Development/learning/Commander-Outcome-Analysis.md#paired-block-interval-review).
+Neither command selects a winner or authorizes stopping an evaluation early.

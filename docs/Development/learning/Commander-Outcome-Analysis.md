@@ -180,3 +180,85 @@ against a time cap and an explicit missing-outcome allowance per arm.
 Keep the fixed-schedule rule during this review. Any sequential rule needs
 separate validation before repeated looks can support a claim. No replacement
 estimator, numerical gate or campaign size is approved by these examples.
+
+## Paired block interval review
+
+F4-E3-T1-ST4 adds a separate [development report](../../../tools/commander-benchmark/paired_report.py)
+and leaves V1 scoring and its Hoeffding interval unchanged. The new report
+uses the same validated dispositions. Each independent seed supplies one
+observation X in [−1,1], the candidate minus control win fraction over
+four rotations. The observed block endpoints L and U use the same
+worst-case unknown assignments as V1. They always satisfy L ≤ X ≤ U.
+The two sample standard deviations describe these endpoints. A single
+seed has no sample deviation. Never count replays as additional seeds.
+
+### Why the mixture works
+
+For a proposed mean m in (−1,1) and a fixed fraction f between zero and
+one, multiply the following factors over the blocks.
+
+```
+1 + f (L − m) / (1 + m)
+```
+
+Each factor is positive, increases with L and decreases with m. Replacing
+L by the unseen X can only increase the product. If the independent X
+values have common mean at most m, the expectation of the complete product
+is at most one by independence. This remains true with different means
+averaging at most m by the arithmetic–geometric mean inequality. The
+pointwise comparison allows missingness to depend on outcomes. It assumes
+a well-defined bounded game outcome for each assignment and independent
+underlying blocks. No method here repairs biased seed selection, carryover
+between games or a changed policy.
+
+Average the eight products for the fixed fractions in the source. By
+Markov's inequality the chance this average reaches 2/alpha at the true
+mean is at most alpha/2. Invert by bisection to bound the mean from below.
+Apply the same construction to −U to get the upper bound. A union bound
+covers both tails. Products are evaluated in log space. Perfect agreement
+still yields positive uncertainty. The method exploits pairing through the
+full distribution of block differences. It needs no normal approximation.
+Keep a fixed schedule. Never pick the tighter method after observing
+results or use repeated interim comparisons to declare victory.
+
+### Development evidence
+
+[Fixed-seed synthetic results](../assessments/F4-E3-T1/intervals.json)
+come from [study_intervals.py](../../../tools/commander-benchmark/study_intervals.py).
+Each row has 1,000 trials at nominal 95% confidence. The default pair has
+25% control wins, 25% plus the stated gain for the candidate, and 12.5%
+joint wins. Rotations are independent in the default scenario and identical
+within a seed under shared. Rare uses independent 0.5% wins. Identical
+copies each control outcome. Missing masks each arm independently.
+The targeted masks hide a fraction of candidate wins or nonwins only.
+The output counts coverage, lower bounds above zero and lower bounds above
+five points. Widths are full intervals in win-rate units.
+
+| Blocks | Assigned games | True gain | Mixture above zero | Hoeffding above zero | Mixture above five points |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 327 | 2,616 | 5 points | 570 | 0 | 0 |
+| 981 | 7,848 | 0 points | 1 | 0 | 0 |
+| 981 | 7,848 | 5 points | 989 | 0 | 1 |
+| 981 | 7,848 | 8 points | 1,000 | 234 | 475 |
+| 1,875 | 15,000 | 3 points | 930 | 0 | 0 |
+| 1,875 | 15,000 | 5 points | 1,000 | 25 | 1 |
+| 1,875 | 15,000 | 8 points | 1,000 | 998 | 884 |
+
+At 981 blocks and a five-point gain the mixture detected a positive
+difference in 292 trials with perfectly correlated rotations and 868 with
+1% missing in each arm. Hiding 10% of the candidate's wins reduced
+detections to 135. Hiding 10% of its losses left 990 detections because
+unknown candidate games already score zero at the lower endpoint.
+These are separate samples. This sensitivity makes a universal game target
+premature. Monte Carlo proportions based on 1,000 trials have sampling
+standard errors up to 1.6 percentage points. The unit tests also enumerate
+the exact binomial probabilities for 64 perfectly correlated blocks.
+
+The two [historical development blocks](../assessments/F4-E4-T1/commander-development-rotations.json)
+were checked separately against their parent receipts. H/H had assigned
+bounds [−0.25, 0.25] and mixture bounds about [−0.994, 0.994]. H/M had
+[0, 0] and about [−0.991, 0.991]. V1 returned [−1, 1] for both. Neither
+supplies enough seeds to estimate practical power. F4-E4-T1-ST3 should
+measure paired variability and completion per arm on representative
+development blocks. F4-E3-T1 retains final method and threshold selection
+after calibration. No held-out decision rule changed.
