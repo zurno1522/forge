@@ -368,3 +368,86 @@ interaction, plan execution and completion across fresh blocks. Flag a pilot
 that repeatedly misses its own lines separately from a construction mismatch.
 Retain matchup outcomes separately from both. A low win rate alone cannot
 justify dropping a difficult deck. Recheck the profile and floor after a swap.
+
+### December 2026 expectations and pod selection
+
+**F4-E2-T1-ST3, source review.** Start with the game the pod wants to play.
+Record that expectation before comparing lists. The
+[December 14 update](https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026)
+and [one-page chart](https://media.wizards.com/2026/images/daily/Commander%20Brackets_12.14.2026_Hsdj38dhhD.pdf)
+supply the current defaults for this review. The [original Q&A](https://magic.wizards.com/en/news/announcements/introducing-commander-brackets-beta)
+explains why an exceptionally strong list with zero Game Changers can still
+belong at a stronger table. Use the December descriptions where the older
+names, precon comparisons and combo guidance differ.
+
+| Bracket | Experience the table expects | Approximate setup before losing | Game Changers |
+| --- | --- | --- | --- |
+| 1 Exhibition | Theme or novelty takes precedence, even at a cost in efficiency | 9 turns | None |
+| 2 Battlecruiser | Low early pressure, focused plans and wins visible several turns ahead | 8 turns | None |
+| 3 Clash | Consistent engines, frequent disruption and a developed position converted into a win over a turn or two | 7 turns | Up to 3, no Permanent Fast Mana |
+| 4 High-Power | Explosive play and abrupt wins from little board presence | 5 turns | Up to 6 total, including at most 3 Permanent Fast Mana |
+| 5 Unlimited | Victory is paramount. Includes cEDH and other highly optimized play | Any turn | Unrestricted |
+
+The [format page](https://magic.wizards.com/en/formats/commander#brackets)
+allows the table to agree on exceptions. Brackets 1–3 ordinarily avoid
+intentional two-card loops, locks or wins and plans to take multiple extra
+turns. Brackets 1–4 ordinarily avoid mass land denial. A single Time Warp
+with a plan to recur it can matter more than the raw count. A combo made
+possible by an opponent's stolen card says little about the original build.
+Sol Ring is outside the Permanent Fast Mana category. Format legality is a
+separate check, including for Unlimited.
+
+#### What the benchmark should report
+
+1. **Intended experience.** Save the guidance date, pod target, deckbuilder's
+   intent when known, curator's reasoning and any agreed departures. Leave
+   unknown intent open. Keep these notes outside pilot observations.
+2. **List evidence.** Report matched cards and categories, plausible two-card
+   lines, extra-turn recursion and land denial with reasons. Distinguish
+   possible, intended and incidental interactions. Record conflicts for
+   review without silently changing the declared bracket or game legality.
+3. **Observed play.** For each deck, review early pressure, disruption,
+   consistency and how much warning opponents had before a decisive play.
+   Count each player's own turns before elimination separately from the
+   winner's turns and the global turn number. Retain censored outcomes.
+   Timing is descriptive. A slow pilot or an interrupted game can conceal a
+   fast plan. Preserve the pilot, deck and matchup identities separately.
+
+For Doctor/Yasmin, the Doctor Who theme alone tells us little about whether
+theme displaced stronger choices. A useful first question is whether the pod
+usually sees several turns of incremental pressure (Battlecruiser) or faces
+consistent disruption followed by a quick conversion of an established
+board (Clash). Compare the Doctor's exile payoffs, Emmara's token buildup,
+the Ur-Dragon's discounted threats and Atarka's burst damage on those terms.
+Last Night Together gives an extra combat. It does not give an extra turn.
+An opposing spell cast through Etali can produce an incidental interaction.
+Keep all four assignments provisional until the intended experience and
+representative play agree or the curator explains the difference.
+
+#### Version review and gaps
+
+Compared the five category lists in the December article with the branch at
+`052e0c23863`. They contain 59 distinct names versus 53 in Forge, with ten
+additions and four removals. Matched the pinned main and commander sections
+by name, normalizing Tergrid's double-faced spelling. All four 100-card
+pools had zero Game Changers under both lists. That finding leaves the
+bracket open. Earlier native minima describe the historical build only.
+
+* **F4-E2-T1-ST3, before freezing lists.** Preserve the dated guidance and
+  deck rationale alongside the exact rules snapshot. Recheck the difference
+  between printed requirements and actual play after each proposed change.
+  The previous [rotation](../assessments/F4-E2-T1/heuristic-rotation.json)
+  ended at global turn 33 in one game while the players took 7–9 turns
+  apiece. A single global cutoff would misrepresent the experience.
+* **Forge maintenance, separate from qualification.** The
+  [calculator](../../../forge-gui/src/main/java/forge/deck/CommanderBracketCalculator.java)
+  tops out at 4 and distinguishes early and late combos. The
+  [generator](../../../forge-gui/src/main/java/forge/deck/DeckgenUtil.java)
+  skips filtering for a requested maximum of 4. The same gaps exist at
+  [upstream 8942980](https://github.com/Card-Forge/forge/tree/8942980ab838742a6d0c4204b0a6dcbce7804572).
+  Recheck both consumers before any rule update. The
+  [December ban announcement](https://magic.wizards.com/en/news/announcements/commander-banned-and-restricted-december-14-2026)
+  separately unbanned Griselbrand and Sylvan Primordial. Both remain in
+  this branch's banned list and are absent from the
+  [upstream banned list](https://github.com/Card-Forge/forge/blob/8942980ab838742a6d0c4204b0a6dcbce7804572/forge-gui/res/formats/Casual/Commander.txt).
+  Reconcile that upstream change before testing lists containing either.

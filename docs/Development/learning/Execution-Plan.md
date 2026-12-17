@@ -25,7 +25,11 @@ F4-E3-T1-ST3 records the [one- to two-week budget and yield goals](Commander-Out
 The next statistical design item is F4-E3-T1-ST4, comparing paired block
 intervals with the current bound under missing outcomes before selecting
 success criteria. F4-E2-T1-ST3 now has a [bracket and deck profile review](Commander-Corpus-and-Rotation.md#bracket-and-deck-profile-review).
-All four native minima were 1. Curated bracket assignments remain open.
+The [December 14 review](Commander-Corpus-and-Rotation.md#december-2026-expectations-and-pod-selection)
+found zero Game Changers in each pinned list. Record the intended pod
+experience, flag list conflicts and examine actual play before selection.
+Legacy numeric minima cannot settle the bracket. Keep the Forge rules and
+generation changes separate from this design review.
 F4-E4-T4-ST1 defines [file-based campaign progress](Commander-Campaign-Lifecycle.md)
 and the boundary with F4-E4-T3 service recovery. ST2 is planned for a
 development controller that pauses between games. No campaign, hardware retest or learner is selected.
