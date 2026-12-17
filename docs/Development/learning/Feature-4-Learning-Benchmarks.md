@@ -627,3 +627,12 @@ lethal attacks and a blocked trade. The targeted Java suite passed 21 cases.
 Target restrictions, scripted fixed amounts and resolution are unchanged. Other effects and unobserved strategic
 tradeoffs remain outside this fix. Separate receipts produced before and
 after the repair. See [PR-012](../Upstream-PR-Candidates.md#pr-012--unleash-fury-in-commander-development-play).
+
+## F4-E3-T1-ST3 and ST4 — Practical evaluation budget
+
+**ST3 Complete (scoped), design only.** The [feasibility review](Commander-Outcome-Analysis.md#planning-an-evaluation-for-a-weekly-pod)
+records the three evidence levels, weekly time constraint and full-run yield
+goal. The worked comparison shows why completion and precision need separate
+criteria. **ST4 Planned** for paired interval validation under known effects
+and missing outcomes before selecting numeric criteria. The existing report
+and held-out evaluation rules remain in force.

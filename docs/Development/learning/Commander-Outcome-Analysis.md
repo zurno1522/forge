@@ -89,3 +89,94 @@ confidence, precision, reliability and resource gates.
 
 [Report command](../../../tools/commander-benchmark/report.py) ·
 [Outcome tests](../../../tools/commander-benchmark/test_report.py)
+
+## Planning an evaluation for a weekly pod
+
+**F4-E3-T1-ST3, feasibility review.** Aim to answer a practical deck or pilot
+question within 7 to 14 calendar days on a shared personal computer. The owner
+accepts wide uncertainty for exploration and wants at least 13,000 verified
+games in a full run of roughly 14,000 to 15,000 assignments. This is a desired
+yield for that scale. Smaller development studies are useful. Always show the
+actual budget, outcomes and uncertainty. Do not extend a fixed evaluation until
+it has enough wins or completed games.
+
+### Three levels
+
+| Level | Purpose | Decision supported |
+| --- | --- | --- |
+| Development | Check assignment, completion, game plans and obvious regressions on exposed seeds. | Diagnose an issue or select an idea to explore. Report descriptive results even for short runs. |
+| Qualification | Use fresh development blocks and a fixed candidate. Check costs, reliability by arm and paired uncertainty. | Decide whether a candidate merits independent confirmation. A promising estimate can still be inconclusive. |
+| Confirmation | Freeze a single question, method, threshold, reliability, schedule and stopping rule before seeing held-out results. | Support a bounded improvement claim only if all gates pass. Report inconclusive otherwise. |
+
+Qualification here describes evidence for a candidate. It is separate from
+proving the host can safely supervise a game. The levels do not change the
+existing development, calibration and evaluation partition contract. Repeated
+tuning consumes development data. Never promote it to confirmation.
+
+**Proposed starting interpretation, pending owner selection.** Use an absolute
+gain of 5 percentage points as a worthwhile pilot improvement in this pod.
+A change from 25% to 30% is one additional expected win per 20 games, or 20%
+relative growth. The 25% is an example. Estimate the actual baseline. For a
+card substitution, a smaller effect may matter and require more data.
+An interval from +1 to +9 points supports a positive effect but leaves a
+5-point minimum uncertain. Under the current rule a claim of more than five
+points needs a lower bound above five. Keep practical size, evidence for
+any gain and uncertainty about the minimum distinct.
+
+### Time and precision
+
+The examples assume one worker at 77 seconds per assigned game, with no
+extra overhead. Round down to full eight-game blocks. Actual plans must use
+measured end-to-end costs for each arm, including startup and failure costs.
+The last column uses the existing conservative 95% sampling rule with no
+missing outcomes. Confidence and working hours are examples only.
+
+| Days | Active hours per day | Blocks | Games | Sampling radius in percentage points |
+| ---: | ---: | ---: | ---: | ---: |
+| 7 | 8 | 327 | 2,616 | 15.02 |
+| 7 | 12 | 490 | 3,920 | 12.27 |
+| 14 | 8 | 654 | 5,232 | 10.62 |
+| 14 | 12 | 981 | 7,848 | 8.67 |
+| 14 | 16 | 1,309 | 10,472 | 7.51 |
+| 14 | 24 | 1,963 | 15,704 | 6.13 |
+
+At 15,000 games, 1,875 independent blocks give a 95% radius of 6.27 points.
+An observed +5 points with full completion gives about −1.27 to +11.27.
+Even 90% gives a 5.65-point radius. These are sufficient conservative
+bounds, not a determination of the smallest detectable effect. An effect
+size, a confidence level and the probability of detecting that effect are
+different planning inputs.
+
+### Why yield alone cannot qualify the result
+
+13,000 verified out of 14,000 is 92.86% completion. Out of 15,000 it is
+86.67%. Under the assigned-game scoring rule, the width contributed by
+unknowns equals the sum of both arms' missing fractions before clipping.
+Even 95% completion in each arm leaves ten points of width before sampling
+uncertainty. Report each arm's failures by cause and any imbalance.
+
+For example, give each arm 7,500 assignments with 6,500 verified. Suppose
+the control wins 1,625 and the candidate wins 1,950. The observed rates
+among completed games are 25% and 30%. Assigning the unknowns in both
+extreme directions gives (325 − 1,000) / 7,500 through (325 + 1,000) / 7,500,
+or **−9.00 to +17.67 points** even before sampling error. The yield target
+passes while the direction of the effect remains unresolved.
+
+### Next method review
+
+F4-E3-T1-ST4 should compare the existing bound with an interval using the
+observed variability of paired block differences. For scale only, if complete
+independent blocks had standard deviation 0.30, the large-sample approximation
+1.96 × 0.30 / sqrt(1,875) would give a 1.36-point radius. This assumed
+variability has not been measured. A bootstrap must resample whole blocks.
+For missing results, preserve both endpoint estimates and account for joint
+uncertainty. Dropping incomplete pairs can favor a policy that times out.
+
+Use known-effect simulations and paired development evidence to check false
+positives, coverage, power and interval width under correlated rotations,
+rare wins, zero variability, and unequal or outcome-dependent failures.
+Specify when a method cannot be trusted. Compare achievable precision
+against a time cap and an explicit missing-outcome allowance per arm.
+Keep the fixed-schedule rule during this review. Any sequential rule needs
+separate validation before repeated looks can support a claim. No replacement
+estimator, numerical gate or campaign size is approved by these examples.

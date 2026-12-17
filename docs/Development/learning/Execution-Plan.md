@@ -19,6 +19,18 @@ individual deck has been selected. See the [scope decisions](Benchmark-Scope-Dec
 4. F4-E4-T3-ST1 delivers the [strict child and disposition contract](Strict-Benchmark-Child-Contract.md). ST3 now has a real Linux direct-child/descendant termination boundary. ST2 qualifies the native worker boundary with a real forked-JVM exit. ST3 integrates the development child and durable attempt receipts. ST4 verifies loss of the slot supervisor under a live outer owner. ST5 now censors completions first observed after deadline even if the child exited cleanly. Recovery after outer-owner loss remains open.
 5. F4-E2-T1-ST1 delivers the [corpus and seat schedule](Commander-Corpus-and-Rotation.md). ST2 now materializes and validates the paired schedule. Actual corpus/power and seed selection remain under ST3.
 
+### Design decisions before further qualification
+
+Record the user's evaluation constraints before implementation. F4-E3-T1-ST3
+records the [one- to two-week budget and yield goals](Commander-Outcome-Analysis.md#planning-an-evaluation-for-a-weekly-pod).
+The next statistical design item is F4-E3-T1-ST4, comparing paired block
+intervals with the current bound under missing outcomes before selecting
+success criteria. F4-E2-T1-ST3 checks the Commander bracket evidence against the four
+profiles. F4-E4-T4 defines file-based campaign progress and the boundary with
+F4-E4-T3 service recovery. No campaign, hardware retest or learner is selected.
+
+### Deployment and study gates
+
 The [development rotation review](Commander-Rotation-Development-Review.md)
 reconciles all 16 assignments. F4-E4-T1-ST5 now preserves an observed
 first turn across timeout and is verified in a real killed game. F4-E2-T1-ST3 now exposes native list conformance and has checked all four
