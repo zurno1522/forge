@@ -185,7 +185,9 @@ command after inspection continues with the next untouched slot. Exit 2
 means the controller could not safely proceed.
 
 Keep the same paths, build, runner, rules, plan, config, and alpha across
-sessions. Never edit or delete campaign files to resume. An unresolved
+sessions. Keep the entire campaign directory, including the separate
+`receipts/` checksums. A missing game or changed receipt blocks restart.
+Never edit or delete campaign files to resume. An unresolved
 `active` marker blocks launch, even if a receipt exists. This serial
 development tool does not recover a killed supervisor or an interrupted
 machine. See the [campaign lifecycle](../../docs/Development/learning/Commander-Campaign-Lifecycle.md).

@@ -653,3 +653,7 @@ Forge replay. **ST3 Blocked** pending T3-ST4 service qualification before
 binding campaign slots to managed services.
 The initial scope excludes resuming a live game and automatic recovery of
 active slots across a reboot. Service qualification remains under T3.
+
+**F4-E4-T4-ST4 Complete (scoped)** for a [separate receipt inventory](Commander-Campaign-Lifecycle.md#receipt-inventory-review)
+that blocks repeat launches after loss of the latest game directory and
+detects inconsistent resource records on restart.

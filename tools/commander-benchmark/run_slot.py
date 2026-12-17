@@ -191,7 +191,7 @@ def slot_command(config, plan_id, slot, child_file, classpath):
             *(config["deckFiles"][d]["path"] for d in slot["seats"])]
 
 
-def run_assigned(plan, config, plan_id, slot, runs, scope, preparation_start):
+def run_assigned(plan, config, plan_id, slot, runs, scope, preparation_start, *, before_release=None):
     """Run a materialized assignment with exclusive admission in a fresh supervisor."""
     key = slot["id"]
     checked_config(plan, config)
@@ -288,6 +288,8 @@ def run_assigned(plan, config, plan_id, slot, runs, scope, preparation_start):
     if child_file.is_file():
         evidence["childSha256"] = file_hash(child_file)
     write_once(work / "attempt.json", evidence)
+    if before_release is not None:
+        before_release(evidence)
     active.unlink()
     return evidence
 

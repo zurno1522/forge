@@ -89,6 +89,25 @@ class CampaignTest(SlotFixture):
         self.assertIn("child evidence", self.launch(code=2))
         self.assertFalse((self.base / "0/0/control").exists())
 
+    def test_loss_of_last_slot_directory_cannot_repeat_a_completed_game(self):
+        self.configure("normal")
+        self.launch("--max-games", "2")
+        last = self.base / "0/0/control"
+        last.rename(self.work / "displaced")
+        self.assertIn("receipt", self.launch("--max-games", "1", code=2))
+        self.assertFalse(last.exists())
+        self.assertFalse((self.base / "0/1").exists())
+
+    def test_plausible_resource_edit_stops_admission_before_next_game(self):
+        self.configure("normal")
+        self.launch("--max-games", "1")
+        path = self.base / "0/0/candidate/attempt.json"
+        receipt = json.loads(path.read_bytes())
+        receipt["process"]["userCpuSeconds"] += 1
+        path.write_text(json.dumps(receipt))
+        self.assertIn("receipt", self.launch("--max-games", "1", code=2))
+        self.assertFalse((self.base / "0/0/control").exists())
+
     def test_no_overwrite_or_reordering_after_a_gap_in_receipts(self):
         self.configure("normal")
         self.launch("--max-games", "2")
@@ -117,6 +136,24 @@ class CampaignTest(SlotFixture):
         self.assertEqual(row["status"], "NORMAL")
         self.assertEqual(summary["reason"], "PAUSE_REQUESTED")
         self.assertEqual(summary["nextSlot"], "0/0/control")
+        self.assertFalse((slot.parent / "control").exists())
+
+    def test_failure_to_publish_checksum_retains_marker_and_receipt(self):
+        self.configure("pause-control")
+        slot = self.base / "0/0/candidate"
+        with subprocess.Popen(self.command(), cwd=self.work, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                              text=True) as job:
+            deadline = time.monotonic() + 5
+            while not (slot / "in-game").exists() and time.monotonic() < deadline and job.poll() is None:
+                time.sleep(.01)
+            self.assertTrue((slot / "in-game").exists())
+            (self.work / "runs/receipts").rmdir()
+            (slot / "finish").touch()
+            _, stderr = job.communicate(timeout=10)
+        self.assertEqual(job.returncode, 2, stderr)
+        self.assertTrue((self.work / "runs/active").exists())
+        self.assertEqual(json.loads((slot / "attempt.json").read_bytes())["result"]["status"], "NORMAL")
+        self.assertIn("active", self.launch(code=2))
         self.assertFalse((slot.parent / "control").exists())
 
     def test_interrupted_outcomes_remain_unknown_without_retry(self):

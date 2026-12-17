@@ -48,10 +48,9 @@ No formal campaign, hardware retest or learner is selected.
 1. **F4-E4-T3-ST6 Complete (scoped).** [Service recovery](Strict-Benchmark-Child-Contract.md#recovery-evidence-review)
    now reconciles published games with frozen assignments, release and child
    evidence. Interrupted recovery preserves the original failure receipt.
-2. **F4-E4-T4-ST4 In progress.** Check whether loss of the most recent assignment
-   directory permits a repeat launch. Require a durable record outside that
-   directory, and exercise missing or changed evidence across CLI invocations
-   if reproduced.
+2. **F4-E4-T4-ST4 Complete (scoped).** The [receipt inventory](Commander-Campaign-Lifecycle.md#receipt-inventory-review)
+   prevents replay after losing the latest game directory. Tests also cover
+   edited CPU time and failure to publish the checksum.
 3. **F4-E4-T3-ST4 In progress.** Review the deployment probe for false passes
    and document a reproducible host check. The live systemd test still needs
    a user manager and a working unified service hierarchy.

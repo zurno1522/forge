@@ -106,3 +106,22 @@ that proof, F4-E4-T4-ST3 owns integrating managed slots and testing restart
 under that service. Scheduling by machine load, parallel admission and
 hardware sizing remain deferred pending F4-E4-T1-ST3. The statistical
 method and thresholds stay with [F4-E3-T1](Commander-Outcome-Analysis.md#planning-an-evaluation-for-a-weekly-pod).
+
+## Receipt inventory review
+
+**F4-E4-T4-ST4 Complete (scoped).** Removing the last game directory used
+to turn a completed assignment back into the next game. A plausible edit
+to CPU time also passed the consistency checks. The supervisor now records
+the SHA-256 digest of the canonical parent receipt under the separate
+`receipts/` directory before releasing the active marker. This covers
+the disposition, resource measurements and child evidence hash. Restart
+requires exactly one matching digest per attempted slot in addition to
+the assignment, game and process checks.
+
+CLI tests displace the tail directory and change a valid CPU measurement.
+Both halt before launching the next game. Removing the checksum directory
+during play leaves the published attempt and active marker in place. The
+controller-loss test confirms a surviving supervisor publishes both files.
+This protects against independent loss or edits, with the same trusted
+filesystem and cross-boot limits as the original development runner.
+An existing campaign stays tied to its original script hashes.

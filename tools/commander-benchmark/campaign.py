@@ -30,6 +30,19 @@ def check_idle(root):
         raise ValueError("active attempt requires verified cleanup before admission")
 
 
+def checksum_name(key):
+    # V1 slot ids contain two decimal indices and a fixed arm name.
+    return key.replace("/", "-") + ".json"
+
+
+def verified_attempt(base, config, slot, receipt):
+    result = check_attempt(base, config, slot, receipt)
+    checksum = base.parent / "receipts" / checksum_name(slot["id"])
+    if load_json(checksum) != digest(receipt):
+        raise ValueError(f"changed campaign receipt for {slot['id']}")
+    return result
+
+
 def open_campaign(root, plan, config, schedule, alpha):
     check_idle(root)
     checked_config(plan, config)
@@ -43,6 +56,7 @@ def open_campaign(root, plan, config, schedule, alpha):
         if any(root.iterdir()):
             raise ValueError("new campaign requires an empty root")
         base.mkdir()
+        (root / "receipts").mkdir()
         write_once(path, frozen)
     attempts = parent_attempts(schedule, root)
     for filename, value in (("plan.json", plan), ("config.json", config)):
@@ -55,16 +69,27 @@ def open_campaign(root, plan, config, schedule, alpha):
     for slot in slots[len(attempts):]:
         if os.path.lexists(base / slot["id"]):
             raise ValueError(f"reserved slot without receipt: {slot['id']}")
-    return [check_attempt(base, config, slot, attempts[slot["id"]]) for slot in slots[:len(attempts)]]
+    # A prefix alone cannot distinguish an untouched game from a lost tail.
+    checksums = root / "receipts"
+    if {p.name for p in checksums.iterdir()} != {checksum_name(key) for key in attempts}:
+        raise ValueError("campaign receipt inventory differs from published attempts")
+    return [verified_attempt(base, config, slot, attempts[slot["id"]]) for slot in slots[:len(attempts)]]
 
 
 def supervise_one(root, plan, config, plan_id, slot):
     # A fresh process isolates child CPU/RSS accounting and subreaper ownership.
     # Its inherited directory lock also protects the slot if the controller dies.
+    checksum = root / "receipts" / checksum_name(slot["id"])
+
+    def remember(evidence):
+        # Run in the supervisor. A lost controller cannot leave an unrecorded
+        # game, and a failed publication must leave the active marker intact.
+        write_once(checksum, digest(evidence))
+
     pid = os.fork()
     if pid == 0:
         try:
-            run_assigned(plan, config, plan_id, slot, root, None, time.monotonic())
+            run_assigned(plan, config, plan_id, slot, root, None, time.monotonic(), before_release=remember)
         except BaseException:
             traceback.print_exc()
             os._exit(2)
@@ -74,7 +99,8 @@ def supervise_one(root, plan, config, plan_id, slot):
         raise RuntimeError(f"supervisor failed for {slot['id']}, inspect the campaign before resuming")
     check_idle(root)
     base = root / plan_id
-    return check_attempt(base, config, slot, load_json(base / slot["id"] / "attempt.json"))
+    receipt = load_json(base / slot["id"] / "attempt.json")
+    return verified_attempt(base, config, slot, receipt)
 
 
 def run(args):
