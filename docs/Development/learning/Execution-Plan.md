@@ -36,11 +36,11 @@ F4-E4-T4-ST1 defines [file-based campaign progress](Commander-Campaign-Lifecycle
 and the boundary with F4-E4-T3 service recovery. ST2 delivered the
 [serial development controller](Commander-Campaign-Lifecycle.md#serial-development-review).
 ST3 managed admission depends on T3-ST4 live service qualification.
-Next under F4-E2-T1-ST3, characterize the provisional pod from the four
-retained full traces. Reconcile personal turns at first loss and at game
-end with global turns, player identities and prior totals. Exercise extra
-turns, interrupted play and invalid event order. Keep timing descriptive.
-This work cannot select a bracket or replace independent calibration.
+F4-E2-T1-ST3 delivered a [personal turn review](Commander-Corpus-and-Rotation.md#personal-turns-at-elimination).
+All twelve prior traces reconcile, including five games with eliminations
+before timeouts. Retain the provisional lists. The next qualification
+gate is F4-E4-T3-ST4 on a deployment host with live user services.
+Recheck power and disruption on pinned independent rotations after that gate.
 No formal campaign, hardware retest or learner is selected.
 
 ### Deployment and study gates

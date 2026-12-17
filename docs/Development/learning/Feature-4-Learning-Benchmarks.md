@@ -332,6 +332,8 @@ policy patch. Keep their qualification in these concrete campaign prerequisites:
 
 - **F4-E2-T1 — Design corpus partitions and seat/starting-player schedule**
   (In progress). **F4-E2-T1-ST1 Complete (scoped)** for the [corpus and rotation design](Commander-Corpus-and-Rotation.md). **F4-E2-T1-ST2 Complete (scoped)** for materialization/preflight over supplied deck/seed identities. **F4-E2-T1-ST3 In progress**. Native-format inspection and printing checks cover all four development lists.
+  The [personal turn review](Commander-Corpus-and-Rotation.md#personal-turns-at-elimination)
+  reconciles first losses and personal turns across twelve development games.
   The [corrected rotation review](Commander-Corpus-and-Rotation.md#corrected-heuristic-rotations)
   records results by starter and winning deck. A separate first-run control
   verified eight shipped resource trees. The local inventory reserves 62 seeds.

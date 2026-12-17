@@ -451,3 +451,57 @@ bracket open. Earlier native minima describe the historical build only.
   this branch's banned list and are absent from the
   [upstream banned list](https://github.com/Card-Forge/forge/blob/8942980ab838742a6d0c4204b0a6dcbce7804572/forge-gui/res/formats/Casual/Commander.txt).
   Reconcile that upstream change before testing lists containing either.
+
+### Personal turns at elimination
+
+F4-E2-T1-ST3 now has a [turn report](../../../tools/commander-benchmark/turn_report.py)
+and [twelve reviewed games](../assessments/F4-E2-T1/personal-turns.json).
+All twelve trace hashes, player lists, outcomes, global turn counts and
+48 personal turn totals reconcile with the earlier rotation and varied
+neighbor reviews. These are the same three development seeds using Default
+heuristics and unpinned printings. The first four lack a recorded revision.
+
+Each row below gives the first global turn with an observed elimination
+and the number of personal turns ended by each player eliminated that turn.
+The final column counts the winner's personal turns begun, including an
+unfinished winning turn. A dash means an outcome is unknown.
+
+| Seed | Rotation | First loss (global) | Eliminated on that turn (own turns ended) | Last observed global turn | Winner (own turns begun) |
+| --- | ---: | ---: | --- | ---: | --- |
+| 614738025139 | 0 | 40 | Emmara 10 | 46 | Doctor 13 |
+| 614738025139 | 1 | 32 | Emmara 8 | 35 | Atarka 10 |
+| 614738025139 | 2 | 37 | Doctor 9, Emmara 9 | 39 | Ur-Dragon 11 |
+| 614738025139 | 3 | 27 | Emmara 7 | 33 | Atarka 9 |
+| 173614750875403 | 0 | 27 | Emmara 7 | 33 | Doctor 10 |
+| 173614750875403 | 1 | 36 | Doctor 9 | 42 | — |
+| 173614750875403 | 2 | 27 | Doctor 6 | 28 | — |
+| 173614750875403 | 3 | 47 | Doctor 12 | 48 | — |
+| 26668192293484 | 0 | — | None observed | 40 | — |
+| 26668192293484 | 1 | 30 | Doctor 7 | 37 | — |
+| 26668192293484 | 2 | 26 | Ur-Dragon 6 | 34 | Emmara 10 |
+| 26668192293484 | 3 | 30 | Emmara 7 | 37 | — |
+
+The report binds engine player IDs to registered participants at
+`GAME_STARTED` and uses the original participant order for snapshot arrays.
+`firstLoss.participantId` identifies the first loss event. Check all seat
+losses on that global turn for multiple eliminations. Count actual turn
+owners, including consecutive turns. Forge can emit repeated turn ends
+during cleanup. Credit at most one end per turn. First combat damage counts
+positive damage received in combat. It excludes other damage and life loss.
+
+In five of the six timeouts an elimination was already observable. Preserve
+those observations and leave all six winners and draws unknown. In the
+remaining timeout no elimination was seen through global turn 40. Across
+the twelve games, the earliest combat damage in each game landed after
+the recipient had ended two to five turns. The first eliminated players
+had ended six to twelve turns. Emmara was among the first eliminated in
+all four original rotations, then won a game with different neighbors.
+
+**Review.** Keep all four lists provisional. The first loss shifted across
+seating orders and seeds, and half the games were interrupted. Neither a
+deck mismatch nor a seating effect can be isolated from these observations.
+Before selection, F4-E2-T1-ST3 should recheck early pressure and recovery
+from disruption under the pinned lists on independent development blocks
+after F4-E4-T3-ST4 qualification. Record the agreed table experience and
+review decisive plays with the curator. Damage timing alone cannot tell
+whether a developing board gave opponents enough warning.

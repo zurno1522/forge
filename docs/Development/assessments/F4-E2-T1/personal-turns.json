@@ -1,0 +1,1202 @@
+{
+  "version": "COMMANDER_TURNS_V1",
+  "games": [
+    {
+      "traceSha256": "5122223946496d70b630261ccb3f6f715075ce8807386ec40ee63451d3aa7980",
+      "seed": 614738025139,
+      "pilotMode": "HEURISTIC",
+      "engineRevision": "UNKNOWN",
+      "status": "NORMAL",
+      "observedGlobalTurns": 46,
+      "firstLoss": {
+        "globalTurn": 40,
+        "participantId": 2,
+        "turnsBegun": [
+          10,
+          10,
+          10,
+          10
+        ],
+        "turnsEnded": [
+          10,
+          10,
+          10,
+          9
+        ]
+      },
+      "winnerParticipantId": 1,
+      "draw": false,
+      "seats": [
+        {
+          "participantId": 1,
+          "deckSha256": "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+          "commanders": [
+            "The Thirteenth Doctor",
+            "Yasmin Khan"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 13,
+          "turnsEnded": 12,
+          "firstCombatDamageTaken": {
+            "globalTurn": 45,
+            "turnsBegun": 12,
+            "turnsEnded": 12
+          },
+          "loss": null
+        },
+        {
+          "participantId": 2,
+          "deckSha256": "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+          "commanders": [
+            "Emmara, Soul of the Accord"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 10,
+          "turnsEnded": 10,
+          "firstCombatDamageTaken": {
+            "globalTurn": 20,
+            "turnsBegun": 5,
+            "turnsEnded": 5
+          },
+          "loss": {
+            "globalTurn": 40,
+            "turnsBegun": 10,
+            "turnsEnded": 10,
+            "reason": "LifeReachedZero"
+          }
+        },
+        {
+          "participantId": 3,
+          "deckSha256": "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb",
+          "commanders": [
+            "The Ur-Dragon"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 12,
+          "turnsEnded": 12,
+          "firstCombatDamageTaken": {
+            "globalTurn": 43,
+            "turnsBegun": 11,
+            "turnsEnded": 11
+          },
+          "loss": {
+            "globalTurn": 46,
+            "turnsBegun": 12,
+            "turnsEnded": 12,
+            "reason": "LifeReachedZero"
+          }
+        },
+        {
+          "participantId": 4,
+          "deckSha256": "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a",
+          "commanders": [
+            "Atarka, World Render"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 11,
+          "turnsEnded": 11,
+          "firstCombatDamageTaken": {
+            "globalTurn": 22,
+            "turnsBegun": 5,
+            "turnsEnded": 5
+          },
+          "loss": {
+            "globalTurn": 44,
+            "turnsBegun": 11,
+            "turnsEnded": 11,
+            "reason": "LifeReachedZero"
+          }
+        }
+      ]
+    },
+    {
+      "traceSha256": "a58ffcd9138aabc1036f47fd49f334b9060ca6cc79c2db27c4df69303c19d340",
+      "seed": 614738025139,
+      "pilotMode": "HEURISTIC",
+      "engineRevision": "UNKNOWN",
+      "status": "NORMAL",
+      "observedGlobalTurns": 35,
+      "firstLoss": {
+        "globalTurn": 32,
+        "participantId": 3,
+        "turnsBegun": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "turnsEnded": [
+          8,
+          8,
+          8,
+          7
+        ]
+      },
+      "winnerParticipantId": 1,
+      "draw": false,
+      "seats": [
+        {
+          "participantId": 1,
+          "deckSha256": "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a",
+          "commanders": [
+            "Atarka, World Render"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 10,
+          "turnsEnded": 9,
+          "firstCombatDamageTaken": null,
+          "loss": null
+        },
+        {
+          "participantId": 2,
+          "deckSha256": "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+          "commanders": [
+            "The Thirteenth Doctor",
+            "Yasmin Khan"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 9,
+          "turnsEnded": 9,
+          "firstCombatDamageTaken": {
+            "globalTurn": 35,
+            "turnsBegun": 9,
+            "turnsEnded": 9
+          },
+          "loss": {
+            "globalTurn": 35,
+            "turnsBegun": 9,
+            "turnsEnded": 9,
+            "reason": "LifeReachedZero"
+          }
+        },
+        {
+          "participantId": 3,
+          "deckSha256": "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+          "commanders": [
+            "Emmara, Soul of the Accord"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 8,
+          "turnsEnded": 8,
+          "firstCombatDamageTaken": {
+            "globalTurn": 20,
+            "turnsBegun": 5,
+            "turnsEnded": 5
+          },
+          "loss": {
+            "globalTurn": 32,
+            "turnsBegun": 8,
+            "turnsEnded": 8,
+            "reason": "LifeReachedZero"
+          }
+        },
+        {
+          "participantId": 4,
+          "deckSha256": "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb",
+          "commanders": [
+            "The Ur-Dragon"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 8,
+          "turnsEnded": 8,
+          "firstCombatDamageTaken": {
+            "globalTurn": 15,
+            "turnsBegun": 3,
+            "turnsEnded": 3
+          },
+          "loss": {
+            "globalTurn": 34,
+            "turnsBegun": 8,
+            "turnsEnded": 8,
+            "reason": "LifeReachedZero"
+          }
+        }
+      ]
+    },
+    {
+      "traceSha256": "2f026bdddac2159541d0619e6c1d10e94ea20305b9b9e95250a0f5c04f768706",
+      "seed": 614738025139,
+      "pilotMode": "HEURISTIC",
+      "engineRevision": "UNKNOWN",
+      "status": "NORMAL",
+      "observedGlobalTurns": 39,
+      "firstLoss": {
+        "globalTurn": 37,
+        "participantId": 3,
+        "turnsBegun": [
+          10,
+          9,
+          9,
+          9
+        ],
+        "turnsEnded": [
+          9,
+          9,
+          9,
+          9
+        ]
+      },
+      "winnerParticipantId": 1,
+      "draw": false,
+      "seats": [
+        {
+          "participantId": 1,
+          "deckSha256": "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb",
+          "commanders": [
+            "The Ur-Dragon"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 11,
+          "turnsEnded": 10,
+          "firstCombatDamageTaken": {
+            "globalTurn": 14,
+            "turnsBegun": 4,
+            "turnsEnded": 4
+          },
+          "loss": null
+        },
+        {
+          "participantId": 2,
+          "deckSha256": "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a",
+          "commanders": [
+            "Atarka, World Render"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 10,
+          "turnsEnded": 10,
+          "firstCombatDamageTaken": {
+            "globalTurn": 17,
+            "turnsBegun": 4,
+            "turnsEnded": 4
+          },
+          "loss": {
+            "globalTurn": 39,
+            "turnsBegun": 10,
+            "turnsEnded": 10,
+            "reason": "LifeReachedZero"
+          }
+        },
+        {
+          "participantId": 3,
+          "deckSha256": "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+          "commanders": [
+            "The Thirteenth Doctor",
+            "Yasmin Khan"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 9,
+          "turnsEnded": 9,
+          "firstCombatDamageTaken": {
+            "globalTurn": 25,
+            "turnsBegun": 6,
+            "turnsEnded": 6
+          },
+          "loss": {
+            "globalTurn": 37,
+            "turnsBegun": 9,
+            "turnsEnded": 9,
+            "reason": "LifeReachedZero"
+          }
+        },
+        {
+          "participantId": 4,
+          "deckSha256": "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+          "commanders": [
+            "Emmara, Soul of the Accord"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 9,
+          "turnsEnded": 9,
+          "firstCombatDamageTaken": {
+            "globalTurn": 21,
+            "turnsBegun": 5,
+            "turnsEnded": 5
+          },
+          "loss": {
+            "globalTurn": 37,
+            "turnsBegun": 9,
+            "turnsEnded": 9,
+            "reason": "LifeReachedZero"
+          }
+        }
+      ]
+    },
+    {
+      "traceSha256": "e79e68534a51bedd54be19bcbc512edd950351580b5d6884a680f2aa3a319d10",
+      "seed": 614738025139,
+      "pilotMode": "HEURISTIC",
+      "engineRevision": "UNKNOWN",
+      "status": "NORMAL",
+      "observedGlobalTurns": 33,
+      "firstLoss": {
+        "globalTurn": 27,
+        "participantId": 1,
+        "turnsBegun": [
+          7,
+          7,
+          7,
+          6
+        ],
+        "turnsEnded": [
+          7,
+          7,
+          6,
+          6
+        ]
+      },
+      "winnerParticipantId": 3,
+      "draw": false,
+      "seats": [
+        {
+          "participantId": 1,
+          "deckSha256": "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+          "commanders": [
+            "Emmara, Soul of the Accord"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 7,
+          "turnsEnded": 7,
+          "firstCombatDamageTaken": {
+            "globalTurn": 15,
+            "turnsBegun": 4,
+            "turnsEnded": 4
+          },
+          "loss": {
+            "globalTurn": 27,
+            "turnsBegun": 7,
+            "turnsEnded": 7,
+            "reason": "CommanderDamage"
+          }
+        },
+        {
+          "participantId": 2,
+          "deckSha256": "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb",
+          "commanders": [
+            "The Ur-Dragon"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 9,
+          "turnsEnded": 9,
+          "firstCombatDamageTaken": {
+            "globalTurn": 17,
+            "turnsBegun": 4,
+            "turnsEnded": 4
+          },
+          "loss": {
+            "globalTurn": 33,
+            "turnsBegun": 9,
+            "turnsEnded": 9,
+            "reason": "LifeReachedZero"
+          }
+        },
+        {
+          "participantId": 3,
+          "deckSha256": "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a",
+          "commanders": [
+            "Atarka, World Render"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 9,
+          "turnsEnded": 8,
+          "firstCombatDamageTaken": {
+            "globalTurn": 28,
+            "turnsBegun": 7,
+            "turnsEnded": 7
+          },
+          "loss": null
+        },
+        {
+          "participantId": 4,
+          "deckSha256": "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+          "commanders": [
+            "The Thirteenth Doctor",
+            "Yasmin Khan"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 8,
+          "turnsEnded": 8,
+          "firstCombatDamageTaken": {
+            "globalTurn": 9,
+            "turnsBegun": 2,
+            "turnsEnded": 2
+          },
+          "loss": {
+            "globalTurn": 32,
+            "turnsBegun": 8,
+            "turnsEnded": 8,
+            "reason": "LifeReachedZero"
+          }
+        }
+      ]
+    },
+    {
+      "traceSha256": "11d4090f036f3d9e59e7d97efd2fccb7c6ea732907ba75a6489e8b62fb05b87b",
+      "seed": 173614750875403,
+      "pilotMode": "HEURISTIC",
+      "engineRevision": "380cce3aa5d",
+      "status": "NORMAL",
+      "observedGlobalTurns": 33,
+      "firstLoss": {
+        "globalTurn": 27,
+        "participantId": 4,
+        "turnsBegun": [
+          7,
+          7,
+          6,
+          7
+        ],
+        "turnsEnded": [
+          7,
+          6,
+          6,
+          7
+        ]
+      },
+      "winnerParticipantId": 1,
+      "draw": false,
+      "seats": [
+        {
+          "participantId": 1,
+          "deckSha256": "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+          "commanders": [
+            "The Thirteenth Doctor",
+            "Yasmin Khan"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 10,
+          "turnsEnded": 9,
+          "firstCombatDamageTaken": null,
+          "loss": null
+        },
+        {
+          "participantId": 2,
+          "deckSha256": "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb",
+          "commanders": [
+            "The Ur-Dragon"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 9,
+          "turnsEnded": 9,
+          "firstCombatDamageTaken": {
+            "globalTurn": 21,
+            "turnsBegun": 5,
+            "turnsEnded": 5
+          },
+          "loss": {
+            "globalTurn": 33,
+            "turnsBegun": 9,
+            "turnsEnded": 9,
+            "reason": "LifeReachedZero"
+          }
+        },
+        {
+          "participantId": 3,
+          "deckSha256": "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a",
+          "commanders": [
+            "Atarka, World Render"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 7,
+          "turnsEnded": 7,
+          "firstCombatDamageTaken": {
+            "globalTurn": 25,
+            "turnsBegun": 6,
+            "turnsEnded": 6
+          },
+          "loss": {
+            "globalTurn": 30,
+            "turnsBegun": 7,
+            "turnsEnded": 7,
+            "reason": "LifeReachedZero"
+          }
+        },
+        {
+          "participantId": 4,
+          "deckSha256": "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+          "commanders": [
+            "Emmara, Soul of the Accord"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 7,
+          "turnsEnded": 7,
+          "firstCombatDamageTaken": {
+            "globalTurn": 14,
+            "turnsBegun": 4,
+            "turnsEnded": 4
+          },
+          "loss": {
+            "globalTurn": 27,
+            "turnsBegun": 7,
+            "turnsEnded": 7,
+            "reason": "LifeReachedZero"
+          }
+        }
+      ]
+    },
+    {
+      "traceSha256": "a0af64faf4e4636b6c52721c7a1cc211dd8e50770a005070257c0fea5e904e4c",
+      "seed": 173614750875403,
+      "pilotMode": "HEURISTIC",
+      "engineRevision": "380cce3aa5d",
+      "status": "TIMEOUT",
+      "observedGlobalTurns": 42,
+      "firstLoss": {
+        "globalTurn": 36,
+        "participantId": 2,
+        "turnsBegun": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "turnsEnded": [
+          9,
+          9,
+          8,
+          9
+        ]
+      },
+      "winnerParticipantId": null,
+      "draw": null,
+      "seats": [
+        {
+          "participantId": 1,
+          "deckSha256": "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+          "commanders": [
+            "Emmara, Soul of the Accord"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 11,
+          "turnsEnded": 11,
+          "firstCombatDamageTaken": {
+            "globalTurn": 13,
+            "turnsBegun": 3,
+            "turnsEnded": 3
+          },
+          "loss": null
+        },
+        {
+          "participantId": 2,
+          "deckSha256": "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+          "commanders": [
+            "The Thirteenth Doctor",
+            "Yasmin Khan"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 9,
+          "turnsEnded": 9,
+          "firstCombatDamageTaken": {
+            "globalTurn": 32,
+            "turnsBegun": 8,
+            "turnsEnded": 8
+          },
+          "loss": {
+            "globalTurn": 36,
+            "turnsBegun": 9,
+            "turnsEnded": 9,
+            "reason": "LifeReachedZero"
+          }
+        },
+        {
+          "participantId": 3,
+          "deckSha256": "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb",
+          "commanders": [
+            "The Ur-Dragon"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 11,
+          "turnsEnded": 10,
+          "firstCombatDamageTaken": null,
+          "loss": null
+        },
+        {
+          "participantId": 4,
+          "deckSha256": "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a",
+          "commanders": [
+            "Atarka, World Render"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 11,
+          "turnsEnded": 11,
+          "firstCombatDamageTaken": {
+            "globalTurn": 14,
+            "turnsBegun": 4,
+            "turnsEnded": 4
+          },
+          "loss": null
+        }
+      ]
+    },
+    {
+      "traceSha256": "ed01bc0c4fb3f592659b300b6542548020360df796efda47e4cc5201932c917e",
+      "seed": 173614750875403,
+      "pilotMode": "HEURISTIC",
+      "engineRevision": "380cce3aa5d",
+      "status": "TIMEOUT",
+      "observedGlobalTurns": 28,
+      "firstLoss": {
+        "globalTurn": 27,
+        "participantId": 3,
+        "turnsBegun": [
+          7,
+          7,
+          6,
+          7
+        ],
+        "turnsEnded": [
+          7,
+          6,
+          6,
+          7
+        ]
+      },
+      "winnerParticipantId": null,
+      "draw": null,
+      "seats": [
+        {
+          "participantId": 1,
+          "deckSha256": "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a",
+          "commanders": [
+            "Atarka, World Render"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 7,
+          "turnsEnded": 7,
+          "firstCombatDamageTaken": {
+            "globalTurn": 11,
+            "turnsBegun": 3,
+            "turnsEnded": 3
+          },
+          "loss": null
+        },
+        {
+          "participantId": 2,
+          "deckSha256": "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+          "commanders": [
+            "Emmara, Soul of the Accord"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 7,
+          "turnsEnded": 7,
+          "firstCombatDamageTaken": {
+            "globalTurn": 10,
+            "turnsBegun": 2,
+            "turnsEnded": 2
+          },
+          "loss": null
+        },
+        {
+          "participantId": 3,
+          "deckSha256": "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+          "commanders": [
+            "The Thirteenth Doctor",
+            "Yasmin Khan"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 6,
+          "turnsEnded": 6,
+          "firstCombatDamageTaken": {
+            "globalTurn": 23,
+            "turnsBegun": 5,
+            "turnsEnded": 5
+          },
+          "loss": {
+            "globalTurn": 27,
+            "turnsBegun": 6,
+            "turnsEnded": 6,
+            "reason": "LifeReachedZero"
+          }
+        },
+        {
+          "participantId": 4,
+          "deckSha256": "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb",
+          "commanders": [
+            "The Ur-Dragon"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 8,
+          "turnsEnded": 7,
+          "firstCombatDamageTaken": null,
+          "loss": null
+        }
+      ]
+    },
+    {
+      "traceSha256": "af95c1f938cdfb61c54a088b0618c93fdbed1574c62b69da8910ca9de788bea4",
+      "seed": 173614750875403,
+      "pilotMode": "HEURISTIC",
+      "engineRevision": "380cce3aa5d",
+      "status": "TIMEOUT",
+      "observedGlobalTurns": 48,
+      "firstLoss": {
+        "globalTurn": 47,
+        "participantId": 4,
+        "turnsBegun": [
+          12,
+          12,
+          11,
+          12
+        ],
+        "turnsEnded": [
+          12,
+          11,
+          11,
+          12
+        ]
+      },
+      "winnerParticipantId": null,
+      "draw": null,
+      "seats": [
+        {
+          "participantId": 1,
+          "deckSha256": "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb",
+          "commanders": [
+            "The Ur-Dragon"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 12,
+          "turnsEnded": 12,
+          "firstCombatDamageTaken": {
+            "globalTurn": 11,
+            "turnsBegun": 3,
+            "turnsEnded": 3
+          },
+          "loss": null
+        },
+        {
+          "participantId": 2,
+          "deckSha256": "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a",
+          "commanders": [
+            "Atarka, World Render"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 12,
+          "turnsEnded": 12,
+          "firstCombatDamageTaken": {
+            "globalTurn": 16,
+            "turnsBegun": 4,
+            "turnsEnded": 4
+          },
+          "loss": null
+        },
+        {
+          "participantId": 3,
+          "deckSha256": "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+          "commanders": [
+            "Emmara, Soul of the Accord"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 12,
+          "turnsEnded": 11,
+          "firstCombatDamageTaken": {
+            "globalTurn": 15,
+            "turnsBegun": 3,
+            "turnsEnded": 3
+          },
+          "loss": null
+        },
+        {
+          "participantId": 4,
+          "deckSha256": "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+          "commanders": [
+            "The Thirteenth Doctor",
+            "Yasmin Khan"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 12,
+          "turnsEnded": 12,
+          "firstCombatDamageTaken": {
+            "globalTurn": 26,
+            "turnsBegun": 7,
+            "turnsEnded": 7
+          },
+          "loss": {
+            "globalTurn": 47,
+            "turnsBegun": 12,
+            "turnsEnded": 12,
+            "reason": "LifeReachedZero"
+          }
+        }
+      ]
+    },
+    {
+      "traceSha256": "43dadbdcba9b0af03d95bbf6d1cf11253dfe69e2220f2fb884080e39ae630a4f",
+      "seed": 26668192293484,
+      "pilotMode": "HEURISTIC",
+      "engineRevision": "380cce3aa5d",
+      "status": "TIMEOUT",
+      "observedGlobalTurns": 40,
+      "firstLoss": null,
+      "winnerParticipantId": null,
+      "draw": null,
+      "seats": [
+        {
+          "participantId": 1,
+          "deckSha256": "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+          "commanders": [
+            "The Thirteenth Doctor",
+            "Yasmin Khan"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 10,
+          "turnsEnded": 10,
+          "firstCombatDamageTaken": {
+            "globalTurn": 19,
+            "turnsBegun": 5,
+            "turnsEnded": 5
+          },
+          "loss": null
+        },
+        {
+          "participantId": 2,
+          "deckSha256": "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a",
+          "commanders": [
+            "Atarka, World Render"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 10,
+          "turnsEnded": 10,
+          "firstCombatDamageTaken": null,
+          "loss": null
+        },
+        {
+          "participantId": 3,
+          "deckSha256": "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+          "commanders": [
+            "Emmara, Soul of the Accord"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 10,
+          "turnsEnded": 9,
+          "firstCombatDamageTaken": {
+            "globalTurn": 22,
+            "turnsBegun": 5,
+            "turnsEnded": 5
+          },
+          "loss": null
+        },
+        {
+          "participantId": 4,
+          "deckSha256": "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb",
+          "commanders": [
+            "The Ur-Dragon"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 10,
+          "turnsEnded": 10,
+          "firstCombatDamageTaken": {
+            "globalTurn": 14,
+            "turnsBegun": 4,
+            "turnsEnded": 4
+          },
+          "loss": null
+        }
+      ]
+    },
+    {
+      "traceSha256": "1871f7959f591985eda295c898a9977f17ea702c88fa9ed194957ee444ed7a69",
+      "seed": 26668192293484,
+      "pilotMode": "HEURISTIC",
+      "engineRevision": "380cce3aa5d",
+      "status": "TIMEOUT",
+      "observedGlobalTurns": 37,
+      "firstLoss": {
+        "globalTurn": 30,
+        "participantId": 2,
+        "turnsBegun": [
+          8,
+          7,
+          7,
+          8
+        ],
+        "turnsEnded": [
+          7,
+          7,
+          7,
+          8
+        ]
+      },
+      "winnerParticipantId": null,
+      "draw": null,
+      "seats": [
+        {
+          "participantId": 1,
+          "deckSha256": "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb",
+          "commanders": [
+            "The Ur-Dragon"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 10,
+          "turnsEnded": 10,
+          "firstCombatDamageTaken": {
+            "globalTurn": 27,
+            "turnsBegun": 7,
+            "turnsEnded": 7
+          },
+          "loss": null
+        },
+        {
+          "participantId": 2,
+          "deckSha256": "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+          "commanders": [
+            "The Thirteenth Doctor",
+            "Yasmin Khan"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 7,
+          "turnsEnded": 7,
+          "firstCombatDamageTaken": {
+            "globalTurn": 9,
+            "turnsBegun": 2,
+            "turnsEnded": 2
+          },
+          "loss": {
+            "globalTurn": 30,
+            "turnsBegun": 7,
+            "turnsEnded": 7,
+            "reason": "LifeReachedZero"
+          }
+        },
+        {
+          "participantId": 3,
+          "deckSha256": "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a",
+          "commanders": [
+            "Atarka, World Render"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 10,
+          "turnsEnded": 9,
+          "firstCombatDamageTaken": {
+            "globalTurn": 17,
+            "turnsBegun": 4,
+            "turnsEnded": 4
+          },
+          "loss": null
+        },
+        {
+          "participantId": 4,
+          "deckSha256": "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+          "commanders": [
+            "Emmara, Soul of the Accord"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 10,
+          "turnsEnded": 10,
+          "firstCombatDamageTaken": {
+            "globalTurn": 15,
+            "turnsBegun": 4,
+            "turnsEnded": 4
+          },
+          "loss": null
+        }
+      ]
+    },
+    {
+      "traceSha256": "8495d89d2d3b0f6f30f4be5818bc0c23c2a0103aa5dc4b9592896cdee8e5c812",
+      "seed": 26668192293484,
+      "pilotMode": "HEURISTIC",
+      "engineRevision": "380cce3aa5d",
+      "status": "NORMAL",
+      "observedGlobalTurns": 34,
+      "firstLoss": {
+        "globalTurn": 26,
+        "participantId": 2,
+        "turnsBegun": [
+          7,
+          6,
+          6,
+          7
+        ],
+        "turnsEnded": [
+          6,
+          6,
+          6,
+          7
+        ]
+      },
+      "winnerParticipantId": 1,
+      "draw": false,
+      "seats": [
+        {
+          "participantId": 1,
+          "deckSha256": "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+          "commanders": [
+            "Emmara, Soul of the Accord"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 10,
+          "turnsEnded": 9,
+          "firstCombatDamageTaken": {
+            "globalTurn": 15,
+            "turnsBegun": 4,
+            "turnsEnded": 4
+          },
+          "loss": null
+        },
+        {
+          "participantId": 2,
+          "deckSha256": "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb",
+          "commanders": [
+            "The Ur-Dragon"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 6,
+          "turnsEnded": 6,
+          "firstCombatDamageTaken": {
+            "globalTurn": 14,
+            "turnsBegun": 3,
+            "turnsEnded": 3
+          },
+          "loss": {
+            "globalTurn": 26,
+            "turnsBegun": 6,
+            "turnsEnded": 6,
+            "reason": "LifeReachedZero"
+          }
+        },
+        {
+          "participantId": 3,
+          "deckSha256": "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+          "commanders": [
+            "The Thirteenth Doctor",
+            "Yasmin Khan"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 8,
+          "turnsEnded": 8,
+          "firstCombatDamageTaken": {
+            "globalTurn": 19,
+            "turnsBegun": 4,
+            "turnsEnded": 4
+          },
+          "loss": {
+            "globalTurn": 32,
+            "turnsBegun": 8,
+            "turnsEnded": 8,
+            "reason": "LifeReachedZero"
+          }
+        },
+        {
+          "participantId": 4,
+          "deckSha256": "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a",
+          "commanders": [
+            "Atarka, World Render"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 10,
+          "turnsEnded": 10,
+          "firstCombatDamageTaken": {
+            "globalTurn": 6,
+            "turnsBegun": 2,
+            "turnsEnded": 2
+          },
+          "loss": {
+            "globalTurn": 34,
+            "turnsBegun": 10,
+            "turnsEnded": 10,
+            "reason": "LifeReachedZero"
+          }
+        }
+      ]
+    },
+    {
+      "traceSha256": "f99b9f780b1553874b501f3977712e3025c47bccd4fb1d734e28ab62fe1b0be9",
+      "seed": 26668192293484,
+      "pilotMode": "HEURISTIC",
+      "engineRevision": "380cce3aa5d",
+      "status": "TIMEOUT",
+      "observedGlobalTurns": 37,
+      "firstLoss": {
+        "globalTurn": 30,
+        "participantId": 2,
+        "turnsBegun": [
+          8,
+          7,
+          7,
+          8
+        ],
+        "turnsEnded": [
+          7,
+          7,
+          7,
+          8
+        ]
+      },
+      "winnerParticipantId": null,
+      "draw": null,
+      "seats": [
+        {
+          "participantId": 1,
+          "deckSha256": "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a",
+          "commanders": [
+            "Atarka, World Render"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 10,
+          "turnsEnded": 10,
+          "firstCombatDamageTaken": {
+            "globalTurn": 37,
+            "turnsBegun": 10,
+            "turnsEnded": 10
+          },
+          "loss": null
+        },
+        {
+          "participantId": 2,
+          "deckSha256": "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+          "commanders": [
+            "Emmara, Soul of the Accord"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 7,
+          "turnsEnded": 7,
+          "firstCombatDamageTaken": {
+            "globalTurn": 10,
+            "turnsBegun": 2,
+            "turnsEnded": 2
+          },
+          "loss": {
+            "globalTurn": 30,
+            "turnsBegun": 7,
+            "turnsEnded": 7,
+            "reason": "LifeReachedZero"
+          }
+        },
+        {
+          "participantId": 3,
+          "deckSha256": "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb",
+          "commanders": [
+            "The Ur-Dragon"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 9,
+          "turnsEnded": 9,
+          "firstCombatDamageTaken": {
+            "globalTurn": 13,
+            "turnsBegun": 3,
+            "turnsEnded": 3
+          },
+          "loss": {
+            "globalTurn": 35,
+            "turnsBegun": 9,
+            "turnsEnded": 9,
+            "reason": "LifeReachedZero"
+          }
+        },
+        {
+          "participantId": 4,
+          "deckSha256": "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+          "commanders": [
+            "The Thirteenth Doctor",
+            "Yasmin Khan"
+          ],
+          "aiProfile": "Default",
+          "turnsBegun": 11,
+          "turnsEnded": 10,
+          "firstCombatDamageTaken": null,
+          "loss": null
+        }
+      ]
+    }
+  ]
+}

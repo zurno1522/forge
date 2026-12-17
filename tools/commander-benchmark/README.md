@@ -187,3 +187,18 @@ sessions. Never edit or delete campaign files to resume. An unresolved
 `active` marker blocks launch, even if a receipt exists. This serial
 development tool does not recover a killed supervisor or an interrupted
 machine. See the [campaign lifecycle](../../docs/Development/learning/Commander-Campaign-Lifecycle.md).
+
+## Review personal turns in existing traces
+
+For one or more full, single-game four-player Commander traces, run
+
+```bash
+python3 -B tools/commander-benchmark/turn_report.py game.jsonl other-game.jsonl.gz > turns.json
+```
+
+The [personal turn review](../../docs/Development/learning/Commander-Corpus-and-Rotation.md#personal-turns-at-elimination)
+explains the counts. This reads the simulator's full event log, including
+shuffles before game start. Decision-only streams and benchmark child receipts
+lack turn and elimination events. Input order is preserved, and SHA-256
+identifies the uncompressed trace. An interrupted game needs a complete
+execution and run footer to establish its status.
