@@ -16,7 +16,7 @@ individual deck has been selected. See the [scope decisions](Benchmark-Scope-Dec
 1. F4-E1-T9 defines the [native policy comparison](Commander-Pod-Comparison.md).
 2. F4-E3-T1-ST1 delivers the [paired win and uncertainty specification](Commander-Outcome-Analysis.md). ST2 now reports from parent-verified V1 summaries. The development parent now produces verified evidence. Numeric study targets remain.
 3. F4-E4-T1-ST1 delivers the [runner and resource calibration design](Commander-Runner-Qualification.md). ST2 now binds actual seat, start and search evidence. Reference-machine calibration remains.
-4. F4-E4-T3-ST1 delivers the [strict child and disposition contract](Strict-Benchmark-Child-Contract.md). ST3 now has a real Linux direct-child/descendant termination boundary. ST2 qualifies the native worker boundary with a real forked-JVM exit. ST3 integrates the development child and durable attempt receipts. ST4 verifies loss of the slot supervisor under a live outer owner. ST5 now censors completions first observed after deadline even if the child exited cleanly. Recovery after outer-owner loss remains open.
+4. F4-E4-T3-ST1 delivers the [strict child and disposition contract](Strict-Benchmark-Child-Contract.md). ST3 now has a real Linux direct-child/descendant termination boundary. ST2 qualifies the native worker boundary with a real forked-JVM exit. ST3 integrates the development child and durable attempt receipts. ST4 verifies loss of the slot supervisor under a live outer owner. ST5 now censors completions first observed after deadline even if the child exited cleanly. A dedicated service passed the WSL2 supervisor-loss probe. Manager loss and cross-boot recovery remain outside scope.
 5. F4-E2-T1-ST1 delivers the [corpus and seat schedule](Commander-Corpus-and-Rotation.md). ST2 now materializes and validates the paired schedule. Actual corpus/power and seed selection remain under ST3.
 
 ### Design decisions before further qualification
@@ -35,15 +35,15 @@ generation changes separate from this design review.
 F4-E4-T4-ST1 defines [file-based campaign progress](Commander-Campaign-Lifecycle.md)
 and the boundary with F4-E4-T3 service recovery. ST2 delivered the
 [serial development controller](Commander-Campaign-Lifecycle.md#serial-development-review).
-ST3 managed admission depends on T3-ST4 live service qualification.
+ST3 managed admission is selected following the T3-ST4 WSL2 pass.
 F4-E2-T1-ST3 delivered a [personal turn review](Commander-Corpus-and-Rotation.md#personal-turns-at-elimination).
 All twelve prior traces reconcile, including five games with eliminations
 before timeouts. Retain the provisional lists. The next qualification
-gate is F4-E4-T3-ST4 on a deployment host with live user services.
+gate is managed campaign recovery on the reviewed deployment stack.
 Recheck power and disruption on pinned independent rotations after that gate.
 No formal campaign, hardware retest or learner is selected.
 
-### Recovery review before live qualification
+### Recovery review and next implementation
 
 1. **F4-E4-T3-ST6 Complete (scoped).** [Service recovery](Strict-Benchmark-Child-Contract.md#recovery-evidence-review)
    now reconciles published games with frozen assignments, release and child
@@ -51,10 +51,10 @@ No formal campaign, hardware retest or learner is selected.
 2. **F4-E4-T4-ST4 Complete (scoped).** The [receipt inventory](Commander-Campaign-Lifecycle.md#receipt-inventory-review)
    prevents replay after losing the latest game directory. Tests also cover
    edited CPU time and failure to publish the checksum.
-3. **F4-E4-T3-ST4 In progress.** The [deployment probe](Strict-Benchmark-Child-Contract.md#live-service-qualification-review)
+3. **F4-E4-T3-ST4 Complete (scoped).** The [deployment probe](Strict-Benchmark-Child-Contract.md#live-service-qualification-review)
    now verifies the detached process and continues under the original plan.
-   The Cloud check returned BLOCKED. Next, review a live service result from
-   the intended deployment host before F4-E4-T4-ST3 managed integration.
+   The operator's WSL2 result passed all six checks at `c77e3117ccf`.
+   Cloud remains unable to run a live user service.
    F4-E4-T1-ST3 retains investigation of completion variability. A repeat of
    development seed 12051302 under the new receipt inventory reached its
    candidate gameplay limit and completed the control. Both reports agreed
@@ -67,14 +67,13 @@ reconciles all 16 assignments. F4-E4-T1-ST5 now preserves an observed
 first turn across timeout and is verified in a real killed game. F4-E2-T1-ST3 now exposes native list conformance and has checked all four
 development lists. Power selection and the final split audit remain. The remaining gates, in dependency order, are:
 
-1. F4-E4-T3-ST4: select a deployment host with an enforceable outer process scope;
-   prove cleanup and immutable recovery after outer-owner loss. The Linux
-   implementation binds a development slot to its systemd user service and recovers
-   its original receipt under exclusive admission once the service is empty.
-   Local contention, interrupted reservation and receipt replay are covered.
-   Deployment qualification still needs the live service-death test on a host
-   supporting user services. The F4-E4-T1-ST4 follow-up now retries interrupted JAR staging with
-   an independent temporary file and verifies its digest before publication.
+1. **F4-E4-T4-ST3 In progress.** Bind an opt-in serial development session to
+   a dedicated user service. Under exclusive admission, verify earlier games
+   and the interrupted service before recovering the next assignment. Preserve
+   existing results or publish exactly one unknown, including the checksum.
+   Test interrupted publication, changed evidence, restart in a fresh unit
+   and refusal of unsafe recovery. Require a separate live campaign probe
+   before claiming managed deployment support. Keep manual campaigns separate.
 2. F4-E2-T1-ST3: select four comparably powered lists and record the matchup
    rationale, rules snapshot, immutable splits and effective-seed exclusions.
    The development pod passed Forge format checks. Its power has not been established.

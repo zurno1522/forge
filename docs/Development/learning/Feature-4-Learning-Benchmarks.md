@@ -519,9 +519,10 @@ boundary; F4-E3-T1 owns eventual scoring/disposition rules.
 
 ## F4-E4-T3: strict worker containment contract and selected runtime increments
 
-**In progress. F4-E4-T3-ST1 Complete (scoped)** for the [strict child contract](Strict-Benchmark-Child-Contract.md). **F4-E4-T3-ST2 Complete (scoped)** for the native termination boundary and forked worker regression and **F4-E4-T3-ST3 Complete (scoped)** for a single development slot under a live Linux supervisor. The Linux process boundary qualifies live-supervisor reap of detached descendants. **F4-E4-T3-ST4 In progress**. Real supervisor-loss quarantine and reap by a live independent owner are verified. Recovery after loss of that outer owner awaits a qualified deployment host.
-The [live service check](Strict-Benchmark-Child-Contract.md#live-service-qualification-review)
-now requires continuation of the original schedule. Cloud returned BLOCKED. The user's decision recorded in
+**In progress. F4-E4-T3-ST1 Complete (scoped)** for the [strict child contract](Strict-Benchmark-Child-Contract.md). **F4-E4-T3-ST2 Complete (scoped)** for the native termination boundary and forked worker regression and **F4-E4-T3-ST3 Complete (scoped)** for a single development slot under a live Linux supervisor. The Linux process boundary qualifies live-supervisor reap of detached descendants. **F4-E4-T3-ST4 Complete (scoped)** for a single service-bound slot on the
+[reviewed WSL2 host](Strict-Benchmark-Child-Contract.md#live-service-qualification-review).
+All six checks passed with matching source hashes. The Cloud host lacks a user manager.
+The user's decision recorded in
 [scope decisions](Benchmark-Scope-Decisions.md) accepts benchmark-scoped game
 abandonment plus externally supervised per-game processes. The scope-permission
 blocker is removed; source/catch/completion/interface design remains before
@@ -590,7 +591,7 @@ belong to ST3/E3.
 **F4-E4-T3-ST5 Complete (scoped)** repairs the reproduced supervisor wait/exit deadline race. The actual suspension/exit regression and [strict contract](Strict-Benchmark-Child-Contract.md) require a late-observed clean exit to retain its expired clock.
 
 **F4-E4-T3-ST6 Complete (scoped)** for [receipt validation during recovery](Strict-Benchmark-Child-Contract.md#recovery-evidence-review).
-The live ST4 service test remains a separate deployment requirement.
+The live ST4 service check passed on the reviewed WSL2 stack.
 
 **F4-E4-T1-ST7 Complete (scoped), CLI execution status.** A traced development run ended at its
 game deadline. The engine finished it as an administrative draw and the CLI
@@ -651,8 +652,7 @@ and held-out evaluation rules remain in force.
 sets the pause, restart and quarantine rules using immutable slot evidence.
 **ST2 Complete (scoped)** for [serial development pause and restart](Commander-Campaign-Lifecycle.md#serial-development-review)
 with verified prior receipts, fail-closed admission and a two-invocation
-Forge replay. **ST3 Blocked** pending T3-ST4 service qualification before
-binding campaign slots to managed services.
+Forge replay. **ST3 In progress** for opt-in managed campaign admission and restart on the qualified stack.
 The initial scope excludes resuming a live game and automatic recovery of
 active slots across a reboot. Service qualification remains under T3.
 

@@ -159,7 +159,7 @@ orphaned game and its detached child. The outer process reports two reaped
 descendants. These are
 different guarantees supplied by the durable marker and the living outer owner.
 
-**F4-E4-T3-ST4 is partially qualified.** The deployment gate is recovery when
+**Original F4-E4-T3-ST4 local review.** The deployment gate is recovery when
 the outer owner itself is lost. Select the intended host's externally owned
 process scope and demonstrate recovery there. Linux is an acceptable target for
 unattended jobs. Choose the mechanism based on the host that will run those jobs.
@@ -186,7 +186,7 @@ which the exact child exit time cannot be established. Expired deadlines take
 precedence over a normal-looking outcome. Older receipts retain their original
 measurement semantics.
 
-**ST4 Linux service implementation, pending deployment qualification.** A
+**ST4 Linux service implementation.** A
 development slot can record its systemd user service invocation, cgroup and host
 identity before launch. Recovery takes the same run-directory lock, verifies
 the original subtree is empty or removed, and preserves the existing disposition
@@ -219,7 +219,7 @@ service, detached child and observed cleanup on the intended host.
 
 ## Live service qualification review
 
-**F4-E4-T3-ST4 In progress.** The previous live probe changed execution
+**F4-E4-T3-ST4 Complete (scoped) on the reviewed WSL2 host.** The previous live probe changed execution
 configurations between recovery and the next admission, which also changed
 the plan digest. It now continues with the original control slot and verifies
 both receipts under the original plan. It confirms the detached process is
@@ -235,5 +235,14 @@ and manager versions where available. The Cloud test returned BLOCKED with
 exit 2 because the user manager is unavailable. A separate CLI regression
 checks a host without the manager executables. The local outer-owner test
 verified two reaped processes after supervisor death. It cannot prove systemd
-cleanup. Keep T4-ST3 managed campaign integration blocked until a live pass
-on the intended host has been reviewed.
+cleanup.
+
+The [operator-supplied service check](../assessments/F4-E4-T3/wsl-service-check.json)
+passed all six checks under WSL2, x86-64, Python 3.12.3 and systemd user
+manager 255.4-1ubuntu8.18. All ten SHA-256 source digests matched the Git
+blobs at `c77e3117ccf`. The report confirms a live detached descendant,
+rejected concurrent admission, verified exit, preservation of the unknown
+outcome, refusal of a retry and continuation of the original plan. This
+qualifies a single service-bound slot on that stack. The probe uses a
+protocol peer. Hardware timing, cross-boot recovery, loss of the systemd
+manager itself and the campaign controller are outside that proof.

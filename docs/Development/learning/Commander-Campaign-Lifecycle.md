@@ -100,10 +100,9 @@ one game per invocation. Both arms started at seat 1 and ended normally with
 seat 4 winning. Six assignments remained unknown. This is existing development
 exposure and supplies no new independent seed.
 
-**Remaining gaps.** The controller never authorizes clearing a stranded
-marker. Live service-loss qualification stays with F4-E4-T3-ST4. After
-that proof, F4-E4-T4-ST3 owns integrating managed slots and testing restart
-under that service. Scheduling by machine load, parallel admission and
+**Remaining gaps.** Ordinary campaigns cannot clear a stranded marker.
+The [single-slot WSL2 pass](Strict-Benchmark-Child-Contract.md#live-service-qualification-review)
+allows F4-E4-T4-ST3 to integrate managed slots and test campaign restart. Scheduling by machine load, parallel admission and
 hardware sizing remain deferred pending F4-E4-T1-ST3. The statistical
 method and thresholds stay with [F4-E3-T1](Commander-Outcome-Analysis.md#planning-an-evaluation-for-a-weekly-pod).
 
