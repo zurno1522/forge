@@ -14,6 +14,7 @@ from service_scope import exclusive_root, identify_service, verify_empty
 from runtime_inputs import file_hash, snapshot_classpath, verify_inputs
 from process_boundary import supervise
 from report import classify, valid_seat
+from resource_report import measurement
 from schedule import build_schedule, digest, load_json, unique_fields
 
 
@@ -291,7 +292,92 @@ def run_assigned(plan, config, plan_id, slot, runs, scope, preparation_start):
     return evidence
 
 
+def check_assignment(base, config, slot, scope):
+    key = slot["id"]
+    work = base / key
+    raw = work / "child.jsonl"
+    staged = [str(base / "runtime" / (jar["sha256"] + ".jar")) for jar in config["classPath"]]
+    command = slot_command(config, base.name, slot, raw, os.pathsep.join(staged))
+    expected = {"slot": slot, "planDigest": base.name, "command": command}
+    if scope is not None:
+        expected["serviceScope"] = scope
+    if digest(load_json(work / "assignment.json")) != digest(expected):
+        raise ValueError(f"changed assignment for {key}")
+
+
+def check_attempt(base, config, slot, receipt, scope=None):
+    """Reconcile a published game with its frozen assignment before admitting more work."""
+    check_assignment(base, config, slot, scope)
+    key = slot["id"]
+    work = base / key
+    raw = work / "child.jsonl"
+    result = receipt["result"]
+    if (receipt["version"] != "COMMANDER_ATTEMPT_V1" or receipt["planDigest"] != base.name
+            or not isinstance(result, dict) or result.keys() != {"id", "status", "outcome", "winnerSeat", "startingSeat"}
+            or result["id"] != key or result["status"] in ("SUPERVISOR_FAILURE", "UNSTARTED")):
+        raise ValueError(f"invalid game receipt for {key}")
+    classify(result, slot["focalSeat"])
+    status = result["status"]
+    process = receipt["process"]
+    measurement(process, status)
+    if (process["launchToGameSeconds"] is not None) != (work / "go").is_file():
+        raise ValueError(f"release evidence differs for {key}")
+    if status == "INVALID_EVIDENCE" and "error" not in receipt:
+        raise ValueError(f"missing evidence error for {key}")
+    if (file_hash(raw) if raw.exists() else None) != receipt.get("childSha256"):
+        raise ValueError(f"changed child evidence for {key}")
+    registration = (raw, base.name, slot, config["propertiesDigest"], config["deckFiles"])
+    if status == "NORMAL":
+        timings = {}
+        if (verified_result(*registration, process=timings) != result
+                or timings.get("nativeMatchNanos") != process.get("nativeMatchNanos")):
+            raise ValueError(f"outcome differs from child evidence for {key}")
+    else:
+        start = None
+        if status != "INVALID_EVIDENCE" and process["launchToGameSeconds"] is not None:
+            try:
+                start = interrupted_start(*registration)
+            except (KeyError, TypeError, ValueError, OSError):
+                if "startEvidenceError" not in receipt:
+                    raise
+        if start != result["startingSeat"]:
+            raise ValueError(f"interrupted start differs for {key}")
+    return result
+
+
+def recover_failure(work, plan_id, slot, config, evidence):
+    """Rebuild the only disposition allowed when the supervisor lost the game."""
+    key = slot["id"]
+    child = work / "child.jsonl"
+    result = {"id": key, "status": "SUPERVISOR_FAILURE", "outcome": None,
+              "winnerSeat": None, "startingSeat": None}
+    failure = {"version": "COMMANDER_ATTEMPT_V1", "planDigest": plan_id, "result": result,
+               "error": "interrupted supervisor; service subtree verified empty"}
+    if child.is_file():
+        failure["childSha256"] = file_hash(child)
+        if (work / "go").is_file():
+            try:
+                result["startingSeat"] = interrupted_start(
+                    child, plan_id, slot, config["propertiesDigest"], config["deckFiles"])
+            except (OSError, KeyError, TypeError, ValueError) as error:
+                failure["startEvidenceError"] = str(error)
+    if evidence is not None:
+        # A supervisor can publish an exception before it records a child
+        # hash. Such a receipt has no authority to claim a starting seat.
+        if "childSha256" not in evidence:
+            result["startingSeat"] = None
+        if (evidence["version"] != failure["version"] or evidence["planDigest"] != plan_id
+                or digest(evidence["result"]) != digest(result) or "error" not in evidence
+                or ("childSha256" in evidence and evidence["childSha256"] != failure.get("childSha256"))):
+            raise ValueError("inconsistent supervisor failure receipt")
+    else:
+        write_once(work / "attempt.json", failure)
+        evidence = failure
+    return evidence
+
+
 def recover_slot(plan, key, root):
+    root = root.resolve()
     schedule = build_schedule(plan)
     slot = next((s for s in schedule["slots"] if s["id"] == key), None)
     if slot is None:
@@ -305,42 +391,38 @@ def recover_slot(plan, key, root):
             raise ValueError("active marker belongs to a different attempt")
         scope = marker["serviceScope"]
         verify_empty(scope)
-        work = root / plan_id / key
+        base = root / plan_id
+        work = base / key
         work.mkdir(parents=True, exist_ok=True)
         assignment_path = work / "assignment.json"
-        if assignment_path.exists():
-            assignment = load_json(assignment_path)
-            if (assignment["planDigest"] != plan_id or assignment["slot"] != slot
-                    or assignment.get("serviceScope") != scope):
-                raise ValueError("service assignment differs from interrupted slot")
-        else:
-            write_once(assignment_path, {"slot": slot, "planDigest": plan_id, "serviceScope": scope,
-                                         "command": None})
         receipt = work / "attempt.json"
-        if receipt.exists():
-            evidence = load_json(receipt)
-            if (evidence["version"] != "COMMANDER_ATTEMPT_V1" or evidence["planDigest"] != plan_id
-                    or evidence["result"]["id"] != key):
-                raise ValueError("existing receipt identity differs from the interrupted slot")
-            classify(evidence["result"], slot["focalSeat"])
+        # The marker is written before staging. Only an interrupted reservation
+        # can lack an assignment. Never invent a launch to explain later files.
+        reservation = {"slot": slot, "planDigest": plan_id, "serviceScope": scope, "command": None}
+        launched = any((work / name).exists() for name in ("child.jsonl", "child.log", "ready", "go"))
+        if not assignment_path.exists():
+            if receipt.exists() or launched:
+                raise ValueError("missing assignment for launched service")
+            write_once(assignment_path, reservation)
+        reserved_only = digest(load_json(assignment_path)) == digest(reservation)
+        config = None
+        if reserved_only:
+            if launched:
+                raise ValueError("unexpected child evidence for an unlaunched reservation")
         else:
-            result = {"id": key, "status": "SUPERVISOR_FAILURE", "outcome": None,
-                      "winnerSeat": None, "startingSeat": None}
-            evidence = {"version": "COMMANDER_ATTEMPT_V1", "planDigest": plan_id, "result": result,
-                        "error": "interrupted supervisor; service subtree verified empty"}
-            child = work / "child.jsonl"
-            if child.is_file():
-                evidence["childSha256"] = file_hash(child)
-                try:
-                    config = load_json(root / plan_id / "config.json")
-                    if digest(config) != plan["executionConfigDigest"]:
-                        raise ValueError("frozen config digest differs")
-                    if (work / "go").is_file():
-                        result["startingSeat"] = interrupted_start(
-                            child, plan_id, slot, config["propertiesDigest"], config["deckFiles"])
-                except (OSError, KeyError, TypeError, ValueError) as error:
-                    evidence["startEvidenceError"] = str(error)
-            write_once(receipt, evidence)
+            config = load_json(base / "config.json")
+            if digest(config) != plan["executionConfigDigest"] or digest(load_json(base / "plan.json")) != plan_id:
+                raise ValueError("frozen plan or config digest differs")
+
+        evidence = load_json(receipt) if receipt.exists() else None
+        if evidence is not None and evidence["result"]["status"] != "SUPERVISOR_FAILURE":
+            if reserved_only:
+                raise ValueError("unlaunched reservation cannot have a game result")
+            check_attempt(base, config, slot, evidence, scope)
+        else:
+            if not reserved_only:
+                check_assignment(base, config, slot, scope)
+            evidence = recover_failure(work, plan_id, slot, config, evidence)
         active.unlink()
         return evidence
 

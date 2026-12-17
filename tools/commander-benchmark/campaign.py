@@ -9,9 +9,8 @@ import sys
 import time
 import traceback
 
-from report import analyze, classify, parent_attempts
-from resource_report import measurement
-from run_slot import checked_config, interrupted_start, run_assigned, slot_command, verified_result, write_once
+from report import analyze, parent_attempts
+from run_slot import check_attempt, checked_config, run_assigned, write_once
 from runtime_inputs import file_hash
 from schedule import build_schedule, digest, load_json
 from service_scope import exclusive_root
@@ -29,45 +28,6 @@ def manifest(plan_id, alpha):
 def check_idle(root):
     if os.path.lexists(root / "active"):
         raise ValueError("active attempt requires verified cleanup before admission")
-
-
-def check_attempt(base, config, slot, receipt):
-    key = slot["id"]
-    work = base / key
-    raw = work / "child.jsonl"
-    staged = [str(base / "runtime" / (jar["sha256"] + ".jar")) for jar in config["classPath"]]
-    command = slot_command(config, base.name, slot, raw, os.pathsep.join(staged))
-    expected = {"slot": slot, "planDigest": base.name, "command": command}
-    if digest(load_json(work / "assignment.json")) != digest(expected):
-        raise ValueError(f"changed assignment for {key}")
-    result = receipt["result"]
-    status = result["status"]
-    if (receipt["version"] != "COMMANDER_ATTEMPT_V1" or receipt["planDigest"] != base.name
-            or result.keys() != {"id", "status", "outcome", "winnerSeat", "startingSeat"}
-            or result["id"] != key or status in ("SUPERVISOR_FAILURE", "UNSTARTED")):
-        raise ValueError(f"invalid campaign receipt for {key}")
-    classify(result, slot["focalSeat"])
-    process = receipt["process"]
-    measurement(process, status)
-    if (file_hash(raw) if raw.exists() else None) != receipt.get("childSha256"):
-        raise ValueError(f"changed child evidence for {key}")
-    registration = (raw, base.name, slot, config["propertiesDigest"], config["deckFiles"])
-    if status == "NORMAL":
-        timings = {}
-        if (verified_result(*registration, process=timings) != result
-                or timings.get("nativeMatchNanos") != process.get("nativeMatchNanos")):
-            raise ValueError(f"outcome differs from child evidence for {key}")
-    else:
-        start = None
-        if status != "INVALID_EVIDENCE" and process["launchToGameSeconds"] is not None:
-            try:
-                start = interrupted_start(*registration)
-            except (KeyError, TypeError, ValueError, OSError):
-                if "startEvidenceError" not in receipt:
-                    raise
-        if start != result["startingSeat"]:
-            raise ValueError(f"interrupted start differs for {key}")
-    return result
 
 
 def open_campaign(root, plan, config, schedule, alpha):

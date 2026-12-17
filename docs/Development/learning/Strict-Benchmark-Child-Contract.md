@@ -195,3 +195,23 @@ The service acceptance test kills the main process during gameplay with a
 detached descendant and exercises the restart command, receipt and next launch.
 It requires a working user manager. Cross-boot recovery and older unbound slots
 remain quarantined. [Service commands](../../../tools/commander-benchmark/README.md#recovering-an-interrupted-linux-service)
+
+## Recovery evidence review
+
+**F4-E4-T3-ST6 Complete (scoped).** Killing the supervisor after publication
+and changing the winner to another valid seat reproduced a false recovery.
+The old recovery accepted the edited result and removed the marker. Service
+recovery now uses the same game checks as campaign restart. It reconstructs
+the exact command using the saved paths and checks the service assignment,
+frozen plan and config, process status, release file, raw child hash, timing
+and outcome before unlocking. This uses the original records and does not
+require rebuilding a now unavailable runtime.
+
+The regression kills a real supervisor at marker removal, changes winner,
+exit code, command or config separately, then restores the original bytes.
+Each contradiction keeps the marker. A missing assignment alongside child
+evidence also blocks recovery. Interruption before staging still produces
+one unknown outcome. Interruption during recovery after publishing that
+failure preserves its receipt and any verified first turn on retry.
+The tests supply a local scope fixture. ST4 still requires a real user
+service, detached child and observed cleanup on the intended host.

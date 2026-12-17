@@ -111,7 +111,8 @@ def prepare(work):
     properties = {digest(p["properties"]) for p in result["participants"]}
     if len(properties) != 1:
         raise ValueError("expected the same AI properties at every seat")
-    scripts = ["run_slot.py", "service_scope.py", "process_boundary.py", "runtime_inputs.py", "schedule.py", "report.py"]
+    scripts = ["run_slot.py", "service_scope.py", "process_boundary.py", "runtime_inputs.py", "schedule.py", "report.py",
+               "resource_report.py"]
     config = {"version": "COMMANDER_DEV_EXECUTION_V2", "javaCommand": command,
               "classPath": [file_entry(path) for path in jars], "workingDirectory": str(DESKTOP),
               "wallSeconds": 120, "gameSeconds": 90, "cleanupSeconds": 8,

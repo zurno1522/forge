@@ -248,12 +248,33 @@ class SlotTest(SlotFixture):
                 work.mkdir(parents=True)
                 (root / "active").write_text(json.dumps(dict(
                     version="COMMANDER_SERVICE_MARKER_V1", planDigest=plan_id, slot=key, serviceScope={})))
-                shutil.copy(self.work / "config.json", root / plan_id)
+                for name in ("plan.json", "config.json"):
+                    shutil.copy(self.work / name, root / plan_id)
+                assignment = json.loads((original / "assignment.json").read_text())
+                assignment["serviceScope"] = {}
+                assignment["command"] = [arg.replace(str(self.work / "runs"), str(root))
+                                         for arg in assignment["command"]]
+                (work / "assignment.json").write_text(json.dumps(assignment))
                 shutil.copy(original / "child.jsonl", work)
                 if released:
                     shutil.copy(original / "go", work)
                 with patch("run_slot.verify_empty"):
+                    assignment_path = work / "assignment.json"
+                    assignment_path.unlink()
+                    with self.assertRaisesRegex(ValueError, "missing assignment"):
+                        recover_slot(self.plan, key, root)
+                    self.assertTrue((root / "active").exists())
+                    self.assertFalse((work / "attempt.json").exists())
+                    assignment_path.write_text(json.dumps(assignment))
+                    with patch("run_slot.Path.unlink", autospec=True, side_effect=self.interrupt_at_release(
+                            error=OSError("interrupted recovery"))), self.assertRaisesRegex(OSError, "interrupted recovery"):
+                        recover_slot(self.plan, key, root)
+                    receipt = work / "attempt.json"
+                    published = receipt.read_bytes()
+                    self.assertTrue((root / "active").exists())
                     result = recover_slot(self.plan, key, root)["result"]
+                    self.assertEqual(receipt.read_bytes(), published)
+                    self.assertFalse((root / "active").exists())
                 self.assertEqual(result["status"], "SUPERVISOR_FAILURE")
                 self.assertEqual(result["startingSeat"], 1 if released else None)
                 self.assertIsNone(result["winnerSeat"])
@@ -325,6 +346,24 @@ if retry.returncode != 2 or not Path('runs/active').is_file():
                 recover_slot(self.plan, slot, runs)
             self.assertTrue((runs / "active").exists())
             events.write_text("populated 0\n")
+            # Correctly shaped evidence can still contradict the actual game.
+            for path, change in (
+                    (base / "attempt.json", lambda row: row["result"].update(winnerSeat=3)),
+                    (base / "attempt.json", lambda row: row["process"].update(exitCode=1)),
+                    (base / "assignment.json", lambda row: row["command"].append("other-deck")),
+                    (runs / digest(self.plan) / "config.json", lambda row: row.update(gameSeconds=120))):
+                with self.subTest(file=path.name):
+                    saved = path.read_bytes()
+                    altered = json.loads(saved)
+                    change(altered)
+                    path.write_text(json.dumps(altered))
+                    try:
+                        with self.assertRaises(ValueError):
+                            recover_slot(self.plan, slot, runs)
+                        self.assertTrue((runs / "active").exists())
+                        self.assertEqual(json.loads(path.read_bytes()), altered)
+                    finally:
+                        path.write_bytes(saved)
             self.assertEqual(recover_slot(self.plan, slot, runs)["result"]["status"], "NORMAL")
         self.assertEqual((base / "attempt.json").read_bytes(), original)
         self.assertFalse((runs / "active").exists())
@@ -353,10 +392,12 @@ if retry.returncode != 2 or not Path('runs/active').is_file():
         self.assertEqual(self.run_attempt().returncode, 2)
 
     @staticmethod
-    def interrupt_at_release():
+    def interrupt_at_release(error=None):
         unlink = Path.unlink
         def interrupt(path, *args, **kwargs):
             if path.name == "active":
+                if error is not None:
+                    raise error
                 os.kill(os.getpid(), signal.SIGKILL)
             return unlink(path, *args, **kwargs)
         return interrupt

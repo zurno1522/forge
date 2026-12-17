@@ -587,6 +587,9 @@ belong to ST3/E3.
 
 **F4-E4-T3-ST5 Complete (scoped)** repairs the reproduced supervisor wait/exit deadline race. The actual suspension/exit regression and [strict contract](Strict-Benchmark-Child-Contract.md) require a late-observed clean exit to retain its expired clock.
 
+**F4-E4-T3-ST6 Complete (scoped)** for [receipt validation during recovery](Strict-Benchmark-Child-Contract.md#recovery-evidence-review).
+The live ST4 service test remains a separate deployment requirement.
+
 **F4-E4-T1-ST7 Complete (scoped), CLI execution status.** A traced development run ended at its
 game deadline. The engine finished it as an administrative draw and the CLI
 presented that cleanup as the game result, even though the run's final trace

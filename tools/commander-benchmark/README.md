@@ -118,7 +118,9 @@ finish stopping that specific unit before retrying recovery.
 python3 "$runner" "${slot[@]}" --recover
 ```
 
-Recovery verifies the recorded cgroup and preserves any published receipt. An
+Recovery verifies the recorded cgroup and checks a published game against
+its frozen assignment, release, process and child evidence before reopening
+admission. Keep the original run directory and files in place. An
 interrupted attempt without a receipt gets SUPERVISOR_FAILURE and an unknown
 game outcome (exit 1). A refusal exits 2 and leaves the run quarantined.
 Ordinary slots and older markers lack service identity and remain quarantined
