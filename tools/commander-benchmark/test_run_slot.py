@@ -1,6 +1,7 @@
 import json
 import os
 import signal
+import select
 import shutil
 import time
 import uuid
@@ -63,18 +64,17 @@ with path.open('x') as stream:
         print(json.dumps(assigned), file=stream, flush=True)
     if mode.startswith(('v2', 'pinned')) and mode != 'v2-before-turn':
         print(json.dumps(dict(kind='FIRST_TURN', startingSeat=2 if mode=='v2-conflict' else 1)), file=stream, flush=True)
-    if mode == 'v2-service-loss':
+    if mode == 'v2-service-loss' and slot == '0/0/candidate':
         import subprocess
         detached = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'], start_new_session=True)
-        path.with_name('detached').write_text(str(detached.pid))
+        pending = path.with_name('detached.tmp')
+        pending.write_text(str(detached.pid))
+        pending.rename(path.with_name('detached'))
         time.sleep(60)
     if mode == 'pause-control':
         path.with_name('in-game').touch()
         while not path.with_name('finish').exists():
             time.sleep(.005)
-    if mode == 'wait-for-owner':
-        path.with_name('in-game').touch()
-        time.sleep(12)
     if mode in ('v2-timeout', 'v2-foreign', 'v2-before-turn', 'pinned-timeout'):
         stream.write('{"partial":')
         stream.flush()
@@ -111,6 +111,8 @@ class SlotFixture(unittest.TestCase):
                "workingDirectory": str(self.work), "wallSeconds": 6, "gameSeconds": .2 if mode.startswith("v2") else 3, "cleanupSeconds": 2,
                "propertiesDigest": digest({"test": "value"}), "buildFiles": [next(iter(self.files.values()))],
                "deckFiles": self.files}
+        if mode == "v2-service-loss":
+            cfg.update(wallSeconds=60, gameSeconds=50)
         self.plan["executionConfigDigest"] = digest(cfg)
         (self.work / "config.json").write_text(json.dumps(cfg))
         (self.work / "plan.json").write_text(json.dumps(self.plan))
@@ -280,7 +282,7 @@ class SlotTest(SlotFixture):
                 self.assertIsNone(result["winnerSeat"])
 
     def test_actual_supervisor_loss_quarantines_slot_until_external_owner_reaps(self):
-        self.configure("wait-for-owner")
+        self.configure("v2-service-loss")
         runner = Path(__file__).with_name("run_slot.py").resolve()
         # Run the kill probe under the production Linux subreaper so even an
         # assertion failure cannot leave the orphaned game process behind.
@@ -291,7 +293,7 @@ argv = [sys.executable, sys.argv[1], 'plan.json', 'config.json']
 owner = subprocess.Popen([*argv, '0/0/candidate', 'runs'])
 try:
     limit = time.monotonic() + 5
-    while not list(Path('runs').glob('*/0/0/candidate/in-game')):
+    while not list(Path('runs').glob('*/0/0/candidate/detached')):
         if owner.poll() is not None or time.monotonic() >= limit:
             raise RuntimeError('first game did not enter gameplay')
         time.sleep(.01)
@@ -309,7 +311,7 @@ if retry.returncode != 2 or not Path('runs/active').is_file():
         proof = json.loads(outer.stdout)
         self.assertEqual(proof["exitCode"], 0, outer.stderr)
         self.assertFalse(proof["wallTimeout"])
-        self.assertEqual(proof["descendantsReaped"], 1)
+        self.assertEqual(proof["descendantsReaped"], 2)
         base = self.work / "runs" / digest(self.plan)
         self.assertTrue((base / "0/0/candidate/assignment.json").exists())
         self.assertFalse((base / "0/0/candidate/attempt.json").exists())
@@ -402,17 +404,32 @@ if retry.returncode != 2 or not Path('runs/active').is_file():
             return unlink(path, *args, **kwargs)
         return interrupt
 
+    def test_service_check_refuses_to_pass_a_host_without_manager_tools(self):
+        # A successful unittest invocation can include a skipped service test.
+        # The qualification command must expose that as a nonzero refusal.
+        command = Path(__file__).with_name("qualify_service.py")
+        job = subprocess.run([sys.executable, "-B", str(command)], cwd=self.work, timeout=10,
+                             env={**os.environ, "PATH": str(self.work)}, text=True, capture_output=True)
+        self.assertEqual(job.returncode, 2, job.stderr)
+        proof = json.loads(job.stdout)
+        self.assertEqual(proof["status"], "BLOCKED")
+        self.assertIn("systemd-run", proof["reason"])
+        self.assertNotIn("checks", proof)
+        self.assertFalse((self.work / "runs").exists())
+
     def test_real_service_manager_cleans_detached_game_and_restart_publishes_unknown(self):
-        if (not shutil.which("systemd-run") or not shutil.which("systemctl") or
-                subprocess.run(["systemctl", "--user", "show", "--property=Version"],
-                               capture_output=True).returncode):
+        if not shutil.which("systemd-run") or not shutil.which("systemctl"):
+            self.skipTest("requires systemd-run and systemctl")
+        manager = subprocess.run(["systemctl", "--user", "show", "--property=Version"],
+                                 capture_output=True, text=True, timeout=10)
+        if manager.returncode or not manager.stdout.strip().startswith("Version="):
             self.skipTest("requires a Linux systemd user manager")
+        if not Path("/sys/fs/cgroup/cgroup.controllers").is_file():
+            self.skipTest("requires the unified cgroup v2 hierarchy")
+        if not hasattr(os, "pidfd_open"):
+            self.skipTest("requires Linux pidfd support to verify detached child exit")
+        self.manager_version = manager.stdout.strip().removeprefix("Version=")
         self.configure("v2-service-loss")
-        cfg = json.loads((self.work / "config.json").read_text())
-        cfg.update(wallSeconds=60, gameSeconds=50)
-        self.plan["executionConfigDigest"] = digest(cfg)
-        (self.work / "config.json").write_text(json.dumps(cfg))
-        (self.work / "plan.json").write_text(json.dumps(self.plan))
         unit = f"forge-benchmark-{uuid.uuid4().hex}.service"
         runner = Path(__file__).with_name("run_slot.py").resolve()
         key = "0/0/candidate"
@@ -421,25 +438,47 @@ if retry.returncode != 2 or not Path('runs/active').is_file():
         args = [sys.executable, str(runner), "plan.json", "config.json", key, "runs"]
         subprocess.run(["systemd-run", "--user", "--service-type=exec", "--unit", unit,
                         "--working-directory", str(self.work), "--property=KillMode=control-group",
-                        "--", *args, "--service-unit", unit], check=True, timeout=15)
+                        "--", *args, "--service-unit", unit], check=True, timeout=15, stdout=sys.stderr)
         self.addCleanup(subprocess.run, ["systemctl", "--user", "stop", unit], capture_output=True, timeout=15)
         deadline = time.monotonic() + 15
         while not (work / "detached").exists() and time.monotonic() < deadline:
             time.sleep(.02)
-        self.assertTrue((work / "detached").is_file())
+        self.assertTrue((work / "detached").is_file(), "service did not reach detached gameplay")
+        pid = int((work / "detached").read_text())
+        descriptor = os.pidfd_open(pid)
+        self.addCleanup(os.close, descriptor)
+        exited = select.poll()
+        exited.register(descriptor, select.POLLIN)
+        scope = json.loads((runs / "active").read_bytes())["serviceScope"]
+        self.assertEqual(scope["unit"], unit)
+        self.assertEqual(os.getsid(pid), pid)
+        self.assertIn("0::" + scope["group"], Path(f"/proc/{pid}/cgroup").read_text().splitlines())
         self.assertEqual(self.run_attempt("0/0/control").returncode, 2)
-        subprocess.run(["systemctl", "--user", "kill", "--kill-who=main", "--signal=KILL", unit], check=True)
+        self.assertFalse((work.parent / "control").exists())
+        self.assertFalse(exited.poll(0), "detached child exited before supervisor loss")
+        subprocess.run(["systemctl", "--user", "kill", "--kill-who=main", "--signal=KILL", unit],
+                       check=True, timeout=10)
         deadline = time.monotonic() + 15
         while True:
-            recovered = subprocess.run([*args, "--recover"], cwd=self.work, capture_output=True, text=True)
+            recovered = subprocess.run([*args, "--recover"], cwd=self.work, capture_output=True, text=True,
+                                       timeout=10)
             if recovered.returncode != 2 or time.monotonic() >= deadline:
                 break
             time.sleep(.05)
         self.assertEqual(recovered.returncode, 1, recovered.stderr)
+        self.assertTrue(exited.poll(0), "recovery unlocked while the detached child was still running")
         result = json.loads(recovered.stdout)["result"]
         self.assertEqual((result["status"], result["startingSeat"], result["winnerSeat"], result["outcome"]),
                          ("SUPERVISOR_FAILURE", 1, None, None))
         self.assertFalse((runs / "active").exists())
+        original = (work / "attempt.json").read_bytes()
+        self.assertEqual(json.loads(original), json.loads(recovered.stdout))
         self.assertEqual(self.run_attempt().returncode, 2)
-        self.configure("normal")
-        self.assertEqual(self.run_attempt("0/0/control").returncode, 0)
+        # Continue under the exact same config and digest. Only the candidate
+        # creates a detached process. The control should complete normally.
+        control = self.run_attempt("0/0/control")
+        self.assertEqual(control.returncode, 0, control.stderr)
+        self.assertEqual((work / "attempt.json").read_bytes(), original)
+        continued = json.loads(control.stdout)["result"]
+        self.assertEqual((continued["id"], continued["status"]), ("0/0/control", "NORMAL"))
+        self.assertEqual(collect_attempts(self.plan, runs)["attempts"], [result, continued])

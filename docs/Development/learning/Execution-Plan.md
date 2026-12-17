@@ -51,9 +51,14 @@ No formal campaign, hardware retest or learner is selected.
 2. **F4-E4-T4-ST4 Complete (scoped).** The [receipt inventory](Commander-Campaign-Lifecycle.md#receipt-inventory-review)
    prevents replay after losing the latest game directory. Tests also cover
    edited CPU time and failure to publish the checksum.
-3. **F4-E4-T3-ST4 In progress.** Review the deployment probe for false passes
-   and document a reproducible host check. The live systemd test still needs
-   a user manager and a working unified service hierarchy.
+3. **F4-E4-T3-ST4 In progress.** The [deployment probe](Strict-Benchmark-Child-Contract.md#live-service-qualification-review)
+   now verifies the detached process and continues under the original plan.
+   The Cloud check returned BLOCKED. Next, review a live service result from
+   the intended deployment host before F4-E4-T4-ST3 managed integration.
+   F4-E4-T1-ST3 retains investigation of completion variability. A repeat of
+   development seed 12051302 under the new receipt inventory reached its
+   candidate gameplay limit and completed the control. Both reports agreed
+   after restart. This diagnostic adds no new seed or calibration evidence.
 
 ### Deployment and study gates
 

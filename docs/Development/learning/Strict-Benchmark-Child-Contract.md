@@ -155,7 +155,8 @@ starts the real slot supervisor, waits for its child to enter gameplay, then
 kills that supervisor. A second slot on the same run root is refused and its
 directory is never reserved. The original assignment survives without a terminal
 receipt. A separately running Linux subreaper adopts, kills and waits for the
-orphaned child. The outer process reports one reaped descendant. These are
+orphaned game and its detached child. The outer process reports two reaped
+descendants. These are
 different guarantees supplied by the durable marker and the living outer owner.
 
 **F4-E4-T3-ST4 is partially qualified.** The deployment gate is recovery when
@@ -215,3 +216,24 @@ one unknown outcome. Interruption during recovery after publishing that
 failure preserves its receipt and any verified first turn on retry.
 The tests supply a local scope fixture. ST4 still requires a real user
 service, detached child and observed cleanup on the intended host.
+
+## Live service qualification review
+
+**F4-E4-T3-ST4 In progress.** The previous live probe changed execution
+configurations between recovery and the next admission, which also changed
+the plan digest. It now continues with the original control slot and verifies
+both receipts under the original plan. It confirms the detached process is
+a separate session leader in the service cgroup, holds a Linux process file
+descriptor across supervisor death, and checks exit before admitting the
+control. It checks refusal of a duplicate attempt and preserves the original
+failure bytes. The process descriptor is an additional observation in the
+test. Recovery still requires proof for the whole service subtree.
+
+The [host command](../../../tools/commander-benchmark/README.md#check-service-recovery-on-this-host)
+runs the actual live test and records the exact source hashes, kernel, Python
+and manager versions where available. The Cloud test returned BLOCKED with
+exit 2 because the user manager is unavailable. A separate CLI regression
+checks a host without the manager executables. The local outer-owner test
+verified two reaped processes after supervisor death. It cannot prove systemd
+cleanup. Keep T4-ST3 managed campaign integration blocked until a live pass
+on the intended host has been reviewed.

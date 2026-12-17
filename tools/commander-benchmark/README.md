@@ -97,6 +97,30 @@ uses three visible logical CPUs, a two-CPU sustained quota and an 8 GiB
 environment memory limit. Windows reports host hardware. Check WSL2 and
 container limits inside Linux when comparing timed runs.
 
+## Check service recovery on this host
+
+In the Linux checkout run the following as your ordinary user. This uses
+a temporary test game and a dedicated service. It deliberately kills its
+own test supervisor. It does not touch a Forge run or change OS settings.
+
+```bash
+python3 -B tools/commander-benchmark/qualify_service.py > ~/forge-service-check.json
+cat ~/forge-service-check.json
+```
+
+The JSON includes the tested source hashes and host versions. Diagnostics go
+to the terminal. A general test suite can succeed with the live test skipped.
+This command reports that case separately.
+
+| Status | Exit | Meaning |
+| --- | ---: | --- |
+| PASSED | 0 | The live service test verified cleanup, recovery and continuation under the same plan. |
+| BLOCKED | 2 | A prerequisite was unavailable. Review the reason before attempting service-bound jobs. |
+| FAILED | 1 | The check encountered a failure. Keep the terminal diagnostics for investigation. |
+
+A pass applies to the tested Linux host and source versions. Serial development
+campaigns still use their own supervisor. See the [WSL walkthrough](Windows-First-Run.md#optional-check-for-supervisor-crash-recovery).
+
 ## Recovering an interrupted Linux service
 
 A development host with a functioning systemd user manager and a unified cgroup

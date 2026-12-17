@@ -158,3 +158,40 @@ bcdedit.exe /enum '{current}' | Select-String hypervisorlaunchtype
 ```
 
 The feature should say `Enabled`. If the second command explicitly shows `Off`, the Windows hypervisor is disabled at boot. An empty result alone is inconclusive. [Microsoft's WSL troubleshooting guide](https://learn.microsoft.com/windows/wsl/troubleshooting)
+
+## Optional check for supervisor crash recovery
+
+This check is independent of hardware timing. It needs the Linux checkout
+from step 3 and Python 3.11 or newer. You can skip the Maven build for this
+check. Use your normal Ubuntu account. The check starts a disposable test
+service, interrupts its supervisor and checks whether its child processes
+are gone before a new game can start. It uses a small Python test program
+in place of Forge and leaves your existing results alone.
+
+1. Open Ubuntu using step 1. If you already have the separate checkout from
+   this walkthrough, check the branch in Ubuntu.
+
+```bash
+cd ~/forge-benchmark
+git branch --show-current
+```
+
+2. When the branch reads `goldfish-trace`, run `git pull --ff-only` and
+   check that the update succeeded. Run this block in the same Ubuntu window.
+   Wait for the prompt to return.
+
+```bash
+python3 -B tools/commander-benchmark/qualify_service.py > ~/forge-service-check.json
+cat ~/forge-service-check.json
+```
+
+3. Look for `status` near the end. `PASSED` means the recovery check
+   succeeded. `BLOCKED` includes the missing prerequisite. If the user
+   manager is unavailable, run `systemctl --user show --property=Version`
+   and keep its output. `FAILED` means the test ran into an error. Save
+   the terminal messages as well. A blocked or failed check leaves the
+   ordinary single-game walkthrough available.
+
+4. To find the JSON in Windows, run `cd ~` and then `explorer.exe .`
+   from Ubuntu. Look for **forge-service-check.json** in your Linux home folder. This file
+   contains the check result, software versions and source hashes.
