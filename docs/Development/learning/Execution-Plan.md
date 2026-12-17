@@ -21,13 +21,14 @@ individual deck has been selected. See the [scope decisions](Benchmark-Scope-Dec
 
 ### Design decisions before further qualification
 
-Record the user's evaluation constraints before implementation. F4-E3-T1-ST3
-records the [one- to two-week budget and yield goals](Commander-Outcome-Analysis.md#planning-an-evaluation-for-a-weekly-pod).
+F4-E3-T1-ST3 records the [one- to two-week budget and yield goals](Commander-Outcome-Analysis.md#planning-an-evaluation-for-a-weekly-pod).
 The next statistical design item is F4-E3-T1-ST4, comparing paired block
 intervals with the current bound under missing outcomes before selecting
 success criteria. F4-E2-T1-ST3 now has a [bracket and deck profile review](Commander-Corpus-and-Rotation.md#bracket-and-deck-profile-review).
-All four native minima were 1. Curated bracket assignments remain open. F4-E4-T4 defines file-based campaign progress and the boundary with
-F4-E4-T3 service recovery. No campaign, hardware retest or learner is selected.
+All four native minima were 1. Curated bracket assignments remain open.
+F4-E4-T4-ST1 defines [file-based campaign progress](Commander-Campaign-Lifecycle.md)
+and the boundary with F4-E4-T3 service recovery. ST2 is planned for a
+development controller that pauses between games. No campaign, hardware retest or learner is selected.
 
 ### Deployment and study gates
 

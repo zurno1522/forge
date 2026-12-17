@@ -636,3 +636,11 @@ goal. The worked comparison shows why completion and precision need separate
 criteria. **ST4 Planned** for paired interval validation under known effects
 and missing outcomes before selecting numeric criteria. The existing report
 and held-out evaluation rules remain in force.
+
+## F4-E4-T4 — File-based campaign management
+
+**ST1 Complete (scoped), design only.** The [campaign lifecycle](Commander-Campaign-Lifecycle.md)
+sets the pause, restart and quarantine rules using immutable slot evidence.
+**ST2 Planned** for a development controller and restart acceptance cases.
+The initial scope excludes resuming a live game and automatic recovery of
+active slots across a reboot. Service qualification remains under T3.
