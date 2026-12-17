@@ -68,6 +68,10 @@ with path.open('x') as stream:
         detached = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'], start_new_session=True)
         path.with_name('detached').write_text(str(detached.pid))
         time.sleep(60)
+    if mode == 'pause-control':
+        path.with_name('in-game').touch()
+        while not path.with_name('finish').exists():
+            time.sleep(.005)
     if mode == 'wait-for-owner':
         path.with_name('in-game').touch()
         time.sleep(12)
@@ -85,7 +89,7 @@ sys.exit(86 if mode == 'abandon' else 0)
 
 
 @unittest.skipUnless(sys.platform == "linux", "Linux child supervision")
-class SlotTest(unittest.TestCase):
+class SlotFixture(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -115,6 +119,8 @@ class SlotTest(unittest.TestCase):
         return subprocess.run([sys.executable, str(Path(__file__).with_name("run_slot.py")), "plan.json",
                                "config.json", key, "runs"], cwd=self.work, capture_output=True, text=True, timeout=12)
 
+
+class SlotTest(SlotFixture):
     def test_parent_publishes_once_and_report_retains_unobserved_assignments(self):
         self.configure("normal")
         first = self.run_attempt()

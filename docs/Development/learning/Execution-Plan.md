@@ -33,9 +33,14 @@ experience, flag list conflicts and examine actual play before selection.
 Legacy numeric minima cannot settle the bracket. Keep the Forge rules and
 generation changes separate from this design review.
 F4-E4-T4-ST1 defines [file-based campaign progress](Commander-Campaign-Lifecycle.md)
-and the boundary with F4-E4-T3 service recovery. ST2 follows the statistical review with
-a serial development controller. Test pause, resume, admission and receipt
-integrity under interruption before progressing to deck characterization.
+and the boundary with F4-E4-T3 service recovery. ST2 delivered the
+[serial development controller](Commander-Campaign-Lifecycle.md#serial-development-review).
+ST3 managed admission depends on T3-ST4 live service qualification.
+Next under F4-E2-T1-ST3, characterize the provisional pod from the four
+retained full traces. Reconcile personal turns at first loss and at game
+end with global turns, player identities and prior totals. Exercise extra
+turns, interrupted play and invalid event order. Keep timing descriptive.
+This work cannot select a bracket or replace independent calibration.
 No formal campaign, hardware retest or learner is selected.
 
 ### Deployment and study gates

@@ -642,6 +642,9 @@ and held-out evaluation rules remain in force.
 
 **ST1 Complete (scoped), design only.** The [campaign lifecycle](Commander-Campaign-Lifecycle.md)
 sets the pause, restart and quarantine rules using immutable slot evidence.
-**ST2 Planned** for a development controller and restart acceptance cases.
+**ST2 Complete (scoped)** for [serial development pause and restart](Commander-Campaign-Lifecycle.md#serial-development-review)
+with verified prior receipts, fail-closed admission and a two-invocation
+Forge replay. **ST3 Blocked** pending T3-ST4 service qualification before
+binding campaign slots to managed services.
 The initial scope excludes resuming a live game and automatic recovery of
 active slots across a reboot. Service qualification remains under T3.

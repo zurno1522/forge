@@ -153,3 +153,37 @@ development-only mixture interval with all assigned blocks. Array order
 follows plan order. The second command simulates known effects without
 starting Forge. See the [method and limitations](../../docs/Development/learning/Commander-Outcome-Analysis.md#paired-block-interval-review).
 Neither command selects a winner or authorizes stopping an evaluation early.
+
+## Pause and resume a development schedule
+
+After preparing the plan and config, run this command from the repository
+root in Linux or Ubuntu under WSL. Set `work` to your prepared directory.
+Use a new location for `campaign-runs` even if you already ran a single
+diagnostic slot. The example admits at most two games per session.
+
+```bash
+work="$HOME/forge-first-run"
+python3 -B tools/commander-benchmark/campaign.py \
+  "$work/plan.json" "$work/config.json" "$work/campaign-runs" \
+  --alpha 0.05 --max-games 2
+```
+
+Repeat the command to continue. To limit the admission window use
+`--minutes 60` instead of or alongside `--max-games 2`. With neither
+option, the controller attempts the remaining schedule. Press Ctrl+C once
+and leave the terminal open until the current game ends. The window can
+overrun by the last game's runtime and cleanup.
+
+Each output line is JSON. The final line includes the next slot, remaining
+count and V1 report over the whole schedule. `SCHEDULE_EXHAUSTED` counts
+attempts, including unknown outcomes. Check each arm's `verifiedGames`.
+Timeouts and worker abandonment consume a slot. Child failure or invalid
+evidence stops the session with exit 1 for inspection. Repeating the
+command after inspection continues with the next untouched slot. Exit 2
+means the controller could not safely proceed.
+
+Keep the same paths, build, runner, rules, plan, config, and alpha across
+sessions. Never edit or delete campaign files to resume. An unresolved
+`active` marker blocks launch, even if a receipt exists. This serial
+development tool does not recover a killed supervisor or an interrupted
+machine. See the [campaign lifecycle](../../docs/Development/learning/Commander-Campaign-Lifecycle.md).

@@ -168,6 +168,8 @@ def run_slot(plan, config, key, root, service_unit=None):
     runs = root.resolve()
     runs.mkdir(parents=True, exist_ok=True)
     with exclusive_root(runs):
+        if (runs / "campaign.json").exists():
+            raise ValueError("campaign root requires campaign.py")
         scope = identify_service(service_unit) if service_unit else None
         return run_locked(plan, config, key, runs, scope)
 
@@ -178,29 +180,37 @@ def run_locked(plan, config, key, runs, scope):
     slots = {s["id"]: s for s in schedule["slots"]}
     if key not in slots:
         raise ValueError("unknown slot")
-    slot = slots[key]
+    return run_assigned(plan, config, schedule["planDigest"], slots[key], runs, scope, preparation_start)
+
+
+def slot_command(config, plan_id, slot, child_file, classpath):
+    mc_seat = next((i for i, policy in enumerate(slot["policies"], 1) if policy == "M"), 0)
+    return [*config["javaCommand"], "-cp", classpath, "forge.view.CommanderBenchmarkChild",
+            str(child_file), plan_id, slot["id"], str(slot["seed"]), str(mc_seat),
+            *(config["deckFiles"][d]["path"] for d in slot["seats"])]
+
+
+def run_assigned(plan, config, plan_id, slot, runs, scope, preparation_start):
+    """Run a materialized assignment with exclusive admission in a fresh supervisor."""
+    key = slot["id"]
     checked_config(plan, config)
-    root = runs / schedule["planDigest"]
+    root = runs / plan_id
     root.mkdir(parents=True, exist_ok=True)
     work = root / key
     child_file = work / "child.jsonl"
-    child_args = ["forge.view.CommanderBenchmarkChild", str(child_file),
-               schedule["planDigest"], key, str(slot["seed"]),
-               str(next((i for i, p in enumerate(slot["policies"], 1) if p == "M"), 0)),
-               *(config["deckFiles"][d]["path"] for d in slot["seats"])]
     result = {"id": key, "status": "SUPERVISOR_FAILURE", "outcome": None, "winnerSeat": None, "startingSeat": None}
-    evidence = {"version": "COMMANDER_ATTEMPT_V1", "planDigest": schedule["planDigest"], "result": result}
+    evidence = {"version": "COMMANDER_ATTEMPT_V1", "planDigest": plan_id, "result": result}
     # Serialize all plans sharing this run directory. An interrupted parent
     # leaves its identity here until recovery has established cleanup.
     active = runs / "active"
     if scope is not None:
         if work.exists():
             raise FileExistsError(f"slot already reserved: {work}")
-        write_once(active, {"version": "COMMANDER_SERVICE_MARKER_V1", "planDigest": schedule["planDigest"],
+        write_once(active, {"version": "COMMANDER_SERVICE_MARKER_V1", "planDigest": plan_id,
                             "slot": key, "serviceScope": scope})
     else:
         with active.open("x", encoding="utf-8") as marker:
-            marker.write(f"{schedule['planDigest']}/{key}\n")
+            marker.write(f"{plan_id}/{key}\n")
             marker.flush()
             os.fsync(marker.fileno())
     try:
@@ -211,9 +221,9 @@ def run_locked(plan, config, key, runs, scope):
             elif load_json(frozen) != value:
                 raise ValueError(f"frozen {filename} differs")
         classpath = snapshot_classpath(config["classPath"], root / "runtime")
-        command = [*config["javaCommand"], "-cp", classpath, *child_args]
+        command = slot_command(config, plan_id, slot, child_file, classpath)
         work.mkdir(parents=True, exist_ok=False)
-        assignment = {"slot": slot, "planDigest": schedule["planDigest"], "command": command}
+        assignment = {"slot": slot, "planDigest": plan_id, "command": command}
         if scope is not None:
             assignment["serviceScope"] = scope
         write_once(work / "assignment.json", assignment)
@@ -222,7 +232,7 @@ def run_locked(plan, config, key, runs, scope):
             active.unlink()
         raise
 
-    registration = (schedule["planDigest"], slot, config["propertiesDigest"], config["deckFiles"])
+    registration = (plan_id, slot, config["propertiesDigest"], config["deckFiles"])
 
     def validate_registration():
         try:

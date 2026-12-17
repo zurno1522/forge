@@ -1,6 +1,6 @@
 # File-based Commander campaigns
 
-**F4-E4-T4-ST1, design only.** Support pausing a batch on a personal computer
+**F4-E4-T4-ST1 design and ST2 serial development controller.** Support pausing a batch on a personal computer
 and resuming the remaining schedule. Each JVM still plays one new game. No
 database, live game checkpoint, replay engine or automatic reboot recovery
 is required for the initial version.
@@ -69,12 +69,40 @@ completed games, worker abandonment, game deadline, wall deadline and
 supervisor failure. Retain overlapping causes with one disposition per game.
 A missing measurement is unknown. Hardware tests remain deferred.
 
-## Review and next acceptance
+## Serial development review
 
-F4-E4-T4-ST2 is planned for a development-only pause and resume controller.
-Test a clean stop and restart against an uninterrupted schedule, interruption
-before and after receipt publication, changed inputs, duplicate controllers
-and a quarantined slot. Require the same original assignments, no duplicate
-attempts, no altered receipts and no skipped missing outcomes. Live service
-loss qualification stays with F4-E4-T3-ST4. The statistical method and
-thresholds stay with [F4-E3-T1](Commander-Outcome-Analysis.md#planning-an-evaluation-for-a-weekly-pod).
+Use [campaign.py](../../../tools/commander-benchmark/campaign.py) as described
+in the [walkthrough](../../../tools/commander-benchmark/README.md#pause-and-resume-a-development-schedule).
+A dedicated directory binds the V1 plan digest (including deck identities,
+seed exclusions, policies and config digest), analysis version, alpha, tool
+hashes and fixed schedule. This is a development replay with no gain target.
+The full study charter above remains necessary before formal execution.
+Session limits govern admission only. SIGINT and SIGTERM request a pause.
+The inherited directory lock keeps a replacement controller out while
+the supervisor finishes even if the controller is killed.
+
+On restart the controller verifies a contiguous prefix of assignments,
+including their commands, process evidence, raw child hashes, reported
+outcomes and interrupted starts. It refuses an attempt directory without
+a receipt and any unresolved marker. An attempt that timed out or lost
+its search worker consumes its original position. Malformed child evidence
+and child failures pause admission for inspection. A partial report retains
+the entire denominator. Use a trusted, intact local filesystem. The records
+are write-once through these tools. They cannot detect wholesale deletion
+or coordinated replacement of all evidence.
+
+The protocol tests compare a split two-plus-six session to eight uninterrupted
+games, including order, unchanged prior files and the independent V1 report.
+They exercise signal handling, loss of a controller while its supervisor
+finishes, competing launches, altered evidence and quarantine on either side
+of receipt publication. A real development replay of seed 12051302 admitted
+one game per invocation. Both arms started at seat 1 and ended normally with
+seat 4 winning. Six assignments remained unknown. This is existing development
+exposure and supplies no new independent seed.
+
+**Remaining gaps.** The controller never authorizes clearing a stranded
+marker. Live service-loss qualification stays with F4-E4-T3-ST4. After
+that proof, F4-E4-T4-ST3 owns integrating managed slots and testing restart
+under that service. Scheduling by machine load, parallel admission and
+hardware sizing remain deferred pending F4-E4-T1-ST3. The statistical
+method and thresholds stay with [F4-E3-T1](Commander-Outcome-Analysis.md#planning-an-evaluation-for-a-weekly-pod).
