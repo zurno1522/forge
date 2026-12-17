@@ -327,3 +327,44 @@ provisional and check whether the Dragon advantage persists under comparable
 completion rates on independent development blocks before selecting lists.
 Preserve the original deadlines and outcomes. These runs predate resource
 tree checks and shared the host with development work.
+
+### Bracket and deck profile review
+
+**F4-E2-T1-ST3, development only.** Use the Commander bracket system as the
+primary filter for a comparable pod. Record the bracket guidance version,
+the intended bracket and the curator's reasons for each exact list. Compare
+the decks' game plans, speed, consistency, interaction, sequencing demands
+and reliance on their commanders within that bracket. Keep these notes in
+the benchmark records. They give pilots no additional opponent knowledge.
+
+Forge already has a [CommanderBracketCalculator](../../../forge-gui/src/main/java/forge/deck/CommanderBracketCalculator.java).
+It computes a **minimum** from curated lists of Game Changers, mass land
+denial, extra turns, chained turns and two-card combinations. Its numeric
+rules range from 1 to 4. It cannot establish deck intent, consistency or
+competitive optimization. A minimum of 1 means no higher floor was
+triggered. Do not automatically assign a deck to Bracket 1 on that basis.
+
+For the [pinned control](../assessments/F4-E2-T1/resource-tree-check.json)
+at revision f03b7f93135, verified the file and JAR hashes, loaded each seat
+file with DeckSerializer after desktop initialization and called
+CommanderBracketCalculator.calculate(deck). Each regular pool contained
+100 cards, counting both partners and excluding planes. All four minima
+were 1 with no listed matches. A separate positive control with Demonic
+Tutor alone gave a minimum of 3 under these data files. This checks the
+native lookup for the shipped revision. Review current bracket guidance
+separately when selecting a pod.
+
+| Development list | Plan and payoff | Interaction | Proficiency question |
+| --- | --- | --- | --- |
+| Doctor and Yasmin | Combine exile and cascade with counters or Keeper of Secrets damage. | Beast Within, Cryptic Command, Heroic Intervention | Does the pilot sequence mana and exile permissions to use its payoffs while they are available? |
+| Emmara | Tap Emmara for tokens, then turn a wide board into lethal damage with Overrun. | Citywide Bust, Path to Exile | Does the pilot exploit tap outlets and preserve attackers for the finishing turn? |
+| The Ur-Dragon | Fix five colors, use eminence discounts and build Dragon threats even before the commander enters play. | Crux of Fate, Fractured Identity | Does the pilot develop colors and deploy threats without waiting for the commander? |
+| Atarka | Ramp into Dragons and time the commander's double strike for burst damage. | Beast Within, Vandalblast | Does the pilot preserve attackers and use combat tricks when they change lethal damage? |
+
+**Review.** The shared minimum fails to distinguish these lists. Keep the
+four provisional. Before a freeze, document expected speed and consistency
+against the same guidance for all four, then compare all-heuristic openings,
+interaction, plan execution and completion across fresh blocks. Flag a pilot
+that repeatedly misses its own lines separately from a construction mismatch.
+Retain matchup outcomes separately from both. A low win rate alone cannot
+justify dropping a difficult deck. Recheck the profile and floor after a swap.

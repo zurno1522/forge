@@ -25,8 +25,8 @@ Record the user's evaluation constraints before implementation. F4-E3-T1-ST3
 records the [one- to two-week budget and yield goals](Commander-Outcome-Analysis.md#planning-an-evaluation-for-a-weekly-pod).
 The next statistical design item is F4-E3-T1-ST4, comparing paired block
 intervals with the current bound under missing outcomes before selecting
-success criteria. F4-E2-T1-ST3 checks the Commander bracket evidence against the four
-profiles. F4-E4-T4 defines file-based campaign progress and the boundary with
+success criteria. F4-E2-T1-ST3 now has a [bracket and deck profile review](Commander-Corpus-and-Rotation.md#bracket-and-deck-profile-review).
+All four native minima were 1. Curated bracket assignments remain open. F4-E4-T4 defines file-based campaign progress and the boundary with
 F4-E4-T3 service recovery. No campaign, hardware retest or learner is selected.
 
 ### Deployment and study gates
