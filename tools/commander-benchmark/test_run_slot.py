@@ -16,7 +16,7 @@ from report import analyze, collect_attempts
 from resource_report import summarize
 from runtime_inputs import file_hash, tree_hash
 from run_slot import recover_slot, run_slot
-from service_scope import exclusive_root, host_identity
+from service_scope import exclusive_root, host_identity, verify_empty
 from schedule import digest
 from test_schedule import pod_plan
 
@@ -408,16 +408,26 @@ if retry.returncode != 2 or not Path('runs/active').is_file():
         # A successful unittest invocation can include a skipped service test.
         # The qualification command must expose that as a nonzero refusal.
         command = Path(__file__).with_name("qualify_service.py")
-        job = subprocess.run([sys.executable, "-B", str(command)], cwd=self.work, timeout=10,
-                             env={**os.environ, "PATH": str(self.work)}, text=True, capture_output=True)
-        self.assertEqual(job.returncode, 2, job.stderr)
-        proof = json.loads(job.stdout)
-        self.assertEqual(proof["status"], "BLOCKED")
-        self.assertIn("systemd-run", proof["reason"])
-        self.assertNotIn("checks", proof)
-        self.assertFalse((self.work / "runs").exists())
+        for options, expected in (([], "COMMANDER_SERVICE_CHECK_V1"),
+                                  (["--campaign"], "COMMANDER_CAMPAIGN_SERVICE_CHECK_V1")):
+            with self.subTest(options=options):
+                job = subprocess.run([sys.executable, "-B", str(command), *options], cwd=self.work, timeout=10,
+                                     env={**os.environ, "PATH": str(self.work)}, text=True, capture_output=True)
+                self.assertEqual(job.returncode, 2, job.stderr)
+                proof = json.loads(job.stdout)
+                self.assertEqual(proof["version"], expected)
+                self.assertEqual(proof["status"], "BLOCKED")
+                self.assertIn("systemd-run", proof["reason"])
+                self.assertNotIn("checks", proof)
+                self.assertFalse((self.work / "runs").exists())
 
     def test_real_service_manager_cleans_detached_game_and_restart_publishes_unknown(self):
+        self.exercise_service_loss(managed=False)
+
+    def test_real_campaign_service_recovers_and_advances_once_in_fresh_unit(self):
+        self.exercise_service_loss(managed=True)
+
+    def exercise_service_loss(self, *, managed):
         if not shutil.which("systemd-run") or not shutil.which("systemctl"):
             self.skipTest("requires systemd-run and systemctl")
         manager = subprocess.run(["systemctl", "--user", "show", "--property=Version"],
@@ -431,15 +441,21 @@ if retry.returncode != 2 or not Path('runs/active').is_file():
         self.manager_version = manager.stdout.strip().removeprefix("Version=")
         self.configure("v2-service-loss")
         unit = f"forge-benchmark-{uuid.uuid4().hex}.service"
-        runner = Path(__file__).with_name("run_slot.py").resolve()
+        runner = Path(__file__).with_name("campaign.py" if managed else "run_slot.py").resolve()
         key = "0/0/candidate"
         runs = self.work / "runs"
         work = runs / digest(self.plan) / key
-        args = [sys.executable, str(runner), "plan.json", "config.json", key, "runs"]
-        subprocess.run(["systemd-run", "--user", "--service-type=exec", "--unit", unit,
-                        "--working-directory", str(self.work), "--property=KillMode=control-group",
-                        "--", *args, "--service-unit", unit], check=True, timeout=15, stdout=sys.stderr)
-        self.addCleanup(subprocess.run, ["systemctl", "--user", "stop", unit], capture_output=True, timeout=15)
+        args = [sys.executable, "-B", str(runner), "plan.json", "config.json"]
+        args.extend(["runs", "--alpha", ".05", "--max-games", "1"] if managed else [key, "runs"])
+
+        def service_command(name):
+            self.addCleanup(subprocess.run, ["systemctl", "--user", "stop", name],
+                            capture_output=True, timeout=15)
+            return ["systemd-run", "--user", "--service-type=exec", "--unit", name,
+                    "--working-directory", str(self.work), "--property=KillMode=control-group",
+                    "--", *args, "--service-unit", name]
+
+        subprocess.run(service_command(unit), check=True, timeout=15, stdout=sys.stderr)
         deadline = time.monotonic() + 15
         while not (work / "detached").exists() and time.monotonic() < deadline:
             time.sleep(.02)
@@ -459,19 +475,50 @@ if retry.returncode != 2 or not Path('runs/active').is_file():
         subprocess.run(["systemctl", "--user", "kill", "--kill-who=main", "--signal=KILL", unit],
                        check=True, timeout=10)
         deadline = time.monotonic() + 15
-        while True:
-            recovered = subprocess.run([*args, "--recover"], cwd=self.work, capture_output=True, text=True,
-                                       timeout=10)
-            if recovered.returncode != 2 or time.monotonic() >= deadline:
-                break
-            time.sleep(.05)
-        self.assertEqual(recovered.returncode, 1, recovered.stderr)
-        self.assertTrue(exited.poll(0), "recovery unlocked while the detached child was still running")
-        result = json.loads(recovered.stdout)["result"]
+        if managed:
+            while True:
+                try:
+                    verify_empty(scope)
+                    break
+                except (OSError, ValueError):
+                    if time.monotonic() >= deadline:
+                        raise
+                    time.sleep(.05)
+            self.assertTrue(exited.poll(0), "detached child survived service cleanup")
+            self.assertTrue((runs / "active").is_file())
+            self.assertFalse((work / "attempt.json").exists())
+            second = f"forge-benchmark-{uuid.uuid4().hex}.service"
+            command = service_command(second)
+            command[1:1] = ["--wait", "--pipe"]
+            restarted = subprocess.run(command, capture_output=True, text=True, timeout=30)
+            self.assertEqual(restarted.returncode, 0, restarted.stderr)
+            recovered, continued, summary = map(json.loads, restarted.stdout.splitlines())
+            result = recovered["recovered"]
+            self.assertEqual((summary["attempted"], summary["newAttempts"], summary["nextSlot"]),
+                             (2, 1, "0/1/control"))
+            self.assertEqual(continued["id"], "0/0/control")
+            self.assertEqual(continued["status"], "NORMAL")
+            self.assertEqual(len(list((runs / "receipts").glob("*.json"))), 2)
+            control_assignment = json.loads((work.parent / "control/assignment.json").read_bytes())
+            self.assertEqual(control_assignment["serviceScope"]["unit"], second)
+        else:
+            while True:
+                recovered = subprocess.run([*args, "--recover"], cwd=self.work, capture_output=True,
+                                           text=True, timeout=10)
+                if recovered.returncode != 2 or time.monotonic() >= deadline:
+                    break
+                time.sleep(.05)
+            self.assertEqual(recovered.returncode, 1, recovered.stderr)
+            self.assertTrue(exited.poll(0), "recovery unlocked while the detached child was still running")
+            result = json.loads(recovered.stdout)["result"]
         self.assertEqual((result["status"], result["startingSeat"], result["winnerSeat"], result["outcome"]),
                          ("SUPERVISOR_FAILURE", 1, None, None))
         self.assertFalse((runs / "active").exists())
         original = (work / "attempt.json").read_bytes()
+        self.assertEqual(json.loads(original)["result"], result)
+        if managed:
+            self.assertEqual(collect_attempts(self.plan, runs)["attempts"], [result, continued])
+            return
         self.assertEqual(json.loads(original), json.loads(recovered.stdout))
         self.assertEqual(self.run_attempt().returncode, 2)
         # Continue under the exact same config and digest. Only the candidate

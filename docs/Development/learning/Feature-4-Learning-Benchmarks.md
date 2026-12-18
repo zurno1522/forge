@@ -652,7 +652,9 @@ and held-out evaluation rules remain in force.
 sets the pause, restart and quarantine rules using immutable slot evidence.
 **ST2 Complete (scoped)** for [serial development pause and restart](Commander-Campaign-Lifecycle.md#serial-development-review)
 with verified prior receipts, fail-closed admission and a two-invocation
-Forge replay. **ST3 In progress** for opt-in managed campaign admission and restart on the qualified stack.
+Forge replay. **ST3 In progress** for [managed campaign admission and restart](Commander-Campaign-Lifecycle.md#managed-campaign-review).
+Local tests passed. Verify the full campaign in a fresh unit on WSL2 after
+ST5 checks interrupted checksum publication.
 The initial scope excludes resuming a live game and automatic recovery of
 active slots across a reboot. Service qualification remains under T3.
 

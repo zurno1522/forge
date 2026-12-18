@@ -195,3 +195,24 @@ cat ~/forge-service-check.json
 4. To find the JSON in Windows, run `cd ~` and then `explorer.exe .`
    from Ubuntu. Look for **forge-service-check.json** in your Linux home folder. This file
    contains the check result, software versions and source hashes.
+
+## Check managed campaign restart
+
+Use this follow-up when testing the campaign controller. It repeats the
+single-game service check, then interrupts a temporary campaign and restarts
+it under a fresh service. It requires no Maven build, Forge game or hardware
+timing run. Leave the previous JSON file in place.
+
+1. Open Ubuntu and run `cd ~/forge-benchmark`. Check that
+   `git branch --show-current` prints `goldfish-trace`.
+2. Run `git pull --ff-only`. Once it succeeds, paste the following in Ubuntu.
+
+```bash
+python3 -B tools/commander-benchmark/qualify_service.py --campaign > ~/forge-campaign-check.json
+cat ~/forge-campaign-check.json
+```
+
+3. A successful result shows `COMMANDER_CAMPAIGN_SERVICE_CHECK_V1`,
+   `PASSED` and ten checks ending with `NEXT_SLOT_ADVANCED_ONCE`. Keep the
+   JSON for review. For `BLOCKED` or `FAILED`, keep the terminal messages
+   too. To find the file in Windows, run `cd ~` followed by `explorer.exe .`.

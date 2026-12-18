@@ -384,49 +384,59 @@ def recover_slot(plan, key, root):
     slot = next((s for s in schedule["slots"] if s["id"] == key), None)
     if slot is None:
         raise ValueError("unknown slot")
-    plan_id = schedule["planDigest"]
     with exclusive_root(root):
-        active = root / "active"
-        marker = load_json(active)
-        if (marker["version"] != "COMMANDER_SERVICE_MARKER_V1" or marker["planDigest"] != plan_id
-                or marker["slot"] != key):
-            raise ValueError("active marker belongs to a different attempt")
-        scope = marker["serviceScope"]
-        verify_empty(scope)
-        base = root / plan_id
-        work = base / key
-        work.mkdir(parents=True, exist_ok=True)
-        assignment_path = work / "assignment.json"
-        receipt = work / "attempt.json"
-        # The marker is written before staging. Only an interrupted reservation
-        # can lack an assignment. Never invent a launch to explain later files.
-        reservation = {"slot": slot, "planDigest": plan_id, "serviceScope": scope, "command": None}
-        launched = any((work / name).exists() for name in ("child.jsonl", "child.log", "ready", "go"))
-        if not assignment_path.exists():
-            if receipt.exists() or launched:
-                raise ValueError("missing assignment for launched service")
-            write_once(assignment_path, reservation)
-        reserved_only = digest(load_json(assignment_path)) == digest(reservation)
-        config = None
-        if reserved_only:
-            if launched:
-                raise ValueError("unexpected child evidence for an unlaunched reservation")
-        else:
-            config = load_json(base / "config.json")
-            if digest(config) != plan["executionConfigDigest"] or digest(load_json(base / "plan.json")) != plan_id:
-                raise ValueError("frozen plan or config digest differs")
+        if (root / "campaign.json").exists():
+            raise ValueError("campaign recovery requires campaign.py")
+        return recover_locked(plan, slot, root)
 
-        evidence = load_json(receipt) if receipt.exists() else None
-        if evidence is not None and evidence["result"]["status"] != "SUPERVISOR_FAILURE":
-            if reserved_only:
-                raise ValueError("unlaunched reservation cannot have a game result")
-            check_attempt(base, config, slot, evidence, scope)
-        else:
-            if not reserved_only:
-                check_assignment(base, config, slot, scope)
-            evidence = recover_failure(work, plan_id, slot, config, evidence)
-        active.unlink()
-        return evidence
+
+def recover_locked(plan, slot, root, *, before_release=None):
+    """Recover one service slot while the caller holds exclusive_root."""
+    plan_id = digest(plan)
+    key = slot["id"]
+    active = root / "active"
+    marker = load_json(active)
+    if (marker["version"] != "COMMANDER_SERVICE_MARKER_V1" or marker["planDigest"] != plan_id
+            or marker["slot"] != key):
+        raise ValueError("active marker belongs to a different attempt")
+    scope = marker["serviceScope"]
+    verify_empty(scope)
+    base = root / plan_id
+    work = base / key
+    work.mkdir(parents=True, exist_ok=True)
+    assignment_path = work / "assignment.json"
+    receipt = work / "attempt.json"
+    # The marker is written before staging. Only an interrupted reservation
+    # can lack an assignment. Never invent a launch to explain later files.
+    reservation = {"slot": slot, "planDigest": plan_id, "serviceScope": scope, "command": None}
+    launched = any((work / name).exists() for name in ("child.jsonl", "child.log", "ready", "go"))
+    if not assignment_path.exists():
+        if receipt.exists() or launched:
+            raise ValueError("missing assignment for launched service")
+        write_once(assignment_path, reservation)
+    reserved_only = digest(load_json(assignment_path)) == digest(reservation)
+    config = None
+    if reserved_only:
+        if launched:
+            raise ValueError("unexpected child evidence for an unlaunched reservation")
+    else:
+        config = load_json(base / "config.json")
+        if digest(config) != plan["executionConfigDigest"] or digest(load_json(base / "plan.json")) != plan_id:
+            raise ValueError("frozen plan or config digest differs")
+
+    evidence = load_json(receipt) if receipt.exists() else None
+    if evidence is not None and evidence["result"]["status"] != "SUPERVISOR_FAILURE":
+        if reserved_only:
+            raise ValueError("unlaunched reservation cannot have a game result")
+        check_attempt(base, config, slot, evidence, scope)
+    else:
+        if not reserved_only:
+            check_assignment(base, config, slot, scope)
+        evidence = recover_failure(work, plan_id, slot, config, evidence)
+    if before_release is not None:
+        before_release(evidence)
+    active.unlink()
+    return evidence
 
 
 def main():

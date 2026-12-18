@@ -5,21 +5,23 @@ import math
 import os
 from pathlib import Path
 import signal
+import subprocess
 import sys
 import time
 import traceback
 
 from report import analyze, parent_attempts
-from run_slot import check_attempt, checked_config, run_assigned, write_once
+from run_slot import check_attempt, checked_config, recover_failure, recover_locked, run_assigned, write_once
 from runtime_inputs import file_hash
 from schedule import build_schedule, digest, load_json
-from service_scope import exclusive_root
+from service_scope import exclusive_root, identify_service
 
 
-def manifest(plan_id, alpha):
+def manifest(plan_id, alpha, managed):
     sources = ("campaign", "run_slot", "process_boundary", "runtime_inputs", "service_scope",
                "schedule", "report", "resource_report")
     return {"version": "COMMANDER_DEV_CAMPAIGN_V1", "planDigest": plan_id,
+            "supervision": "SYSTEMD_USER" if managed else "LOCAL",
             "analysis": "COMMANDER_ANALYSIS_V1", "alpha": alpha, "minimumGain": None,
             "stoppingRule": "FIXED_SCHEDULE_NO_RETRIES",
             "sources": {name: file_hash(Path(__file__).with_name(name + ".py")) for name in sources}}
@@ -35,61 +37,108 @@ def checksum_name(key):
     return key.replace("/", "-") + ".json"
 
 
-def verified_attempt(base, config, slot, receipt):
-    result = check_attempt(base, config, slot, receipt)
+def checksum_value(base, slot, receipt, managed):
+    if not managed:
+        return digest(receipt)
+    # A different service invocation may own each session. Bind the original
+    # scope and command alongside the result for later verification.
+    work = base / slot["id"]
+    return {"receipt": digest(receipt), "assignment": file_hash(work / "assignment.json")}
+
+
+def verified_attempt(base, config, slot, receipt, managed):
+    work = base / slot["id"]
+    scope = load_json(work / "assignment.json")["serviceScope"] if managed else None
+    if managed and receipt["result"]["status"] == "SUPERVISOR_FAILURE":
+        # Recovery already validated the assignment and proved cleanup when
+        # publishing its checksum. Recheck the surviving first-turn evidence.
+        result = recover_failure(work, base.name, slot, config, receipt)["result"]
+    else:
+        result = check_attempt(base, config, slot, receipt, scope)
     checksum = base.parent / "receipts" / checksum_name(slot["id"])
-    if load_json(checksum) != digest(receipt):
+    if load_json(checksum) != checksum_value(base, slot, receipt, managed):
         raise ValueError(f"changed campaign receipt for {slot['id']}")
     return result
 
 
-def open_campaign(root, plan, config, schedule, alpha):
-    check_idle(root)
+def open_campaign(root, plan, config, schedule, alpha, *, managed=False):
+    if not managed:
+        check_idle(root)
     checked_config(plan, config)
     base = root / schedule["planDigest"]
     path = root / "campaign.json"
-    frozen = manifest(base.name, alpha)
+    frozen = manifest(base.name, alpha, managed)
     if path.exists():
         if digest(load_json(path)) != digest(frozen):
-            raise ValueError("campaign plan, analysis or runner changed")
+            raise ValueError("campaign plan, supervision, analysis or runner changed")
     else:
         if any(root.iterdir()):
             raise ValueError("new campaign requires an empty root")
         base.mkdir()
         (root / "receipts").mkdir()
+        # Freeze before the first service marker, even if killed during staging.
+        write_once(base / "plan.json", plan)
+        write_once(base / "config.json", config)
         write_once(path, frozen)
-    attempts = parent_attempts(schedule, root)
     for filename, value in (("plan.json", plan), ("config.json", config)):
-        stored = base / filename
-        if (attempts or stored.exists()) and digest(load_json(stored)) != digest(value):
+        if digest(load_json(base / filename)) != digest(value):
             raise ValueError(f"frozen {filename} differs")
+    attempts = parent_attempts(schedule, root)
     slots = schedule["slots"]
+    checksums = root / "receipts"
+    inventory = {p.name for p in checksums.iterdir()}
+    active = None
+    if managed and os.path.lexists(root / "active"):
+        marker = load_json(root / "active")
+        key = marker["slot"]
+        published = attempts.pop(key, None)
+        if len(attempts) >= len(slots) or slots[len(attempts)]["id"] != key:
+            raise ValueError("interrupted slot is out of launch order")
+        active = slots[len(attempts)]
+        if checksum_name(key) in inventory:
+            if published is None:
+                raise ValueError("interrupted slot lost its published receipt")
+            verified_attempt(base, config, active, published, True)
+            inventory.remove(checksum_name(key))
     if set(attempts) != {s["id"] for s in slots[:len(attempts)]}:
         raise ValueError("receipts do not follow the original launch order")
-    for slot in slots[len(attempts):]:
+    for slot in slots[len(attempts) + int(active is not None):]:
         if os.path.lexists(base / slot["id"]):
             raise ValueError(f"reserved slot without receipt: {slot['id']}")
-    # A prefix alone cannot distinguish an untouched game from a lost tail.
-    checksums = root / "receipts"
-    if {p.name for p in checksums.iterdir()} != {checksum_name(key) for key in attempts}:
+    if inventory != {checksum_name(key) for key in attempts}:
         raise ValueError("campaign receipt inventory differs from published attempts")
-    return [verified_attempt(base, config, slot, attempts[slot["id"]]) for slot in slots[:len(attempts)]]
+    results = [verified_attempt(base, config, slot, attempts[slot["id"]], managed)
+               for slot in slots[:len(attempts)]]
+    if active is not None:
+        checksum = checksums / checksum_name(active["id"])
+
+        def finish_recovery(receipt):
+            if not checksum.exists():
+                write_once(checksum, checksum_value(base, active, receipt, True))
+            results.append(verified_attempt(base, config, active, receipt, True))
+
+        recover_locked(plan, active, root, before_release=finish_recovery)
+        print(json.dumps({"recovered": results[-1]}), flush=True)
+    return results
 
 
-def supervise_one(root, plan, config, plan_id, slot):
+def supervise_one(root, plan, config, plan_id, slot, scope=None):
     # A fresh process isolates child CPU/RSS accounting and subreaper ownership.
-    # Its inherited directory lock also protects the slot if the controller dies.
+    # In a managed session the fork and game inherit the controller's cgroup.
     checksum = root / "receipts" / checksum_name(slot["id"])
+    base = root / plan_id
 
     def remember(evidence):
-        # Run in the supervisor. A lost controller cannot leave an unrecorded
-        # game, and a failed publication must leave the active marker intact.
-        write_once(checksum, digest(evidence))
+        write_once(checksum, checksum_value(base, slot, evidence, scope is not None))
 
     pid = os.fork()
     if pid == 0:
         try:
-            run_assigned(plan, config, plan_id, slot, root, None, time.monotonic(), before_release=remember)
+            if scope is not None:
+                # A service stop must terminate the fork with the rest of the
+                # cgroup. Only signals to the controller request a clean pause.
+                signal.signal(signal.SIGTERM, signal.SIG_DFL)
+            run_assigned(plan, config, plan_id, slot, root, scope, time.monotonic(), before_release=remember)
         except BaseException:
             traceback.print_exc()
             os._exit(2)
@@ -98,9 +147,8 @@ def supervise_one(root, plan, config, plan_id, slot):
     if status != 0:
         raise RuntimeError(f"supervisor failed for {slot['id']}, inspect the campaign before resuming")
     check_idle(root)
-    base = root / plan_id
     receipt = load_json(base / slot["id"] / "attempt.json")
-    return verified_attempt(base, config, slot, receipt)
+    return verified_attempt(base, config, slot, receipt, scope is not None)
 
 
 def run(args):
@@ -115,7 +163,7 @@ def run(args):
         nonlocal pause
         pause = True
 
-    # The supervisor inherits these handlers. Only the controller reads the flag.
+    # A signal to the controller requests a pause between games.
     signal.signal(signal.SIGINT, request_pause)
     signal.signal(signal.SIGTERM, request_pause)
     start = time.monotonic()
@@ -125,7 +173,8 @@ def run(args):
     root = args.runs.resolve()
     root.mkdir(parents=True, exist_ok=True)
     with exclusive_root(root):
-        results = open_campaign(root, plan, config, schedule, args.alpha)
+        scope = identify_service(args.service_unit) if args.service_unit is not None else None
+        results = open_campaign(root, plan, config, schedule, args.alpha, managed=scope is not None)
         prior = len(results)
         reason = "SCHEDULE_EXHAUSTED"
         for slot in slots[prior:]:
@@ -136,7 +185,7 @@ def run(args):
             if args.max_games is not None and len(results) - prior >= args.max_games:
                 reason = "GAME_LIMIT"
                 break
-            result = supervise_one(root, plan, config, schedule["planDigest"], slot)
+            result = supervise_one(root, plan, config, schedule["planDigest"], slot, scope)
             results.append(result)
             print(json.dumps(result), flush=True)
             if result["status"] in ("CHILD_FAILURE", "INVALID_EVIDENCE"):
@@ -157,12 +206,13 @@ def main():
     parser.add_argument("config", type=Path)
     parser.add_argument("runs", type=Path)
     parser.add_argument("--alpha", type=float, required=True)
+    parser.add_argument("--service-unit", help="run as the main process of a dedicated systemd user service")
     parser.add_argument("--max-games", type=int)
     parser.add_argument("--minutes", type=float)
     args = parser.parse_args()
     try:
         return run(args)
-    except (KeyError, TypeError, ValueError, OSError, RuntimeError) as error:
+    except (KeyError, TypeError, ValueError, OSError, RuntimeError, subprocess.SubprocessError) as error:
         parser.exit(2, f"{error}\n")
 
 

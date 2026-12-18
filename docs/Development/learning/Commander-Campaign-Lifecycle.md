@@ -124,3 +124,34 @@ controller-loss test confirms a surviving supervisor publishes both files.
 This protects against independent loss or edits, with the same trusted
 filesystem and cross-boot limits as the original development runner.
 An existing campaign stays tied to its original script hashes.
+
+## Managed campaign review
+
+**F4-E4-T4-ST3 In progress.** Opt in with a dedicated systemd user unit
+per invocation. The controller is its main process. Each game still has
+a fresh supervisor. The fork and its descendants inherit the service cgroup.
+The manifest pins the supervision mode. A service name can change on
+restart. Each managed checksum binds the receipt and original assignment,
+including the service identity. A local launch cannot take over a managed
+campaign or vice versa.
+
+Under the run directory lock, restart validates the manifest, frozen
+inputs, completed prefix, checksum inventory and next slot. Only the next
+slot can be active. Recovery requires the original host view and proof
+that the old service subtree is empty. Preserve a verified receipt, or
+publish one supervisor failure with an unknown winner. Validate the
+checksum before removing the marker. Recovery does not spend a new
+game admission. A new game gets the new service identity. A standalone
+slot command cannot recover a campaign.
+
+The local tests use real forks and child receipts with a fixture for
+cgroup files. They exercise staging loss, interrupted first-turn evidence,
+repeated recovery on either side of checksum publication, changed scope,
+changed previous receipts and refusal while the prior scope is populated.
+ST5 owns the risk of a temporary file after a mid-write kill.
+The [combined host check](../../../tools/commander-benchmark/Windows-First-Run.md#check-managed-campaign-restart)
+must pass before claiming live deployment support. It runs the single-slot
+probe again because the shared recovery code changed. It also interrupts
+a campaign with a detached descendant and resumes the same plan under
+a different service. The earlier WSL2 result remains evidence for its
+original source revision.

@@ -35,7 +35,7 @@ generation changes separate from this design review.
 F4-E4-T4-ST1 defines [file-based campaign progress](Commander-Campaign-Lifecycle.md)
 and the boundary with F4-E4-T3 service recovery. ST2 delivered the
 [serial development controller](Commander-Campaign-Lifecycle.md#serial-development-review).
-ST3 managed admission is selected following the T3-ST4 WSL2 pass.
+ST3 managed admission is implemented locally following the T3-ST4 WSL2 pass.
 F4-E2-T1-ST3 delivered a [personal turn review](Commander-Corpus-and-Rotation.md#personal-turns-at-elimination).
 All twelve prior traces reconcile, including five games with eliminations
 before timeouts. Retain the provisional lists. The next qualification
@@ -67,13 +67,14 @@ reconciles all 16 assignments. F4-E4-T1-ST5 now preserves an observed
 first turn across timeout and is verified in a real killed game. F4-E2-T1-ST3 now exposes native list conformance and has checked all four
 development lists. Power selection and the final split audit remain. The remaining gates, in dependency order, are:
 
-1. **F4-E4-T4-ST3 In progress.** Bind an opt-in serial development session to
-   a dedicated user service. Under exclusive admission, verify earlier games
-   and the interrupted service before recovering the next assignment. Preserve
-   existing results or publish exactly one unknown, including the checksum.
-   Test interrupted publication, changed evidence, restart in a fresh unit
-   and refusal of unsafe recovery. Require a separate live campaign probe
-   before claiming managed deployment support. Keep manual campaigns separate.
+1. **F4-E4-T4-ST3 In progress.** [Managed sessions](Commander-Campaign-Lifecycle.md#managed-campaign-review)
+   now share the verified recovery path and retain the original service scope.
+   Before the combined host check, prioritize **F4-E4-T4-ST5**. A process
+   killed during checksum publication can leave a temporary file in the
+   receipt inventory. Reproduce both sides of the final link and ensure
+   recovery retains the original disposition and checks other files.
+   Then verify the combined service check on WSL2. The earlier six checks
+   cover the standalone runner only.
 2. F4-E2-T1-ST3: select four comparably powered lists and record the matchup
    rationale, rules snapshot, immutable splits and effective-seed exclusions.
    The development pod passed Forge format checks. Its power has not been established.

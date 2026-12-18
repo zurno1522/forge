@@ -212,9 +212,32 @@ Keep the same paths, build, runner, rules, plan, config, and alpha across
 sessions. Keep the entire campaign directory, including the separate
 `receipts/` checksums. A missing game or changed receipt blocks restart.
 Never edit or delete campaign files to resume. An unresolved
-`active` marker blocks launch, even if a receipt exists. This serial
-development tool does not recover a killed supervisor or an interrupted
+`active` marker blocks launch, even if a receipt exists. Ordinary local campaigns cannot recover a killed supervisor or an interrupted
 machine. See the [campaign lifecycle](../../docs/Development/learning/Commander-Campaign-Lifecycle.md).
+
+## Managed development sessions
+
+First run the [combined service check](Windows-First-Run.md#check-managed-campaign-restart)
+on the target host. Use a freshly prepared plan after updating the runner.
+The following Bash example uses a separate campaign directory. Execute the
+entire block for each session so the service has a fresh name.
+
+```bash
+work="$HOME/forge-first-run"
+unit="forge-benchmark-$(cat /proc/sys/kernel/random/uuid).service"
+systemd-run --user --wait --pipe --service-type=exec --unit="$unit" \
+  --property=KillMode=control-group -- python3 -B "$PWD/tools/commander-benchmark/campaign.py" \
+  "$work/plan.json" "$work/config.json" "$work/managed-runs" \
+  --alpha 0.05 --max-games 2 --service-unit "$unit"
+```
+
+For a clean pause, send SIGINT to just the controller from another terminal
+using `systemctl --user kill --kill-who=main --signal=INT UNIT` with the
+actual unit name. Stopping the entire service can interrupt gameplay.
+When resuming after a crash, the controller checks the old scope before
+admitting a new game. A `recovered` line identifies the preserved receipt
+or supervisor failure. An unresolved marker blocks admission. Keep the
+original files and host session intact. Reboot recovery is unsupported.
 
 ## Review personal turns in existing traces
 
