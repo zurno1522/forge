@@ -21,6 +21,7 @@ PR-001/002/006 historical review and upstream validation: **2026-11-14**, upstre
 | PR-013 | Clarify the turn printed at the end of multiplayer games | Reproduced locally in four-player Commander. Upstream review pending. | Decide on a display convention and preserve the native global turn in trace records. |
 | PR-014 | Reserve convoking creatures during AI mana planning | Reproduced with Jaspera Sentinel and fixed locally. | Recheck mana planner and convoke changes upstream before proposing. |
 | PR-015 | Avoid expanding native AI play permissions twice | Reproduced without tracing and fixed locally. | Recheck upstream and distinct cast costs before proposing. |
+| PR-016 | Forecast attack triggers that double a creature's stats | Reproduced without tracing and corrected locally. | Check solo attacks and refresh upstream review before proposing. |
 
 ## PR-001: temporary grants and expiry in copied games
 
@@ -403,3 +404,19 @@ partner test produced four spell options instead of two. The corrected helper
 offers The Thirteenth Doctor and Yasmin Khan once each. A third card in
 the command zone receives no grant. The same-cost test retains separate
 As Foretold sources. See the [command-zone observations](assessments/F4-E2-T1/clash-command-groups.json).
+
+## PR-016 — Doubling from attack triggers
+
+Thrakkus the Butcher produced missing Double variable warnings in three
+Clash controls. The native [forecast tests](../../forge-gui-desktop/src/test/java/forge/ai/AttackTriggerForecastTest.java)
+show a real discrepancy. Before correction the AI expected zero bonus for
+Thrakkus, a Shivan Dragon with Crucible of Fire, and Grunn attacking alone.
+Resolving PumpEffect gave +3/+0, +8/+0 and +5/+5 respectively. Grizzly Bears
+received no bonus. The forecast now reads the eligible recipient's current
+net stat for the Pump literal. PR-012 covers a different targeted spell path.
+
+The upstream default ComputerUtilCombat blob
+`29aad4345447e88a411e82702eeb9c7cbbc3a221` still treated Double as a
+variable. Searches for Thrakkus, ComputerUtilCombat with Double and
+predictPowerBonusOfAttacker found no superseding fix. Related hits included
+#12072, #8404 and #11981. Refresh before submission.

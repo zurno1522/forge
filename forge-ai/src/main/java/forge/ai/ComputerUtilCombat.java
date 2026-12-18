@@ -1279,6 +1279,10 @@ public class ComputerUtilCombat {
             }
 
             String att = sa.getParam("NumAtt");
+            if (sa.getApi() == ApiType.Pump && "Double".equals(att)) {
+                power += attacker.getNetPower();
+                continue;
+            }
             if (att.startsWith("+")) {
                 att = att.substring(1);
             }
@@ -1476,6 +1480,10 @@ public class ComputerUtilCombat {
                 }
 
                 String def = sa.getParam("NumDef");
+                if ("Double".equals(def)) {
+                    toughness += attacker.getNetToughness();
+                    continue;
+                }
                 if (def.startsWith("+")) {
                     def = def.substring(1);
                 }

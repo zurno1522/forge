@@ -752,3 +752,17 @@ Check the parallel toughness path, unrelated creatures, existing modifiers
 and attacks that have already been declared. Keep trigger eligibility, the
 card scripts and actual resolution unchanged. Verify on a separate replay.
 ST3 retains the pod judgment and F4-E4-T1-ST3 owns timeout calibration.
+
+**Native review.** [PR-016](../Upstream-PR-Candidates.md#pr-016--doubling-from-attack-triggers)
+documents three failures against real PumpEffect resolution and a passing
+non-Dragon control. All 124 selected cases passed after correction, including
+the 115 T12 cases, PumpAiDoubleTest and AttackTriggerForecastTest. Forecasts
+leave both stats untouched and give no further bonus after declaration.
+The estimate uses the current board without simulating trigger order.
+
+**F4-E1-T13-ST1 In progress.** Review exposed a potential false positive
+for Grunn with a second attacker. The forecast calls combatTriggerWillTrigger
+without a planned list, bypassing its Alone check. Compare against native
+TriggerAttacks with an attacker already present and with explicit plans.
+Correct confirmed differences before replay. Preserve ordinary group
+triggers and engine eligibility.
