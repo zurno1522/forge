@@ -768,3 +768,9 @@ the combat as well as explicit plans. Exalted uses this same check for
 both stats, replacing its separate power guard. All 126 selected cases
 passed, including Thrakkus supporting another Dragon. This uses known
 attackers and cannot anticipate later additions to an unfinished plan.
+
+**F4-E1-T13-ST2 In progress.** The [first replay](Commander-Corpus-and-Rotation.md#thrakkus-forecast-review)
+still logged both warning pairs. Capture the calling path on an isolated
+diagnostic run, reproduce its behavior with native card abilities and fix
+the responsible consumer. Preserve numeric variables, actual resolution and
+legitimate diagnostics. Check the same rotation on an uninstrumented build.

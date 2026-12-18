@@ -1,0 +1,112 @@
+{
+  "scope": "Diagnostic replay of owner rotation 3 in clash-reversed.json. Only ComputerUtilCombat.class replaced in the AI JAR. Original results retained. Opening digest covers sorted player IDs, mulligan counts and sorted final card names.",
+  "seed": 108907648912180,
+  "aiJarSha256": "903de34c474507e959802d0d433d27b6dedd4d696de5a557791a2716ae5e8c98",
+  "classPathSha256": "5147f44d3bc0e9cf23e9e04bb70eb7558f7a0efa9019a17db2d50854a1cb3b8e",
+  "original": {
+    "revision": "e7ed47ecd702eafcbbbb7a7b0a71f1ecdf1c3971",
+    "traceSha256": "ab2e0cf4a4489d26fe7acdfe0cfa780d6c15d95d189c227a386cb8f9b5ed2631",
+    "logSha256": "00dd40aad439727d09f820d525026779eb474c3dbe56353cfdf1d4fd93da3a13",
+    "status": "NORMAL",
+    "globalTurns": 47,
+    "starter": 3,
+    "winner": 2,
+    "openingDigest": "942b926869cf5447ab63ead02aaf8796b72b1630655567464efe0ecf3c5128c2",
+    "thrakkusAttackGroups": [
+      {
+        "turn": 21,
+        "eventIndex": 2417,
+        "attackers": [
+          "Goldspan Dragon",
+          "Thrakkus the Butcher"
+        ]
+      },
+      {
+        "turn": 29,
+        "eventIndex": 4057,
+        "attackers": [
+          "Atarka, World Render",
+          "Goldspan Dragon",
+          "Thrakkus the Butcher",
+          "Goblin Anarchomancer"
+        ]
+      }
+    ],
+    "doublingResolutions": [
+      {
+        "turn": 21,
+        "eventIndex": 2453
+      },
+      {
+        "turn": 29,
+        "eventIndex": 4124
+      }
+    ],
+    "doubleWarningLines": 4
+  },
+  "replay": {
+    "revision": "3eb93eb30d0fdbb41c1348c484a473595e006c31",
+    "traceSha256": "3593da49811b52656ac94c77c1374a9938dfdf53aef5263d30c5d15e7e82fcf1",
+    "logSha256": "71ab174355db42af635af6ee4266daef61ec991e6b2948f70bc2d2b25e7dc088",
+    "status": "NORMAL",
+    "globalTurns": 53,
+    "starter": 3,
+    "winner": 3,
+    "openingDigest": "942b926869cf5447ab63ead02aaf8796b72b1630655567464efe0ecf3c5128c2",
+    "thrakkusAttackGroups": [
+      {
+        "turn": 21,
+        "eventIndex": 2417,
+        "attackers": [
+          "Goldspan Dragon",
+          "Thrakkus the Butcher"
+        ]
+      },
+      {
+        "turn": 25,
+        "eventIndex": 3099,
+        "attackers": [
+          "Goldspan Dragon",
+          "Thrakkus the Butcher"
+        ]
+      }
+    ],
+    "doublingResolutions": [
+      {
+        "turn": 21,
+        "eventIndex": 2453
+      },
+      {
+        "turn": 25,
+        "eventIndex": 3159
+      }
+    ],
+    "doubleWarningLines": 4
+  },
+  "process": {
+    "version": "COMMANDER_PROCESS_V1",
+    "host": {
+      "os": "Linux",
+      "kernel": "6.18.64",
+      "architecture": "x86_64",
+      "affinityCpuCount": 3,
+      "cgroupV2Limits": [
+        {
+          "cpu.max": "200000 100000",
+          "memory.max": "8589934592"
+        }
+      ]
+    },
+    "userCpuSeconds": 114.331749,
+    "systemCpuSeconds": 6.053396,
+    "largestChildMaxRssKiB": 848800,
+    "exitCode": 0,
+    "wallTimeout": false,
+    "gameTimeout": false,
+    "launchToGameSeconds": null,
+    "descendantsReaped": 0,
+    "launchToReapSeconds": 69.42524466800387,
+    "supervisorCleanupSeconds": 3.163501969538629e-05
+  },
+  "inspectionSha256": "e367161e8f92dd4ad2e6a34ebf0bdff04093b71cb896c857d33d90819a8619ee"
+}

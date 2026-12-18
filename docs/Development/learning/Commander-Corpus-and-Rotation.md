@@ -845,3 +845,19 @@ two, one and two pairs of missing Double warnings for Thrakkus the
 Butcher. Rotation 3 completed. Investigate the attack trigger prediction
 under F4-E1-T13 before using the pod for further qualification. Keep both
 original timeouts. There is no evidence tying them to this warning.
+
+### Thrakkus forecast review
+
+The [separate replay](../assessments/F4-E2-T1/clash-thrakkus-replay.json)
+reused owner rotation 3 of the reversed lineup. Only ComputerUtilCombat.class
+changed in the AI JAR. Deck and printing inspection, resource trees, starter,
+all final opening hands and mulligan counts matched. Thrakkus attacked
+with Goldspan Dragon on global turn 21 in both games. The doubling resolved
+at event 2453 in each. The next Thrakkus attack was on turn 29 originally
+and 25 in the replay. Atarka won the replay on turn 53. Keep Y'shtola's
+original turn 47 win in the block. One replay cannot identify why the
+games diverged.
+
+Both runs logged two pairs of missing Double warnings. The native forecast
+tests demonstrate an incorrect estimate but do not explain those messages.
+Trace the remaining lookup before returning to opponent selection.
