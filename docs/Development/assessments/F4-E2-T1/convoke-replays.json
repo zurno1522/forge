@@ -1,0 +1,158 @@
+{
+  "scope": "Two diagnostic replays with only ComputerUtilMana.class replaced in the frozen AI jar. Reuses original development seeds and positions. Original controls remain in independent-rotations.json.",
+  "originalPlanDigest": "7aa610cc9e107e12179576cf2b7dae0ceaff46fde416f03d7edfef00a698d12e",
+  "aiJarSha256": "33c89e7b55ed88e07591cee1de837bcee26c5c8fc1c2a9908d8c5eba85e8083a",
+  "games": [
+    {
+      "id": "1/1/control",
+      "revision": "20d1c23920c4e2459d6c50c599d50abfc7fbcf57",
+      "traceSha256": "6a9077af6b6eef11f7e6fd9ea546888dd19e0c035918436100acf1ec1af34d7b",
+      "logSha256": "c58ebec5017f5bb952c4a6245765609a1f5acec979f359f05d86d0cd173073ff",
+      "processSha256": "f148f16bc4adf38c501feaddbfc7d68eda6eeaf535b26c0a2ad26bbfa53af355",
+      "exitCode": 0,
+      "wallTimeout": false,
+      "status": "TIMEOUT",
+      "starter": 3,
+      "winner": null,
+      "turns": 57,
+      "original": {
+        "openingHandsDigest": "595e567577bb62c40a69308fe1e6f6c0db2be87527eb24a27c72ee0e336f9626",
+        "attempts": [
+          {
+            "turn": 24,
+            "phase": "COMBAT_DECLARE_ATTACKERS",
+            "startEvent": 2723,
+            "prefixDigest": "ee5e1348f815444776f602507fe122eda510b5511a4d890a0a76362733025755",
+            "taps": [
+              "Emmara, Soul of the Accord",
+              "Plains",
+              "Forest",
+              "Forest",
+              "Plains",
+              "Command Tower",
+              "Fortified Village"
+            ],
+            "remainingManaValue": 7,
+            "payment": "DECLINED",
+            "paymentEvent": 2795,
+            "endEvent": 2802,
+            "destination": "Hand"
+          }
+        ]
+      },
+      "replay": {
+        "openingHandsDigest": "595e567577bb62c40a69308fe1e6f6c0db2be87527eb24a27c72ee0e336f9626",
+        "attempts": [
+          {
+            "turn": 24,
+            "phase": "COMBAT_DECLARE_ATTACKERS",
+            "startEvent": 2711,
+            "prefixDigest": "1874617efb6312cfee13052bd77598a0ee2ff4adaa87d8f69b0ad9b8cf793fb9",
+            "taps": [
+              "Emmara, Soul of the Accord",
+              "Saproling Token",
+              "Plains",
+              "Forest",
+              "Forest",
+              "Plains",
+              "Command Tower",
+              "Fortified Village"
+            ],
+            "remainingManaValue": 6,
+            "payment": "COMPLETED",
+            "paymentEvent": 2783,
+            "stackEvent": 2784,
+            "stackId": 83,
+            "announcedX": 5,
+            "resolutionEvent": 2812,
+            "endEvent": 2813,
+            "destination": "Graveyard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1/2/control",
+      "revision": "20d1c23920c4e2459d6c50c599d50abfc7fbcf57",
+      "traceSha256": "9252a70a9468d29c8f2d78df50b95482a7cce2b6a458a630c4ae368861336239",
+      "logSha256": "a211d52961980ffda46126c524701f57596c097f39892cfd86ed20775deeeb74",
+      "processSha256": "2560bf92315e5cc3742b0513f97e81ba18add2b45354ed26752dcaa556321363",
+      "exitCode": 0,
+      "wallTimeout": false,
+      "status": "TIMEOUT",
+      "starter": 3,
+      "winner": null,
+      "turns": 37,
+      "original": {
+        "openingHandsDigest": "a0759f8c942ff1ab6db11c30e1f79eb55ea88953329b320081e64f71abb4a088",
+        "attempts": [
+          {
+            "turn": 29,
+            "phase": "COMBAT_END",
+            "startEvent": 4353,
+            "prefixDigest": "62dee421d706ec97127f64e0a271d7535af256cb2dad6260f3b237cbe30e8be7",
+            "taps": [
+              "Eternal Witness",
+              "Thunderfoot Baloth",
+              "Emmara, Soul of the Accord",
+              "Soldier Token"
+            ],
+            "remainingManaValue": 1,
+            "payment": "DECLINED",
+            "paymentEvent": 4361,
+            "endEvent": 4362,
+            "destination": "Hand"
+          },
+          {
+            "turn": 33,
+            "phase": "COMBAT_DECLARE_ATTACKERS",
+            "startEvent": 5698,
+            "prefixDigest": "5cc70eec1d05dda16022f1972a15e5953d529eeb8594fbdc0355339aa6b6233d",
+            "taps": [
+              "Eternal Witness",
+              "Soldier Token",
+              "Thunderfoot Baloth",
+              "Emmara, Soul of the Accord",
+              "Soldier Token"
+            ],
+            "remainingManaValue": 0,
+            "payment": "COMPLETED",
+            "paymentEvent": 5707,
+            "stackEvent": 5708,
+            "stackId": 245,
+            "announcedX": 2,
+            "resolutionEvent": 5731,
+            "endEvent": 5732,
+            "destination": "Graveyard"
+          }
+        ]
+      },
+      "replay": {
+        "openingHandsDigest": "a0759f8c942ff1ab6db11c30e1f79eb55ea88953329b320081e64f71abb4a088",
+        "attempts": [
+          {
+            "turn": 29,
+            "phase": "COMBAT_DECLARE_ATTACKERS",
+            "startEvent": 4344,
+            "prefixDigest": "cc749ab3b2150c9b5971f017d3c3bfe720b50a2edfd4d0b13bef993117bbc582",
+            "taps": [
+              "Eternal Witness",
+              "Thunderfoot Baloth",
+              "Emmara, Soul of the Accord",
+              "Soldier Token"
+            ],
+            "remainingManaValue": 0,
+            "payment": "COMPLETED",
+            "paymentEvent": 4352,
+            "stackEvent": 4353,
+            "stackId": 175,
+            "announcedX": 1,
+            "resolutionEvent": 4377,
+            "endEvent": 4378,
+            "destination": "Graveyard"
+          }
+        ]
+      }
+    }
+  ]
+}

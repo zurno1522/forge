@@ -41,15 +41,22 @@ All twelve prior traces reconcile, including five games with eliminations
 before timeouts. The [independent rotations](Commander-Corpus-and-Rotation.md#independent-heuristic-rotations)
 covered the remaining opponent orders. Both seeds are reserved. Six
 games finished, all won by Dragon decks. Two timed out. Keep the lists
-provisional and investigate the two failed March of the Multitudes
-payments before interpreting Emmara's performance.
+provisional. Two failed March of the Multitudes payments prompted T11.
 
 **F4-E1-T11 Complete (scoped).** [Convoke planning](../Upstream-PR-Candidates.md#pr-014--shared-tap-costs-during-convoke)
 now reserves the creatures used to reduce mana requirements. The native
 regression failed before the fix. All 82 selected Java cases passed.
-**Next, F4-E2-T1-ST3.** Replay only the two affected controls with the
-updated AI. Compare the opening hands, payment events and outcomes
-with the originals. Keep replay evidence separate and reserve no new seed.
+The [two diagnostic replays](Commander-Corpus-and-Rotation.md#convoke-payment-review)
+use the same development seed. Preserve the earlier outcomes.
+
+**Next, F4-E2-T1-ST3.** Review the intended experience with the curator
+before selecting the pod. The Dragon decks won every completed game
+in the two fresh blocks. Check whether opponents routinely have several
+turns to respond or face rapid conversions after repeated disruption.
+Keep the Doctor/Yasmin list as the focal deck for this discussion.
+If a list changes, repeat the format, printing and power review before
+freezing partitions. F4-E4-T1-ST3 retains calibration after list selection.
+
 The separate multiplayer display issue belongs to
 [PR-013](../Upstream-PR-Candidates.md#pr-013--multiplayer-outcome-text-assumes-two-players).
 No formal campaign, hardware retest or learner is selected.
@@ -116,10 +123,10 @@ development lists. Power selection and the final split audit remain. The remaini
    The [corrected rotation review](Commander-Corpus-and-Rotation.md#corrected-heuristic-rotations)
    verified all eight starts and five wins. The replay matched the earlier
    outcomes without the Double warning. The two Dragon lists took four wins.
-   Keep these lists for development. Three unknowns and only one fresh
-   seed leave power selection open. Reassess on independent blocks after
-   qualifying the runner and checking completion rates. Keep all earlier
-   results separate. Further hardware testing is deferred by user direction.
+   The [independent controls](Commander-Corpus-and-Rotation.md#independent-heuristic-rotations)
+   added two fresh seeds and two unknowns. The convoke replays address
+   payment behavior only. Keep these lists for development and preserve
+   all earlier results separately. Further hardware testing is deferred by user direction.
    The [seed inventory](Commander-Corpus-and-Rotation.md#retained-seed-inventory)
    now reserves 64 seeds, including both independent blocks. Local history review found 23 additional exposures
    and reserved the fresh rotation. Preflight checks gzip traces and every

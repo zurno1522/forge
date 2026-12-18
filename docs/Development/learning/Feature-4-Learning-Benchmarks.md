@@ -345,7 +345,8 @@ policy patch. Keep their qualification in these concrete campaign prerequisites:
   The [corrected rotation review](Commander-Corpus-and-Rotation.md#corrected-heuristic-rotations)
   records results by starter and winning deck. A separate first-run control
   verified eight shipped resource trees. The [independent controls](Commander-Corpus-and-Rotation.md#independent-heuristic-rotations)
-  filled the remaining opponent orders. The local inventory reserves 64 seeds.
+  filled the remaining opponent orders. The [convoke replays](Commander-Corpus-and-Rotation.md#convoke-payment-review)
+  reuse one of those seeds. The local inventory reserves 64 seeds.
   Matched-power selection, immutable splits and the external history audit remain. Deliver canonical deck/family/seed/split
   identities and balanced arm/deck/seat exposure with separately observed
   starting player. Existing seat swaps do not alone prove balanced first-player

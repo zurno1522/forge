@@ -569,3 +569,47 @@ hand after failed payment in rotation 1 (events 2723–2802) and rotation 2
 33. These failed attempts are absent from completed casts. Retain both
 original outcomes and check the same positions after any fix. Review
 the intended table experience with the curator before freezing lists.
+
+### Convoke payment review
+
+The [two replays](../assessments/F4-E2-T1/convoke-replays.json) repeated
+seed 263777206832326, order 5, rotations 1 and 2 at `20d1c23920c`.
+Only ComputerUtilMana.class changed in the prepared AI jar. Other class
+and resource contents were checked against the original launch. Both
+games used the same CLI settings as before. The original game outcomes
+remain in the independent review.
+
+The opening digest covers the sorted player IDs with each mulligan count
+and ordered final hand names. The prefix digest covers selected events
+through March moving to the stack. For zone changes, taps, player damage,
+life lost, turn starts and ends, land plays and stack additions, it hashes
+ordered arrays of event type, turn, player ID, source or card name, amount,
+tapped flag and destination and origin zone names. Absent fields use null.
+A matching prefix checks those facts only. Timing, decision internals and
+other game state can still differ.
+
+In rotation 1 both games began with the same hands. On turn 20 the original
+Saproling blocked Snapcaster Mage and died. In the replay it survived
+without blocking. On turn 24, Emmara, the Saproling and six lands paid
+for March at X=5. The spell resolved. The original payment lacked that
+second creature. The replay timed out at global turn 57. Keep its outcome
+unknown. The [controlled tests](../../../forge-gui-desktop/src/test/java/forge/ai/AiConvokeTest.java)
+isolate the effect of a single convoker alongside six lands.
+
+In rotation 2 the hands again matched. The draws had diverged by turn
+25. On turn 29 the same four creatures tapped in both games. The original
+payment at combat end still needed one mana and failed. The replay paid
+in full at attacker declaration and resolved March for X=1. It timed out
+at global turn 37. Both amended games reached the 90-second CLI deadline
+and exited cleanly. Neither provides another win or a natural draw.
+
+**Review.** The isolated tests establish the duplicate tap and the two
+replays demonstrate successful casts. The same seed and opening hands
+do not guarantee an identical intervening game. Preserve the originals,
+avoid inferring a change in win rate, and keep deadline variability under
+F4-E4-T1-ST3. For F4-E2-T1-ST3, the unresolved question is the intended
+pod experience. The two Dragon lists converted developed boards into wins
+after disruption, sometimes with immediate damage from a new creature.
+Review the Doctor/Yasmin list against Clash expectations first. Agree
+whether to keep this matchup or try different opponents before committing
+to a bracket or freezing a split.
