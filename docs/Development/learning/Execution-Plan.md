@@ -79,7 +79,9 @@ They provide no strength estimate for the replacement lists.
    correction passed 126 cases. The [replay](Commander-Corpus-and-Rotation.md#thrakkus-forecast-review)
    retained both warning pairs. **F4-E1-T13-ST2 Complete (scoped).** The
    trigger preparation correction passed 127 cases. Both Thrakkus triggers
-   resolved again without the warnings. Resume the ST3 pilot review.
+   resolved again without the warnings. The [ST3 pilot review](Commander-Corpus-and-Rotation.md#pilot-and-matchup-review-across-the-clash-blocks)
+   flagged Surge of Brilliance. Check **F4-E1-T14** before deciding on
+   further development rotations. Keep original outcomes and both timeouts.
    **F4-E2-T1-ST7 Complete (scoped).** The [activity report](../../../tools/commander-benchmark/README.md#compare-observed-activity)
    matched an independent count across all 32 seats in the eight earlier
    controls. Removing the extra fields and restoring the version reproduced

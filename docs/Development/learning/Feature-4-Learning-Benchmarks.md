@@ -784,3 +784,15 @@ part of the build. The [verification replay](Commander-Corpus-and-Rotation.md#th
 preserved both Thrakkus resolutions and cleared both warning pairs. The
 benchmark suite ran 76 cases with 74 passing and two live systemd checks
 skipped because this host lacks the user manager.
+
+## F4-E1-T14 — Count a pending non-hand draw spell
+
+In progress. [Reversed average rotation 2](Commander-Corpus-and-Rotation.md#pilot-and-matchup-review-across-the-clash-blocks)
+exposed a potential discrepancy between Surge of Brilliance as evaluated
+and resolved. Compare a first cast under Yasmin's permission with a hand
+cast, previous qualifying casts and the library safety threshold. If the
+forecast misses the spell itself, correct only the exact cast-count
+expression in native DrawAi before the spell is on the stack. Keep timing,
+permissions, engine counts, unrelated formulas and trace schemas unchanged.
+Use a real spell and stack resolution. ST3 retains pod selection. A corrected
+forecast cannot by itself establish whether spending the mana is optimal.

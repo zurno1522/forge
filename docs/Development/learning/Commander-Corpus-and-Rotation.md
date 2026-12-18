@@ -870,3 +870,49 @@ the starter, both Thrakkus attack groups, and both doubling resolution events
 The four Double warning lines fell to zero. All reuses of this assignment
 remain development diagnostics. This closes T13 without changing any
 original outcome or explaining the two separate timeouts.
+
+### Pilot and matchup review across the Clash blocks
+
+Each row covers four assigned games, including partial evidence through
+the timeouts. Keep the [original](../assessments/F4-E2-T1/clash-controls.json)
+and [reversed](../assessments/F4-E2-T1/clash-reversed.json) blocks separate.
+Rechecked both blocks against the raw traces. Counts of spells and lands
+from exile include all permissions. The Doctor column counts games with
+at least one cast of The Thirteenth Doctor.
+
+| Block and Doctor list | Doctor | Yasmin activations | Exile spells / lands | Emmara casts / tap triggers | Emmara first out | Atarka hit Emmara on her loss turn |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original average | 3 | 4 | 8 / 3 | 7 / 4 | 3 | 3 |
+| Original owner | 1 | 3 | 4 / 2 | 5 / 6 | 4 | 1 |
+| Reversed average | 4 | 4 | 8 / 0 | 10 / 3 | 2 | 3 |
+| Reversed owner | 2 | 4 | 8 / 2 | 8 / 3 | 3 | 2 |
+
+**Removal and tap opportunities.** In reversed rotation 0 Magmaquake
+dealt three damage in the average game and two in the owner game. Both
+Emmaras entered on turn 16 and went to the graveyard on turn 18. Neither
+survived to begin another turn after the recast. In original average
+rotation 3 Emmara began three turns in play without tapping. Her player
+cast Mondrak, Loyal Guardian and Camaraderie on those turns. Those spells
+supply no tap outlet. An unused attack by itself cannot show whether
+attacking into the available blockers was worthwhile. The Atarka column
+records combat damage on the global turn of the loss, including games
+where Emmara was eliminated later than another player.
+
+**Yasmin.** Follow the card ID from Library to Exile during her resolution,
+then check the spell or land play by the same player. In reversed owner
+rotation 1 Frontier Bivouac went into exile at event 8619 and was played
+at 8798 before the timeout. In rotation 2 Memory Worm (2579 to 2781),
+Nature's Lore (3324 to 3388) and Dreamroot Cascade (4411 to 4503) were
+all played. The first two spells preceded the Doctor's entry on turn 25.
+Team TARDIS resolved at 3852 and 4561. A land play does not trigger Paradox.
+In reversed owner rotation 0 Etali let the Doctor player cast Y'shtola's
+Sigil of Sleep (5146). It triggered on damage and left play when the Doctor
+player lost. This accounts for an exile cast with no Yasmin activation.
+
+**New gap.** Reversed average rotation 2 chose a Forest from hand with a
+Mountain from Yasmin also offered at event 3386. Color needs can affect that
+choice. On turn 29 Surge of Brilliance from Yasmin (exile event 4513)
+received a timing rejection at 4558 and DrawAi reported TargetingFailed
+at 4716. Surge has no targets. That result also covers declining a zero
+draw. Check whether the estimate counts the prospective spell itself under
+F4-E1-T14 before drawing a conclusion about the pilot.
