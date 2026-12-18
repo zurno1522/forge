@@ -289,3 +289,23 @@ before the hit. Leaving clears that history. A missing entry gives null.
 Zero means no intervening turn began for that player. They could still have
 had priority or known about the threat earlier. The list can be empty for
 a noncombat loss. The presence of a hit alone cannot establish lethal damage.
+
+### Compare observed activity
+
+Add `--activity` to the control review command for `COMMANDER_CONTROL_ACTIVITY_V1`.
+The default output stays unchanged. In each registered seat's `activity`:
+
+- `castsByZone` counts uncopied spell additions by the reported cast origin.
+  Missing origins go in `UNKNOWN`. The counts sum to `spellsCast`. A land
+  play and an ability activation are separate from a spell cast.
+- `byCommanderName` counts declared attackers and uncopied activated and
+  triggered abilities added to the stack. Each partner has a separate entry.
+  The attacking or activating player determines the seat. An attack with
+  double strike counts once. An additional attack declaration can count again.
+
+A name match can include a different card with that name or an ability granted
+by another effect. Abilities that bypass the stack are outside these counts.
+An exile cast alone cannot identify which effect allowed it. Review actual
+resolution and alternatives before diagnosing the pilot. Counts on interrupted
+games describe only the observed part. A trace ending before game registration
+has null activity. Missing traces have no seat observations.

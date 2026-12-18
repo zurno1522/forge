@@ -59,8 +59,17 @@ They provide no strength estimate for the replacement lists.
    passed native inspection with matching printings. Treat the original and
    plane-free Doctor lists as the same regular pool in the ST3 split audit.
    The first-run regression is unchanged.
-2. **Next, F4-E2-T1-ST3.** Review development play with fixed opponents. Start
-   with the four averages, then substitute only the owner's Doctor list.
+2. **In progress, F4-E2-T1-ST3.** Review development play with fixed opponents.
+   Use one fresh development seed, all four seat rotations and the same
+   opponent order for both lists. Alternate which list runs first. Keep
+   unknowns and verify both registrations. One block is diagnostic only.
+   Use the four averages and substitute only the owner's Doctor list.
+   **F4-E2-T1-ST7 Complete (scoped).** The [activity report](../../../tools/commander-benchmark/README.md#compare-observed-activity)
+   matched an independent count across all 32 seats in the eight earlier
+   controls. Removing the extra fields and restoring the version reproduced
+   the archived report exactly. Yasmin had ten attacks and four activations.
+   The benchmark suite passed 73 tests with two live service checks skipped.
+   Review actual plays separately since counts omit unchosen alternatives.
    Review balance, pilot behavior and failures before freezing any pod.
    F4-E4-T1-ST3 retains calibration after selection.
 3. **F4-E2-T2 Planned** extends testing to rotating opponents and separately

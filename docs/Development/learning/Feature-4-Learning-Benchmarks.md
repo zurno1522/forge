@@ -350,6 +350,10 @@ policy patch. Keep their qualification in these concrete campaign prerequisites:
   **F4-E2-T1-ST6 Complete (scoped)** for [manual development snapshots](../assessments/F4-E2-T1/clash-2026-12-18/README.md).
   All 16 lists passed inspection. The owner's original and regular Commander
   revisions share the same playable pool. ST3 retains the split audit.
+  **F4-E2-T1-ST7 Complete (scoped).** [Control activity](../../../tools/commander-benchmark/README.md#compare-observed-activity)
+  reports spell origins, commander-name attacks and abilities by actor.
+  Shared names, stack copies, pre-start failures and partial traces are
+  covered. ST3 retains evaluation of actual opportunities and results.
   Matched-power selection, immutable splits and the external history audit remain. Deliver canonical deck/family/seed/split
   identities and balanced arm/deck/seat exposure with separately observed
   starting player. Existing seat swaps do not alone prove balanced first-player

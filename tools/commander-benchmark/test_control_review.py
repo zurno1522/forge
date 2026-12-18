@@ -125,3 +125,58 @@ class ControlReviewTest(TurnFixture):
         self.write()
         with self.assertRaisesRegex(ValueError, "foreign"):
             review(self.plan, [self.path])
+
+    def test_activity_distinguishes_partners_actors_and_cast_origins_even_on_timeout(self):
+        actor, opponent = {"id": 14}, {"id": 16}
+        partner = {"id": 61, "name": "Partner"}
+        doctor = {"id": 62, "name": "Doctor"}
+        spell = dict(type="STACK_ADDED", turn=1, kind="SPELL", player=actor, copied=False,
+                     source=doctor, castFrom={"zone": "Command"})
+        activation = dict(type="STACK_ADDED", turn=1, kind="ACTIVATED_ABILITY", player=actor,
+                          source=partner, copied=False)
+        self.events = self.events[:3] + [
+            spell, dict(spell, copied=True), dict(spell, source={"name": "Other"},
+                                                castFrom={"zone": "Exile", "player": opponent}),
+            dict(spell, source={"name": "Other"}, castFrom={"zone": "Hand"}),
+            dict(type="STACK_ADDED", turn=1, kind="SPELL", player=actor, copied=False, source=partner),
+            activation, dict(activation, copied=True), dict(activation, player=opponent),
+            dict(activation, kind="TRIGGERED_ABILITY", source=doctor),
+            dict(type="ATTACKERS_DECLARED", turn=1, player=actor, groups=[
+                {"attackers": [doctor, {"name": "Other"}]}, {"attackers": [partner]}]),
+            dict(type="ATTACKERS_DECLARED", turn=1, player=actor, groups=[{"attackers": [partner]}])]
+        self.write("TIMEOUT")
+        legacy = review(self.plan, [self.path])["games"][0]
+        self.assertNotIn("activity", legacy["seats"][2])
+        game = review(self.plan, [self.path], activity=True)["games"][0]
+        self.assertIsNone(game["winnerParticipantId"])
+        one, two, three, _ = game["seats"]
+        self.assertEqual(three["spellsCast"], 4)
+        self.assertEqual(three["activity"]["castsByZone"], {"Command": 1, "Exile": 1, "Hand": 1, "UNKNOWN": 1})
+        self.assertEqual(three["activity"]["byCommanderName"], {
+            "Doctor": {"attacks": 1, "activations": 0, "triggers": 1},
+            "Partner": {"attacks": 2, "activations": 1, "triggers": 0}})
+        self.assertEqual(one["activity"]["byCommanderName"]["Partner"]["activations"], 1)
+        self.assertEqual(two["activity"]["byCommanderName"]["Partner"]["activations"], 0)
+        self.assertEqual(game["seats"][2]["commanderNameCasts"], ["Doctor", "Partner"])
+
+    def test_activity_refuses_stale_combat_and_ambiguous_copy_flags(self):
+        self.events = self.events[:3] + [
+            dict(type="ATTACKERS_DECLARED", player={"id": 14}, turn=2, groups=[])]
+        self.write("TIMEOUT")
+        with self.assertRaisesRegex(ValueError, "unexpected global turn"):
+            review(self.plan, [self.path], activity=True)
+        self.events[-1] = dict(type="STACK_ADDED", player={"id": 14}, turn=1,
+                               kind="TRIGGERED_ABILITY", copied=0, source={"name": "Doctor"})
+        self.write("TIMEOUT")
+        with self.assertRaisesRegex(ValueError, "copy flag"):
+            review(self.plan, [self.path], activity=True)
+
+    def test_pre_registration_failure_has_no_observed_activity_counts(self):
+        self.events = self.events[:1]
+        self.write("EXCEPTION")
+        result = review(self.plan, [self.path], activity=True)
+        game, missing, *_ = result["games"]
+        self.assertEqual(game["status"], "EXCEPTION")
+        self.assertTrue(all(seat["activity"] is None for seat in game["seats"]))
+        self.assertEqual(missing["status"], "MISSING_TRACE")
+        self.assertNotIn("seats", missing)
