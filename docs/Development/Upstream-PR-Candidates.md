@@ -397,3 +397,9 @@ blob `4ad55084dee90ab2d51539df79bdb648c5d9b300` and GameActionUtil blob
 getOriginalAndAltCostAbilities, getAlternativeCosts and MayPlay with AI
 found related land and zone permission work (#12770 and #11398). No
 superseding AI enumeration fix was identified. Recheck before submission.
+
+Commander Effect grants use the same path. On the earlier helper, the native
+partner test produced four spell options instead of two. The corrected helper
+offers The Thirteenth Doctor and Yasmin Khan once each. A third card in
+the command zone receives no grant. The same-cost test retains separate
+As Foretold sources. See the [command-zone observations](assessments/F4-E2-T1/clash-command-groups.json).

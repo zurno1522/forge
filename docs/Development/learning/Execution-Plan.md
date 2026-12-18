@@ -53,6 +53,11 @@ use the same development seed. Preserve the earlier outcomes.
 **F4-E1-T12 native correction complete.** [Repeated play permissions](../Upstream-PR-Candidates.md#pr-015--repeated-play-permissions-in-ai-candidates)
 affected average rotation 0. The [separate replay](Commander-Corpus-and-Rotation.md#permission-replay)
 verified all three decisions. Keep its changed winner separate.
+**F4-E1-T12-ST1 Complete (scoped).** The native commander effect produced
+four options for two partners before the fix. Afterward both partners
+were playable once and an unrelated card remained unavailable. The
+[command-zone audit](../assessments/F4-E2-T1/clash-command-groups.json)
+found no repeated groups among 854 observed in the second block.
 
 **Current, F4-E2-T1-ST3.** The [Clash selection decisions](Commander-Corpus-and-Rotation.md#clash-development-and-field-testing)
 resolve the intended experience. Keep the previous pod for regression.

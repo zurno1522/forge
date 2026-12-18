@@ -50,6 +50,27 @@ public class AiPlayPermissionTest extends AITest {
     }
 
     @Test
+    public void commanderEffectOffersEachPartnerOnceAndDoesNotGrantOtherCards() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Card doctor = addCardToZone("The Thirteenth Doctor", ai, ZoneType.Command);
+        Card yasmin = addCardToZone("Yasmin Khan", ai, ZoneType.Command);
+        Card other = addCardToZone("The Twelfth Doctor", ai, ZoneType.Command);
+        ai.addCommander(doctor);
+        ai.addCommander(yasmin);
+        addCards("Island", 3, ai);
+        addCard("Forest", ai);
+        addCard("Mountain", ai);
+        game.getAction().checkStateEffects(true);
+
+        CardCollection command = new CardCollection(List.of(doctor, yasmin, other));
+        List<SpellAbility> available = ComputerUtilAbility.getSpellAbilities(command, ai);
+        List<SpellAbility> casts = ComputerUtilAbility.getOriginalAndAltCostAbilities(available, ai);
+        assertEquals(casts.stream().map(SpellAbility::getHostCard).toList(), List.of(doctor, yasmin));
+        assertTrue(casts.stream().allMatch(SpellAbility::canPlay));
+    }
+
+    @Test
     public void oneExilePermissionYieldsOneCast() {
         Game game = initAndCreateGame();
         Player ai = game.getPlayers().get(1);

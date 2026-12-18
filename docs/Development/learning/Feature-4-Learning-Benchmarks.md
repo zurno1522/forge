@@ -732,3 +732,14 @@ BeamMeUpTest, AiConvokeTest, GameSimulationFlashbackTest, AiPriorityHeuristicTes
 AiPriorityCandidateSourceTest, AiPriorityCausalNativeTest and SimulationActionLinkageTest.
 ST3 verified the [separate replay](Commander-Corpus-and-Rotation.md#permission-replay). No changes to card scripts, tracing
 or engine legality were required.
+
+**F4-E1-T12-ST1 Complete (scoped).** The commander effect uses MayPlay
+without naming its source in the description. The new regression uses
+two real partners and a third card with no grant. It failed on the prior
+ComputerUtilAbility with four spells instead of two. All 115 cases in
+the same suite passed with T12. The [trace audit](../assessments/F4-E2-T1/clash-command-groups.json)
+grouped named command-zone spells by source ID, name and description within
+each observed main-phase decision. The first block repeated 536 of 586
+groups. None repeated in 125 replay groups or 854 groups on the second
+seed. These counts measure recorded assessments. Identical text alone
+cannot distinguish equivalent casts from independent costs or permissions.

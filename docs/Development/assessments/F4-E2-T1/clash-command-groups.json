@@ -1,0 +1,191 @@
+{
+  "scope": "MAIN_PHASE_PLAY_SELECTION recorded candidates only. Group named SPELL entries from Command within each decision by source name, card ID and description. Example values are event index, name, card ID and count. Equal text is a diagnostic flag, not proof of equivalent costs or an exhaustive count.",
+  "initial": [
+    {
+      "game": "average-0",
+      "traceSha256": "0e9435d7aa88fd19ee5f38d7ac64c46835c65aa8269fabc902d36a0abb95a246",
+      "groupSizeHistogram": {
+        "1": 10,
+        "2": 95
+      },
+      "firstRepeatedGroup": [
+        82,
+        "Yasmin Khan",
+        101,
+        2
+      ]
+    },
+    {
+      "game": "average-1",
+      "traceSha256": "13e4fa02f795a64a4b425ed9fa98a611c29507b7a964dca7a69dbdc1c420fd74",
+      "groupSizeHistogram": {
+        "1": 5,
+        "2": 57
+      },
+      "firstRepeatedGroup": [
+        102,
+        "Emmara, Soul of the Accord",
+        100,
+        2
+      ]
+    },
+    {
+      "game": "average-2",
+      "traceSha256": "b2b84b4ff47653b4fefd7eff8cd7fdadf8af2aea8bc095754f1dd57c936cb3d7",
+      "groupSizeHistogram": {
+        "1": 5,
+        "2": 67
+      },
+      "firstRepeatedGroup": [
+        78,
+        "Y'shtola, Night's Blessed",
+        100,
+        2
+      ]
+    },
+    {
+      "game": "average-3",
+      "traceSha256": "84e3fc8498ed04459fd6fda5f3abed97025c6e9293a4b7205d77c64d209f81ac",
+      "groupSizeHistogram": {
+        "1": 6,
+        "2": 45
+      },
+      "firstRepeatedGroup": [
+        102,
+        "Atarka, World Render",
+        100,
+        2
+      ]
+    },
+    {
+      "game": "owner-0",
+      "traceSha256": "7380b1bf503f226bfedb2c4cac1ca7454b2eedb2661f434f4d0caaa8ddf3a559",
+      "groupSizeHistogram": {
+        "1": 10,
+        "2": 67
+      },
+      "firstRepeatedGroup": [
+        82,
+        "Yasmin Khan",
+        101,
+        2
+      ]
+    },
+    {
+      "game": "owner-1",
+      "traceSha256": "5e6b5bd5d8795372613a825ebfe59650285e5b33b7bf70bd7f2e072406dea505",
+      "groupSizeHistogram": {
+        "1": 5,
+        "2": 88
+      },
+      "firstRepeatedGroup": [
+        102,
+        "Emmara, Soul of the Accord",
+        100,
+        2
+      ]
+    },
+    {
+      "game": "owner-2",
+      "traceSha256": "efe1c73ae8bcf3abcb1c0d570feae7d25a536a4b304ca080ecd0de437c5c8749",
+      "groupSizeHistogram": {
+        "1": 5,
+        "2": 61
+      },
+      "firstRepeatedGroup": [
+        78,
+        "Y'shtola, Night's Blessed",
+        100,
+        2
+      ]
+    },
+    {
+      "game": "owner-3",
+      "traceSha256": "dfa7868cb8e3e709881e8596fa3ee7fdf989173f0cdd59991295a80b566e65a8",
+      "groupSizeHistogram": {
+        "1": 4,
+        "2": 56
+      },
+      "firstRepeatedGroup": [
+        78,
+        "Atarka, World Render",
+        100,
+        2
+      ]
+    }
+  ],
+  "replay": {
+    "game": "average-0",
+    "traceSha256": "8a9b51f39b4dd7c6b5378820ae501e96943ee933d1621713a98e191c774c8bb2",
+    "groupSizeHistogram": {
+      "1": 125
+    },
+    "firstRepeatedGroup": null
+  },
+  "corrected": [
+    {
+      "game": "average-0",
+      "traceSha256": "269dca027b5ad46d3a2b4fe596c765d65ae71bdba78bec85c9474714ee45212d",
+      "groupSizeHistogram": {
+        "1": 84
+      },
+      "firstRepeatedGroup": null
+    },
+    {
+      "game": "average-1",
+      "traceSha256": "f4c9c25e90d02d5b2dabb3eb544d49badfebfa05c5bcf9bdc098f258c861be84",
+      "groupSizeHistogram": {
+        "1": 95
+      },
+      "firstRepeatedGroup": null
+    },
+    {
+      "game": "average-2",
+      "traceSha256": "0b4bc3841326a0a79bb6524a10ee1d3a89124e3f21d86494c896215f045af8f9",
+      "groupSizeHistogram": {
+        "1": 97
+      },
+      "firstRepeatedGroup": null
+    },
+    {
+      "game": "average-3",
+      "traceSha256": "d36604936a99092f66465bc82af5d171e464af9e931a0fd17940efe13f6b43b6",
+      "groupSizeHistogram": {
+        "1": 132
+      },
+      "firstRepeatedGroup": null
+    },
+    {
+      "game": "owner-0",
+      "traceSha256": "3d5ad354e877fe055b3ff53459503c4d18f70fd03d8ddc783ef0ab062be0fd5d",
+      "groupSizeHistogram": {
+        "1": 124
+      },
+      "firstRepeatedGroup": null
+    },
+    {
+      "game": "owner-1",
+      "traceSha256": "d1fad60e2453a84eb6a011577ca2221b0becbfa99e13d3c449266cd302478061",
+      "groupSizeHistogram": {
+        "1": 120
+      },
+      "firstRepeatedGroup": null
+    },
+    {
+      "game": "owner-2",
+      "traceSha256": "68eabfbde005299b13b23bdba5a793fc63c3c089bfd3ba8ee42eacc6a2399ea0",
+      "groupSizeHistogram": {
+        "1": 76
+      },
+      "firstRepeatedGroup": null
+    },
+    {
+      "game": "owner-3",
+      "traceSha256": "ab2e0cf4a4489d26fe7acdfe0cfa780d6c15d95d189c227a386cb8f9b5ed2631",
+      "groupSizeHistogram": {
+        "1": 126
+      },
+      "firstRepeatedGroup": null
+    }
+  ]
+}
