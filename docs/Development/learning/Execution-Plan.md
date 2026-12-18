@@ -73,14 +73,13 @@ They provide no strength estimate for the replacement lists.
    complete. Eight normal results with all 12 opposing hands matched.
    Y'shtola won five and Emmara was first eliminated seven times. Keep the
    pod provisional. The [second block](Commander-Corpus-and-Rotation.md#reversed-clash-lineup)
-   reversed neighbors on T12. Six games finished, two timed out. Address
-   **F4-E1-T13** first. The [native forecast fix](../Upstream-PR-Candidates.md#pr-016--doubling-from-attack-triggers)
+   reversed neighbors on T12. Six games finished, two timed out.
+   **F4-E1-T13 Complete (scoped).** The [native forecast fix](../Upstream-PR-Candidates.md#pr-016--doubling-from-attack-triggers)
    passed 124 cases. **F4-E1-T13-ST1 Complete (scoped).** The solo attack
    correction passed 126 cases. The [replay](Commander-Corpus-and-Rotation.md#thrakkus-forecast-review)
-   retained both warnings. Prioritize **F4-E1-T13-ST2** to isolate the
-   caller. The trigger preparation correction passed 127 cases. Verify
-   on an uninstrumented replay. Reassess pilot execution and pod suitability after
-   the combat forecast review. Avoid a strength claim from one block per build.
+   retained both warning pairs. **F4-E1-T13-ST2 Complete (scoped).** The
+   trigger preparation correction passed 127 cases. Both Thrakkus triggers
+   resolved again without the warnings. Resume the ST3 pilot review.
    **F4-E2-T1-ST7 Complete (scoped).** The [activity report](../../../tools/commander-benchmark/README.md#compare-observed-activity)
    matched an independent count across all 32 seats in the eight earlier
    controls. Removing the extra fields and restoring the version reproduced

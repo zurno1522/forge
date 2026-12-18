@@ -746,7 +746,7 @@ cannot distinguish equivalent casts from independent costs or permissions.
 
 ## F4-E1-T13 — Attack trigger doubling in combat forecasts
 
-In progress. Reproduce Thrakkus's Double warning in native combat prediction.
+Complete (scoped). Reproduce Thrakkus's Double warning in native combat prediction.
 Compare each affected creature's forecast to the actual resolved stat change.
 Check the parallel toughness path, unrelated creatures, existing modifiers
 and attacks that have already been declared. Keep trigger eligibility, the
@@ -769,7 +769,7 @@ both stats, replacing its separate power guard. All 126 selected cases
 passed, including Thrakkus supporting another Dragon. This uses known
 attackers and cannot anticipate later additions to an unfinished plan.
 
-**F4-E1-T13-ST2 In progress.** The [first replay](Commander-Corpus-and-Rotation.md#thrakkus-forecast-review)
+**F4-E1-T13-ST2 Complete (scoped).** The [first replay](Commander-Corpus-and-Rotation.md#thrakkus-forecast-review)
 still logged both warning pairs. Capture the calling path on an isolated
 diagnostic run, reproduce its behavior with native card abilities and fix
 the responsible consumer. Preserve numeric variables, actual resolution and
@@ -780,4 +780,7 @@ preparation. The [regression](../Upstream-PR-Candidates.md#pr-016--doubling-from
 failed on the Double lookup and the updated 127-case Java selection passed.
 The change leaves X preparation and targeted evaluation in place. It skips
 unused amounts when no target is needed. No diagnostic instrumentation is
-part of the build. Replay before closing T13.
+part of the build. The [verification replay](Commander-Corpus-and-Rotation.md#thrakkus-forecast-review)
+preserved both Thrakkus resolutions and cleared both warning pairs. The
+benchmark suite ran 76 cases with 74 passing and two live systemd checks
+skipped because this host lacks the user manager.

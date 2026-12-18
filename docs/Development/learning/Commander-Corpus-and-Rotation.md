@@ -861,3 +861,12 @@ games diverged.
 Both runs logged two pairs of missing Double warnings. The native forecast
 tests demonstrate an incorrect estimate but do not explain those messages.
 Trace the remaining lookup before returning to opponent selection.
+
+**ST2 verification.** On a temporary diagnostic build both calls originated
+in PumpAi.doTriggerNoCost. The [uninstrumented verification](../assessments/F4-E2-T1/clash-thrakkus-confirmed.json)
+changed only PumpAi.class from the forecast replay. Both opening digests,
+the starter, both Thrakkus attack groups, and both doubling resolution events
+(2453 and 3159) matched the forecast replay. Atarka again won on turn 53.
+The four Double warning lines fell to zero. All reuses of this assignment
+remain development diagnostics. This closes T13 without changing any
+original outcome or explaining the two separate timeouts.
