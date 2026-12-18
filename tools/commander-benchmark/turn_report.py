@@ -37,7 +37,7 @@ def snapshot(turn, seat):
     return {"globalTurn": turn, "turnsBegun": seat["turnsBegun"], "turnsEnded": seat["turnsEnded"]}
 
 
-def summarize(path):
+def summarize(path, *, observe=None):
     sha = hashlib.sha256()
     with history_stream(path) as stream:
         def rows():
@@ -116,6 +116,8 @@ def summarize(path):
                 outcome = row
             elif kind == "GAME_EXECUTION_FINISHED":
                 status = row["status"]
+            if observe is not None:
+                observe(row, players, seats, active)
 
     counts = {"NORMAL": "gamesNormal", "TIMEOUT": "gamesTimedOut", "EXCEPTION": "gamesFailed"}
     if (status not in counts or terminal is None or terminal["status"] != status

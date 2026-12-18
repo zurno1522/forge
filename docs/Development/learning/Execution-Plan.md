@@ -75,7 +75,14 @@ development lists. Power selection and the final split audit remain. The remaini
    source digests match `9106df41001`. **F4-E4-T4-ST5 Complete (scoped).**
    [Publication tests](Commander-Campaign-Lifecycle.md#checksum-publication-review)
    preserve the original receipt across interrupted checksum publication.
-2. F4-E2-T1-ST3: select four comparably powered lists and record the matchup
+2. **F4-E2-T1-ST4 Complete (scoped).** The [control review](../../../tools/commander-benchmark/README.md#review-heuristic-pod-rotations)
+   matches full heuristic traces to the development schedule. Tests cover
+   shuffled files, shared commander names, foreign or duplicate games,
+   timeouts, missing rotations and controller attribution. The first two
+   actual traces matched in reverse input order with six missing rotations.
+   ST3 retains the power decision and full evidence review.
+
+   F4-E2-T1-ST3: select four comparably powered lists and record the matchup
    rationale, rules snapshot, immutable splits and effective-seed exclusions.
    The development pod passed Forge format checks. Its power has not been established.
    The [first traced power review](Commander-Corpus-and-Rotation.md#development-power-review)

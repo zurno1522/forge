@@ -253,3 +253,30 @@ shuffles before game start. Decision-only streams and benchmark child receipts
 lack turn and elimination events. Input order is preserved, and SHA-256
 identifies the uncompressed trace. An interrupted game needs a complete
 execution and run footer to establish its status.
+
+## Review heuristic pod rotations
+
+For a development H/H plan and full `sim` traces from its control rotations,
+run the following from the checkout root.
+
+```bash
+python3 -B tools/commander-benchmark/control_review.py development.json traces/*.jsonl > controls.json
+```
+
+Supply one single-game trace per observed rotation. File order is arbitrary.
+The report matches the exact seed and the ordered four list digests and
+requires Default heuristic pilots. It reports `MISSING_TRACE` for unused
+rotations, preserves timeout and exception statuses, and refuses duplicate
+matches, foreign lists, mixed reported revisions or incomplete streams.
+The header cannot certify the build, resolved artwork, invocation limits,
+or which H/H arm supplied a file. Preserve the launch records separately.
+Use the parent receipts for policy comparisons.
+
+The first observed turn identifies the starter. Each opening array entry
+counts land plays on one of the player's first three turns begun. Two lands
+in one turn remain distinct from a land on each of two turns. Spell counts
+exclude copies and abilities. A commander name match can include another
+card with the same name. For each destruction with a named cause the
+report records the next spell cast by the affected permanent's controller.
+A null value means none was observed before the trace ended. The report
+does not measure all removal, the controller's intent or the value of a play.

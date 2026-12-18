@@ -8,7 +8,7 @@ import unittest
 from turn_report import summarize
 
 
-class TurnReportTest(unittest.TestCase):
+class TurnFixture(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
@@ -48,6 +48,8 @@ class TurnReportTest(unittest.TestCase):
         self.path.write_bytes(gzip.compress(raw))
         return hashlib.sha256(raw).hexdigest()
 
+
+class TurnReportTest(TurnFixture):
     def test_extra_turns_repeated_cleanup_same_turn_losses_and_unfinished_winning_turn(self):
         sha = self.write()
         game = summarize(self.path)
