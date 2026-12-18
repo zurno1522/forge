@@ -714,3 +714,21 @@ ComputerUtilManaFilterTest, ManaSacrificeTest, AiManaSourceInputTest and
 AiManaPoolInputTest. These tests cover the existing heuristic selection.
 Finding an optimal convoke assignment and broader payment mechanisms
 remain outside this fix.
+
+## F4-E1-T12 — Repeated play permissions in native AI candidates
+
+Complete (scoped). Determine whether the native AI expands a granted spell twice
+before tracing. Exercise Yasmin's actual exile effect with and without a
+second cost option. Preserve other grants and costs and confirm the original
+can still be cast. Limit corrections to the demonstrated duplication. Keep
+historical controls and report any remaining policy or coverage limitations.
+
+**Review.** [PR-015](../Upstream-PR-Candidates.md#pr-015--repeated-play-permissions-in-ai-candidates)
+reproduced duplicate grants. An initial correction exposed a paid-first
+ordering regression. The final native tests check both costs, two equal-cost
+independent grants, and ordinary hand expansion. All 114 selected cases
+passed across AiPlayPermissionTest, GrantedCastTest, CastFromOwnZoneTest,
+BeamMeUpTest, AiConvokeTest, GameSimulationFlashbackTest, AiPriorityHeuristicTest,
+AiPriorityCandidateSourceTest, AiPriorityCausalNativeTest and SimulationActionLinkageTest.
+ST3 owns the separate diagnostic replay. No changes to card scripts, tracing
+or engine legality were required.

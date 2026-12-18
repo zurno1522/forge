@@ -100,6 +100,11 @@ public class ComputerUtilAbility {
         return spellAbilities;
     }
 
+    private static boolean cheaperManaOnly(SpellAbility original, SpellAbility alternative) {
+        return original.getPayCosts().isOnlyManaCost() && alternative.getPayCosts().isOnlyManaCost()
+                && original.getPayCosts().getTotalMana().compareTo(alternative.getPayCosts().getTotalMana()) > 0;
+    }
+
     public static List<SpellAbility> getOriginalAndAltCostAbilities(final List<SpellAbility> originList, final Player activator) {
         List<SpellAbility> originListWithAddCosts = Lists.newArrayList();
         for (SpellAbility sa : originList) {
@@ -110,13 +115,31 @@ public class ComputerUtilAbility {
 
         final List<SpellAbility> newAbilities = Lists.newArrayList();
         for (SpellAbility sa : originListWithAddCosts) {
+            // When the base spell is unavailable, getSpellAbilities retains the
+            // individual MayPlay options. Expanding each again mixes permissions
+            // and costs. Still apply the ordinary optional-cost choices below.
+            if (sa.getMayPlay() != null) {
+                // Grant iteration order is unspecified. Keep cheaper options first
+                // within adjacent grants for the same card face.
+                int index = newAbilities.size();
+                while (index > 0) {
+                    SpellAbility previous = newAbilities.get(index - 1);
+                    if (previous.getMayPlay() == null || previous.getHostCard() != sa.getHostCard()
+                            || previous.getCardStateName() != sa.getCardStateName()
+                            || previous.getApi() != sa.getApi() || !cheaperManaOnly(previous, sa)) {
+                        break;
+                    }
+                    index--;
+                }
+                newAbilities.add(index, sa);
+                continue;
+            }
             // determine which alternative costs are cheaper than the original and prioritize them
             List<SpellAbility> saAltCosts = GameActionUtil.getAlternativeCosts(sa, activator, false);
             List<SpellAbility> priorityAltSa = Lists.newArrayList();
             List<SpellAbility> otherAltSa = Lists.newArrayList();
             for (SpellAbility altSa : saAltCosts) {
-                if (sa.getPayCosts().isOnlyManaCost()
-                        && altSa.getPayCosts().isOnlyManaCost() && sa.getPayCosts().getTotalMana().compareTo(altSa.getPayCosts().getTotalMana()) == 1) {
+                if (cheaperManaOnly(sa, altSa)) {
                     // the alternative cost is strictly cheaper, so why not? (e.g. Omniscience etc.)
                     priorityAltSa.add(altSa);
                 } else {

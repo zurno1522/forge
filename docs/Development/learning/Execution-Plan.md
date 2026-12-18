@@ -50,6 +50,10 @@ regression failed before the fix. All 82 selected Java cases passed.
 The [two diagnostic replays](Commander-Corpus-and-Rotation.md#convoke-payment-review)
 use the same development seed. Preserve the earlier outcomes.
 
+**F4-E1-T12 native correction complete.** [Repeated play permissions](../Upstream-PR-Candidates.md#pr-015--repeated-play-permissions-in-ai-candidates)
+affected average rotation 0. Verify the corrected enumeration in a separate
+development replay. Keep the eight originals on their recorded binaries.
+
 **Current, F4-E2-T1-ST3.** The [Clash selection decisions](Commander-Corpus-and-Rotation.md#clash-development-and-field-testing)
 resolve the intended experience. Keep the previous pod for regression.
 The six completed games in the two fresh blocks all went to Dragon decks.

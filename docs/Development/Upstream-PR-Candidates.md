@@ -20,6 +20,7 @@ PR-001/002/006 historical review and upstream validation: **2026-11-14**, upstre
 | PR-012 | Estimate Double for each prospective creature target | Native AI missed lethal in two controlled positions. Resolution already doubled correctly. | Keep the AI fix separate from benchmark changes and recheck upstream before proposing. |
 | PR-013 | Clarify the turn printed at the end of multiplayer games | Reproduced locally in four-player Commander. Upstream review pending. | Decide on a display convention and preserve the native global turn in trace records. |
 | PR-014 | Reserve convoking creatures during AI mana planning | Reproduced with Jaspera Sentinel and fixed locally. | Recheck mana planner and convoke changes upstream before proposing. |
+| PR-015 | Avoid expanding native AI play permissions twice | Reproduced without tracing and fixed locally. | Recheck upstream and distinct cast costs before proposing. |
 
 ## PR-001: temporary grants and expiry in copied games
 
@@ -372,3 +373,27 @@ Sentinel, March of the Multitudes and ComputerUtilMana. Reviewed the
 overlapping patches in #6646, #11198, #13353, #12462 and #11486. In
 particular #6646 changes how convoke is paid and #11198 changes mana
 planning. Reproduce on the latest upstream before submission. No PR opened.
+
+## PR-015 — Repeated play permissions in AI candidates
+
+In the first Clash average control, decision `0:1063` (event 3458) evaluated
+The Twelfth Doctor from exile twice. The second description named Yasmin
+Khan twice. The [native tests](../../forge-gui-desktop/src/test/java/forge/ai/AiPlayPermissionTest.java)
+resolve the actual Yasmin ability without tracing. The AI produced two
+candidates from one permission, and six with As Foretold for two real costs.
+Card.getAllPossibleAbilities creates the granted variants. When the base
+spell is unavailable, ComputerUtilAbility retains those variants and then
+used to expand them again.
+
+Keep each granted option once through the second pass. Compare mana-only
+costs within adjacent grants for the same card face and API, preserving
+separate sources even at the same cost. Ordinary hand casts still expand.
+This changes native enumeration, including callers in simulation search.
+It does not establish that the AI ought to choose the exiled card.
+
+The upstream default branch retained that expansion in ComputerUtilAbility
+blob `4ad55084dee90ab2d51539df79bdb648c5d9b300` and GameActionUtil blob
+`ecefa8f18584632726fa75e930452bbac830f6bc`. PR searches for
+getOriginalAndAltCostAbilities, getAlternativeCosts and MayPlay with AI
+found related land and zone permission work (#12770 and #11398). No
+superseding AI enumeration fix was identified. Recheck before submission.
