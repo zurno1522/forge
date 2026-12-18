@@ -199,3 +199,23 @@ including 20.040 s to release, 53.771 s in Match.startGame and 0.468 ms in
 supervisor cleanup. The terminal nanoseconds matched the parent record.
 The eight earlier heuristic replays retained zero observations for all
 three new durations. This single check does not establish throughput.
+
+### Paired deadline review
+
+F4-E4-T1-ST11 adds an [offline report](../../../tools/commander-benchmark/README.md#check-paired-completion-and-deadlines)
+over the same parent attempts as the resource report. Equal arm completion
+does not imply the same rotations completed. For example, two different
+lost seats leave just two complete pairs out of four even when each arm
+finished three games. Count all assigned pairs. Never restrict strength
+estimates to pairs that finished.
+
+Check the stored configuration digest against the plan before using
+either limit. The child supervisor starts the wall clock at launch and
+selects the game clock only if release plus the game limit comes earlier.
+Reconstruct the window from observed startup, with one microsecond of
+tolerance for subtracted clock readings. Preserve the observed clock when
+the two deadlines coincide within tolerance. Check that time spent in
+supervisor cleanup cannot make an early timeout look valid. Do not infer
+a timeout from the final elapsed value. Cleanup can extend past a deadline.
+An incomplete run reports missing receipts and can change as games finish.
+The live runner and service qualification inputs are unchanged.

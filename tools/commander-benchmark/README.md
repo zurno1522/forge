@@ -315,3 +315,32 @@ An exile cast alone cannot identify which effect allowed it. Review actual
 resolution and alternatives before diagnosing the pilot. Counts on interrupted
 games describe only the observed part. A trace ending before game registration
 has null activity. Missing traces have no seat observations.
+
+## Check paired completion and deadlines
+
+Run this offline against a development plan and the root containing its
+frozen config and parent receipts.
+
+```bash
+python3 -B tools/commander-benchmark/deadline_report.py plan.json runs
+```
+
+In `completion`, `both` counts rotations with two verified normal results.
+`controlOnly`, `candidateOnly` and `neither` preserve every other pair,
+including games still awaiting a receipt. The report groups by block and
+rotation regardless of which arm ran first. Use the arm statuses to
+distinguish a missing receipt from a failed game.
+
+For each released child, `releaseSeconds` measures time from launch to the
+supervisor's release decision. `gameWindowSeconds` is the smaller of the
+game limit and the remaining process time at release. With a 120-second
+wall limit and a 90-second game limit, 40 seconds of startup leaves at
+most 80 seconds. This window includes shutdown. A shorter window does
+not imply a timeout. Without release evidence both fields are null.
+
+`timeoutsByDeadline` counts primary TIMEOUT results by the clock that
+expired and whether release had occurred. A worker abandonment retains
+its own status even when a clock also expired. The pair row preserves
+that secondary observation in `deadlineObserved`. Use resource_report.py
+for measured duration distributions and host settings. A full CLI game
+log alone cannot supply this supervisor evidence.

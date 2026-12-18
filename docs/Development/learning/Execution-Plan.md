@@ -108,7 +108,11 @@ They provide no strength estimate for the replacement lists.
    owner workload before spending more games on opponent changes.
    Compare matched baseline and search arms under the existing
    [resource design](Commander-Runner-Qualification.md#resource-calibration).
-   Use the [bounded owner check](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st3--owner-deadline-check). Hardware retesting and formal campaigns
+   Use the [bounded owner check](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st3--owner-deadline-check).
+   **F4-E4-T1-ST11 Complete (scoped).** [Paired deadline reporting](Commander-Runner-Qualification.md#paired-deadline-review)
+   passed the focused review. Finish the block on the frozen build,
+   then check the missing activator warnings under **F4-E1-T15** before
+   any further workload. Hardware retesting and formal campaigns
    remain deferred. ST3 retains pod selection after that review.
 3. **F4-E2-T2 Planned** extends testing to rotating opponents and separately
    reserved families. F4-E3-T2 owns the later matchup and card analysis.

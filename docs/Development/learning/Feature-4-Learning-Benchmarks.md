@@ -836,3 +836,28 @@ boundaries. Record missing evidence and compare the scheduled pairs
 without scoring strength. Keep these results separate from full CLI
 traces. No changed operating limit, hardware retest, formal campaign,
 held-out split or final qualification. Review gaps before further runs.
+
+**F4-E4-T1-ST11 Complete (scoped), paired deadline diagnostics.** ST3 review
+found that arm totals cannot identify matched completions, and the wall
+clock can leave less than the configured game time after startup. Before
+interpreting the owner block, add an offline report using the frozen plan,
+configuration and parent attempts. Account for every planned pair even
+when an arm never launched. Retain primary status and distinguish
+pre-release wall, post-release wall and game deadlines. Report the
+effective game window only when release is observed. Verify this against
+mixed failures, incomplete plans, different launch orders, clock boundaries
+and the real block. Preserve V1 cost/outcome formats, runtime inputs,
+service qualification, and the existing policy and clock behavior.
+
+**Review.** The [paired report](Commander-Runner-Qualification.md#paired-deadline-review)
+passed 15 focused cases across deadline, resource and schedule tests.
+The first owner pair moved from candidate only to both when the control
+receipt arrived. Both received all 90 seconds. ST3 retains the final
+eight-slot reconciliation and clock review.
+
+**F4-E1-T15 In progress, missing activator during land evaluation.** The
+first search game logged 12 warnings each for Steam Vents and Breeding
+Pool. Identify the calling path with an isolated diagnostic after the
+scheduled launches. Check native behavior and activator lifetime before
+attributing an effect to the warnings. Correct confirmed caller mistakes
+without changing card scripts, global fallback behavior or the pinned runs.
