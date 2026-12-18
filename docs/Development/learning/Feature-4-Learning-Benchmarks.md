@@ -822,3 +822,17 @@ matched the known deck pools and three Clash seeds across all five plans.
 All 12 families are already exposed. The pending external history check
 must include any private runs before a prospective schedule can be
 qualified. Check owner workload completion before extending the field.
+
+## F4-E4-T1-ST3 — Owner deadline check
+
+In progress for a bounded development check. Run one fresh H/M block on
+the [owner workload](Commander-Corpus-and-Rotation.md#combined-build-owner-controls)
+using the same pinned build, decks, Default opponents and 90/120/8 second
+game, process and cleanup limits. Use the dedicated child in both arms,
+serially in schedule order. Independently sample the seed, opponent
+permutation and first arm. Check all eight parent receipts, first turns,
+actual search activity where observed, completion by arm and timing
+boundaries. Record missing evidence and compare the scheduled pairs
+without scoring strength. Keep these results separate from full CLI
+traces. No changed operating limit, hardware retest, formal campaign,
+held-out split or final qualification. Review gaps before further runs.
