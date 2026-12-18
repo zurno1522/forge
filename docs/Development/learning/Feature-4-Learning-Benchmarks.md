@@ -676,7 +676,7 @@ and no longer leaves a temporary file in the checksum inventory.
 
 ## F4-E1-T11 — Check shared tap costs in convoke planning
 
-**In progress.** Two Emmara casts failed in the [independent controls](Commander-Corpus-and-Rotation.md#independent-heuristic-rotations).
+**Complete (scoped).** Two Emmara casts failed in the [independent controls](Commander-Corpus-and-Rotation.md#independent-heuristic-rotations).
 Both positions included Jaspera Sentinel and creatures tapped for convoke.
 Test whether the heuristic reserves these creatures when predicting the
 Sentinel's additional tap cost. Compare the largest predicted X for March
@@ -684,3 +684,14 @@ of the Multitudes with an actual payment and check that an independent
 mana source remains available. Limit any fix to the native planning path.
 Preserve card scripts, game rules, observation limits and prior results.
 F4-E2-T1-ST3 owns the impact on the provisional matchup.
+
+**Review.** The [native regression](../../../forge-gui-desktop/src/test/java/forge/ai/AiConvokeTest.java)
+reproduced the extra mana. The planner now reserves convoking creatures
+after resetting its mana-source memory. Forecasts leave the board untapped.
+Real payments succeeded with four convokers and one land and with Emmara
+and six lands. A separate effect could still use Jaspera Sentinel. All
+82 cases passed across AiConvokeTest, ComputerUtilManaTest,
+ComputerUtilManaFilterTest, ManaSacrificeTest, AiManaSourceInputTest and
+AiManaPoolInputTest. These tests cover the existing heuristic selection.
+Finding an optimal convoke assignment and broader payment mechanisms
+remain outside this fix.

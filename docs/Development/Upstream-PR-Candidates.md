@@ -19,6 +19,7 @@ PR-001/002/006 historical review and upstream validation: **2026-11-14**, upstre
 | PR-011 | Contain native evaluation workers that survive timeout cancellation | Native late mutation reproduced with recording disabled; current upstream retains boundary; repair/design choice pending | Known engine lifecycle concern; review existing upstream work, choose containment and qualify portable implementation before any submission |
 | PR-012 | Estimate Double for each prospective creature target | Native AI missed lethal in two controlled positions. Resolution already doubled correctly. | Keep the AI fix separate from benchmark changes and recheck upstream before proposing. |
 | PR-013 | Clarify the turn printed at the end of multiplayer games | Reproduced locally in four-player Commander. Upstream review pending. | Decide on a display convention and preserve the native global turn in trace records. |
+| PR-014 | Reserve convoking creatures during AI mana planning | Reproduced with Jaspera Sentinel and fixed locally. | Recheck mana planner and convoke changes upstream before proposing. |
 
 ## PR-001: temporary grants and expiry in copied games
 
@@ -351,3 +352,23 @@ counts before changing it. Dividing by the initial player count also loses
 eliminations, skipped turns and extra turns. A regression should exercise the
 actual outcome formatter with changing numbers of active players. No upstream
 review or implementation yet.
+
+## PR-014 — Shared tap costs during convoke
+
+In [two Emmara games](learning/Commander-Corpus-and-Rotation.md#independent-heuristic-rotations)
+the AI tried to pay one more mana than was available. Jaspera Sentinel
+requires tapping a second creature. Cost adjustment recorded the planned
+convoke taps without physically tapping the creatures during prediction.
+The mana planner then cleared its reservations and counted a convoker
+again for Sentinel. A [native test](../../forge-gui-desktop/src/test/java/forge/ai/AiConvokeTest.java)
+predicted X=2 instead of 1 with four convokers, Sentinel and no lands.
+The corrected planner preserves the chosen taps for this forecast.
+Independent effect payments and actual taps keep their original behavior.
+
+Upstream master ComputerUtilMana blob `fc4d91156525552448929e7ea5eb25a65384a887`
+has forecast reservations but its ordinary adjusted cost path does not
+pass the convoke selection. Open PR searches covered convoke, Jaspera
+Sentinel, March of the Multitudes and ComputerUtilMana. Reviewed the
+overlapping patches in #6646, #11198, #13353, #12462 and #11486. In
+particular #6646 changes how convoke is paid and #11198 changes mana
+planning. Reproduce on the latest upstream before submission. No PR opened.

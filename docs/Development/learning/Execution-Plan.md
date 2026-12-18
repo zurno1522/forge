@@ -44,12 +44,13 @@ games finished, all won by Dragon decks. Two timed out. Keep the lists
 provisional and investigate the two failed March of the Multitudes
 payments before interpreting Emmara's performance.
 
-**Next, F4-E1-T11.** Reproduce the observed convoke payment shortfall
-with Jaspera Sentinel. Check upstream and compare native affordability
-with real payment, including an independent source and a second attempt.
-Correct a demonstrated duplicate tap reservation within the native AI
-only. Review affected development evidence under F4-E2-T1-ST3 before
-selecting the pod. The separate multiplayer display issue belongs to
+**F4-E1-T11 Complete (scoped).** [Convoke planning](../Upstream-PR-Candidates.md#pr-014--shared-tap-costs-during-convoke)
+now reserves the creatures used to reduce mana requirements. The native
+regression failed before the fix. All 82 selected Java cases passed.
+**Next, F4-E2-T1-ST3.** Replay only the two affected controls with the
+updated AI. Compare the opening hands, payment events and outcomes
+with the originals. Keep replay evidence separate and reserve no new seed.
+The separate multiplayer display issue belongs to
 [PR-013](../Upstream-PR-Candidates.md#pr-013--multiplayer-outcome-text-assumes-two-players).
 No formal campaign, hardware retest or learner is selected.
 

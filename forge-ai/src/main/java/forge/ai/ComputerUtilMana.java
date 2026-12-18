@@ -73,7 +73,18 @@ public class ComputerUtilMana {
     }
     private static boolean payManaCost(final Cost cost, final SpellAbility sa, final Player ai, final boolean test, final int extraMana, boolean checkPlayable, final boolean effect) {
         ManaCostBeingPaid manaCost = calculateManaCost(cost, sa, ai, test, extraMana, effect);
-        return payManaCost(manaCost, sa, ai, test, checkPlayable, effect) != null;
+        return payManaCost(manaCost, sa, ai, test, checkPlayable, effect,
+                test && !effect ? plannedConvoke(sa) : CardCollection.EMPTY) != null;
+    }
+
+    private static CardCollectionView plannedConvoke(final SpellAbility sa) {
+        // Only costs adjusted for convoke have a fresh selection. An effect or a spell
+        // that lost convoke can still have a previous selection on the same ability.
+        if (!sa.isTrigger() && !sa.isReplacementAbility() && (sa.hasParam("TapCreaturesForMana")
+                || (sa.isSpell() && sa.getHostCard().hasKeyword(Keyword.CONVOKE)))) {
+            return sa.getTappedForConvoke();
+        }
+        return CardCollection.EMPTY;
     }
 
     /**
@@ -81,7 +92,7 @@ public class ComputerUtilMana {
      */
     public static int getConvergeCount(final SpellAbility sa, final Player ai) {
         ManaCostBeingPaid cost = calculateManaCost(sa.getPayCosts(), sa, ai, true, 0, false);
-        if (payManaCost(cost, sa, ai, true, true, false) != null) {
+        if (payManaCost(cost, sa, ai, true, true, false, plannedConvoke(sa)) != null) {
             return cost.getSunburst();
         }
         // TODO return -1 so API can bail out since it's unpayable
@@ -628,13 +639,21 @@ public class ComputerUtilMana {
 
     // returns null if unpayable
     private static List<SpellAbility> payManaCost(final ManaCostBeingPaid cost, final SpellAbility sa, final Player ai, final boolean test, boolean checkPlayable, boolean effect) {
-        if (test) { return AiChoiceRecorder.planning(ai, () -> payManaCostImpl(cost, sa, ai, true, checkPlayable, effect)); }
+        // A standalone mana requirement has no associated convoke selection.
+        return payManaCost(cost, sa, ai, test, checkPlayable, effect, CardCollection.EMPTY);
+    }
+
+    private static List<SpellAbility> payManaCost(final ManaCostBeingPaid cost, final SpellAbility sa, final Player ai,
+            final boolean test, boolean checkPlayable, boolean effect, final CardCollectionView convoked) {
+        if (test) {
+            return AiChoiceRecorder.planning(ai, () -> payManaCostImpl(cost, sa, ai, true, checkPlayable, effect, convoked));
+        }
         return AiPaymentChoiceRecorder.manaPayment(ai, sa, cost, effect,
-                () -> payManaCostImpl(cost, sa, ai, false, checkPlayable, effect));
+                () -> payManaCostImpl(cost, sa, ai, false, checkPlayable, effect, convoked));
     }
 
     private static List<SpellAbility> payManaCostImpl(final ManaCostBeingPaid cost, final SpellAbility sa, final Player ai,
-            final boolean test, boolean checkPlayable, boolean effect) {
+            final boolean test, boolean checkPlayable, boolean effect, final CardCollectionView convoked) {
         if ((sa.isOffering() && sa.getSacrificedAsOffering() == null) || (sa.isEmerge() && sa.getSacrificedAsEmerge() == null)) {
             // nothing was chosen
             return null;
@@ -645,6 +664,11 @@ public class ComputerUtilMana {
         if (test || !sa.isManaAbility() || !AiCardMemory.isRememberedCard(ai, sa.getHostCard(), MemorySet.PAYS_TAP_COST)) {
             AiCardMemory.clearMemorySet(ai, MemorySet.PAYS_TAP_COST);
             AiCardMemory.clearMemorySet(ai, MemorySet.PAYS_SAC_COST);
+        }
+        // CostAdjustment actually taps these creatures only during payment. During planning
+        // they cannot also help pay a mana ability's tap cost (e.g. Jaspera Sentinel).
+        for (Card card : convoked) {
+            AiCardMemory.rememberCard(ai, card, MemorySet.PAYS_TAP_COST);
         }
         adjustManaCostToAvoidNegEffects(cost, sa.getHostCard(), ai);
 
