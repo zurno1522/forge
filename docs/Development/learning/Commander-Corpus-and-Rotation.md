@@ -641,6 +641,7 @@ Keep these curation facts outside pilot inputs.
 | --- | --- | --- |
 | Can the four strategies function together? | Development seeds, seats and neighbor order | Average Doctor/Yasmin, Atarka, Emmara and Y'shtola with the same heuristic settings |
 | How does the owner's build play in that pod? | Replace only the average Doctor list | Three opponents, pilot settings, deadlines and matched development assignments |
+| Does a proposed card swap help against familiar decks? | One specified substitution in the owner's list | Same focal pilot, opposing revisions and pilots, paired seeds, seats and time limits |
 | Does a pilot improve in a familiar pod? | Only the focal policy | Exact focal deck, opponent lists and pilots, resource rules and paired assignments on fresh seeds |
 | Does it play a wider field well? | Opponent lineups between blocks | The same frozen distribution and paired assignments for both focal policies |
 | Does it transfer to unfamiliar strategies? | Separately reserved opponent families | Frozen policies and evaluation rules, with no tuning on that test |
@@ -651,6 +652,28 @@ Y'shtola can sequence interaction. Check actual use of the cards and recovery
 from removal. Review Isshin as a possible alternative to Atarka if flying
 consistently dominates. Record the reason and keep the original results.
 A whole-list substitution cannot isolate one card or measure pilot improvement.
+
+### Familiar opponents for card testing
+
+**F4-E3-T2.** Preserve the original use case of testing changes to the
+owner's deck against well-known opponents. A challenging matchup can be
+useful here even if it falls outside the preferred balance range for pilot
+development. Choose the lineup before testing the swap. Report the change
+within that lineup separately from performance across a broader field.
+
+The [eight earlier controls](../assessments/F4-E2-T1/independent-rotations.json)
+included Atarka, World Render as commander of Draconic Destruction and
+also in The Ur-Dragon's main deck. Attribute plays by seat and controller.
+Atraxa, Praetors' Voice is a separate candidate and was absent from those
+games. Preserve the exact precon revisions when reproducing that matchup.
+
+**F4-E2-T1-ST3 play review.** Check the hypothesis that the heuristic
+pilot executes Dragon attacks more reliably than the Doctor's engine.
+Atarka grants double strike on attack. Yasmin requires timing an activation
+and using the exiled card before permission expires. Check mana, available
+plays and end-step untaps before classifying a missed opportunity. A swap
+can help the current pilot while offering less to a pilot that sequences
+those actions differently. Report which pilot produced each result.
 
 ### Development balance review
 
