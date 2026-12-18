@@ -35,12 +35,15 @@ generation changes separate from this design review.
 F4-E4-T4-ST1 defines [file-based campaign progress](Commander-Campaign-Lifecycle.md)
 and the boundary with F4-E4-T3 service recovery. ST2 delivered the
 [serial development controller](Commander-Campaign-Lifecycle.md#serial-development-review).
-ST3 managed admission is implemented locally following the T3-ST4 WSL2 pass.
+ST3 managed admission passed the combined WSL2 check.
 F4-E2-T1-ST3 delivered a [personal turn review](Commander-Corpus-and-Rotation.md#personal-turns-at-elimination).
 All twelve prior traces reconcile, including five games with eliminations
-before timeouts. Retain the provisional lists. The next qualification
-gate is managed campaign recovery on the reviewed deployment stack.
-Recheck power and disruption on pinned independent rotations after that gate.
+before timeouts. Retain the provisional lists. Next under F4-E2-T1-ST3, run two fresh development seeds with the two
+remaining opponent orders (1 and 5). Rotate each four times, using pinned
+lists, full tracing, Default heuristics, a 90-second game limit and serial
+execution. Check deck identities, personal turns, disruption, starts,
+outcomes and timeouts. Reserve both seeds. These are matchup diagnostics
+outside the policy comparison.
 No formal campaign, hardware retest or learner is selected.
 
 ### Recovery review and next implementation
@@ -67,14 +70,11 @@ reconciles all 16 assignments. F4-E4-T1-ST5 now preserves an observed
 first turn across timeout and is verified in a real killed game. F4-E2-T1-ST3 now exposes native list conformance and has checked all four
 development lists. Power selection and the final split audit remain. The remaining gates, in dependency order, are:
 
-1. **F4-E4-T4-ST3 In progress.** [Managed sessions](Commander-Campaign-Lifecycle.md#managed-campaign-review)
-   now share the verified recovery path and retain the original service scope.
-   **F4-E4-T4-ST5 Complete (scoped).** [Publication tests](Commander-Campaign-Lifecycle.md#checksum-publication-review)
-   killed the real supervisor before and after linking a checksum. Recovery
-   preserves the original receipt in both cases. The next gate is the
-   [combined check on WSL2](../../../tools/commander-benchmark/Windows-First-Run.md#check-managed-campaign-restart).
-   Review the ten checks and eleven source hashes against the tested revision.
-   The earlier six checks cover the standalone runner only.
+1. **F4-E4-T4-ST3 Complete (scoped).** [Managed sessions](Commander-Campaign-Lifecycle.md#managed-campaign-review)
+   passed all ten checks on the reviewed WSL2 stack. The eleven reported
+   source digests match `9106df41001`. **F4-E4-T4-ST5 Complete (scoped).**
+   [Publication tests](Commander-Campaign-Lifecycle.md#checksum-publication-review)
+   preserve the original receipt across interrupted checksum publication.
 2. F4-E2-T1-ST3: select four comparably powered lists and record the matchup
    rationale, rules snapshot, immutable splits and effective-seed exclusions.
    The development pod passed Forge format checks. Its power has not been established.

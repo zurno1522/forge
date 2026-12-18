@@ -127,7 +127,7 @@ An existing campaign stays tied to its original script hashes.
 
 ## Managed campaign review
 
-**F4-E4-T4-ST3 In progress.** Opt in with a dedicated systemd user unit
+**F4-E4-T4-ST3 Complete (scoped) on the reviewed WSL2 stack.** Opt in with a dedicated systemd user unit
 per invocation. The controller is its main process. Each game still has
 a fresh supervisor. The fork and its descendants inherit the service cgroup.
 The manifest pins the supervision mode. A service name can change on
@@ -149,12 +149,19 @@ cgroup files. They exercise staging loss, interrupted first-turn evidence,
 repeated recovery on either side of checksum publication, changed scope,
 changed previous receipts and refusal while the prior scope is populated.
 ST5 covers interruptions during checksum publication.
-The [combined host check](../../../tools/commander-benchmark/Windows-First-Run.md#check-managed-campaign-restart)
-must pass before claiming live deployment support. It runs the single-slot
-probe again because the shared recovery code changed. It also interrupts
-a campaign with a detached descendant and resumes the same plan under
-a different service. The earlier WSL2 result remains evidence for its
-original source revision.
+The [operator-supplied combined result](../assessments/F4-E4-T4/wsl-campaign-check.json)
+passed all ten checks on WSL2 with Python 3.12.3 and user manager
+255.4-1ubuntu8.18. All eleven SHA-256 digests match Git blobs at
+`9106df41001`. The [combined host check](../../../tools/commander-benchmark/Windows-First-Run.md#check-managed-campaign-restart)
+repeated the single-slot test with the shared recovery code. After losing
+the campaign controller, the fresh service recovered the first assignment
+as a supervisor failure with a known start and unknown winner. It played
+the control once, verified both receipts and advanced to `0/1/control`.
+
+The check uses a disposable protocol peer. This evidence qualifies same-boot
+recovery on this stack only. The Cloud host still lacks a live user manager.
+Manager loss, machine reboot, performance and actual game completion rates
+remain outside this result. No hardware or study budget changed.
 
 ## Checksum publication review
 

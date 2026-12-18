@@ -1,0 +1,33 @@
+{
+  "version": "COMMANDER_CAMPAIGN_SERVICE_CHECK_V1",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "architecture": "x86_64",
+  "python": "3.12.3",
+  "sources": {
+    "qualify_service": "d052e8e7aa1772529644c3dd5a246de2a80a41d421e18f7e0457a47169169f76",
+    "test_run_slot": "6ba3aea891e8f78b66a2a62e3116f2899b3c1161ed8058447ebea4b7ff51d1c3",
+    "test_schedule": "1ac8c29345ea32a2fe42fe597e41ebf3f3ade2f3989690f37b232edc28ca6c44",
+    "service_scope": "73ef5542c7a243fe66962dd376f87a2addeb5b48d4abf8bc56720d921db2f01a",
+    "run_slot": "abb4e7a490d97fa05b7502c84b58fe9bf6dcf7ec6197c72f6a9038b076248b4c",
+    "process_boundary": "cb1cf3698e7033a445514256590e9ff693ad8a5d049e383ddf13ad9d8f9015b5",
+    "schedule": "c603c43c6057516d19cb8b1326c28aae1c0fd6181df3befc79d080369c050b34",
+    "report": "7bb261f6a0bb0e5d0e4976aa2170c29edfe9c7bfd2b0fd892abef8fc3f80bd87",
+    "resource_report": "05e00720fd6dcc607b1b52a5afbcf0596ce1e5bec91e8486ca6c1df76d4c2c02",
+    "runtime_inputs": "d4ac012ef161b00c433c7a7e71b837c8810c41b9945067edc1ad95a3a1823a79",
+    "campaign": "60ba3111b75ee3102043b16b05e1d43ce8ce940262f3f3439174a92ac29c80ac"
+  },
+  "userManager": "255.4-1ubuntu8.18",
+  "status": "PASSED",
+  "checks": [
+    "LIVE_DETACHED_DESCENDANT",
+    "CONCURRENT_LAUNCH_REFUSED",
+    "EXIT_VERIFIED",
+    "UNKNOWN_OUTCOME_PRESERVED",
+    "RETRY_REFUSED",
+    "SAME_PLAN_CONTINUED",
+    "CAMPAIGN_CONTROLLER_LOST",
+    "FRESH_UNIT_RECOVERY",
+    "TWO_VERIFIED_RECEIPTS",
+    "NEXT_SLOT_ADVANCED_ONCE"
+  ]
+}
