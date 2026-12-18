@@ -1,4 +1,6 @@
 import json
+import os
+import signal
 from pathlib import Path
 import subprocess
 import sys
@@ -73,6 +75,49 @@ class ManagedCampaignTest(SlotFixture):
         self.assertEqual(receipt.read_bytes(), original)
         with self.assertRaisesRegex(ValueError, "supervision"):
             open_campaign(self.root, self.plan, self.config, self.schedule, .05)
+
+    def test_supervisor_killed_before_checksum_link_keeps_published_game(self):
+        self.check_link_interruption(linked=False)
+
+    def test_supervisor_killed_after_checksum_link_preserves_original_checksum(self):
+        self.check_link_interruption(linked=True)
+
+    def check_link_interruption(self, *, linked):
+        link = os.link
+        slot = self.candidate
+        key = slot["id"]
+        checksum = self.root / "receipts" / checksum_name(key)
+        scope = self.make_scope("linked" if linked else "pending")
+
+        def interrupt(source, target):
+            if target == checksum:
+                if linked:
+                    link(source, target)
+                os.kill(os.getpid(), signal.SIGKILL)
+            return link(source, target)
+
+        # Only the real supervisor fork reaches this publication point.
+        with patch("os.link", side_effect=interrupt), self.assertRaisesRegex(RuntimeError, "supervisor"):
+            self.play(slot, scope)
+        receipt = self.base / key / "attempt.json"
+        saved = receipt.read_bytes()
+        self.assertTrue(self.active.exists())
+        self.assertEqual(checksum.exists(), linked)
+        original_inode = checksum.stat().st_ino if linked else None
+        results = [json.loads(saved)["result"]]
+        self.assertEqual(results[0]["status"], "NORMAL")
+        (self.groups / scope["unit"] / "cgroup.events").write_text("populated 0\n")
+        stray = self.root / "receipts" / "unexpected"
+        stray.touch()
+        with self.assertRaisesRegex(ValueError, "inventory"):
+            self.reopen()
+        self.assertTrue(self.active.exists())
+        stray.unlink()
+        self.assertEqual(self.reopen(), results)
+        self.assertFalse(self.active.exists())
+        self.assertEqual(receipt.read_bytes(), saved)
+        if linked:
+            self.assertEqual(checksum.stat().st_ino, original_inode)
 
     def test_crash_after_receipt_finishes_checksum_once_and_rejects_changed_scope(self):
         result = self.play(self.candidate, self.scope)

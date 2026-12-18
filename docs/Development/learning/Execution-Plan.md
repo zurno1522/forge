@@ -69,12 +69,12 @@ development lists. Power selection and the final split audit remain. The remaini
 
 1. **F4-E4-T4-ST3 In progress.** [Managed sessions](Commander-Campaign-Lifecycle.md#managed-campaign-review)
    now share the verified recovery path and retain the original service scope.
-   Before the combined host check, prioritize **F4-E4-T4-ST5**. A process
-   killed during checksum publication can leave a temporary file in the
-   receipt inventory. Reproduce both sides of the final link and ensure
-   recovery retains the original disposition and checks other files.
-   Then verify the combined service check on WSL2. The earlier six checks
-   cover the standalone runner only.
+   **F4-E4-T4-ST5 Complete (scoped).** [Publication tests](Commander-Campaign-Lifecycle.md#checksum-publication-review)
+   killed the real supervisor before and after linking a checksum. Recovery
+   preserves the original receipt in both cases. The next gate is the
+   [combined check on WSL2](../../../tools/commander-benchmark/Windows-First-Run.md#check-managed-campaign-restart).
+   Review the ten checks and eleven source hashes against the tested revision.
+   The earlier six checks cover the standalone runner only.
 2. F4-E2-T1-ST3: select four comparably powered lists and record the matchup
    rationale, rules snapshot, immutable splits and effective-seed exclusions.
    The development pod passed Forge format checks. Its power has not been established.

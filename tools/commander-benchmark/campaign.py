@@ -46,6 +46,13 @@ def checksum_value(base, slot, receipt, managed):
     return {"receipt": digest(receipt), "assignment": file_hash(work / "assignment.json")}
 
 
+def publish_checksum(base, slot, receipt, managed):
+    # A killed writer may leave its temporary file on either side of link().
+    # Keep scratch files with the attempt, outside the strict receipt inventory.
+    path = base.parent / "receipts" / checksum_name(slot["id"])
+    write_once(path, checksum_value(base, slot, receipt, managed), staging=base / slot["id"])
+
+
 def verified_attempt(base, config, slot, receipt, managed):
     work = base / slot["id"]
     scope = load_json(work / "assignment.json")["serviceScope"] if managed else None
@@ -114,7 +121,7 @@ def open_campaign(root, plan, config, schedule, alpha, *, managed=False):
 
         def finish_recovery(receipt):
             if not checksum.exists():
-                write_once(checksum, checksum_value(base, active, receipt, True))
+                publish_checksum(base, active, receipt, True)
             results.append(verified_attempt(base, config, active, receipt, True))
 
         recover_locked(plan, active, root, before_release=finish_recovery)
@@ -125,11 +132,10 @@ def open_campaign(root, plan, config, schedule, alpha, *, managed=False):
 def supervise_one(root, plan, config, plan_id, slot, scope=None):
     # A fresh process isolates child CPU/RSS accounting and subreaper ownership.
     # In a managed session the fork and game inherit the controller's cgroup.
-    checksum = root / "receipts" / checksum_name(slot["id"])
     base = root / plan_id
 
     def remember(evidence):
-        write_once(checksum, checksum_value(base, slot, evidence, scope is not None))
+        publish_checksum(base, slot, evidence, scope is not None)
 
     pid = os.fork()
     if pid == 0:

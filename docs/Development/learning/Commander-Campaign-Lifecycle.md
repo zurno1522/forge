@@ -148,10 +148,26 @@ The local tests use real forks and child receipts with a fixture for
 cgroup files. They exercise staging loss, interrupted first-turn evidence,
 repeated recovery on either side of checksum publication, changed scope,
 changed previous receipts and refusal while the prior scope is populated.
-ST5 owns the risk of a temporary file after a mid-write kill.
+ST5 covers interruptions during checksum publication.
 The [combined host check](../../../tools/commander-benchmark/Windows-First-Run.md#check-managed-campaign-restart)
 must pass before claiming live deployment support. It runs the single-slot
 probe again because the shared recovery code changed. It also interrupts
 a campaign with a detached descendant and resumes the same plan under
 a different service. The earlier WSL2 result remains evidence for its
 original source revision.
+
+## Checksum publication review
+
+**F4-E4-T4-ST5 Complete (scoped).** A real supervisor killed immediately
+before or after linking the permanent checksum left a temporary file in
+`receipts/`. In both cases restart failed with an inventory mismatch.
+Checksum publication now stages its temporary file in the attempt directory.
+Both directories must be on the same filesystem for atomic hard linking.
+A temporary file left by a killed publisher can stay with that game's
+artifacts without entering the receipt inventory.
+
+Both kill tests now recover the original normal game, including its exact
+receipt bytes. When the link already exists, the checksum inode survives.
+An unrelated file in the inventory still blocks admission. These tests
+exercise actual publication and a simulated empty service scope. They do
+not establish recovery after a machine reboot.

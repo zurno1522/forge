@@ -18,9 +18,9 @@ from resource_report import measurement
 from schedule import build_schedule, digest, load_json, unique_fields
 
 
-def write_once(path, value):
+def write_once(path, value, *, staging=None):
     # A reader sees a complete document. The final link can never replace a prior receipt.
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=staging or path.parent, delete=False) as stream:
         temporary = Path(stream.name)
         try:
             json.dump(value, stream, allow_nan=False)

@@ -653,11 +653,14 @@ sets the pause, restart and quarantine rules using immutable slot evidence.
 **ST2 Complete (scoped)** for [serial development pause and restart](Commander-Campaign-Lifecycle.md#serial-development-review)
 with verified prior receipts, fail-closed admission and a two-invocation
 Forge replay. **ST3 In progress** for [managed campaign admission and restart](Commander-Campaign-Lifecycle.md#managed-campaign-review).
-Local tests passed. Verify the full campaign in a fresh unit on WSL2 after
-ST5 checks interrupted checksum publication.
+Local tests passed. Verify the full campaign in a fresh unit on WSL2.
 The initial scope excludes resuming a live game and automatic recovery of
 active slots across a reboot. Service qualification remains under T3.
 
 **F4-E4-T4-ST4 Complete (scoped)** for a [separate receipt inventory](Commander-Campaign-Lifecycle.md#receipt-inventory-review)
 that blocks repeat launches after loss of the latest game directory and
 detects inconsistent resource records on restart.
+
+**F4-E4-T4-ST5 Complete (scoped)** for [interrupted checksum publication](Commander-Campaign-Lifecycle.md#checksum-publication-review).
+Killing the supervisor on either side of the final link preserves the game
+and no longer leaves a temporary file in the checksum inventory.
