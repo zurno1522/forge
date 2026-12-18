@@ -72,11 +72,10 @@ They provide no strength estimate for the replacement lists.
    [First Clash block](Commander-Corpus-and-Rotation.md#first-matched-clash-block)
    complete. Eight normal results with all 12 opposing hands matched.
    Y'shtola won five and Emmara was first eliminated seven times. Keep the
-   pod provisional. Next, repeat four matched rotations per Doctor list
-   with a fresh development seed and reversed neighbor order on T12.
-   Recheck activity and outcomes, especially Emmara's tap opportunities
-   and the Doctor's time on the battlefield. Avoid a strength claim from
-   one block per build.
+   pod provisional. The [second block](Commander-Corpus-and-Rotation.md#reversed-clash-lineup)
+   reversed neighbors on T12. Six games finished, two timed out. Address
+   **F4-E1-T13** first. Reassess pilot execution and pod suitability after
+   the combat forecast review. Avoid a strength claim from one block per build.
    **F4-E2-T1-ST7 Complete (scoped).** The [activity report](../../../tools/commander-benchmark/README.md#compare-observed-activity)
    matched an independent count across all 32 seats in the eight earlier
    controls. Removing the extra fields and restoring the version reproduced
@@ -165,7 +164,7 @@ development lists. Power selection and the final split audit remain. The remaini
    payment behavior only. Keep these lists for development and preserve
    all earlier results separately. Further hardware testing is deferred by user direction.
    The [seed inventory](Commander-Corpus-and-Rotation.md#retained-seed-inventory)
-   now reserves 65 seeds, including the shared Clash block. Local history review found 23 additional exposures
+   now reserves 66 seeds, including both Clash blocks. Local history review found 23 additional exposures
    and reserved the fresh rotation. Preflight checks gzip traces and every
    V1/V2 export input. Externally retained histories and empty outputs still
    require source review before freezing any evaluation split.

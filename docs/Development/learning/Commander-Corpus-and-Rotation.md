@@ -233,7 +233,7 @@ The Atarka pump assessment warning is tracked in
 ### Retained seed inventory
 
 The [development history](../assessments/F4-E2-T1/development-seeds.json)
-groups 65 reserved game seeds by evidence source. This includes numeric
+groups 66 reserved game seeds by evidence source. This includes numeric
 `seed` fields across the retained assessment JSON files, the prompt-input
 and reactive-source reviews and the earlier reservation in prepare_first_run.
 It conservatively includes earlier formats. The observation sampler uses a
@@ -803,3 +803,45 @@ Both games finished normally. The replay ended on global turn 49 with
 Emmara winning. The original Doctor win on turn 41 remains in the first
 block. These paths diverged even before the three inspected decisions.
 The change in winner cannot be attributed to removing duplicate evaluations.
+
+### Reversed Clash lineup
+
+The [second control block](../assessments/F4-E2-T1/clash-reversed.json)
+used T12's replay AI JAR on checkout e7ed47ecd70. The other JARs, 90-second
+game deadline, 120-second process limit, deck snapshots and heuristic
+settings were unchanged. We reversed the opponents to Emmara, Y'shtola,
+Atarka and sampled fresh seed 108907648912180 with secrets.randbits(48)
+after excluding 65 prior seeds. The two plans share this seed intentionally.
+Seat 3 started each game. All twelve opposing final opening hands matched
+within their pairs. Activity, process and terminal records reconciled.
+Some games shared the host with native tests. This remains development play.
+
+| Doctor seat | Starter | Average pod result (global turn) | Owner pod result (global turn) |
+| --- | --- | --- | --- |
+| 1 | Y'shtola | Y'shtola (34) | Timeout (42) |
+| 2 | Emmara | Atarka (44) | Timeout (49) |
+| 3 | Doctor | Atarka (43) | Atarka (33) |
+| 4 | Atarka | Atarka (49) | Y'shtola (47) |
+
+Both interrupted games retain unknown outcomes. In seat 1 the owner's
+Doctor was already eliminated on turn 34. In seat 2 only Emmara had lost.
+Keep these observations separate from the win measure. F4-E4-T1-ST3
+retains the runtime question. Both schedules have only one independent
+block, with seed, neighbor order and binary changed together since the
+first review. Do not pool builds or attribute differences to T12.
+
+**Pilot review.** The average list cast the Doctor in all four games
+and the owner's list in two. In the two interrupted games the Doctor's
+observed main-phase assessments from Command included first-main
+timing rejections and second-main affordability rejections. Those labels
+describe the heuristic. They cannot establish that an earlier cast would
+have been legal or better. Emmara was first eliminated in five of eight,
+including both timeouts. In both seat 1 games she was cast twice yet
+began no turn on the battlefield before elimination. Check actual removal
+and the timing of tap outlets before changing her pilot.
+
+**Priority change.** Three owner games (rotations 0, 1 and 3) logged
+two, one and two pairs of missing Double warnings for Thrakkus the
+Butcher. Rotation 3 completed. Investigate the attack trigger prediction
+under F4-E1-T13 before using the pod for further qualification. Keep both
+original timeouts. There is no evidence tying them to this warning.

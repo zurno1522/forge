@@ -346,7 +346,7 @@ policy patch. Keep their qualification in these concrete campaign prerequisites:
   records results by starter and winning deck. A separate first-run control
   verified eight shipped resource trees. The [independent controls](Commander-Corpus-and-Rotation.md#independent-heuristic-rotations)
   filled the remaining opponent orders. The [convoke replays](Commander-Corpus-and-Rotation.md#convoke-payment-review)
-  reuse one of those seeds. The local inventory reserves 65 seeds including the first Clash block.
+  reuse one of those seeds. The local inventory reserves 66 seeds including both Clash blocks.
   **F4-E2-T1-ST6 Complete (scoped)** for [manual development snapshots](../assessments/F4-E2-T1/clash-2026-12-18/README.md).
   All 16 lists passed inspection. The owner's original and regular Commander
   revisions share the same playable pool. ST3 retains the split audit.
@@ -743,3 +743,12 @@ each observed main-phase decision. The first block repeated 536 of 586
 groups. None repeated in 125 replay groups or 854 groups on the second
 seed. These counts measure recorded assessments. Identical text alone
 cannot distinguish equivalent casts from independent costs or permissions.
+
+## F4-E1-T13 — Attack trigger doubling in combat forecasts
+
+In progress. Reproduce Thrakkus's Double warning in native combat prediction.
+Compare each affected creature's forecast to the actual resolved stat change.
+Check the parallel toughness path, unrelated creatures, existing modifiers
+and attacks that have already been declared. Keep trigger eligibility, the
+card scripts and actual resolution unchanged. Verify on a separate replay.
+ST3 retains the pod judgment and F4-E4-T1-ST3 owns timeout calibration.
