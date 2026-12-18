@@ -368,6 +368,11 @@ public class DrawAi extends SpellAbilityAi {
                     assumeSafeX = true;
                 }
                 xPaid = true;
+            } else if (sa.getSVar(num).equals("Count$ThisTurnCast_Card.YouCtrl+!wasCastFromYourHand")
+                    && sa.isSpell() && !sa.isCopied() && source.getZone() != null
+                    && !source.isInZone(ZoneType.Stack) && source.getZone() != ai.getZone(ZoneType.Hand)) {
+                // Surge of Brilliance counts its own cast. MagicStack records it only after this decision.
+                numCards++;
             } else if (sa.getSVar(num).equals("Count$Converge")) {
                 numCards = ComputerUtilMana.getConvergeCount(sa, ai);
             }

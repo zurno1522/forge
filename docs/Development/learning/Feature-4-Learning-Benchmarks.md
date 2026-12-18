@@ -796,3 +796,11 @@ expression in native DrawAi before the spell is on the stack. Keep timing,
 permissions, engine counts, unrelated formulas and trace schemas unchanged.
 Use a real spell and stack resolution. ST3 retains pod selection. A corrected
 forecast cannot by itself establish whether spending the mana is optimal.
+
+**Native review.** [PR-017](../Upstream-PR-Candidates.md#pr-017--surge-of-brilliance-before-casting)
+reproduced opposite errors for a first exiled Surge and one following an
+exiled Sol Ring near the library limit. All 202 selected cases passed after
+correction, including the 127 from T13 plus DrawAiCastCountTest,
+DrawAiHandLimitTest, AiDrawPolicyInputTest and AiDrawCountRequestTest.
+Six Surge cases check hand and exile, before and on the stack, and actual
+cards drawn. Verify against the reported position in a separate replay.

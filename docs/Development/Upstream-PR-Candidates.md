@@ -22,6 +22,7 @@ PR-001/002/006 historical review and upstream validation: **2026-11-14**, upstre
 | PR-014 | Reserve convoking creatures during AI mana planning | Reproduced with Jaspera Sentinel and fixed locally. | Recheck mana planner and convoke changes upstream before proposing. |
 | PR-015 | Avoid expanding native AI play permissions twice | Reproduced without tracing and fixed locally. | Recheck upstream and distinct cast costs before proposing. |
 | PR-016 | Forecast attack triggers that double a creature's stats | Reproduced without tracing and corrected locally. | Include the solo attack regression and refresh upstream review before proposing. |
+| PR-017 | Count Surge of Brilliance itself when casting outside the player's hand | Reproduced in native evaluation and corrected locally. | Recheck upstream DrawAi and retain the library safety case. |
 
 ## PR-001: temporary grants and expiry in copied games
 
@@ -442,3 +443,25 @@ calculates both amounts directly before the targeting check. Searches for
 PumpAi with Double and doTriggerNoCost with Pump found no replacement.
 The related Harvestguard Alseids work concerns targeting a prevention effect.
 Keep this distinct from the forecast correction when proposing changes.
+
+## PR-017 — Surge of Brilliance before casting
+
+In the [Clash review](learning/Commander-Corpus-and-Rotation.md#pilot-and-matchup-review-across-the-clash-blocks)
+DrawAi rejected a Yasmin-granted cast as TargetingFailed. Its draw policy
+also reports this for zero expected draws. MagicStack records a cast after
+the decision, so the current turn count misses the prospective spell.
+An exiled Surge counts itself on resolution. From the player's hand it
+does not.
+
+The [native tests](../../forge-gui-desktop/src/test/java/forge/ai/DrawAiCastCountTest.java)
+exercise actual casts and resolution with and without an earlier Sol Ring
+from exile. The original evaluator rejected a one-card draw and accepted
+a two-card draw with only five cards left, violating its library reserve.
+Correct the forecast for the exact expression, excluding copies and spells
+already on the stack. Keep engine counting and phase preferences unchanged.
+
+Upstream DrawAi blob `4e83ca114cef39b27306d5c0f2fec0075fc17756` evaluates
+the current count and retains the zero-draw rejection. PR searches for
+Surge of Brilliance, DrawAi with exile and ThisTurnCast with DrawAi found
+no superseding correction. Related results included #11486 (converge)
+and #13045 (Rogue Commander). Recheck before submission.
