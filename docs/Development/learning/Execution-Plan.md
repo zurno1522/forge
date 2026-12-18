@@ -70,6 +70,11 @@ They provide no strength estimate for the replacement lists.
    the archived report exactly. Yasmin had ten attacks and four activations.
    The benchmark suite passed 73 tests with two live service checks skipped.
    Review actual plays separately since counts omit unchosen alternatives.
+   **F4-E2-T1-ST8 Complete (scoped).** The first owner trace confirmed
+   Forest and Rockfall Vale played from exile after Yasmin's activations
+   (play events 2753 and 5441). Spell counts alone missed both. All 245
+   earlier control land plays reconciled by origin, including three from
+   exile and one from the library. The 13 control and turn tests passed.
    Review balance, pilot behavior and failures before freezing any pod.
    F4-E4-T1-ST3 retains calibration after selection.
 3. **F4-E2-T2 Planned** extends testing to rotating opponents and separately

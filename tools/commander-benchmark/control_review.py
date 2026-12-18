@@ -9,6 +9,13 @@ from schedule import build_schedule, effective_seed, load_json
 from turn_report import number, summarize
 
 
+def origin_zone(origin):
+    zone = "UNKNOWN" if origin is None else origin["zone"]
+    if not isinstance(zone, str) or not zone:
+        raise ValueError("invalid origin zone")
+    return zone
+
+
 def record_activity(row, counts):
     """Attribute declarations and uncopied stack additions to the supplied actor."""
     commanders = counts["byCommanderName"]
@@ -18,11 +25,7 @@ def record_activity(row, counts):
                 if attacker["name"] in commanders:
                     commanders[attacker["name"]]["attacks"] += 1
     elif row["kind"] == "SPELL":
-        origin = row.get("castFrom")
-        zone = "UNKNOWN" if origin is None else origin["zone"]
-        if not isinstance(zone, str) or not zone:
-            raise ValueError("invalid cast origin")
-        counts["castsByZone"][zone] += 1
+        counts["castsByZone"][origin_zone(row.get("castFrom"))] += 1
     else:
         field = {"ACTIVATED_ABILITY": "activations", "TRIGGERED_ABILITY": "triggers"}[row["kind"]]
         name = row["source"]["name"]
@@ -37,6 +40,7 @@ def trace_game(path, *, activity=False):
                    "sourcedDestructions": []} for pid in range(1, 5)}
     pending = {pid: [] for pid in plays}
     battlefield = {}
+    entries = {}
     damage = {pid: [] for pid in plays}
     play_events = {"LAND_PLAYED", "CARD_DESTROYED", "STACK_ADDED"}
     if activity:
@@ -49,14 +53,19 @@ def trace_game(path, *, activity=False):
             for seat in seats.values():
                 seat["activity"] = {
                     "castsByZone": Counter(),
+                    "landsByZone": Counter(),
                     "byCommanderName": {name: {"attacks": 0, "activations": 0, "triggers": 0}
                                         for name in seat["commanders"]},
                 }
             return
         if kind == "ZONE_CHANGE":
             card = number(row["card"]["id"])
+            if activity:
+                entries.pop(card, None)
             if row.get("to", {}).get("zone") == "Battlefield":
                 battlefield[card] = {pid: seat["turnsBegun"] for pid, seat in seats.items()}
+                if activity:
+                    entries[card] = row
             else:
                 battlefield.pop(card, None)
             return
@@ -75,6 +84,7 @@ def trace_game(path, *, activity=False):
             seats[pid]["loss"]["combatDamageThisTurn"] = list(damage[pid])
             return
         if kind == "TURN_BEGAN":
+            entries.clear()
             for hits in damage.values():
                 hits.clear()
             if start is None:
@@ -103,6 +113,14 @@ def trace_game(path, *, activity=False):
             if kind == "ATTACKERS_DECLARED" or row["kind"] != "SPELL":
                 return
         if kind == "LAND_PLAYED":
+            if activity:
+                # Player.playLand moves the card before firing the play event.
+                entry = entries.pop(number(row["land"]["id"]), None)
+                origin = None
+                if entry and entry.get("turn") == turn and entry["to"].get("player") is not None:
+                    if number(entry["to"]["player"]["id"]) == ref["id"]:
+                        origin = entry.get("from")
+                seats[pid]["activity"]["landsByZone"][origin_zone(origin)] += 1
             own = seats[pid]["turnsBegun"]
             if pid == active and 1 <= own <= 3:
                 play["landsByOwnTurn"][own - 1] += 1

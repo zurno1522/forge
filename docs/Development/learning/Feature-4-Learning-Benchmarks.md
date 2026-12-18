@@ -354,6 +354,9 @@ policy patch. Keep their qualification in these concrete campaign prerequisites:
   reports spell origins, commander-name attacks and abilities by actor.
   Shared names, stack copies, pre-start failures and partial traces are
   covered. ST3 retains evaluation of actual opportunities and results.
+  **F4-E2-T1-ST8 Complete (scoped).** The activity report correlates
+  LAND_PLAYED with observed battlefield entries by actor, card and turn.
+  Missing evidence stays unknown. ST3 retains the permission source review.
   Matched-power selection, immutable splits and the external history audit remain. Deliver canonical deck/family/seed/split
   identities and balanced arm/deck/seat exposure with separately observed
   starting player. Existing seat swaps do not alone prove balanced first-player

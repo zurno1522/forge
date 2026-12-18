@@ -180,3 +180,25 @@ class ControlReviewTest(TurnFixture):
         self.assertTrue(all(seat["activity"] is None for seat in game["seats"]))
         self.assertEqual(missing["status"], "MISSING_TRACE")
         self.assertNotIn("seats", missing)
+
+    def test_land_origins_require_a_matching_entry_and_a_confirmed_play(self):
+        actor, other = {"id": 14}, {"id": 16}
+        land = {"name": "Forest", "id": 8}
+        twin = dict(land, id=9)
+        enter = dict(type="ZONE_CHANGE", turn=1, card=land,
+                     to={"zone": "Battlefield", "player": actor}, **{"from": {"zone": "Exile"}})
+        play = dict(type="LAND_PLAYED", turn=1, player=actor, land=land)
+        self.events = self.events[:3] + [
+            enter, dict(enter, card=twin, **{"from": {"zone": "Library"}}), play,
+            # A blink or ramp transfer alone is not a play. A second play cannot reuse the first entry.
+            play, enter, dict(enter, to={"zone": "Hand"}), play,
+            enter, dict(play, player=other), dict(type="TURN_ENDED", turn=1),
+            dict(type="TURN_BEGAN", turn=2, player=actor), dict(play, turn=2, land=twin),
+            dict(enter, turn=2, **{"from": {"zone": "Hand"}}), dict(play, turn=2)]
+        self.write("TIMEOUT")
+        game = review(self.plan, [self.path], activity=True)["games"][0]
+        one, _, three, _ = game["seats"]
+        self.assertEqual(three["activity"]["landsByZone"], {"Exile": 1, "Hand": 1, "UNKNOWN": 3})
+        self.assertEqual(one["activity"]["landsByZone"], {"UNKNOWN": 1})
+        self.assertEqual(three["landsByOwnTurn"], [3, 2])
+        self.assertEqual(three["activity"]["castsByZone"], {})

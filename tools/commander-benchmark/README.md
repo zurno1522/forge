@@ -298,6 +298,12 @@ The default output stays unchanged. In each registered seat's `activity`:
 - `castsByZone` counts uncopied spell additions by the reported cast origin.
   Missing origins go in `UNKNOWN`. The counts sum to `spellsCast`. A land
   play and an ability activation are separate from a spell cast.
+- `landsByZone` counts only confirmed land plays. For each play, use the
+  latest observed battlefield entry for the same card ID that turn if
+  the destination player matches the actor. Consume it once. A subsequent
+  move clears the entry. A missing match or origin goes in `UNKNOWN`.
+  Putting a land onto the battlefield without a play adds nothing.
+  This is a trace correlation. Replacement effects can obscure the origin.
 - `byCommanderName` counts declared attackers and uncopied activated and
   triggered abilities added to the stack. Each partner has a separate entry.
   The attacking or activating player determines the seat. An attack with
