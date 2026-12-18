@@ -426,3 +426,19 @@ another attacker, the AI still predicted +5 power. TriggerAttacks rejects
 this group. Check both current attackers and the supplied plan, including
 when the caller supplies only a combat. The old Exalted power guard
 missed toughness. Compare both stats with Noble Hierarch present.
+
+**Trigger preparation follow-up.** An isolated diagnostic run with a
+temporary stack dump at the missing variable warning identified a second
+path on both attacks. PumpAi.doTriggerNoCost called initialPumpAmount
+before checking whether the trigger had any targets. This lookup produced
+the warning even when the mandatory trigger was accepted and resolved.
+Only compute ordinary numeric bonuses for target selection. Preserve paid
+X preparation. The native [trigger test](../../forge-gui-desktop/src/test/java/forge/ai/PumpAiDoubleTest.java)
+caught the lookup on a real Thrakkus ability. It checks acceptance and
+resolution on two allied Dragons of different sizes and an opposing Dragon.
+
+The upstream PumpAi blob `d151c3672127f47805df2d0f5cdff9b73083f177`
+calculates both amounts directly before the targeting check. Searches for
+PumpAi with Double and doTriggerNoCost with Pump found no replacement.
+The related Harvestguard Alseids work concerns targeting a prevention effect.
+Keep this distinct from the forecast correction when proposing changes.

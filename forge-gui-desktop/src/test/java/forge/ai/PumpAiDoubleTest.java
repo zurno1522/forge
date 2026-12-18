@@ -5,7 +5,9 @@ import forge.game.ability.effects.PumpEffect;
 import forge.game.card.Card;
 import forge.game.combat.Combat;
 import forge.game.phase.PhaseType;
+import forge.game.trigger.TriggerType;
 import forge.game.zone.ZoneType;
+import org.mockito.Mockito;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
@@ -67,5 +69,25 @@ public class PumpAiDoubleTest extends AITest {
                 Assert.assertEquals(attacker.getNetPower(), opponent.getLife());
             }
         }
+    }
+
+    @Test(groups = {"UnitTest"})
+    public void prepareMandatoryDragonTriggerWithoutLookingUpDoubleAsAVariable() {
+        final var game = initAndCreateGame();
+        final var ai = game.getPlayers().get(1);
+        final Card thrakkus = addCard("Thrakkus the Butcher", ai);
+        final Card dragon = addCard("Shivan Dragon", ai);
+        final Card opposingDragon = addCard("Shivan Dragon", game.getPlayers().get(0));
+        final var ability = Mockito.spy(thrakkus.getTriggers().stream()
+                .filter(t -> t.getMode() == TriggerType.Attacks).findFirst().orElseThrow().ensureAbility());
+        ability.setActivatingPlayer(ai);
+
+        Assert.assertTrue(new PumpAi().doTrigger(ai, ability, true));
+        Mockito.verify(ability, Mockito.never()).getSVar("Double");
+        Assert.assertEquals(dragon.getNetPower(), 5);
+        new PumpEffect().resolve(ability);
+        Assert.assertEquals(thrakkus.getNetPower(), 6);
+        Assert.assertEquals(dragon.getNetPower(), 10);
+        Assert.assertEquals(opposingDragon.getNetPower(), 5);
     }
 }

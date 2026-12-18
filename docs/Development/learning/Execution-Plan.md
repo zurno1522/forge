@@ -78,7 +78,8 @@ They provide no strength estimate for the replacement lists.
    passed 124 cases. **F4-E1-T13-ST1 Complete (scoped).** The solo attack
    correction passed 126 cases. The [replay](Commander-Corpus-and-Rotation.md#thrakkus-forecast-review)
    retained both warnings. Prioritize **F4-E1-T13-ST2** to isolate the
-   caller. Reassess pilot execution and pod suitability after
+   caller. The trigger preparation correction passed 127 cases. Verify
+   on an uninstrumented replay. Reassess pilot execution and pod suitability after
    the combat forecast review. Avoid a strength claim from one block per build.
    **F4-E2-T1-ST7 Complete (scoped).** The [activity report](../../../tools/commander-benchmark/README.md#compare-observed-activity)
    matched an independent count across all 32 seats in the eight earlier

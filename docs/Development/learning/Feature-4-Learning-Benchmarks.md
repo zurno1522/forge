@@ -774,3 +774,10 @@ still logged both warning pairs. Capture the calling path on an isolated
 diagnostic run, reproduce its behavior with native card abilities and fix
 the responsible consumer. Preserve numeric variables, actual resolution and
 legitimate diagnostics. Check the same rotation on an uninstrumented build.
+
+**ST2 native review.** Both diagnostic stacks identified PumpAi trigger
+preparation. The [regression](../Upstream-PR-Candidates.md#pr-016--doubling-from-attack-triggers)
+failed on the Double lookup and the updated 127-case Java selection passed.
+The change leaves X preparation and targeted evaluation in place. It skips
+unused amounts when no target is needed. No diagnostic instrumentation is
+part of the build. Replay before closing T13.

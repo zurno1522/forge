@@ -622,6 +622,8 @@ public class PumpAi extends PumpAiBase {
             sa.setXManaCostPaid(null);
         }
 
+        // Only target selection needs numeric bonuses. Still prepare paid X for untargeted triggers.
+        final boolean targeted = sa.usesTargeting();
         int defense;
         if (numDefense.contains("X") && sa.getSVar("X").equals("Count$xPaid")) {
             // Set PayX here to maximum value.
@@ -631,7 +633,7 @@ public class PumpAi extends PumpAiBase {
                 defense = root.getXManaCostPaid();
             }
         } else {
-            defense = initialPumpAmount(sa, numDefense);
+            defense = targeted ? initialPumpAmount(sa, numDefense) : 0;
         }
 
         int attack;
@@ -643,10 +645,10 @@ public class PumpAi extends PumpAiBase {
                 attack = root.getXManaCostPaid();
             }
         } else {
-            attack = initialPumpAmount(sa, numAttack);
+            attack = targeted ? initialPumpAmount(sa, numAttack) : 0;
         }
 
-        if (!sa.usesTargeting()) {
+        if (!targeted) {
             if (mandatory) {
                 return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
             }
