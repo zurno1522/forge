@@ -233,7 +233,7 @@ The Atarka pump assessment warning is tracked in
 ### Retained seed inventory
 
 The [development history](../assessments/F4-E2-T1/development-seeds.json)
-groups 66 reserved game seeds by evidence source. This includes numeric
+groups 67 reserved game seeds by evidence source. This includes numeric
 `seed` fields across the retained assessment JSON files, the prompt-input
 and reactive-source reviews and the earlier reservation in prepare_first_run.
 It conservatively includes earlier formats. The observation sampler uses a
@@ -940,3 +940,53 @@ Use one fresh development seed, uniformly sampled neighbor order and the
 same heuristic and deadline rules. Keep the four controls separate from
 the earlier list comparison. Review actual threats, use of commanders and
 failures before deciding whether to test the proposed Isshin alternative.
+
+### Combined build owner controls
+
+The [four fresh controls](../assessments/F4-E2-T1/clash-owner-combined.json)
+used checkout 6315644b565 and the verified Thrakkus AI JAR with DrawAi.class
+from T14. Inspection and all pinned printings matched. We sampled
+116477620136340 via secrets.randbits(48) excluding 66 previous effective
+seeds. The uniform secrets.randbelow(6) draw gave order 3 again. Seat 1
+started all games. Keep these owner-only controls separate from the
+two earlier list comparisons. All four traces began with four shuffles
+before GAME_STARTED. Activity and starter counts reconciled. None of
+the 357 observed command-zone spell groups repeated and there were no
+missing Double warnings or observed spell stack departures without a cast.
+
+| Doctor seat | Starter | Result on global turn | First loss | Owner spells cast |
+| --- | --- | --- | --- | ---: |
+| 1 | Doctor | Emmara on 35 | Doctor on 30 | 6 |
+| 2 | Atarka | Atarka on 40 | Emmara on 36 | 13 |
+| 3 | Y'shtola | Timeout on 31 | None observed | 11 |
+| 4 | Emmara | Y'shtola on 39 | Emmara on 34 | 10 |
+
+- Seat 1 saw six Emmara tap triggers. March of the Multitudes was cast
+  for X = 11 (5399) and resolved (5605). Both Atarka and Y'shtola played
+  four lands and neither cast their commander.
+- In seat 2 Yasmin exiled Birds of Paradise (2666). Keeper of Secrets
+  resolved (2783) and its damage ability resolved (2896) before Birds
+  entered (2902). Thrakkus resolved at 4889, 6344 and 7348. Atarka dealt
+  24 commander damage to Y'shtola in the last combat.
+- In seat 3 Yasmin's recorded trigger was cascade (4391). The Doctor's
+  Paradox resolved for Yasmin from Command, Nature's Lore from exile and
+  Cryptic Command from the graveyard (4371, 4427, 5955). The CLI reached
+  its 90-second limit. The trace and game result both say TIMEOUT. The
+  process exited cleanly within the 120-second outer limit. Both process
+  timeout flags are false because the outer supervisor did not terminate
+  the child. The forced draw text is not a natural result.
+- In seat 4 Laelia's attack exiled Hidden Nursery (4532) and it entered
+  from exile (4589). The owner never cast Yasmin. Skyshroud Claim resolved
+  from the graveyard after Snapcaster Mage (6478).
+
+**Decision.** Keep this familiar lineup for development. Emmara converted
+a board into a win and the Doctor's non-hand interactions operated. The
+results give no reason to replace Atarka solely for flying damage. The
+owner has no observed win here. With one unknown in four assignments the
+possible assigned win fraction is 0 to 25 percent before sampling
+uncertainty. The opponents each won one of three completed games. This
+is one independent seed on the combined build. It cannot certify balance,
+pilot quality or reliability. Keep Isshin for a separate matchup check
+if repeated comparable games show one-sided flying pressure. Check
+completion on the owner workload before investing in more opponent
+comparisons. Preserve the fixed lists for regression in either case.

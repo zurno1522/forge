@@ -346,7 +346,7 @@ policy patch. Keep their qualification in these concrete campaign prerequisites:
   records results by starter and winning deck. A separate first-run control
   verified eight shipped resource trees. The [independent controls](Commander-Corpus-and-Rotation.md#independent-heuristic-rotations)
   filled the remaining opponent orders. The [convoke replays](Commander-Corpus-and-Rotation.md#convoke-payment-review)
-  reuse one of those seeds. The local inventory reserves 66 seeds including both Clash blocks.
+  reuse one of those seeds. The local inventory reserves 67 seeds including all three Clash blocks.
   **F4-E2-T1-ST6 Complete (scoped)** for [manual development snapshots](../assessments/F4-E2-T1/clash-2026-12-18/README.md).
   All 16 lists passed inspection. The owner's original and regular Commander
   revisions share the same playable pool. ST3 retains the split audit.
@@ -806,3 +806,13 @@ Six Surge cases check hand and exile, before and on the stack, and actual
 cards drawn. The [replay](Commander-Corpus-and-Rotation.md#surge-forecast-review)
 reached the same decision with matching observation. The corrected draw
 assessment left an affordability rejection. No legal-cast or win claim follows.
+
+## F4-E2-T1-ST3 — Combined build review
+
+The [owner rotation](Commander-Corpus-and-Rotation.md#combined-build-owner-controls)
+passed registration, seed, order, activity and disposition checks. Three
+natural wins went to three distinct opponents. One game timed out before
+any elimination. Retain this pod as a familiar development workload.
+Power equivalence, the external exposure inventory and immutable splits
+remain open. F4-E4-T1-ST3 owns any resource calibration. Do not infer a
+safe deadline from censored observations.

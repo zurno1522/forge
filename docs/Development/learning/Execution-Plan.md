@@ -61,7 +61,7 @@ found no repeated groups among 854 observed in the second block.
 
 **Current, F4-E2-T1-ST3.** The [Clash selection decisions](Commander-Corpus-and-Rotation.md#clash-development-and-field-testing)
 resolve the intended experience. Keep the previous pod for regression.
-The six completed games in the two fresh blocks all went to Dragon decks.
+The six completed games in the two earlier precon blocks all went to Dragon decks.
 They provide no strength estimate for the replacement lists.
 
 1. **F4-E2-T1-ST6 Complete (scoped).** [Sixteen lists](../assessments/F4-E2-T1/clash-2026-12-18/README.md)
@@ -83,8 +83,11 @@ They provide no strength estimate for the replacement lists.
    flagged Surge of Brilliance. **F4-E1-T14 Complete (scoped).** Passed the 202-case gate
    with the [forecast correction](../Upstream-PR-Candidates.md#pr-017--surge-of-brilliance-before-casting).
    The [replay](Commander-Corpus-and-Rotation.md#surge-forecast-review)
-   reached the mana check. Neither game cast Surge. **ST3 next** checks
-   four owner control rotations on the combined build before any swap.
+   reached the mana check. Neither game cast Surge.
+   **ST3 combined build review complete (scoped).** The [owner controls](Commander-Corpus-and-Rotation.md#combined-build-owner-controls)
+   yielded one win for each opponent and one unknown. Keep the pod for
+   familiar development play. Before selecting an evaluation pod, prioritize
+   the timeout and exposure review below over changing opponents.
    **F4-E2-T1-ST7 Complete (scoped).** The [activity report](../../../tools/commander-benchmark/README.md#compare-observed-activity)
    matched an independent count across all 32 seats in the eight earlier
    controls. Removing the extra fields and restoring the version reproduced
@@ -96,8 +99,11 @@ They provide no strength estimate for the replacement lists.
    (play events 2753 and 5441). Spell counts alone missed both. All 245
    earlier control land plays reconciled by origin, including three from
    exile and one from the library. The 13 control and turn tests passed.
-   Review balance, pilot behavior and failures before freezing any pod.
-   F4-E4-T1-ST3 retains calibration after selection.
+   **Next, F4-E2-T1-ST3.** Reconcile local exposures for the current
+   matchup and distinguish known lists from reserved families. Identify
+   outstanding external history before any split freeze. **F4-E4-T1-ST3**
+   owns a separate deadline and completion check on the selected development
+   workload. Keep hardware retesting and formal campaigns deferred.
 3. **F4-E2-T2 Planned** extends testing to rotating opponents and separately
    reserved families. F4-E3-T2 owns the later matchup and card analysis.
    Both need a defined field and sampling plan before use.
@@ -173,7 +179,7 @@ development lists. Power selection and the final split audit remain. The remaini
    payment behavior only. Keep these lists for development and preserve
    all earlier results separately. Further hardware testing is deferred by user direction.
    The [seed inventory](Commander-Corpus-and-Rotation.md#retained-seed-inventory)
-   now reserves 66 seeds, including both Clash blocks. Local history review found 23 additional exposures
+   now reserves 67 seeds, including all three Clash blocks. Local history review found 23 additional exposures
    and reserved the fresh rotation. Preflight checks gzip traces and every
    V1/V2 export input. Externally retained histories and empty outputs still
    require source review before freezing any evaluation split.
