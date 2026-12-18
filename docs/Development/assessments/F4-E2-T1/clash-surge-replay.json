@@ -1,0 +1,98 @@
+{
+  "scope": "Diagnostic replay of average rotation 2 in clash-reversed.json. Only DrawAi.class replaced in the original AI JAR to isolate T14. No forecast changes in this diagnostic. Opening digest covers sorted player IDs, mulligan counts and sorted final card names.",
+  "seed": 108907648912180,
+  "original": {
+    "revision": "e7ed47ecd702eafcbbbb7a7b0a71f1ecdf1c3971",
+    "traceSha256": "0b4bc3841326a0a79bb6524a10ee1d3a89124e3f21d86494c896215f045af8f9",
+    "logSha256": "e9009148378729197fbe01a81a86971ad0962e2114d6ca8ea059d0e121cb7554",
+    "status": "NORMAL",
+    "globalTurns": 43,
+    "starter": 3,
+    "winner": 2,
+    "openingDigest": "822dff42196f13005edff0d4108beab02c50af417067faaa6cd63b2f039556cc",
+    "surgeDecisions": [
+      {
+        "turn": 29,
+        "eventIndex": 4558,
+        "phase": "MAIN1",
+        "decision": "2:1291",
+        "assessment": "CantPlayAi",
+        "handlerAssessment": "MissingPhaseRestrictions"
+      },
+      {
+        "turn": 29,
+        "eventIndex": 4716,
+        "phase": "MAIN2",
+        "decision": "2:1321",
+        "assessment": "CantPlayAi",
+        "handlerAssessment": "TargetingFailed"
+      }
+    ],
+    "surgeStack": [],
+    "secondMainSelection": "PASS_PRIORITY",
+    "untappedLands": [
+      "Temple of Mystery"
+    ]
+  },
+  "replay": {
+    "revision": "4c2dae7d78f8159f62188df73b70b9d1691b7104",
+    "traceSha256": "4b4420e6a592f9a6aca31936290f3b9017c50b9a06f24799bf46c33be55d5e00",
+    "logSha256": "572a899ec7f1d14d9558bf85b9ee0c6a5a599f0b1dda3aff435ddda576b85ad5",
+    "status": "NORMAL",
+    "globalTurns": 43,
+    "starter": 3,
+    "winner": 2,
+    "openingDigest": "822dff42196f13005edff0d4108beab02c50af417067faaa6cd63b2f039556cc",
+    "surgeDecisions": [
+      {
+        "turn": 29,
+        "eventIndex": 4558,
+        "phase": "MAIN1",
+        "decision": "2:1291",
+        "assessment": "CantPlayAi",
+        "handlerAssessment": "MissingPhaseRestrictions"
+      },
+      {
+        "turn": 29,
+        "eventIndex": 4716,
+        "phase": "MAIN2",
+        "decision": "2:1321",
+        "assessment": "CantAfford",
+        "handlerAssessment": null
+      }
+    ],
+    "surgeStack": [],
+    "secondMainSelection": "PASS_PRIORITY",
+    "untappedLands": [
+      "Temple of Mystery"
+    ]
+  },
+  "process": {
+    "version": "COMMANDER_PROCESS_V1",
+    "host": {
+      "os": "Linux",
+      "kernel": "6.18.64",
+      "architecture": "x86_64",
+      "affinityCpuCount": 3,
+      "cgroupV2Limits": [
+        {
+          "cpu.max": "200000 100000",
+          "memory.max": "8589934592"
+        }
+      ]
+    },
+    "userCpuSeconds": 94.701869,
+    "systemCpuSeconds": 4.232347,
+    "largestChildMaxRssKiB": 798932,
+    "exitCode": 0,
+    "wallTimeout": false,
+    "gameTimeout": false,
+    "launchToGameSeconds": null,
+    "descendantsReaped": 0,
+    "launchToReapSeconds": 58.09611642299569,
+    "supervisorCleanupSeconds": 3.250699955970049e-05
+  },
+  "inspectionSha256": "1f8b911f7e7946e383753a20921b964f67929bda703f1fabd6cfeeb1147a3376",
+  "aiJarSha256": "889fd566cc1b4103842d83cc7354183a2907ea5aa570eb8d60886d89bfb03204",
+  "classPathSha256": "b950799a747addee12da7d57dab0e506cadac97b084d7f7dc84fb6b8d95c964d"
+}

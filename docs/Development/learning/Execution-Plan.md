@@ -80,9 +80,11 @@ They provide no strength estimate for the replacement lists.
    retained both warning pairs. **F4-E1-T13-ST2 Complete (scoped).** The
    trigger preparation correction passed 127 cases. Both Thrakkus triggers
    resolved again without the warnings. The [ST3 pilot review](Commander-Corpus-and-Rotation.md#pilot-and-matchup-review-across-the-clash-blocks)
-   flagged Surge of Brilliance. **F4-E1-T14** passed the 202-case gate
+   flagged Surge of Brilliance. **F4-E1-T14 Complete (scoped).** Passed the 202-case gate
    with the [forecast correction](../Upstream-PR-Candidates.md#pr-017--surge-of-brilliance-before-casting).
-   Check average rotation 2 with only DrawAi replaced, then reassess ST3.
+   The [replay](Commander-Corpus-and-Rotation.md#surge-forecast-review)
+   reached the mana check. Neither game cast Surge. **ST3 next** checks
+   four owner control rotations on the combined build before any swap.
    **F4-E2-T1-ST7 Complete (scoped).** The [activity report](../../../tools/commander-benchmark/README.md#compare-observed-activity)
    matched an independent count across all 32 seats in the eight earlier
    controls. Removing the extra fields and restoring the version reproduced

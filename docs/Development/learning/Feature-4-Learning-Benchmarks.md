@@ -787,7 +787,7 @@ skipped because this host lacks the user manager.
 
 ## F4-E1-T14 — Count a pending non-hand draw spell
 
-In progress. [Reversed average rotation 2](Commander-Corpus-and-Rotation.md#pilot-and-matchup-review-across-the-clash-blocks)
+Complete (scoped). [Reversed average rotation 2](Commander-Corpus-and-Rotation.md#pilot-and-matchup-review-across-the-clash-blocks)
 exposed a potential discrepancy between Surge of Brilliance as evaluated
 and resolved. Compare a first cast under Yasmin's permission with a hand
 cast, previous qualifying casts and the library safety threshold. If the
@@ -803,4 +803,6 @@ exiled Sol Ring near the library limit. All 202 selected cases passed after
 correction, including the 127 from T13 plus DrawAiCastCountTest,
 DrawAiHandLimitTest, AiDrawPolicyInputTest and AiDrawCountRequestTest.
 Six Surge cases check hand and exile, before and on the stack, and actual
-cards drawn. Verify against the reported position in a separate replay.
+cards drawn. The [replay](Commander-Corpus-and-Rotation.md#surge-forecast-review)
+reached the same decision with matching observation. The corrected draw
+assessment left an affordability rejection. No legal-cast or win claim follows.

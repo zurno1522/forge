@@ -916,3 +916,27 @@ received a timing rejection at 4558 and DrawAi reported TargetingFailed
 at 4716. Surge has no targets. That result also covers declining a zero
 draw. Check whether the estimate counts the prospective spell itself under
 F4-E1-T14 before drawing a conclusion about the pilot.
+
+### Surge forecast review
+
+The [diagnostic replay](../assessments/F4-E2-T1/clash-surge-replay.json)
+reused the reversed average rotation 2 assignment. Only DrawAi.class was
+changed from the original AI JAR. This isolates T14 from the combat changes.
+Deck inspection, starter, opening hands and mulligans matched. So did the
+entire recorded observation for second-main decision `2:1321`. The
+first-main timing rejection remained. In the second main the assessment
+changed from TargetingFailed to CantAfford. The Doctor player had just cast
+Charred Foyer. Only Temple of Mystery remained untapped among their lands.
+Both decisions passed priority. Atarka won both games on global turn 43.
+The [native casts](../Upstream-PR-Candidates.md#pr-017--surge-of-brilliance-before-casting)
+show why the count matters in a position with enough mana. This replay
+does not establish that the player could have cast Surge at that decision.
+
+**ST3 priority.** Retain Atarka, Emmara and Y'shtola as familiar development
+opponents. Both builds show pressure on Emmara from multiple sources. The
+evidence does not isolate flying as the sole cause. Before changing any
+opponent, check the owner's list once in every seat on the combined build.
+Use one fresh development seed, uniformly sampled neighbor order and the
+same heuristic and deadline rules. Keep the four controls separate from
+the earlier list comparison. Review actual threats, use of commanders and
+failures before deciding whether to test the proposed Isshin alternative.
