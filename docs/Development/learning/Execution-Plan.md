@@ -51,8 +51,8 @@ The [two diagnostic replays](Commander-Corpus-and-Rotation.md#convoke-payment-re
 use the same development seed. Preserve the earlier outcomes.
 
 **F4-E1-T12 native correction complete.** [Repeated play permissions](../Upstream-PR-Candidates.md#pr-015--repeated-play-permissions-in-ai-candidates)
-affected average rotation 0. Verify the corrected enumeration in a separate
-development replay. Keep the eight originals on their recorded binaries.
+affected average rotation 0. The [separate replay](Commander-Corpus-and-Rotation.md#permission-replay)
+verified all three decisions. Keep its changed winner separate.
 
 **Current, F4-E2-T1-ST3.** The [Clash selection decisions](Commander-Corpus-and-Rotation.md#clash-development-and-field-testing)
 resolve the intended experience. Keep the previous pod for regression.
@@ -64,10 +64,14 @@ They provide no strength estimate for the replacement lists.
    plane-free Doctor lists as the same regular pool in the ST3 split audit.
    The first-run regression is unchanged.
 2. **In progress, F4-E2-T1-ST3.** Review development play with fixed opponents.
-   Use one fresh development seed, all four seat rotations and the same
-   opponent order for both lists. Alternate which list runs first. Keep
-   unknowns and verify both registrations. One block is diagnostic only.
-   Use the four averages and substitute only the owner's Doctor list.
+   [First Clash block](Commander-Corpus-and-Rotation.md#first-matched-clash-block)
+   complete. Eight normal results with all 12 opposing hands matched.
+   Y'shtola won five and Emmara was first eliminated seven times. Keep the
+   pod provisional. Next, repeat four matched rotations per Doctor list
+   with a fresh development seed and reversed neighbor order on T12.
+   Recheck activity and outcomes, especially Emmara's tap opportunities
+   and the Doctor's time on the battlefield. Avoid a strength claim from
+   one block per build.
    **F4-E2-T1-ST7 Complete (scoped).** The [activity report](../../../tools/commander-benchmark/README.md#compare-observed-activity)
    matched an independent count across all 32 seats in the eight earlier
    controls. Removing the extra fields and restoring the version reproduced
@@ -156,7 +160,7 @@ development lists. Power selection and the final split audit remain. The remaini
    payment behavior only. Keep these lists for development and preserve
    all earlier results separately. Further hardware testing is deferred by user direction.
    The [seed inventory](Commander-Corpus-and-Rotation.md#retained-seed-inventory)
-   now reserves 64 seeds, including both independent blocks. Local history review found 23 additional exposures
+   now reserves 65 seeds, including the shared Clash block. Local history review found 23 additional exposures
    and reserved the fresh rotation. Preflight checks gzip traces and every
    V1/V2 export input. Externally retained histories and empty outputs still
    require source review before freezing any evaluation split.

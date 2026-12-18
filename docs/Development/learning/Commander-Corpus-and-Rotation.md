@@ -233,7 +233,7 @@ The Atarka pump assessment warning is tracked in
 ### Retained seed inventory
 
 The [development history](../assessments/F4-E2-T1/development-seeds.json)
-groups 64 reserved game seeds by evidence source. This includes numeric
+groups 65 reserved game seeds by evidence source. This includes numeric
 `seed` fields across the retained assessment JSON files, the prompt-input
 and reactive-source reviews and the earlier reservation in prepare_first_run.
 It conservatively includes earlier formats. The observation sampler uses a
@@ -716,3 +716,90 @@ exploration separate from confirmation and report uncertainty for each claim.
 The current one-pod schedule remains sufficient for that question. Pool
 weights, family isolation and card experiments need the later tasks above.
 No pilot receives a hidden decklist, and no evaluation split is frozen.
+
+### First matched Clash block
+
+**F4-E2-T1-ST3 development evidence.** The [eight control games](../assessments/F4-E2-T1/clash-controls.json)
+use the first four [snapshot lists](../assessments/F4-E2-T1/clash-2026-12-18/README.md)
+and then replace only the Doctor list with the owner's revision. We sampled
+one 48-bit seed with Python secrets.randbits, excluding the previous 64
+reservations. Both lineups intentionally share seed 80751215571238 and
+opponent order 1 from secrets.randbelow(6). Reserve its effective aliases.
+We used the control slots of each development H/H plan and alternated which
+list ran first across rotations. There were no policy pairs.
+
+| Focal seat | Starter | Average Doctor pod winner | First loss (own turns ended) | Owner Doctor pod winner | First loss (own turns ended) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Doctor | Doctor, turn 41 | Emmara (8) | Atarka, turn 38 | Emmara (7) |
+| 2 | Emmara | Y'shtola, turn 34 | Doctor (6) | Atarka, turn 38 | Emmara (7) |
+| 3 | Y'shtola | Y'shtola, turn 36 | Emmara (6) | Y'shtola, turn 30 | Emmara (6) |
+| 4 | Atarka | Y'shtola, turn 31 | Emmara (6) | Y'shtola, turn 29 | Emmara (6) |
+
+The table uses global turn numbers for finishes. All eight completed
+normally. Seat 1 began every game. The three opponents' final opening
+hands matched by card multiset across all four pairs. Each opponent had
+four distinct opening hands across rotations. We checked the recorded
+seed, seat order, trace continuity, four shuffles before GAME_STARTED,
+activity totals, outcomes and process exits. Both inspected pods matched
+their printing inventories. All observed moves to the stack followed by
+a departure had a corresponding spell addition. This is a limited check
+for failed casting attempts.
+
+**Execution limits.** Serial Default heuristic pilots, MC off, 1 GiB Java
+heap, 90 seconds in game, 120 seconds per process and eight for cleanup.
+The direct CLI reported revision 25669947b97 and unknown dirty state. The
+prepared classpath matched the snapshot, including the convoke fix. The
+configuration digest uses revision, classpath digest, resource trees,
+ordered inventory records, the three limits, profile, MC and full trace
+settings. The launch process and log hashes are separate. Diagnostics and
+tests shared the host during some games. These results cannot establish
+hardware costs or serve as paired campaign receipts.
+
+**What the pilots did.**
+
+- The average Doctor cast the Doctor in three games and spells from exile
+  eight times across the four games. In the win, Atarka eliminated Emmara
+  and Y'shtola. Keeper of Secrets and two Spawn tokens then dealt the last
+  12 damage to Atarka. An elimination count alone would miss that outcome.
+- The owner's pilot cast the Doctor once across four games. In seat 1 it
+  used both Yasmin lands and cast Ponder and Sol Ring from exile on turn
+  21. It eliminated Emmara on turn 29 and lost on turn 36 after Atarka
+  dealt 26 damage. In seat 2 Yasmin exiled Scalding Tarn during Atarka's
+  lethal combat. There was no subsequent main phase for that player.
+  The other three games contain both affordability and main-phase timing
+  rejections for the Doctor. Neither assessment proves a superior legal play.
+- Y'shtola won three games with the average Doctor and two with the
+  owner's list. In rotation 2 her damage triggers contributed to Emmara's
+  first loss on turn 25 in both games. Atarka won two games against the
+  owner's list and also eliminated the average Doctor with commander
+  damage in rotation 1.
+- Emmara was first out in seven games despite making a land play on each
+  of her first three turns in all eight. Counted commander-name triggers
+  ranged from zero to two per game. In rotation 0 the average pod saw
+  three Emmara casts and zero such triggers. Examine removal, tap outlets
+  and attack opportunities before attributing this to the list or pilot.
+
+**Review.** Five wins for Y'shtola and seven early losses for Emmara flag
+the lineup for investigation. One seed and one neighbor order cannot
+qualify its balance. Preserve all eight games before the permission fix.
+The next check should vary development seed and neighbors on the corrected
+build and review how often the two Doctor builds and Emmara can execute
+their plans. Keep the opponents fixed across the two builds within a block.
+
+### Permission replay
+
+The [diagnostic replay](../assessments/F4-E2-T1/clash-permission-replay.json)
+reused average rotation 0, inspectors, settings and seed. Only
+ComputerUtilAbility.class changed in the AI JAR. Final opening card
+multisets and mulligan counts matched. The three turn 25 decisions each
+contained one Twelfth Doctor cast under Yasmin's permission, down from
+two. Across the trace a search for a repeated adjacent source attribution
+in main-phase candidate descriptions fell from eight hits to zero. The
+[PR-015 tests](../Upstream-PR-Candidates.md#pr-015--repeated-play-permissions-in-ai-candidates)
+exercise the underlying ability choices directly. Text alone cannot prove
+candidate equivalence.
+
+Both games finished normally. The replay ended on global turn 49 with
+Emmara winning. The original Doctor win on turn 41 remains in the first
+block. These paths diverged even before the three inspected decisions.
+The change in winner cannot be attributed to removing duplicate evaluations.

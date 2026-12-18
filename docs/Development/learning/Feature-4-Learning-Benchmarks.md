@@ -346,7 +346,7 @@ policy patch. Keep their qualification in these concrete campaign prerequisites:
   records results by starter and winning deck. A separate first-run control
   verified eight shipped resource trees. The [independent controls](Commander-Corpus-and-Rotation.md#independent-heuristic-rotations)
   filled the remaining opponent orders. The [convoke replays](Commander-Corpus-and-Rotation.md#convoke-payment-review)
-  reuse one of those seeds. The local inventory reserves 64 seeds.
+  reuse one of those seeds. The local inventory reserves 65 seeds including the first Clash block.
   **F4-E2-T1-ST6 Complete (scoped)** for [manual development snapshots](../assessments/F4-E2-T1/clash-2026-12-18/README.md).
   All 16 lists passed inspection. The owner's original and regular Commander
   revisions share the same playable pool. ST3 retains the split audit.
@@ -730,5 +730,5 @@ independent grants, and ordinary hand expansion. All 114 selected cases
 passed across AiPlayPermissionTest, GrantedCastTest, CastFromOwnZoneTest,
 BeamMeUpTest, AiConvokeTest, GameSimulationFlashbackTest, AiPriorityHeuristicTest,
 AiPriorityCandidateSourceTest, AiPriorityCausalNativeTest and SimulationActionLinkageTest.
-ST3 owns the separate diagnostic replay. No changes to card scripts, tracing
+ST3 verified the [separate replay](Commander-Corpus-and-Rotation.md#permission-replay). No changes to card scripts, tracing
 or engine legality were required.

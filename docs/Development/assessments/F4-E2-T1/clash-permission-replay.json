@@ -1,0 +1,131 @@
+{
+  "original": {
+    "revision": "25669947b97e9d858e6ddf69e67a4370ed364272",
+    "traceSha256": "0e9435d7aa88fd19ee5f38d7ac64c46835c65aa8269fabc902d36a0abb95a246",
+    "status": "NORMAL",
+    "globalTurns": 41,
+    "winner": 1,
+    "openingDigest": "e6d2e98bbd2c6a70d1ecd7384df4ff8c87c39589d70c9e61f6afda4e5f7ff202",
+    "twelfthDoctorFromExile": [
+      {
+        "turn": 25,
+        "eventIndex": 3458,
+        "decision": "0:1063",
+        "options": [
+          [
+            "The Twelfth Doctor - Creature 4 / 4 by Yasmin Khan (101)",
+            "CantPlayAi"
+          ],
+          [
+            "The Twelfth Doctor - Creature 4 / 4 by Yasmin Khan (101) by Yasmin Khan (101)",
+            "CantPlayAi"
+          ]
+        ]
+      },
+      {
+        "turn": 25,
+        "eventIndex": 3532,
+        "decision": "0:1068",
+        "options": [
+          [
+            "The Twelfth Doctor - Creature 4 / 4 by Yasmin Khan (101)",
+            "CantPlayAi"
+          ],
+          [
+            "The Twelfth Doctor - Creature 4 / 4 by Yasmin Khan (101) by Yasmin Khan (101)",
+            "CantPlayAi"
+          ]
+        ]
+      },
+      {
+        "turn": 25,
+        "eventIndex": 3556,
+        "decision": "0:1084",
+        "options": [
+          [
+            "The Twelfth Doctor - Creature 4 / 4 by Yasmin Khan (101)",
+            "CantAfford"
+          ],
+          [
+            "The Twelfth Doctor - Creature 4 / 4 by Yasmin Khan (101) by Yasmin Khan (101)",
+            "CantAfford"
+          ]
+        ]
+      }
+    ],
+    "repeatedSourceDescriptions": 8
+  },
+  "replay": {
+    "revision": "b756d94e66aeb2d88b804d66ea0ccacc198f4ec9",
+    "traceSha256": "8a9b51f39b4dd7c6b5378820ae501e96943ee933d1621713a98e191c774c8bb2",
+    "status": "NORMAL",
+    "globalTurns": 49,
+    "winner": 4,
+    "openingDigest": "e6d2e98bbd2c6a70d1ecd7384df4ff8c87c39589d70c9e61f6afda4e5f7ff202",
+    "twelfthDoctorFromExile": [
+      {
+        "turn": 25,
+        "eventIndex": 3405,
+        "decision": "0:1074",
+        "options": [
+          [
+            "The Twelfth Doctor - Creature 4 / 4 by Yasmin Khan (101)",
+            "CantPlayAi"
+          ]
+        ]
+      },
+      {
+        "turn": 25,
+        "eventIndex": 3479,
+        "decision": "0:1079",
+        "options": [
+          [
+            "The Twelfth Doctor - Creature 4 / 4 by Yasmin Khan (101)",
+            "CantPlayAi"
+          ]
+        ]
+      },
+      {
+        "turn": 25,
+        "eventIndex": 3503,
+        "decision": "0:1095",
+        "options": [
+          [
+            "The Twelfth Doctor - Creature 4 / 4 by Yasmin Khan (101)",
+            "CantAfford"
+          ]
+        ]
+      }
+    ],
+    "repeatedSourceDescriptions": 0
+  },
+  "scope": "Diagnostic replay of average rotation 0 with only ComputerUtilAbility.class replaced in the AI JAR. Original outcomes retained. Description pattern counts cover main-phase candidates only.",
+  "aiJarSha256": "b768bfcd128d144c12936d7696e7af2019841e971d973b3b22167b98e5d03ffa",
+  "process": {
+    "version": "COMMANDER_PROCESS_V1",
+    "host": {
+      "os": "Linux",
+      "kernel": "6.18.64",
+      "architecture": "x86_64",
+      "affinityCpuCount": 3,
+      "cgroupV2Limits": [
+        {
+          "cpu.max": "200000 100000",
+          "memory.max": "8589934592"
+        }
+      ]
+    },
+    "userCpuSeconds": 141.52189,
+    "systemCpuSeconds": 5.304417,
+    "largestChildMaxRssKiB": 744820,
+    "exitCode": 0,
+    "wallTimeout": false,
+    "gameTimeout": false,
+    "launchToGameSeconds": null,
+    "descendantsReaped": 0,
+    "launchToReapSeconds": 85.9041188370029,
+    "supervisorCleanupSeconds": 9.380899427924305e-05
+  },
+  "logSha256": "a9e07890c8c7f4063d3088781934f6afb9d2d454b1c40f8c75212951a33f3c37",
+  "inspectionSha256": "1f8b911f7e7946e383753a20921b964f67929bda703f1fabd6cfeeb1147a3376"
+}
