@@ -55,10 +55,11 @@ resolve the intended experience. Keep the previous pod for regression.
 The six completed games in the two fresh blocks all went to Dragon decks.
 They provide no strength estimate for the replacement lists.
 
-1. **F4-E2-T1-ST6** records the manual development snapshots. Check
-   provenance, counts, canonical deck IDs and resolved printings against
-   native inspection. Keep the current first-run regression unchanged.
-2. **F4-E2-T1-ST3** reviews development play with fixed opponents. Start
+1. **F4-E2-T1-ST6 Complete (scoped).** [Sixteen lists](../assessments/F4-E2-T1/clash-2026-12-18/README.md)
+   passed native inspection with matching printings. Treat the original and
+   plane-free Doctor lists as the same regular pool in the ST3 split audit.
+   The first-run regression is unchanged.
+2. **Next, F4-E2-T1-ST3.** Review development play with fixed opponents. Start
    with the four averages, then substitute only the owner's Doctor list.
    Review balance, pilot behavior and failures before freezing any pod.
    F4-E4-T1-ST3 retains calibration after selection.

@@ -1,0 +1,276 @@
+{
+  "purpose": "Development candidates only. No held-out families or power qualification.",
+  "snapshotDate": "2026-12-18",
+  "guidanceDate": "2026-12-14",
+  "target": "Bracket 3 Clash",
+  "inspection": "COMMANDER_INSPECTION_V3",
+  "resourceTrees": {
+    "cardsfolder": "f616ca4c9858c3334a9f0daca931a2a3f278298637a2ae8218f2481c24d93c21",
+    "tokenscripts": "382bc212b9e614043ee37b03c294cee59d4b5cfead1b1f8ec836f36f393b06a2",
+    "editions": "2ebb0df1594bb2d6f0800de0fe7949b3c82d309b0ead662f1caa71564430a2e8",
+    "setlookup": "a448b25ee1b7f7213f9597d04425d8e8934a254324c1a5b1f5ea89df82844df1",
+    "blockdata": "f826e23e9bc584d9f518551ffb20ac4c3323feb3a080137855f51fc0e5d55bb7",
+    "formats": "9f64370b95ad2d433f6e7c00f480445195e5e30ac60158a809739de67d508815",
+    "ai": "65c5ce2943e3fcf4a3b5096d2a104710e74f877ab4ec02d220a3297723eea40f",
+    "lists": "b0da3a8846d932b5df1899e7a232dc37b379329363ff99e3ab287e50c29dd754"
+  },
+  "classPathSha256": "ca1f18956fb27a26b8783d99f922f449e1643c1b5dea34e676be54e83628ecd2",
+  "decks": [
+    {
+      "file": "average-the-thirteenth-doctor-yasmin-khan.dck",
+      "source": "https://edhrec.com/commanders/the-thirteenth-doctor-yasmin-khan/bracket-3/average-deck",
+      "family": "the-thirteenth-doctor-yasmin-khan",
+      "commanders": [
+        "The Thirteenth Doctor",
+        "Yasmin Khan"
+      ],
+      "gameChangers": [
+        "Jeska's Will"
+      ],
+      "fileSha256": "bbe9530c75bbcb4d499bea49010ced927da166239a0e3abc94ebde4ef6065e24",
+      "deckSha256": "f58c03c29d5d1a7576b5e369a27e469a6e7f5104fe9f4b623b1c51741bcc5521",
+      "printingsDigest": "e92c339de187a90c032e14e561357a691015b4459ce3af7178528a6eb29a58a6",
+      "sourceDeckCount": 444
+    },
+    {
+      "file": "average-atarka-world-render.dck",
+      "source": "https://edhrec.com/commanders/atarka-world-render/bracket-3/average-deck",
+      "family": "atarka-world-render",
+      "commanders": [
+        "Atarka, World Render"
+      ],
+      "gameChangers": [
+        "Jeska's Will",
+        "Worldly Tutor"
+      ],
+      "fileSha256": "5b726725b6351eed04c3424b97e1708ce8455fc21614415edc090adaf2793a47",
+      "deckSha256": "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+      "printingsDigest": "903fa072e52189721f2cc158ab578f60fd4cb99361601962faa0344122ffc8e1",
+      "sourceDeckCount": 498
+    },
+    {
+      "file": "average-emmara-soul-of-the-accord.dck",
+      "source": "https://edhrec.com/commanders/emmara-soul-of-the-accord/bracket-3/average-deck",
+      "family": "emmara-soul-of-the-accord",
+      "commanders": [
+        "Emmara, Soul of the Accord"
+      ],
+      "gameChangers": [
+        "Aura Shards",
+        "Seedborn Muse"
+      ],
+      "fileSha256": "2db4b2e798426b95244bb027eca62a371d7538b09a0d017d1184aeef727ad9cd",
+      "deckSha256": "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5",
+      "printingsDigest": "7e659abe14e3399bb050b75f8ef6503154469414b44eba519b76d7bf9dfdd7c4",
+      "sourceDeckCount": 1762
+    },
+    {
+      "file": "average-yshtola-nights-blessed.dck",
+      "source": "https://edhrec.com/commanders/yshtola-nights-blessed/bracket-3/average-deck",
+      "family": "yshtola-nights-blessed",
+      "commanders": [
+        "Y'shtola, Night's Blessed"
+      ],
+      "gameChangers": [
+        "Bolas's Citadel"
+      ],
+      "fileSha256": "572cb0546f58c22af6ac624f65347dca73d15d435a5aa378d36e0ff5d6f814c4",
+      "deckSha256": "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0",
+      "printingsDigest": "714c8828d7775be0a39daab743e3e801ad5ab24a4fe3ea5f041cec13e8d70e0e",
+      "sourceDeckCount": 16939
+    },
+    {
+      "file": "owner-the-thirteenth-doctor-yasmin-khan.dck",
+      "source": "https://github.com/zurno1522/forge/blob/4ef5b684ad2/tools/decision-records/hardening/decks/doctor-who.dck",
+      "family": "the-thirteenth-doctor-yasmin-khan",
+      "commanders": [
+        "The Thirteenth Doctor",
+        "Yasmin Khan"
+      ],
+      "gameChangers": [],
+      "fileSha256": "63a5540309f9c80e99e1be8cd96f41293b51da52a66d3d43897ed3d99df0233b",
+      "deckSha256": "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+      "printingsDigest": "811ad68a56b6c194ae2fadd49bb795ad2b14d4ec88cd31eda894ed4732ea2d01",
+      "sameRegularPoolAs": {
+        "deckSha256": "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+        "printingsDigest": "62ea34b15d4c4c8306cfc998783ec74e3803642fd4a115a651f8faa0561522fa",
+        "omittedSections": [
+          "Planes"
+        ]
+      }
+    },
+    {
+      "file": "individual-isshin-two-heavens-as-one.dck",
+      "source": "https://edhrec.com/deckpreview/vVJxdYdTnYZe_hVzURzuDA",
+      "family": "isshin-two-heavens-as-one",
+      "commanders": [
+        "Isshin, Two Heavens as One"
+      ],
+      "gameChangers": [
+        "Farewell"
+      ],
+      "fileSha256": "e6279569d709be982c6fa7c4d61646eed388f2bf21f9005192201083a73982e4",
+      "deckSha256": "51339eaacbea8994822fec6499968f79135b7338d4a7f9ebdb8a1d9c1e7f4d05",
+      "printingsDigest": "136654445658370749787d8387be278e37652f7d60eee1f2380d441fabf500d7"
+    },
+    {
+      "file": "individual-yshtola-nights-blessed.dck",
+      "source": "https://edhrec.com/deckpreview/FYWJ0fYCKWu9u9gpPcUr2w",
+      "family": "yshtola-nights-blessed",
+      "commanders": [
+        "Y'shtola, Night's Blessed"
+      ],
+      "gameChangers": [
+        "Bolas's Citadel"
+      ],
+      "fileSha256": "7a01e6e968290661c492c9bc22e8b7e299bc9dab5f99fb5b42cfeed1249512e4",
+      "deckSha256": "03871b78cdc8aa96216d13e1898252e91e3c5e9982ccd4155d0edf7828eb06fe",
+      "printingsDigest": "77b964a9f72d9193f5793ed2a1924d43e38ae7b8a8c2d99332ce94df949ce618"
+    },
+    {
+      "file": "individual-teysa-karlov.dck",
+      "source": "https://edhrec.com/deckpreview/yZ3DNah0j5587UyrjLiXQQ",
+      "family": "teysa-karlov",
+      "commanders": [
+        "Teysa Karlov"
+      ],
+      "gameChangers": [
+        "Smothering Tithe"
+      ],
+      "fileSha256": "9a71caaed774593605ab24af371e75a22fd61357b64f9b7c26d867de28e29585",
+      "deckSha256": "3495b03ece79eb197e6972e5ba773cf9ec729ccbc5e8c1a59adff44bc928f0a3",
+      "printingsDigest": "b4c287a328fb4e0ee667c0c4cb439f38fbe202aff14c448551f30ee7eecb08eb"
+    },
+    {
+      "file": "average-isshin-two-heavens-as-one.dck",
+      "source": "https://edhrec.com/commanders/isshin-two-heavens-as-one/bracket-3/average-deck",
+      "family": "isshin-two-heavens-as-one",
+      "commanders": [
+        "Isshin, Two Heavens as One"
+      ],
+      "gameChangers": [
+        "Farewell",
+        "Smothering Tithe",
+        "Teferi's Protection"
+      ],
+      "fileSha256": "4eba6f0c5507d40a470fdf48277e6ad96f422c0b3c5fae09a933174ca41151d7",
+      "deckSha256": "567d31d973668ab81ec7817835dfed0a227bd7da66884a5ad6a3a7898d7bd137",
+      "printingsDigest": "2371845a81a9ebd26c873109b1059125bde088b4213b94e89edd9bada3a6b226",
+      "sourceDeckCount": 9090
+    },
+    {
+      "file": "average-teysa-karlov.dck",
+      "source": "https://edhrec.com/commanders/teysa-karlov/bracket-3/average-deck",
+      "family": "teysa-karlov",
+      "commanders": [
+        "Teysa Karlov"
+      ],
+      "gameChangers": [
+        "Bolas's Citadel",
+        "Smothering Tithe"
+      ],
+      "fileSha256": "59c9f962410a32bb5641085c2880754dcef559785c55e31c359ac5dc9e795400",
+      "deckSha256": "f689357703277b6433901d50b45318ee7fa0835c83df3c9bd0fab0e3d4cea73b",
+      "printingsDigest": "6725cf47ac2e7ca4de179bdc7290d0307c2db4e60460edc8d2eccc886c6ffe28",
+      "sourceDeckCount": 7529
+    },
+    {
+      "file": "average-meren-of-clan-nel-toth.dck",
+      "source": "https://edhrec.com/commanders/meren-of-clan-nel-toth/bracket-3/average-deck",
+      "family": "meren-of-clan-nel-toth",
+      "commanders": [
+        "Meren of Clan Nel Toth"
+      ],
+      "gameChangers": [
+        "Entomb"
+      ],
+      "fileSha256": "5c2e901a9a6fe0457ba71c88db09caa2c521490ff65dde87296b69a5f3b3339a",
+      "deckSha256": "7f86626e526392e7ad59148e2be23584c03759a97ccf0f63d1d0ab58b6aaf2d5",
+      "printingsDigest": "26daff4d5cf6b161520c4e746f4141fbd2808603311615e1cbe873b583f29560",
+      "sourceDeckCount": 7347
+    },
+    {
+      "file": "average-the-ur-dragon.dck",
+      "source": "https://edhrec.com/commanders/the-ur-dragon/bracket-3/average-deck",
+      "family": "the-ur-dragon",
+      "commanders": [
+        "The Ur-Dragon"
+      ],
+      "gameChangers": [
+        "Cyclonic Rift",
+        "Smothering Tithe",
+        "Teferi's Protection"
+      ],
+      "fileSha256": "26b163cfe54582ed4651b80f5c53416a3bd97065deb1f211358be4b0f4600a08",
+      "deckSha256": "b9454d65b4ad74a33c28ff43ea81ef76b34e15ef678a4c224ab2843ae454e47b",
+      "printingsDigest": "31444142a05c8b237c6318aceedb3d04b633f127ef0483ab8cc378d69cce9121",
+      "sourceDeckCount": 13494
+    },
+    {
+      "file": "average-krenko-mob-boss.dck",
+      "source": "https://edhrec.com/commanders/krenko-mob-boss/bracket-3/average-deck",
+      "family": "krenko-mob-boss",
+      "commanders": [
+        "Krenko, Mob Boss"
+      ],
+      "gameChangers": [
+        "Gamble",
+        "Jeska's Will"
+      ],
+      "fileSha256": "db07783a3fec6917d3dbb0aa790ad61586949b799eda15e1770b08bccf8c7bab",
+      "deckSha256": "c89d28547e25ca8a46c0e67ff797c9193856b9ac56fc9e7a4a1eee5fefccfa20",
+      "printingsDigest": "765c24d2e04dd8a7ad64f6a2686786ab7b77883d97213a7915abdb7524974266",
+      "sourceDeckCount": 5817
+    },
+    {
+      "file": "average-atraxa-praetors-voice.dck",
+      "source": "https://edhrec.com/commanders/atraxa-praetors-voice/bracket-3/average-deck",
+      "family": "atraxa-praetors-voice",
+      "commanders": [
+        "Atraxa, Praetors' Voice"
+      ],
+      "gameChangers": [
+        "Cyclonic Rift",
+        "Narset, Parter of Veils",
+        "Rhystic Study"
+      ],
+      "fileSha256": "aa9253fc861b453c8e9594a42648f9aa286dd1d83c89113cb8ee776f4126acab",
+      "deckSha256": "6206eebffe34fbaea05130f1d51a16519e9f03e43cc6ae8dce0feda7967ef7e5",
+      "printingsDigest": "bbadcd9409d6259c9b4b3c65cb3ac8ed68817775323919118c0b3b37195dd486",
+      "sourceDeckCount": 12256
+    },
+    {
+      "file": "average-edgar-markov.dck",
+      "source": "https://edhrec.com/commanders/edgar-markov/bracket-3/average-deck",
+      "family": "edgar-markov",
+      "commanders": [
+        "Edgar Markov"
+      ],
+      "gameChangers": [
+        "Demonic Tutor",
+        "Teferi's Protection"
+      ],
+      "fileSha256": "5d4722f938c46c76c21a559b71df41760a63c515debf0ce5ea48219f5029ace7",
+      "deckSha256": "58a81b59586029e1024efca07823f7488376d4ce2b31c93aeb0964d59acc5303",
+      "printingsDigest": "b5b6deeaf67a5122a5418e001e2a87fd3ece5cdab80c8cac1ec77700bf573d20",
+      "sourceDeckCount": 7421
+    },
+    {
+      "file": "average-giada-font-of-hope.dck",
+      "source": "https://edhrec.com/commanders/giada-font-of-hope/bracket-3/average-deck",
+      "family": "giada-font-of-hope",
+      "commanders": [
+        "Giada, Font of Hope"
+      ],
+      "gameChangers": [
+        "Farewell",
+        "Smothering Tithe",
+        "Teferi's Protection"
+      ],
+      "fileSha256": "8934edc6da1e85c42da8436d82ad95a910ba93248eb85f5846791a96d163dd99",
+      "deckSha256": "eb377f9927efebc7d22189b88180e811db958761f2d09b077a032181035d4aec",
+      "printingsDigest": "3a4f397fc7d47d7ae9f7143aaf9c25698392a868059be56151b10b3c34043822",
+      "sourceDeckCount": 14953
+    }
+  ]
+}

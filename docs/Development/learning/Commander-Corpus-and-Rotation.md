@@ -623,7 +623,10 @@ candidates and individual lists for specific decks. The owner's Doctor/Yasmin
 list is the first learning target. Keep the previous two-Dragon pod available
 to reproduce its results. Automated retrieval is deferred.
 
-**F4-E2-T1-ST6.** Preserve each list's source, retrieval date, exact file,
+**F4-E2-T1-ST6.** The [snapshot review](../assessments/F4-E2-T1/clash-2026-12-18/README.md)
+covers 16 revisions across 12 commander families. Check for identical
+playable pools across differing auxiliary sections during partition review.
+Preserve each list's source, retrieval date, exact file,
 canonical deck and printing digests, commander family and bracket review.
 A changed list gets a new revision. Identical card pools with different
 printings retain the same canonical deck ID. Verify sections, quantities,

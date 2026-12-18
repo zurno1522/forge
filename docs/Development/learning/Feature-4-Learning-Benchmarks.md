@@ -347,9 +347,9 @@ policy patch. Keep their qualification in these concrete campaign prerequisites:
   verified eight shipped resource trees. The [independent controls](Commander-Corpus-and-Rotation.md#independent-heuristic-rotations)
   filled the remaining opponent orders. The [convoke replays](Commander-Corpus-and-Rotation.md#convoke-payment-review)
   reuse one of those seeds. The local inventory reserves 64 seeds.
-  **F4-E2-T1-ST6 Ready** for [manual development snapshots](Commander-Corpus-and-Rotation.md#clash-development-and-field-testing).
-  Archive the exact candidate revisions, provenance and review flags. Check
-  all 16 regular lists against native format, identity and printing evidence.
+  **F4-E2-T1-ST6 Complete (scoped)** for [manual development snapshots](../assessments/F4-E2-T1/clash-2026-12-18/README.md).
+  All 16 lists passed inspection. The owner's original and regular Commander
+  revisions share the same playable pool. ST3 retains the split audit.
   Matched-power selection, immutable splits and the external history audit remain. Deliver canonical deck/family/seed/split
   identities and balanced arm/deck/seat exposure with separately observed
   starting player. Existing seat swaps do not alone prove balanced first-player
