@@ -99,11 +99,17 @@ They provide no strength estimate for the replacement lists.
    (play events 2753 and 5441). Spell counts alone missed both. All 245
    earlier control land plays reconciled by origin, including three from
    exile and one from the library. The 13 control and turn tests passed.
-   **Next, F4-E2-T1-ST3.** Reconcile local exposures for the current
-   matchup and distinguish known lists from reserved families. Identify
-   outstanding external history before any split freeze. **F4-E4-T1-ST3**
-   owns a separate deadline and completion check on the selected development
-   workload. Keep hardware retesting and formal campaigns deferred.
+   **ST3 local exposure review complete (scoped).** The
+   [inventory audit](Commander-Corpus-and-Rotation.md#local-exposure-audit-after-the-owner-controls)
+   verified all 20 controls, four replays and the original Doctor pool.
+   All 12 families are known. External history and power qualification
+   remain open before any split freeze.
+   **Next priority, F4-E4-T1-ST3.** Check completion and deadlines on the
+   owner workload before spending more games on opponent changes.
+   Compare matched baseline and search arms under the existing
+   [resource design](Commander-Runner-Qualification.md#resource-calibration)
+   when calibration resumes. Hardware retesting and formal campaigns
+   remain deferred. ST3 retains pod selection after that review.
 3. **F4-E2-T2 Planned** extends testing to rotating opponents and separately
    reserved families. F4-E3-T2 owns the later matchup and card analysis.
    Both need a defined field and sampling plan before use.

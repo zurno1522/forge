@@ -816,3 +816,9 @@ any elimination. Retain this pod as a familiar development workload.
 Power equivalence, the external exposure inventory and immutable splits
 remain open. F4-E4-T1-ST3 owns any resource calibration. Do not infer a
 safe deadline from censored observations.
+
+**Local exposure review complete (scoped).** The [audit](Commander-Corpus-and-Rotation.md#local-exposure-audit-after-the-owner-controls)
+matched the known deck pools and three Clash seeds across all five plans.
+All 12 families are already exposed. The pending external history check
+must include any private runs before a prospective schedule can be
+qualified. Check owner workload completion before extending the field.

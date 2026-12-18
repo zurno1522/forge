@@ -233,7 +233,7 @@ The Atarka pump assessment warning is tracked in
 ### Retained seed inventory
 
 The [development history](../assessments/F4-E2-T1/development-seeds.json)
-groups 67 reserved game seeds by evidence source. This includes numeric
+groups 67 reserved game seeds by evidence source. This includes game
 `seed` fields across the retained assessment JSON files, the prompt-input
 and reactive-source reviews and the earlier reservation in prepare_first_run.
 It conservatively includes earlier formats. The observation sampler uses a
@@ -990,3 +990,40 @@ pilot quality or reliability. Keep Isshin for a separate matchup check
 if repeated comparable games show one-sided flying pressure. Check
 completion on the owner workload before investing in more opponent
 comparisons. Preserve the fixed lists for regression in either case.
+
+### Local exposure audit after the owner controls
+
+**F4-E2-T1-ST3 local review at 8c874040984.** The [development inventory](../assessments/F4-E2-T1/development-seeds.json)
+has 67 distinct effective Java seeds. Recursively scanning 697 assessment
+JSON files found 256 integer fields named `seed` with 39 distinct effective
+values. All but 732629 were reserved. That value drives Python Random in
+[study_intervals.py](../../../tools/commander-benchmark/study_intervals.py)
+for synthetic outcomes. It never launched a Forge game. Keep it outside
+the game inventory.
+
+Rebuilt all five Clash schedules with build_schedule and matched their plan
+digests, control IDs, seeds and ordered seat deck hashes. All 20 distinct
+control trace hashes and the four documented replay hashes matched local
+raw files. Each replay links to the original control hash and seed. All 26
+available Clash trace headers passed audit_seed_history, including two
+additional attempts to diagnose the Thrakkus caller. These exposures use
+just three game seeds. The paired lists intentionally share their block
+seed. Keep the whole block and all derivatives in development even if
+a replay produced a different winner.
+
+For each of the [16 snapshots](../assessments/F4-E2-T1/clash-2026-12-18/inventory.json)
+the file hash matched. Grouping names and summing quantities per section,
+then hashing the sorted name/count records with schedule.digest, reproduced
+16 distinct canonical 100-card lists in 12 known families. Including the
+ten planes reproduced the archived owner's earlier registration hash.
+Omitting Planes reproduced the regular pool exactly. Treat both registrations
+as one exposed playable pool for regular Commander. Known variants sharing
+a family cannot become unseen by changing a printing or a few cards.
+
+**Remaining gates.** Before assigning any calibration or evaluation seeds,
+include additional local or private plans, raw headers, input manifests
+and seed inventories in the [preflight](#preflight-command). Record the
+scope of any unavailable history. The audit covers this checkout and the
+Clash diagnostics available here. It cannot establish isolation from other
+machines. No evaluation plan, held-out family or training partition is
+created by this check.
