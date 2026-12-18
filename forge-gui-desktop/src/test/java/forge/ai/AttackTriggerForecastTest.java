@@ -1,5 +1,6 @@
 package forge.ai;
 
+import forge.game.ability.AbilityKey;
 import forge.game.ability.effects.PumpEffect;
 import forge.game.card.Card;
 import forge.game.combat.Combat;
@@ -8,6 +9,9 @@ import forge.game.trigger.TriggerType;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
+
+import java.util.List;
+import java.util.Map;
 
 public class AttackTriggerForecastTest extends AITest {
     @DataProvider
@@ -59,5 +63,44 @@ public class AttackTriggerForecastTest extends AITest {
         // Already declared attackers must not receive a second forecast of the same trigger.
         Assert.assertEquals(ComputerUtilCombat.predictPowerBonusOfAttacker(attacker, null, combat, true), 0);
         Assert.assertEquals(ComputerUtilCombat.predictToughnessBonusOfAttacker(attacker, null, combat, true), 0);
+    }
+
+    @Test(groups = {"UnitTest"})
+    public void grunnNeedsToAttackAlone() {
+        final var game = initAndCreateGame();
+        final var ai = game.getPlayers().get(1);
+        final var opponent = game.getPlayers().get(0);
+        final Card grunn = addCard("Grunn, the Lonely King", ai);
+        final Card bears = addCard("Grizzly Bears", ai);
+        grunn.setSickness(false);
+        bears.setSickness(false);
+        final Combat combat = new Combat(ai);
+        final var trigger = grunn.getTriggers().stream().filter(t -> t.getMode() == TriggerType.Attacks)
+                .findFirst().orElseThrow();
+
+        Assert.assertTrue(trigger.performTest(Map.of(AbilityKey.Attacker, grunn, AbilityKey.OtherAttackers, List.of())));
+        Assert.assertTrue(ComputerUtilCombat.combatTriggerWillTrigger(grunn, null, trigger, combat, List.of(grunn)));
+        Assert.assertFalse(trigger.performTest(Map.of(AbilityKey.Attacker, grunn, AbilityKey.OtherAttackers, List.of(bears))));
+        Assert.assertFalse(ComputerUtilCombat.combatTriggerWillTrigger(grunn, null, trigger, combat, List.of(grunn, bears)));
+
+        combat.addAttacker(bears, opponent);
+        Assert.assertEquals(ComputerUtilCombat.predictPowerBonusOfAttacker(grunn, null, combat, true), 0);
+        Assert.assertEquals(ComputerUtilCombat.predictToughnessBonusOfAttacker(grunn, null, combat, true), 0);
+    }
+
+    @Test(groups = {"UnitTest"})
+    public void exaltedAppliesToBothStatsOnlyWhenAttackingAlone() {
+        final var game = initAndCreateGame();
+        final var ai = game.getPlayers().get(1);
+        final Combat combat = new Combat(ai);
+        final Card bears = addCard("Grizzly Bears", ai);
+        final Card hierarch = addCard("Noble Hierarch", ai);
+        bears.setSickness(false);
+        hierarch.setSickness(false);
+        Assert.assertEquals(ComputerUtilCombat.predictPowerBonusOfAttacker(bears, null, combat, true), 1);
+        Assert.assertEquals(ComputerUtilCombat.predictToughnessBonusOfAttacker(bears, null, combat, true), 1);
+        combat.addAttacker(hierarch, game.getPlayers().get(0));
+        Assert.assertEquals(ComputerUtilCombat.predictPowerBonusOfAttacker(bears, null, combat, true), 0);
+        Assert.assertEquals(ComputerUtilCombat.predictToughnessBonusOfAttacker(bears, null, combat, true), 0);
     }
 }

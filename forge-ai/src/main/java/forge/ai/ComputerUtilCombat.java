@@ -808,8 +808,12 @@ public class ComputerUtilCombat {
                     }
                 }
             }
-            if (trigger.hasParam("Alone") && plannedAttackers != null && plannedAttackers.size() != 1) {
-                return false; // won't trigger since the AI is planning to attack with more than one creature
+            if (trigger.hasParam("Alone")) {
+                // The prospective attacker is not in combat yet. Stat forecasts may have no explicit plan.
+                boolean alone = combat.getAttackers().isEmpty() && (plannedAttackers == null || plannedAttackers.size() == 1);
+                if (alone != "True".equals(trigger.getParam("Alone"))) {
+                    return false;
+                }
             }
         }
 
@@ -1227,13 +1231,6 @@ public class ComputerUtilCombat {
 
             if (!combatTriggerWillTrigger(attacker, blocker, trigger, combat)) {
                 continue;
-            }
-
-            // Extra check for the Exalted trigger in case we're declaring more than one attacker
-            if (combat != null && trigger.isKeyword(Keyword.EXALTED)) {
-                if (!combat.getAttackers().isEmpty() && !combat.getAttackers().contains(attacker)) {
-                    continue;
-                }
             }
 
             SpellAbility sa = trigger.ensureAbility();

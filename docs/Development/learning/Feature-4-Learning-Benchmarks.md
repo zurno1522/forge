@@ -760,9 +760,11 @@ the 115 T12 cases, PumpAiDoubleTest and AttackTriggerForecastTest. Forecasts
 leave both stats untouched and give no further bonus after declaration.
 The estimate uses the current board without simulating trigger order.
 
-**F4-E1-T13-ST1 In progress.** Review exposed a potential false positive
+**F4-E1-T13-ST1 Complete (scoped).** Review exposed a false positive
 for Grunn with a second attacker. The forecast calls combatTriggerWillTrigger
-without a planned list, bypassing its Alone check. Compare against native
-TriggerAttacks with an attacker already present and with explicit plans.
-Correct confirmed differences before replay. Preserve ordinary group
-triggers and engine eligibility.
+without a planned list. Grunn got +5 power in the forecast despite a
+second attacker, while native TriggerAttacks rejected the group. Check
+the combat as well as explicit plans. Exalted uses this same check for
+both stats, replacing its separate power guard. All 126 selected cases
+passed, including Thrakkus supporting another Dragon. This uses known
+attackers and cannot anticipate later additions to an unfinished plan.

@@ -21,7 +21,7 @@ PR-001/002/006 historical review and upstream validation: **2026-11-14**, upstre
 | PR-013 | Clarify the turn printed at the end of multiplayer games | Reproduced locally in four-player Commander. Upstream review pending. | Decide on a display convention and preserve the native global turn in trace records. |
 | PR-014 | Reserve convoking creatures during AI mana planning | Reproduced with Jaspera Sentinel and fixed locally. | Recheck mana planner and convoke changes upstream before proposing. |
 | PR-015 | Avoid expanding native AI play permissions twice | Reproduced without tracing and fixed locally. | Recheck upstream and distinct cast costs before proposing. |
-| PR-016 | Forecast attack triggers that double a creature's stats | Reproduced without tracing and corrected locally. | Check solo attacks and refresh upstream review before proposing. |
+| PR-016 | Forecast attack triggers that double a creature's stats | Reproduced without tracing and corrected locally. | Include the solo attack regression and refresh upstream review before proposing. |
 
 ## PR-001: temporary grants and expiry in copied games
 
@@ -420,3 +420,9 @@ The upstream default ComputerUtilCombat blob
 variable. Searches for Thrakkus, ComputerUtilCombat with Double and
 predictPowerBonusOfAttacker found no superseding fix. Related hits included
 #12072, #8404 and #11981. Refresh before submission.
+
+Review also caught an eligibility bug. When considering Grunn after
+another attacker, the AI still predicted +5 power. TriggerAttacks rejects
+this group. Check both current attackers and the supplied plan, including
+when the caller supplies only a combat. The old Exalted power guard
+missed toughness. Compare both stats with Noble Hierarch present.
