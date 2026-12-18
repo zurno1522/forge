@@ -1,0 +1,2451 @@
+{
+  "scope": "Independent development seeds, four control rotations per seed. Serial sim CLI, regular Commander, Default heuristics, full trace. No policy pairs. Process evidence covers launch through reap. The CLI enforced the game limit.",
+  "runnerSourceRevision": "c48220b18cdaa265c68f622438195885b1aa589f",
+  "engineDirty": "UNKNOWN",
+  "java": "21.0.12.1",
+  "heapMiB": 1024,
+  "plan": {
+    "version": "COMMANDER_PLAN_V1",
+    "executionConfigDigest": "7285ebeebf3efd5e924d62d816eb8337cac53ac9d1b8e0be7134d8346c5ea8be",
+    "decks": [
+      "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+      "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+      "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb",
+      "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a"
+    ],
+    "partition": "development",
+    "condition": "H/H",
+    "excludedSeeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      41,
+      51,
+      123,
+      7451,
+      12001,
+      12031,
+      12032,
+      12041,
+      12045,
+      12052,
+      12061,
+      12062,
+      12063,
+      12064,
+      12065,
+      12066,
+      12067,
+      12069,
+      12071,
+      12073,
+      12074,
+      12081,
+      12082,
+      12091,
+      12092,
+      12101,
+      12111,
+      12112,
+      12121,
+      12122,
+      12123,
+      12124,
+      12125,
+      12127,
+      12128,
+      12129,
+      12131,
+      13001,
+      31002,
+      31003,
+      31004,
+      31009,
+      31010,
+      112345,
+      12051301,
+      12051302,
+      614738025139,
+      26668192293484,
+      62798860865694,
+      173614750875403
+    ],
+    "blocks": [
+      {
+        "seed": 253290263460188,
+        "opponentOrder": 1,
+        "candidateFirst": false
+      },
+      {
+        "seed": 263777206832326,
+        "opponentOrder": 5,
+        "candidateFirst": false
+      }
+    ]
+  },
+  "gameSeconds": 90,
+  "wallSeconds": 120,
+  "cleanupSeconds": 8,
+  "inspectionSha256": "5ae64c086cfec2c26df83d86ba809733ca5ef97f308be9bcb29e01461490e797",
+  "reloadSha256": "439f4bef5925f6c683982790447bf18fe6bd8dd8f79987d0060a4e96d1f49df0",
+  "printingsByDeck": {
+    "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9": "62ea34b15d4c4c8306cfc998783ec74e3803642fd4a115a651f8faa0561522fa",
+    "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17": "78819e2f4dac3ad1cc2a6eea01522d27d73166d6ff1698e4dc588df03dcb1fab",
+    "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb": "874829b835b86defe626cacfee768f83e281b614924427779d9ae0c856b32707",
+    "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a": "371dbc089369213b6e88fc024b508f6996bd26dd99b152d9038bb8edc0f07add"
+  },
+  "deckFileSha256": {
+    "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9": "2aa4a283e1c328981c69f61523a1dd4a49445732f0a9c5cafcae7bd76e299820",
+    "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17": "effe10735cd3f3581b0d347b6404724a37f398b4104489961bfff17d86b82933",
+    "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb": "cb782db96d35b6ed45808fd31fdae1e602d0f4875654ce7083c0563152d14d71",
+    "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a": "8764040e144e12f2712450ac5b9720927ad8d3513968985b9ba1a9a4a25b3aaf"
+  },
+  "forgeJarDigests": {
+    "forge-gui-desktop.jar": "fd574ba9c807908236659c61dd910c3f5a3a67b257b3969e608340a3952bab61",
+    "forge-core.jar": "1dea283f0d69a42fc3a1d275df83b76c19c423b04cc25a51a6eed8ebc5341773",
+    "forge-game.jar": "0611160768c2b3db76ff95c05ff469c6f9dd2857e678dd5c438d01e6271abe92",
+    "forge-ai.jar": "fc44475430bf355027c36e64149430d483ef22b6b110d0a88facfcf5d98a6985",
+    "forge-gui.jar": "f52b2773a686174803bbefc9316edd1dafd57eba51a1a79a47c0bd044434b0eb"
+  },
+  "trees": {
+    "cardsfolder": "f616ca4c9858c3334a9f0daca931a2a3f278298637a2ae8218f2481c24d93c21",
+    "tokenscripts": "382bc212b9e614043ee37b03c294cee59d4b5cfead1b1f8ec836f36f393b06a2",
+    "editions": "2ebb0df1594bb2d6f0800de0fe7949b3c82d309b0ead662f1caa71564430a2e8",
+    "setlookup": "a448b25ee1b7f7213f9597d04425d8e8934a254324c1a5b1f5ea89df82844df1",
+    "blockdata": "f826e23e9bc584d9f518551ffb20ac4c3323feb3a080137855f51fc0e5d55bb7",
+    "formats": "9f64370b95ad2d433f6e7c00f480445195e5e30ac60158a809739de67d508815",
+    "ai": "65c5ce2943e3fcf4a3b5096d2a104710e74f877ab4ec02d220a3297723eea40f",
+    "lists": "b0da3a8846d932b5df1899e7a232dc37b379329363ff99e3ab287e50c29dd754"
+  },
+  "formatSha256": "b3e40e75dafba37c76dd115bdb795cdf7d6932bc43e76a1ad50a8d359c550315",
+  "launches": [
+    {
+      "id": "0/0/control",
+      "runId": "c5604835-05d0-44d7-8d40-1d722cd52aca",
+      "processSha256": "27c1111a67a9f04d64bd938097d463c91d9d3ff902cb5c9becebf4310cf41ad8",
+      "logSha256": "be66d3e321dbde1697ac0a1a28a20fa821c4c01577d23afb0476c2eff54e32b8",
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "host": {
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "architecture": "x86_64",
+          "affinityCpuCount": 3,
+          "cgroupV2Limits": [
+            {
+              "cpu.max": "200000 100000",
+              "memory.max": "8589934592"
+            }
+          ]
+        },
+        "userCpuSeconds": 142.061691,
+        "systemCpuSeconds": 7.575474,
+        "largestChildMaxRssKiB": 834992,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": null,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 87.56646128300054,
+        "supervisorCleanupSeconds": 0.00020404899987624958
+      },
+      "displayedTurn": 32,
+      "mulligansBySeat": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "0/1/control",
+      "runId": "3de7307c-629c-4210-b566-82c89b57587f",
+      "processSha256": "15841e4af83da867c89b4868b7e3228b99d08b3046a687cd7c0e5ec40a775098",
+      "logSha256": "2a7b9f734e6d6002b8658e13d882605862b4940b5ea43b5999f802857261492a",
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "host": {
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "architecture": "x86_64",
+          "affinityCpuCount": 3,
+          "cgroupV2Limits": [
+            {
+              "cpu.max": "200000 100000",
+              "memory.max": "8589934592"
+            }
+          ]
+        },
+        "userCpuSeconds": 122.468618,
+        "systemCpuSeconds": 6.929379,
+        "largestChildMaxRssKiB": 817252,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": null,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 75.7696396379979,
+        "supervisorCleanupSeconds": 2.967199543491006e-05
+      },
+      "displayedTurn": 19,
+      "mulligansBySeat": [
+        0,
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "0/2/control",
+      "runId": "00642591-9e95-449b-affd-8f2e3ff2aba9",
+      "processSha256": "4aba3aa9d8e3a111f32292f4522321beb6e997b6676b9decbde866784d34e50a",
+      "logSha256": "191ecc8161cdcf107067f2ad736bbbb627309663846e04e2ed969d54768a21cc",
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "host": {
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "architecture": "x86_64",
+          "affinityCpuCount": 3,
+          "cgroupV2Limits": [
+            {
+              "cpu.max": "200000 100000",
+              "memory.max": "8589934592"
+            }
+          ]
+        },
+        "userCpuSeconds": 100.105111,
+        "systemCpuSeconds": 7.159993,
+        "largestChildMaxRssKiB": 851740,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": null,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 61.00076283600356,
+        "supervisorCleanupSeconds": 0.00012213199806865305
+      },
+      "displayedTurn": 17,
+      "mulligansBySeat": [
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "0/3/control",
+      "runId": "3c530fb0-4f9e-411e-b496-acd565c62396",
+      "processSha256": "42c464620a57e2102117e1060fe8f4deb3467d07941f98e589405021bc4ccea5",
+      "logSha256": "441d5ebe8e3843d753f4a34f7775f62e5b0d76b92a1afff016356b42131e5dd8",
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "host": {
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "architecture": "x86_64",
+          "affinityCpuCount": 3,
+          "cgroupV2Limits": [
+            {
+              "cpu.max": "200000 100000",
+              "memory.max": "8589934592"
+            }
+          ]
+        },
+        "userCpuSeconds": 168.587581,
+        "systemCpuSeconds": 7.573085,
+        "largestChildMaxRssKiB": 744872,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": null,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 107.46160665399657,
+        "supervisorCleanupSeconds": 5.26529984199442e-05
+      },
+      "displayedTurn": 19,
+      "mulligansBySeat": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "1/0/control",
+      "runId": "083380ba-3843-4d8d-9067-ca8556ca48ae",
+      "processSha256": "e22fe11a005ff7c440ac44fe9b96bcb1087f54f8703486940dc192cb9f2ab5d0",
+      "logSha256": "3520e52f6f90dba7b18da864c73a82aa3c9903bc8a20790928d8b6e6d3437548",
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "host": {
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "architecture": "x86_64",
+          "affinityCpuCount": 3,
+          "cgroupV2Limits": [
+            {
+              "cpu.max": "200000 100000",
+              "memory.max": "8589934592"
+            }
+          ]
+        },
+        "userCpuSeconds": 171.695959,
+        "systemCpuSeconds": 8.750422,
+        "largestChildMaxRssKiB": 912112,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": null,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 108.78653380500327,
+        "supervisorCleanupSeconds": 0.0003444070025580004
+      },
+      "displayedTurn": 17,
+      "mulligansBySeat": [
+        0,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "1/1/control",
+      "runId": "f21f2969-653b-4e19-a2ed-d8137a68d338",
+      "processSha256": "8659d3ce8d8e168fa617f7741ceb328be1f8c09b6c548e3e27bbf590bb5189a8",
+      "logSha256": "3cd5548e549c74432b5f8c753c17df900bc6bca98c4abbb04fcd711f62967a54",
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "host": {
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "architecture": "x86_64",
+          "affinityCpuCount": 3,
+          "cgroupV2Limits": [
+            {
+              "cpu.max": "200000 100000",
+              "memory.max": "8589934592"
+            }
+          ]
+        },
+        "userCpuSeconds": 155.109043,
+        "systemCpuSeconds": 7.119921,
+        "largestChildMaxRssKiB": 774392,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": null,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 93.11118908400385,
+        "supervisorCleanupSeconds": 0.00017941000260179862
+      },
+      "displayedTurn": 28,
+      "mulligansBySeat": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "1/2/control",
+      "runId": "2b84db57-1a3b-4341-a525-640a156d2100",
+      "processSha256": "bf85ebfe24377971c550280c9871bbb31bcdad559266eb5cd4e85dbe91031c9e",
+      "logSha256": "a1cf2b4af593187bf9018b6c496e1bb11a6f8ff65af7f6854d9986e00474cd19",
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "host": {
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "architecture": "x86_64",
+          "affinityCpuCount": 3,
+          "cgroupV2Limits": [
+            {
+              "cpu.max": "200000 100000",
+              "memory.max": "8589934592"
+            }
+          ]
+        },
+        "userCpuSeconds": 126.281718,
+        "systemCpuSeconds": 4.368285,
+        "largestChildMaxRssKiB": 800448,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": null,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 78.70226197999727,
+        "supervisorCleanupSeconds": 5.520100239664316e-05
+      },
+      "displayedTurn": 18,
+      "mulligansBySeat": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "1/3/control",
+      "runId": "a2499212-c88e-4fe6-a7f2-0b777e6f9ab0",
+      "processSha256": "0d2dbb1ff77a0208957473692af9788de34af008eb0dca174068ff12996edafa",
+      "logSha256": "315c850063cd1442cb1eaa09c96a919fefd353bba75628ae51f8ff9ffb876867",
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "host": {
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "architecture": "x86_64",
+          "affinityCpuCount": 3,
+          "cgroupV2Limits": [
+            {
+              "cpu.max": "200000 100000",
+              "memory.max": "8589934592"
+            }
+          ]
+        },
+        "userCpuSeconds": 69.010436,
+        "systemCpuSeconds": 4.205715,
+        "largestChildMaxRssKiB": 721004,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": null,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 40.50183760999789,
+        "supervisorCleanupSeconds": 3.0266994144767523e-05
+      },
+      "displayedTurn": 20,
+      "mulligansBySeat": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "review": {
+    "version": "COMMANDER_CONTROL_REVIEW_V1",
+    "planDigest": "7aa610cc9e107e12179576cf2b7dae0ceaff46fde416f03d7edfef00a698d12e",
+    "assignedControls": 8,
+    "statuses": {
+      "NORMAL": 6,
+      "TIMEOUT": 2
+    },
+    "games": [
+      {
+        "id": "0/0/control",
+        "traceSha256": "fdd4b501bc9a5a678f53ed962bc1c0a3e961e0e4038af3c176a6c94ebbc7df60",
+        "seed": 253290263460188,
+        "pilotMode": "HEURISTIC",
+        "engineRevision": "c48220b18cdaa265c68f622438195885b1aa589f",
+        "status": "NORMAL",
+        "observedGlobalTurns": 63,
+        "firstLoss": {
+          "globalTurn": 46,
+          "participantId": 1,
+          "turnsBegun": [
+            11,
+            11,
+            12,
+            12
+          ],
+          "turnsEnded": [
+            11,
+            11,
+            12,
+            11
+          ]
+        },
+        "winnerParticipantId": 4,
+        "draw": false,
+        "seats": [
+          {
+            "participantId": 1,
+            "deckSha256": "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+            "commanders": [
+              "The Thirteenth Doctor",
+              "Yasmin Khan"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 11,
+            "turnsEnded": 11,
+            "firstCombatDamageTaken": {
+              "globalTurn": 22,
+              "turnsBegun": 5,
+              "turnsEnded": 5
+            },
+            "loss": {
+              "globalTurn": 46,
+              "turnsBegun": 11,
+              "turnsEnded": 11,
+              "reason": "LifeReachedZero",
+              "combatDamageThisTurn": [
+                {
+                  "source": "Tyrant's Familiar",
+                  "amount": 5,
+                  "recipientTurnsBegunSinceEntry": 0
+                },
+                {
+                  "source": "Scalelord Reckoner",
+                  "amount": 4,
+                  "recipientTurnsBegunSinceEntry": 2
+                }
+              ]
+            },
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 14,
+            "commanderNameCasts": [
+              "Yasmin Khan"
+            ],
+            "sourcedDestructions": []
+          },
+          {
+            "participantId": 2,
+            "deckSha256": "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+            "commanders": [
+              "Emmara, Soul of the Accord"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 16,
+            "turnsEnded": 16,
+            "firstCombatDamageTaken": {
+              "globalTurn": 13,
+              "turnsBegun": 3,
+              "turnsEnded": 3
+            },
+            "loss": {
+              "globalTurn": 60,
+              "turnsBegun": 16,
+              "turnsEnded": 16,
+              "reason": "LifeReachedZero",
+              "combatDamageThisTurn": [
+                {
+                  "source": "Atarka, World Render",
+                  "amount": 6,
+                  "recipientTurnsBegunSinceEntry": 1
+                }
+              ]
+            },
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 20,
+            "commanderNameCasts": [
+              "Emmara, Soul of the Accord",
+              "Emmara, Soul of the Accord",
+              "Emmara, Soul of the Accord",
+              "Emmara, Soul of the Accord",
+              "Emmara, Soul of the Accord"
+            ],
+            "sourcedDestructions": [
+              {
+                "turn": 49,
+                "card": "Emmara, Soul of the Accord",
+                "source": "Crux of Fate",
+                "nextSpell": {
+                  "name": "Emmara, Soul of the Accord",
+                  "turn": 50
+                }
+              },
+              {
+                "turn": 49,
+                "card": "Saproling Token",
+                "source": "Crux of Fate",
+                "nextSpell": {
+                  "name": "Emmara, Soul of the Accord",
+                  "turn": 50
+                }
+              },
+              {
+                "turn": 49,
+                "card": "Soldier Token",
+                "source": "Crux of Fate",
+                "nextSpell": {
+                  "name": "Emmara, Soul of the Accord",
+                  "turn": 50
+                }
+              },
+              {
+                "turn": 49,
+                "card": "Saproling Token",
+                "source": "Crux of Fate",
+                "nextSpell": {
+                  "name": "Emmara, Soul of the Accord",
+                  "turn": 50
+                }
+              }
+            ]
+          },
+          {
+            "participantId": 3,
+            "deckSha256": "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a",
+            "commanders": [
+              "Atarka, World Render"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 18,
+            "turnsEnded": 18,
+            "firstCombatDamageTaken": {
+              "globalTurn": 18,
+              "turnsBegun": 5,
+              "turnsEnded": 5
+            },
+            "loss": {
+              "globalTurn": 63,
+              "turnsBegun": 18,
+              "turnsEnded": 18,
+              "reason": "LifeReachedZero",
+              "combatDamageThisTurn": []
+            },
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 20,
+            "commanderNameCasts": [
+              "Atarka, World Render",
+              "Atarka, World Render"
+            ],
+            "sourcedDestructions": []
+          },
+          {
+            "participantId": 4,
+            "deckSha256": "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb",
+            "commanders": [
+              "The Ur-Dragon"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 18,
+            "turnsEnded": 17,
+            "firstCombatDamageTaken": {
+              "globalTurn": 21,
+              "turnsBegun": 5,
+              "turnsEnded": 5
+            },
+            "loss": null,
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 17,
+            "commanderNameCasts": [],
+            "sourcedDestructions": [
+              {
+                "turn": 17,
+                "card": "Fist of Suns",
+                "source": "Vandalblast",
+                "nextSpell": {
+                  "name": "Territorial Hellkite",
+                  "turn": 18
+                }
+              },
+              {
+                "turn": 59,
+                "card": "Crucible of Fire",
+                "source": "Aura Mutation",
+                "nextSpell": {
+                  "name": "Fractured Identity",
+                  "turn": 61
+                }
+              }
+            ]
+          }
+        ],
+        "startingParticipantId": 3
+      },
+      {
+        "id": "0/1/control",
+        "traceSha256": "2412c26722353e65db252305ba8aeb9412e7d6916f4d3ed3a8fbacb76b9629d6",
+        "seed": 253290263460188,
+        "pilotMode": "HEURISTIC",
+        "engineRevision": "c48220b18cdaa265c68f622438195885b1aa589f",
+        "status": "NORMAL",
+        "observedGlobalTurns": 37,
+        "firstLoss": {
+          "globalTurn": 26,
+          "participantId": 3,
+          "turnsBegun": [
+            6,
+            6,
+            7,
+            7
+          ],
+          "turnsEnded": [
+            6,
+            6,
+            7,
+            6
+          ]
+        },
+        "winnerParticipantId": 1,
+        "draw": false,
+        "seats": [
+          {
+            "participantId": 1,
+            "deckSha256": "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb",
+            "commanders": [
+              "The Ur-Dragon"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 11,
+            "turnsEnded": 10,
+            "firstCombatDamageTaken": null,
+            "loss": null,
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 8,
+            "commanderNameCasts": [
+              "The Ur-Dragon"
+            ],
+            "sourcedDestructions": [
+              {
+                "turn": 21,
+                "card": "Dromoka, the Eternal",
+                "source": "Citywide Bust",
+                "nextSpell": {
+                  "name": "Rain of Thorns",
+                  "turn": 23
+                }
+              },
+              {
+                "turn": 21,
+                "card": "Kolaghan, the Storm's Fury",
+                "source": "Citywide Bust",
+                "nextSpell": {
+                  "name": "Rain of Thorns",
+                  "turn": 23
+                }
+              }
+            ]
+          },
+          {
+            "participantId": 2,
+            "deckSha256": "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+            "commanders": [
+              "The Thirteenth Doctor",
+              "Yasmin Khan"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 8,
+            "turnsEnded": 8,
+            "firstCombatDamageTaken": {
+              "globalTurn": 29,
+              "turnsBegun": 7,
+              "turnsEnded": 7
+            },
+            "loss": {
+              "globalTurn": 32,
+              "turnsBegun": 8,
+              "turnsEnded": 8,
+              "reason": "LifeReachedZero",
+              "combatDamageThisTurn": [
+                {
+                  "source": "Mordant Dragon",
+                  "amount": 5,
+                  "recipientTurnsBegunSinceEntry": 1
+                },
+                {
+                  "source": "Dream Pillager",
+                  "amount": 4,
+                  "recipientTurnsBegunSinceEntry": 2
+                },
+                {
+                  "source": "Rapacious Dragon",
+                  "amount": 3,
+                  "recipientTurnsBegunSinceEntry": 5
+                }
+              ]
+            },
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 10,
+            "commanderNameCasts": [
+              "The Thirteenth Doctor",
+              "Yasmin Khan"
+            ],
+            "sourcedDestructions": [
+              {
+                "turn": 23,
+                "card": "Yavimaya Coast",
+                "source": "Rain of Thorns",
+                "nextSpell": {
+                  "name": "Yasmin Khan",
+                  "turn": 24
+                }
+              }
+            ]
+          },
+          {
+            "participantId": 3,
+            "deckSha256": "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+            "commanders": [
+              "Emmara, Soul of the Accord"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 7,
+            "turnsEnded": 7,
+            "firstCombatDamageTaken": {
+              "globalTurn": 12,
+              "turnsBegun": 3,
+              "turnsEnded": 3
+            },
+            "loss": {
+              "globalTurn": 26,
+              "turnsBegun": 7,
+              "turnsEnded": 7,
+              "reason": "LifeReachedZero",
+              "combatDamageThisTurn": [
+                {
+                  "source": "Atarka, World Render",
+                  "amount": 6,
+                  "recipientTurnsBegunSinceEntry": 1
+                },
+                {
+                  "source": "Rapacious Dragon",
+                  "amount": 3,
+                  "recipientTurnsBegunSinceEntry": 3
+                },
+                {
+                  "source": "Atarka, World Render",
+                  "amount": 6,
+                  "recipientTurnsBegunSinceEntry": 1
+                },
+                {
+                  "source": "Rapacious Dragon",
+                  "amount": 3,
+                  "recipientTurnsBegunSinceEntry": 3
+                }
+              ]
+            },
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 8,
+            "commanderNameCasts": [
+              "Emmara, Soul of the Accord"
+            ],
+            "sourcedDestructions": [
+              {
+                "turn": 23,
+                "card": "Presence of Gond",
+                "source": "Rain of Thorns",
+                "nextSpell": {
+                  "name": "Citanul Hierophants",
+                  "turn": 25
+                }
+              }
+            ]
+          },
+          {
+            "participantId": 4,
+            "deckSha256": "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a",
+            "commanders": [
+              "Atarka, World Render"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 11,
+            "turnsEnded": 11,
+            "firstCombatDamageTaken": {
+              "globalTurn": 33,
+              "turnsBegun": 9,
+              "turnsEnded": 9
+            },
+            "loss": {
+              "globalTurn": 37,
+              "turnsBegun": 11,
+              "turnsEnded": 11,
+              "reason": "LifeReachedZero",
+              "combatDamageThisTurn": [
+                {
+                  "source": "Utvara Hellkite",
+                  "amount": 10,
+                  "recipientTurnsBegunSinceEntry": 1
+                },
+                {
+                  "source": "Kolaghan, the Storm's Fury",
+                  "amount": 8,
+                  "recipientTurnsBegunSinceEntry": 4
+                }
+              ]
+            },
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 13,
+            "commanderNameCasts": [
+              "Atarka, World Render",
+              "Atarka, World Render",
+              "Atarka, World Render"
+            ],
+            "sourcedDestructions": [
+              {
+                "turn": 9,
+                "card": "Crucible of Fire",
+                "source": "Reclamation Sage",
+                "nextSpell": {
+                  "name": "Harmonize",
+                  "turn": 10
+                }
+              },
+              {
+                "turn": 21,
+                "card": "Atarka, World Render",
+                "source": "Citywide Bust",
+                "nextSpell": {
+                  "name": "Atarka, World Render",
+                  "turn": 22
+                }
+              },
+              {
+                "turn": 23,
+                "card": "Sol Ring",
+                "source": "Rain of Thorns",
+                "nextSpell": {
+                  "name": "Dream Pillager",
+                  "turn": 26
+                }
+              }
+            ]
+          }
+        ],
+        "startingParticipantId": 3
+      },
+      {
+        "id": "0/2/control",
+        "traceSha256": "cbf807ceb3dea5a5535e7307ce646cb32e761c55524b62bdadc13ec3817cf801",
+        "seed": 253290263460188,
+        "pilotMode": "HEURISTIC",
+        "engineRevision": "c48220b18cdaa265c68f622438195885b1aa589f",
+        "status": "NORMAL",
+        "observedGlobalTurns": 33,
+        "firstLoss": {
+          "globalTurn": 27,
+          "participantId": 4,
+          "turnsBegun": [
+            7,
+            6,
+            7,
+            7
+          ],
+          "turnsEnded": [
+            6,
+            6,
+            7,
+            7
+          ]
+        },
+        "winnerParticipantId": 2,
+        "draw": false,
+        "seats": [
+          {
+            "participantId": 1,
+            "deckSha256": "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a",
+            "commanders": [
+              "Atarka, World Render"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 9,
+            "turnsEnded": 9,
+            "firstCombatDamageTaken": {
+              "globalTurn": 31,
+              "turnsBegun": 8,
+              "turnsEnded": 8
+            },
+            "loss": {
+              "globalTurn": 33,
+              "turnsBegun": 9,
+              "turnsEnded": 9,
+              "reason": "LifeReachedZero",
+              "combatDamageThisTurn": [
+                {
+                  "source": "The Ur-Dragon",
+                  "amount": 10,
+                  "recipientTurnsBegunSinceEntry": 1
+                },
+                {
+                  "source": "O-Kagachi, Vengeful Kami",
+                  "amount": 10,
+                  "recipientTurnsBegunSinceEntry": 2
+                }
+              ]
+            },
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 9,
+            "commanderNameCasts": [
+              "Atarka, World Render"
+            ],
+            "sourcedDestructions": []
+          },
+          {
+            "participantId": 2,
+            "deckSha256": "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb",
+            "commanders": [
+              "The Ur-Dragon"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 9,
+            "turnsEnded": 8,
+            "firstCombatDamageTaken": {
+              "globalTurn": 29,
+              "turnsBegun": 7,
+              "turnsEnded": 7
+            },
+            "loss": null,
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 6,
+            "commanderNameCasts": [
+              "The Ur-Dragon"
+            ],
+            "sourcedDestructions": []
+          },
+          {
+            "participantId": 3,
+            "deckSha256": "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+            "commanders": [
+              "The Thirteenth Doctor",
+              "Yasmin Khan"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 8,
+            "turnsEnded": 8,
+            "firstCombatDamageTaken": {
+              "globalTurn": 10,
+              "turnsBegun": 3,
+              "turnsEnded": 3
+            },
+            "loss": {
+              "globalTurn": 30,
+              "turnsBegun": 8,
+              "turnsEnded": 8,
+              "reason": "LifeReachedZero",
+              "combatDamageThisTurn": [
+                {
+                  "source": "Flameblast Dragon",
+                  "amount": 5,
+                  "recipientTurnsBegunSinceEntry": 1
+                },
+                {
+                  "source": "Flameblast Dragon",
+                  "amount": 5,
+                  "recipientTurnsBegunSinceEntry": 1
+                }
+              ]
+            },
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 8,
+            "commanderNameCasts": [
+              "Yasmin Khan",
+              "The Thirteenth Doctor"
+            ],
+            "sourcedDestructions": []
+          },
+          {
+            "participantId": 4,
+            "deckSha256": "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+            "commanders": [
+              "Emmara, Soul of the Accord"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 7,
+            "turnsEnded": 7,
+            "firstCombatDamageTaken": {
+              "globalTurn": 21,
+              "turnsBegun": 5,
+              "turnsEnded": 5
+            },
+            "loss": {
+              "globalTurn": 27,
+              "turnsBegun": 7,
+              "turnsEnded": 7,
+              "reason": "LifeReachedZero",
+              "combatDamageThisTurn": [
+                {
+                  "source": "Flameblast Dragon",
+                  "amount": 7,
+                  "recipientTurnsBegunSinceEntry": 0
+                }
+              ]
+            },
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 7,
+            "commanderNameCasts": [
+              "Emmara, Soul of the Accord"
+            ],
+            "sourcedDestructions": []
+          }
+        ],
+        "startingParticipantId": 3
+      },
+      {
+        "id": "0/3/control",
+        "traceSha256": "07a4769497ab45c8724de978a5adca1873d8c15a934e9c642d99deeb08e11321",
+        "seed": 253290263460188,
+        "pilotMode": "HEURISTIC",
+        "engineRevision": "c48220b18cdaa265c68f622438195885b1aa589f",
+        "status": "TIMEOUT",
+        "observedGlobalTurns": 38,
+        "firstLoss": {
+          "globalTurn": 36,
+          "participantId": 1,
+          "turnsBegun": [
+            9,
+            9,
+            9,
+            9
+          ],
+          "turnsEnded": [
+            9,
+            8,
+            9,
+            9
+          ]
+        },
+        "winnerParticipantId": null,
+        "draw": null,
+        "seats": [
+          {
+            "participantId": 1,
+            "deckSha256": "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+            "commanders": [
+              "Emmara, Soul of the Accord"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 9,
+            "turnsEnded": 9,
+            "firstCombatDamageTaken": {
+              "globalTurn": 20,
+              "turnsBegun": 5,
+              "turnsEnded": 5
+            },
+            "loss": {
+              "globalTurn": 36,
+              "turnsBegun": 9,
+              "turnsEnded": 9,
+              "reason": "LifeReachedZero",
+              "combatDamageThisTurn": [
+                {
+                  "source": "Tyrant's Familiar",
+                  "amount": 7,
+                  "recipientTurnsBegunSinceEntry": 1
+                },
+                {
+                  "source": "Mordant Dragon",
+                  "amount": 6,
+                  "recipientTurnsBegunSinceEntry": 2
+                },
+                {
+                  "source": "Tyrant's Familiar",
+                  "amount": 7,
+                  "recipientTurnsBegunSinceEntry": 1
+                },
+                {
+                  "source": "Mordant Dragon",
+                  "amount": 6,
+                  "recipientTurnsBegunSinceEntry": 2
+                }
+              ]
+            },
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 12,
+            "commanderNameCasts": [
+              "Emmara, Soul of the Accord",
+              "Emmara, Soul of the Accord"
+            ],
+            "sourcedDestructions": [
+              {
+                "turn": 21,
+                "card": "Emmara, Soul of the Accord",
+                "source": "Deathbringer Regent",
+                "nextSpell": {
+                  "name": "Thunderfoot Baloth",
+                  "turn": 23
+                }
+              },
+              {
+                "turn": 21,
+                "card": "Soldier Token",
+                "source": "Deathbringer Regent",
+                "nextSpell": {
+                  "name": "Thunderfoot Baloth",
+                  "turn": 23
+                }
+              },
+              {
+                "turn": 21,
+                "card": "Elf Warrior Token",
+                "source": "Deathbringer Regent",
+                "nextSpell": {
+                  "name": "Thunderfoot Baloth",
+                  "turn": 23
+                }
+              },
+              {
+                "turn": 21,
+                "card": "Soldier Token",
+                "source": "Deathbringer Regent",
+                "nextSpell": {
+                  "name": "Thunderfoot Baloth",
+                  "turn": 23
+                }
+              },
+              {
+                "turn": 21,
+                "card": "Elf Warrior Token",
+                "source": "Deathbringer Regent",
+                "nextSpell": {
+                  "name": "Thunderfoot Baloth",
+                  "turn": 23
+                }
+              },
+              {
+                "turn": 34,
+                "card": "Conclave Tribunal",
+                "source": "Wreck and Rebuild",
+                "nextSpell": {
+                  "name": "Valor in Akros",
+                  "turn": 35
+                }
+              }
+            ]
+          },
+          {
+            "participantId": 2,
+            "deckSha256": "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a",
+            "commanders": [
+              "Atarka, World Render"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 9,
+            "turnsEnded": 9,
+            "firstCombatDamageTaken": null,
+            "loss": null,
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 8,
+            "commanderNameCasts": [
+              "Atarka, World Render",
+              "Atarka, World Render"
+            ],
+            "sourcedDestructions": [
+              {
+                "turn": 21,
+                "card": "Dragonkin Berserker",
+                "source": "Deathbringer Regent",
+                "nextSpell": {
+                  "name": "Atarka, World Render",
+                  "turn": 24
+                }
+              }
+            ]
+          },
+          {
+            "participantId": 3,
+            "deckSha256": "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb",
+            "commanders": [
+              "The Ur-Dragon"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 10,
+            "turnsEnded": 10,
+            "firstCombatDamageTaken": {
+              "globalTurn": 26,
+              "turnsBegun": 7,
+              "turnsEnded": 7
+            },
+            "loss": null,
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 11,
+            "commanderNameCasts": [
+              "The Ur-Dragon"
+            ],
+            "sourcedDestructions": [
+              {
+                "turn": 20,
+                "card": "Sol Ring",
+                "source": "Vandalblast",
+                "nextSpell": {
+                  "name": "Deathbringer Regent",
+                  "turn": 21
+                }
+              },
+              {
+                "turn": 21,
+                "card": "Boneyard Scourge",
+                "source": "Deathbringer Regent",
+                "nextSpell": {
+                  "name": "Kindred Discovery",
+                  "turn": 25
+                }
+              },
+              {
+                "turn": 21,
+                "card": "Taigam, Ojutai Master",
+                "source": "Deathbringer Regent",
+                "nextSpell": {
+                  "name": "Kindred Discovery",
+                  "turn": 25
+                }
+              },
+              {
+                "turn": 38,
+                "card": "Kindred Discovery",
+                "source": "Wreck and Rebuild",
+                "nextSpell": null
+              }
+            ]
+          },
+          {
+            "participantId": 4,
+            "deckSha256": "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+            "commanders": [
+              "The Thirteenth Doctor",
+              "Yasmin Khan"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 10,
+            "turnsEnded": 9,
+            "firstCombatDamageTaken": {
+              "globalTurn": 16,
+              "turnsBegun": 4,
+              "turnsEnded": 4
+            },
+            "loss": null,
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 16,
+            "commanderNameCasts": [
+              "Yasmin Khan",
+              "The Thirteenth Doctor"
+            ],
+            "sourcedDestructions": [
+              {
+                "turn": 20,
+                "card": "Confession Dial",
+                "source": "Vandalblast",
+                "nextSpell": {
+                  "name": "Chimil, the Inner Sun",
+                  "turn": 22
+                }
+              },
+              {
+                "turn": 21,
+                "card": "Birds of Paradise",
+                "source": "Deathbringer Regent",
+                "nextSpell": {
+                  "name": "Chimil, the Inner Sun",
+                  "turn": 22
+                }
+              },
+              {
+                "turn": 21,
+                "card": "The Thirteenth Doctor",
+                "source": "Deathbringer Regent",
+                "nextSpell": {
+                  "name": "Chimil, the Inner Sun",
+                  "turn": 22
+                }
+              },
+              {
+                "turn": 21,
+                "card": "Memory Worm",
+                "source": "Deathbringer Regent",
+                "nextSpell": {
+                  "name": "Chimil, the Inner Sun",
+                  "turn": 22
+                }
+              },
+              {
+                "turn": 21,
+                "card": "Sisterhood of Karn",
+                "source": "Deathbringer Regent",
+                "nextSpell": {
+                  "name": "Chimil, the Inner Sun",
+                  "turn": 22
+                }
+              }
+            ]
+          }
+        ],
+        "startingParticipantId": 3
+      },
+      {
+        "id": "1/0/control",
+        "traceSha256": "4e1fd75bfe00e9bbc3d9ae8bc7b14a00d2c0e9f0a236a4301ea0899220fbf89a",
+        "seed": 263777206832326,
+        "pilotMode": "HEURISTIC",
+        "engineRevision": "c48220b18cdaa265c68f622438195885b1aa589f",
+        "status": "TIMEOUT",
+        "observedGlobalTurns": 33,
+        "firstLoss": null,
+        "winnerParticipantId": null,
+        "draw": null,
+        "seats": [
+          {
+            "participantId": 1,
+            "deckSha256": "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+            "commanders": [
+              "The Thirteenth Doctor",
+              "Yasmin Khan"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 8,
+            "turnsEnded": 8,
+            "firstCombatDamageTaken": {
+              "globalTurn": 32,
+              "turnsBegun": 8,
+              "turnsEnded": 8
+            },
+            "loss": null,
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 6,
+            "commanderNameCasts": [
+              "The Thirteenth Doctor"
+            ],
+            "sourcedDestructions": [
+              {
+                "turn": 21,
+                "card": "Hidden Cataract",
+                "source": "Rain of Thorns",
+                "nextSpell": {
+                  "name": "The Twelfth Doctor",
+                  "turn": 23
+                }
+              }
+            ]
+          },
+          {
+            "participantId": 2,
+            "deckSha256": "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a",
+            "commanders": [
+              "Atarka, World Render"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 8,
+            "turnsEnded": 8,
+            "firstCombatDamageTaken": null,
+            "loss": null,
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 7,
+            "commanderNameCasts": [
+              "Atarka, World Render"
+            ],
+            "sourcedDestructions": [
+              {
+                "turn": 16,
+                "card": "Crucible of Fire",
+                "source": "Aura Mutation",
+                "nextSpell": {
+                  "name": "Hunter's Prowess",
+                  "turn": 20
+                }
+              }
+            ]
+          },
+          {
+            "participantId": 3,
+            "deckSha256": "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb",
+            "commanders": [
+              "The Ur-Dragon"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 9,
+            "turnsEnded": 8,
+            "firstCombatDamageTaken": {
+              "globalTurn": 10,
+              "turnsBegun": 3,
+              "turnsEnded": 3
+            },
+            "loss": null,
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 7,
+            "commanderNameCasts": [],
+            "sourcedDestructions": []
+          },
+          {
+            "participantId": 4,
+            "deckSha256": "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+            "commanders": [
+              "Emmara, Soul of the Accord"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 8,
+            "turnsEnded": 8,
+            "firstCombatDamageTaken": {
+              "globalTurn": 19,
+              "turnsBegun": 5,
+              "turnsEnded": 5
+            },
+            "loss": null,
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 10,
+            "commanderNameCasts": [
+              "Emmara, Soul of the Accord",
+              "Emmara, Soul of the Accord"
+            ],
+            "sourcedDestructions": [
+              {
+                "turn": 21,
+                "card": "Idol of Oblivion",
+                "source": "Rain of Thorns",
+                "nextSpell": {
+                  "name": "Emmara, Soul of the Accord",
+                  "turn": 22
+                }
+              },
+              {
+                "turn": 21,
+                "card": "Conclave Tribunal",
+                "source": "Rain of Thorns",
+                "nextSpell": {
+                  "name": "Emmara, Soul of the Accord",
+                  "turn": 22
+                }
+              }
+            ]
+          }
+        ],
+        "startingParticipantId": 3
+      },
+      {
+        "id": "1/1/control",
+        "traceSha256": "8ab47e4b77b911434b3822b2d83b26c99bee295847003ff7506f8b6e7b0b8f05",
+        "seed": 263777206832326,
+        "pilotMode": "HEURISTIC",
+        "engineRevision": "c48220b18cdaa265c68f622438195885b1aa589f",
+        "status": "NORMAL",
+        "observedGlobalTurns": 56,
+        "firstLoss": {
+          "globalTurn": 42,
+          "participantId": 1,
+          "turnsBegun": [
+            10,
+            10,
+            11,
+            11
+          ],
+          "turnsEnded": [
+            10,
+            10,
+            11,
+            10
+          ]
+        },
+        "winnerParticipantId": 4,
+        "draw": false,
+        "seats": [
+          {
+            "participantId": 1,
+            "deckSha256": "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+            "commanders": [
+              "Emmara, Soul of the Accord"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 10,
+            "turnsEnded": 10,
+            "firstCombatDamageTaken": {
+              "globalTurn": 17,
+              "turnsBegun": 4,
+              "turnsEnded": 4
+            },
+            "loss": {
+              "globalTurn": 42,
+              "turnsBegun": 10,
+              "turnsEnded": 10,
+              "reason": "LifeReachedZero",
+              "combatDamageThisTurn": []
+            },
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 11,
+            "commanderNameCasts": [
+              "Emmara, Soul of the Accord",
+              "Emmara, Soul of the Accord",
+              "Emmara, Soul of the Accord"
+            ],
+            "sourcedDestructions": []
+          },
+          {
+            "participantId": 2,
+            "deckSha256": "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+            "commanders": [
+              "The Thirteenth Doctor",
+              "Yasmin Khan"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 14,
+            "turnsEnded": 14,
+            "firstCombatDamageTaken": {
+              "globalTurn": 30,
+              "turnsBegun": 7,
+              "turnsEnded": 7
+            },
+            "loss": {
+              "globalTurn": 54,
+              "turnsBegun": 14,
+              "turnsEnded": 14,
+              "reason": "LifeReachedZero",
+              "combatDamageThisTurn": [
+                {
+                  "source": "The Ur-Dragon",
+                  "amount": 10,
+                  "recipientTurnsBegunSinceEntry": 1
+                },
+                {
+                  "source": "O-Kagachi, Vengeful Kami",
+                  "amount": 6,
+                  "recipientTurnsBegunSinceEntry": 1
+                },
+                {
+                  "source": "Silumgar, the Drifting Death",
+                  "amount": 3,
+                  "recipientTurnsBegunSinceEntry": 2
+                }
+              ]
+            },
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 16,
+            "commanderNameCasts": [
+              "Yasmin Khan",
+              "The Thirteenth Doctor",
+              "Yasmin Khan",
+              "Yasmin Khan"
+            ],
+            "sourcedDestructions": [
+              {
+                "turn": 35,
+                "card": "Keeper of Secrets",
+                "source": "Citywide Bust",
+                "nextSpell": {
+                  "name": "Etali, Primal Storm",
+                  "turn": 36
+                }
+              },
+              {
+                "turn": 39,
+                "card": "Etali, Primal Storm",
+                "source": "Hour of Reckoning",
+                "nextSpell": {
+                  "name": "Yasmin Khan",
+                  "turn": 40
+                }
+              },
+              {
+                "turn": 48,
+                "card": "Yasmin Khan",
+                "source": "Crux of Fate",
+                "nextSpell": {
+                  "name": "Master Biomancer",
+                  "turn": 49
+                }
+              },
+              {
+                "turn": 48,
+                "card": "Frost Fair Lure Fish",
+                "source": "Crux of Fate",
+                "nextSpell": {
+                  "name": "Master Biomancer",
+                  "turn": 49
+                }
+              },
+              {
+                "turn": 48,
+                "card": "Fish Token",
+                "source": "Crux of Fate",
+                "nextSpell": {
+                  "name": "Master Biomancer",
+                  "turn": 49
+                }
+              },
+              {
+                "turn": 48,
+                "card": "Fish Token",
+                "source": "Crux of Fate",
+                "nextSpell": {
+                  "name": "Master Biomancer",
+                  "turn": 49
+                }
+              }
+            ]
+          },
+          {
+            "participantId": 3,
+            "deckSha256": "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a",
+            "commanders": [
+              "Atarka, World Render"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 16,
+            "turnsEnded": 16,
+            "firstCombatDamageTaken": {
+              "globalTurn": 18,
+              "turnsBegun": 5,
+              "turnsEnded": 5
+            },
+            "loss": {
+              "globalTurn": 56,
+              "turnsBegun": 16,
+              "turnsEnded": 16,
+              "reason": "LifeReachedZero",
+              "combatDamageThisTurn": []
+            },
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 14,
+            "commanderNameCasts": [
+              "Atarka, World Render"
+            ],
+            "sourcedDestructions": [
+              {
+                "turn": 35,
+                "card": "Scourge of Valkas",
+                "source": "Citywide Bust",
+                "nextSpell": {
+                  "name": "Akoum Hellkite",
+                  "turn": 37
+                }
+              },
+              {
+                "turn": 35,
+                "card": "Steel Hellkite",
+                "source": "Citywide Bust",
+                "nextSpell": {
+                  "name": "Akoum Hellkite",
+                  "turn": 37
+                }
+              },
+              {
+                "turn": 35,
+                "card": "Savage Ventmaw",
+                "source": "Citywide Bust",
+                "nextSpell": {
+                  "name": "Akoum Hellkite",
+                  "turn": 37
+                }
+              },
+              {
+                "turn": 39,
+                "card": "Akoum Hellkite",
+                "source": "Hour of Reckoning",
+                "nextSpell": {
+                  "name": "Drumhunter",
+                  "turn": 41
+                }
+              },
+              {
+                "turn": 48,
+                "card": "Loaming Shaman",
+                "source": "Crux of Fate",
+                "nextSpell": {
+                  "name": "Rapacious Dragon",
+                  "turn": 50
+                }
+              },
+              {
+                "turn": 48,
+                "card": "Draconic Disciple",
+                "source": "Crux of Fate",
+                "nextSpell": {
+                  "name": "Rapacious Dragon",
+                  "turn": 50
+                }
+              }
+            ]
+          },
+          {
+            "participantId": 4,
+            "deckSha256": "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb",
+            "commanders": [
+              "The Ur-Dragon"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 16,
+            "turnsEnded": 15,
+            "firstCombatDamageTaken": {
+              "globalTurn": 7,
+              "turnsBegun": 2,
+              "turnsEnded": 2
+            },
+            "loss": null,
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 29,
+            "commanderNameCasts": [
+              "The Ur-Dragon",
+              "The Ur-Dragon",
+              "The Ur-Dragon",
+              "The Ur-Dragon"
+            ],
+            "sourcedDestructions": [
+              {
+                "turn": 35,
+                "card": "Hellkite Charger",
+                "source": "Citywide Bust",
+                "nextSpell": {
+                  "name": "Territorial Hellkite",
+                  "turn": 38
+                }
+              },
+              {
+                "turn": 35,
+                "card": "Silumgar, the Drifting Death",
+                "source": "Citywide Bust",
+                "nextSpell": {
+                  "name": "Territorial Hellkite",
+                  "turn": 38
+                }
+              },
+              {
+                "turn": 35,
+                "card": "Crosis, the Purger",
+                "source": "Citywide Bust",
+                "nextSpell": {
+                  "name": "Territorial Hellkite",
+                  "turn": 38
+                }
+              },
+              {
+                "turn": 35,
+                "card": "The Ur-Dragon",
+                "source": "Citywide Bust",
+                "nextSpell": {
+                  "name": "Territorial Hellkite",
+                  "turn": 38
+                }
+              },
+              {
+                "turn": 35,
+                "card": "Savage Ventmaw",
+                "source": "Citywide Bust",
+                "nextSpell": {
+                  "name": "Territorial Hellkite",
+                  "turn": 38
+                }
+              },
+              {
+                "turn": 35,
+                "card": "Spellbound Dragon",
+                "source": "Citywide Bust",
+                "nextSpell": {
+                  "name": "Territorial Hellkite",
+                  "turn": 38
+                }
+              },
+              {
+                "turn": 35,
+                "card": "Kolaghan, the Storm's Fury",
+                "source": "Citywide Bust",
+                "nextSpell": {
+                  "name": "Territorial Hellkite",
+                  "turn": 38
+                }
+              },
+              {
+                "turn": 39,
+                "card": "Dragonlord's Servant",
+                "source": "Hour of Reckoning",
+                "nextSpell": {
+                  "name": "Scion of the Ur-Dragon",
+                  "turn": 42
+                }
+              },
+              {
+                "turn": 39,
+                "card": "Territorial Hellkite",
+                "source": "Hour of Reckoning",
+                "nextSpell": {
+                  "name": "Scion of the Ur-Dragon",
+                  "turn": 42
+                }
+              },
+              {
+                "turn": 39,
+                "card": "Ryusei, the Falling Star",
+                "source": "Hour of Reckoning",
+                "nextSpell": {
+                  "name": "Scion of the Ur-Dragon",
+                  "turn": 42
+                }
+              }
+            ]
+          }
+        ],
+        "startingParticipantId": 3
+      },
+      {
+        "id": "1/2/control",
+        "traceSha256": "1a1efed5eda354de4be0773609bcf2b8a715bf6e6128f2bac20c11cd8c187cf6",
+        "seed": 263777206832326,
+        "pilotMode": "HEURISTIC",
+        "engineRevision": "c48220b18cdaa265c68f622438195885b1aa589f",
+        "status": "NORMAL",
+        "observedGlobalTurns": 36,
+        "firstLoss": {
+          "globalTurn": 32,
+          "participantId": 4,
+          "turnsBegun": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "turnsEnded": [
+            8,
+            7,
+            8,
+            8
+          ]
+        },
+        "winnerParticipantId": 1,
+        "draw": false,
+        "seats": [
+          {
+            "participantId": 1,
+            "deckSha256": "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb",
+            "commanders": [
+              "The Ur-Dragon"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 10,
+            "turnsEnded": 9,
+            "firstCombatDamageTaken": {
+              "globalTurn": 35,
+              "turnsBegun": 9,
+              "turnsEnded": 9
+            },
+            "loss": null,
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 12,
+            "commanderNameCasts": [
+              "The Ur-Dragon"
+            ],
+            "sourcedDestructions": []
+          },
+          {
+            "participantId": 2,
+            "deckSha256": "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+            "commanders": [
+              "Emmara, Soul of the Accord"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 8,
+            "turnsEnded": 8,
+            "firstCombatDamageTaken": {
+              "globalTurn": 21,
+              "turnsBegun": 5,
+              "turnsEnded": 5
+            },
+            "loss": {
+              "globalTurn": 34,
+              "turnsBegun": 8,
+              "turnsEnded": 8,
+              "reason": "LifeReachedZero",
+              "combatDamageThisTurn": [
+                {
+                  "source": "Tyrant's Familiar",
+                  "amount": 7,
+                  "recipientTurnsBegunSinceEntry": 4
+                },
+                {
+                  "source": "Ojutai, Soul of Winter",
+                  "amount": 5,
+                  "recipientTurnsBegunSinceEntry": 3
+                },
+                {
+                  "source": "Ryusei, the Falling Star",
+                  "amount": 5,
+                  "recipientTurnsBegunSinceEntry": 2
+                },
+                {
+                  "source": "Niv-Mizzet, Dracogenius",
+                  "amount": 5,
+                  "recipientTurnsBegunSinceEntry": 1
+                },
+                {
+                  "source": "Boneyard Scourge",
+                  "amount": 4,
+                  "recipientTurnsBegunSinceEntry": 2
+                }
+              ]
+            },
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 9,
+            "commanderNameCasts": [
+              "Emmara, Soul of the Accord"
+            ],
+            "sourcedDestructions": []
+          },
+          {
+            "participantId": 3,
+            "deckSha256": "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+            "commanders": [
+              "The Thirteenth Doctor",
+              "Yasmin Khan"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 10,
+            "turnsEnded": 10,
+            "firstCombatDamageTaken": {
+              "globalTurn": 26,
+              "turnsBegun": 7,
+              "turnsEnded": 7
+            },
+            "loss": {
+              "globalTurn": 36,
+              "turnsBegun": 10,
+              "turnsEnded": 10,
+              "reason": "LifeReachedZero",
+              "combatDamageThisTurn": [
+                {
+                  "source": "Tyrant's Familiar",
+                  "amount": 5,
+                  "recipientTurnsBegunSinceEntry": 5
+                },
+                {
+                  "source": "Ojutai, Soul of Winter",
+                  "amount": 5,
+                  "recipientTurnsBegunSinceEntry": 4
+                },
+                {
+                  "source": "Ryusei, the Falling Star",
+                  "amount": 5,
+                  "recipientTurnsBegunSinceEntry": 3
+                },
+                {
+                  "source": "Niv-Mizzet, Dracogenius",
+                  "amount": 5,
+                  "recipientTurnsBegunSinceEntry": 2
+                },
+                {
+                  "source": "Deathbringer Regent",
+                  "amount": 5,
+                  "recipientTurnsBegunSinceEntry": 1
+                },
+                {
+                  "source": "Boneyard Scourge",
+                  "amount": 4,
+                  "recipientTurnsBegunSinceEntry": 3
+                }
+              ]
+            },
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 17,
+            "commanderNameCasts": [
+              "The Thirteenth Doctor",
+              "Yasmin Khan",
+              "Yasmin Khan"
+            ],
+            "sourcedDestructions": []
+          },
+          {
+            "participantId": 4,
+            "deckSha256": "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a",
+            "commanders": [
+              "Atarka, World Render"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 8,
+            "turnsEnded": 8,
+            "firstCombatDamageTaken": {
+              "globalTurn": 19,
+              "turnsBegun": 5,
+              "turnsEnded": 5
+            },
+            "loss": {
+              "globalTurn": 32,
+              "turnsBegun": 8,
+              "turnsEnded": 8,
+              "reason": "LifeReachedZero",
+              "combatDamageThisTurn": [
+                {
+                  "source": "Thunderfoot Baloth",
+                  "amount": 5,
+                  "recipientTurnsBegunSinceEntry": 1
+                },
+                {
+                  "source": "Emmara, Soul of the Accord",
+                  "amount": 3,
+                  "recipientTurnsBegunSinceEntry": 6
+                },
+                {
+                  "source": "Eternal Witness",
+                  "amount": 3,
+                  "recipientTurnsBegunSinceEntry": 4
+                },
+                {
+                  "source": "Soldier Token",
+                  "amount": 2,
+                  "recipientTurnsBegunSinceEntry": 3
+                },
+                {
+                  "source": "Jaspera Sentinel",
+                  "amount": 4,
+                  "recipientTurnsBegunSinceEntry": 3
+                },
+                {
+                  "source": "Soldier Token",
+                  "amount": 4,
+                  "recipientTurnsBegunSinceEntry": 1
+                }
+              ]
+            },
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 10,
+            "commanderNameCasts": [
+              "Atarka, World Render"
+            ],
+            "sourcedDestructions": []
+          }
+        ],
+        "startingParticipantId": 3
+      },
+      {
+        "id": "1/3/control",
+        "traceSha256": "764c0eef0cae65d38645f753c6c88c575e8100ce18e7afe8057d835f1551d6c8",
+        "seed": 263777206832326,
+        "pilotMode": "HEURISTIC",
+        "engineRevision": "c48220b18cdaa265c68f622438195885b1aa589f",
+        "status": "NORMAL",
+        "observedGlobalTurns": 40,
+        "firstLoss": {
+          "globalTurn": 32,
+          "participantId": 3,
+          "turnsBegun": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "turnsEnded": [
+            8,
+            7,
+            8,
+            8
+          ]
+        },
+        "winnerParticipantId": 1,
+        "draw": false,
+        "seats": [
+          {
+            "participantId": 1,
+            "deckSha256": "b8c3aa8f97daf44225c0373bc55aab9451fefebb8f2bdbfb97873de79d34966a",
+            "commanders": [
+              "Atarka, World Render"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 12,
+            "turnsEnded": 11,
+            "firstCombatDamageTaken": {
+              "globalTurn": 5,
+              "turnsBegun": 1,
+              "turnsEnded": 1
+            },
+            "loss": null,
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 11,
+            "commanderNameCasts": [
+              "Atarka, World Render",
+              "Atarka, World Render"
+            ],
+            "sourcedDestructions": []
+          },
+          {
+            "participantId": 2,
+            "deckSha256": "6fa06028d692220b6383aa894a92aae68cbb536d0b30b4131d7fe9ee356a4fcb",
+            "commanders": [
+              "The Ur-Dragon"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 8,
+            "turnsEnded": 8,
+            "firstCombatDamageTaken": {
+              "globalTurn": 25,
+              "turnsBegun": 6,
+              "turnsEnded": 6
+            },
+            "loss": {
+              "globalTurn": 34,
+              "turnsBegun": 8,
+              "turnsEnded": 8,
+              "reason": "LifeReachedZero",
+              "combatDamageThisTurn": [
+                {
+                  "source": "Hoard-Smelter Dragon",
+                  "amount": 11,
+                  "recipientTurnsBegunSinceEntry": 1
+                }
+              ]
+            },
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 6,
+            "commanderNameCasts": [],
+            "sourcedDestructions": [
+              {
+                "turn": 34,
+                "card": "Ramos, Dragon Engine",
+                "source": "Hoard-Smelter Dragon",
+                "nextSpell": null
+              }
+            ]
+          },
+          {
+            "participantId": 3,
+            "deckSha256": "0ec2e273757c4d37f781149e2837d98aed1ab2b0491cd59631d27023dd91cb17",
+            "commanders": [
+              "Emmara, Soul of the Accord"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 8,
+            "turnsEnded": 8,
+            "firstCombatDamageTaken": {
+              "globalTurn": 18,
+              "turnsBegun": 5,
+              "turnsEnded": 5
+            },
+            "loss": {
+              "globalTurn": 32,
+              "turnsBegun": 8,
+              "turnsEnded": 8,
+              "reason": "LifeReachedZero",
+              "combatDamageThisTurn": [
+                {
+                  "source": "Tyrant's Familiar",
+                  "amount": 5,
+                  "recipientTurnsBegunSinceEntry": 1
+                },
+                {
+                  "source": "Broodmate Dragon",
+                  "amount": 4,
+                  "recipientTurnsBegunSinceEntry": 0
+                },
+                {
+                  "source": "Dragon Token",
+                  "amount": 4,
+                  "recipientTurnsBegunSinceEntry": 0
+                }
+              ]
+            },
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 8,
+            "commanderNameCasts": [
+              "Emmara, Soul of the Accord",
+              "Emmara, Soul of the Accord"
+            ],
+            "sourcedDestructions": []
+          },
+          {
+            "participantId": 4,
+            "deckSha256": "682ad5b19fb1362bc07c822fa83073762df53db1be21822b562ff814ff1ea2f9",
+            "commanders": [
+              "The Thirteenth Doctor",
+              "Yasmin Khan"
+            ],
+            "aiProfile": "Default",
+            "turnsBegun": 12,
+            "turnsEnded": 12,
+            "firstCombatDamageTaken": {
+              "globalTurn": 13,
+              "turnsBegun": 3,
+              "turnsEnded": 3
+            },
+            "loss": {
+              "globalTurn": 40,
+              "turnsBegun": 12,
+              "turnsEnded": 12,
+              "reason": "LifeReachedZero",
+              "combatDamageThisTurn": [
+                {
+                  "source": "Hoard-Smelter Dragon",
+                  "amount": 5,
+                  "recipientTurnsBegunSinceEntry": 4
+                }
+              ]
+            },
+            "landsByOwnTurn": [
+              1,
+              1,
+              1
+            ],
+            "spellsCast": 11,
+            "commanderNameCasts": [
+              "The Thirteenth Doctor",
+              "Yasmin Khan",
+              "Yasmin Khan"
+            ],
+            "sourcedDestructions": [
+              {
+                "turn": 23,
+                "card": "TARDIS",
+                "source": "Vandalblast",
+                "nextSpell": {
+                  "name": "Master Biomancer",
+                  "turn": 26
+                }
+              },
+              {
+                "turn": 36,
+                "card": "Hangarback Walker",
+                "source": "Hoard-Smelter Dragon",
+                "nextSpell": {
+                  "name": "Kami of Celebration",
+                  "turn": 37
+                }
+              },
+              {
+                "turn": 36,
+                "card": "Thopter Token",
+                "source": "Hoard-Smelter Dragon",
+                "nextSpell": {
+                  "name": "Kami of Celebration",
+                  "turn": 37
+                }
+              },
+              {
+                "turn": 36,
+                "card": "Thopter Token",
+                "source": "Hoard-Smelter Dragon",
+                "nextSpell": {
+                  "name": "Kami of Celebration",
+                  "turn": 37
+                }
+              },
+              {
+                "turn": 38,
+                "card": "Thopter Token",
+                "source": "Hoard-Smelter Dragon",
+                "nextSpell": {
+                  "name": "Zimone, Paradox Sculptor",
+                  "turn": 39
+                }
+              },
+              {
+                "turn": 38,
+                "card": "Thopter Token",
+                "source": "Hoard-Smelter Dragon",
+                "nextSpell": {
+                  "name": "Zimone, Paradox Sculptor",
+                  "turn": 39
+                }
+              }
+            ]
+          }
+        ],
+        "startingParticipantId": 3
+      }
+    ]
+  }
+}

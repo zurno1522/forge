@@ -233,7 +233,7 @@ The Atarka pump assessment warning is tracked in
 ### Retained seed inventory
 
 The [development history](../assessments/F4-E2-T1/development-seeds.json)
-groups 62 reserved game seeds by evidence source. This includes numeric
+groups 64 reserved game seeds by evidence source. This includes numeric
 `seed` fields across the retained assessment JSON files, the prompt-input
 and reactive-source reviews and the earlier reservation in prepare_first_run.
 It conservatively includes earlier formats. The observation sampler uses a
@@ -247,8 +247,8 @@ exports, not independent games. Preflight read all 1,074 raw headers and
 1,911 standalone manifests directly. The wider inventory also checked bundled
 inputs, nine earlier plan blocks and 23 child assignments. Empty outputs
 (including writer-failure fixtures) contain no seed evidence. Check surrounding
-launch records when available. The corrected pod review reserves the remaining
-new seed, 62798860865694. All reservations cover Java's effective 48-bit aliases.
+launch records when available. The corrected pod review added 62798860865694.
+The independent rotations added 253290263460188 and 263777206832326. All reservations cover Java's effective 48-bit aliases.
 
 For a new plan include these values or effective aliases in `excludedSeeds`.
 Pass one or more `--prior-inventory` files alongside prior plans and raw traces.
@@ -505,3 +505,67 @@ from disruption under the pinned lists on independent development blocks
 after F4-E4-T3-ST4 qualification. Record the agreed table experience and
 review decisive plays with the curator. Damage timing alone cannot tell
 whether a developing board gave opponents enough warning.
+
+### Independent heuristic rotations
+
+The [eight control games](../assessments/F4-E2-T1/independent-rotations.json)
+complete the two remaining cyclic opponent orders under F4-E2-T1-ST3.
+Each block used one freshly sampled 48-bit development seed after excluding
+62 prior values. All four lists started once per block. These are two
+independent seeds. No candidate games were played.
+
+| Order / rotation | Starter | First loss (own turns ended) | Last global turn | Winner (own turns begun) |
+| --- | --- | --- | ---: | --- |
+| 1 / 0 | Atarka | Doctor 11 | 63 | Ur-Dragon 18 |
+| 1 / 1 | Emmara | Emmara 7 | 37 | Ur-Dragon 11 |
+| 1 / 2 | Doctor | Emmara 7 | 33 | Ur-Dragon 9 |
+| 1 / 3 | Ur-Dragon | Emmara 9 | 38 | Timeout |
+| 5 / 0 | Ur-Dragon | None observed | 33 | Timeout |
+| 5 / 1 | Atarka | Emmara 10 | 56 | Ur-Dragon 16 |
+| 5 / 2 | Doctor | Atarka 8 | 36 | Ur-Dragon 10 |
+| 5 / 3 | Emmara | Emmara 8 | 40 | Atarka 12 |
+
+**Conditions.** Serial regular Commander with four Default heuristic
+pilots, full CLI tracing and a 90-second game limit. A separate process
+boundary allowed 120 seconds with eight seconds for cleanup. The CLI
+reported both timeouts despite clean process exits. Its forced draws
+stay unknown. Both logs show interrupted waits for AI evaluation. These
+stacks identify the caller waiting at the deadline. They cannot isolate
+the expensive operation. F4-E4-T1-ST3 retains timeout calibration.
+
+The schedule identifies controls. The configuration digest binds the
+preparation inputs. The direct CLI launches have separate log and process
+hashes and lack paired campaign receipts. The supplied revision identifies
+the checkout at launch. The jars came from existing compiled classes and
+the trace reports an unknown dirty state. The four lists and printing
+inventories matched the corrected rotations on reload. The eight resource
+trees matched the prior snapshot. Inputs verified again after play. Use
+observed turn events for this table. The [text formatter](../Upstream-PR-Candidates.md#pr-013--multiplayer-outcome-text-assumes-two-players)
+rounds half the global count upward.
+
+**Play review.** All 32 seats played one land on each of their first
+three turns. Emmara was first eliminated in five games. In order 1
+rotation 2, Flameblast Dragon entered and dealt seven to Emmara on turn
+27. In order 5 rotation 2, the Doctor had begun one to five intervening
+turns since each of the six sources of combat damage on turn 36 entered.
+These counts describe the creatures already in play. They cannot measure
+available answers or how foreseeable a lethal attack was.
+
+In order 5 rotation 1, Citywide Bust destroyed seven permanents controlled
+by the Ur-Dragon. The next spell from that seat was Territorial Hellkite.
+Hour of Reckoning later destroyed three more, followed by Scion of the
+Ur-Dragon. A Palace Siege trigger preceded Emmara losing two life and
+leaving the game. Earthquake took Atarka from two to zero in both games
+where the Ur-Dragon won from seat four. In order 1 rotation 0 the
+Ur-Dragon pilot never cast its commander.
+
+**Review.** Both Ur-Dragon starts timed out. The other six games gave
+five wins to the Ur-Dragon and one to Atarka. The seed, order, matchup
+and pilot effects cannot be separated here. Keep this as a diagnostic
+pod. Before making a matched-power recommendation, address F4-E1-T11.
+On seed 263777206832326, March of the Multitudes returned from stack to
+hand after failed payment in rotation 1 (events 2723–2802) and rotation 2
+(events 4353–4362). In the latter it later reached STACK_ADDED on turn
+33. These failed attempts are absent from completed casts. Retain both
+original outcomes and check the same positions after any fix. Review
+the intended table experience with the curator before freezing lists.

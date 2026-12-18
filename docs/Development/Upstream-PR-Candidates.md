@@ -18,6 +18,7 @@ PR-001/002/006 historical review and upstream validation: **2026-11-14**, upstre
 | PR-010 | Respect unlimited hands and retain nonnegative affordable X in DrawAi | Fixed locally; 40 new native cases and 148-case gate pass; relevant upstream overlaps reviewed | Native DrawAi guard/arithmetic candidate; retain baseline identity and review portable regressions |
 | PR-011 | Contain native evaluation workers that survive timeout cancellation | Native late mutation reproduced with recording disabled; current upstream retains boundary; repair/design choice pending | Known engine lifecycle concern; review existing upstream work, choose containment and qualify portable implementation before any submission |
 | PR-012 | Estimate Double for each prospective creature target | Native AI missed lethal in two controlled positions. Resolution already doubled correctly. | Keep the AI fix separate from benchmark changes and recheck upstream before proposing. |
+| PR-013 | Clarify the turn printed at the end of multiplayer games | Reproduced locally in four-player Commander. Upstream review pending. | Decide on a display convention and preserve the native global turn in trace records. |
 
 ## PR-001: temporary grants and expiry in copied games
 
@@ -334,3 +335,19 @@ The [corrected development replay](learning/Commander-Corpus-and-Rotation.md#cor
 used identical printings for seed 26668192293484. In rotation 2, the five
 missing-variable warnings in the pinned pre-fix replay fell to zero. Emmara
 won both times. None of the eight corrected logs contained the warning.
+
+## PR-013 — Multiplayer outcome text assumes two players
+
+In the [independent pod review](learning/Commander-Corpus-and-Rotation.md#independent-heuristic-rotations),
+seed `253290263460188`, rotation 2 ended on global turn 33. The participants
+began 9, 9, 8 and 7 turns in seat order. The text log printed `Game Outcome:
+Turn 17`. The [formatter](../../forge-game/src/main/java/forge/game/GameLogFormatter.java)
+always divides the global count by two and rounds up. The native trace
+records the correct global count and individual turn owners.
+
+Keep this presentation issue separate from simulation outcomes. Check the
+upstream convention for two-player games and agree how to label multiplayer
+counts before changing it. Dividing by the initial player count also loses
+eliminations, skipped turns and extra turns. A regression should exercise the
+actual outcome formatter with changing numbers of active players. No upstream
+review or implementation yet.

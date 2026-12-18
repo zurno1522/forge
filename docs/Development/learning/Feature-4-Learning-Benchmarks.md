@@ -344,7 +344,8 @@ policy patch. Keep their qualification in these concrete campaign prerequisites:
   reconciles first losses and personal turns across twelve development games.
   The [corrected rotation review](Commander-Corpus-and-Rotation.md#corrected-heuristic-rotations)
   records results by starter and winning deck. A separate first-run control
-  verified eight shipped resource trees. The local inventory reserves 62 seeds.
+  verified eight shipped resource trees. The [independent controls](Commander-Corpus-and-Rotation.md#independent-heuristic-rotations)
+  filled the remaining opponent orders. The local inventory reserves 64 seeds.
   Matched-power selection, immutable splits and the external history audit remain. Deliver canonical deck/family/seed/split
   identities and balanced arm/deck/seat exposure with separately observed
   starting player. Existing seat swaps do not alone prove balanced first-player
@@ -672,3 +673,14 @@ detects inconsistent resource records on restart.
 **F4-E4-T4-ST5 Complete (scoped)** for [interrupted checksum publication](Commander-Campaign-Lifecycle.md#checksum-publication-review).
 Killing the supervisor on either side of the final link preserves the game
 and no longer leaves a temporary file in the checksum inventory.
+
+## F4-E1-T11 — Check shared tap costs in convoke planning
+
+**In progress.** Two Emmara casts failed in the [independent controls](Commander-Corpus-and-Rotation.md#independent-heuristic-rotations).
+Both positions included Jaspera Sentinel and creatures tapped for convoke.
+Test whether the heuristic reserves these creatures when predicting the
+Sentinel's additional tap cost. Compare the largest predicted X for March
+of the Multitudes with an actual payment and check that an independent
+mana source remains available. Limit any fix to the native planning path.
+Preserve card scripts, game rules, observation limits and prior results.
+F4-E2-T1-ST3 owns the impact on the provisional matchup.

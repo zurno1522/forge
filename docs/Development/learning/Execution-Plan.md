@@ -38,12 +38,19 @@ and the boundary with F4-E4-T3 service recovery. ST2 delivered the
 ST3 managed admission passed the combined WSL2 check.
 F4-E2-T1-ST3 delivered a [personal turn review](Commander-Corpus-and-Rotation.md#personal-turns-at-elimination).
 All twelve prior traces reconcile, including five games with eliminations
-before timeouts. Retain the provisional lists. Next under F4-E2-T1-ST3, run two fresh development seeds with the two
-remaining opponent orders (1 and 5). Rotate each four times, using pinned
-lists, full tracing, Default heuristics, a 90-second game limit and serial
-execution. Check deck identities, personal turns, disruption, starts,
-outcomes and timeouts. Reserve both seeds. These are matchup diagnostics
-outside the policy comparison.
+before timeouts. The [independent rotations](Commander-Corpus-and-Rotation.md#independent-heuristic-rotations)
+covered the remaining opponent orders. Both seeds are reserved. Six
+games finished, all won by Dragon decks. Two timed out. Keep the lists
+provisional and investigate the two failed March of the Multitudes
+payments before interpreting Emmara's performance.
+
+**Next, F4-E1-T11.** Reproduce the observed convoke payment shortfall
+with Jaspera Sentinel. Check upstream and compare native affordability
+with real payment, including an independent source and a second attempt.
+Correct a demonstrated duplicate tap reservation within the native AI
+only. Review affected development evidence under F4-E2-T1-ST3 before
+selecting the pod. The separate multiplayer display issue belongs to
+[PR-013](../Upstream-PR-Candidates.md#pr-013--multiplayer-outcome-text-assumes-two-players).
 No formal campaign, hardware retest or learner is selected.
 
 ### Recovery review and next implementation
@@ -113,7 +120,7 @@ development lists. Power selection and the final split audit remain. The remaini
    qualifying the runner and checking completion rates. Keep all earlier
    results separate. Further hardware testing is deferred by user direction.
    The [seed inventory](Commander-Corpus-and-Rotation.md#retained-seed-inventory)
-   now reserves 62 seeds. Local history review found 23 additional exposures
+   now reserves 64 seeds, including both independent blocks. Local history review found 23 additional exposures
    and reserved the fresh rotation. Preflight checks gzip traces and every
    V1/V2 export input. Externally retained histories and empty outputs still
    require source review before freezing any evaluation split.
