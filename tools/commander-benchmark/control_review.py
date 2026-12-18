@@ -15,11 +15,36 @@ def trace_game(path):
     plays = {pid: {"landsByOwnTurn": [], "spellsCast": 0, "commanderNameCasts": [],
                    "sourcedDestructions": []} for pid in range(1, 5)}
     pending = {pid: [] for pid in plays}
+    battlefield = {}
+    damage = {pid: [] for pid in plays}
 
     def observe(row, players, seats, active):
         nonlocal start
         kind = row["type"]
+        if kind == "ZONE_CHANGE":
+            card = number(row["card"]["id"])
+            if row.get("to", {}).get("zone") == "Battlefield":
+                battlefield[card] = {pid: seat["turnsBegun"] for pid, seat in seats.items()}
+            else:
+                battlefield.pop(card, None)
+            return
+        if kind == "PLAYER_DAMAGED" and row["combat"] is True and number(row["amount"]) > 0:
+            pid = players[number(row["player"]["id"])]
+            source = row.get("source")
+            entry = battlefield.get(number(source["id"])) if source else None
+            damage[pid].append({
+                "source": source.get("name") if source else None,
+                "amount": row["amount"],
+                "recipientTurnsBegunSinceEntry": seats[pid]["turnsBegun"] - entry[pid] if entry else None,
+            })
+            return
+        if kind == "PLAYER_LOST":
+            pid = players[number(row["player"]["id"])]
+            seats[pid]["loss"]["combatDamageThisTurn"] = list(damage[pid])
+            return
         if kind == "TURN_BEGAN":
+            for hits in damage.values():
+                hits.clear()
             if start is None:
                 start = active
             lands = plays[active]["landsByOwnTurn"]

@@ -86,6 +86,31 @@ class ControlReviewTest(TurnFixture):
         with self.assertRaisesRegex(ValueError, "unexpected global turn"):
             review(self.plan, [self.path])
 
+    def test_elimination_records_only_current_turn_hits_and_latest_entry_for_each_source(self):
+        first, second = {"id": 16}, {"id": 15}
+        creature = {"name": "Dragon", "id": 1}
+        twin = dict(creature, id=2)
+        enter = dict(type="ZONE_CHANGE", card=creature, to={"zone": "Battlefield"})
+        leave = dict(enter, to={"zone": "Exile"})
+        hit = dict(type="PLAYER_DAMAGED", turn=2, player=first, combat=True, amount=4, source=creature)
+        self.events = self.events[:2] + [
+            enter, dict(enter, card=twin),
+            dict(type="TURN_BEGAN", turn=1, player=first),
+            dict(hit, turn=1), dict(type="TURN_ENDED", turn=1),
+            dict(type="TURN_BEGAN", turn=2, player={"id": 14}),
+            leave, enter, hit, dict(hit, source=twin),
+            dict(hit, player=second, source=twin), leave, dict(hit, player=second),
+            dict(hit, combat=False), dict(hit, amount=0),
+            dict(type="PLAYER_LOST", turn=2, player=first),
+            dict(type="PLAYER_LOST", turn=2, player=second),
+            dict(type="TURN_ENDED", turn=2), dict(type="TURN_BEGAN", turn=3, player={"id": 14})]
+        self.write("TIMEOUT")
+        one, two, *_ = review(self.plan, [self.path])["games"][0]["seats"]
+        for seat, counts in ((one, [0, 1]), (two, [0, None])):
+            hits = seat["loss"]["combatDamageThisTurn"]
+            self.assertEqual([h["recipientTurnsBegunSinceEntry"] for h in hits], counts)
+            self.assertEqual([h["amount"] for h in hits], [4, 4])
+
     def test_reject_unrelated_policy_and_list_before_reviewing_pod(self):
         self.write()
         for changes in (dict(condition="H/M"), dict(partition="evaluation")):

@@ -280,3 +280,12 @@ card with the same name. For each destruction with a named cause the
 report records the next spell cast by the affected permanent's controller.
 A null value means none was observed before the trace ended. The report
 does not measure all removal, the controller's intent or the value of a play.
+
+For each loss, `combatDamageThisTurn` lists positive combat hits on the
+recipient during the same global turn, up to the loss. A double strike can
+produce two entries. `recipientTurnsBegunSinceEntry` counts personal turns
+begun after the source card ID most recently entered the battlefield and
+before the hit. Leaving clears that history. A missing entry gives null.
+Zero means no intervening turn began for that player. They could still have
+had priority or known about the threat earlier. The list can be empty for
+a noncombat loss. The presence of a hit alone cannot establish lethal damage.

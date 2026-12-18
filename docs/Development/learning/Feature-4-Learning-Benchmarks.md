@@ -336,6 +336,10 @@ policy patch. Keep their qualification in these concrete campaign prerequisites:
   The tool verifies seat and seed coverage, tracks early land plays,
   commander-name casts and follow-up spells after sourced destruction.
   Build and printing proof still require launch records.
+  **F4-E2-T1-ST5 Complete (scoped)** for combat damage on the global
+  turn of elimination. Track recipient turns since each source entered
+  to distinguish immediate damage from pressure by established creatures.
+  ST3 retains the judgment of whether a win was predictable.
   The [personal turn review](Commander-Corpus-and-Rotation.md#personal-turns-at-elimination)
   reconciles first losses and personal turns across twelve development games.
   The [corrected rotation review](Commander-Corpus-and-Rotation.md#corrected-heuristic-rotations)

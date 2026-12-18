@@ -82,6 +82,14 @@ development lists. Power selection and the final split audit remain. The remaini
    actual traces matched in reverse input order with six missing rotations.
    ST3 retains the power decision and full evidence review.
 
+   **F4-E2-T1-ST5 Complete (scoped).** The control review records
+   positive combat hits on the global turn of each elimination. It counts
+   recipient turns begun since each source's latest observed battlefield
+   entry. Tests cover reentry, missing entry and separate recipients. In
+   order 1 rotation 2, Flameblast Dragon entered and damaged Emmara on
+   global turn 27. By its hits on the Doctor on turn 30, the Doctor had
+   begun one intervening turn. Assess the wider board separately under ST3.
+
    F4-E2-T1-ST3: select four comparably powered lists and record the matchup
    rationale, rules snapshot, immutable splits and effective-seed exclusions.
    The development pod passed Forge format checks. Its power has not been established.
