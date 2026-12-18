@@ -613,3 +613,80 @@ after disruption, sometimes with immediate damage from a new creature.
 Review the Doctor/Yasmin list against Clash expectations first. Agree
 whether to keep this matchup or try different opponents before committing
 to a bracket or freezing a split.
+
+## Clash development and field testing
+
+**F4-E2-T1-ST3 decision.** Target the [December Clash experience](#december-2026-expectations-and-pod-selection)
+in four-player regular Commander. Start with manual snapshots. Use official
+precons for regression, bracket-specific EDHREC averages for comparable
+candidates and individual lists for specific decks. The owner's Doctor/Yasmin
+list is the first learning target. Keep the previous two-Dragon pod available
+to reproduce its results. Automated retrieval is deferred.
+
+**F4-E2-T1-ST6.** Preserve each list's source, retrieval date, exact file,
+canonical deck and printing digests, commander family and bracket review.
+A changed list gets a new revision. Identical card pools with different
+printings retain the same canonical deck ID. Verify sections, quantities,
+40 starting life, both native format checks and explicit printings on reload.
+Record the guidance date separately. EDHREC's classification is automated
+and an average can combine cards its contributors never played together.
+Keep these curation facts outside pilot inputs.
+
+### What each comparison measures
+
+| Question | What changes | What stays fixed |
+| --- | --- | --- |
+| Can the four strategies function together? | Development seeds, seats and neighbor order | Average Doctor/Yasmin, Atarka, Emmara and Y'shtola with the same heuristic settings |
+| How does the owner's build play in that pod? | Replace only the average Doctor list | Three opponents, pilot settings, deadlines and matched development assignments |
+| Does a pilot improve in a familiar pod? | Only the focal policy | Exact focal deck, opponent lists and pilots, resource rules and paired assignments on fresh seeds |
+| Does it play a wider field well? | Opponent lineups between blocks | The same frozen distribution and paired assignments for both focal policies |
+| Does it transfer to unfamiliar strategies? | Separately reserved opponent families | Frozen policies and evaluation rules, with no tuning on that test |
+
+The initial lineup is a development proposal. Watch for flying damage that
+Emmara cannot contest, disruption of the Doctor's exile engine and whether
+Y'shtola can sequence interaction. Check actual use of the cards and recovery
+from removal. Review Isshin as a possible alternative to Atarka if flying
+consistently dominates. Record the reason and keep the original results.
+A whole-list substitution cannot isolate one card or measure pilot improvement.
+
+### Development balance review
+
+Use these provisional ranges for each deck's wins among verified natural
+results, including draws in the denominator. Show counts by seat and starter,
+independent blocks, uncertainty and unknowns alongside the rate. With W wins,
+U unknowns and N assigned games, the assigned rate can range from W/N to
+(W+U)/N. Leave an empty denominator undefined. A small or inconclusive sample
+calls for review of individual games before drawing strength conclusions.
+
+| Completed win rate | Review |
+| --- | --- |
+| 20% through 30% | Preferred range. Still check execution and game experience. |
+| 15% to below 20%, or above 30% through 35% | Check for a disadvantage or advantage specific to the lineup. |
+| Below 15% or above 35% | Investigate persistent imbalance, pilot errors, timeouts and engine failures first. |
+
+These are diagnostic flags only. Never drop a list on win rate alone, tune
+opponents to compensate for a weak pilot, or use these ranges as learning
+targets or improvement thresholds. Review personal turns before elimination,
+threat conversion, interaction and whether each plan actually operated.
+
+### Field and matchup follow-up
+
+**F4-E2-T2.** Seat rotation varies position within one pod. To vary the field,
+preselect complete opponent triples and their weights, then pair both arms
+within each block under the existing seat rules. Report performance for each
+lineup as well as the weighted field, including weak matchups. Keep fixed-pod,
+rotating-known and unseen-family results separate. Previously reviewed lists
+and their close variants belong to known families. Reserve genuinely new
+families before development or model selection for any unseen-family claim.
+
+**F4-E3-T2.** A deck may benefit from another opponent answering a shared
+threat. Retain all four identities when comparing matchups. Treat associations
+between a card being drawn or cast and winning as leads, since surviving
+longer creates more opportunities to see cards. Test a proposed swap with
+matched deck revisions, pilots and opposing lineups on fresh blocks. Keep
+exploration separate from confirmation and report uncertainty for each claim.
+
+**Decision review.** The fixed pod can support a familiar-matchup claim only.
+The current one-pod schedule remains sufficient for that question. Pool
+weights, family isolation and card experiments need the later tasks above.
+No pilot receives a hidden decklist, and no evaluation split is frozen.

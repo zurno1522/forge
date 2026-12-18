@@ -347,12 +347,23 @@ policy patch. Keep their qualification in these concrete campaign prerequisites:
   verified eight shipped resource trees. The [independent controls](Commander-Corpus-and-Rotation.md#independent-heuristic-rotations)
   filled the remaining opponent orders. The [convoke replays](Commander-Corpus-and-Rotation.md#convoke-payment-review)
   reuse one of those seeds. The local inventory reserves 64 seeds.
+  **F4-E2-T1-ST6 Ready** for [manual development snapshots](Commander-Corpus-and-Rotation.md#clash-development-and-field-testing).
+  Archive the exact candidate revisions, provenance and review flags. Check
+  all 16 regular lists against native format, identity and printing evidence.
   Matched-power selection, immutable splits and the external history audit remain. Deliver canonical deck/family/seed/split
   identities and balanced arm/deck/seat exposure with separately observed
   starting player. Existing seat swaps do not alone prove balanced first-player
   exposure. Acceptance: schedule and overlap audit before candidate outcomes,
   all game decisions remain in one partition and multiplayer blocks have a
   defined analysis unit. No decks/seeds or held-out corpus are selected yet.
+- **F4-E2-T2 — Measure transfer across opponent lineups** (Planned).
+  After the fixed-pod check, freeze a comparable opponent pool, lineup weights
+  and paired exposure schedule. Audit balance and family overlap. Report a
+  separately reserved unseen-family test only with evidence of isolation.
+- **F4-E3-T2 — Diagnose matchup and card effects** (Planned).
+  Compare results by full pod and pilot with uncertainty. Require a controlled
+  deck substitution before attributing a difference to a card. Depends on the
+  population, split and analysis rules in E2 and E3-T1.
 - **F4-E3-T1 — Specify benchmark dispositions, scoring and uncertainty**
   (In progress). **F4-E3-T1-ST1 Complete (scoped)** for the [outcome and uncertainty design](Commander-Outcome-Analysis.md). **F4-E3-T1-ST2 Complete (scoped)** for scoring the validated V1 parent disposition summary. Raw execution evidence remains with F4-E4-T1/T3. Reliability, confidence, useful improvement and resource targets await calibration. Separate natural draws,
   timeout, exception, rejected trace and incomplete schedule; retain reliability

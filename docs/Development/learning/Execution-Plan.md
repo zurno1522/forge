@@ -10,8 +10,9 @@ implementation work.
 Development has resumed. Work the four-player Commander comparison designs in
 order and review each increment separately. The initial pod uses four known
 decklists judged to occupy a similar power bracket. Select the actual lists in
-development play before freezing the evaluation schedule. No named bracket or
-individual deck has been selected. See the [scope decisions](Benchmark-Scope-Decisions.md).
+development play before freezing the evaluation schedule. Target Bracket 3
+(Clash). The first learning target is the owner’s Doctor/Yasmin list.
+The benchmark pod remains provisional. See the [scope decisions](Benchmark-Scope-Decisions.md).
 
 1. F4-E1-T9 defines the [native policy comparison](Commander-Pod-Comparison.md).
 2. F4-E3-T1-ST1 delivers the [paired win and uncertainty specification](Commander-Outcome-Analysis.md). ST2 now reports from parent-verified V1 summaries. The development parent now produces verified evidence. Numeric study targets remain.
@@ -49,13 +50,21 @@ regression failed before the fix. All 82 selected Java cases passed.
 The [two diagnostic replays](Commander-Corpus-and-Rotation.md#convoke-payment-review)
 use the same development seed. Preserve the earlier outcomes.
 
-**Next, F4-E2-T1-ST3.** Review the intended experience with the curator
-before selecting the pod. The Dragon decks won every completed game
-in the two fresh blocks. Check whether opponents routinely have several
-turns to respond or face rapid conversions after repeated disruption.
-Keep the Doctor/Yasmin list as the focal deck for this discussion.
-If a list changes, repeat the format, printing and power review before
-freezing partitions. F4-E4-T1-ST3 retains calibration after list selection.
+**Current, F4-E2-T1-ST3.** The [Clash selection decisions](Commander-Corpus-and-Rotation.md#clash-development-and-field-testing)
+resolve the intended experience. Keep the previous pod for regression.
+The six completed games in the two fresh blocks all went to Dragon decks.
+They provide no strength estimate for the replacement lists.
+
+1. **F4-E2-T1-ST6** records the manual development snapshots. Check
+   provenance, counts, canonical deck IDs and resolved printings against
+   native inspection. Keep the current first-run regression unchanged.
+2. **F4-E2-T1-ST3** reviews development play with fixed opponents. Start
+   with the four averages, then substitute only the owner's Doctor list.
+   Review balance, pilot behavior and failures before freezing any pod.
+   F4-E4-T1-ST3 retains calibration after selection.
+3. **F4-E2-T2 Planned** extends testing to rotating opponents and separately
+   reserved families. F4-E3-T2 owns the later matchup and card analysis.
+   Both need a defined field and sampling plan before use.
 
 The separate multiplayer display issue belongs to
 [PR-013](../Upstream-PR-Candidates.md#pr-013--multiplayer-outcome-text-assumes-two-players).
