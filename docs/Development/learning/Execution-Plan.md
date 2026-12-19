@@ -7,6 +7,13 @@ implementation work.
 
 ## Current authorization envelope
 
+**Current design, F1-E2-T1.** The owner selected a reusable design for
+optional choices during resolution, starting with sacrifice. The [ST1 architecture](Optional-Resolution-Choices.md)
+is complete for design. Next review visibility and safe bindings under
+F2-E3-T3. Keep the implementation
+plan separate from gameplay changes, new learning permissions and F4
+sampling. The latest Commander evidence remains the baseline below.
+
 Development has resumed. Work the four-player Commander comparison designs in
 order and review each increment separately. The initial pod uses four known
 decklists judged to occupy a similar power bracket. Select the actual lists in
@@ -143,8 +150,7 @@ They provide no strength estimate for the replacement lists.
    The current development block is closed. Before a split freeze, ST3
    needs independent power evidence and any additional external history.
    Keep F4-E4-T1-ST3 completion checks separate from matchup selection.
-   F1-E2-T1 is proposed only. Adding a new resolution choice family
-   requires its own scope and visibility review.
+   The Fandaniel gap led to the F1-E2-T1 design above.
    Hardware retesting and formal campaigns remain deferred.
 3. **F4-E2-T2 Planned** extends testing to rotating opponents and separately
    reserved families. F4-E3-T2 owns the later matchup and card analysis.
