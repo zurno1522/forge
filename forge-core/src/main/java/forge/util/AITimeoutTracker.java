@@ -224,11 +224,21 @@ public final class AITimeoutTracker {
     }
 
     /**
+     * Capture the earlier of this thread's limit and the session deadline before handing work
+     * to another thread. Use the same absolute deadline for the worker and the caller's wait.
+     */
+    public static long effectiveDeadlineNanos(final SessionKey key, final long fallbackTimeoutNanos) {
+        final long session = deadlineNanos(key, fallbackTimeoutNanos);
+        final Limit limit = LIMIT.get();
+        return limit.armed && limit.deadlineNanos - session < 0 ? limit.deadlineNanos : session;
+    }
+
+    /**
      * Nanoseconds left for a caller that may or may not be armed: the tighter of this thread's armed deadline
      * and the player's session deadline (or a fresh fallback timeout when there is no session).
      * Use this instead of {@link #remainingNanos()} for waits - an unarmed caller must not wait "forever".
      */
     public static long remainingNanos(final SessionKey key, final long fallbackTimeoutNanos) {
-        return Math.min(remainingNanos(), deadlineNanos(key, fallbackTimeoutNanos) - System.nanoTime());
+        return effectiveDeadlineNanos(key, fallbackTimeoutNanos) - System.nanoTime();
     }
 }

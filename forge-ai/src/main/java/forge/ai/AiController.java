@@ -3302,7 +3302,7 @@ public class AiController {
         final AITimeoutTracker.SessionKey aiId = AITimeoutTracker.key(game.getId(), player.getId());
         final long timeoutNanos = TimeUnit.SECONDS.toNanos(game.getAITimeout());
         AITimeoutTracker.begin(aiId, timeoutNanos);
-        final long deadlineNanos = AITimeoutTracker.deadlineNanos(aiId, timeoutNanos);
+        final long deadlineNanos = AITimeoutTracker.effectiveDeadlineNanos(aiId, timeoutNanos);
         final AiDecisionRecorder decision = decisionRecorder;
         final boolean suppressPlanning = AiPlanningSuppression.active();
         final var bank = source == null ? null : source.beginWorker(evaluation);

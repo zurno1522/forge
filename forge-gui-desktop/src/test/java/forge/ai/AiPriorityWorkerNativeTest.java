@@ -62,6 +62,49 @@ public class AiPriorityWorkerNativeTest extends AITest {
         try { return Assert.expectThrows(AITimeoutTracker.Expired.class, AITimeoutTracker::check); } finally { AITimeoutTracker.disarm(token); }
     }
 
+    @DataProvider public Object[][] nestedLimits() {
+        return new Object[][] {{10, 60}, {60, 10}};
+    }
+
+    @Test(dataProvider = "nestedLimits", groups = {"UnitTest", "fast"})
+    public void nestedEvaluationKeepsTheEarlierDeadline(int callerSeconds, int gameSeconds) throws Throwable {
+        final var f = fixture();
+        f.game.AI_TIMEOUT = gameSeconds;
+        final var source = begin(f);
+        final var key = AITimeoutTracker.key(f.game.getId(), f.p.getId());
+        final var worker = new AtomicReference<Thread>();
+        final long caller = System.nanoTime() + TimeUnit.SECONDS.toNanos(callerSeconds);
+        Mockito.doAnswer(call -> {
+            worker.set(Thread.currentThread());
+            final long session = AITimeoutTracker.deadlineNanos(key, 0);
+            final long expected = callerSeconds < gameSeconds ? caller : session;
+            Assert.assertTrue(session - System.nanoTime() > 0);
+            assertArmedUntil(expected);
+            return false;
+        }).when(f.ability).canPlay();
+        final Object limit = AITimeoutTracker.arm(caller, false);
+        try {
+            Assert.assertNull(single(f, source));
+            publish(f, source);
+            Assert.assertNotNull(worker.get());
+            Assert.assertNotSame(worker.get(), Thread.currentThread());
+            Assert.assertEquals(receipt(f).get("workerOutcome"), "RETURNED");
+            assertArmedUntil(caller);
+            Assert.assertFalse(AITimeoutTracker.isActive(key));
+        } finally {
+            AITimeoutTracker.disarm(limit);
+            close(f);
+        }
+    }
+
+    private static void assertArmedUntil(long deadline) {
+        final long before = System.nanoTime();
+        final long remaining = AITimeoutTracker.remainingNanos();
+        final long after = System.nanoTime();
+        Assert.assertTrue(remaining <= deadline - before && remaining >= deadline - after,
+                "Expected remaining time near " + (deadline - before) + " ns, got " + remaining);
+    }
+
     @DataProvider public Object[][] outcomes() { return new Object[][] {{"RETURN"}, {"EXPIRED"}, {"RUNTIME"}, {"ERROR"}}; }
     @Test(dataProvider = "outcomes", groups = {"UnitTest", "fast"})
     public void actualNativeFutureDistinguishesCompletedPartialExpiryAndExecutionFailure(String kind) throws Throwable {

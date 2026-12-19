@@ -1044,3 +1044,11 @@ Prioritize these before further fixed-pod work.
 2. **F4-E1-T19-ST1** Check the corresponding attack task handoff on a
    real pool thread. If reproduced, align the task with the bounded
    wait. Preserve interrupt handling and ordinary unarmed calls.
+
+**F4-E1-T19 Complete (scoped).** The [native deadline issue](../Upstream-PR-Candidates.md#pr-021--nested-ai-evaluation-can-extend-the-callers-deadline)
+reproduced with 9.73 seconds left on the caller and 59.93 on Game AI
+Eval. The opposite ordering already passed. The worker and Future.get
+now share the earlier deadline. Both orderings and all 68 selected
+tracker, worker, lifecycle and rollout tests passed. Checked the existing
+cancellation and join paths and same-thread arming. T19-ST1 still owns
+the separate combat task submission.

@@ -525,3 +525,19 @@ filter payment and tap reservations again before proposing.
 **Filter review.** Include T18-ST1. Without removing unavailable sources
 before filter ordering, three Forests and Azorius Signet were incorrectly
 declined. The native test verifies actual payment and an untapped target.
+
+## PR-021 — Nested AI evaluation can extend the caller's deadline
+
+F4-E1-T19. When a simulation uses another game's player timer, a fresh
+Game AI Eval thread can receive a full timeout even as its caller runs
+out of time. Future.get uses that same later deadline. Capture the
+earlier absolute limit on the submitting thread. Keep the session timer
+independent so the change also works with upstream's long keys.
+
+Reviewed upstream AiController `c0517a7f849111a173a07f4ba032daa5f58c4a2f`,
+AiAttackController `74ae4cef3f066c6fe3116ea5718648502a7b3822` and
+AITimeoutTracker `8771d473085b66354f6fc26947bd6e68ccba81b8`. Searches for
+AITimeoutTracker, AI deadline and open AI timeouts found no equivalent
+change in #11314, #11981, #12527, #12528 or #11273. Recheck before filing.
+The native test observes the remaining time inside an actual ability
+evaluation for both orderings. There is no measured game speedup.
