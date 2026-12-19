@@ -917,7 +917,7 @@ passed, including the strengthened case reflecting an opponent's
 conditional land. The focused run after repair emitted no such warnings.
 The fallback in SpellAbilityCondition remains unchanged.
 
-**F4-E4-T1-ST12 In progress.** Review raw child evidence against the
+**F4-E4-T1-ST12 Original scope.** Review raw child evidence against the
 eight receipts. Check the three affected rotations with the same seed
 and a temporary observer of the picker's JVM failure counter. Preserve
 the original block. Separate printed failures from returned reasons and
@@ -925,7 +925,7 @@ unavailable evidence. If the current parent data supports this review,
 provide a repeatable offline diagnostic with tests against real runner
 validation. Keep the child, runner, policy and scoring contracts intact.
 
-**F4-E4-T1-ST13 Planned next, timeout diagnosis.** The first repaired
+**F4-E4-T1-ST13 Original scope, timeout diagnosis.** The first repaired
 rotation 2 diagnostic ran into the 90-second game limit. An incomplete
 child has no final picker count. Prioritize one bounded observation of
 each timed-out diagnostic before pod selection. Keep the same limits,
@@ -947,7 +947,7 @@ logged 33 turns and zero picker failures. A different outcome on that
 seed reinforces the need to keep diagnostics separate. Leave limits
 unchanged. F4-E4-T1-ST3 retains completion variability during calibration.
 
-**F4-E2-T1-ST3 Next fixed-pod review.** Compare development wins and
+**F4-E2-T1-ST3 Fixed-pod review scope.** Compare development wins and
 unknowns by lineup and build against the provisional review ranges.
 Before attributing repeated owner losses to pod power, check the existing
 owner traces where the Doctor never appeared as a cast. Separate observed
@@ -959,7 +959,7 @@ keeps the familiar lineup provisional. A recurring first-main decline
 precedes some second-main cost failures. Trace observations cannot prove
 a legal alternative or justify changing the pilot on their own.
 
-**F4-E2-T1-ST9 Next, precombat sequencing audit.** Recheck the 62 first-main
+**F4-E2-T1-ST9 Original scope, precombat sequencing audit.** Recheck the 62 first-main
 decisions with a Doctor assessment. Follow selected actions into actual
 stack additions and inspect visible mana sources through the next second
 main in the same turn. Separate passes, mana constraints and confirmed
@@ -972,7 +972,7 @@ open under ST3 before freezing any split.
 traced all seven selected actions and found one concrete payment conflict.
 Keep strategic timing comparisons under ST3.
 
-**F4-E1-T18 Current, precombat unblockable payment.** Resolve the observed
+**F4-E1-T18 Original scope, precombat unblockable payment.** Resolve the observed
 Rogue's Passage conflict before further pod work. Check shared MakeUnblockable
 logic and upstream PRs. Reproduce an intended attacker paying for its
 own evasion. Test unaffordable and payable lines through native AI planning
@@ -988,8 +988,25 @@ target during an initial test. The [replay](Commander-Corpus-and-Rotation.md#rog
 confirmed the repair in the original position. [PR-020](../Upstream-PR-Candidates.md#pr-020--unblockable-target-tapped-during-mana-payment)
 tracks the native fix.
 
-**F4-E1-T18-ST1 Current.** A fourth test exposed a missed payable line
+**F4-E1-T18-ST1 Original scope.** A fourth test exposed a missed payable line
 with Azorius Signet. Of 446 selected tests, this was the only failure.
 The planner counts unavailable mana before ordering filters. Protect
 the target while considering the activation source's own tap cost and
 check both predicted and actual payment. Preserve unrelated ordering.
+
+**T18-ST1 Complete (scoped).** Remove the activation source and the
+attacker's tap abilities from this payment's mana map before evaluating
+filter order. The extra test now pays for Rogue's Passage with three
+Forests and Azorius Signet while leaving Kami ready to attack. All 446
+selected Java cases passed. The prior replay isolates T18 before ST1.
+
+**F4-E2-T1-ST10 Current, repaired owner pod.** Check one fresh independent
+H/M development block on T16, T17, T15 and T18 including filter ordering.
+The prior block predates these changes and the replays cannot substitute.
+Reinspect the fixed four registrations and resolved printings, verify
+production class changes, sample one unused seed, permutation and opening
+arm before play. Keep serial execution, 90/120/8 second limits, existing
+Default opponents and V3 dedicated child. Reconcile all eight attempts,
+search returns, deadlines and logs. Review repeated exceptions or
+payment evidence before any extension. Stop this bounded check after
+one block. No formal calibration, budget increase or split freeze.

@@ -72,6 +72,22 @@ public class AiUnblockablePaymentTest extends AITest {
     }
 
     @Test
+    public void filterManaLeavesTheIntendedAttackerReady() {
+        Player ai = attackingPlayer();
+        Card kami = addCard("Kami of Whispered Hopes", ai);
+        kami.setSickness(false);
+        Card signet = addCard("Azorius Signet", ai);
+        SpellAbility ability = passage(ai);
+        ability.getTargets().add(kami);
+
+        // Three lands and the Signet pay four, including the mana to start the Signet.
+        Assert.assertTrue(ComputerUtilMana.canPayManaCost(ability, ai, 0, false));
+        Assert.assertTrue(ComputerUtil.handlePlayingSpellAbility(ai, ability, null));
+        Assert.assertTrue(signet.isTapped());
+        Assert.assertFalse(kami.isTapped());
+    }
+
+    @Test
     public void sentinelNeedsAnotherHelperBesidesTheAttacker() {
         Player ai = attackingPlayer();
         Card attacker = addCard("Savannah Lions", ai);

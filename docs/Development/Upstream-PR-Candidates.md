@@ -521,3 +521,7 @@ Rogue's Passage PRs #10137, #10139 and #10140 concern targeting and
 attack incentives. Searches for MakeUnblockable, Jaspera Sentinel and
 open attacker payment fixes found no superseding repair. Check current
 filter payment and tap reservations again before proposing.
+
+**Filter review.** Include T18-ST1. Without removing unavailable sources
+before filter ordering, three Forests and Azorius Signet were incorrectly
+declined. The native test verifies actual payment and an untapped target.

@@ -711,7 +711,7 @@ public class ComputerUtilMana {
         int phyLifeToPay = 2;
         boolean purePhyrexian = cost.containsOnlyPhyrexianMana();
         boolean hasConverge = sa.getHostCard().hasConverge();
-        Multimap<ManaCostShard, SpellAbility> sourcesForShards = getSourcesForShards(cost, sa, ai, test, checkPlayable, hasConverge);
+        Multimap<ManaCostShard, SpellAbility> sourcesForShards = getSourcesForShards(cost, sa, ai, checkPlayable, hasConverge, attacker);
 
         int testEnergyPool = ai.getCounters(CounterEnumType.ENERGY);
         int testLifeSpent = 0;
@@ -1109,8 +1109,7 @@ public class ComputerUtilMana {
             SpellAbility chosen = null;
             for (final SpellAbility m : sourcesForShards.get(shard)) {
                 final Card host = m.getHostCard();
-                if (host.equals(filterHost) || getManaToActivate(m) > 0 || tried.contains(m)
-                        || (host.equals(attacker) && m.getPayCosts().hasTapCost())) {
+                if (host.equals(filterHost) || getManaToActivate(m) > 0 || tried.contains(m)) {
                     continue;
                 }
                 m.setActivatingPlayer(ai);
@@ -1163,10 +1162,16 @@ public class ComputerUtilMana {
      * Creates a mapping between the required mana shards and the available spell abilities to pay for them
      */
     private static Multimap<ManaCostShard, SpellAbility> getSourcesForShards(final ManaCostBeingPaid cost,
-            final SpellAbility sa, final Player ai, final boolean test, final boolean checkPlayable,
-            final boolean hasConverge) {
+            final SpellAbility sa, final Player ai, final boolean checkPlayable,
+            final boolean hasConverge, final Card attacker) {
         // arrange all mana abilities by color produced.
         final ListMultimap<Integer, SpellAbility> manaAbilityMap = groupSourcesByManaColor(ai, checkPlayable);
+        if (attacker != null) {
+            // Count only usable sources when deciding whether to activate a filter first.
+            // The Passage itself and the attacker can otherwise hide the need for a Signet.
+            manaAbilityMap.values().removeIf(m -> m.getHostCard() == sa.getHostCard()
+                    || (attacker.equals(m.getHostCard()) && m.getPayCosts().hasTapCost()));
+        }
         if (manaAbilityMap.isEmpty()) {
             // no mana abilities, bailing out
             return null;

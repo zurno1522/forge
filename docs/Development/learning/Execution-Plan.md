@@ -120,8 +120,10 @@ They provide no strength estimate for the replacement lists.
    retains the familiar pod for development. **F4-E2-T1-ST9 Complete (scoped).**
    The [sequencing review](Commander-Corpus-and-Rotation.md#precombat-decisions-before-an-uncast-doctor)
    found Rogue's Passage tapped its target for mana. **F4-E1-T18**
-   protected the attacker in planning and execution. **Current, T18-ST1**
-   check funding with an Azorius Signet before further pod work.
+   protected the attacker in planning and execution. **T18-ST1 Complete (scoped).**
+   Signet ordering and actual payment passed the 446-case gate.
+   **Current, F4-E2-T1-ST10** check one independent owner block on
+   the combined repairs. Keep the original limits and all prior results.
    Hardware retesting and formal campaigns remain deferred.
 3. **F4-E2-T2 Planned** extends testing to rotating opponents and separately
    reserved families. F4-E3-T2 owns the later matchup and card analysis.
