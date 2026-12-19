@@ -219,3 +219,30 @@ supervisor cleanup cannot make an early timeout look valid. Do not infer
 a timeout from the final elapsed value. Cleanup can extend past a deadline.
 An incomplete run reports missing receipts and can change as games finish.
 The live runner and service qualification inputs are unchanged.
+
+### Paired owner deadline block
+
+The [development receipt](../assessments/F4-E4-T1/owner-deadlines.json)
+records the Doctor owner list against Emmara, Y'shtola and Atarka. One
+fresh seed, permutation and first arm were sampled before play. The
+ordered classpath digest matches the earlier combined owner controls.
+The runner used a dedicated child for each slot, a 1 GiB heap and a
+two-CPU quota. All eight parent attempts, assignment and child hashes,
+seats, printings and activity passed validation. Seat 3 started throughout.
+The Doctor rotated through all seats and won zero games in either arm.
+
+All four pairs finished normally with the full 90-second game window.
+Native match times ranged from 35.0 to 51.7 seconds for controls and
+59.2 to 66.8 seconds for search. Total serial launcher time was 574.9
+seconds including preparation. This one block cannot establish a timeout
+rate or relative strength. The earlier CLI timeout used a different seed
+and tracing workload. Keep the existing limits.
+
+Only the Doctor searched, with 44, 29, 52 and 50 reported rollouts.
+Normal completion can include fallback. Candidate rotations 2 and 3
+printed five commander-copy and two stack cleanup failures respectively.
+Logging is capped at five failure messages per process. The 13 separate
+mapping diagnostics in rotation 2 can overlap these messages. Neither
+count measures lost decisions. Candidate logs also contain 78 missing
+land activator warnings. Resolve F4-E1-T16, T17 and T15 before further
+sampling, then review fallback observability under F4-E4-T1-ST12.

@@ -1,0 +1,1101 @@
+{
+  "scope": "Development diagnostic only. Eight dedicated child launches, one independent block. No strength or hardware qualification.",
+  "runner": "c83c0d64a4b",
+  "review": "3675028e39e",
+  "plan": {
+    "version": "COMMANDER_PLAN_V1",
+    "executionConfigDigest": "3d5e01f1e3cb02c90822113c049fac1cd985ee114d4418f517e0bbeee6f3c728",
+    "decks": [
+      "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+      "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+      "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5",
+      "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0"
+    ],
+    "partition": "development",
+    "condition": "H/M",
+    "excludedSeeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      41,
+      51,
+      123,
+      7451,
+      12001,
+      12031,
+      12032,
+      12041,
+      12045,
+      12052,
+      12061,
+      12062,
+      12063,
+      12064,
+      12065,
+      12066,
+      12067,
+      12069,
+      12071,
+      12073,
+      12074,
+      12081,
+      12082,
+      12091,
+      12092,
+      12101,
+      12111,
+      12112,
+      12121,
+      12122,
+      12123,
+      12124,
+      12125,
+      12127,
+      12128,
+      12129,
+      12131,
+      13001,
+      31002,
+      31003,
+      31004,
+      31009,
+      31010,
+      112345,
+      12051301,
+      12051302,
+      614738025139,
+      26668192293484,
+      62798860865694,
+      80751215571238,
+      108907648912180,
+      116477620136340,
+      173614750875403,
+      253290263460188,
+      263777206832326
+    ],
+    "blocks": [
+      {
+        "seed": 206498640024586,
+        "opponentOrder": 3,
+        "candidateFirst": true
+      }
+    ]
+  },
+  "classPathSha256ListDigest": "abc775d0d56da32017daf46c003f5d304a50d4c5874b4bd36eb1ca61fc601ec5",
+  "deckFiles": {
+    "owner-the-thirteenth-doctor-yasmin-khan.dck": [
+      "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+      "63a5540309f9c80e99e1be8cd96f41293b51da52a66d3d43897ed3d99df0233b",
+      "811ad68a56b6c194ae2fadd49bb795ad2b14d4ec88cd31eda894ed4732ea2d01"
+    ],
+    "average-atarka-world-render.dck": [
+      "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+      "5b726725b6351eed04c3424b97e1708ce8455fc21614415edc090adaf2793a47",
+      "903fa072e52189721f2cc158ab578f60fd4cb99361601962faa0344122ffc8e1"
+    ],
+    "average-emmara-soul-of-the-accord.dck": [
+      "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5",
+      "2db4b2e798426b95244bb027eca62a371d7538b09a0d017d1184aeef727ad9cd",
+      "7e659abe14e3399bb050b75f8ef6503154469414b44eba519b76d7bf9dfdd7c4"
+    ],
+    "average-yshtola-nights-blessed.dck": [
+      "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0",
+      "572cb0546f58c22af6ac624f65347dca73d15d435a5aa378d36e0ff5d6f814c4",
+      "714c8828d7775be0a39daab743e3e801ad5ab24a4fe3ea5f041cec13e8d70e0e"
+    ]
+  },
+  "limits": {
+    "wallSeconds": 120,
+    "gameSeconds": 90,
+    "cleanupSeconds": 8
+  },
+  "heap": [
+    "-Xms256m",
+    "-Xmx1g"
+  ],
+  "attempts": [
+    {
+      "version": "COMMANDER_ATTEMPT_V1",
+      "planDigest": "f45c0bfe73b4dfb597a5f6f17fd4acd16484cc5764fa5ef50dea2bd9247d92bb",
+      "result": {
+        "id": "0/0/candidate",
+        "status": "NORMAL",
+        "startingSeat": 3,
+        "winnerSeat": 3,
+        "outcome": "WIN"
+      },
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "host": {
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "architecture": "x86_64",
+          "affinityCpuCount": 3,
+          "cgroupV2Limits": [
+            {
+              "cpu.max": "200000 100000",
+              "memory.max": "8589934592"
+            }
+          ]
+        },
+        "userCpuSeconds": 124.262973,
+        "systemCpuSeconds": 6.485192,
+        "largestChildMaxRssKiB": 932288,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": 11.337744830001611,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 72.73879196800408,
+        "supervisorCleanupSeconds": 0.00014358002226799726,
+        "slotPreparationSeconds": 2.6303714730020147,
+        "nativeMatchNanos": 61318922448
+      },
+      "childSha256": "e992f9cd4811b2288025bfe2aa9aa0496788b1fe4e940d6384ec11441b7eaf46",
+      "logSha256": "a1e8db105ccc09b5ad57c7b6e19e39d4132cadcf414ca36664a06e4f87952126",
+      "runnerElapsedSeconds": 78.21016886702273,
+      "doctorSeat": 1,
+      "doctorSearch": {
+        "returnedReasons": {
+          "hold": 5,
+          "override": 5,
+          "heuristic-unsimulatable": 1,
+          "too-slow": 6,
+          "target-override": 1,
+          "kept-heuristic": 6
+        },
+        "returned": 24,
+        "started": 24,
+        "decidedByRollouts": 17,
+        "rollouts": 44
+      },
+      "missingActivators": {
+        "Steam Vents": 12,
+        "Breeding Pool": 12
+      },
+      "printedRolloutFailures": 0,
+      "printedMapMisses": 0
+    },
+    {
+      "version": "COMMANDER_ATTEMPT_V1",
+      "planDigest": "f45c0bfe73b4dfb597a5f6f17fd4acd16484cc5764fa5ef50dea2bd9247d92bb",
+      "result": {
+        "id": "0/0/control",
+        "status": "NORMAL",
+        "startingSeat": 3,
+        "winnerSeat": 3,
+        "outcome": "WIN"
+      },
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "host": {
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "architecture": "x86_64",
+          "affinityCpuCount": 3,
+          "cgroupV2Limits": [
+            {
+              "cpu.max": "200000 100000",
+              "memory.max": "8589934592"
+            }
+          ]
+        },
+        "userCpuSeconds": 107.908625,
+        "systemCpuSeconds": 5.133181,
+        "largestChildMaxRssKiB": 768944,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": 11.623096796014579,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 63.430060495011276,
+        "supervisorCleanupSeconds": 3.1764007871970534e-05,
+        "slotPreparationSeconds": 2.4264977470156737,
+        "nativeMatchNanos": 51712873264
+      },
+      "childSha256": "3676c76e9c76cc2e45f4ec45b0b9540438b08dc1c0cb59b34d8c662ab04eaf05",
+      "logSha256": "5287c7743b617a7fec13dedf84111a581a67b77da87a2ac9d2770e65cfb294e9",
+      "runnerElapsedSeconds": 68.6666296189942,
+      "doctorSeat": 1,
+      "doctorSearch": {
+        "started": 0,
+        "decidedByRollouts": 0,
+        "rollouts": 0,
+        "returnedReasons": {},
+        "returned": 0
+      },
+      "missingActivators": {},
+      "printedRolloutFailures": 0,
+      "printedMapMisses": 0
+    },
+    {
+      "version": "COMMANDER_ATTEMPT_V1",
+      "planDigest": "f45c0bfe73b4dfb597a5f6f17fd4acd16484cc5764fa5ef50dea2bd9247d92bb",
+      "result": {
+        "id": "0/1/control",
+        "status": "NORMAL",
+        "startingSeat": 3,
+        "winnerSeat": 3,
+        "outcome": "WIN"
+      },
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "host": {
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "architecture": "x86_64",
+          "affinityCpuCount": 3,
+          "cgroupV2Limits": [
+            {
+              "cpu.max": "200000 100000",
+              "memory.max": "8589934592"
+            }
+          ]
+        },
+        "userCpuSeconds": 106.283058,
+        "systemCpuSeconds": 5.474644,
+        "largestChildMaxRssKiB": 834364,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": 12.650755739974556,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 63.04862671898445,
+        "supervisorCleanupSeconds": 3.095800639130175e-05,
+        "slotPreparationSeconds": 2.6355571000021882,
+        "nativeMatchNanos": 50306644470
+      },
+      "childSha256": "9d49e8262c06d6249a6a1d98883ab056d5a2c4a1dab4aa988dc6a24604040833",
+      "logSha256": "87c7079672d4933bd917f30c3634c5cbec5bef2390b325ebcf30fde7aa32ea65",
+      "runnerElapsedSeconds": 68.96271531400271,
+      "doctorSeat": 2,
+      "doctorSearch": {
+        "returned": 0,
+        "returnedReasons": {},
+        "rollouts": 0,
+        "decidedByRollouts": 0,
+        "started": 0
+      },
+      "missingActivators": {},
+      "printedRolloutFailures": 0,
+      "printedMapMisses": 0
+    },
+    {
+      "version": "COMMANDER_ATTEMPT_V1",
+      "planDigest": "f45c0bfe73b4dfb597a5f6f17fd4acd16484cc5764fa5ef50dea2bd9247d92bb",
+      "result": {
+        "id": "0/1/candidate",
+        "status": "NORMAL",
+        "startingSeat": 3,
+        "winnerSeat": 1,
+        "outcome": "WIN"
+      },
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "host": {
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "architecture": "x86_64",
+          "affinityCpuCount": 3,
+          "cgroupV2Limits": [
+            {
+              "cpu.max": "200000 100000",
+              "memory.max": "8589934592"
+            }
+          ]
+        },
+        "userCpuSeconds": 137.792866,
+        "systemCpuSeconds": 5.89625,
+        "largestChildMaxRssKiB": 775708,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": 13.311207850987557,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 79.15139813098358,
+        "supervisorCleanupSeconds": 2.9753980925306678e-05,
+        "slotPreparationSeconds": 2.7515594879805576,
+        "nativeMatchNanos": 65733249240
+      },
+      "childSha256": "75faded003f037d10b11d46afa860fdd4da727bbf99c1c809c211aff88efd380",
+      "logSha256": "2ff41b0a0a86f20fd1a10e276b5387fc98e3a4e78206be2cc0f96688409d3798",
+      "runnerElapsedSeconds": 84.62009802801185,
+      "doctorSeat": 2,
+      "doctorSearch": {
+        "rollouts": 29,
+        "returnedReasons": {
+          "kept-heuristic": 6,
+          "override": 4,
+          "too-slow": 7
+        },
+        "returned": 17,
+        "started": 17,
+        "decidedByRollouts": 10
+      },
+      "missingActivators": {},
+      "printedRolloutFailures": 0,
+      "printedMapMisses": 0
+    },
+    {
+      "version": "COMMANDER_ATTEMPT_V1",
+      "planDigest": "f45c0bfe73b4dfb597a5f6f17fd4acd16484cc5764fa5ef50dea2bd9247d92bb",
+      "result": {
+        "id": "0/2/candidate",
+        "status": "NORMAL",
+        "startingSeat": 3,
+        "winnerSeat": 1,
+        "outcome": "WIN"
+      },
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "host": {
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "architecture": "x86_64",
+          "affinityCpuCount": 3,
+          "cgroupV2Limits": [
+            {
+              "cpu.max": "200000 100000",
+              "memory.max": "8589934592"
+            }
+          ]
+        },
+        "userCpuSeconds": 138.144053,
+        "systemCpuSeconds": 5.351501,
+        "largestChildMaxRssKiB": 753160,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": 14.155521344015142,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 81.07034679802018,
+        "supervisorCleanupSeconds": 4.338601138442755e-05,
+        "slotPreparationSeconds": 2.743302781978855,
+        "nativeMatchNanos": 66823920419
+      },
+      "childSha256": "1facb984b958e487644a288575140765c17171cbb8f35347c15abf29cdf86cbc",
+      "logSha256": "c744fc44d3b49d4ca365ef875ac22eb690f9a8b72342fa5b3dcd063086377539",
+      "runnerElapsedSeconds": 86.69881032800185,
+      "doctorSeat": 3,
+      "doctorSearch": {
+        "returnedReasons": {
+          "heuristic-unsimulatable": 5,
+          "hold": 5,
+          "too-slow": 7,
+          "override": 2,
+          "kept-heuristic": 6
+        },
+        "rollouts": 52,
+        "decidedByRollouts": 13,
+        "started": 25,
+        "returned": 25
+      },
+      "missingActivators": {
+        "Steam Vents": 12
+      },
+      "printedRolloutFailures": 5,
+      "printedMapMisses": 13
+    },
+    {
+      "version": "COMMANDER_ATTEMPT_V1",
+      "planDigest": "f45c0bfe73b4dfb597a5f6f17fd4acd16484cc5764fa5ef50dea2bd9247d92bb",
+      "result": {
+        "id": "0/2/control",
+        "status": "NORMAL",
+        "startingSeat": 3,
+        "winnerSeat": 2,
+        "outcome": "WIN"
+      },
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "host": {
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "architecture": "x86_64",
+          "affinityCpuCount": 3,
+          "cgroupV2Limits": [
+            {
+              "cpu.max": "200000 100000",
+              "memory.max": "8589934592"
+            }
+          ]
+        },
+        "userCpuSeconds": 88.66874,
+        "systemCpuSeconds": 5.120497,
+        "largestChildMaxRssKiB": 788596,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": 15.3397982599854,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 52.27386577098514,
+        "supervisorCleanupSeconds": 4.9519992899149656e-05,
+        "slotPreparationSeconds": 2.7246559649938717,
+        "nativeMatchNanos": 36851351723
+      },
+      "childSha256": "8c1aa628ff74da42857448f88d43b607314ddbadd591ed63599e3954d6830963",
+      "logSha256": "8cd57941868e6089b8062019255ac49afbc5e6b8c6dd4b4107ba68024df3c0d7",
+      "runnerElapsedSeconds": 57.961656669009244,
+      "doctorSeat": 3,
+      "doctorSearch": {
+        "returned": 0,
+        "returnedReasons": {},
+        "rollouts": 0,
+        "decidedByRollouts": 0,
+        "started": 0
+      },
+      "missingActivators": {},
+      "printedRolloutFailures": 0,
+      "printedMapMisses": 0
+    },
+    {
+      "version": "COMMANDER_ATTEMPT_V1",
+      "planDigest": "f45c0bfe73b4dfb597a5f6f17fd4acd16484cc5764fa5ef50dea2bd9247d92bb",
+      "result": {
+        "id": "0/3/control",
+        "status": "NORMAL",
+        "startingSeat": 3,
+        "winnerSeat": 3,
+        "outcome": "WIN"
+      },
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "host": {
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "architecture": "x86_64",
+          "affinityCpuCount": 3,
+          "cgroupV2Limits": [
+            {
+              "cpu.max": "200000 100000",
+              "memory.max": "8589934592"
+            }
+          ]
+        },
+        "userCpuSeconds": 80.41707099999999,
+        "systemCpuSeconds": 4.61953,
+        "largestChildMaxRssKiB": 736296,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": 12.610278003005078,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 47.68801094201626,
+        "supervisorCleanupSeconds": 0.00017495799693278968,
+        "slotPreparationSeconds": 2.502394427981926,
+        "nativeMatchNanos": 34988747311
+      },
+      "childSha256": "3dd55f77f14f8d98deb8eb3e844249c0590788adb53209ff3148281bc497e325",
+      "logSha256": "11d169f9bb8fff23abf4f6e99e12fb38ea34bd6f40589dd944908cb60269a692",
+      "runnerElapsedSeconds": 52.89203357198858,
+      "doctorSeat": 4,
+      "doctorSearch": {
+        "rollouts": 0,
+        "returnedReasons": {},
+        "returned": 0,
+        "started": 0,
+        "decidedByRollouts": 0
+      },
+      "missingActivators": {},
+      "printedRolloutFailures": 0,
+      "printedMapMisses": 0
+    },
+    {
+      "version": "COMMANDER_ATTEMPT_V1",
+      "planDigest": "f45c0bfe73b4dfb597a5f6f17fd4acd16484cc5764fa5ef50dea2bd9247d92bb",
+      "result": {
+        "id": "0/3/candidate",
+        "status": "NORMAL",
+        "startingSeat": 3,
+        "winnerSeat": 3,
+        "outcome": "WIN"
+      },
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "host": {
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "architecture": "x86_64",
+          "affinityCpuCount": 3,
+          "cgroupV2Limits": [
+            {
+              "cpu.max": "200000 100000",
+              "memory.max": "8589934592"
+            }
+          ]
+        },
+        "userCpuSeconds": 119.990537,
+        "systemCpuSeconds": 5.073955,
+        "largestChildMaxRssKiB": 830420,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": 11.698139493004419,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 71.04368657199666,
+        "supervisorCleanupSeconds": 4.787198849953711e-05,
+        "slotPreparationSeconds": 2.800667682022322,
+        "nativeMatchNanos": 59243504444
+      },
+      "childSha256": "4e106b774c277ac1ab50fd7e81a1f4cd3821a59c65ecf8761eb0f988f0e94094",
+      "logSha256": "d3008d769b71ec26723865087865558d031b91a7c17450c3a483641e2145b5bd",
+      "runnerElapsedSeconds": 76.9320068419911,
+      "doctorSeat": 4,
+      "doctorSearch": {
+        "rollouts": 50,
+        "returnedReasons": {
+          "too-slow": 6,
+          "hold": 12,
+          "heuristic-unsimulatable": 1,
+          "kept-heuristic": 5,
+          "override": 1
+        },
+        "returned": 25,
+        "started": 25,
+        "decidedByRollouts": 18
+      },
+      "missingActivators": {
+        "Fiery Islet": 6,
+        "Stomping Ground": 12,
+        "Breeding Pool": 24
+      },
+      "printedRolloutFailures": 2,
+      "printedMapMisses": 0
+    }
+  ],
+  "jvm": {
+    "vmName": "OpenJDK 64-Bit Server VM",
+    "runtimeVersion": "21.0.12.1+1-1-deb13u1-Debian",
+    "maxHeapBytes": 1073741824,
+    "availableProcessors": 2
+  },
+  "deadlines": {
+    "version": "COMMANDER_DEADLINE_REPORT_V1",
+    "planDigest": "f45c0bfe73b4dfb597a5f6f17fd4acd16484cc5764fa5ef50dea2bd9247d92bb",
+    "partition": "development",
+    "condition": "H/M",
+    "wallSeconds": 120,
+    "gameSeconds": 90,
+    "arms": {
+      "control": {
+        "statuses": {
+          "NORMAL": 4
+        },
+        "observedReleases": 4,
+        "shortenedWindows": 0,
+        "timeoutsByDeadline": {}
+      },
+      "candidate": {
+        "statuses": {
+          "NORMAL": 4
+        },
+        "observedReleases": 4,
+        "shortenedWindows": 0,
+        "timeoutsByDeadline": {}
+      }
+    },
+    "completion": {
+      "assignedPairs": 4,
+      "both": 4,
+      "controlOnly": 0,
+      "candidateOnly": 0,
+      "neither": 0
+    },
+    "pairs": [
+      {
+        "block": 0,
+        "rotation": 0,
+        "focalSeat": 1,
+        "candidate": {
+          "status": "NORMAL",
+          "releaseSeconds": 11.337744830001611,
+          "gameWindowSeconds": 90,
+          "deadlineObserved": null
+        },
+        "control": {
+          "status": "NORMAL",
+          "releaseSeconds": 11.623096796014579,
+          "gameWindowSeconds": 90,
+          "deadlineObserved": null
+        }
+      },
+      {
+        "block": 0,
+        "rotation": 1,
+        "focalSeat": 2,
+        "control": {
+          "status": "NORMAL",
+          "releaseSeconds": 12.650755739974556,
+          "gameWindowSeconds": 90,
+          "deadlineObserved": null
+        },
+        "candidate": {
+          "status": "NORMAL",
+          "releaseSeconds": 13.311207850987557,
+          "gameWindowSeconds": 90,
+          "deadlineObserved": null
+        }
+      },
+      {
+        "block": 0,
+        "rotation": 2,
+        "focalSeat": 3,
+        "candidate": {
+          "status": "NORMAL",
+          "releaseSeconds": 14.155521344015142,
+          "gameWindowSeconds": 90,
+          "deadlineObserved": null
+        },
+        "control": {
+          "status": "NORMAL",
+          "releaseSeconds": 15.3397982599854,
+          "gameWindowSeconds": 90,
+          "deadlineObserved": null
+        }
+      },
+      {
+        "block": 0,
+        "rotation": 3,
+        "focalSeat": 4,
+        "control": {
+          "status": "NORMAL",
+          "releaseSeconds": 12.610278003005078,
+          "gameWindowSeconds": 90,
+          "deadlineObserved": null
+        },
+        "candidate": {
+          "status": "NORMAL",
+          "releaseSeconds": 11.698139493004419,
+          "gameWindowSeconds": 90,
+          "deadlineObserved": null
+        }
+      }
+    ]
+  },
+  "resources": {
+    "version": "COMMANDER_RESOURCE_REPORT_V1",
+    "planDigest": "f45c0bfe73b4dfb597a5f6f17fd4acd16484cc5764fa5ef50dea2bd9247d92bb",
+    "partition": "development",
+    "condition": "H/M",
+    "arms": {
+      "control": {
+        "assigned": 4,
+        "completed": 4,
+        "completionRate": 1.0,
+        "statuses": {
+          "NORMAL": 4
+        },
+        "withoutProcessEvidence": 0,
+        "byHostView": [
+          {
+            "host": {
+              "os": "Linux",
+              "kernel": "6.18.64",
+              "architecture": "x86_64",
+              "affinityCpuCount": 3,
+              "cgroupV2Limits": [
+                {
+                  "cpu.max": "200000 100000",
+                  "memory.max": "8589934592"
+                }
+              ]
+            },
+            "observedProcesses": 4,
+            "statuses": {
+              "NORMAL": 4
+            },
+            "timeoutClocks": {},
+            "totalLaunchToReapSeconds": 226.44056392699713,
+            "totalChildCpuSeconds": 403.625346,
+            "launchToReapSeconds": {
+              "observed": 4,
+              "median": 57.661246244984795,
+              "p95": 63.430060495011276,
+              "maximum": 63.430060495011276
+            },
+            "normalLaunchToReapSeconds": {
+              "observed": 4,
+              "median": 57.661246244984795,
+              "p95": 63.430060495011276,
+              "maximum": 63.430060495011276
+            },
+            "normalReleaseToReapSeconds": {
+              "observed": 4,
+              "median": 43.66596924500482,
+              "p95": 51.8069636989967,
+              "maximum": 51.8069636989967
+            },
+            "slotPreparationSeconds": {
+              "observed": 4,
+              "median": 2.568975763992057,
+              "p95": 2.7246559649938717,
+              "maximum": 2.7246559649938717
+            },
+            "nativeMatchSeconds": {
+              "observed": 4,
+              "median": 43.5789980965,
+              "p95": 51.712873264,
+              "maximum": 51.712873264
+            },
+            "supervisorCleanupSeconds": {
+              "observed": 4,
+              "median": 4.0642000385560095e-05,
+              "p95": 0.00017495799693278968,
+              "maximum": 0.00017495799693278968
+            },
+            "launchToGameSeconds": {
+              "observed": 4,
+              "median": 12.630516871489817,
+              "p95": 15.3397982599854,
+              "maximum": 15.3397982599854
+            },
+            "childCpuSeconds": {
+              "observed": 4,
+              "median": 102.7734695,
+              "p95": 113.04180600000001,
+              "maximum": 113.04180600000001
+            },
+            "largestChildMaxRssKiB": {
+              "observed": 4,
+              "median": 778770.0,
+              "p95": 834364,
+              "maximum": 834364
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "assigned": 4,
+        "completed": 4,
+        "completionRate": 1.0,
+        "statuses": {
+          "NORMAL": 4
+        },
+        "withoutProcessEvidence": 0,
+        "byHostView": [
+          {
+            "host": {
+              "os": "Linux",
+              "kernel": "6.18.64",
+              "architecture": "x86_64",
+              "affinityCpuCount": 3,
+              "cgroupV2Limits": [
+                {
+                  "cpu.max": "200000 100000",
+                  "memory.max": "8589934592"
+                }
+              ]
+            },
+            "observedProcesses": 4,
+            "statuses": {
+              "NORMAL": 4
+            },
+            "timeoutClocks": {},
+            "totalLaunchToReapSeconds": 304.0042234690045,
+            "totalChildCpuSeconds": 542.997327,
+            "launchToReapSeconds": {
+              "observed": 4,
+              "median": 75.94509504949383,
+              "p95": 81.07034679802018,
+              "maximum": 81.07034679802018
+            },
+            "normalLaunchToReapSeconds": {
+              "observed": 4,
+              "median": 75.94509504949383,
+              "p95": 81.07034679802018,
+              "maximum": 81.07034679802018
+            },
+            "normalReleaseToReapSeconds": {
+              "observed": 4,
+              "median": 63.620618708999245,
+              "p95": 66.91482545400504,
+              "maximum": 66.91482545400504
+            },
+            "slotPreparationSeconds": {
+              "observed": 4,
+              "median": 2.7474311349797063,
+              "p95": 2.800667682022322,
+              "maximum": 2.800667682022322
+            },
+            "nativeMatchSeconds": {
+              "observed": 4,
+              "median": 63.52608584400001,
+              "p95": 66.823920419,
+              "maximum": 66.823920419
+            },
+            "supervisorCleanupSeconds": {
+              "observed": 4,
+              "median": 4.562899994198233e-05,
+              "p95": 0.00014358002226799726,
+              "maximum": 0.00014358002226799726
+            },
+            "launchToGameSeconds": {
+              "observed": 4,
+              "median": 12.504673671995988,
+              "p95": 14.155521344015142,
+              "maximum": 14.155521344015142
+            },
+            "childCpuSeconds": {
+              "observed": 4,
+              "median": 137.12185950000003,
+              "p95": 143.689116,
+              "maximum": 143.689116
+            },
+            "largestChildMaxRssKiB": {
+              "observed": 4,
+              "median": 803064.0,
+              "p95": 932288,
+              "maximum": 932288
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rotations": {
+    "version": "COMMANDER_ROTATIONS_V1",
+    "planDigest": "f45c0bfe73b4dfb597a5f6f17fd4acd16484cc5764fa5ef50dea2bd9247d92bb",
+    "partition": "development",
+    "condition": "H/M",
+    "decks": {
+      "A": {
+        "deckSha256": "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+        "commanders": [
+          "The Thirteenth Doctor",
+          "Yasmin Khan"
+        ]
+      },
+      "B": {
+        "deckSha256": "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+        "commanders": [
+          "Atarka, World Render"
+        ]
+      },
+      "C": {
+        "deckSha256": "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5",
+        "commanders": [
+          "Emmara, Soul of the Accord"
+        ]
+      },
+      "D": {
+        "deckSha256": "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0",
+        "commanders": [
+          "Y'shtola, Night's Blessed"
+        ]
+      }
+    },
+    "arms": {
+      "control": {
+        "assigned": 4,
+        "verifiedGames": 4,
+        "draws": 0,
+        "unknownStarts": 0,
+        "statuses": {
+          "NORMAL": 4
+        },
+        "byDeck": {
+          "A": {
+            "starts": 1,
+            "wins": 0,
+            "winsWhenStarting": 0,
+            "unknownWhenStarting": 0
+          },
+          "B": {
+            "starts": 1,
+            "wins": 2,
+            "winsWhenStarting": 1,
+            "unknownWhenStarting": 0
+          },
+          "C": {
+            "starts": 1,
+            "wins": 1,
+            "winsWhenStarting": 1,
+            "unknownWhenStarting": 0
+          },
+          "D": {
+            "starts": 1,
+            "wins": 1,
+            "winsWhenStarting": 1,
+            "unknownWhenStarting": 0
+          }
+        },
+        "games": [
+          {
+            "id": "0/0/control",
+            "seed": 206498640024586,
+            "seats": [
+              "A",
+              "C",
+              "D",
+              "B"
+            ],
+            "status": "NORMAL",
+            "startingSeat": 3,
+            "startingDeck": "D",
+            "outcome": "WIN",
+            "winnerSeat": 3,
+            "winningDeck": "D"
+          },
+          {
+            "id": "0/1/control",
+            "seed": 206498640024586,
+            "seats": [
+              "B",
+              "A",
+              "C",
+              "D"
+            ],
+            "status": "NORMAL",
+            "startingSeat": 3,
+            "startingDeck": "C",
+            "outcome": "WIN",
+            "winnerSeat": 3,
+            "winningDeck": "C"
+          },
+          {
+            "id": "0/2/control",
+            "seed": 206498640024586,
+            "seats": [
+              "D",
+              "B",
+              "A",
+              "C"
+            ],
+            "status": "NORMAL",
+            "startingSeat": 3,
+            "startingDeck": "A",
+            "outcome": "WIN",
+            "winnerSeat": 2,
+            "winningDeck": "B"
+          },
+          {
+            "id": "0/3/control",
+            "seed": 206498640024586,
+            "seats": [
+              "C",
+              "D",
+              "B",
+              "A"
+            ],
+            "status": "NORMAL",
+            "startingSeat": 3,
+            "startingDeck": "B",
+            "outcome": "WIN",
+            "winnerSeat": 3,
+            "winningDeck": "B"
+          }
+        ]
+      },
+      "candidate": {
+        "assigned": 4,
+        "verifiedGames": 4,
+        "draws": 0,
+        "unknownStarts": 0,
+        "statuses": {
+          "NORMAL": 4
+        },
+        "byDeck": {
+          "A": {
+            "starts": 1,
+            "wins": 0,
+            "winsWhenStarting": 0,
+            "unknownWhenStarting": 0
+          },
+          "B": {
+            "starts": 1,
+            "wins": 2,
+            "winsWhenStarting": 1,
+            "unknownWhenStarting": 0
+          },
+          "C": {
+            "starts": 1,
+            "wins": 0,
+            "winsWhenStarting": 0,
+            "unknownWhenStarting": 0
+          },
+          "D": {
+            "starts": 1,
+            "wins": 2,
+            "winsWhenStarting": 1,
+            "unknownWhenStarting": 0
+          }
+        },
+        "games": [
+          {
+            "id": "0/0/candidate",
+            "seed": 206498640024586,
+            "seats": [
+              "A",
+              "C",
+              "D",
+              "B"
+            ],
+            "status": "NORMAL",
+            "startingSeat": 3,
+            "startingDeck": "D",
+            "outcome": "WIN",
+            "winnerSeat": 3,
+            "winningDeck": "D"
+          },
+          {
+            "id": "0/1/candidate",
+            "seed": 206498640024586,
+            "seats": [
+              "B",
+              "A",
+              "C",
+              "D"
+            ],
+            "status": "NORMAL",
+            "startingSeat": 3,
+            "startingDeck": "C",
+            "outcome": "WIN",
+            "winnerSeat": 1,
+            "winningDeck": "B"
+          },
+          {
+            "id": "0/2/candidate",
+            "seed": 206498640024586,
+            "seats": [
+              "D",
+              "B",
+              "A",
+              "C"
+            ],
+            "status": "NORMAL",
+            "startingSeat": 3,
+            "startingDeck": "A",
+            "outcome": "WIN",
+            "winnerSeat": 1,
+            "winningDeck": "D"
+          },
+          {
+            "id": "0/3/candidate",
+            "seed": 206498640024586,
+            "seats": [
+              "C",
+              "D",
+              "B",
+              "A"
+            ],
+            "status": "NORMAL",
+            "startingSeat": 3,
+            "startingDeck": "B",
+            "outcome": "WIN",
+            "winnerSeat": 3,
+            "winningDeck": "B"
+          }
+        ]
+      }
+    }
+  }
+}

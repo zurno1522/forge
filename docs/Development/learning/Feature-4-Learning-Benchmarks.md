@@ -346,7 +346,7 @@ policy patch. Keep their qualification in these concrete campaign prerequisites:
   records results by starter and winning deck. A separate first-run control
   verified eight shipped resource trees. The [independent controls](Commander-Corpus-and-Rotation.md#independent-heuristic-rotations)
   filled the remaining opponent orders. The [convoke replays](Commander-Corpus-and-Rotation.md#convoke-payment-review)
-  reuse one of those seeds. The local inventory reserves 67 seeds including all three Clash blocks.
+  reuse one of those seeds. The local inventory reserves 68 seeds including the paired owner deadline block.
   **F4-E2-T1-ST6 Complete (scoped)** for [manual development snapshots](../assessments/F4-E2-T1/clash-2026-12-18/README.md).
   All 16 lists passed inspection. The owner's original and regular Commander
   revisions share the same playable pool. ST3 retains the split audit.
@@ -855,9 +855,28 @@ The first owner pair moved from candidate only to both when the control
 receipt arrived. Both received all 90 seconds. ST3 retains the final
 eight-slot reconciliation and clock review.
 
+**ST3 owner deadline review complete (scoped).** All four
+[matched rotations](Commander-Runner-Qualification.md#paired-owner-deadline-block)
+finished with full game windows. Keep limits. Reserve seed 206498640024586
+for development including follow-up diagnostics.
+
 **F4-E1-T15 In progress, missing activator during land evaluation.** The
 first search game logged 12 warnings each for Steam Vents and Breeding
 Pool. Identify the calling path with an isolated diagnostic after the
 scheduled launches. Check native behavior and activator lifetime before
 attributing an effect to the warnings. Correct confirmed caller mistakes
 without changing card scripts, global fallback behavior or the pinned runs.
+
+**Gap review after eight launches.** Resolve the two demonstrated rollout
+exceptions before T15. Keep diagnostic replays separate from the frozen
+block. Check upstream and exercise the native paths before and after each
+repair.
+
+1. **F4-E1-T16** Determine why Emmara cannot be mapped during commander
+   damage copy. Preserve live commander damage and strict mapping errors.
+2. **F4-E1-T17** Trace the missing cast ability when a player leaves a
+   simulation. Preserve stack ownership and controller cleanup.
+3. **F4-E1-T15** Trace missing land activators and verify caller behavior.
+4. **F4-E4-T1-ST12** Review visibility of fallback in completed searches.
+   Printed exceptions are capped. Check how much existing child evidence
+   can distinguish before proposing changes to benchmark formats.

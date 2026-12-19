@@ -104,16 +104,14 @@ They provide no strength estimate for the replacement lists.
    verified all 20 controls, four replays and the original Doctor pool.
    All 12 families are known. External history and power qualification
    remain open before any split freeze.
-   **Current, F4-E4-T1-ST3.** Check completion and deadlines on the
-   owner workload before spending more games on opponent changes.
-   Compare matched baseline and search arms under the existing
-   [resource design](Commander-Runner-Qualification.md#resource-calibration).
-   Use the [bounded owner check](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st3--owner-deadline-check).
-   **F4-E4-T1-ST11 Complete (scoped).** [Paired deadline reporting](Commander-Runner-Qualification.md#paired-deadline-review)
-   passed the focused review. Finish the block on the frozen build,
-   then check the missing activator warnings under **F4-E1-T15** before
-   any further workload. Hardware retesting and formal campaigns
-   remain deferred. ST3 retains pod selection after that review.
+   **F4-E4-T1-ST3 and ST11 Complete (scoped).** The
+   [paired owner check](Commander-Runner-Qualification.md#paired-owner-deadline-block)
+   verified four matched completions with full game windows. Keep limits.
+   **Current, F4-E1-T16** backport the upstream multiplayer copy fix,
+   then **T17** investigate missing cast state during elimination, **T15**
+   resolve land activator warnings and **F4-E4-T1-ST12** assess fallback
+   visibility. F4-E2-T1-ST3 retains pod selection after review.
+   Hardware retesting and formal campaigns remain deferred.
 3. **F4-E2-T2 Planned** extends testing to rotating opponents and separately
    reserved families. F4-E3-T2 owns the later matchup and card analysis.
    Both need a defined field and sampling plan before use.
@@ -189,7 +187,7 @@ development lists. Power selection and the final split audit remain. The remaini
    payment behavior only. Keep these lists for development and preserve
    all earlier results separately. Further hardware testing is deferred by user direction.
    The [seed inventory](Commander-Corpus-and-Rotation.md#retained-seed-inventory)
-   now reserves 67 seeds, including all three Clash blocks. Local history review found 23 additional exposures
+   now reserves 68 seeds, including the paired owner deadline block. Local history review found 23 additional exposures
    and reserved the fresh rotation. Preflight checks gzip traces and every
    V1/V2 export input. Externally retained histories and empty outputs still
    require source review before freezing any evaluation split.
