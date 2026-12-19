@@ -122,8 +122,11 @@ They provide no strength estimate for the replacement lists.
    found Rogue's Passage tapped its target for mana. **F4-E1-T18**
    protected the attacker in planning and execution. **T18-ST1 Complete (scoped).**
    Signet ordering and actual payment passed the 446-case gate.
-   **Current, F4-E2-T1-ST10** check one independent owner block on
-   the combined repairs. Keep the original limits and all prior results.
+   **F4-E2-T1-ST10 Complete (scoped).** The [repaired block](Commander-Corpus-and-Rotation.md#repaired-owner-block)
+   completed four control and two search games. **Current, F4-E4-T1-ST14**
+   separate native evaluation timeout samples from game deadlines, then
+   **ST15** review the nested evaluation and rollout deadline paths.
+   Keep fixed-pod selection under F4-E2-T1-ST3 after these reviews.
    Hardware retesting and formal campaigns remain deferred.
 3. **F4-E2-T2 Planned** extends testing to rotating opponents and separately
    reserved families. F4-E3-T2 owns the later matchup and card analysis.
@@ -200,7 +203,7 @@ development lists. Power selection and the final split audit remain. The remaini
    payment behavior only. Keep these lists for development and preserve
    all earlier results separately. Further hardware testing is deferred by user direction.
    The [seed inventory](Commander-Corpus-and-Rotation.md#retained-seed-inventory)
-   now reserves 68 seeds, including the paired owner deadline block. Local history review found 23 additional exposures
+   now reserves 69 seeds, including both paired owner blocks. Local history review found 23 additional exposures
    and reserved the fresh rotation. Preflight checks gzip traces and every
    V1/V2 export input. Externally retained histories and empty outputs still
    require source review before freezing any evaluation split.

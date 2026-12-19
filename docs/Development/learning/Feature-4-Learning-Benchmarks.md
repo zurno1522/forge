@@ -346,7 +346,7 @@ policy patch. Keep their qualification in these concrete campaign prerequisites:
   records results by starter and winning deck. A separate first-run control
   verified eight shipped resource trees. The [independent controls](Commander-Corpus-and-Rotation.md#independent-heuristic-rotations)
   filled the remaining opponent orders. The [convoke replays](Commander-Corpus-and-Rotation.md#convoke-payment-review)
-  reuse one of those seeds. The local inventory reserves 68 seeds including the paired owner deadline block.
+  reuse one of those seeds. The local inventory reserves 69 seeds including both paired owner blocks.
   **F4-E2-T1-ST6 Complete (scoped)** for [manual development snapshots](../assessments/F4-E2-T1/clash-2026-12-18/README.md).
   All 16 lists passed inspection. The owner's original and regular Commander
   revisions share the same playable pool. ST3 retains the split audit.
@@ -1000,7 +1000,7 @@ filter order. The extra test now pays for Rogue's Passage with three
 Forests and Azorius Signet while leaving Kami ready to attack. All 446
 selected Java cases passed. The prior replay isolates T18 before ST1.
 
-**F4-E2-T1-ST10 Current, repaired owner pod.** Check one fresh independent
+**F4-E2-T1-ST10 Original scope, repaired owner pod.** Check one fresh independent
 H/M development block on T16, T17, T15 and T18 including filter ordering.
 The prior block predates these changes and the replays cannot substitute.
 Reinspect the fixed four registrations and resolved printings, verify
@@ -1010,3 +1010,20 @@ Default opponents and V3 dedicated child. Reconcile all eight attempts,
 search returns, deadlines and logs. Review repeated exceptions or
 payment evidence before any extension. Stop this bounded check after
 one block. No formal calibration, budget increase or split freeze.
+
+**ST10 Complete (scoped).** The [repaired block](Commander-Corpus-and-Rotation.md#repaired-owner-block)
+validated all eight receipts. Two search games hit their game deadlines.
+One of them also printed a worker timeout. The existing picker report
+cannot flag this distinction. Prioritize these two items before further
+runs. Preserve existing policy, budgets and outcome scoring.
+
+1. **F4-E4-T1-ST14** Add an opt-in offline review of native evaluation
+   timeout markers alongside search results. Distinguish missing logs,
+   absent markers, repeated samples and incomplete stacks. Test through
+   real supervised attempts and reconcile the two owner blocks. Keep
+   default output and service inputs unchanged.
+2. **F4-E4-T1-ST15** Review the interaction of the rollout, worker,
+   player and game deadlines for the observed end-step path. Check the
+   source and native tests for any correctness gap. Assign fixes only
+   for demonstrated defects. A sample alone cannot justify optimizing
+   combat prediction or changing a resource limit.

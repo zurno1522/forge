@@ -233,7 +233,7 @@ The Atarka pump assessment warning is tracked in
 ### Retained seed inventory
 
 The [development history](../assessments/F4-E2-T1/development-seeds.json)
-groups 68 reserved game seeds by evidence source. This includes game
+groups 69 reserved game seeds by evidence source. This includes game
 `seed` fields across the retained assessment JSON files, the prompt-input
 and reactive-source reviews and the earlier reservation in prepare_first_run.
 It conservatively includes earlier formats. The observation sampler uses a
@@ -1136,3 +1136,38 @@ which resolved at 1623. Y'shtola won on turn 45. Retain the original
 timeout. Scanning 20 original full traces and this replay found ten
 uncopied first-main Passage activations, only one with its target
 among the mana sources, in the original game. The replay had none.
+
+### Repaired owner block
+
+**F4-E2-T1-ST10.** The [development receipt](../assessments/F4-E2-T1/repaired-owner-block.json)
+records the production class changes at `adaaa10bb84`, fresh inspection,
+schedule, eight attempts, deadlines and activity. Verified the classpath,
+eight resource trees and four unchanged registrations including printings.
+Sampled seed 234324971772893 after excluding 68 prior reservations, opponent
+order 1 and control first. Ran serially. Physical seat 4 started throughout.
+
+| Doctor seat | Starting deck | Heuristic winner | Search winner | Search disposition |
+| --- | --- | --- | --- | --- |
+| 1 | Emmara | Atarka | Atarka | Normal |
+| 2 | Y'shtola | Y'shtola | Atarka | Normal |
+| 3 | Atarka | Atarka | Unknown | Game timeout |
+| 4 | Doctor | Atarka | Unknown | Game timeout |
+
+The full block took 565.6 seconds including preparation. Both arms got
+all 90 gameplay seconds in every slot. The control finished four games,
+the search arm two. Both timeouts were post-release game deadlines. The
+starting seats survived. No wall deadline or evaluation abandonment was
+recorded. Two verified pairs cannot measure policy improvement. The
+Doctor's assigned win fraction is 0% in the control and between 0% and
+50% in the search arm before sampling uncertainty.
+
+The two completed search games returned 38 of 38 calls, 71 rollout
+attempts and 27 decisions attributed to rollouts. Activity in the other
+two is unknown. No log printed a picker failure, missing activator,
+commander map miss or failed payment. One worker timeout appeared in
+rotation 3 during a simulated end step. Its stack sample passed through
+CountersPutAi, attack prediction and combat damage prevention. The game
+continued before the outer deadline. Neither the cause of the game
+timeout nor a regression follows from one sample on a different seed.
+Keep this block intact. Review worker evidence separately before
+more sampling or a change to budgets.
