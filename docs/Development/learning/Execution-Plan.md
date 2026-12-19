@@ -9,10 +9,11 @@ implementation work.
 
 **Current design, F1-E2-T1.** The owner selected a reusable design for
 optional choices during resolution, starting with sacrifice. The [ST1 architecture](Optional-Resolution-Choices.md)
-is complete for design. Next review visibility and safe bindings under
-F2-E3-T3. Keep the implementation
-plan separate from gameplay changes, new learning permissions and F4
-sampling. The latest Commander evidence remains the baseline below.
+and [F2-E3-T3 visibility review](Optional-Resolution-Choices.md#visibility-and-binding-review)
+are complete for design. Next specify the paired writer and reader
+contract under F1-E2-T1-ST2, including refusal of dependent answers
+when pool visibility is uncertain. Keep gameplay, model permissions
+and F4 sampling unchanged. The latest Commander evidence remains the baseline below.
 
 Development has resumed. Work the four-player Commander comparison designs in
 order and review each increment separately. The initial pod uses four known

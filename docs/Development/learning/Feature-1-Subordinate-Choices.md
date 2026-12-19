@@ -86,8 +86,9 @@ a proposed card and the resulting zone change. Verify the actual chooser
 and controller separately, including several opponents making different
 choices for one resolution. Exercise both ordinary and immediately
 lethal life loss with the native effect. Preserve existing policy and
-payment observations. Require a separate F2 review of pool visibility
-and user direction before adding this decision family or schema.
+payment observations. The [visibility review](Optional-Resolution-Choices.md#visibility-and-binding-review)
+restricts the first adapter to diagnostic use. The owner selected the
+architecture. Implementation and schema activation are separate work.
 
 | Item | Deliverable and acceptance |
 | --- | --- |

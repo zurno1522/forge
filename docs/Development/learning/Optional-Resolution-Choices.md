@@ -118,3 +118,35 @@ life loss is survivable. The recorded game alone cannot establish the
 actual pool. F2-E3-T3 owns visibility. F1-E2-T1-ST2 must settle the wire
 contract, direct application evidence and reader compatibility before
 the native implementation. These are acceptance cases for future code.
+
+## Visibility and binding review
+
+**F2-E3-T3 · Complete for design.** The first adapter is diagnostic only.
+Neither the pool nor the observed answer is a learning input, label or
+legal-action mask. Keep the generic export at `trainingReady=false`.
+The draw-count contract and its eligibility rules stay unchanged.
+
+| Question | Decision for optional sacrifice |
+| --- | --- |
+| Whose perspective applies? | Use the actual chooser at the callback. Bind that controller, affected player, ability and game by object identity. Preserve the activator separately when established. A different receiver at the second callback breaks the association. |
+| Is the source visible? | Respect the existing face-down and chooser-visibility checks in AiChoiceRecorder. A masked source uses the existing masked lifecycle with no family, pool or answer disclosure. |
+| Which pool is this? | The filtered collection computed by the effect before confirmation. A selector may never see it. Only claim that it was received when the actual selector arguments match. |
+| Which references are safe? | For this public battlefield adapter, require same-game, current, face-up, chooser-visible battlefield objects. Bind by exact object and game timestamp at capture. Reject last-known copies, foreign objects, stale incarnations and ambiguous associations. |
+| What if capture is incomplete? | Use the existing work limits and 256-reference ceiling. Withhold the whole list on incomplete proof, masking or truncation. Do not expose a hidden member through counts, positions or partial identifiers. A complete empty list requires positive observation. |
+| What survives a move? | Preserve the proposal as it was at return. Bind submitted objects to that snapshot only with a matching witness before application. Keep any post-move object separate. No lookup by recycled ID, name, event distance or final zone. |
+| What can be used for training? | No new fields. A later F2 review would need to establish permitted chooser state, the exact decision domain, safe binding and label eligibility independently for confirmation and selection. |
+
+[Existing option capture](../../../forge-ai/src/main/java/forge/ai/AiOptionInput.java)
+retains exact objects temporarily, while the [reference helper](../../../forge-ai/src/main/java/forge/ai/AiTargetChoiceRecorder.java)
+can serialize an ID and timestamp without proving visibility. Check
+visibility *before publishing* any diagnostic list. Use the same
+current-object protections as [AiInputContext](../../../forge-ai/src/main/java/forge/ai/AiInputContext.java).
+Do not retain raw witnesses after the operation or use later public
+information to fill an earlier hidden choice.
+
+**Gap found during review.** A visible ability can have a partly hidden
+pool. Source visibility alone would leak membership. F1-E2-T1-ST2 must
+specify refusal of dependent selection details too. ST3 must exercise a
+face-down candidate among public cards, a card leaving and reentering,
+a foreign equal-ID card and a controller switch. No extension to hidden
+hands follows from the discard example.

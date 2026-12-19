@@ -218,6 +218,13 @@ callback/RNG/event ordering, not just report schemas.
 | F2-E3-T2-ST2 | Complete (scoped); native V30 producer implemented. [Validation](../assessments/F2-E3-T2-ST2/validation.json): initial 128/425 overlapping case runs; [ownership follow-up](../assessments/F2-E3-T2-ST2/ownership-followup.json) fixes receiver borrowing and passes 441 selected cases, including 16 draw-count cases. Reader support accompanies publication. | Follow ST1's exact native-class/shared-helper and legacy-subclass fallback. Actual direct/wrapper/subability dispatch, role/range/null/mismatch/copy/closed/failure tests; no inferred family, clamping, hidden query or duplicate callbacks. The carrier binds arguments, not asynchronous freshness tokens. |
 | F2-E3-T2-ST3 | Complete (scoped). V30 reader, strict receipt/projection rules and report/coverage support. [Validation](../assessments/F2-E3-T2-ST3/validation.json): 476 Python tests; legacy bytes retained; actual full/filtered and engine-control checks pass. | Exact receipt/projection/actor/range and stage/basis refusal; strict legacy/unknown-version behavior, coverage/report updates and unchanged old artifacts. ST2 alone must not be consumed by an old reader. V31 producer/consumer hand-limit extension belongs to F2-E1-T3; derived eligibility/export to F2-E4-T3. |
 
+**F2-E3-T3 — Optional resolution choice visibility.** Complete for
+[design review](Optional-Resolution-Choices.md#visibility-and-binding-review).
+The first optional sacrifice adapter may describe only verified diagnostic
+evidence from the chooser's perspective. A visible source cannot authorize
+pool membership or answer disclosure. Further model permissions and
+training eligibility remain outside this task.
+
 ## F2-E4: Scoped example eligibility and versioned data contracts
 
 **Contribution:** make it possible to accept/reject a specific recorded example
