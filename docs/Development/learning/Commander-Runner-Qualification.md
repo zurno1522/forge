@@ -305,3 +305,28 @@ thread stack included FlatMonteCarloPicker.playOut and rolloutEndStep.
 Rotation 2's candidate game timed out without a marker. These logs cannot
 establish whether the same operation was slow twice. The V1 output for
 the first block was byte-identical to the earlier report.
+
+### Nested deadline review
+
+**F4-E4-T1-ST15.** The game watchdog covers the whole game. The native
+player timer covers a thinking session, keyed by game and player.
+AiController arms the calling thread with the earlier of its existing
+limit and the session deadline. FlatMonteCarloPicker limits its decision
+budget to half the remaining player time and checks twice that budget
+between playout steps. A single heuristic call can cross a rollout
+checkpoint. It is not a separately scheduled interrupt.
+
+The sampled end-step path enters a copied game's priority decision.
+The copy has a separate timer. The calling thread retains its earlier
+limit, but chooseSpellAbilitiesToPlayFromList hands only the copy's
+deadline to both Game AI Eval and Future.get. A fresh thread has no
+inherited limit. The analogous combat pool already bounds invokeAll
+by the caller's remaining time, but arms its workers with the session
+alone. Existing same-thread nesting and cancellation tests do not check
+these handoffs. Reproduce them separately under F4-E1-T19 and T19-ST1.
+
+The sample has no timestamp for the outer player's deadline. Neither
+game timeout can be attributed to these handoffs from the log alone.
+Keep cancellation, cleanup grace, rollout checkpoints and game scoring
+unchanged. Concurrent games sharing a picker in one JVM remain outside
+the runner's one-game-per-process design.

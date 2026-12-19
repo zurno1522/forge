@@ -1033,3 +1033,14 @@ stay separate from outcomes, picker messages and deadlines. Tests run
 the real parent with normal and interrupted children and exercise the
 optional local logs. All 84 runnable benchmark tests passed. Two live
 systemd user-manager tests were skipped. Default output is unchanged.
+
+**F4-E4-T1-ST15 Complete (scoped).** The [deadline review](Commander-Runner-Qualification.md#nested-deadline-review)
+found two worker boundaries that can lose the caller's earlier limit.
+Prioritize these before further fixed-pod work.
+
+1. **F4-E1-T19** Reproduce the cross-session spell evaluation handoff.
+   Keep the worker and its timed wait on the same earlier absolute
+   deadline. Verify both orderings, caller restoration and timer isolation.
+2. **F4-E1-T19-ST1** Check the corresponding attack task handoff on a
+   real pool thread. If reproduced, align the task with the bounded
+   wait. Preserve interrupt handling and ordinary unarmed calls.
