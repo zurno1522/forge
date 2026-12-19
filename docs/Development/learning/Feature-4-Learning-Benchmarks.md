@@ -978,3 +978,18 @@ logic and upstream PRs. Reproduce an intended attacker paying for its
 own evasion. Test unaffordable and payable lines through native AI planning
 and actual payment. Keep unrelated mana use, engine legality, scripts and
 noncombat choices unchanged. Review alternate sources and nested tap costs.
+
+**T18 Direct and helper payment complete (scoped).** Both direct and
+Jaspera Sentinel planning regressions failed before repair. Three cases
+passed after repair, including a different attacker freeing Kami for
+mana. Real payments use ComputerUtil.handlePlayingSpellAbility to execute
+the selected target. The generic PlaySpellAbility entry chose a different
+target during an initial test. The [replay](Commander-Corpus-and-Rotation.md#rogues-passage-payment-replay)
+confirmed the repair in the original position. [PR-020](../Upstream-PR-Candidates.md#pr-020--unblockable-target-tapped-during-mana-payment)
+tracks the native fix.
+
+**F4-E1-T18-ST1 Current.** A fourth test exposed a missed payable line
+with Azorius Signet. Of 446 selected tests, this was the only failure.
+The planner counts unavailable mana before ordering filters. Protect
+the target while considering the activation source's own tap cost and
+check both predicted and actual payment. Preserve unrelated ordering.

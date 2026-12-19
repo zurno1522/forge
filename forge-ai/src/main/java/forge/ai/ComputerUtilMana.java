@@ -670,6 +670,14 @@ public class ComputerUtilMana {
         for (Card card : convoked) {
             AiCardMemory.rememberCard(ai, card, MemorySet.PAYS_TAP_COST);
         }
+        // Precombat evasion is wasted if its attacker taps for mana or helps
+        // another source (e.g. Jaspera Sentinel) pay its tap cost.
+        final Card attacker = !effect && "MakeUnblockable".equals(sa.getParam("AILogic"))
+                && ai.getController().isAI() && ai.getGame().getPhaseHandler().is(PhaseType.MAIN1, ai)
+                ? sa.getTargetCard() : null;
+        if (attacker != null) {
+            AiCardMemory.rememberCard(ai, attacker, MemorySet.PAYS_TAP_COST);
+        }
         adjustManaCostToAvoidNegEffects(cost, sa.getHostCard(), ai);
 
         List<Mana> manaSpentToPay = test ? new ArrayList<>() : sa.getPayingMana();
@@ -847,7 +855,7 @@ public class ComputerUtilMana {
                 // A Signet-like source is about to be activated: float the mana for its own cost first,
                 // from a source the remaining cost can spare, so that its cost payment doesn't grab a
                 // land that's needed for a colored shard.
-                if (!test && !prepayFilterManaAbility(cost, sa, ai, saPayment, toPay, sourcesForShards, paymentList, effect)) {
+                if (!test && !prepayFilterManaAbility(cost, sa, ai, saPayment, toPay, sourcesForShards, paymentList, effect, attacker)) {
                     saPayment.getManaPart().clearExpressChoice();
                     saExcludeList.add(saPayment);
                     continue;
@@ -884,7 +892,7 @@ public class ComputerUtilMana {
                 }
             } else {
                 final CostPayment pay = new CostPayment(saPayment.getPayCosts(), saPayment);
-                if (!pay.payComputerCosts(new AiCostDecision(ai, saPayment, effect, true))) {
+                if (!pay.payComputerCosts(AiCostDecision.forManaAbility(ai, saPayment, effect, attacker))) {
                     // saList can be a reordered copy, so exclude through the list that is applied on every pass
                     saExcludeList.add(saPayment);
                     continue;
@@ -1080,7 +1088,7 @@ public class ComputerUtilMana {
      */
     private static boolean prepayFilterManaAbility(final ManaCostBeingPaid cost, final SpellAbility sa, final Player ai,
             final SpellAbility filter, final ManaCostShard toPay, final Multimap<ManaCostShard, SpellAbility> sourcesForShards,
-            final List<SpellAbility> paymentList, final boolean effect) {
+            final List<SpellAbility> paymentList, final boolean effect, final Card attacker) {
         final Card filterHost = filter.getHostCard();
         final ManaPool manapool = ai.getManaPool();
 
@@ -1101,7 +1109,8 @@ public class ComputerUtilMana {
             SpellAbility chosen = null;
             for (final SpellAbility m : sourcesForShards.get(shard)) {
                 final Card host = m.getHostCard();
-                if (host.equals(filterHost) || getManaToActivate(m) > 0 || tried.contains(m)) {
+                if (host.equals(filterHost) || getManaToActivate(m) > 0 || tried.contains(m)
+                        || (host.equals(attacker) && m.getPayCosts().hasTapCost())) {
                     continue;
                 }
                 m.setActivatingPlayer(ai);
@@ -1135,7 +1144,7 @@ public class ComputerUtilMana {
                 AiCardMemory.rememberCard(ai, chosen.getHostCard(), MemorySet.PAYS_TAP_COST);
             }
             if (!new CostPayment(chosen.getPayCosts(), chosen).
-                    payComputerCosts(new AiCostDecision(ai, chosen, effect, true))) {
+                    payComputerCosts(AiCostDecision.forManaAbility(ai, chosen, effect, attacker))) {
                 if (chosen.getPayCosts().hasTapCost()) {
                     AiCardMemory.forgetCard(ai, chosen.getHostCard(), MemorySet.PAYS_TAP_COST);
                 }

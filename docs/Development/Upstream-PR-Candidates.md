@@ -25,6 +25,7 @@ PR-001/002/006 historical review and upstream validation: **2026-11-14**, upstre
 | PR-017 | Count Surge of Brilliance itself when casting outside the player's hand | Reproduced in native evaluation and corrected locally. | Recheck upstream DrawAi and retain the library safety case. |
 | PR-018 | Recover a stolen spell by host during player elimination | Fixed locally and verified on a copied stack. | Recheck Game and MagicStack before proposing. |
 | PR-019 | Evaluate available mana for the intended activator | Reproduced stale and overwritten activators. | Adapt to upstream mana replacement changes before proposing. |
+| PR-020 | Reserve the intended unblockable attacker during AI mana payment | Reproduced a self-defeating Rogue's Passage activation. | Port native payment tests to current master and recheck the mana planner. |
 
 ## PR-001: temporary grants and expiry in copied games
 
@@ -499,3 +500,24 @@ the implicit query and assign activators while reflecting. Searches for
 getAvailableManaColors, getProducibleColors and mana ability activators
 found related #11504, #11809 and #12863. Upstream now handles replacement
 effects differently. Port the regressions first and recheck before filing.
+
+## PR-020 — Unblockable target tapped during mana payment
+
+F4-E1-T18. The AI can choose a creature to make unblockable in the first
+main phase and tap that creature to pay for the effect. In the [observed
+game](learning/Commander-Corpus-and-Rotation.md#precombat-decisions-before-an-uncast-doctor),
+Kami of Whispered Hopes was the only potential attacker. Its mana activated
+Rogue's Passage, leaving the AI with no attack. The rules allow the payment.
+
+Reserve the selected target for the AI's precombat MakeUnblockable
+payment. Protect it when choosing mana abilities, paying for filters
+and selecting a second creature for a tap cost. Other potential attackers
+can supply mana. Keep human autopay and the engine's legal targets intact.
+
+Reviewed ComputerUtilMana `fc4d91156525552448929e7ea5eb25a65384a887`,
+AiCostDecision `34d90ca1f9941d1f0d9df4a4526b806028abf976` and EffectAi
+`09eaa96dfa50d1f295e9311e7132c56c6954c236` upstream. The existing
+Rogue's Passage PRs #10137, #10139 and #10140 concern targeting and
+attack incentives. Searches for MakeUnblockable, Jaspera Sentinel and
+open attacker payment fixes found no superseding repair. Check current
+filter payment and tap reservations again before proposing.

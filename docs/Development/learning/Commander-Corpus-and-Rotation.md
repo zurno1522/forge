@@ -1121,3 +1121,18 @@ the 55 passes had no further second-main Doctor assessment that turn.
 
 Investigate the attacker's use for payment before changing general
 commander timing, the pod or the Doctor's card script.
+
+### Rogue's Passage payment replay
+
+**F4-E1-T18.** The [isolated replay](../assessments/F4-E2-T1/clash-passage-replay.json)
+used the reversed build with only ComputerUtilMana and AiCostDecision
+replaced. Verified the deck files, format, printings, resource and
+classpath hashes before play. The player's observations at original
+event 1505 and replay event 1507 matched exactly. The AI now reports
+CantAfford for Passage because the plan needs Kami untapped to attack.
+The engine still permits the payment. The player passed and declared
+no attackers. Kami subsequently helped cast Iraxxa from hand at 1595,
+which resolved at 1623. Y'shtola won on turn 45. Retain the original
+timeout. Scanning 20 original full traces and this replay found ten
+uncopied first-main Passage activations, only one with its target
+among the mana sources, in the original game. The replay had none.

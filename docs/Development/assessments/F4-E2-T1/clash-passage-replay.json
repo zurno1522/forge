@@ -1,0 +1,130 @@
+{
+  "scope": "Diagnostic replay of the reversed owner rotation 0 with only the two T18 classes replaced. Does not replace the original timeout.",
+  "seed": 108907648912180,
+  "originalClassPathSha256": "9995a36540c3318bd7353a50a5071f5a6d96b0bf31081164567bf31da252cb6b",
+  "diagnosticClassPathSha256": "5344a4ef7b64a961653f58277be26272f5d1a3d85522eadf766f663929fafc88",
+  "aiJarSha256": "019364b72378993b33ac3d32ef6703eea6467493ea47a0ce3e4e02e61c2298e5",
+  "changedClasses": {
+    "ComputerUtilMana": "df14c856d92498c603aeece14358b8765083d4753e6872d7cc40d801b3a6870b",
+    "AiCostDecision": "e6a0fd3368811461075ce70ba70bc7a9bb514b5fe18474f2c9f0c77d40fac19c"
+  },
+  "inspectionSha256": "6acd61a3a0f848d91ce569e0e51a16eebaf4f78c90f478063a38d82cf933b816",
+  "originalTraceSha256": "3d5ad354e877fe055b3ff53459503c4d18f70fd03d8ddc783ef0ab062be0fd5d",
+  "diagnosticTraceSha256": "11b9868e9996dbdf14ddeb3b79be5ac508677c230abe95d98f4018edc5640561",
+  "process": {
+    "version": "COMMANDER_PROCESS_V1",
+    "host": {
+      "os": "Linux",
+      "kernel": "6.18.64",
+      "architecture": "x86_64",
+      "affinityCpuCount": 3,
+      "cgroupV2Limits": [
+        {
+          "cpu.max": "200000 100000",
+          "memory.max": "8589934592"
+        }
+      ]
+    },
+    "userCpuSeconds": 112.561902,
+    "systemCpuSeconds": 4.148646,
+    "largestChildMaxRssKiB": 733032,
+    "exitCode": 0,
+    "wallTimeout": false,
+    "gameTimeout": false,
+    "launchToGameSeconds": null,
+    "descendantsReaped": 0,
+    "launchToReapSeconds": 65.98256244100048,
+    "supervisorCleanupSeconds": 7.676499080844223e-05
+  },
+  "result": {
+    "status": "NORMAL",
+    "observedGlobalTurns": 45,
+    "startingParticipantId": 3,
+    "winnerParticipantId": 3
+  },
+  "matchedObservationDigest": "6cc10e9a17c9dda96df99f56a9b9024689de008e0a58af1419efe332ed0159f0",
+  "originalDecision": 1505,
+  "replayDecision": 1507,
+  "passageStackScan": [
+    {
+      "block": "clash-controls",
+      "list": "average",
+      "rotation": 2,
+      "stack": 2240,
+      "target": 301,
+      "targetProvidedMana": false
+    },
+    {
+      "block": "clash-controls",
+      "list": "average",
+      "rotation": 2,
+      "stack": 2862,
+      "target": 301,
+      "targetProvidedMana": false
+    },
+    {
+      "block": "clash-controls",
+      "list": "average",
+      "rotation": 2,
+      "stack": 3701,
+      "target": 301,
+      "targetProvidedMana": false
+    },
+    {
+      "block": "clash-controls",
+      "list": "average",
+      "rotation": 2,
+      "stack": 4217,
+      "target": 301,
+      "targetProvidedMana": false
+    },
+    {
+      "block": "clash-reversed",
+      "list": "average",
+      "rotation": 3,
+      "stack": 1863,
+      "target": 402,
+      "targetProvidedMana": false
+    },
+    {
+      "block": "clash-reversed",
+      "list": "average",
+      "rotation": 3,
+      "stack": 3150,
+      "target": 383,
+      "targetProvidedMana": false
+    },
+    {
+      "block": "clash-reversed",
+      "list": "average",
+      "rotation": 3,
+      "stack": 4153,
+      "target": 383,
+      "targetProvidedMana": false
+    },
+    {
+      "block": "clash-reversed",
+      "list": "average",
+      "rotation": 3,
+      "stack": 7782,
+      "target": 404,
+      "targetProvidedMana": false
+    },
+    {
+      "block": "clash-reversed",
+      "list": "owner",
+      "rotation": 0,
+      "stack": 1562,
+      "target": 15,
+      "targetProvidedMana": true
+    },
+    {
+      "block": "clash-reversed",
+      "list": "owner",
+      "rotation": 0,
+      "stack": 5062,
+      "target": 410,
+      "targetProvidedMana": false
+    }
+  ]
+}

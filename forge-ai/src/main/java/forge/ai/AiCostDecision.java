@@ -48,6 +48,15 @@ public class AiCostDecision extends CostDecisionMakerBase {
         }
     }
 
+    static AiCostDecision forManaAbility(Player ai, SpellAbility ability, boolean effect, Card attacker) {
+        // The mana ability must be able to use its planned helpers, but not the attacker.
+        AiCostDecision decision = new AiCostDecision(ai, ability, effect, true);
+        if (attacker != null) {
+            decision.tapped.add(attacker);
+        }
+        return decision;
+    }
+
     @Override
     public PaymentDecision visit(CostAddMana cost) {
         int c = cost.getAbilityAmount(ability);
