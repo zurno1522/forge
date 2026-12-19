@@ -1171,3 +1171,47 @@ continued before the outer deadline. Neither the cause of the game
 timeout nor a regression follows from one sample on a different seed.
 Keep this block intact. Review worker evidence separately before
 more sampling or a change to budgets.
+
+### Flying pressure in the fixed pod
+
+**F4-E2-T1-ST11.** [Game-level review](../assessments/F4-E2-T1/clash-flying-review.json)
+of all 20 full controls on three seeds. Rechecked the trace hashes
+against the original, reversed and combined receipts. Include observed
+events before each of the three timeouts. The two dedicated blocks
+have outcomes but lack these full events. Exclude replays.
+
+Map GAME_STARTED players to registered participants. For each individual
+attacker declared against a player, match the defending player, turn
+and source ID within that attack declaration to blocks and combat hits.
+Count double strike once for whether an attack hit, adding both damage
+amounts. All positive player combat damage matched, totaling 2,235 across
+472 player-directed attacks. Attribute the attack to the declaring seat.
+For the Atarka seat count only names with an explicit K:Flying script
+line in the flying subset. This omits tokens and temporary abilities.
+Neither the keyword on that turn nor the legal blocks can be inferred.
+
+| Defender | Attacks with printed flying | Blocked | Exiled before blocks | Interrupted before damage | Hit | Damage / all combat damage received |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Emmara | 40 | 0 | 0 | 0 | 40 | 439 / 677 |
+| Doctor | 26 | 0 | 0 | 0 | 26 | 279 / 448 |
+| Y'shtola | 42 | 4 | 1 | 10 | 27 | 316 / 817 |
+
+- Emmara took these hits in 16 games, including nine of 18 recorded
+  loss turns. The Doctor took them in nine games, all on or before
+  its loss, with hits on nine of 17 loss turns. In the combined block
+  the Doctor took no Atarka combat damage and still had no observed win.
+- In reversed owner rotation 2, Emmara exiled Tyrant's Familiar attacking
+  Y'shtola with Devouring Light (3260, 3279–3280). The only other
+  missing blocker entry was also an exile by Emmara, Alphinaud attacking
+  Emmara in rotation 1 (6063, 6194–6195). Neither is an unblocked hit.
+- In reversed owner rotation 0, ten such attackers against Y'shtola
+  had no blockers at 9871. The game timed out still in the blockers
+  step after five Steel Hellkite pump resolutions. Leave damage and
+  the winner unknown.
+
+**Decision.** Keep Atarka for familiar regression. The repeat pressure
+on Emmara and the Doctor warrants one separate development comparison
+with the pinned average Isshin list. Atarka also won five of the six
+natural results in the repaired block. Those results supply no evidence
+of *how* it won. A change of opponent tests the whole matchup. It cannot
+isolate flying, establish bracket parity or fix the Doctor pilot.

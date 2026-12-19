@@ -1070,3 +1070,19 @@ separate this from actual eligibility to block. Compare exposure to
 other opponents, record missing observations, and retain each seed,
 list and timeout separately. The two dedicated blocks can inform
 outcome review only. No new games, list changes or strategy changes.
+
+**ST11 Complete (scoped).** The [flying review](Commander-Corpus-and-Rotation.md#flying-pressure-in-the-fixed-pod)
+reconciled all combat damage and both missing blocker entries. Repeated
+unblocked damage merits a separate lineup check before any adoption.
+Legal blocks and counterfactual winners remain unknown.
+
+**F4-E2-T1-ST12 Selected.** Compare the familiar Atarka and proposed
+average Isshin lineups on one fresh paired development seed. Keep the
+owner Doctor/Yasmin, Y'shtola and Emmara and all four Default heuristics.
+Use the T19-ST1 build, verify the production changes, files and resolved
+printings, randomize neighbor order and alternate which pod plays first.
+Run four seats per pod with full tracing, serially under the same 1 GiB
+heap and 90/120/8 second limits. Reconcile starts, shared opening hands,
+attacks, blocks, damage, eliminations, interactions, execution errors and
+unknowns. Stop after this block. No search, formal evaluation, policy
+change, deck adoption or extrapolation to the wider field.

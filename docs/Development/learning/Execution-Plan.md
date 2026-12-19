@@ -131,8 +131,10 @@ They provide no strength estimate for the replacement lists.
    The spell worker and timed wait now respect the earlier deadline.
    **F4-E1-T19-ST1 Complete (scoped).** The attack pool now shares the
    same limit as its wait. All 576 selected tests passed.
-   **Current, F4-E2-T1-ST11** check the fixed-pod matchup under ST3
-   against the available attack, block and damage events.
+   **F4-E2-T1-ST11 Complete (scoped).** The [combat review](Commander-Corpus-and-Rotation.md#flying-pressure-in-the-fixed-pod)
+   found persistent unblocked attacks on Emmara and the Doctor.
+   **Current, F4-E2-T1-ST12** check the average Isshin alternative in
+   one separate matched heuristic block. Keep Atarka for regression.
    Hardware retesting and formal campaigns remain deferred.
 3. **F4-E2-T2 Planned** extends testing to rotating opponents and separately
    reserved families. F4-E3-T2 owns the later matchup and card analysis.
