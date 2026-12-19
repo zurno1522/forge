@@ -150,3 +150,107 @@ specify refusal of dependent selection details too. ST3 must exercise a
 face-down candidate among public cards, a card leaving and reentering,
 a foreign equal-ID card and a controller switch. No extension to hidden
 hands follows from the discard example.
+
+## Writer and reader contract
+
+**F1-E2-T1-ST2 · Proposed wire format, design only.** Reuse the existing
+`AI_SUBORDINATE_CHOICE` start and terminal records, their V1 per-record
+envelope and the existing choice ID namespace. Add exactly one visible
+type `RESOLUTION_CHOICE` and boundary `OPTIONAL_PERMANENT_SACRIFICE`.
+The family discriminator selects a closed payload. Adding another
+boundary requires its own validator. Keep run-level schema declarations
+and input profiles separate from this family version.
+
+**Start.** Require stage `RESOLUTION`, an original AI chooser and
+`entryLocation` at `BEFORE_OPERATION` on rules state when captured.
+The effect owns this timing. Do not label a hypothetical call as a real
+resolution based on a busy stack. Preserve the existing unknown entry
+reasons. Omit model input context in this diagnostic version. Source
+masking overrides the entire visible variant, including its payload.
+
+The following two fragments illustrate the contents of `options` and
+`selection` respectively. They are synthetic. The archived Fandaniel
+trace did not contain these observations.
+
+```json
+{
+  "version": 1,
+  "affectedPlayerId": 2,
+  "activatingPlayerId": 1,
+  "minimum": 0,
+  "maximum": 1,
+  "eligible": [{"type": "CARD", "id": 42, "gameTimestamp": 17}]
+}
+```
+
+```json
+{
+  "confirmed": true,
+  "selector": "RETURNED",
+  "proposed": [],
+  "submitted": [],
+  "returned": []
+}
+```
+
+The first adapter accepts only minimum zero and a positive Java int
+maximum. The options object has exactly the five illustrated keys. Require integer
+player IDs when present and reject booleans in integer fields.
+Preserve the affected player separately from chooserPlayerId.
+The initial ordinary native path requires matching chooser and affected
+player with the same controller. The activator may be different or
+unknown. Every list contains at most 256 detached card references.
+An empty array means an observed empty collection. Null means that a
+list is unavailable or inapplicable. Never encode an omitted prefix as
+an empty array. No prompt strings, life-loss forecasts or card names.
+
+**Terminal.** Use the standard terminal fields and elapsed interval for
+the whole operation. A normal completion can include a false confirmation.
+Keep each step independent, including the empty batch the native effect
+may still pass to the application after declining.
+
+| Observation | Terminal representation |
+| --- | --- |
+| Confirmation declined | COMPLETED, confirmed false, selector SKIPPED and proposed null. |
+| Selector returned a collection | COMPLETED, confirmed true, selector RETURNED and proposed in native order, including an empty list. |
+| Selector returned null | Preserve the native null. If the operation finishes normally use selector NULL_RETURN and proposed null. If processing it throws, apply the error rule. |
+| Confirmation, selection or application threw | ERROR with null selection. Preserve original propagation. The terminal cannot prove which step failed. |
+| Hidden source | Existing MASKED_CHOICE options, unavailable hidden entry and null terminal selection. |
+| Pool unsafe at entry | Eligible null. Suppress the entire dependent answer with a null selection on completion. |
+| Later binding lost or projection unavailable | Keep a safe start. Withhold the affected answer and any dependent lists. Use null selection if even the callback result is uncertain. |
+| Closure before terminal | Preserve an incomplete start under the existing cutoff rules. Never invent a decline or an application result. |
+
+A visible, available answer contains exactly the five illustrated fields.
+The selector is SKIPPED only for false confirmation. When confirmed,
+RETURNED requires a captured array and NULL_RETURN requires null. If
+the proposed array cannot be safely captured, withhold the entire
+selection. Also withhold it if the selector received different arguments
+or the controller changed. A missing submitted list also withholds returned. Record an
+actual submitted list immediately before the engine call. Record the
+returned list only when safe pre-move witnesses and the direct return
+establish the correspondence. Otherwise use null. Neither list proves a
+destination or a subsequent choice. A later zone change never fills it
+in. Keep independently witnessed violations of the requested bounds
+as diagnostics. Never turn a proposed card into a successful sacrifice
+by assuming the lists match.
+
+**Release together.** The [strict reader](../../../tools/decision-records/choice_events.py)
+currently enumerates known type and boundary pairs and validates terminal
+selections against their start. Add the pair, entry timing, exact payload
+shapes and terminal constraints together with the producer. Older readers
+will reject an unknown pair. Keep existing streams readable and their
+exports byte-identical. Count one wrapped operation in a single named
+[accounting cell](../Simulation-Invocation-Accounting.md) for a visible
+source. Use existing masked and unclassified accounting elsewhere.
+Keep collector receipts independent of publisher returns. Check both
+full and filtered streams without requiring a game-only event for decoding.
+
+**Review.** The current reader rejects a non-null answer on DECLINED
+or ERROR. Recording a false confirmation as DECLINED would lose the
+distinction from a skipped operation. Use COMPLETED with the actual
+boolean. ST3 must reject unknown versions, wrong stages, extra fields,
+boolean counts, invalid card references, hidden answer leaks, contradictory
+selector states, terminals without starts and duplicate terminals. Exercise
+real cancellation separately from malformed output. The first version
+leaves exact post-replacement destinations and failure-step attribution
+unavailable. A stronger claim needs separate engine evidence.

@@ -93,9 +93,9 @@ architecture. Implementation and schema activation are separate work.
 | Item | Deliverable and acceptance |
 | --- | --- |
 | F1-E2-T1-ST1 | Complete (scoped), [reusable operation design](Optional-Resolution-Choices.md). Checked confirmation, selection, application, repeated choices and bypasses against source. |
-| F1-E2-T1-ST2 | Specify the writer and reader contract after the F2-E3-T3 visibility review. Include failure, closure, masking and compatibility examples. |
-| F1-E2-T1-ST3 | Implement and test one native sacrifice path with its strict reader. Preserve callbacks, results, event order and registration of existing boundaries. |
-| F1-E2-T1-ST4 | Reconcile live full and filtered traces with native outcomes. Review legacy exports, masking, accounting and disabled overhead before considering a second family. |
+| F1-E2-T1-ST2 | Complete (scoped), [writer and reader design](Optional-Resolution-Choices.md#writer-and-reader-contract). Includes refusal, cutoff, error and compatibility rules. |
+| F1-E2-T1-ST3 | Planned. Implement and test one native sacrifice path with its strict reader. Preserve callbacks, results, event order and registration of existing boundaries. |
+| F1-E2-T1-ST4 | Planned. Reconcile live full and filtered traces with native outcomes. Review legacy exports, masking, accounting and disabled overhead before considering a second family. |
 
 ## F1-E3: Record numeric/X, payment and repeated-operation choices
 
