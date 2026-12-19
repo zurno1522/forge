@@ -109,7 +109,8 @@ They provide no strength estimate for the replacement lists.
    verified four matched completions with full game windows. Keep limits.
    **F4-E1-T16 Complete (scoped).** Backported upstream #13303. All 125
    game simulation tests passed including surviving commander damage.
-   **Current, F4-E1-T17** investigate missing cast state during elimination, then **T15**
+   **F4-E1-T17 Complete (scoped).** Copied stack cleanup passed 139 cases.
+   **Current, F4-E1-T15**
    resolve land activator warnings and **F4-E4-T1-ST12** assess fallback
    visibility. F4-E2-T1-ST3 retains pod selection after review.
    Hardware retesting and formal campaigns remain deferred.

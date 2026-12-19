@@ -906,9 +906,14 @@ public class MagicStack /* extends MyObservable */ implements Iterable<SpellAbil
     }
 
     public final SpellAbility getSpellMatchingHost(final Card host) {
+        SpellAbilityStackInstance instance = getSpellInstanceMatchingHost(host);
+        return instance == null ? null : instance.getSpellAbility();
+    }
+
+    public final SpellAbilityStackInstance getSpellInstanceMatchingHost(final Card host) {
         for (final SpellAbilityStackInstance si : stack) {
-            if (si.isSpell() && host.equals(si.getSpellAbility().getHostCard())) {
-                return si.getSpellAbility();
+            if (si.isSpell() && host.equals(si.getSourceCard())) {
+                return si;
             }
         }
         return null;

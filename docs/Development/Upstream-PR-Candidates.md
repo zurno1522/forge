@@ -23,6 +23,7 @@ PR-001/002/006 historical review and upstream validation: **2026-11-14**, upstre
 | PR-015 | Avoid expanding native AI play permissions twice | Reproduced without tracing and fixed locally. | Recheck upstream and distinct cast costs before proposing. |
 | PR-016 | Forecast attack triggers that double a creature's stats | Reproduced without tracing and corrected locally. | Include the solo attack regression and refresh upstream review before proposing. |
 | PR-017 | Count Surge of Brilliance itself when casting outside the player's hand | Reproduced in native evaluation and corrected locally. | Recheck upstream DrawAi and retain the library safety case. |
+| PR-018 | Recover a stolen spell by host during player elimination | Fixed locally and verified on a copied stack. | Recheck Game and MagicStack before proposing. |
 
 ## PR-001: temporary grants and expiry in copied games
 
@@ -465,3 +466,18 @@ the current count and retains the zero-draw rejection. PR searches for
 Surge of Brilliance, DrawAi with exile and ThisTurnCast with DrawAi found
 no superseding correction. Related results included #11486 (converge)
 and #13045 (Rogue Commander). Recheck before submission.
+
+## PR-018 — Stack cleanup after a player leaves
+
+F4-E1-T17 reproduced a null cast record for Propaganda during two
+simulated eliminations. GameCopier reconstructs a stack entry without
+casting the spell again. The card need not have a cast record. Look up
+the spell instance by host, retaining the instance setter so controller
+changes reach the view and subinstances. Do not manufacture a cast event.
+
+The three-player regression failed on getInstanceMatchingSpellAbilityID
+before repair. It checks that the copied spell returns to its controller,
+the unrelated response stays on top and the source game remains unchanged.
+Upstream Game blob `240bc2a5e1e5cce2d62581121713bdbffddf335c` still used
+the cast record. Searches for onPlayerLost, castSA and GameCopier with
+stack found no matching fix. Recheck against current master before filing.

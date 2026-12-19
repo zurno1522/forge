@@ -1091,7 +1091,8 @@ public class Game {
                     c.removeTempController(p);
                     // return stolen spells
                     if (c.isInZone(ZoneType.Stack)) {
-                        SpellAbilityStackInstance si = getStack().getInstanceMatchingSpellAbilityID(c.getCastSA());
+                        // A copied spell or simulation stack can lack a cast record.
+                        SpellAbilityStackInstance si = getStack().getSpellInstanceMatchingHost(c);
                         if (si != null) {
                             si.setActivatingPlayer(c.getController());
                         }

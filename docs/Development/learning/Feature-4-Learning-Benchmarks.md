@@ -892,3 +892,18 @@ including added assertions for active commander identity, retained damage,
 lost membership and unchanged source history. Required lookups still use
 strict mapping. No duplicate upstream proposal. Recheck the affected
 rotations after T17 and T15.
+
+**F4-E1-T17 Complete (scoped).** Both failures involved Propaganda in
+a simulation while seat 1 left. Reproduced the null cast record with a
+copied two-spell stack. [PR-018](../Upstream-PR-Candidates.md#pr-018--stack-cleanup-after-a-player-leaves)
+tracks the host lookup repair. All 139 simulation, spell choice and
+flashback cases passed. The controller changes through the existing
+instance setter. No synthetic casting or resolution, no change to
+required spell ability ID lookups. General cast history fidelity in a
+simulation remains outside this cleanup.
+
+**T15 review scope.** All 12 Steam Vents warnings in the rotation 2
+diagnostic came from TapAi evaluating an additional mana source through
+ComputerUtilCost. Exercise conditional mana under different players and
+reflected colors. Check that querying a source does not change its
+stored ability or the abilities of the lands it examines.

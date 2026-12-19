@@ -685,6 +685,40 @@ public class GameSimulationTest extends SimulationTest {
     }
 
     @Test
+    public void testEliminationReturnsStolenSpellOnCopiedStack() {
+        Game game = initAndCreateGame(false, 3);
+        Player caster = game.getPlayers().get(0);
+        Player leaving = game.getPlayers().get(1);
+        Player other = game.getPlayers().get(2);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, caster);
+        SpellAbility spell = addCardToZone("Propaganda", caster, ZoneType.Hand).getFirstSpellAbility();
+        spell.setActivatingPlayer(caster);
+        game.getStack().addAndUnfreeze(spell);
+        SpellAbility response = addCardToZone("Opt", other, ZoneType.Hand).getFirstSpellAbility();
+        response.setActivatingPlayer(other);
+        game.getStack().addAndUnfreeze(response);
+
+        GameCopier copier = new GameCopier(game).withStack(true);
+        Game copy = copier.makeCopy();
+        Card stolen = copier.find(spell.getHostCard());
+        Player thief = copier.find(leaving);
+        stolen.addTempController(thief, copy.getNextTimestamp());
+        copy.getStack().getInstanceMatchingSpellAbilityID(copier.find(spell)).setActivatingPlayer(thief);
+        AssertJUnit.assertSame(thief, stolen.getController());
+
+        thief.setLife(0, null);
+        copy.getAction().checkStateEffects(true);
+
+        AssertJUnit.assertTrue(thief.hasLost());
+        AssertJUnit.assertEquals(2, copy.getStack().size());
+        AssertJUnit.assertSame(copier.find(caster), stolen.getController());
+        AssertJUnit.assertSame(copier.find(caster), copy.getStack().getSpellMatchingHost(stolen).getActivatingPlayer());
+        AssertJUnit.assertSame(copier.find(other), copy.getStack().peek().getActivatingPlayer());
+        AssertJUnit.assertSame(caster, spell.getActivatingPlayer());
+        AssertJUnit.assertFalse(leaving.hasLost());
+    }
+
+    @Test
     public void testMarkedDamage() {
         // Marked damage is important, as it's used during the AI declare
         // attackers logic which affects game state score - since P/T boosts
