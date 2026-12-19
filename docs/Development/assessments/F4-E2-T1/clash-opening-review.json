@@ -1,0 +1,565 @@
+{
+  "scope": "Full paired controls only. Ordered first seven names and finalized name multisets compared across the three unchanged seats. Redraw shuffle seats exclude shuffles before GAME_STARTED. No substitution, filtering or replay.",
+  "pairs": [
+    {
+      "receipt": "clash-controls.json",
+      "rotation": 0,
+      "seed": 80751215571238,
+      "average": {
+        "status": "NORMAL",
+        "starter": 1,
+        "mulligans": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shuffleSeats": []
+      },
+      "owner": {
+        "status": "NORMAL",
+        "starter": 1,
+        "mulligans": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shuffleSeats": []
+      },
+      "unchangedSeats": [
+        2,
+        3,
+        4
+      ],
+      "dealtMatchSeats": [
+        2,
+        3,
+        4
+      ],
+      "keptMatchSeats": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "receipt": "clash-controls.json",
+      "rotation": 1,
+      "seed": 80751215571238,
+      "average": {
+        "status": "NORMAL",
+        "starter": 1,
+        "mulligans": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "shuffleSeats": [
+          4
+        ]
+      },
+      "owner": {
+        "status": "NORMAL",
+        "starter": 1,
+        "mulligans": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "shuffleSeats": [
+          4
+        ]
+      },
+      "unchangedSeats": [
+        1,
+        3,
+        4
+      ],
+      "dealtMatchSeats": [
+        1,
+        3,
+        4
+      ],
+      "keptMatchSeats": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "receipt": "clash-controls.json",
+      "rotation": 2,
+      "seed": 80751215571238,
+      "average": {
+        "status": "NORMAL",
+        "starter": 1,
+        "mulligans": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shuffleSeats": []
+      },
+      "owner": {
+        "status": "NORMAL",
+        "starter": 1,
+        "mulligans": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shuffleSeats": []
+      },
+      "unchangedSeats": [
+        1,
+        2,
+        4
+      ],
+      "dealtMatchSeats": [
+        1,
+        2,
+        4
+      ],
+      "keptMatchSeats": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "receipt": "clash-controls.json",
+      "rotation": 3,
+      "seed": 80751215571238,
+      "average": {
+        "status": "NORMAL",
+        "starter": 1,
+        "mulligans": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "shuffleSeats": [
+          4
+        ]
+      },
+      "owner": {
+        "status": "NORMAL",
+        "starter": 1,
+        "mulligans": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shuffleSeats": []
+      },
+      "unchangedSeats": [
+        1,
+        2,
+        3
+      ],
+      "dealtMatchSeats": [
+        1,
+        2,
+        3
+      ],
+      "keptMatchSeats": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "receipt": "clash-reversed.json",
+      "rotation": 0,
+      "seed": 108907648912180,
+      "average": {
+        "status": "NORMAL",
+        "starter": 3,
+        "mulligans": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "shuffleSeats": [
+          3
+        ]
+      },
+      "owner": {
+        "status": "TIMEOUT",
+        "starter": 3,
+        "mulligans": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "shuffleSeats": [
+          3
+        ]
+      },
+      "unchangedSeats": [
+        2,
+        3,
+        4
+      ],
+      "dealtMatchSeats": [
+        2,
+        3,
+        4
+      ],
+      "keptMatchSeats": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "receipt": "clash-reversed.json",
+      "rotation": 1,
+      "seed": 108907648912180,
+      "average": {
+        "status": "NORMAL",
+        "starter": 3,
+        "mulligans": [
+          3,
+          1,
+          0,
+          0
+        ],
+        "shuffleSeats": [
+          1,
+          2,
+          1,
+          1
+        ]
+      },
+      "owner": {
+        "status": "TIMEOUT",
+        "starter": 3,
+        "mulligans": [
+          3,
+          1,
+          0,
+          0
+        ],
+        "shuffleSeats": [
+          1,
+          2,
+          1,
+          1
+        ]
+      },
+      "unchangedSeats": [
+        1,
+        3,
+        4
+      ],
+      "dealtMatchSeats": [
+        1,
+        3,
+        4
+      ],
+      "keptMatchSeats": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "receipt": "clash-reversed.json",
+      "rotation": 2,
+      "seed": 108907648912180,
+      "average": {
+        "status": "NORMAL",
+        "starter": 3,
+        "mulligans": [
+          2,
+          3,
+          0,
+          0
+        ],
+        "shuffleSeats": [
+          1,
+          2,
+          1,
+          2,
+          2
+        ]
+      },
+      "owner": {
+        "status": "NORMAL",
+        "starter": 3,
+        "mulligans": [
+          2,
+          3,
+          0,
+          0
+        ],
+        "shuffleSeats": [
+          1,
+          2,
+          1,
+          2,
+          2
+        ]
+      },
+      "unchangedSeats": [
+        1,
+        2,
+        4
+      ],
+      "dealtMatchSeats": [
+        1,
+        2,
+        4
+      ],
+      "keptMatchSeats": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "receipt": "clash-reversed.json",
+      "rotation": 3,
+      "seed": 108907648912180,
+      "average": {
+        "status": "NORMAL",
+        "starter": 3,
+        "mulligans": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "shuffleSeats": [
+          3,
+          3
+        ]
+      },
+      "owner": {
+        "status": "NORMAL",
+        "starter": 3,
+        "mulligans": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "shuffleSeats": [
+          3,
+          3
+        ]
+      },
+      "unchangedSeats": [
+        1,
+        2,
+        3
+      ],
+      "dealtMatchSeats": [
+        1,
+        2,
+        3
+      ],
+      "keptMatchSeats": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "receipt": "clash-isshin-comparison.json",
+      "rotation": 0,
+      "seed": 17163255244618,
+      "atarka": {
+        "status": "NORMAL",
+        "starter": 4,
+        "mulligans": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "shuffleSeats": [
+          4,
+          2,
+          3
+        ]
+      },
+      "isshin": {
+        "status": "NORMAL",
+        "starter": 4,
+        "mulligans": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "shuffleSeats": [
+          4,
+          3
+        ]
+      },
+      "unchangedSeats": [
+        1,
+        3,
+        4
+      ],
+      "dealtMatchSeats": [
+        1,
+        3,
+        4
+      ],
+      "keptMatchSeats": [
+        1,
+        4
+      ]
+    },
+    {
+      "receipt": "clash-isshin-comparison.json",
+      "rotation": 1,
+      "seed": 17163255244618,
+      "atarka": {
+        "status": "NORMAL",
+        "starter": 4,
+        "mulligans": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "shuffleSeats": [
+          3
+        ]
+      },
+      "isshin": {
+        "status": "TIMEOUT",
+        "starter": 4,
+        "mulligans": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shuffleSeats": []
+      },
+      "unchangedSeats": [
+        1,
+        2,
+        4
+      ],
+      "dealtMatchSeats": [
+        1,
+        2,
+        4
+      ],
+      "keptMatchSeats": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "receipt": "clash-isshin-comparison.json",
+      "rotation": 2,
+      "seed": 17163255244618,
+      "atarka": {
+        "status": "NORMAL",
+        "starter": 4,
+        "mulligans": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "shuffleSeats": [
+          4,
+          4
+        ]
+      },
+      "isshin": {
+        "status": "NORMAL",
+        "starter": 4,
+        "mulligans": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shuffleSeats": []
+      },
+      "unchangedSeats": [
+        1,
+        2,
+        3
+      ],
+      "dealtMatchSeats": [
+        1,
+        2,
+        3
+      ],
+      "keptMatchSeats": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "receipt": "clash-isshin-comparison.json",
+      "rotation": 3,
+      "seed": 17163255244618,
+      "atarka": {
+        "status": "NORMAL",
+        "starter": 4,
+        "mulligans": [
+          0,
+          0,
+          2,
+          1
+        ],
+        "shuffleSeats": [
+          4,
+          3,
+          3
+        ]
+      },
+      "isshin": {
+        "status": "NORMAL",
+        "starter": 4,
+        "mulligans": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "shuffleSeats": [
+          4,
+          1,
+          3
+        ]
+      },
+      "unchangedSeats": [
+        2,
+        3,
+        4
+      ],
+      "dealtMatchSeats": [
+        2,
+        3,
+        4
+      ],
+      "keptMatchSeats": [
+        2,
+        4
+      ]
+    }
+  ]
+}

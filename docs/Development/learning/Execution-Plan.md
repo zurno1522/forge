@@ -136,8 +136,9 @@ They provide no strength estimate for the replacement lists.
    **F4-E2-T1-ST12 Complete (scoped).** The [Isshin comparison](Commander-Corpus-and-Rotation.md#isshin-matchup-check)
    produced three complete pairs and one interrupted game. F1-E2-T1
    records the missing optional sacrifice decision for later design.
-   **Current, F4-E2-T1-ST13** audit initial and kept hands for all paired
-   substitutions before evaluating whether to change the lineup.
+   **F4-E2-T1-ST13 Complete (scoped).** [Opening comparisons](Commander-Corpus-and-Rotation.md#initial-deals-and-kept-hands)
+   matched all initial deals but 34 of 36 kept hands across unchanged seats.
+   **Current, F4-E2-T1-ST3** reconcile exposure and review the lineup.
    Hardware retesting and formal campaigns remain deferred.
 3. **F4-E2-T2 Planned** extends testing to rotating opponents and separately
    reserved families. F4-E3-T2 owns the later matchup and card analysis.

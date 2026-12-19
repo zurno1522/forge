@@ -1286,3 +1286,34 @@ normally returns an empty proposal for an opponent's optional sacrifice
 when declining is not immediately lethal. Eight life at 13 fits that
 rule. The actual alternatives and reasoning are unknown. See the
 [proposed resolution choice review](Feature-1-Subordinate-Choices.md#f1-e2-record-targetentity-and-mode-selections).
+
+### Initial deals and kept hands
+
+**F4-E2-T1-ST13.** [Opening review](../assessments/F4-E2-T1/clash-opening-review.json)
+of all 12 pairs with full traces across three seeds. Matched trace hashes,
+registrations, seed and ordered seats to each block. Compared card names
+in draw order for each unchanged seat's first seven Library-to-Hand
+transitions. In these traces all four deals finished before any redraw.
+Matched each later pregame shuffle to that player's mulligan count and
+reproduced all 96 archived final-hand digests from sorted names including
+duplicates. Checked that a player keeping without a mulligan retained
+the original cards. Published agreement by seat without card identities.
+
+| Substitution | Same initial deals | Same kept hands |
+| --- | ---: | ---: |
+| Average Doctor to owner, original order | 12/12 | 12/12 |
+| Average Doctor to owner, reversed order | 12/12 | 12/12 |
+| Atarka to Isshin, owner list | 12/12 | 10/12 |
+
+In rotation 0 Emmara took one mulligan in each game. In the Atarka pod
+the redraw shuffles were seats 4, 2, 3. In the Isshin pod they were
+4, 3. Emmara's first seven at events 20–26 matched, but the redraws
+after events 97 and 77 differed. In rotation 3 Y'shtola took two
+mulligans in the Atarka pod and one in the Isshin pod. The Doctor
+kept the same cards across each of the four Isshin comparisons.
+
+Pair by the original seed and assignment even when a redraw diverges.
+Report observed agreement separately. Excluding these games would
+select on events after the deck change. These three blocks cannot
+estimate the probability of matching future draws. The two dedicated
+H/M blocks lack full opening traces and are outside this comparison.

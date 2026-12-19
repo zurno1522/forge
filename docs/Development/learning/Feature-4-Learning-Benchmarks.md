@@ -1102,3 +1102,9 @@ results and one timeout. No new execution defect demonstrated.
 Prioritize ST13 before interpreting the one-list change. F1-E2-T1
 owns proposed observation of optional sacrifices during resolution.
 Keep this outside V22 payment recording and current policy work.
+
+**ST13 Complete (scoped).** The [opening review](Commander-Corpus-and-Rotation.md#initial-deals-and-kept-hands)
+verified all 24 trace hashes and 96 final hands. All 36 unchanged initial
+deals and 34 kept hands matched. Preserve both differences and report
+agreement separately. Return to ST3 for the local inventory check and
+fixed-pod recommendation. Do not promote these seeds to evaluation.
