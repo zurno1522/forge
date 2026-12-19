@@ -880,3 +880,15 @@ repair.
 4. **F4-E4-T1-ST12** Review visibility of fallback in completed searches.
    Printed exceptions are capped. Check how much existing child evidence
    can distinguish before proposing changes to benchmark formats.
+
+**F4-E1-T16 Complete (scoped).** A development replay confirmed that
+Emmara's owner, seat 4, was absent from the surviving three players.
+[Upstream #13303](https://github.com/Card-Forge/forge/pull/13303)
+already fixed this. Backported its player and historical reference
+handling without the unrelated known-top-card context from newer master.
+The upstream regression failed here on an unmapped departed commander
+before repair. All 125 GameSimulationTest cases passed after repair,
+including added assertions for active commander identity, retained damage,
+lost membership and unchanged source history. Required lookups still use
+strict mapping. No duplicate upstream proposal. Recheck the affected
+rotations after T17 and T15.
