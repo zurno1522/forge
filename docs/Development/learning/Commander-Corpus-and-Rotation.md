@@ -1089,3 +1089,35 @@ Emmara converted threats into wins on the two latest heuristic blocks.
 Both Y'shtola and Atarka remain threats. Swapping only the flying deck
 would leave the timing question unresolved. Keep Isshin in reserve and
 retain the same opponents while checking the focal policy.
+
+### Precombat decisions before an uncast Doctor
+
+**F4-E2-T1-ST9.** The [action audit](../assessments/F4-E2-T1/clash-sequencing.json)
+matched each of the six source hashes and mapped actors through GAME_STARTED.
+Of 62 first-main decisions that assessed the Doctor, 55 passed and seven
+selected actions. Each of the seven has a successful execution, an uncopied
+stack addition and a resolution linked by decision, action and stack IDs.
+Each had a later second-main Doctor cost decline in the same turn. One of
+the 55 passes had no further second-main Doctor assessment that turn.
+
+- Farseek and Preordain began with two lands and one land respectively.
+  Wreck and Rebuild removed Relic of Legends. Impending Flux was cast
+  from hand. Ponder was followed by Yasmin from Command before the next
+  observed Doctor decline. Spending mana here does not demonstrate a
+  sequencing error.
+- In reversed owner seat 1 on turn 15, decision 0:537 at event 1505
+  chose Rogue's Passage. Its target was Kami of Whispered Hopes, card
+  15, the only friendly creature. The AI tapped the Passage at 1511
+  and the Kami at 1556. The stack entry at 1562 records the Kami as
+  both target and mana source. The effect resolved at 1590 without
+  fizzling. No creature attacked at 1602. No permanent remained untapped
+  at the Doctor cost decline at 1620.
+- On turn 31 the Passage instead targeted Alien Warrior Token 410.
+  Four lands paid. The token and Etali attacked. Etali's trigger at
+  5098 led to three casts from exile at 5124, 5134 and 5146. The Doctor
+  was absent. This illustrates a possible benefit of earlier deployment
+  alongside the cost of giving up another play. It cannot establish
+  the outcome of a different sequence.
+
+Investigate the attacker's use for payment before changing general
+commander timing, the pod or the Doctor's card script.

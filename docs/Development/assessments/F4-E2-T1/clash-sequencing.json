@@ -1,0 +1,272 @@
+[
+  {
+    "source": "clash-controls.json",
+    "slot": "0/1/control",
+    "traceSha256": "5e6b5bd5d8795372613a825ebfe59650285e5b33b7bf70bd7f2e072406dea505",
+    "counts": {
+      "withSecondMain": 14,
+      "passes": 11
+    },
+    "selected": [
+      {
+        "turn": 14,
+        "decision": 1424,
+        "decisionId": "1:513",
+        "actionId": "1:513:0",
+        "source": "Wreck and Rebuild",
+        "origin": "Hand",
+        "untappedBefore": [
+          "Dreamroot Cascade",
+          "Ominous Cemetery",
+          "Rockfall Vale",
+          "Laelia, the Blade Reforged",
+          "Rejuvenating Springs"
+        ],
+        "stack": 1466,
+        "manaSources": [
+          "Rockfall Vale",
+          "Dreamroot Cascade",
+          "Ominous Cemetery"
+        ],
+        "resolution": 1474,
+        "interveningSpells": [],
+        "nextDoctorMain2": 1569,
+        "untappedAtMain2": [
+          "Rejuvenating Springs"
+        ]
+      },
+      {
+        "turn": 18,
+        "decision": 2128,
+        "decisionId": "1:713",
+        "actionId": "1:713:0",
+        "source": "Impending Flux",
+        "origin": "Hand",
+        "untappedBefore": [
+          "Dreamroot Cascade",
+          "Ominous Cemetery",
+          "Rockfall Vale",
+          "Laelia, the Blade Reforged",
+          "Rejuvenating Springs"
+        ],
+        "stack": 2168,
+        "manaSources": [
+          "Rockfall Vale",
+          "Dreamroot Cascade",
+          "Ominous Cemetery"
+        ],
+        "resolution": 2187,
+        "interveningSpells": [],
+        "nextDoctorMain2": 2284,
+        "untappedAtMain2": [
+          "Rejuvenating Springs"
+        ]
+      },
+      {
+        "turn": 35,
+        "decision": 6059,
+        "decisionId": "1:1539",
+        "actionId": "1:1539:0",
+        "source": "Ponder",
+        "origin": "Hand",
+        "untappedBefore": [
+          "Dreamroot Cascade",
+          "Rockfall Vale",
+          "Rejuvenating Springs",
+          "Breeding Pool",
+          "Frost Fair Lure Fish",
+          "Fish Token",
+          "Fish Token",
+          "Cinder Glade",
+          "Sheltered Thicket"
+        ],
+        "stack": 6077,
+        "manaSources": [
+          "Dreamroot Cascade"
+        ],
+        "resolution": 6087,
+        "interveningSpells": [
+          [
+            6174,
+            "Yasmin Khan"
+          ]
+        ],
+        "nextDoctorMain2": 6182,
+        "untappedAtMain2": [
+          "Frost Fair Lure Fish",
+          "Fish Token",
+          "Fish Token",
+          "Sheltered Thicket",
+          "City of Brass",
+          "Yasmin Khan"
+        ]
+      }
+    ]
+  },
+  {
+    "source": "clash-controls.json",
+    "slot": "0/2/control",
+    "traceSha256": "efe1c73ae8bcf3abcb1c0d570feae7d25a536a4b304ca080ecd0de437c5c8749",
+    "counts": {
+      "withSecondMain": 7,
+      "passes": 7
+    },
+    "selected": []
+  },
+  {
+    "source": "clash-controls.json",
+    "slot": "0/3/control",
+    "traceSha256": "dfa7868cb8e3e709881e8596fa3ee7fdf989173f0cdd59991295a80b566e65a8",
+    "counts": {
+      "withSecondMain": 6,
+      "passes": 7,
+      "noSecondMainAssessment": 1
+    },
+    "selected": []
+  },
+  {
+    "source": "clash-reversed.json",
+    "slot": "0/0/control",
+    "traceSha256": "3d5ad354e877fe055b3ff53459503c4d18f70fd03d8ddc783ef0ab062be0fd5d",
+    "counts": {
+      "withSecondMain": 10,
+      "passes": 8
+    },
+    "selected": [
+      {
+        "turn": 15,
+        "decision": 1505,
+        "decisionId": "0:537",
+        "actionId": "0:537:0",
+        "source": "Rogue's Passage",
+        "origin": "Battlefield",
+        "untappedBefore": [
+          "Hinterland Harbor",
+          "Rogue's Passage",
+          "City of Brass",
+          "Kami of Whispered Hopes",
+          "Fiery Islet"
+        ],
+        "stack": 1562,
+        "manaSources": [
+          "Hinterland Harbor",
+          "City of Brass",
+          "Fiery Islet",
+          "Kami of Whispered Hopes"
+        ],
+        "resolution": 1590,
+        "interveningSpells": [],
+        "nextDoctorMain2": 1620,
+        "untappedAtMain2": []
+      },
+      {
+        "turn": 31,
+        "decision": 5005,
+        "decisionId": "0:1396",
+        "actionId": "0:1396:0",
+        "source": "Rogue's Passage",
+        "origin": "Battlefield",
+        "untappedBefore": [
+          "Hinterland Harbor",
+          "Rogue's Passage",
+          "City of Brass",
+          "Fiery Islet",
+          "Spire Garden",
+          "Mountain",
+          "Alien Warrior Token",
+          "Etali, Primal Storm"
+        ],
+        "stack": 5062,
+        "manaSources": [
+          "Mountain",
+          "Spire Garden",
+          "Hinterland Harbor",
+          "Fiery Islet"
+        ],
+        "resolution": 5069,
+        "interveningSpells": [
+          [
+            5124,
+            "Decaying Time Loop"
+          ],
+          [
+            5134,
+            "Queen Allenal of Ruadach"
+          ],
+          [
+            5146,
+            "Sigil of Sleep"
+          ]
+        ],
+        "nextDoctorMain2": 5271,
+        "untappedAtMain2": [
+          "City of Brass",
+          "Sigil of Sleep",
+          "Island"
+        ]
+      }
+    ]
+  },
+  {
+    "source": "clash-reversed.json",
+    "slot": "0/1/control",
+    "traceSha256": "d1fad60e2453a84eb6a011577ca2221b0becbfa99e13d3c449266cd302478061",
+    "counts": {
+      "withSecondMain": 13,
+      "passes": 12
+    },
+    "selected": [
+      {
+        "turn": 8,
+        "decision": 721,
+        "decisionId": "1:264",
+        "actionId": "1:264:0",
+        "source": "Farseek",
+        "origin": "Hand",
+        "untappedBefore": [
+          "Cinder Glade",
+          "Hinterland Harbor"
+        ],
+        "stack": 750,
+        "manaSources": [
+          "Hinterland Harbor",
+          "Cinder Glade"
+        ],
+        "resolution": 767,
+        "interveningSpells": [],
+        "nextDoctorMain2": 794,
+        "untappedAtMain2": []
+      }
+    ]
+  },
+  {
+    "source": "clash-owner-combined.json",
+    "slot": "0/1/control",
+    "traceSha256": "51e8bef09fafc4624bdaf732c1a9b411667b65fd0f763de1b661f066c8836473",
+    "counts": {
+      "withSecondMain": 11,
+      "passes": 10
+    },
+    "selected": [
+      {
+        "turn": 6,
+        "decision": 486,
+        "decisionId": "1:190",
+        "actionId": "1:190:0",
+        "source": "Preordain",
+        "origin": "Hand",
+        "untappedBefore": [
+          "Dreamroot Cascade"
+        ],
+        "stack": 504,
+        "manaSources": [
+          "Dreamroot Cascade"
+        ],
+        "resolution": 515,
+        "interveningSpells": [],
+        "nextDoctorMain2": 544,
+        "untappedAtMain2": []
+      }
+    ]
+  }
+]

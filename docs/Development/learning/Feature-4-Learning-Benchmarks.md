@@ -967,3 +967,14 @@ spending. Verify effect and trigger timing before classifying a possible
 misplay. Do not change native priorities, assume hidden legal alternatives
 or infer wins. Keep the external history audit and power qualification
 open under ST3 before freezing any split.
+
+**ST9 Complete (scoped).** The [sequencing audit](Commander-Corpus-and-Rotation.md#precombat-decisions-before-an-uncast-doctor)
+traced all seven selected actions and found one concrete payment conflict.
+Keep strategic timing comparisons under ST3.
+
+**F4-E1-T18 Current, precombat unblockable payment.** Resolve the observed
+Rogue's Passage conflict before further pod work. Check shared MakeUnblockable
+logic and upstream PRs. Reproduce an intended attacker paying for its
+own evasion. Test unaffordable and payable lines through native AI planning
+and actual payment. Keep unrelated mana use, engine legality, scripts and
+noncombat choices unchanged. Review alternate sources and nested tap costs.

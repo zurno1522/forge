@@ -117,8 +117,10 @@ They provide no strength estimate for the replacement lists.
    recorded 33 turns without a repeated timeout. Preserve both attempts.
    **F4-E2-T1-ST3 fixed-pod review complete (scoped).** The [seat and
    phase review](Commander-Corpus-and-Rotation.md#fixed-pod-review-after-the-deadline-block)
-   retains the familiar pod for development. **Current, F4-E2-T1-ST9**
-   audit sequencing before a second-main affordability decline.
+   retains the familiar pod for development. **F4-E2-T1-ST9 Complete (scoped).**
+   The [sequencing review](Commander-Corpus-and-Rotation.md#precombat-decisions-before-an-uncast-doctor)
+   found Rogue's Passage tapped its target for mana. **Current, F4-E1-T18**
+   resolve the attacker's payment conflict before more pod work.
    Hardware retesting and formal campaigns remain deferred.
 3. **F4-E2-T2 Planned** extends testing to rotating opponents and separately
    reserved families. F4-E3-T2 owns the later matchup and card analysis.
