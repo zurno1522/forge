@@ -133,8 +133,11 @@ They provide no strength estimate for the replacement lists.
    same limit as its wait. All 576 selected tests passed.
    **F4-E2-T1-ST11 Complete (scoped).** The [combat review](Commander-Corpus-and-Rotation.md#flying-pressure-in-the-fixed-pod)
    found persistent unblocked attacks on Emmara and the Doctor.
-   **Current, F4-E2-T1-ST12** check the average Isshin alternative in
-   one separate matched heuristic block. Keep Atarka for regression.
+   **F4-E2-T1-ST12 Complete (scoped).** The [Isshin comparison](Commander-Corpus-and-Rotation.md#isshin-matchup-check)
+   produced three complete pairs and one interrupted game. F1-E2-T1
+   records the missing optional sacrifice decision for later design.
+   **Current, F4-E2-T1-ST13** audit initial and kept hands for all paired
+   substitutions before evaluating whether to change the lineup.
    Hardware retesting and formal campaigns remain deferred.
 3. **F4-E2-T2 Planned** extends testing to rotating opponents and separately
    reserved families. F4-E3-T2 owns the later matchup and card analysis.

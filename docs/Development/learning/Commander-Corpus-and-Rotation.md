@@ -1215,3 +1215,74 @@ with the pinned average Isshin list. Atarka also won five of the six
 natural results in the repaired block. Those results supply no evidence
 of *how* it won. A change of opponent tests the whole matchup. It cannot
 isolate flying, establish bracket parity or fix the Doctor pilot.
+
+### Isshin matchup check
+
+**F4-E2-T1-ST12.** [Development comparison](../assessments/F4-E2-T1/clash-isshin-comparison.json)
+on `91cd792f491`. Verified the updated tracker and both AI controllers,
+classpath, resource trees, deck files, rules and resolved printings.
+The trace reports engineDirty UNKNOWN. After excluding 69 reservations,
+sampled seed 17163255244618 and opponent order 0. Replaced only average
+Atarka with average Isshin. Ran the control slots serially with Default
+heuristics, MC off, full traces, 1 GiB heap and 90/120/8 second limits.
+Atarka's lineup ran first on even rotations. All eight processes exited
+normally. All traces opened with four shuffles before GAME_STARTED.
+Seat 4 took the first turn throughout.
+
+| Doctor seat | Starting deck | Atarka pod winner (turn) | Isshin pod winner (turn) |
+| --- | --- | --- | --- |
+| 1 | Y'shtola | Y'shtola (29) | Y'shtola (36) |
+| 2 | Emmara | Atarka (33) | Unknown (timeout on 33) |
+| 3 | Atarka or Isshin | Atarka (38) | Y'shtola (32) |
+| 4 | Doctor | Y'shtola (37) | Isshin (37) |
+
+Atarka's seat dealt 107 combat damage to the Doctor and 95 to Emmara.
+Isshin's seat dealt 10 and 53 respectively, including the partial game.
+No Atarka attacker directed at Emmara was blocked. Emmara blocked four
+Isshin attackers. Of 48 Isshin attackers first observed at blocks, 43
+were attacking Emmara. Counting declarations alone would miss them.
+Emmara was first out three times in the original lineup and twice in
+the alternative. The interrupted game recorded no elimination.
+Ten of twelve shared final opening hands matched. Keep the unequal
+hands and the timeout. There are three complete pairs on one seed.
+
+**Observed play.** Rotation numbers are zero-based. Event numbers
+refer to that pod's trace.
+
+- In rotation 0 the Atarka lineup lost to Y'shtola's spell triggers.
+  The name-based count of 24 includes 14 from card 403 and ten from
+  token 480. Both dealt damage on the final turn. In the Isshin lineup,
+  Isshin attacked the Doctor alone at 1478. Mardu Ascendancy resolved
+  twice. Tokens 408 and 410 entered tapped, attacking Emmara. At 1530
+  Emmara blocked only the first. Count attackers first observed at blocks
+  separately from declarations.
+- In rotation 1 the Doctor player cast Yasmin from Command and then
+  Surge of Brilliance from exile on turn 27 in both games. Surge
+  resolved at 4093 and 4058 respectively, drawing two cards each time.
+  The Isshin game timed out during turn 33. The log records a caller
+  interruption in Future.get. The shutdown draw is unscored.
+- In rotation 2 with Atarka, Yasmin exiled Ryan Sinclair at 5028.
+  Casting Ryan triggered Paradox. Yasmin gained a counter at 5097,
+  untapped at 5154 during Team TARDIS, tapped again at 5162 and exiled
+  Confession Dial at 5169. Atarka eliminated the Doctor on turn 32.
+- In the corresponding Isshin game the Doctor player cast five spells
+  from exile and two from the graveyard. Fandaniel's four positive
+  end-step resolutions (2640, 3621, 4737, 6242) cost that player
+  4, 6, 6 and 8 life. Those losses are separate from damage. Hidden
+  Cataract discovered Beast Within, which destroyed Fandaniel at 6430.
+  Eye of Nidhogg returned and later gave Alphinaud flying. Alphinaud
+  went unblocked for four against three remaining life at 6815–6824.
+- Isshin won rotation 3 in the attackers step. Ingris Stingerquill
+  triggers dealt damage before blocks. This game completed despite one
+  worker timeout marker with no captured worker frames. Its marker
+  cannot identify the slow ability or establish why rotation 1 timed out.
+
+**Gap review.** No failed payment, missing activator, map miss or
+uncounted departure from the stack appeared in the eight reviews.
+The Fandaniel life loss demonstrates a limit of the current observations.
+SacrificeEffect uses a confirmation and then an optional permanent
+selection. SacrificeAi confirms and ComputerUtil.choosePermanentsToSacrifice
+normally returns an empty proposal for an opponent's optional sacrifice
+when declining is not immediately lethal. Eight life at 13 fits that
+rule. The actual alternatives and reasoning are unknown. See the
+[proposed resolution choice review](Feature-1-Subordinate-Choices.md#f1-e2-record-targetentity-and-mode-selections).

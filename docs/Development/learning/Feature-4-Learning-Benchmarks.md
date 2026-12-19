@@ -1086,3 +1086,19 @@ heap and 90/120/8 second limits. Reconcile starts, shared opening hands,
 attacks, blocks, damage, eliminations, interactions, execution errors and
 unknowns. Stop after this block. No search, formal evaluation, policy
 change, deck adoption or extrapolation to the wider field.
+
+**F4-E2-T1-ST13 Selected after ST12.** The first matchup used the same
+seed but Emmara kept different cards after a redraw. Before interpreting
+matchup differences, audit the initial deals and finalized hands for all
+three same-seed, one-list substitutions with full controls. Reconcile
+deck identities, seats, mulligan counts, pregame shuffles and the prior
+recorded final hand digests. Publish only agreement and counts. Keep
+unknowns separate, retain every assignment and leave the engine's random
+stream and pilot information unchanged.
+
+**ST12 Complete (scoped).** The [Isshin comparison](Commander-Corpus-and-Rotation.md#isshin-matchup-check)
+reconciled all eight trace, log and process results. Seven natural
+results and one timeout. No new execution defect demonstrated.
+Prioritize ST13 before interpreting the one-list change. F1-E2-T1
+owns proposed observation of optional sacrifices during resolution.
+Keep this outside V22 payment recording and current policy work.

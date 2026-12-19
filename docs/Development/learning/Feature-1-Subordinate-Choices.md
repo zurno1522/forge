@@ -72,6 +72,23 @@ model permission to use pool membership/count/order; that is F2-E3.
 | F1-E2-S1: Inspect observed target and entity selections | Complete (scoped). As a trace analyst, follow audited damage/removal/draw/attachment pools, controller effect/zone/spell selections and final search target applications with actual chooser and result. Original options are observed once, not regenerated after the callback. | [Targets and explicit provenance](../Simulation-Decision-Records.md#observed-subordinate-target-planning-choices), [Monte Carlo target application](../Simulation-Decision-Records.md#monte-carlo-target-operation-provenance), [entity operation](../Simulation-Multi-Entity-Operation.md), [zone operation](../Simulation-Zone-Operation-Contract.md), [named/typed variants](../Simulation-Named-Typed-Zone-Selections.md), [moving-zone variants](../Simulation-Moving-Zone-Selections.md), [spell selectors](../Simulation-Spell-Ability-Choice-Contract.md). |
 | F1-E2-S2: Inspect offered and selected mode plans | Complete (scoped). As a trace analyst, distinguish observed mode offers, definition indices and stored/returned plans, including repeats, empty/null/unmapped results and target-preservation limits. | [Mode records and limitations](../Simulation-Decision-Records.md#mode-choices), [mode boundary integration](../Simulation-Mode-Input-Context.md). Mode entry/view capture is primarily F2-E1-T1; received mode bounds are F2-E2-T1. |
 
+**F1-E2-T1 Proposed, optional sacrifices during resolution.** In the
+F4-E2-T1-ST12 Isshin game with the Doctor in seat 3, Fandaniel resolved
+at event 6242. The owner lost eight life, from 13 to five. Events
+6237–6240 describe the trigger controller's payment. They cannot say
+whether the opponent saw any eligible creatures or what the opponent
+selected. The V22 payment picker observes a different method.
+
+Before extending coverage, design an observation for SacrificeEffect's
+optional confirmation and PlayerControllerAi.choosePermanentsToSacrifice.
+Distinguish no eligible cards, declined confirmation, empty proposal,
+a proposed card and the resulting zone change. Verify the actual chooser
+and controller separately, including several opponents making different
+choices for one resolution. Exercise both ordinary and immediately
+lethal life loss with the native effect. Preserve existing policy and
+payment observations. Require a separate F2 review of pool visibility
+and user direction before adding this decision family or schema.
+
 ## F1-E3: Record numeric/X, payment and repeated-operation choices
 
 **Contribution:** distinguish proposed quantities, actual selector returns,
