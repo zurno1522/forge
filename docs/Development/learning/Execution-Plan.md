@@ -123,9 +123,10 @@ They provide no strength estimate for the replacement lists.
    protected the attacker in planning and execution. **T18-ST1 Complete (scoped).**
    Signet ordering and actual payment passed the 446-case gate.
    **F4-E2-T1-ST10 Complete (scoped).** The [repaired block](Commander-Corpus-and-Rotation.md#repaired-owner-block)
-   completed four control and two search games. **Current, F4-E4-T1-ST14**
-   separate native evaluation timeout samples from game deadlines, then
-   **ST15** review the nested evaluation and rollout deadline paths.
+   completed four control and two search games. **F4-E4-T1-ST14 Complete (scoped).**
+   The [worker report](Commander-Runner-Qualification.md#native-evaluation-timeout-review)
+   found one worker sample in 16 logs. **Current, F4-E4-T1-ST15**
+   review the nested evaluation and rollout deadline paths.
    Keep fixed-pod selection under F4-E2-T1-ST3 after these reviews.
    Hardware retesting and formal campaigns remain deferred.
 3. **F4-E2-T2 Planned** extends testing to rotating opponents and separately

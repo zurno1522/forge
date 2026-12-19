@@ -1027,3 +1027,9 @@ runs. Preserve existing policy, budgets and outcome scoring.
    source and native tests for any correctness gap. Assign fixes only
    for demonstrated defects. A sample alone cannot justify optimizing
    combat prediction or changing a resource limit.
+
+**ST14 Complete (scoped).** [Worker samples](Commander-Runner-Qualification.md#native-evaluation-timeout-review)
+stay separate from outcomes, picker messages and deadlines. Tests run
+the real parent with normal and interrupted children and exercise the
+optional local logs. All 84 runnable benchmark tests passed. Two live
+systemd user-manager tests were skipped. Default output is unchanged.

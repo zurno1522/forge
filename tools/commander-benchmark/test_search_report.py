@@ -80,3 +80,41 @@ class SearchReportTest(SlotFixture):
         receipt.write_text(json.dumps(attempt))
         with self.assertRaisesRegex(ValueError, "outcome differs"):
             self.report()
+
+    def test_worker_samples_do_not_change_game_outcomes_or_picker_counts(self):
+        self.configure("normal")
+        self.assertEqual(self.run_attempt().returncode, 0)
+        log = self.slot("0/0/candidate") / "child.log"
+        log.write_bytes(b"java.util.concurrent.TimeoutException\nAI eval thread at timeout:\r\n"
+                        b"\tat forge.ai.AiAttackController.shouldAttack(AiAttackController.java:1)\r\n"
+                        b"\tat forge.ai.ability.CountersPutAi.checkApiLogic(CountersPutAi.java:629)\r\n"
+                        b"\tat forge.ai.ability.PumpAi.canPlay(PumpAi.java:2)\n"
+                        b"AI eval thread at timeout:\n\tat forge.ai.ability.Partial")
+        baseline = self.report()
+        self.assertEqual(baseline["version"], "COMMANDER_SEARCH_REPORT_V1")
+        self.assertNotIn("unverifiedEvaluationTimeouts", baseline["games"][0])
+        report = summarize(self.plan, self.work / "runs", evaluation_timeouts=True)
+        self.assertEqual(report["version"], "COMMANDER_SEARCH_REPORT_V2")
+        game = report["games"][0]
+        self.assertEqual(game["unverifiedEvaluationTimeouts"], [
+            {"frames": 3, "firstAbilityHandler": "CountersPutAi"},
+            {"frames": 0, "firstAbilityHandler": None}])
+        self.assertEqual(game["unverifiedFailureLines"], 0)
+        self.assertEqual(game["status"], "NORMAL")
+        candidate = report["arms"]["candidate"]
+        self.assertEqual(candidate["evaluationTimeoutMarkers"], 2)
+        self.assertEqual(candidate["gamesWithEvaluationTimeoutsByStatus"], {"NORMAL": 1})
+        self.assertIsNone(report["games"][1]["unverifiedEvaluationTimeouts"])
+
+    def test_game_timeout_does_not_require_a_worker_timeout(self):
+        self.configure("v2-timeout")
+        self.assertEqual(self.run_attempt().returncode, 1)
+        log = self.slot("0/0/candidate") / "child.log"
+        log.write_bytes(b"java.util.concurrent.TimeoutException\nignored AI eval thread at timeout:\n")
+        report = summarize(self.plan, self.work / "runs", evaluation_timeouts=True)
+        self.assertEqual(report["games"][0]["unverifiedEvaluationTimeouts"], [])
+        self.assertEqual(report["games"][0]["status"], "TIMEOUT")
+        log.unlink()
+        report = summarize(self.plan, self.work / "runs", evaluation_timeouts=True)
+        self.assertIsNone(report["games"][0]["unverifiedEvaluationTimeouts"])
+        self.assertEqual(report["arms"]["candidate"]["logsObserved"], 0)

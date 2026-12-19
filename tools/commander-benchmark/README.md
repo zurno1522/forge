@@ -368,3 +368,24 @@ messages per JVM, across both individual rollouts and whole decisions.
 `unverifiedFailureLines` counts matching messages in the optional local
 `child.log`. Missing logs yield null. The parent does not authenticate
 these logs. Keep them separate from scoring and exact exception counts.
+
+### Check AI evaluation timeouts
+
+For the V2 report, add the optional flag.
+
+```bash
+python3 -B tools/commander-benchmark/search_report.py plan.json runs --evaluation-timeouts
+```
+
+Each exact `AI eval thread at timeout:` marker in a local child log
+contributes one sample. `frames` counts up to 30 consecutive complete
+Java frames. `firstAbilityHandler` identifies the first class in
+`forge.ai.ability` in that sample, or stays null. It cannot identify
+the card, player or cause of the slowdown. A truncated stack can have
+zero frames. An empty list means no marker appeared. Null means no log
+evidence was available for a published attempt.
+
+`evaluationTimeoutMarkers` counts messages. A game with two messages
+contributes only once to `gamesWithEvaluationTimeoutsByStatus`. A worker
+can time out during normal play. For the actual game or process deadline,
+consult the [paired report](#check-paired-completion-and-deadlines).

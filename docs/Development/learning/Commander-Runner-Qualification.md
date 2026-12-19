@@ -293,3 +293,15 @@ timed-out replay. Time-sensitive decisions can diverge and these are
 one seed. This check found no repeatable stall. It cannot recover the
 earlier timeout's cause or exact failure count. Leave the budget intact
 and retain deadline variability under reference calibration.
+
+### Native evaluation timeout review
+
+**F4-E4-T1-ST14.** Ran the [optional worker review](../../../tools/commander-benchmark/README.md#check-ai-evaluation-timeouts)
+against the two owner blocks. All 16 local log hashes matched their
+archived diagnostic hashes. The first eight contained no worker marker.
+The repaired build had one marker in `0/3/candidate`, 29 complete frames
+and CountersPutAi as the first ability handler. The preceding waiting
+thread stack included FlatMonteCarloPicker.playOut and rolloutEndStep.
+Rotation 2's candidate game timed out without a marker. These logs cannot
+establish whether the same operation was slow twice. The V1 output for
+the first block was byte-identical to the earlier report.

@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from report import parent_attempts
@@ -13,13 +14,36 @@ COUNTERS = ("started", "returned", "rollouts", "decidedByRollouts")
 FAILURE_PREFIX = b"Flat Monte Carlo rollout failed, using the heuristic choice instead: "
 
 
-def printed_failures(path):
-    # Logs are optional and not bound by the attempt's childSha256.
+EVALUATION_MARKER = b"AI eval thread at timeout:"
+ABILITY_FRAME = re.compile(rb"\tat forge\.ai\.ability\.([A-Za-z0-9_$]+)\.")
+
+
+def log_diagnostics(path, include_evaluations):
+    # Optional local observations only. The parent authenticates child.jsonl, not child.log.
+    failures = 0
+    samples = []
+    frames = None
     try:
         with path.open("rb") as stream:
-            return sum(line.startswith(FAILURE_PREFIX) for line in stream)
+            for line in stream:
+                failures += line.startswith(FAILURE_PREFIX)
+                if not include_evaluations:
+                    continue
+                if line.rstrip(b"\r\n") == EVALUATION_MARKER:
+                    frames = {"frames": 0, "firstAbilityHandler": None}
+                    samples.append(frames)
+                elif frames is not None:
+                    # AiController prints up to 30 frames. A kill can truncate the sample.
+                    if (frames["frames"] == 30 or not line.startswith(b"\tat ")
+                            or not line.rstrip(b"\r\n").endswith(b")")):
+                        frames = None
+                        continue
+                    frames["frames"] += 1
+                    if frames["firstAbilityHandler"] is None and (match := ABILITY_FRAME.match(line)):
+                        frames["firstAbilityHandler"] = match[1].decode("ascii")
     except FileNotFoundError:
-        return None
+        return None, None
+    return failures, samples
 
 
 def completed_search(work, slot, config, attempt):
@@ -35,7 +59,7 @@ def completed_search(work, slot, config, attempt):
             for row in activity if slot["policies"][row["seat"] - 1] == "M"]
 
 
-def summarize(plan, runs):
+def summarize(plan, runs, *, evaluation_timeouts=False):
     schedule = build_schedule(plan)
     base = runs / schedule["planDigest"]
     config = load_json(base / "config.json")
@@ -48,9 +72,12 @@ def summarize(plan, runs):
         work = base / key
         attempt = attempts.get(key)
         status = attempt["result"]["status"] if attempt else "MISSING_RECEIPT"
+        failures, samples = log_diagnostics(work / "child.log", evaluation_timeouts) if attempt else (None, None)
         rows.append({"id": key, "arm": slot["arm"], "status": status,
                      "searchSeats": completed_search(work, slot, config, attempt) if status == "NORMAL" else None,
-                     "unverifiedFailureLines": printed_failures(work / "child.log") if attempt else None})
+                     "unverifiedFailureLines": failures})
+        if evaluation_timeouts:
+            rows[-1]["unverifiedEvaluationTimeouts"] = samples
 
     arms = {}
     for arm in ("control", "candidate"):
@@ -69,9 +96,18 @@ def summarize(plan, runs):
                      "returnedReasons": dict(reasons) if totals else None,
                      "logsObserved": sum(g["unverifiedFailureLines"] is not None for g in games),
                      "gamesWithPrintedFailures": sum(bool(g["unverifiedFailureLines"]) for g in games)}
-    return {"version": "COMMANDER_SEARCH_REPORT_V1", "planDigest": schedule["planDigest"],
+        if evaluation_timeouts:
+            sampled = [g for g in games if g["unverifiedEvaluationTimeouts"]]
+            arms[arm]["gamesWithEvaluationTimeoutsByStatus"] = dict(Counter(g["status"] for g in sampled))
+            arms[arm]["evaluationTimeoutMarkers"] = sum(len(g["unverifiedEvaluationTimeouts"]) for g in sampled)
+    version = "COMMANDER_SEARCH_REPORT_V2" if evaluation_timeouts else "COMMANDER_SEARCH_REPORT_V1"
+    caveat = "Unverified messages capped at five per JVM. Neither messages nor returned reasons count all exceptions."
+    if evaluation_timeouts:
+        caveat = ("Picker messages are capped at five per JVM. Worker samples are separate, unverified and possibly "
+                  "incomplete. Neither measure determines game status or timeout cause.")
+    return {"version": version, "planDigest": schedule["planDigest"],
             "partition": plan["partition"], "condition": plan["condition"],
-            "logCaveat": "Unverified messages capped at five per JVM. Neither messages nor returned reasons count all exceptions.",
+            "logCaveat": caveat,
             "arms": arms, "games": rows}
 
 
@@ -79,8 +115,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path)
     parser.add_argument("runs", type=Path)
+    parser.add_argument("--evaluation-timeouts", action="store_true",
+                        help="include unverified AI worker stack samples in the V2 report")
     args = parser.parse_args()
     try:
-        print(json.dumps(summarize(load_json(args.plan), args.runs), indent=2, allow_nan=False))
+        print(json.dumps(summarize(load_json(args.plan), args.runs, evaluation_timeouts=args.evaluation_timeouts), indent=2, allow_nan=False))
     except (KeyError, TypeError, ValueError, OSError, OverflowError) as error:
         parser.exit(2, f"{error}\n")
