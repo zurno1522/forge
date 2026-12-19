@@ -924,3 +924,20 @@ the original block. Separate printed failures from returned reasons and
 unavailable evidence. If the current parent data supports this review,
 provide a repeatable offline diagnostic with tests against real runner
 validation. Keep the child, runner, policy and scoring contracts intact.
+
+**F4-E4-T1-ST13 Planned next, timeout diagnosis.** The first repaired
+rotation 2 diagnostic ran into the 90-second game limit. An incomplete
+child has no final picker count. Prioritize one bounded observation of
+each timed-out diagnostic before pod selection. Keep the same limits,
+seed, order and policies. Observe turn progression and the JVM picker
+counters during play, separate evidence of ongoing play from a repeated
+exception or stall, and preserve each timeout. No replacement attempts,
+new seeds, performance tuning or score changes.
+
+**ST12 Complete (scoped).** The [fallback review](Commander-Runner-Qualification.md#search-fallback-review)
+matched every slot in the original receipt. The new tests drive the
+scheduler and child protocol through reversed activity order, interrupted
+play, missing logs, genuine zero searches and altered evidence. The
+benchmark suite passed 82 cases with two live systemd checks skipped.
+Keep exact child telemetry as a future protocol decision. Prioritize
+ST13 before any more pod sampling.

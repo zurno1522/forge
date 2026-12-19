@@ -344,3 +344,27 @@ its own status even when a clock also expired. The pair row preserves
 that secondary observation in `deadlineObserved`. Use resource_report.py
 for measured duration distributions and host settings. A full CLI game
 log alone cannot supply this supervisor evidence.
+
+## Review search activity and printed failures
+
+From Linux or WSL, run the offline check against a development plan and its existing runs.
+
+```bash
+python3 -B tools/commander-benchmark/search_report.py plan.json runs
+```
+
+The report checks the frozen config, child hash, registration, policies,
+activity and outcome against the normal parent receipts. Keep the original
+`child.jsonl` files available. Missing or altered evidence for a completed
+game fails review. Every scheduled slot appears. A null `searchSeats`
+means no verified completion. An empty list means no search policy was
+assigned. A search seat with zero calls is still represented.
+
+Read `started`, `returned`, `rollouts` and `decidedByRollouts` separately.
+The reasons count returned decisions. A rejected candidate can yield
+`heuristic-unsimulatable` without an exception. A failed alternative can
+also leave a successful decision. The picker prints at most five failure
+messages per JVM, across both individual rollouts and whole decisions.
+`unverifiedFailureLines` counts matching messages in the optional local
+`child.log`. Missing logs yield null. The parent does not authenticate
+these logs. Keep them separate from scoring and exact exception counts.

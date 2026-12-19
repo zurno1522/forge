@@ -111,8 +111,10 @@ They provide no strength estimate for the replacement lists.
    game simulation tests passed including surviving commander damage.
    **F4-E1-T17 Complete (scoped).** Copied stack cleanup passed 139 cases.
    **F4-E1-T15 native repair complete.** All 442 selected cases passed.
-   **Current, F4-E4-T1-ST12** review fallback visibility and the three
-   affected search replays. F4-E2-T1-ST3 retains pod selection after review.
+   **F4-E4-T1-ST12 Complete (scoped).** [Search review](Commander-Runner-Qualification.md#search-fallback-review)
+   verified 91 returned decisions. Two replays finished with zero picker
+   failures. **Current, ST13** check progress on the timed-out replay.
+   F4-E2-T1-ST3 retains pod selection after review.
    Hardware retesting and formal campaigns remain deferred.
 3. **F4-E2-T2 Planned** extends testing to rotating opponents and separately
    reserved families. F4-E3-T2 owns the later matchup and card analysis.

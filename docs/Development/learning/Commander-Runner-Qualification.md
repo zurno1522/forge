@@ -246,3 +246,32 @@ mapping diagnostics in rotation 2 can overlap these messages. Neither
 count measures lost decisions. Candidate logs also contain 78 missing
 land activator warnings. Resolve F4-E1-T16, T17 and T15 before further
 sampling, then review fallback observability under F4-E4-T1-ST12.
+
+### Search fallback review
+
+The [offline search report](../../../tools/commander-benchmark/README.md#review-search-activity-and-printed-failures)
+reconciled all eight recorded slots. The four candidate seats returned
+91 of 91 calls, with 175 rollout attempts and 58 decisions attributed to
+rollouts. Seven returned `heuristic-unsimulatable` and 26 returned
+`too-slow`. The picker can reject a candidate during revalidation,
+targeting, application or simulation. A failure on another candidate
+can leave a valid comparison. Five printed exceptions in one process
+and two in another cannot be paired with seven specific decisions.
+
+The [diagnostic receipt](../assessments/F4-E4-T1/owner-search-review.json)
+keeps all three replays separate. Each started a fresh JVM with the
+original assignment, an isolated home, compiled T16/T17/T15 overrides
+and a temporary terminal read of FlatMonteCarloPicker.getTotalFailures().
+This JVM counter includes handled whole-decision exceptions and failed
+rollouts. Only rotations 3 and 0 finished. Both reported zero failures,
+although rotation 0 returned `heuristic-unsimulatable` once. Rotation 2
+exhausted its game deadline with no terminal count. No replay printed
+mapping, picker failure or missing activator messages. Time-sensitive
+search can take a different path even with the same seed. The Python
+suite overlapped part of rotation 0. Do not use these times to calibrate
+hardware or replace the original outcomes.
+
+**Remaining limit.** A future exact per-game exception count would need
+a versioned child field and parent validation. Per-decision attribution
+would also require a different observer. Keep both outside this offline
+review. No change to clock, service pins, scores or search policy.

@@ -1,0 +1,129 @@
+{
+  "scope": "Reused candidate assignments for diagnosis only. One fresh JVM per replay. No new samples or replacements.",
+  "originalPlanDigest": "f45c0bfe73b4dfb597a5f6f17fd4acd16484cc5764fa5ef50dea2bd9247d92bb",
+  "originalSearchReview": {
+    "control": {
+      "statuses": {
+        "NORMAL": 4
+      },
+      "completedWithSearchPolicy": 0,
+      "searchTotals": null,
+      "returnedReasons": null,
+      "logsObserved": 4,
+      "gamesWithPrintedFailures": 0
+    },
+    "candidate": {
+      "statuses": {
+        "NORMAL": 4
+      },
+      "completedWithSearchPolicy": 4,
+      "searchTotals": {
+        "started": 91,
+        "returned": 91,
+        "rollouts": 175,
+        "decidedByRollouts": 58
+      },
+      "returnedReasons": {
+        "hold": 22,
+        "override": 12,
+        "heuristic-unsimulatable": 7,
+        "too-slow": 26,
+        "target-override": 1,
+        "kept-heuristic": 23
+      },
+      "logsObserved": 4,
+      "gamesWithPrintedFailures": 2
+    }
+  },
+  "seed": 206498640024586,
+  "repairs": "1eb15e477dc",
+  "overlayDigest": "1cff1ef5d785fea2eb75f361599c1a45697fdb58de3f10bf295a822a5d3aadc7",
+  "observer": "Temporary getTotalFailures() log immediately after OUTCOME. Additional turn snapshots only where noted.",
+  "gameSeconds": 90,
+  "wallSeconds": 120,
+  "cleanupSeconds": 8,
+  "runs": [
+    {
+      "id": "0/2/candidate",
+      "startingSeat": 3,
+      "childSha256": "67d65e8a871f1e115d31861017dcae859e48bbb97a6d8deed77a35485bbe23fa",
+      "logSha256": "629de81a1894e6283481c9e114b5e698df1458337b0513150dce30ba820c014e",
+      "printedPickerFailures": 0,
+      "missingActivators": 0,
+      "printedMapMisses": 0,
+      "finalPickerFailures": null,
+      "process": {
+        "exitCode": -9,
+        "launchToGameSeconds": 12.265708955994342,
+        "launchToReapSeconds": 102.32962287901319,
+        "gameTimeout": true,
+        "wallTimeout": false
+      },
+      "status": "TIMEOUT"
+    },
+    {
+      "id": "0/3/candidate",
+      "startingSeat": 3,
+      "childSha256": "8a733015421918f796333b1bf6c8c69364a57e4443513b3aa4f3a3ef3c7291fb",
+      "logSha256": "0f9e5ca09c5e38b7d10d471a66d275410496947251d6471b1142219c7ff500b2",
+      "printedPickerFailures": 0,
+      "missingActivators": 0,
+      "printedMapMisses": 0,
+      "finalPickerFailures": 0,
+      "process": {
+        "exitCode": 0,
+        "launchToGameSeconds": 10.28238489999785,
+        "launchToReapSeconds": 58.86797431198647,
+        "gameTimeout": false,
+        "wallTimeout": false
+      },
+      "status": "NORMAL",
+      "winnerSeat": 3,
+      "nativeMatchNanos": 48476136311,
+      "doctorSearch": {
+        "returnedReasons": {
+          "hold": 1,
+          "override": 2,
+          "too-slow": 5
+        },
+        "returned": 8,
+        "started": 8,
+        "decidedByRollouts": 3,
+        "rollouts": 11
+      }
+    },
+    {
+      "id": "0/0/candidate",
+      "startingSeat": 3,
+      "childSha256": "2b31933e3b6774ce3a4e6699ce4fb265e6cd52d167300c8e274bd9a7954eb550",
+      "logSha256": "dcc68d614bd128cda2f027247645cacbadce5e67de00b76f6c48697031b36411",
+      "printedPickerFailures": 0,
+      "missingActivators": 0,
+      "printedMapMisses": 0,
+      "finalPickerFailures": 0,
+      "process": {
+        "exitCode": 0,
+        "launchToGameSeconds": 10.610370292008156,
+        "launchToReapSeconds": 69.21597351200762,
+        "gameTimeout": false,
+        "wallTimeout": false
+      },
+      "status": "NORMAL",
+      "winnerSeat": 3,
+      "nativeMatchNanos": 58543165254,
+      "doctorSearch": {
+        "started": 19,
+        "returned": 19,
+        "returnedReasons": {
+          "override": 2,
+          "kept-heuristic": 5,
+          "heuristic-unsimulatable": 1,
+          "hold": 5,
+          "too-slow": 6
+        },
+        "rollouts": 35,
+        "decidedByRollouts": 12
+      }
+    }
+  ]
+}
