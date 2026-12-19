@@ -825,7 +825,7 @@ qualified. Check owner workload completion before extending the field.
 
 ## F4-E4-T1-ST3 — Owner deadline check
 
-In progress for a bounded development check. Run one fresh H/M block on
+Original bounded development check, now complete. Run one fresh H/M block on
 the [owner workload](Commander-Corpus-and-Rotation.md#combined-build-owner-controls)
 using the same pinned build, decks, Default opponents and 90/120/8 second
 game, process and cleanup limits. Use the dedicated child in both arms,
@@ -953,3 +953,17 @@ Before attributing repeated owner losses to pod power, check the existing
 owner traces where the Doctor never appeared as a cast. Separate observed
 heuristic rejections, affordability and missing evaluations. Preserve
 individual seeds, status and build boundaries. No new matchup or split.
+
+**F4-E2-T1-ST3 Fixed-pod review complete (scoped).** The [review](Commander-Corpus-and-Rotation.md#fixed-pod-review-after-the-deadline-block)
+keeps the familiar lineup provisional. A recurring first-main decline
+precedes some second-main cost failures. Trace observations cannot prove
+a legal alternative or justify changing the pilot on their own.
+
+**F4-E2-T1-ST9 Next, precombat sequencing audit.** Recheck the 62 first-main
+decisions with a Doctor assessment. Follow selected actions into actual
+stack additions and inspect visible mana sources through the next second
+main in the same turn. Separate passes, mana constraints and confirmed
+spending. Verify effect and trigger timing before classifying a possible
+misplay. Do not change native priorities, assume hidden legal alternatives
+or infer wins. Keep the external history audit and power qualification
+open under ST3 before freezing any split.

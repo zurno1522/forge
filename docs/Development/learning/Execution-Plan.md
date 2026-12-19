@@ -115,8 +115,10 @@ They provide no strength estimate for the replacement lists.
    verified 91 returned decisions. Two replays finished with zero picker
    failures. **ST13 Complete (scoped).** The [progress review](Commander-Runner-Qualification.md#rotation-2-progress-review)
    recorded 33 turns without a repeated timeout. Preserve both attempts.
-   **Current, F4-E2-T1-ST3** review pod balance and the missing Doctor
-   casts in existing heuristic traces before recommending a lineup.
+   **F4-E2-T1-ST3 fixed-pod review complete (scoped).** The [seat and
+   phase review](Commander-Corpus-and-Rotation.md#fixed-pod-review-after-the-deadline-block)
+   retains the familiar pod for development. **Current, F4-E2-T1-ST9**
+   audit sequencing before a second-main affordability decline.
    Hardware retesting and formal campaigns remain deferred.
 3. **F4-E2-T2 Planned** extends testing to rotating opponents and separately
    reserved families. F4-E3-T2 owns the later matchup and card analysis.

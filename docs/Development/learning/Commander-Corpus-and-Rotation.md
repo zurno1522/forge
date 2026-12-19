@@ -1027,3 +1027,65 @@ scope of any unavailable history. The audit covers this checkout and the
 Clash diagnostics available here. It cannot establish isolation from other
 machines. No evaluation plan, held-out family or training partition is
 created by this check.
+
+### Fixed pod review after the deadline block
+
+**F4-E2-T1-ST3.** Keep the owner Doctor/Yasmin, Atarka, Emmara and
+Y'shtola lists for familiar development games. Leave power qualification
+open. The [seat review](../assessments/F4-E2-T1/clash-pod-review.json)
+reconciles 28 assignments on four seeds before T16, T17 and T15. Each
+row has one independent seed. Paired rows within a block share it.
+The table uses Doctor seat order 1 through 4. D means Doctor, A Atarka,
+E Emmara, Y Y'shtola and ? unknown. H is heuristic, M focal search.
+The receipt retains the schedule's original A through D labels.
+
+| Block | Doctor list and policy | Starters | Winners | Doctor wins / natural results | Assigned Doctor range |
+| --- | --- | --- | --- | --- | --- |
+| Original | Average H | D E Y A | D Y Y Y | 1 / 4 | 25% |
+| Original | Owner H | D E Y A | A A Y Y | 0 / 4 | 0% |
+| Reversed | Average H | Y E D A | Y A A A | 0 / 4 | 0% |
+| Reversed | Owner H | Y E D A | ? ? A Y | 0 / 2 | 0–50% |
+| Combined | Owner H | D A Y E | E A ? Y | 0 / 3 | 0–25% |
+| Deadlines | Owner H | Y E D A | Y E A A | 0 / 4 | 0% |
+| Deadlines | Owner M | Y E D A | Y A Y A | 0 / 4 | 0% |
+
+Ranges allocate unknowns in either direction before sampling uncertainty.
+One outcome moves a complete row by 25 points. These rows cannot resolve
+the preferred 20–30% range. Builds, tracing and launch conditions differ.
+The two deadline rows use the same Java classpath as Combined. The search
+row includes the two games with [picker errors](Commander-Runner-Qualification.md#search-fallback-review).
+Exclude diagnostic replays from these counts. The one Doctor win during
+timeout diagnosis cannot change the table.
+
+**Why the owner did not cast the Doctor.** Six of the twelve traced
+owner games had no recorded Doctor cast, including two interrupted games.
+Revalidated those six trace hashes, participant mappings and outcomes.
+For each main-phase selection by that player, match spell candidates
+by name and Command origin. Count a decision once even when it evaluated
+the same commander twice before the play-permission correction.
+
+| Phase | Decisions | With Doctor | Candidate rows | No Doctor assessment | Result whenever observed |
+| --- | ---: | ---: | ---: | ---: | --- |
+| First main | 110 | 62 | 90 | 48 | PermanentCreatureAi declined on phase |
+| Second main | 96 | 67 | 96 | 29 | Cost check failed |
+
+PermanentAi generally waits until the second main phase.
+AiController.canPlayAndPayForFace can return on this preference before
+testing payment. A phase decline supplies no evidence of affordability.
+A missing candidate supplies no evidence of illegality.
+
+- In original owner seat 2, event 1424 recorded four untapped lands
+  including Dreamroot Cascade, Rockfall Vale and Rejuvenating Springs.
+  The AI deferred the Doctor and selected Wreck and Rebuild. It went
+  on the stack at 1466. Only Rejuvenating Springs was untapped at the
+  second-main cost decline at 1569.
+- In original owner seat 4, event 1056 showed Steam Vents, Ominous
+  Cemetery and Rogue's Passage. None of those lands supplies green
+  for the Doctor's {1}{G}{U}. The AI selected Think Twice.
+
+The evidence supports investigating sequencing and color access first.
+It does not establish a faulty payment check or that casting earlier wins.
+Emmara converted threats into wins on the two latest heuristic blocks.
+Both Y'shtola and Atarka remain threats. Swapping only the flying deck
+would leave the timing question unresolved. Keep Isshin in reserve and
+retain the same opponents while checking the focal policy.

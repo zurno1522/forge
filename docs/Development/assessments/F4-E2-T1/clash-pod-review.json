@@ -1,0 +1,397 @@
+{
+  "scope": "Fixed development pod before native repairs T16, T17 and T15. No replay substitutions. Each row is one four-rotation block in focal seat order.",
+  "labels": {
+    "A": [
+      "The Thirteenth Doctor",
+      "Yasmin Khan"
+    ],
+    "B": [
+      "Atarka, World Render"
+    ],
+    "C": [
+      "Emmara, Soul of the Accord"
+    ],
+    "D": [
+      "Y'shtola, Night's Blessed"
+    ]
+  },
+  "blocks": [
+    {
+      "source": "clash-controls.json",
+      "doctor": "average",
+      "seed": 80751215571238,
+      "classPathSha256": "ca1f18956fb27a26b8783d99f922f449e1643c1b5dea34e676be54e83628ecd2",
+      "arm": "H",
+      "games": [
+        {
+          "focalSeat": 1,
+          "start": "A",
+          "winner": "A",
+          "status": "NORMAL"
+        },
+        {
+          "focalSeat": 2,
+          "start": "C",
+          "winner": "D",
+          "status": "NORMAL"
+        },
+        {
+          "focalSeat": 3,
+          "start": "D",
+          "winner": "D",
+          "status": "NORMAL"
+        },
+        {
+          "focalSeat": 4,
+          "start": "B",
+          "winner": "D",
+          "status": "NORMAL"
+        }
+      ]
+    },
+    {
+      "source": "clash-controls.json",
+      "doctor": "owner",
+      "seed": 80751215571238,
+      "classPathSha256": "ca1f18956fb27a26b8783d99f922f449e1643c1b5dea34e676be54e83628ecd2",
+      "arm": "H",
+      "games": [
+        {
+          "focalSeat": 1,
+          "start": "A",
+          "winner": "B",
+          "status": "NORMAL"
+        },
+        {
+          "focalSeat": 2,
+          "start": "C",
+          "winner": "B",
+          "status": "NORMAL"
+        },
+        {
+          "focalSeat": 3,
+          "start": "D",
+          "winner": "D",
+          "status": "NORMAL"
+        },
+        {
+          "focalSeat": 4,
+          "start": "B",
+          "winner": "D",
+          "status": "NORMAL"
+        }
+      ]
+    },
+    {
+      "source": "clash-reversed.json",
+      "doctor": "average",
+      "seed": 108907648912180,
+      "classPathSha256": "9995a36540c3318bd7353a50a5071f5a6d96b0bf31081164567bf31da252cb6b",
+      "arm": "H",
+      "games": [
+        {
+          "focalSeat": 1,
+          "start": "D",
+          "winner": "D",
+          "status": "NORMAL"
+        },
+        {
+          "focalSeat": 2,
+          "start": "C",
+          "winner": "B",
+          "status": "NORMAL"
+        },
+        {
+          "focalSeat": 3,
+          "start": "A",
+          "winner": "B",
+          "status": "NORMAL"
+        },
+        {
+          "focalSeat": 4,
+          "start": "B",
+          "winner": "B",
+          "status": "NORMAL"
+        }
+      ]
+    },
+    {
+      "source": "clash-reversed.json",
+      "doctor": "owner",
+      "seed": 108907648912180,
+      "classPathSha256": "9995a36540c3318bd7353a50a5071f5a6d96b0bf31081164567bf31da252cb6b",
+      "arm": "H",
+      "games": [
+        {
+          "focalSeat": 1,
+          "start": "D",
+          "winner": null,
+          "status": "TIMEOUT"
+        },
+        {
+          "focalSeat": 2,
+          "start": "C",
+          "winner": null,
+          "status": "TIMEOUT"
+        },
+        {
+          "focalSeat": 3,
+          "start": "A",
+          "winner": "B",
+          "status": "NORMAL"
+        },
+        {
+          "focalSeat": 4,
+          "start": "B",
+          "winner": "D",
+          "status": "NORMAL"
+        }
+      ]
+    },
+    {
+      "source": "clash-owner-combined.json",
+      "doctor": "owner",
+      "seed": 116477620136340,
+      "classPathSha256": "abc775d0d56da32017daf46c003f5d304a50d4c5874b4bd36eb1ca61fc601ec5",
+      "arm": "H",
+      "games": [
+        {
+          "focalSeat": 1,
+          "start": "A",
+          "winner": "C",
+          "status": "NORMAL"
+        },
+        {
+          "focalSeat": 2,
+          "start": "B",
+          "winner": "B",
+          "status": "NORMAL"
+        },
+        {
+          "focalSeat": 3,
+          "start": "D",
+          "winner": null,
+          "status": "TIMEOUT"
+        },
+        {
+          "focalSeat": 4,
+          "start": "C",
+          "winner": "D",
+          "status": "NORMAL"
+        }
+      ]
+    },
+    {
+      "source": "owner-deadlines.json",
+      "doctor": "owner",
+      "seed": 206498640024586,
+      "classPathSha256": "abc775d0d56da32017daf46c003f5d304a50d4c5874b4bd36eb1ca61fc601ec5",
+      "arm": "H",
+      "games": [
+        {
+          "focalSeat": 1,
+          "start": "D",
+          "winner": "D",
+          "status": "NORMAL"
+        },
+        {
+          "focalSeat": 2,
+          "start": "C",
+          "winner": "C",
+          "status": "NORMAL"
+        },
+        {
+          "focalSeat": 3,
+          "start": "A",
+          "winner": "B",
+          "status": "NORMAL"
+        },
+        {
+          "focalSeat": 4,
+          "start": "B",
+          "winner": "B",
+          "status": "NORMAL"
+        }
+      ]
+    },
+    {
+      "source": "owner-deadlines.json",
+      "doctor": "owner",
+      "seed": 206498640024586,
+      "classPathSha256": "abc775d0d56da32017daf46c003f5d304a50d4c5874b4bd36eb1ca61fc601ec5",
+      "arm": "M",
+      "games": [
+        {
+          "focalSeat": 1,
+          "start": "D",
+          "winner": "D",
+          "status": "NORMAL"
+        },
+        {
+          "focalSeat": 2,
+          "start": "C",
+          "winner": "B",
+          "status": "NORMAL"
+        },
+        {
+          "focalSeat": 3,
+          "start": "A",
+          "winner": "D",
+          "status": "NORMAL"
+        },
+        {
+          "focalSeat": 4,
+          "start": "B",
+          "winner": "B",
+          "status": "NORMAL"
+        }
+      ]
+    }
+  ],
+  "uncastDoctor": [
+    {
+      "source": "clash-controls.json",
+      "slot": "0/1/control",
+      "traceSha256": "5e6b5bd5d8795372613a825ebfe59650285e5b33b7bf70bd7f2e072406dea505",
+      "status": "NORMAL",
+      "phases": {
+        "MAIN1": {
+          "decisions": 25,
+          "noObservedCandidate": 11,
+          "candidateRows": 28,
+          "phaseDeclines": 14,
+          "decisionsWithDoctor": 14,
+          "passedWithDoctorObserved": 11
+        },
+        "MAIN2": {
+          "decisions": 14,
+          "candidateRows": 24,
+          "costDeclines": 12,
+          "decisionsWithDoctor": 12,
+          "passedWithDoctorObserved": 11,
+          "noObservedCandidate": 2
+        }
+      }
+    },
+    {
+      "source": "clash-controls.json",
+      "slot": "0/2/control",
+      "traceSha256": "efe1c73ae8bcf3abcb1c0d570feae7d25a536a4b304ca080ecd0de437c5c8749",
+      "status": "NORMAL",
+      "phases": {
+        "MAIN1": {
+          "decisions": 14,
+          "noObservedCandidate": 7,
+          "candidateRows": 14,
+          "phaseDeclines": 7,
+          "decisionsWithDoctor": 7,
+          "passedWithDoctorObserved": 7
+        },
+        "MAIN2": {
+          "decisions": 13,
+          "candidateRows": 16,
+          "costDeclines": 8,
+          "decisionsWithDoctor": 8,
+          "passedWithDoctorObserved": 7,
+          "noObservedCandidate": 5
+        }
+      }
+    },
+    {
+      "source": "clash-controls.json",
+      "slot": "0/3/control",
+      "traceSha256": "dfa7868cb8e3e709881e8596fa3ee7fdf989173f0cdd59991295a80b566e65a8",
+      "status": "NORMAL",
+      "phases": {
+        "MAIN1": {
+          "decisions": 13,
+          "noObservedCandidate": 6,
+          "candidateRows": 14,
+          "phaseDeclines": 7,
+          "decisionsWithDoctor": 7,
+          "passedWithDoctorObserved": 7
+        },
+        "MAIN2": {
+          "decisions": 11,
+          "candidateRows": 18,
+          "costDeclines": 9,
+          "decisionsWithDoctor": 9,
+          "passedWithDoctorObserved": 6,
+          "noObservedCandidate": 2
+        }
+      }
+    },
+    {
+      "source": "clash-reversed.json",
+      "slot": "0/0/control",
+      "traceSha256": "3d5ad354e877fe055b3ff53459503c4d18f70fd03d8ddc783ef0ab062be0fd5d",
+      "status": "TIMEOUT",
+      "phases": {
+        "MAIN1": {
+          "decisions": 16,
+          "noObservedCandidate": 6,
+          "candidateRows": 10,
+          "phaseDeclines": 10,
+          "decisionsWithDoctor": 10,
+          "passedWithDoctorObserved": 8
+        },
+        "MAIN2": {
+          "decisions": 16,
+          "candidateRows": 11,
+          "costDeclines": 11,
+          "decisionsWithDoctor": 11,
+          "passedWithDoctorObserved": 8,
+          "noObservedCandidate": 5
+        }
+      }
+    },
+    {
+      "source": "clash-reversed.json",
+      "slot": "0/1/control",
+      "traceSha256": "d1fad60e2453a84eb6a011577ca2221b0becbfa99e13d3c449266cd302478061",
+      "status": "TIMEOUT",
+      "phases": {
+        "MAIN1": {
+          "decisions": 21,
+          "noObservedCandidate": 8,
+          "candidateRows": 13,
+          "phaseDeclines": 13,
+          "decisionsWithDoctor": 13,
+          "passedWithDoctorObserved": 12
+        },
+        "MAIN2": {
+          "decisions": 21,
+          "candidateRows": 13,
+          "costDeclines": 13,
+          "decisionsWithDoctor": 13,
+          "passedWithDoctorObserved": 12,
+          "noObservedCandidate": 8
+        }
+      }
+    },
+    {
+      "source": "clash-owner-combined.json",
+      "slot": "0/1/control",
+      "traceSha256": "51e8bef09fafc4624bdaf732c1a9b411667b65fd0f763de1b661f066c8836473",
+      "status": "NORMAL",
+      "phases": {
+        "MAIN1": {
+          "decisions": 21,
+          "noObservedCandidate": 10,
+          "candidateRows": 11,
+          "phaseDeclines": 11,
+          "decisionsWithDoctor": 11,
+          "passedWithDoctorObserved": 10
+        },
+        "MAIN2": {
+          "decisions": 21,
+          "candidateRows": 14,
+          "costDeclines": 14,
+          "decisionsWithDoctor": 14,
+          "passedWithDoctorObserved": 10,
+          "noObservedCandidate": 7
+        }
+      }
+    }
+  ]
+}
