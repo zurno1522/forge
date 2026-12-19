@@ -138,7 +138,13 @@ They provide no strength estimate for the replacement lists.
    records the missing optional sacrifice decision for later design.
    **F4-E2-T1-ST13 Complete (scoped).** [Opening comparisons](Commander-Corpus-and-Rotation.md#initial-deals-and-kept-hands)
    matched all initial deals but 34 of 36 kept hands across unchanged seats.
-   **Current, F4-E2-T1-ST3** reconcile exposure and review the lineup.
+   **F4-E2-T1-ST3 lineup review complete (scoped).** [Keep Atarka for
+   regression and Isshin as a separate comparison](Commander-Corpus-and-Rotation.md#fixed-lineup-recommendation-after-isshin).
+   The current development block is closed. Before a split freeze, ST3
+   needs independent power evidence and any additional external history.
+   Keep F4-E4-T1-ST3 completion checks separate from matchup selection.
+   F1-E2-T1 is proposed only. Adding a new resolution choice family
+   requires its own scope and visibility review.
    Hardware retesting and formal campaigns remain deferred.
 3. **F4-E2-T2 Planned** extends testing to rotating opponents and separately
    reserved families. F4-E3-T2 owns the later matchup and card analysis.

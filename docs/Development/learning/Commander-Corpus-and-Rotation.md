@@ -1317,3 +1317,33 @@ Report observed agreement separately. Excluding these games would
 select on events after the deck change. These three blocks cannot
 estimate the probability of matching future draws. The two dedicated
 H/M blocks lack full opening traces and are outside this comparison.
+
+### Fixed lineup recommendation after Isshin
+
+**F4-E2-T1-ST3 development review.** Keep the owner Doctor/Yasmin,
+Atarka, Emmara and Y'shtola for familiar regression. Keep the Isshin
+lineup as a separate comparison. It exposed different interactions,
+including attackers entering after declarations and an actual win
+through attack triggers. In the matched block, switching opponents
+reduced observed combat damage to the Doctor, yet Y'shtola won two
+games in each lineup. The owner had no natural win in either. Its
+assigned win fraction in this block was 0/4 with Atarka and between
+0/4 and 1/4 with Isshin before sampling uncertainty. One partial game,
+two unmatched kept hands and one independent seed limit interpretation.
+
+Neither lineup is qualified for a balance claim. Avoid choosing an
+opponent from these outcomes to make the current pilot win more.
+A later power review should use independent seeds, alternate neighbors,
+the same build and separate completion by lineup. Check whether the
+owner can deploy both partners and use non-hand spells early enough
+to affect play. Keep benchmark selection independent of policy tuning.
+
+**Exposure check at af3d8bd807d.** Rebuilt seven full-control plans and
+both dedicated H/M schedules. Matched 28 original trace hashes and
+16 dedicated assignment IDs across six development seeds. Checked all
+35 available full trace headers, including seven diagnostic attempts,
+and rechecked all 16 pinned files and canonical pools in 12 families.
+Of 42 distinct effective integer seed values in 706 assessment JSON
+files, only the synthetic study seed 732629 was outside the 70 local
+game reservations. The [prior history limits](#local-exposure-audit-after-the-owner-controls)
+still apply. No new partition was created.

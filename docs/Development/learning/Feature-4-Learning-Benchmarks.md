@@ -1108,3 +1108,11 @@ verified all 24 trace hashes and 96 final hands. All 36 unchanged initial
 deals and 34 kept hands matched. Preserve both differences and report
 agreement separately. Return to ST3 for the local inventory check and
 fixed-pod recommendation. Do not promote these seeds to evaluation.
+
+**ST3 fixed lineup review after ST13 Complete (scoped).** The
+[recommendation](Commander-Corpus-and-Rotation.md#fixed-lineup-recommendation-after-isshin)
+keeps the familiar pod and compares Isshin separately. The refreshed
+local inventory has 70 game seeds. Neither lineup qualifies for formal
+evaluation. Further power sampling and external history remain under
+ST3. F4-E4-T1-ST3 retains reference calibration, including search
+completion after T19. No additional block is selected.
