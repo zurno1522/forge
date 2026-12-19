@@ -662,7 +662,7 @@ public class ComputerUtilCost {
         }
 
         for (Card c : cardsToConsider) {
-            colorsAvailable.addAll(c.getProducibleColors());
+            colorsAvailable.addAll(c.getProducibleColors(ai));
             if (colorsAvailable.size() == MagicColor.Constant.COLORS_AND_COLORLESS.size()) {
                 break; // nothing left for a further source to add
             }

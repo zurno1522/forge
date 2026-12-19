@@ -230,6 +230,13 @@ public final class CardUtil {
         return ret;
     }
 
+    // Evaluating a color can depend on the activator, including on subabilities.
+    // Use a detached copy with the same ID instead of changing the stored ability.
+    static SpellAbility manaAbilityFor(final SpellAbility source, final Player activator) {
+        return activator == null || source.getActivatingPlayer() == activator
+                ? source : source.copy(source.getHostCard(), activator, true);
+    }
+
     // a nice entry point with minimum parameters
     public static Set<String> getReflectableManaColors(final SpellAbility sa) {
         return getReflectableManaColors(sa, sa, Sets.newHashSet(), new CardCollection());
@@ -328,13 +335,16 @@ public final class CardUtil {
                     parents.add(ab.getHostCard());
                 }
 
-                // Recursion! Set Activator to controller for appropriate valid comparison
-                ab.setActivatingPlayer(ab.getHostCard().getController());
-                if (ab.getApi() == ApiType.ManaReflected && !"Produced".equals(ab.getParam("ReflectProperty"))) {
-                    reflectAbilities.add(ab);
+                // Reflected sources use their own controllers, even on an opponent's land.
+                if (ab.getManaPart() == null && ab.getSubAbility() == null && ab.getApi() != ApiType.ManaReflected) {
                     continue;
                 }
-                colors = canProduce(maxChoices, ab, colors);
+                final SpellAbility source = manaAbilityFor(ab, ab.getHostCard().getController());
+                if (source.getApi() == ApiType.ManaReflected && !"Produced".equals(source.getParam("ReflectProperty"))) {
+                    reflectAbilities.add(source);
+                    continue;
+                }
+                colors = canProduce(maxChoices, source, colors);
             }
 
             for (final SpellAbility ab : reflectAbilities) {

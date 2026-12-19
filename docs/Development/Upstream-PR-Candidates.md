@@ -24,6 +24,7 @@ PR-001/002/006 historical review and upstream validation: **2026-11-14**, upstre
 | PR-016 | Forecast attack triggers that double a creature's stats | Reproduced without tracing and corrected locally. | Include the solo attack regression and refresh upstream review before proposing. |
 | PR-017 | Count Surge of Brilliance itself when casting outside the player's hand | Reproduced in native evaluation and corrected locally. | Recheck upstream DrawAi and retain the library safety case. |
 | PR-018 | Recover a stolen spell by host during player elimination | Fixed locally and verified on a copied stack. | Recheck Game and MagicStack before proposing. |
+| PR-019 | Evaluate available mana for the intended activator | Reproduced stale and overwritten activators. | Adapt to upstream mana replacement changes before proposing. |
 
 ## PR-001: temporary grants and expiry in copied games
 
@@ -481,3 +482,20 @@ the unrelated response stays on top and the source game remains unchanged.
 Upstream Game blob `240bc2a5e1e5cce2d62581121713bdbffddf335c` still used
 the cast record. Searches for onPlayerLost, castSA and GameCopier with
 stack found no matching fix. Recheck against current master before filing.
+
+## PR-019 — Activators in available mana queries
+
+F4-E1-T15 traced missing activators to the mana check when deciding
+whether to pay life for Steam Vents. A stale opponent on River of Tears
+also returned blue when the payer had played a land and should receive
+black. Exotic Orchard changed stored activators while inspecting sources.
+The repair uses an ability copy with the same ID when the player differs.
+The conditional, reflected and additional land regressions check returned
+colors and the original ability state, including subabilities.
+
+Upstream ComputerUtilCost blob `45e3480b555246c4f252f89a734c892a5f0e2a5b`
+and CardUtil blob `63216b0ff2b4abd6867e9791b7dd9ce61f0300dd` still use
+the implicit query and assign activators while reflecting. Searches for
+getAvailableManaColors, getProducibleColors and mana ability activators
+found related #11504, #11809 and #12863. Upstream now handles replacement
+effects differently. Port the regressions first and recheck before filing.

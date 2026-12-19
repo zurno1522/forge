@@ -860,7 +860,7 @@ eight-slot reconciliation and clock review.
 finished with full game windows. Keep limits. Reserve seed 206498640024586
 for development including follow-up diagnostics.
 
-**F4-E1-T15 In progress, missing activator during land evaluation.** The
+**F4-E1-T15 Original scope, missing activator during land evaluation.** The
 first search game logged 12 warnings each for Steam Vents and Breeding
 Pool. Identify the calling path with an isolated diagnostic after the
 scheduled launches. Check native behavior and activator lifetime before
@@ -907,3 +907,20 @@ diagnostic came from TapAi evaluating an additional mana source through
 ComputerUtilCost. Exercise conditional mana under different players and
 reflected colors. Check that querying a source does not change its
 stored ability or the abilities of the lands it examines.
+
+**F4-E1-T15 Native repair complete.** The first focused run reproduced
+12 Steam Vents warnings and two assertion failures. Conditional colors
+were wrong for River of Tears and looking at Exotic Orchard changed
+stored activators. [PR-019](../Upstream-PR-Candidates.md#pr-019--activators-in-available-mana-queries)
+records the repair and upstream differences. All 442 selected Java tests
+passed, including the strengthened case reflecting an opponent's
+conditional land. The focused run after repair emitted no such warnings.
+The fallback in SpellAbilityCondition remains unchanged.
+
+**F4-E4-T1-ST12 In progress.** Review raw child evidence against the
+eight receipts. Check the three affected rotations with the same seed
+and a temporary observer of the picker's JVM failure counter. Preserve
+the original block. Separate printed failures from returned reasons and
+unavailable evidence. If the current parent data supports this review,
+provide a repeatable offline diagnostic with tests against real runner
+validation. Keep the child, runner, policy and scoring contracts intact.

@@ -3358,8 +3358,14 @@ public class Card extends GameEntity implements Comparable<Card>, IHasSVars, ITr
 
     /** Every color this card could produce, walking its mana abilities once. */
     public final Set<String> getProducibleColors() {
+        return getProducibleColors(getController());
+    }
+
+    /** Evaluate prospective sources for the player who would activate them. */
+    public final Set<String> getProducibleColors(final Player activator) {
         Set<String> colors = new HashSet<>();
-        for (final SpellAbility ab : getManaAbilities()) {
+        for (final SpellAbility source : getManaAbilities()) {
+            final SpellAbility ab = CardUtil.manaAbilityFor(source, activator);
             if (ab.getApi() == ApiType.ManaReflected) {
                 colors.addAll(CardUtil.getReflectableManaColors(ab));
             } else {
