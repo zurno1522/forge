@@ -8,6 +8,7 @@ import forge.game.phase.PhaseType;
 import forge.game.player.Player;
 import forge.game.zone.ZoneType;
 import forge.util.AITimeoutTracker;
+import org.mockito.Mockito;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
@@ -24,6 +25,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 
 /** Actual worker wrapper, primitive sink and shared original-controller enrollment. */
 public class AiCombatWorkersTest extends AITest {
@@ -247,6 +249,41 @@ public class AiCombatWorkersTest extends AITest {
                 Assert.assertNull(field(builder,"frame"));Assert.assertNull(field(builder,"sink"));Assert.assertEquals(((byte[])field(sink,"states"))[0],AiCombatWorkers.RUNNING);
             }catch(Exception e){throw new IllegalStateException(e);}
         });Assert.assertTrue(receipts(s).isEmpty());close(s);
+    }
+
+    @Test(groups = {"UnitTest", "fast"})
+    public void forcedAttackWorkerInheritsEarlierPredictionDeadline() {
+        final Setup s = setup();
+        final var attacker = addCardToZone("Juggernaut", s.p, ZoneType.Battlefield);
+        attacker.setSickness(false);
+        final var combat = Mockito.spy(s.combat);
+        s.game.getPhaseHandler().setCombat(combat);
+        combat.initConstraints();
+        s.game.AI_TIMEOUT = 60;
+        record Sample(Thread worker, long before, long remaining, long after) { }
+        final var sample = new AtomicReference<Sample>();
+        Mockito.doAnswer(call -> {
+            sample.set(new Sample(Thread.currentThread(), System.nanoTime(),
+                    AITimeoutTracker.remainingNanos(), System.nanoTime()));
+            return call.callRealMethod();
+        }).when(combat).addAttacker(Mockito.same(attacker), Mockito.any());
+
+        final long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
+        final Object limit = AITimeoutTracker.arm(deadline, false);
+        try {
+            s.ai.declareAttackersWithContext(s.p, combat, s.request);
+            Assert.assertTrue(combat.getAttackers().contains(attacker));
+            final Sample observation = sample.get();
+            Assert.assertNotNull(observation);
+            Assert.assertNotSame(observation.worker(), Thread.currentThread());
+            Assert.assertTrue(observation.remaining() <= deadline - observation.before()
+                    && observation.remaining() >= deadline - observation.after(),
+                    "Unexpected attack worker time remaining in ns: " + observation.remaining());
+            Assert.assertFalse(AITimeoutTracker.isActive(AITimeoutTracker.key(s.game.getId(), s.p.getId())));
+        } finally {
+            AITimeoutTracker.disarm(limit);
+            close(s);
+        }
     }
 
     @Test(groups={"UnitTest","fast"})

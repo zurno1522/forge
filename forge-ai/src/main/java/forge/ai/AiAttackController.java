@@ -901,7 +901,7 @@ public class AiAttackController {
                     }
                 );
                 List<Callable<Integer>> tasks = new ArrayList<>();
-                final long deadline = AITimeoutTracker.deadlineNanos(id, timeoutNanos);
+                final long deadline = AITimeoutTracker.effectiveDeadlineNanos(id, timeoutNanos);
                 final AtomicBoolean combatClosed = new AtomicBoolean(false);
                 final AiCombatWorkers.Builder workerObservation = ai.getController() instanceof PlayerControllerAi owner
                         ? owner.beginCombatWorkers(ai, combat) : null;
@@ -976,7 +976,7 @@ public class AiAttackController {
                 List<Future<Integer>> observedFutures = null;
                 boolean waitInterrupted = false;
                 try {
-                    observedFutures = executor.invokeAll(tasks, Math.max(1L, AITimeoutTracker.remainingNanos(id, timeoutNanos)), TimeUnit.NANOSECONDS);
+                    observedFutures = executor.invokeAll(tasks, Math.max(1L, deadline - System.nanoTime()), TimeUnit.NANOSECONDS);
                 } catch (InterruptedException e) {
                     waitInterrupted = true;
                     Thread.currentThread().interrupt();

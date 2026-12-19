@@ -129,8 +129,10 @@ They provide no strength estimate for the replacement lists.
    [Nested deadlines](Commander-Runner-Qualification.md#nested-deadline-review)
    can diverge across worker threads. **F4-E1-T19 Complete (scoped).**
    The spell worker and timed wait now respect the earlier deadline.
-   **Current, F4-E1-T19-ST1** check the combat pool handoff.
-   Keep fixed-pod selection under F4-E2-T1-ST3 after these reviews.
+   **F4-E1-T19-ST1 Complete (scoped).** The attack pool now shares the
+   same limit as its wait. All 576 selected tests passed.
+   **Current, F4-E2-T1-ST11** check the fixed-pod matchup under ST3
+   against the available attack, block and damage events.
    Hardware retesting and formal campaigns remain deferred.
 3. **F4-E2-T2 Planned** extends testing to rotating opponents and separately
    reserved families. F4-E3-T2 owns the later matchup and card analysis.

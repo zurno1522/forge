@@ -541,3 +541,9 @@ AITimeoutTracker, AI deadline and open AI timeouts found no equivalent
 change in #11314, #11981, #12527, #12528 or #11273. Recheck before filing.
 The native test observes the remaining time inside an actual ability
 evaluation for both orderings. There is no measured game speedup.
+
+**Combat handoff.** Include T19-ST1 in the same proposal. A Juggernaut
+attack worker had 59.89 seconds remaining despite a 10-second caller
+limit. invokeAll already considered the caller. Now both the pool and
+the wait use one captured deadline, including when predicting a human
+player's attack without opening a session.

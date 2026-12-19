@@ -1052,3 +1052,21 @@ now share the earlier deadline. Both orderings and all 68 selected
 tracker, worker, lifecycle and rollout tests passed. Checked the existing
 cancellation and join paths and same-thread arming. T19-ST1 still owns
 the separate combat task submission.
+
+**F4-E1-T19-ST1 Complete (scoped).** Reproduced the extra time during
+Combat.addAttacker on the forced attack pool. After the change,
+Juggernaut still attacked with the exact caller deadline and the player
+timer closed. All 576 selected Java cases passed, including unarmed
+and human predictions, timeout fallback, late completion and prior play
+repairs. Reviewed the remaining tracker arms. Same-thread nesting already
+tightens them. Performance and timeout frequency remain unmeasured
+after T19. F4-E4-T1-ST3 retains calibration.
+
+**F4-E2-T1-ST11 Selected.** For ST3, determine whether the existing
+fixed-pod evidence supports replacing Atarka with Isshin. Match Atarka
+seat attacks against Emmara to declared blocks and player combat damage
+in the 20 full controls. Check card scripts for printed flying and
+separate this from actual eligibility to block. Compare exposure to
+other opponents, record missing observations, and retain each seed,
+list and timeout separately. The two dedicated blocks can inform
+outcome review only. No new games, list changes or strategy changes.
