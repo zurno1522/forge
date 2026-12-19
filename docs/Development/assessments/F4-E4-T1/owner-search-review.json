@@ -124,6 +124,290 @@
         "rollouts": 35,
         "decidedByRollouts": 12
       }
+    },
+    {
+      "id": "0/2/candidate",
+      "startingSeat": 3,
+      "childSha256": "3ecc0ccd4ee6acb646ede3881713f691b71c7bd400c4ea31d013d5662f5ffaa7",
+      "logSha256": "215bc8533d52749cc01814c3a6c3a27444ab0cc3381c7208530057c8c3f0e50f",
+      "printedPickerFailures": 0,
+      "missingActivators": 0,
+      "printedMapMisses": 0,
+      "finalPickerFailures": 0,
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "host": {
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "architecture": "x86_64",
+          "affinityCpuCount": 3,
+          "cgroupV2Limits": [
+            {
+              "cpu.max": "200000 100000",
+              "memory.max": "8589934592"
+            }
+          ]
+        },
+        "userCpuSeconds": 104.41906,
+        "systemCpuSeconds": 5.944996,
+        "largestChildMaxRssKiB": 876508,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": 12.788689625012921,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 62.543676447006874,
+        "supervisorCleanupSeconds": 3.430899232625961e-05
+      },
+      "status": "NORMAL",
+      "winnerSeat": 3,
+      "nativeMatchNanos": 49653897206,
+      "doctorSearch": {
+        "returnedReasons": {
+          "hold": 10,
+          "too-slow": 5,
+          "override": 2,
+          "wins": 1,
+          "kept-heuristic": 5
+        },
+        "rollouts": 46,
+        "decidedByRollouts": 18,
+        "started": 23,
+        "returned": 23
+      },
+      "progress": [
+        {
+          "turn": 1,
+          "seat": 3,
+          "secondsFromFirstTurn": 0.0,
+          "rolloutsStarted": 0,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 2,
+          "seat": 4,
+          "secondsFromFirstTurn": 2.043,
+          "rolloutsStarted": 1,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 3,
+          "seat": 1,
+          "secondsFromFirstTurn": 2.578,
+          "rolloutsStarted": 1,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 4,
+          "seat": 2,
+          "secondsFromFirstTurn": 2.9,
+          "rolloutsStarted": 1,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 5,
+          "seat": 3,
+          "secondsFromFirstTurn": 3.476,
+          "rolloutsStarted": 1,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 6,
+          "seat": 4,
+          "secondsFromFirstTurn": 4.643,
+          "rolloutsStarted": 3,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 7,
+          "seat": 1,
+          "secondsFromFirstTurn": 5.107,
+          "rolloutsStarted": 3,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 8,
+          "seat": 2,
+          "secondsFromFirstTurn": 5.486,
+          "rolloutsStarted": 3,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 9,
+          "seat": 3,
+          "secondsFromFirstTurn": 6.081,
+          "rolloutsStarted": 3,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 10,
+          "seat": 4,
+          "secondsFromFirstTurn": 7.983,
+          "rolloutsStarted": 7,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 11,
+          "seat": 1,
+          "secondsFromFirstTurn": 8.597,
+          "rolloutsStarted": 7,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 12,
+          "seat": 2,
+          "secondsFromFirstTurn": 9.117,
+          "rolloutsStarted": 7,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 13,
+          "seat": 3,
+          "secondsFromFirstTurn": 9.774,
+          "rolloutsStarted": 7,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 14,
+          "seat": 4,
+          "secondsFromFirstTurn": 11.245,
+          "rolloutsStarted": 8,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 15,
+          "seat": 1,
+          "secondsFromFirstTurn": 11.866,
+          "rolloutsStarted": 8,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 16,
+          "seat": 2,
+          "secondsFromFirstTurn": 12.654,
+          "rolloutsStarted": 8,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 17,
+          "seat": 3,
+          "secondsFromFirstTurn": 13.428,
+          "rolloutsStarted": 8,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 18,
+          "seat": 4,
+          "secondsFromFirstTurn": 14.407,
+          "rolloutsStarted": 10,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 19,
+          "seat": 1,
+          "secondsFromFirstTurn": 15.169,
+          "rolloutsStarted": 10,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 20,
+          "seat": 2,
+          "secondsFromFirstTurn": 15.766,
+          "rolloutsStarted": 10,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 21,
+          "seat": 3,
+          "secondsFromFirstTurn": 16.255,
+          "rolloutsStarted": 10,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 22,
+          "seat": 4,
+          "secondsFromFirstTurn": 18.131,
+          "rolloutsStarted": 14,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 23,
+          "seat": 1,
+          "secondsFromFirstTurn": 18.61,
+          "rolloutsStarted": 14,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 24,
+          "seat": 2,
+          "secondsFromFirstTurn": 19.299,
+          "rolloutsStarted": 14,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 25,
+          "seat": 3,
+          "secondsFromFirstTurn": 19.627,
+          "rolloutsStarted": 14,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 26,
+          "seat": 4,
+          "secondsFromFirstTurn": 22.005,
+          "rolloutsStarted": 18,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 27,
+          "seat": 1,
+          "secondsFromFirstTurn": 24.105,
+          "rolloutsStarted": 26,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 28,
+          "seat": 2,
+          "secondsFromFirstTurn": 28.417,
+          "rolloutsStarted": 32,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 29,
+          "seat": 3,
+          "secondsFromFirstTurn": 30.17,
+          "rolloutsStarted": 34,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 30,
+          "seat": 4,
+          "secondsFromFirstTurn": 34.38,
+          "rolloutsStarted": 36,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 31,
+          "seat": 1,
+          "secondsFromFirstTurn": 39.767,
+          "rolloutsStarted": 39,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 32,
+          "seat": 2,
+          "secondsFromFirstTurn": 46.0,
+          "rolloutsStarted": 45,
+          "pickerFailures": 0
+        },
+        {
+          "turn": 33,
+          "seat": 3,
+          "secondsFromFirstTurn": 47.104,
+          "rolloutsStarted": 45,
+          "pickerFailures": 0
+        }
+      ]
     }
   ]
 }

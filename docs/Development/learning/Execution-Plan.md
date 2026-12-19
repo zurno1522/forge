@@ -113,8 +113,10 @@ They provide no strength estimate for the replacement lists.
    **F4-E1-T15 native repair complete.** All 442 selected cases passed.
    **F4-E4-T1-ST12 Complete (scoped).** [Search review](Commander-Runner-Qualification.md#search-fallback-review)
    verified 91 returned decisions. Two replays finished with zero picker
-   failures. **Current, ST13** check progress on the timed-out replay.
-   F4-E2-T1-ST3 retains pod selection after review.
+   failures. **ST13 Complete (scoped).** The [progress review](Commander-Runner-Qualification.md#rotation-2-progress-review)
+   recorded 33 turns without a repeated timeout. Preserve both attempts.
+   **Current, F4-E2-T1-ST3** review pod balance and the missing Doctor
+   casts in existing heuristic traces before recommending a lineup.
    Hardware retesting and formal campaigns remain deferred.
 3. **F4-E2-T2 Planned** extends testing to rotating opponents and separately
    reserved families. F4-E3-T2 owns the later matchup and card analysis.

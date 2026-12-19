@@ -275,3 +275,21 @@ hardware or replace the original outcomes.
 a versioned child field and parent validation. Per-decision attribution
 would also require a different observer. Keep both outside this offline
 review. No change to clock, service pins, scores or search policy.
+
+### Rotation 2 progress review
+
+**F4-E4-T1-ST13.** One more isolated diagnostic of rotation 2 kept
+the same seed and 90/120/8 second limits. A temporary listener sampled
+the native JVM picker counters at each real turn start. The last entry
+of the [review receipt](../assessments/F4-E4-T1/owner-search-review.json)
+retains all 33 samples. The longest gap between consecutive starts was
+6.233 seconds. The game ended after 49.65 seconds of native play with
+46 reported rollout attempts, 23 returned searches and zero picker
+exceptions. No mapping misses or activator warnings were printed.
+
+Seat 3, the owner's Doctor, won this diagnostic. Y'shtola won the original
+candidate game. Keep the three observations separate, including the
+timed-out replay. Time-sensitive decisions can diverge and these are
+one seed. This check found no repeatable stall. It cannot recover the
+earlier timeout's cause or exact failure count. Leave the budget intact
+and retain deadline variability under reference calibration.

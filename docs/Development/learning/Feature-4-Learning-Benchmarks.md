@@ -941,3 +941,15 @@ play, missing logs, genuine zero searches and altered evidence. The
 benchmark suite passed 82 cases with two live systemd checks skipped.
 Keep exact child telemetry as a future protocol decision. Prioritize
 ST13 before any more pod sampling.
+
+**ST13 Complete (scoped).** The [bounded observation](Commander-Runner-Qualification.md#rotation-2-progress-review)
+logged 33 turns and zero picker failures. A different outcome on that
+seed reinforces the need to keep diagnostics separate. Leave limits
+unchanged. F4-E4-T1-ST3 retains completion variability during calibration.
+
+**F4-E2-T1-ST3 Next fixed-pod review.** Compare development wins and
+unknowns by lineup and build against the provisional review ranges.
+Before attributing repeated owner losses to pod power, check the existing
+owner traces where the Doctor never appeared as a cast. Separate observed
+heuristic rejections, affordability and missing evaluations. Preserve
+individual seeds, status and build boundaries. No new matchup or split.
