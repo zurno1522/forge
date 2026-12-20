@@ -171,7 +171,7 @@ reference budget. Reconcile any cumulative upload by plan, slot and
 receipt before counting the remaining rotations. Keep the everyday-use
 repeat separate even when the plan and slot IDs match.
 
-### Quiet WSL challenge rotation
+### WSL challenge rotation under mixed load
 
 **F4-E4-T1-ST3, local development replay complete.** The cumulative upload
 contained the same plan, revision, inspection, campaign metadata, checksums,
@@ -181,6 +181,12 @@ order against the archived owner plan, using the local configuration digest.
 All three uploaded reports reproduced from the evidence. Each deck started
 once per setting. The same build and log verification limits apply.
 
+Run A (Doctor seat 1) was the quiet pair. The operator reported using the
+PC for other tasks during Run B (Doctor seats 2–4). The `idle` directory
+identifies the cumulative run. It does not measure background activity.
+The assignments changed between A and B, so their timings cannot isolate
+the cost of multitasking or the effect of seating.
+
 | Doctor seat | Heuristic winner | Seconds | Monte Carlo winner | Seconds | Search calls | Rollout attempts |
 | --- | --- | ---: | --- | ---: | ---: | ---: |
 | 1 | Atarka | 23.07 | Atarka | 30.15 | 16 | 81 |
@@ -189,8 +195,9 @@ once per setting. The same build and log verification limits apply.
 | 4 | Atarka | 32.37 | Y'shtola | 44.59 | 20 | 99 |
 
 Slot preparation plus launch through exit totaled 240.05 seconds, including
-186.83 seconds for the six additional games. Mean costs were 27.64 seconds
-per control and 32.37 seconds per candidate. Peak child RSS reached 948 MiB.
+186.83 seconds for the six Run B games. Across both sessions, mean costs
+were 27.64 seconds per control and 32.37 seconds per candidate. Peak child
+RSS reached 948 MiB.
 All eight games completed normally. On staging, the same assignments cost
 548.30 seconds including two candidate timeouts with the Doctor in seats
 3 and 4. This compares observed costs including failures across different
@@ -202,8 +209,8 @@ informed 62 decisions, including 28 overrides, four target overrides,
 the heuristic once because it lacked a usable simulation for that line.
 No call reported `too-slow`. These summaries cannot identify the specific
 card involved or rule out worker warnings. One seed and no Doctor wins in
-either setting leave pilot strength unresolved. An optional normal-use
-repeat should be compared with rotation 0 alone.
+either setting leave pilot strength unresolved. Run C remains optional.
+Compare it with Run A alone because it repeats the same two assignments.
 
 ## Development cost report
 

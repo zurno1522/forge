@@ -37,9 +37,10 @@ challenge matchups can support development without proving comparable power.
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)
 covers the quiet challenge pair, the rest of its rotation, a separate
 normal-use repeat and packaging existing results. F4-E4-T1-ST3 reviewed the
-[full quiet rotation](Commander-Runner-Qualification.md#quiet-wsl-challenge-rotation).
-All eight slots completed on WSL, counting the original pair once. Keep the
-optional everyday-use repeat separate. No fresh seed, calibration
+[mixed-load rotation](Commander-Runner-Qualification.md#wsl-challenge-rotation-under-mixed-load).
+All eight slots completed on WSL, counting the quiet Run A pair once.
+The operator used the PC during the six additional Run B games. Compare
+the optional Run C repeat with Run A only. No fresh seed, calibration
 campaign or policy evaluation is selected. The challenge split work above
 can proceed independently of these optional uploads.
 
