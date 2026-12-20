@@ -79,7 +79,7 @@ at event 6242. The owner lost eight life, from 13 to five. Events
 whether the opponent saw any eligible creatures or what the opponent
 selected. The V22 payment picker observes a different method.
 
-The proposed observation covers SacrificeEffect's
+The observation covers SacrificeEffect's
 optional confirmation and PlayerControllerAi.choosePermanentsToSacrifice.
 Distinguish no eligible cards, declined confirmation, empty proposal,
 a proposed card and the resulting zone change. Verify the actual chooser
@@ -87,14 +87,14 @@ and controller separately, including several opponents making different
 choices for one resolution. Exercise both ordinary and immediately
 lethal life loss with the native effect. Preserve existing policy and
 payment observations. The [visibility review](Optional-Resolution-Choices.md#visibility-and-binding-review)
-restricts the first adapter to diagnostic use. The owner selected the
-architecture. Implementation and schema activation are separate work.
+restricts the first adapter to diagnostic use. The shared lifecycle and the sacrifice-specific adapter ship with the strict reader.
 
 | Item | Deliverable and acceptance |
 | --- | --- |
 | F1-E2-T1-ST1 | Complete (scoped), [reusable operation design](Optional-Resolution-Choices.md). Checked confirmation, selection, application, repeated choices and bypasses against source. |
 | F1-E2-T1-ST2 | Complete (scoped), [writer and reader design](Optional-Resolution-Choices.md#writer-and-reader-contract). Includes refusal, cutoff, error and compatibility rules. |
-| F1-E2-T1-ST3 | Planned. Implement and test one native sacrifice path with its strict reader. Preserve callbacks, results, event order and registration of existing boundaries. |
+| F1-E2-T1-ST3 | Complete (scoped). [Native optional sacrifice and strict reader](Optional-Resolution-Choices.md#native-operation-review). Includes original dispatch, masking, loss of binding and cutoff tests. |
+| F1-E2-T1-ST5 | Selected ahead of ST4. An interrupt can suppress a terminal even while recording remains open. Preserve the native interrupt and completion status, withhold uncertain projections and keep closed epochs silent. |
 | F1-E2-T1-ST4 | Planned. Reconcile live full and filtered traces with native outcomes. Review legacy exports, masking, accounting and disabled overhead before considering a second family. |
 
 ## F1-E3: Record numeric/X, payment and repeated-operation choices

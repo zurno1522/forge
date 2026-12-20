@@ -1,6 +1,6 @@
 # Optional choices during resolution
 
-**F1-E2-T1-ST1 · Architecture decision · Design only**
+**F1-E2-T1-ST1 · Architecture decision**
 
 Use one operation for each opportunity presented to one player during
 resolution. An effect supplies the facts it already has. The shared
@@ -153,7 +153,7 @@ hands follows from the discard example.
 
 ## Writer and reader contract
 
-**F1-E2-T1-ST2 · Proposed wire format, design only.** Reuse the existing
+**F1-E2-T1-ST2 · Writer and reader contract.** Reuse the existing
 `AI_SUBORDINATE_CHOICE` start and terminal records, their V1 per-record
 envelope and the existing choice ID namespace. Add exactly one visible
 type `RESOLUTION_CHOICE` and boundary `OPTIONAL_PERMANENT_SACRIFICE`.
@@ -194,7 +194,7 @@ trace did not contain these observations.
 ```
 
 The first adapter accepts only minimum zero and a positive Java int
-maximum. The options object has exactly the five illustrated keys. Require integer
+maximum. The options object has exactly the six illustrated keys. Require integer
 player IDs when present and reject booleans in integer fields.
 Preserve the affected player separately from chooserPlayerId.
 The initial ordinary native path requires matching chooser and affected
@@ -254,3 +254,41 @@ selector states, terminals without starts and duplicate terminals. Exercise
 real cancellation separately from malformed output. The first version
 leaves exact post-replacement destinations and failure-step attribution
 unavailable. A stronger claim needs separate engine evidence.
+
+
+## Native operation review
+
+**F1-E2-T1-ST3 · Complete for optional permanent sacrifice.**
+[ResolutionChoice](../../../forge-game/src/main/java/forge/game/player/ResolutionChoice.java)
+carries step notifications for one iteration.
+[AiChoiceRecorder](../../../forge-ai/src/main/java/forge/ai/AiChoiceRecorder.java)
+shares admission, event identity, accounting and masking between callback
+and operation capture. No operation remains installed as an ambient parent.
+[AiOptionalSacrifice](../../../forge-ai/src/main/java/forge/ai/AiOptionalSacrifice.java)
+requires the resolving root or its wrapped ability. The effect supplies the
+filtered pool once and keeps its virtual confirmation and selector calls.
+The selector sees the same bounds and collection as before. No sorting,
+eligibility checks or policy evaluation are repeated by the observer.
+
+The adapter binds live cards by object and timestamp before application.
+A changed object after a zone move cannot prove correspondence by ID.
+In that case the submitted evidence survives and the return is null.
+An independently observed empty return remains an empty array.
+Control changes invalidate the answer even if the original controller
+returns. Closing and reopening recording cannot publish an old terminal.
+
+The first regression produced the expected gameplay and zero records.
+[Native cases](../../../forge-gui-desktop/src/test/java/forge/ai/AiResolutionChoiceTest.java)
+now compare a four-player Fandaniel resolution with recording on and off,
+exercise Braids repeats and the strict Giant Opportunity bypass, and check
+source and pool masking, reentry, foreign cards, control changes, recording
+closure, projection failure and a throwing controller.
+[Exporter cases](../../../tools/decision-records/test_resolution_choices.py)
+check the distinct answers, diagnostic eligibility, censoring and rejection
+of malformed lifecycles and unsupported claims. Review corrected the field
+count in ST2 to six, including the version. The illustrated wire shape is
+unchanged.
+
+Validation passed 592 selected TestNG cases on Java 21 and all 557
+decision-records tests. Review identified a separate interruption case
+for ST5 before live trace validation.

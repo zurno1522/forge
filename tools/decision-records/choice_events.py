@@ -44,12 +44,14 @@ TYPES = {'TRIGGER_PREPARATION_RESULT', 'PAYMENT_DECISION', 'PAYMENT_CARD_SELECTI
 AI_PLAY_DECISIONS = {'TimingRestrictions', 'Tempo', 'DoesntImpactGame', 'StackNotEmpty', 'CardAdvantage', 'WaitForEndOfTurn', 'MissingNeededCards', 'AddBoardPresence', 'CostNotAcceptable', 'MandatoryPlay', 'CantPlaySa', 'MissingPhaseRestrictions', 'AnotherTime', 'DoesntImpactCombat', 'MissingLogic', 'WaitForCombat', 'NeedsToPlayCriteriaNotMet', 'CantPlayAi', 'CantAffordX', 'WouldDestroyLegend', 'ImpactCombat', 'TargetingFailed', 'IncreasesLifeInDanger', 'ResponseToStackResolve', 'WaitForMain2', 'CantAfford', 'StopRunawayActivations', 'Removal', 'WouldDestroyWorldEnchantment', 'ConditionsNotMet', 'PlayToEmptyHand', 'WillPlay', 'WouldBecomeZeroToughnessCreature', 'CurseEffects', 'HybridSimRejected', 'BadEtbEffects'}
 TYPES.add('DAMAGE_POLICY_RESULT')
 TYPES.add('DRAW_POLICY_RESULT')
+TYPES.add('RESOLUTION_CHOICE')
 TYPES.update(('PAYMENT_MANA_SOURCE_SELECTION','PAYMENT_CARD_PICK','PAYMENT_CARD_BATCH'))
 TYPES.update(('EFFECT_MULTI_ENTITY_SELECTION', 'ZONE_CHANGE_SELECTION_OPERATION', 'EFFECT_MULTI_SPELL_ABILITY_SELECTION', 'EFFECT_SPELL_ABILITY_SELECTION'))
 BOUNDARIES = {'TRIGGER_PREPARATION', 'COST_VISITOR', 'PAYMENT_SACRIFICE_POOL', 'PAYMENT_DISCARD_POOL', 'PAYMENT_EXILE_POOL', 'AUTO_MANA_PAYMENT', 'MANA_POOL_OPTIONS', 'CONTROLLER_TARGETS', 'COPY_TARGETS', 'CONTROLLER_RETARGET', 'CHARM_MODE_HEURISTIC', 'CONTROLLER_MODES',
               'CONTROLLER_NUMBER_RANGE', 'CONTROLLER_NUMBER_OPTIONS', 'CONTROLLER_ANNOUNCEMENT', 'MAX_X_HEURISTIC', 'X_ANNOUNCEMENT_REFINEMENT', 'MASKED_CHOICE', 'CONTROLLER_EFFECT_ENTITY', 'CONTROLLER_ZONE_CHANGE_CARD'} | POOL_BOUNDARIES
 
 TYPE_BOUNDARIES = {
+    'RESOLUTION_CHOICE': {'OPTIONAL_PERMANENT_SACRIFICE'},
     'TRIGGER_PREPARATION_RESULT': {'TRIGGER_PREPARATION'},
     'TARGET_SELECTION_RESULT': {'CONTROLLER_TARGETS'},
     'EFFECT_COPY_TARGET_RESULT': {'COPY_TARGETS'},
@@ -77,6 +79,7 @@ TYPE_BOUNDARIES = {
 }
 BOUNDARIES.update(('DAMAGE_CAN_PLAY_POLICY','DAMAGE_TRIGGER_POLICY','DAMAGE_LIFE_DRAIN_POLICY'))
 BOUNDARIES.add('DRAW_AMOUNT_TARGET_POLICY')
+BOUNDARIES.add('OPTIONAL_PERMANENT_SACRIFICE')
 BOUNDARIES.add('MAX_X_CALCULATION')
 BOUNDARIES.add('PAYMENT_EXILE_RANKING')
 BOUNDARIES.update(('PAYMENT_DISCARD_PREFERENCE','PAYMENT_DISCARD_FALLBACK'))
@@ -524,6 +527,9 @@ def entry_location(choice, known_players=None):
     require(value['reason'] != 'HIDDEN', 'hidden entry has unmasked source')
     if value['status'] != 'CAPTURED': return
     expected = CONTEXT_TIMING.get(choice['boundary'])
+    if choice['boundary'] == 'OPTIONAL_PERMANENT_SACRIFICE':
+        require(value['stateBasis'] == 'RULES_STATE', 'resolution requires rules state')
+        expected = 'BEFORE_OPERATION'
     if choice['boundary'] in MULTI_CONTEXT_TIMING: expected = MULTI_CONTEXT_TIMING[choice['boundary']]
     if choice['boundary'] in ZONE_OPERATION_CONTEXT_TIMING: expected = ZONE_OPERATION_CONTEXT_TIMING[choice['boundary']]
     if choice['boundary'] in SPELL_CONTEXT_TIMING: expected = SPELL_CONTEXT_TIMING[choice['boundary']]
@@ -621,8 +627,45 @@ def target_plan(plan, ability):
         for ref in group['targets']: reference(ref)
 
 
+def sacrifice_cards(cards):
+    if cards is None: return
+    require(isinstance(cards, list) and len(cards) <= 256, 'invalid sacrifice list')
+    for card in cards: typed_reference(card, 'CARD')
+
+
+def sacrifice_selection(option, terminal):
+    value = terminal['selection']
+    require(terminal['status'] != 'DECLINED', 'declined confirmation must be recorded as a completed operation')
+    if value is None: return
+    pool = option['eligible']
+    require(terminal['status'] == 'COMPLETED' and pool is not None, 'unavailable sacrifice answer')
+    require(isinstance(value, dict) and set(value) == {'confirmed', 'selector', 'proposed', 'submitted', 'returned'}
+            and isinstance(value['confirmed'], bool), 'invalid sacrifice answer')
+    selector = value['selector']
+    require(selector in (('RETURNED', 'NULL_RETURN') if value['confirmed'] else ('SKIPPED',))
+            and (selector == 'RETURNED') == (value['proposed'] is not None), 'inconsistent sacrifice selector')
+    for key in ('proposed', 'submitted', 'returned'):
+        cards = value[key]
+        sacrifice_cards(cards)
+        if cards is not None:
+            witnesses = value['submitted'] if key == 'returned' else pool
+            require(witnesses is not None and all(card in witnesses for card in cards), 'unbound sacrifice card')
+
+
 def options(choice):
     option = choice['options']
+    if choice['choiceType'] == 'RESOLUTION_CHOICE':
+        require(choice['stage'] == 'RESOLUTION' and choice['chooserKind'] == 'AI' and 'entryLocation' in choice
+                and 'inputContext' not in choice and choice['resolvingAbilityId'] is not None, 'invalid resolution scope')
+        require(isinstance(option, dict) and set(option) == {'version', 'affectedPlayerId', 'activatingPlayerId',
+                'minimum', 'maximum', 'eligible'} and integer(option['version']) and option['version'] == 1,
+                'invalid sacrifice request')
+        require(integer(option['affectedPlayerId']) and option['affectedPlayerId'] == choice['chooserPlayerId']
+                and (option['activatingPlayerId'] is None or integer(option['activatingPlayerId'])), 'invalid sacrifice roles')
+        require(integer(option['minimum']) and option['minimum'] == 0 and integer(option['maximum'])
+                and 0 < option['maximum'] < (1 << 31), 'invalid sacrifice bounds')
+        sacrifice_cards(option['eligible'])
+        return
     if choice['choiceType'] == 'MASKED_CHOICE':
         require(option == {'coverage': 'MASKED'} and choice['boundary'] == 'MASKED_CHOICE', 'unmasked private choice')
         return
@@ -850,6 +893,8 @@ def options(choice):
 
 
 def selection(start, terminal):
+    if start['choiceType'] == 'RESOLUTION_CHOICE':
+        return sacrifice_selection(start['options'], terminal)
     value = terminal['selection']
     if terminal['status'] in ('DECLINED', 'ERROR') or start['choiceType'] == 'MASKED_CHOICE':
         require(value is None, 'unavailable choice carries selection')
@@ -1068,6 +1113,9 @@ def context(state, game):
                 and action['events'][0]['eventIndex'] < state['start']['eventIndex'], 'choice precedes parent attempt')
     if game['start'] is not None:
         require(c['chooserPlayerId'] in game['players'], 'unknown standalone choice chooser')
+        if c['choiceType'] == 'RESOLUTION_CHOICE':
+            activator = c['options']['activatingPlayerId']
+            require(activator is None or activator in game['players'], 'unknown sacrifice activator')
         if 'inputContext' in c: validate_input_context(c['inputContext'], c['chooserPlayerId'], game['players'], parameters_allowed=parameter_boundary(c))
         entry_location(c, game['players'])
     if state['terminal'] is None:

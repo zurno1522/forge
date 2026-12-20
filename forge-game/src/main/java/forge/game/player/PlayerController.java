@@ -150,6 +150,12 @@ public abstract class PlayerController {
     public abstract Map<GameEntity, Integer> divideShield(Card effectSource, Map<GameEntity, Integer> affected, int shieldAmount);
     public abstract Map<Byte, Integer> specifyManaCombo(SpellAbility sa, ColorSet colorSet, int manaAmount, boolean different);
 
+    /** Optional observation only. Confirmation and selection still use their original virtual calls. */
+    public ResolutionChoice<CardCollectionView> beginOptionalSacrifice(Player affected, SpellAbility ability,
+            int maximum, CardCollectionView eligible) {
+        return null;
+    }
+
     public abstract CardCollectionView choosePermanentsToSacrifice(SpellAbility sa, int min, int max, CardCollectionView validTargets, String message);
     public abstract CardCollectionView choosePermanentsToDestroy(SpellAbility sa, int min, int max, CardCollectionView validTargets, String message);
 

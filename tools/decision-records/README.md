@@ -5,6 +5,13 @@ and its [execution plan](../../docs/Development/learning/Execution-Plan.md) defi
 the project hierarchy and selected work. This guide describes the existing
 export/analysis tools; their availability does not imply a completed learner.
 
+[Optional permanent sacrifice](../../docs/Development/learning/Optional-Resolution-Choices.md#writer-and-reader-contract)
+uses a V1 standalone `RESOLUTION_CHOICE` for each affected AI. In
+`choices.jsonl`, join the start and terminal by the existing choice ID
+within a game. A completed operation can contain a declined confirmation,
+an empty proposal or an unavailable answer. Only the engine can establish
+a subsequent zone change. These diagnostics have no training input context.
+
 Optional inline choice contexts are documented in [the implemented partial-view profile](../../docs/Development/Simulation-Input-Context.md).
 
 V30 adds [native conditional draw-count request receipts](../../docs/Development/Simulation-Native-Draw-Request-Input.md)

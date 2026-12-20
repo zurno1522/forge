@@ -7,15 +7,17 @@ implementation work.
 
 ## Current authorization envelope
 
-**Current design, F1-E2-T1.** The owner selected a reusable design for
+**Current work, F1-E2-T1.** The owner selected a reusable design for
 optional choices during resolution, starting with sacrifice. The [ST1 architecture](Optional-Resolution-Choices.md)
 and [F2-E3-T3 visibility review](Optional-Resolution-Choices.md#visibility-and-binding-review)
 are complete for design. [ST2](Optional-Resolution-Choices.md#writer-and-reader-contract)
 specifies diagnostic capture and strict decoding, including refusal of
-dependent answers when pool visibility is uncertain. No runtime changes
-are active. The next implementation item is ST3, native sacrifice and
-reader together, followed by ST4 trace validation. Keep gameplay, model
-permissions and F4 sampling unchanged. The latest Commander evidence
+dependent answers when pool visibility is uncertain. [ST3](Optional-Resolution-Choices.md#native-operation-review)
+delivers the first adapter and strict reader. Review added ST5 ahead of ST4.
+Keep interrupted projections separate from recording closure. Then validate full
+and filtered traces on the existing Isshin development seed, check
+accounting and preserve legacy exports. Keep gameplay, model permissions
+and F4 sampling unchanged. The latest Commander evidence
 remains the baseline below.
 
 Development has resumed. Work the four-player Commander comparison designs in
@@ -146,7 +148,7 @@ They provide no strength estimate for the replacement lists.
    found persistent unblocked attacks on Emmara and the Doctor.
    **F4-E2-T1-ST12 Complete (scoped).** The [Isshin comparison](Commander-Corpus-and-Rotation.md#isshin-matchup-check)
    produced three complete pairs and one interrupted game. F1-E2-T1
-   records the missing optional sacrifice decision for later design.
+   addresses the missing optional sacrifice decision.
    **F4-E2-T1-ST13 Complete (scoped).** [Opening comparisons](Commander-Corpus-and-Rotation.md#initial-deals-and-kept-hands)
    matched all initial deals but 34 of 36 kept hands across unchanged seats.
    **F4-E2-T1-ST3 lineup review complete (scoped).** [Keep Atarka for

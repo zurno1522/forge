@@ -10,7 +10,7 @@ public final class AiObservationAccounting {
     public static final List<String> FIELDS = List.of("entered", "prepared", "omitted", "callbackStarted", "callbackReturned",
             "callbackThrew", "inputUnavailable", "startAttempts", "startReturned", "terminalAttempts", "terminalReturned", "finished", "observationFailures",
             "omittedUnsupported", "omittedClosed", "omittedFailure");
-    private static final Set<String> BOUNDARIES = Set.of("TRIGGER_PREPARATION", "COST_VISITOR", "PAYMENT_SACRIFICE_POOL",
+    private static final Set<String> BOUNDARIES = Set.of("OPTIONAL_PERMANENT_SACRIFICE", "TRIGGER_PREPARATION", "COST_VISITOR", "PAYMENT_SACRIFICE_POOL",
             "PAYMENT_DISCARD_POOL", "PAYMENT_DISCARD_BATCH", "PAYMENT_DISCARD_PREFERENCE", "PAYMENT_DISCARD_FALLBACK", "PAYMENT_SACRIFICE_PICK", "PAYMENT_EXILE_POOL", "PAYMENT_EXILE_RANKING", "AUTO_MANA_PAYMENT", "MANA_POOL_OPTIONS", "MANA_SOURCE_OPTIONS", "CONTROLLER_TARGETS",
             "COPY_TARGETS", "CONTROLLER_RETARGET", "CHARM_MODE_HEURISTIC", "CONTROLLER_MODES", "CONTROLLER_NUMBER_RANGE",
             "CONTROLLER_NUMBER_OPTIONS", "CONTROLLER_ANNOUNCEMENT", "MAX_X_HEURISTIC", "MAX_X_CALCULATION", "DRAW_AMOUNT_TARGET_POLICY", "DAMAGE_CAN_PLAY_POLICY", "DAMAGE_TRIGGER_POLICY", "DAMAGE_LIFE_DRAIN_POLICY", "X_ANNOUNCEMENT_REFINEMENT",

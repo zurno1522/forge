@@ -2,6 +2,7 @@ package forge.ai;
 
 import forge.game.Game;
 import forge.game.GameObject;
+import forge.game.ObservationPermission;
 import forge.game.player.Player;
 import forge.game.spellability.SpellAbility;
 
@@ -161,6 +162,13 @@ public final class AiChoiceRecorder {
             final Supplier<T> callback, final Function<T, Object> selection, final String timing,
             final BiFunction<BooleanSupplier, String, Map<String, Object>> inputCapture,
             final BiFunction<Capture, Supplier<T>, T> ownedCallback) {
+        final AiObservationAccounting.Scope accounting = enterAccounting(chooser);
+        try {
+            return observeAccounted(chooser, ability, type, requestedStage, boundary, options, callback, selection, timing, inputCapture, accounting, ownedCallback);
+        } finally { if (accounting != null) { accounting.exit(); } }
+    }
+
+    private static AiObservationAccounting.Scope enterAccounting(final Player chooser) {
         final Game game = chooser.getGame();
         AiObservationAccounting.Scope accounting = null;
         if (game.isRecordingAiDecisions()) {
@@ -170,16 +178,13 @@ public final class AiChoiceRecorder {
                 }
             } catch (RuntimeException failure) { game.recordEventObservationFailure(failure); }
         }
-        try {
-            return observeAccounted(chooser, ability, type, requestedStage, boundary, options, callback, selection, timing, inputCapture, accounting, ownedCallback);
-        } finally { if (accounting != null) { accounting.exit(); } }
+        return accounting;
     }
 
-    private static <T> T observeAccounted(final Player chooser, final SpellAbility ability, final String type,
+    private static Observation begin(final Player chooser, final SpellAbility ability, final String type,
             final String requestedStage, final String boundary, final Supplier<Map<String, Object>> options,
-            final Supplier<T> callback, final Function<T, Object> selection, final String timing,
-            final BiFunction<BooleanSupplier, String, Map<String, Object>> inputCapture, final AiObservationAccounting.Scope accounting,
-            final BiFunction<Capture, Supplier<T>, T> ownedCallback) {
+            final String timing, final BiFunction<BooleanSupplier, String, Map<String, Object>> inputCapture,
+            final AiObservationAccounting.Scope accounting) {
         final Game game = chooser.getGame();
         Observation observation = null;
         if (game.isRecordingAiDecisions() && AiPlanningSuppression.active()) {
@@ -209,6 +214,73 @@ public final class AiChoiceRecorder {
         } else if (accounting != null) {
             if (ability == null) { accounting.unsupported(); } else { accounting.admissionClosed(); }
         }
+        return observation;
+    }
+
+    /** An effect owns the interval. Never install a parent across ordering, zone moves or triggers. */
+    abstract static class Operation {
+        private final ObservationPermission permission;
+        private final AiObservationAccounting.Scope accounting;
+        private Observation observation;
+        private boolean failed;
+
+        Operation(Player chooser) {
+            permission = chooser.getGame().getObservationPermission();
+            accounting = enterAccounting(chooser);
+        }
+
+        final void start(Player chooser, SpellAbility ability, String boundary, Supplier<Map<String, Object>> options) {
+            observation = begin(chooser, ability, "RESOLUTION_CHOICE", "RESOLUTION", boundary, options,
+                    "BEFORE_OPERATION", null, accounting);
+            if (accounting != null) { accounting.callbackStarted(); }
+        }
+
+        final boolean open() {
+            return permission.isOpen() && !Thread.currentThread().isInterrupted();
+        }
+
+        final void capture(Runnable step) {
+            if (!failed && observation != null && observation.visible && open() && observation.open()) {
+                try { step.run(); }
+                catch (RuntimeException failure) {
+                    failed = true;
+                    if (open()) { observation.failure(failure); }
+                }
+            }
+        }
+
+        abstract Object selection();
+
+        public final void finish(boolean completed) {
+            try {
+                if (accounting != null) {
+                    if (completed) { accounting.callbackReturned(); } else { accounting.callbackThrew(); }
+                }
+                if (observation == null || !open()) { return; }
+                Object result = null;
+                if (completed && !failed && observation.visible && observation.open()) {
+                    try { result = selection(); }
+                    catch (RuntimeException failure) {
+                        if (open()) { observation.failure(failure); }
+                    }
+                }
+                if (open()) { observation.finish(completed ? "COMPLETED" : "ERROR", result); }
+            } finally { if (accounting != null) { accounting.exit(); } }
+        }
+    }
+
+    static boolean rulesState(Player chooser, SpellAbility ability) {
+        return !AiPlanningSuppression.active() && "RULES_STATE".equals(stateBasis(chooser, ability));
+    }
+
+    private static <T> T observeAccounted(final Player chooser, final SpellAbility ability, final String type,
+            final String requestedStage, final String boundary, final Supplier<Map<String, Object>> options,
+            final Supplier<T> callback, final Function<T, Object> selection, final String timing,
+            final BiFunction<BooleanSupplier, String, Map<String, Object>> inputCapture, final AiObservationAccounting.Scope accounting,
+            final BiFunction<Capture, Supplier<T>, T> ownedCallback) {
+        final Game game = chooser.getGame();
+        final Observation observation = begin(chooser, ability, type, requestedStage, boundary, options,
+                timing, inputCapture, accounting);
         final T result;
         final Observation previous = ACTIVE.get();
         if (observation != null) { ACTIVE.set(observation); }

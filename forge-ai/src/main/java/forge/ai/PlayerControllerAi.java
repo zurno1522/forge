@@ -553,6 +553,19 @@ public class PlayerControllerAi extends PlayerController {
     }
 
     @Override
+    public ResolutionChoice<CardCollectionView> beginOptionalSacrifice(Player affected, SpellAbility ability,
+            int maximum, CardCollectionView eligible) {
+        try {
+            if (getClass() == PlayerControllerAi.class && ownsInputContext(affected)
+                    && player.getControllingPlayer() == null && player.getGame().isRecordingAiDecisions()
+                    && AiChoiceRecorder.rulesState(player, ability) && AiOptionalSacrifice.resolving(player, ability)) {
+                return new AiOptionalSacrifice(player, ability, maximum, eligible);
+            }
+        } catch (RuntimeException failure) { player.getGame().recordEventObservationFailure(failure); }
+        return null;
+    }
+
+    @Override
     public CardCollectionView choosePermanentsToSacrifice(SpellAbility sa, int min, int max, CardCollectionView validTargets, String message) {
         return ComputerUtil.choosePermanentsToSacrifice(player, validTargets, max, sa, false, min == 0);
     }

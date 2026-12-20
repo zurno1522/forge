@@ -21,6 +21,7 @@ import forge.game.cost.Cost;
 import forge.game.keyword.Keyword;
 import forge.game.player.Player;
 import forge.game.player.PlayerCollection;
+import forge.game.player.ResolutionChoice;
 import forge.game.spellability.SpellAbility;
 import forge.game.trigger.TriggerType;
 import forge.game.zone.ZoneType;
@@ -101,82 +102,103 @@ public class SacrificeEffect extends SpellAbilityEffect {
                 }
             }
         } else {
-            CardCollectionView choosenToSacrifice = null;
             for (final Player p : getTargetPlayers(sa)) {
                 CardCollection battlefield = new CardCollection(p.getCardsIn(ZoneType.Battlefield));
                 battlefield.removeIf(c -> !zoneMovements.getLastStateBattlefield().contains(c));
 
-                if (sacEachValid) { // Sacrifice maximum permanents in any combination of types specified by SacValid
-                    String [] validArray = valid.split(" & ");
-                    String [] msgArray = msg.split(" & ");
-                    List<CardCollection> validTargetsList = new ArrayList<>(validArray.length);
-                    for (String subValid : validArray) {
-                        CardCollection validTargets = CardLists.filter(AbilityUtils.filterListByType(battlefield, subValid, sa), CardPredicates.canBeSacrificedBy(sa, true));
-                        validTargetsList.add(validTargets);
-                    }
-                    CardCollection chosenCards = new CardCollection();
-                    for (int i = 0; i < validArray.length; ++i) {
-                        CardCollection validTargets = validTargetsList.get(i);
-                        if (validTargets.isEmpty()) continue;
-                        if (validTargets.size() > 1 && i < validArray.length - 1) {
-                            removeCandidates(validTargets, validTargetsList, new HashSet<>(), i + 1, 0, amount);
+                CardCollectionView choosenToSacrifice;
+                ResolutionChoice<CardCollectionView> observation = null;
+                boolean completed = false;
+                try {
+                    if (sacEachValid) { // Sacrifice maximum permanents in any combination of types specified by SacValid
+                        String [] validArray = valid.split(" & ");
+                        String [] msgArray = msg.split(" & ");
+                        List<CardCollection> validTargetsList = new ArrayList<>(validArray.length);
+                        for (String subValid : validArray) {
+                            CardCollection validTargets = CardLists.filter(AbilityUtils.filterListByType(battlefield, subValid, sa), CardPredicates.canBeSacrificedBy(sa, true));
+                            validTargetsList.add(validTargets);
                         }
-                        choosenToSacrifice = p.getController().choosePermanentsToSacrifice(sa, amount, amount, validTargets, msgArray[i]);
-                        for (int j = i + 1; j < validArray.length; ++j) {
-                            validTargetsList.get(j).removeAll(choosenToSacrifice);
+                        CardCollection chosenCards = new CardCollection();
+                        for (int i = 0; i < validArray.length; ++i) {
+                            CardCollection validTargets = validTargetsList.get(i);
+                            if (validTargets.isEmpty()) continue;
+                            if (validTargets.size() > 1 && i < validArray.length - 1) {
+                                removeCandidates(validTargets, validTargetsList, new HashSet<>(), i + 1, 0, amount);
+                            }
+                            choosenToSacrifice = p.getController().choosePermanentsToSacrifice(sa, amount, amount, validTargets, msgArray[i]);
+                            for (int j = i + 1; j < validArray.length; ++j) {
+                                validTargetsList.get(j).removeAll(choosenToSacrifice);
+                            }
+                            chosenCards.addAll(choosenToSacrifice);
                         }
-                        chosenCards.addAll(choosenToSacrifice);
-                    }
-                    choosenToSacrifice = chosenCards;
-                } else {
-                    CardCollectionView validTargets = AbilityUtils.filterListByType(battlefield, valid, sa);
-                    if (!destroy) {
-                        validTargets = CardLists.filter(validTargets, CardPredicates.canBeSacrificedBy(sa, true));
-                    }
-
-                    boolean isStrict = sa.hasParam("StrictAmount");
-                    int minTargets = optional && !isStrict ? 0 : amount;
-                    boolean notEnoughTargets = isStrict && validTargets.size() < minTargets;
-
-                    if (sa.hasParam("Random")) {
-                        choosenToSacrifice = new CardCollection(Aggregates.random(validTargets, Math.min(amount, validTargets.size())));
-                    } else if (notEnoughTargets || (optional && !p.getController().confirmAction(sa, null, Localizer.getInstance().getMessage("lblDoYouWantSacrifice"), null))) {
-                        choosenToSacrifice = CardCollection.EMPTY;
+                        choosenToSacrifice = chosenCards;
                     } else {
-                        choosenToSacrifice = destroy ?
-                                p.getController().choosePermanentsToDestroy(sa, minTargets, amount, validTargets, msg) :
-                                    p.getController().choosePermanentsToSacrifice(sa, minTargets, amount, validTargets, msg);
-                    }
-                }
+                        CardCollectionView validTargets = AbilityUtils.filterListByType(battlefield, valid, sa);
+                        if (!destroy) {
+                            validTargets = CardLists.filter(validTargets, CardPredicates.canBeSacrificedBy(sa, true));
+                        }
 
-                choosenToSacrifice = GameActionUtil.orderCardsByTheirOwners(game, choosenToSacrifice, ZoneType.Graveyard, sa);
+                        boolean isStrict = sa.hasParam("StrictAmount");
+                        int minTargets = optional && !isStrict ? 0 : amount;
+                        boolean notEnoughTargets = isStrict && validTargets.size() < minTargets;
 
-                if (destroy) {
-                    for (Card sac : choosenToSacrifice) {
-                        Card lKICopy = zoneMovements.getLastStateBattlefield().get(sac);
-                        if (game.getAction().destroy(sac, sa, true, params) && remSacrificed) {
-                            host.addRemembered(lKICopy);
+                        if (sa.hasParam("Random")) {
+                            choosenToSacrifice = new CardCollection(Aggregates.random(validTargets, Math.min(amount, validTargets.size())));
+                        } else {
+                            if (optional && !isStrict && !destroy && amount > 0 && game.isRecordingAiDecisions()
+                                    && game.getStack().isResolving() && !"Self".equals(valid)
+                                    && !sa.hasParam("Echo") && !sa.hasParam("CumulativeUpkeep")) {
+                                observation = p.getController().beginOptionalSacrifice(p, sa, amount, validTargets);
+                            }
+                            boolean confirmed = !notEnoughTargets && (!optional || p.getController().confirmAction(
+                                    sa, null, Localizer.getInstance().getMessage("lblDoYouWantSacrifice"), null));
+                            if (observation != null) { observation.confirmed(confirmed, validTargets); }
+                            if (!confirmed) {
+                                choosenToSacrifice = CardCollection.EMPTY;
+                            } else {
+                                choosenToSacrifice = destroy ?
+                                        p.getController().choosePermanentsToDestroy(sa, minTargets, amount, validTargets, msg) :
+                                        p.getController().choosePermanentsToSacrifice(sa, minTargets, amount, validTargets, msg);
+                                if (observation != null) { observation.proposed(choosenToSacrifice); }
+                            }
                         }
                     }
-                } else {
-                    for (Card sac : game.getAction().sacrifice(choosenToSacrifice, sa, true, params)) {
-                        Card lKICopy = zoneMovements.getLastStateBattlefield().get(sac);
-                        if (sa.isKeyword(Keyword.DEVOUR)) {
-                            host.addDevoured(lKICopy);
-                            final Map<AbilityKey, Object> runParams = AbilityKey.newMap();
-                            runParams.put(AbilityKey.Devoured, lKICopy);
-                            game.getTriggerHandler().runTrigger(TriggerType.Devoured, runParams, false);
+
+                    choosenToSacrifice = GameActionUtil.orderCardsByTheirOwners(game, choosenToSacrifice, ZoneType.Graveyard, sa);
+
+                    if (destroy) {
+                        for (Card sac : choosenToSacrifice) {
+                            Card lKICopy = zoneMovements.getLastStateBattlefield().get(sac);
+                            if (game.getAction().destroy(sac, sa, true, params) && remSacrificed) {
+                                host.addRemembered(lKICopy);
+                            }
                         }
-                        if (sa.isKeyword(Keyword.EXPLOIT)) {
-                            host.addExploited(lKICopy);
-                            final Map<AbilityKey, Object> runParams = AbilityKey.mapFromCard(host);
-                            runParams.put(AbilityKey.Exploited, lKICopy);
-                            game.getTriggerHandler().runTrigger(TriggerType.Exploited, runParams, false);
-                        }
-                        if (remSacrificed) {
-                            host.addRemembered(lKICopy);
+                    } else {
+                        if (observation != null) { observation.submitted(choosenToSacrifice); }
+                        CardCollection sacrificed = game.getAction().sacrifice(choosenToSacrifice, sa, true, params);
+                        if (observation != null) { observation.returned(sacrificed); }
+                        for (Card sac : sacrificed) {
+                            Card lKICopy = zoneMovements.getLastStateBattlefield().get(sac);
+                            if (sa.isKeyword(Keyword.DEVOUR)) {
+                                host.addDevoured(lKICopy);
+                                final Map<AbilityKey, Object> runParams = AbilityKey.newMap();
+                                runParams.put(AbilityKey.Devoured, lKICopy);
+                                game.getTriggerHandler().runTrigger(TriggerType.Devoured, runParams, false);
+                            }
+                            if (sa.isKeyword(Keyword.EXPLOIT)) {
+                                host.addExploited(lKICopy);
+                                final Map<AbilityKey, Object> runParams = AbilityKey.mapFromCard(host);
+                                runParams.put(AbilityKey.Exploited, lKICopy);
+                                game.getTriggerHandler().runTrigger(TriggerType.Exploited, runParams, false);
+                            }
+                            if (remSacrificed) {
+                                host.addRemembered(lKICopy);
+                            }
                         }
                     }
+                    completed = true;
+                } finally {
+                    if (observation != null) { observation.finish(completed); }
                 }
             }
         }
