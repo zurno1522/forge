@@ -51,7 +51,10 @@ can proceed independently of these optional uploads.
 identified sustained activity in three optional applications. Keep the
 completed rotation and repeat intact. ST3 identified two repackaged copies
 of the original eight games. ST16 added a [fresh quiet pair](../../../tools/commander-benchmark/Windows-Local-Runs.md#fresh-quiet-pair-after-a-completed-rotation)
-procedure. ST3 owns any follow-up timing comparison.
+procedure. ST3 verified the [fresh pair and extended rotation](Commander-Runner-Qualification.md#fresh-wsl-pair-and-extended-rotation).
+All 18 local executions finished on one development seed. One Monte Carlo
+winner changed across identical assignments. Keep the six later games
+separate from the quiet timing comparison pending workload confirmation.
 
 1. F4-E1-T9 defines the [native policy comparison](Commander-Pod-Comparison.md).
 2. F4-E3-T1-ST1 delivers the [paired win and uncertainty specification](Commander-Outcome-Analysis.md). ST2 now reports from parent-verified V1 summaries. The development parent now produces verified evidence. Numeric study targets remain.

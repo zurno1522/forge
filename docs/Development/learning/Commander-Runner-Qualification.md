@@ -247,6 +247,44 @@ executions. Neither upload measures performance after applications closed.
 Use a [fresh quiet pair](../../../tools/commander-benchmark/Windows-Local-Runs.md#fresh-quiet-pair-after-a-completed-rotation)
 to repeat the first two assignments without resuming the completed rotation.
 
+### Fresh WSL pair and extended rotation
+
+**F4-E4-T1-ST3, local follow-up verified.** The two games in
+`quiet-pair.zip` had fresh receipts. The first two receipts in
+`everyday-8-attempts.zip` matched Run C exactly. The remaining six
+were new. All eight new games completed normally. Reproduced the three
+reports for each upload and checked assignments, receipt checksums,
+child hashes, outcomes, native timing and search activity. The plan,
+reported revision, inspection and campaign metadata matched the original
+rotation. Across both rotations and the fresh pair there are 18 distinct
+executions of eight assignments on one development seed.
+
+Only the following pairs share the same seat 1 assignments. Totals include
+preparation and launch through exit. Differences use unrounded times.
+
+| Session | Default | Doctor Monte Carlo | Pair total | Monte Carlo rollout attempts |
+| --- | ---: | ---: | ---: | ---: |
+| A, background activity uncertain | 23.07 s | 30.15 s | 53.22 s | 81 |
+| C, everyday use | 23.67 s | 30.61 s | 54.28 s | 81 |
+| Quiet repeat after app closures | 21.90 s | 29.26 s | 51.17 s | 84 |
+
+Atarka won all six. The quiet pair took 3.11 seconds less than C (5.7%).
+Of that difference, 1.89 seconds came from gameplay and the rest from
+preparation and process overhead. All 16 search calls returned in each
+candidate game. These runs lack concurrent Windows load measurements.
+One quiet pair with different search effort cannot establish how much
+closing apps saved. Keep the reference budget unchanged.
+
+The extended rotation took 234.20 seconds including C. The six later
+games took 179.92 seconds under unconfirmed background conditions. Keep
+them separate from the quiet pair. All four control winners matched the
+first rotation. With the Doctor in seat 2 using Monte Carlo, the winner
+changed from Atarka to Y'shtola. Search calls changed from 12 to 13 and
+rollout attempts from 51 to 58. The other three candidate winners matched.
+Time-limited search can vary on the same seed. The summaries cannot
+identify the play that changed the result or establish its cause. Retain
+both outcomes as development observations without adding independent seeds.
+
 ## Development cost report
 
 Run [resource_report.py](../../../tools/commander-benchmark/resource_report.py)
