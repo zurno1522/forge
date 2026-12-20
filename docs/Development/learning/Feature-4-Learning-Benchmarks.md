@@ -815,15 +815,13 @@ The [owner rotation](Commander-Corpus-and-Rotation.md#combined-build-owner-contr
 passed registration, seed, order, activity and disposition checks. Three
 natural wins went to three distinct opponents. One game timed out before
 any elimination. Retain this pod as a familiar development workload.
-Power equivalence, the external exposure inventory and immutable splits
-remain open. F4-E4-T1-ST3 owns any resource calibration. Do not infer a
+Power equivalence and immutable splits remain open. F4-E4-T1-ST3 owns any resource calibration. Do not infer a
 safe deadline from censored observations.
 
 **Local exposure review complete (scoped).** The [audit](Commander-Corpus-and-Rotation.md#local-exposure-audit-after-the-owner-controls)
 matched the known deck pools and three Clash seeds across all five plans.
-All 12 families are already exposed. The pending external history check
-must include any private runs before a prospective schedule can be
-qualified. Check owner workload completion before extending the field.
+All 12 families are already exposed. The [owner history review](Commander-Corpus-and-Rotation.md#owner-history-review)
+covers reported private runs. Refresh exclusions before qualifying a schedule. Check owner workload completion before extending the field.
 
 ## F4-E4-T1-ST3 — Owner deadline check
 
@@ -967,8 +965,7 @@ stack additions and inspect visible mana sources through the next second
 main in the same turn. Separate passes, mana constraints and confirmed
 spending. Verify effect and trigger timing before classifying a possible
 misplay. Do not change native priorities, assume hidden legal alternatives
-or infer wins. Keep the external history audit and power qualification
-open under ST3 before freezing any split.
+or infer wins. History and power qualification belong to ST3.
 
 **ST9 Complete (scoped).** The [sequencing audit](Commander-Corpus-and-Rotation.md#precombat-decisions-before-an-uncast-doctor)
 traced all seven selected actions and found one concrete payment conflict.
@@ -1119,8 +1116,9 @@ evaluation. F4-E4-T1-ST3 retains reference calibration, including search
 completion after T19.
 
 **ST3 purpose review complete for design.** The familiar Atarka pod can
-support challenge development now. Keep Isshin separate. ST3 retains the
-external history audit and split freeze for both purposes. Independent
+support challenge development now. Keep Isshin separate. The owner reported
+no additional local simulations beyond the WSL workflow. ST3 retains the
+prospective split audit and freeze for both purposes. Independent
 power evidence applies to balanced-pod claims only. The
 [48-game proposal](Commander-Corpus-and-Rotation.md#proposed-independent-development-review)
 uses six independent seeds. It provides no learned-pilot comparison.

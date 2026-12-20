@@ -258,12 +258,12 @@ The Atarka pump assessment warning is tracked in
 ### Retained seed inventory
 
 The [development history](../assessments/F4-E2-T1/development-seeds.json)
-groups 69 reserved game seeds by evidence source. This includes game
+groups 70 reserved game seeds by evidence source. This includes game
 `seed` fields across the retained assessment JSON files, the prompt-input
 and reactive-source reviews and the earlier reservation in prepare_first_run.
 It conservatively includes earlier formats. The observation sampler uses a
 different domain. Keep private or unarchived game histories in additional
-inventories. A source audit still needs those records before the split freeze.
+inventories. See the [owner history review](#owner-history-review) for the current scope.
 
 The local history review added 23 distinct game seeds to the original 38.
 It reconciled 1,074 raw trace headers and 2,079 manifest inputs, including
@@ -1400,3 +1400,27 @@ Of 42 distinct effective integer seed values in 706 assessment JSON
 files, only the synthetic study seed 732629 was outside the 70 local
 game reservations. The [prior history limits](#local-exposure-audit-after-the-owner-controls)
 still apply. No new partition was created.
+
+### Owner history review
+
+**F4-E2-T1-ST3 complete for reported history at e19e1fe87ab.** The owner
+reported no local Forge simulations beyond the documented WSL workflow.
+The [first-run plan](../../../tools/commander-benchmark/prepare_first_run.py)
+uses development seed 12051302, already reserved. The service recovery
+check uses a disposable protocol peer. No additional private game seeds
+were reported. This is an owner declaration, with no independent scan of
+the owner's machine.
+
+The [inventory](../assessments/F4-E2-T1/development-seeds.json) contains
+70 distinct effective Java seeds. A scan of integer `seed` fields in 707
+assessment JSON files found 42 effective values. Only 732629 was outside
+the inventory. It drives the [synthetic interval study](../../../tools/commander-benchmark/study_intervals.py).
+Both [Isshin replay](../assessments/F1-E2-T1/isshin-resolution-review.json)
+trace hashes matched. The scheduler's history audit accepted both headers
+and both export manifests against the existing reservations. They share
+seed 17163255244618 with the original game.
+
+No additional games are needed to reconcile this history. Before assigning
+fresh calibration or evaluation blocks, include any subsequent exposures
+and run preflight against the prospective schedule. The existing games
+stay in development. This review assigns no new seeds or partitions.

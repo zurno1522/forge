@@ -23,9 +23,11 @@ The replay adds no new sample. Gameplay and model permissions are unchanged.
 Keep the owner's Doctor/Yasmin list as the first learning target. Familiar
 challenge matchups can support development without proving comparable power.
 
-1. **Next for both purposes, ST3.** Reconcile external simulation history
-   with the local reservations. Document unavailable history and limit the
-   claim accordingly. Freeze the purpose, exact lineup and disjoint partitions
+1. **ST3 history review complete for both purposes.** The
+   [owner history review](Commander-Corpus-and-Rotation.md#owner-history-review)
+   confirmed no additional reported runs. Keep all 70 effective seeds in
+   development. Next, define the challenge lineup and disjoint partitions
+   for the prospective schedule. Refresh exclusions and verify the split
    before formal evaluation. Resource and completion checks remain with F4-E4.
 2. **Balanced pods only, ST3.** Collect independent evidence for comparable
    Bracket 3 Clash play. The proposed 48-game review is development work.
@@ -121,8 +123,8 @@ They provide no strength estimate for the replacement lists.
    **ST3 local exposure review complete (scoped).** The
    [inventory audit](Commander-Corpus-and-Rotation.md#local-exposure-audit-after-the-owner-controls)
    verified all 20 controls, four replays and the original Doctor pool.
-   All 12 families are known. External history remains open for both
-   purposes. Balanced pods also require power qualification.
+   All 12 families are known. The subsequent owner history review
+   covers both purposes. Balanced pods still require power qualification.
    **F4-E4-T1-ST3 and ST11 Complete (scoped).** The
    [paired owner check](Commander-Runner-Qualification.md#paired-owner-deadline-block)
    verified four matched completions with full game windows. Keep limits.
@@ -159,8 +161,8 @@ They provide no strength estimate for the replacement lists.
    matched all initial deals but 34 of 36 kept hands across unchanged seats.
    **F4-E2-T1-ST3 lineup review complete (scoped).** [Keep Atarka for
    regression and Isshin as a separate comparison](Commander-Corpus-and-Rotation.md#fixed-lineup-recommendation-after-isshin).
-   The current development block is closed. ST3 retains the external
-   history audit and the separate balanced-pod review.
+   The current development block is closed. ST3 retains the prospective
+   split check and the separate balanced-pod review.
    Keep F4-E4-T1-ST3 completion checks separate from matchup selection.
    The Fandaniel gap led to the F1-E2-T1 design above.
    Hardware retesting and formal campaigns remain deferred.
