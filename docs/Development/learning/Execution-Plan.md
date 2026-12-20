@@ -33,7 +33,13 @@ challenge matchups can support development without proving comparable power.
    Bracket 3 Clash play. The proposed 48-game review is development work.
    It can proceed independently of challenge qualification.
 
-No new run, learned policy or formal evaluation is selected by this decision.
+**F4-E4-T1-ST16 complete for optional WSL instructions.** The
+[local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)
+covers the quiet challenge pair, the rest of its rotation, a separate
+normal-use repeat and packaging existing results. Any returned measurements
+belong to F4-E4-T1-ST3 as personal-host evidence. No fresh seed, calibration
+campaign or policy evaluation is selected. The challenge split work above
+can proceed independently of these optional uploads.
 
 1. F4-E1-T9 defines the [native policy comparison](Commander-Pod-Comparison.md).
 2. F4-E3-T1-ST1 delivers the [paired win and uncertainty specification](Commander-Outcome-Analysis.md). ST2 now reports from parent-verified V1 summaries. The development parent now produces verified evidence. Numeric study targets remain.

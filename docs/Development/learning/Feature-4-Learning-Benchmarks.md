@@ -1123,3 +1123,24 @@ power evidence applies to balanced-pod claims only. The
 [48-game proposal](Commander-Corpus-and-Rotation.md#proposed-independent-development-review)
 uses six independent seeds. It provides no learned-pilot comparison.
 No additional block is selected.
+
+## F4-E4-T1-ST16 · Optional local workload checks
+
+**Complete for instructions and packaging.** The
+[WSL walkthrough](../../../tools/commander-benchmark/Windows-Local-Runs.md)
+uses the [existing owner block](../assessments/F4-E2-T1/repaired-owner-block.json)
+with local classes, the same deck and printing identities, seed and order.
+A quiet pair starts the eight-game rotation. Everyday use repeats that pair
+under a separate root. Compare like assignments and keep failures in the
+cost and completion totals. A different machine or engine revision limits
+comparisons. The earlier two-Dragon first run remains separate.
+
+**Review.** Verified deck preparation with the extracted kit and packaged
+the archived rotation both with and without newer reports. The upload
+retained six normal results and two timeouts. Tests cover changed printings,
+concurrent or unresolved sessions, timeout versus missing assignments,
+preservation of partial child records and changed campaign receipts.
+The benchmark suite passed 88 tests with two live user-service tests
+skipped here. The prior WSL service result covers recovery on its reported
+setup. No fresh game or host qualification is claimed. F4-E4-T1-ST3 owns
+any later timing review. These optional uploads do not gate development.

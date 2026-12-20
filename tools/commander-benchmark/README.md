@@ -1,12 +1,14 @@
 # Four-player Commander development runner
 
+**Returning with a working WSL2 setup?** The [local run guide](Windows-Local-Runs.md) covers a two-game Doctor challenge, finishing all four seats, a separate normal-use repeat and packaging results for upload.
+
 **Starting from Windows 11?** Follow the [first-run walkthrough](Windows-First-Run.md) to install Ubuntu, build Forge, play the Doctor Who matchup and open the results in Windows.
 
 Use Python 3.11+ on Linux with procfs, a built Forge desktop classpath and its
 normal assets/working directory. Use an isolated development output directory.
 The single-game child and live supervisor are qualified for development. The
 campaign gate includes outer ownership across supervisor loss, full build and
-host qualification, power-matched list selection and frozen evaluation splits.
+host qualification and frozen evaluation splits. Balanced-pod claims also require power review.
 
 1. Run the dedicated JVM class `forge.view.CommanderBenchmarkChild` with
    `--inspect inspection.json deckA.dck deckB.dck deckC.dck deckD.dck`. Supply

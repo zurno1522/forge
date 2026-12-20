@@ -1,5 +1,7 @@
 # Run your first four-player Forge benchmark on Windows 11
 
+**Already completed the first run?** Follow the [optional local checks](Windows-Local-Runs.md) for the Doctor challenge or to package your existing results without replaying games.
+
 Start with one game. Forge will play all four decks and save the result. You can then run the same matchup with a different pilot and compare the two receipts. Allow time for the initial download and build. After that, each game has a 90-second gameplay limit and a 120-second overall limit.
 
 ## 1. Find and open Ubuntu in WSL
