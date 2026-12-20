@@ -1462,7 +1462,7 @@ budget cannot silently inherit results.
 
 | Role | Permitted use | Boundary |
 | --- | --- | --- |
-| Development | Existing 70 effective seeds, later diagnostics, H/H integrity, pilot tuning and candidate qualification | Every exposed block stays here, including partial games and alternate registrations. |
+| Development | All retained effective seeds, later diagnostics, H/H integrity, pilot tuning and candidate qualification | Every exposed block stays here, including partial games and alternate registrations. |
 | Calibration | Fresh, preassigned H/M blocks for method and operating-limit checks | Keep separate from training and the final estimate. If used to change the configuration, review the new design before sampling again. |
 | Evaluation | Fresh H/M blocks for one frozen question and stopping rule | Open only after independent review of the schedule, budget, reliability and decision criteria. No selection, replacement or extension from observed outcomes. |
 
@@ -1488,3 +1488,16 @@ inventory before allocation and retain any prior reservations.
 ST14 checks the two prospective partitions together before any freeze.
 F4-E4 owns runtime qualification and F4-E3 owns study size and decision
 criteria. No calibration or evaluation seeds have been drawn.
+
+## Six matched development blocks
+
+**F4-E2-T1-ST15, predeclared.** The [paired plans](../assessments/F4-E2-T1/clash-screen-plans.json)
+reserve six new development seeds after the prior 70. The two plans
+intentionally share each seed within development. Both V3 inspections
+matched the registered decks, printings and Default properties before play.
+Use the same classpath and full traces, one child at a time. Launch only
+the control slot of each H/H rotation. Begin with Isshin and alternate
+which lineup goes first for successive pairs. Preserve failures without
+retry. The 48 launches cover all 24 seating permutations per lineup,
+with one seat substitution per pair. Check actual starts and hands
+separately. Outcomes remain development diagnostics.

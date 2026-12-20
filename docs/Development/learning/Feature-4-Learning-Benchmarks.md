@@ -1200,3 +1200,14 @@ carry forward. The benchmark suite passed 95 cases with two live systemd
 user-manager checks skipped. The review checks declared input identities.
 It cannot attest live files, verify sampling or approve a study. No fresh
 blocks were reserved for calibration or evaluation.
+
+## F4-E2-T1-ST15 · Independent matched development controls
+
+**Selected under ST3.** Apply the [48-game design](Commander-Corpus-and-Rotation.md#proposed-independent-development-review)
+to the fixed challenge pod and its Isshin substitution. Reserve six fresh
+development seeds and the complete launch order before play. Verify the
+five lists, common build, control-only schedule and all 24 matched seats.
+Report missing and interrupted games, starts, hand divergence, development
+of mana and commanders, interaction, recovery and wins by pod. Review
+trace and engine gaps before drawing conclusions. This screen can expose
+problems but cannot certify power parity or evaluate a learned pilot.

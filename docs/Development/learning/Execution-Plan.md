@@ -25,15 +25,16 @@ challenge matchups can support development without proving comparable power.
 
 1. **ST3 history review complete for both purposes.** The
    [owner history review](Commander-Corpus-and-Rotation.md#owner-history-review)
-   confirmed no additional reported runs. Keep all 70 effective seeds in
+   confirmed no additional reported runs. Keep the original 70 effective seeds in
    development. ST3 pinned the [challenge lineup and partition rules](Commander-Corpus-and-Rotation.md#doctor-challenge-lineup-and-partition-contract).
    ST14 delivered [joint preflight](../../../tools/commander-benchmark/README.md#check-a-proposed-doctor-challenge-split)
    for calibration and evaluation proposals. Actual allocation awaits
    study size and operating limits. Resource and completion checks
    remain with F4-E4. No held-out execution is selected.
-2. **Balanced pods only, ST3.** Collect independent evidence for comparable
-   Bracket 3 Clash play. The proposed 48-game review is development work.
-   It can proceed independently of challenge qualification.
+2. **Balanced pods only, ST15 selected under ST3.** Predeclare and review
+   the [48 matched controls](Commander-Corpus-and-Rotation.md#six-matched-development-blocks). The inventory now reserves 76 seeds across all development work. Use six opponent
+   orders and the same seed within each Atarka/Isshin block. Retain all
+   attempts. No new calibration or evaluation seeds are selected.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)
