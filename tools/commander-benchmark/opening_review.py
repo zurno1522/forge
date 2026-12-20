@@ -18,6 +18,8 @@ def card_name(card):
 
 def opening(path, *, opening_only=False):
     deals = {i: [] for i in range(1, 5)}
+    held = {seat: [] for seat in deals}
+    draws = Counter()
     shuffles = Counter()
     hands = {}
     started = False
@@ -30,18 +32,39 @@ def opening(path, *, opening_only=False):
         if started or not players:
             # Shuffles before GAME_STARTED are part of setup, not mulligans.
             return
-        if kind == "ZONE_CHANGE" and (row.get("from") or {}).get("zone") == "Library":
-            dest = row.get("to") or {}
-            if dest.get("zone") == "Hand":
-                seat = players[number(dest["player"]["id"])]
-                if len(deals[seat]) < 7:
-                    if players[number(row["from"]["player"]["id"])] != seat:
-                        raise ValueError("initial card came from another library")
-                    deals[seat].append(card_name(row["card"]))
+        if kind == "ZONE_CHANGE":
+            src, dest = row.get("from") or {}, row.get("to") or {}
+            zones = src.get("zone"), dest.get("zone")
+            if "Hand" not in zones:
+                return
+            hand, other = (dest, src) if zones[1] == "Hand" else (src, dest)
+            seat = players[number(hand["player"]["id"])]
+            if seat in hands:
+                return
+            if other.get("zone") != "Library" or players[number(other["player"]["id"])] != seat:
+                raise ValueError("expected opening movement between hand and own library")
+            name = card_name(row["card"])
+            if zones[0] == "Library":
+                if draws[seat] == 7:
+                    raise ValueError("extra opening draw without a shuffle")
+                draws[seat] += 1
+                held[seat].append(name)
+                if not shuffles[seat]:
+                    deals[seat].append(name)
+            else:
+                if draws[seat] != 7 or name not in held[seat]:
+                    raise ValueError("invalid opening hand return")
+                held[seat].remove(name)
         elif kind == "SHUFFLE":
+            seat = players[number(row["player"]["id"])]
+            if seat in hands:
+                return
             if any(len(cards) != 7 for cards in deals.values()):
                 raise ValueError("redraw before complete initial deals")
-            shuffles[players[number(row["player"]["id"])]] += 1
+            if draws[seat] != 7 or held[seat]:
+                raise ValueError("shuffle without a full hand return")
+            draws[seat] = 0
+            shuffles[seat] += 1
         elif kind == "STARTING_HAND_FINALIZED":
             seat = players[number(row["player"]["id"])]
             if seat in hands or len(deals[seat]) != 7:
@@ -50,7 +73,8 @@ def opening(path, *, opening_only=False):
             if len(names) != number(row["handSize"]):
                 raise ValueError("inconsistent final hand size")
             count = number(row["mulligans"])
-            if count != shuffles[seat] or (not count and sorted(deals[seat]) != names):
+            if (count != shuffles[seat] or draws[seat] != 7
+                    or len(names) != 7 - max(0, count - 1) or sorted(held[seat]) != names):
                 raise ValueError("kept hand contradicts deal or redraw history")
             hands[seat] = (names, count)
 

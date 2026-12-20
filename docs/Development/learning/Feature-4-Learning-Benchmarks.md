@@ -1278,3 +1278,24 @@ classes, deck files, game and process deadlines, heap, full tracing and
 Default heuristics. Record trace creation, completion, CPU, memory, opening
 agreement and observed outcomes. Check input identities and the actual
 limits. These replays cannot replace the screen or select a new default.
+
+## F4-E2-T1-ST18 · Reconcile redraws and bottomed cards
+
+**Selected during the startup review, ahead of interpreting the replays.**
+ST16 checked the initial seven and counted shuffles but trusted the names
+of all post-mulligan keeps. Reconstruct the standard Commander hands by
+seat from actual library and hand movements, retaining duplicate names,
+redraws, the free mulligan and bottoming. Reject contradictory evidence
+in both modes. Preserve partial observations, setup order and the existing
+report shape. Validate with corrupt and genuine redraw sequences and
+recheck the 48 controls and ST13 games. This is an offline consistency
+check for these openings. Other opening procedures remain outside scope.
+
+**ST18 complete for the [standard opening](../../../tools/commander-benchmark/README.md#compare-starting-hands-across-two-control-lineups).**
+Reproduced acceptance of an invented post-redraw keep and an incomplete
+return before the fix. Nine reader tests now pass, including a second
+mulligan followed by bottoming the wrong card. The stronger reader
+reproduces the archived opening report exactly across 192 hands and 77
+mulligans. The earlier eight Atarka and Isshin controls still match
+12 initial deals and 10 keeps. This checks names and multiplicity only.
+Distinct copies of the same card remain interchangeable.

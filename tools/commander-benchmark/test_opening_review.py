@@ -28,13 +28,23 @@ class OpeningReviewTest(TurnFixture):
         self.header["participants"][1]["deck"]["Main"][0]["name"] = "Replacement"
         self.right = dict(self.left, decks=[digest(p["deck"]) for p in self.header["participants"]])
 
+    def redraw(self, index, cards):
+        player = self.players[index]
+        draw = self.deals[7 * index]
+        events = [dict(draw, card=card, to=draw["from"], **{"from": draw["to"]})
+                  for card in self.keeps[index]["cards"]]
+        events.append(dict(type="SHUFFLE", player=player))
+        events.extend(dict(draw, card={"name": name}) for name in cards)
+        start = self.events.index(self.keeps[0])
+        self.events[start:start] = events
+        self.keeps[index]["mulligans"] += 1
+        self.keeps[index]["cards"] = [{"name": name} for name in cards]
+
     def test_correlates_ordered_deals_and_unordered_keeps_after_redraw(self):
         # One draw order changes, another player redraws into a different
         # count of the very same card names. Both stay in the comparison.
         self.events[2], self.events[8] = self.events[8], self.events[2]
-        self.events.insert(30, dict(type="SHUFFLE", player=self.players[2]))
-        self.keeps[2]["mulligans"] = 1
-        self.keeps[2]["cards"][0]["name"] = "Forest"
+        self.redraw(2, ["Island"] * 2 + ["Forest"] * 5)
         self.write("TIMEOUT")
         result = review(self.left, self.right, [self.path, self.first])
         self.assertNotIn("Island", json.dumps(result))
@@ -47,6 +57,35 @@ class OpeningReviewTest(TurnFixture):
         for m in missing:
             self.assertEqual(m["left"]["status"], "MISSING_TRACE")
             self.assertTrue(all(p["sameKeep"] is None and p["sameDeal"] is None for p in m["unchangedSeats"]))
+
+    def test_unseen_redraw_and_wrong_bottom_card_cannot_explain_a_keep(self):
+        self.redraw(2, self.cards)
+        self.keeps[2]["cards"][0]["name"] = "Island"
+        self.write()
+        for prefix in (True, False):
+            with self.assertRaisesRegex(ValueError, "redraw history"):
+                review(self.left, self.right, [self.path], opening_only=prefix)
+
+        self.keeps[2]["cards"][0]["name"] = "Forest"
+        # Repeat the same draw after a second mulligan, bottom one Island.
+        self.redraw(2, self.cards)
+        self.keeps[2].update(handSize=6, cards=self.keeps[2]["cards"][:-1])
+        bottom = dict(self.events[30], card={"name": "Island"})
+        self.events.insert(self.events.index(self.keeps[0]), bottom)
+        self.write()
+        result = review(self.left, self.right, [self.path, self.first])
+        self.assertEqual(result["pairs"][0]["right"]["mulligans"], [0, 0, 2, 0])
+        bottom["card"]["name"] = "Forest"
+        self.write()
+        with self.assertRaisesRegex(ValueError, "redraw history"):
+            review(self.left, self.right, [self.path])
+
+    def test_shuffle_without_returning_the_original_hand_is_rejected(self):
+        self.redraw(2, self.cards)
+        del self.events[30]
+        self.write()
+        with self.assertRaisesRegex(ValueError, "return"):
+            review(self.left, self.right, [self.path])
 
     def test_failure_during_dealing_leaves_partial_observations_unknown(self):
         self.events = self.events[:11]

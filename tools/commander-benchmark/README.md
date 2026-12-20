@@ -332,9 +332,12 @@ retain launch evidence to verify the arm and common settings. The comparison
 matches the exact game seed and ordered deck hashes. For the three unchanged
 seats it compares the first seven cards by name in deal order, then compares
 the final kept hands by name and quantity regardless of order. It assumes the
-standard seven-card opening, all four deals before redraws and one pregame
-reshuffle per mulligan after GAME_STARTED. It excludes the setup shuffles
-that precede GAME_STARTED. Missing observations yield null. The result has
+standard Commander London mulligan with one free redraw. All four players
+must receive seven cards before any redraw. The reader tracks each return
+to the same library, requires a full hand return before a redraw shuffle,
+and reconciles the final cards and hand size after bottoming. It ignores
+setup shuffles before GAME_STARTED and stops tracking each hand at
+STARTING_HAND_FINALIZED. Missing observations yield null. The result has
 no card names. Use it for diagnostics only. Never filter the paired results
 based on hand agreement.
 
