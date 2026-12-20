@@ -1,0 +1,121 @@
+"""Compare observed deals and kept hands across two matched H/H control lineups."""
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import zlib
+
+from schedule import build_schedule, effective_seed, load_json
+from turn_report import number, summarize
+
+
+def card_name(card):
+    name = card["name"]
+    if not isinstance(name, str) or not name:
+        raise ValueError("missing opening card name")
+    return name
+
+
+def opening(path):
+    deals = {i: [] for i in range(1, 5)}
+    shuffles = Counter()
+    hands = {}
+    started = False
+
+    def observe(row, players, seats, active):
+        nonlocal started
+        kind = row["type"]
+        if kind == "TURN_BEGAN":
+            started = True
+        if started or not players:
+            # Shuffles before GAME_STARTED are part of setup, not mulligans.
+            return
+        if kind == "ZONE_CHANGE" and (row.get("from") or {}).get("zone") == "Library":
+            dest = row.get("to") or {}
+            if dest.get("zone") == "Hand":
+                seat = players[number(dest["player"]["id"])]
+                if len(deals[seat]) < 7:
+                    if players[number(row["from"]["player"]["id"])] != seat:
+                        raise ValueError("initial card came from another library")
+                    deals[seat].append(card_name(row["card"]))
+        elif kind == "SHUFFLE":
+            if any(len(cards) != 7 for cards in deals.values()):
+                raise ValueError("redraw before complete initial deals")
+            shuffles[players[number(row["player"]["id"])]] += 1
+        elif kind == "STARTING_HAND_FINALIZED":
+            seat = players[number(row["player"]["id"])]
+            if seat in hands or len(deals[seat]) != 7:
+                raise ValueError("duplicate final hand or incomplete deal")
+            names = sorted(card_name(card) for card in row["cards"])
+            if len(names) != number(row["handSize"]):
+                raise ValueError("inconsistent final hand size")
+            count = number(row["mulligans"])
+            if count != shuffles[seat] or (not count and sorted(deals[seat]) != names):
+                raise ValueError("kept hand contradicts deal or redraw history")
+            hands[seat] = (names, count)
+
+    game = summarize(path, observe=observe)
+    if (game["pilotMode"] != "HEURISTIC" or any(s["aiProfile"] != "Default" for s in game["seats"])
+            or [s["participantId"] for s in game["seats"]] != [1, 2, 3, 4]):
+        raise ValueError("expected ordered Default heuristic seats")
+    if (started or game["status"] == "NORMAL") and len(hands) != 4:
+        raise ValueError("missing final opening hands")
+    effective_seed(game["seed"])
+    key = (game["seed"], tuple(s["deckSha256"] for s in game["seats"]))
+    facts = {"status": game["status"], "traceSha256": game["traceSha256"],
+             "mulligans": [hands[i][1] if i in hands else None for i in deals]}
+    return key, game["engineRevision"], facts, deals, hands
+
+
+def review(left, right, paths):
+    plans = (left, right)
+    schedules = [build_schedule(plan) for plan in plans]
+    if any(p["partition"] != "development" or p["condition"] != "H/H" for p in plans):
+        raise ValueError("expected development H/H plans")
+    if (left["blocks"] != right["blocks"] or
+            sum(a != b for a, b in zip(left["decks"], right["decks"])) != 1):
+        raise ValueError("expected identical blocks and one deck substitution")
+    controls = [[s for s in schedule["slots"] if s["arm"] == "control"] for schedule in schedules]
+    assigned = {(s["seed"], tuple(s["seats"])) for group in controls for s in group}
+    observed = {}
+    revisions = set()
+    for path in paths:
+        key, revision, *data = opening(path)
+        if key not in assigned or key in observed:
+            raise ValueError(f"foreign or duplicate opening trace: {path}")
+        observed[key] = data
+        revisions.add(revision)
+    if len(revisions) > 1:
+        raise ValueError("mixed engine revisions")
+
+    missing = ({"status": "MISSING_TRACE"}, {}, {})
+    pairs = []
+    for a, b in zip(*controls, strict=True):
+        sides = [observed.get((s["seed"], tuple(s["seats"])), missing) for s in (a, b)]
+        (_, deals_a, hands_a), (_, deals_b, hands_b) = sides
+        seats = []
+        for seat, (d1, d2) in enumerate(zip(a["seats"], b["seats"]), 1):
+            if d1 != d2:
+                continue
+            dealt = kept = None
+            if len(deals_a.get(seat, [])) == len(deals_b.get(seat, [])) == 7:
+                dealt = deals_a[seat] == deals_b[seat]
+            if seat in hands_a and seat in hands_b:
+                kept = hands_a[seat][0] == hands_b[seat][0]
+            seats.append({"seat": seat, "deckSha256": d1, "sameDeal": dealt, "sameKeep": kept})
+        pairs.append({"id": a["id"], "seed": a["seed"], "left": sides[0][0], "right": sides[1][0],
+                      "unchangedSeats": seats})
+    return {"version": "COMMANDER_OPENING_REVIEW_V1", "planDigests": [s["planDigest"] for s in schedules],
+            "engineRevision": next(iter(revisions), None), "pairs": pairs}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("left", type=Path)
+    parser.add_argument("right", type=Path)
+    parser.add_argument("traces", type=Path, nargs="+")
+    args = parser.parse_args()
+    try:
+        print(json.dumps(review(load_json(args.left), load_json(args.right), args.traces), indent=2))
+    except (KeyError, TypeError, ValueError, OSError, EOFError, zlib.error) as error:
+        parser.exit(2, f"{error}\n")

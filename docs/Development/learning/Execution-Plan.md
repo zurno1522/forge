@@ -34,7 +34,8 @@ challenge matchups can support development without proving comparable power.
 2. **Balanced pods only, ST15 selected under ST3.** Predeclare and review
    the [48 matched controls](Commander-Corpus-and-Rotation.md#six-matched-development-blocks). The inventory now reserves 76 seeds across all development work. Use six opponent
    orders and the same seed within each Atarka/Isshin block. Retain all
-   attempts. No new calibration or evaluation seeds are selected.
+   attempts. ST16 delivered the [opening comparison](../../../tools/commander-benchmark/opening_review.py).
+   No new calibration or evaluation seeds are selected.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

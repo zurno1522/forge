@@ -1211,3 +1211,23 @@ Report missing and interrupted games, starts, hand divergence, development
 of mana and commanders, interaction, recovery and wins by pod. Review
 trace and engine gaps before drawing conclusions. This screen can expose
 problems but cannot certify power parity or evaluate a learned pilot.
+
+## F4-E2-T1-ST16 · Compare openings across matched control traces
+
+**Original scope after ST15 schedule review.** The earlier hand comparison was
+a one-off analysis. For ST15, bind both plans to full heuristic traces by
+exact seed and ordered list identities. Check initial deals and final hands
+for unchanged seats, retaining mulligan divergence, timeouts and missing
+observations. Report agreement without exposing card identities. Require
+the single substitution and reject unrelated traces. Verify with real
+historical pairs and tests of swapped seats, order and incomplete evidence.
+This diagnostic cannot validate the launcher or authorize model inputs.
+
+**ST16 complete for [full-trace opening comparison](../../../tools/commander-benchmark/README.md#compare-starting-hands-across-two-control-lineups).**
+Reproduced all 12 matched deals and 10 matching keeps from ST13's original
+eight games, including the timeout. Five behavioral tests cover redraws,
+hidden names, registration order, partial observations and invalid matches.
+Review found that a card drawn from a different player's library would have
+counted in the first seven. Reproduced and fixed it before acceptance.
+The report requires complete execution footers. ST15 must retain external
+wall kills separately. An incomplete file cannot supply a verified outcome.

@@ -317,6 +317,27 @@ Zero means no intervening turn began for that player. They could still have
 had priority or known about the threat earlier. The list can be empty for
 a noncombat loss. The presence of a hit alone cannot establish lethal damage.
 
+### Compare starting hands across two control lineups
+
+Use two development H/H plan files with the same blocks and one deck
+substitution. For the [six-block screen](../../docs/Development/assessments/F4-E2-T1/clash-screen-plans.json)
+the two inputs are the objects under plans.atarka and plans.isshin.
+
+```bash
+python3 -B tools/commander-benchmark/opening_review.py left.json right.json traces/*.jsonl
+```
+
+Supply full single-game control traces in any order. As with control_review.py,
+retain launch evidence to verify the arm and common settings. The comparison
+matches the exact game seed and ordered deck hashes. For the three unchanged
+seats it compares the first seven cards by name in deal order, then compares
+the final kept hands by name and quantity regardless of order. It assumes the
+standard seven-card opening, all four deals before redraws and one pregame
+reshuffle per mulligan after GAME_STARTED. It excludes the setup shuffles
+that precede GAME_STARTED. Missing observations yield null. The result has
+no card names. Use it for diagnostics only. Never filter the paired results
+based on hand agreement.
+
 ### Compare observed activity
 
 Add `--activity` to the control review command for `COMMANDER_CONTROL_ACTIVITY_V1`.
