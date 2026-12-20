@@ -1147,7 +1147,7 @@ any later timing review. These optional uploads do not gate development.
 
 ## F4-E4-T1-ST17 · Windows background activity before quiet runs
 
-**Instructions complete, operator sample pending.** The
+**Instructions and operator sample review complete.** The
 [process check](../../../tools/commander-benchmark/Windows-Local-Runs.md#optional-windows-process-check)
 collects six snapshots of process names, CPU, private working set and I/O.
 Review sustained activity and distinguish optional apps from system services
@@ -1157,4 +1157,14 @@ next run. A snapshot cannot classify earlier sessions or ongoing GPU load.
 **Review.** Exercised the documented block in PowerShell 7 with simulated
 Windows counters. Verified sampling intervals, a process exiting, large
 memory values, omission of private fields and failure on an empty response.
-Live Windows PowerShell 5.1 collection and review remain with ST17.
+The Windows upload contained six complete snapshots with 390–392 rows
+each. The report does not identify the PowerShell version.
+
+Grouped numbered instances by process name within each snapshot, divided
+their summed CPU counters by 12 logical processors and averaged the six
+observations. Three optional apps showed CPU activity in every sample,
+jointly averaging 4.22% of host capacity. Recommended exiting those apps
+before the quiet check and leaving system and security services running.
+The collector itself can contribute to observed activity. Keep the raw
+inventory private. ST3 owns any subsequent timing comparison. Preserve
+prior results and use a fresh results folder for a repeat of the first pair.

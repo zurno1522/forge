@@ -46,10 +46,11 @@ The repeat adds no new seed or scheduled slot. No fresh seed, calibration
 campaign or policy evaluation is selected. The challenge split work above
 can proceed independently of these optional uploads.
 
-**F4-E4-T1-ST17 ready for a Windows sample.** The
+**F4-E4-T1-ST17 Windows sample reviewed.** The
 [process check](../../../tools/commander-benchmark/Windows-Local-Runs.md#optional-windows-process-check)
-leaves apps running. Review the operator's sample before recommending
-which apps to pause. Keep the completed rotation and repeat intact.
+identified sustained activity in three optional applications. Keep the
+completed rotation and repeat intact. ST3 owns any follow-up comparison
+using a separate results folder and recorded background conditions.
 
 1. F4-E1-T9 defines the [native policy comparison](Commander-Pod-Comparison.md).
 2. F4-E3-T1-ST1 delivers the [paired win and uncertainty specification](Commander-Outcome-Analysis.md). ST2 now reports from parent-verified V1 summaries. The development parent now produces verified evidence. Numeric study targets remain.
