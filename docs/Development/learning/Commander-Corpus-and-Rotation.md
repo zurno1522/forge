@@ -1279,13 +1279,15 @@ refer to that pod's trace.
 
 **Gap review.** No failed payment, missing activator, map miss or
 uncounted departure from the stack appeared in the eight reviews.
-The Fandaniel life loss demonstrates a limit of the current observations.
+The Fandaniel life loss demonstrates a limit of the archived observations.
 SacrificeEffect uses a confirmation and then an optional permanent
 selection. SacrificeAi confirms and ComputerUtil.choosePermanentsToSacrifice
 normally returns an empty proposal for an opponent's optional sacrifice
 when declining is not immediately lethal. Eight life at 13 fits that
-rule. The actual alternatives and reasoning are unknown. See the
-[proposed resolution choice review](Feature-1-Subordinate-Choices.md#f1-e2-record-targetentity-and-mode-selections).
+rule. The archived game cannot establish the actual alternatives.
+A [separate same-seed replay](Optional-Resolution-Choices.md#live-trace-review)
+recorded five eligible cards and an empty selection at that point.
+The recorder does not explain the AI's reasoning.
 
 ### Initial deals and kept hands
 

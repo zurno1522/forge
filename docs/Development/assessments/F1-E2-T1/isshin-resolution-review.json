@@ -1,0 +1,214 @@
+{
+  "purpose": "Development replay of Isshin rotation 2, excluded from additional sampling",
+  "engineRevision": "3aabfe61366d434d70c2202933bb3ddd3943a421",
+  "engineDirty": "UNKNOWN",
+  "runId": "48773029-30d9-46b2-8f82-e1600762b40b",
+  "seed": 17163255244618,
+  "seats": [
+    "Clash average - Emmara",
+    "Clash average - Yshtola",
+    "Clash review - Doctor and Yasmin",
+    "Clash average - Isshin"
+  ],
+  "archivedFullSha256": "144bc4cf153b97fee222b6ec01710b4b1faf6bdba8fbdcf61e4db89aafabc7a9",
+  "fullSha256": "5d7d1b24cf8dabf1a1172810f6c8f0eeea9b0b39289c24acd0803d2f68158b6c",
+  "filteredSha256": "eefe06eec3f191c7c31f203fa9f03086d5dd9c3cfd4eb15e97ae015a00453648",
+  "identicalChoicesExportSha256": "b10372c7889a8d596331a91e03c1c19f9696fd0899b1d9a8dbef27e7e90a648a",
+  "legacyExportsCompared": 8,
+  "equalOrderedEngineRecordsExcludingEventIndex": 2190,
+  "collectorStarts": 1328,
+  "collectorTerminals": 1328,
+  "optionalPermanentSacrifice": {
+    "entered": 13,
+    "prepared": 13,
+    "omitted": 0,
+    "callbackStarted": 13,
+    "callbackReturned": 13,
+    "callbackThrew": 0,
+    "inputUnavailable": 0,
+    "startAttempts": 13,
+    "startReturned": 13,
+    "terminalAttempts": 13,
+    "terminalReturned": 13,
+    "finished": 13,
+    "observationFailures": 0,
+    "omittedUnsupported": 0,
+    "omittedClosed": 0,
+    "omittedFailure": 0
+  },
+  "resolutions": [
+    {
+      "turn": 15,
+      "eligibleByPlayerId": {
+        "2": 0,
+        "3": 1,
+        "0": 2
+      }
+    },
+    {
+      "turn": 19,
+      "eligibleByPlayerId": {
+        "2": 0,
+        "3": 3,
+        "0": 2
+      }
+    },
+    {
+      "turn": 23,
+      "eligibleByPlayerId": {
+        "2": 2,
+        "3": 3,
+        "0": 2
+      }
+    },
+    {
+      "turn": 27,
+      "eligibleByPlayerId": {
+        "2": 3,
+        "3": 4,
+        "0": 1
+      }
+    },
+    {
+      "turn": 30,
+      "eligibleByPlayerId": {
+        "2": 5
+      }
+    }
+  ],
+  "doctorExample": {
+    "choiceDatasetSchemaVersion": 1,
+    "runId": "48773029-30d9-46b2-8f82-e1600762b40b",
+    "game": 1,
+    "choiceId": "choice:1191",
+    "start": {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 6265,
+      "turn": 30,
+      "phase": "END_OF_TURN",
+      "choice": {
+        "choiceSchemaVersion": 1,
+        "choiceId": "choice:1191",
+        "parentChoiceId": null,
+        "status": "STARTED",
+        "choiceType": "RESOLUTION_CHOICE",
+        "boundary": "OPTIONAL_PERMANENT_SACRIFICE",
+        "stage": "RESOLUTION",
+        "chooserPlayerId": 2,
+        "chooserKind": "AI",
+        "abilityId": 3447,
+        "sourceId": 198,
+        "decisionId": null,
+        "actionId": null,
+        "candidateAbilityId": null,
+        "assessmentId": null,
+        "resolvingAbilityId": 3450,
+        "entryLocation": {
+          "schemaVersion": 1,
+          "status": "CAPTURED",
+          "kind": "OPERATION",
+          "timing": "BEFORE_OPERATION",
+          "stateBasis": "RULES_STATE",
+          "turn": 30,
+          "phase": "END_OF_TURN",
+          "turnPlayerId": 1,
+          "reason": null
+        },
+        "options": {
+          "version": 1,
+          "affectedPlayerId": 2,
+          "activatingPlayerId": 1,
+          "minimum": 0,
+          "maximum": 1,
+          "eligible": [
+            {
+              "type": "CARD",
+              "id": 303,
+              "gameTimestamp": 505
+            },
+            {
+              "type": "CARD",
+              "id": 301,
+              "gameTimestamp": 517
+            },
+            {
+              "type": "CARD",
+              "id": 269,
+              "gameTimestamp": 942
+            },
+            {
+              "type": "CARD",
+              "id": 224,
+              "gameTimestamp": 963
+            },
+            {
+              "type": "CARD",
+              "id": 265,
+              "gameTimestamp": 968
+            }
+          ]
+        }
+      }
+    },
+    "terminal": {
+      "type": "AI_SUBORDINATE_CHOICE",
+      "game": 1,
+      "eventIndex": 6266,
+      "turn": 30,
+      "phase": "END_OF_TURN",
+      "choice": {
+        "choiceSchemaVersion": 1,
+        "choiceId": "choice:1191",
+        "status": "COMPLETED",
+        "selection": {
+          "confirmed": true,
+          "selector": "RETURNED",
+          "proposed": [],
+          "submitted": [],
+          "returned": []
+        },
+        "elapsedNanos": 525101
+      }
+    },
+    "status": "COMPLETED",
+    "gameExecutionStatus": "NORMAL",
+    "postOutcome": false,
+    "censored": false,
+    "trainingReady": false
+  },
+  "subsequentEngineEvents": [
+    {
+      "type": "LIFE_LOST",
+      "game": 1,
+      "eventIndex": 6267,
+      "turn": 30,
+      "phase": "END_OF_TURN",
+      "player": {
+        "id": 2,
+        "name": "Ai(3)-Clash review - Doctor and Yasmin"
+      },
+      "amount": 8,
+      "oldLife": 13,
+      "newLife": 5
+    },
+    {
+      "type": "STACK_RESOLVED",
+      "game": 1,
+      "eventIndex": 6268,
+      "turn": 30,
+      "phase": "END_OF_TURN",
+      "decisionId": null,
+      "actionId": null,
+      "abilityId": 3450,
+      "stackId": 299,
+      "source": {
+        "id": 198,
+        "name": "Fandaniel, Telophoroi Ascian",
+        "gamePieceType": "CARD"
+      },
+      "fizzled": false,
+      "description": "At the beginning of your end step, each opponent may sacrifice a nontoken creature of their choice. Each opponent who doesn't loses 2 life for each instant and sorcery card in your graveyard. [Phase: Ai(2)-Clash average - Yshtola]"
+    }
+  ]
+}

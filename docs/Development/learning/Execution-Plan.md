@@ -7,18 +7,20 @@ implementation work.
 
 ## Current authorization envelope
 
-**Current work, F1-E2-T1.** The owner selected a reusable design for
+**F1-E2-T1 complete for optional permanent sacrifice.** The owner selected a reusable design for
 optional choices during resolution, starting with sacrifice. The [ST1 architecture](Optional-Resolution-Choices.md)
 and [F2-E3-T3 visibility review](Optional-Resolution-Choices.md#visibility-and-binding-review)
 are complete for design. [ST2](Optional-Resolution-Choices.md#writer-and-reader-contract)
 specifies diagnostic capture and strict decoding, including refusal of
 dependent answers when pool visibility is uncertain. [ST3](Optional-Resolution-Choices.md#native-operation-review)
 delivers the first adapter and strict reader. [ST5](Optional-Resolution-Choices.md#interruption-review)
-separates interrupted projections from recording closure. ST4 is next. Validate full
-and filtered traces on the existing Isshin development seed, check
-accounting and preserve legacy exports. Keep gameplay, model permissions
-and F4 sampling unchanged. The latest Commander evidence
-remains the baseline below.
+separates interrupted projections from recording closure. [ST4](Optional-Resolution-Choices.md#live-trace-review)
+verified the full and filtered streams on the original Isshin seed.
+The replay adds no new sample. Gameplay and model permissions are unchanged.
+
+**Next gate, F4-E2-T1-ST3.** Independent power evidence and any external
+exposure history are still needed before freezing the deck and seed split.
+No second resolution family, strategy change or new campaign is selected.
 
 Development has resumed. Work the four-player Commander comparison designs in
 order and review each increment separately. The initial pod uses four known

@@ -305,3 +305,45 @@ status with a null selection. The observer leaves the interrupt flag alone.
 An expired recording permission continues to suppress publication even if
 recording has since resumed. This fix is local to multi-step operations.
 Both cases passed in the Java 21 rerun of 594 selected TestNG cases.
+
+## Live trace review
+
+**F1-E2-T1-ST4 · Complete for this adapter.** Repeated Isshin rotation 2
+on `3aabfe61366` with seed `17163255244618`, the same four deck files,
+seat order, Default profiles, Monte Carlo off and 90-second game limit.
+The [review record](../assessments/F1-E2-T1/isshin-resolution-review.json)
+includes hashes, counts and the actual turn 30 choice and engine events.
+Used Java 21 classes compiled from the changed sources ahead of the
+verified development classpath. The CLI received the revision explicitly
+and reported dirty status unknown. This was a diagnostic replay only.
+
+Five Fandaniel end steps produced 13 choices. Two prompts had an empty
+pool and eleven offered at least one creature. All 13 confirmations were
+true. Each selector returned an empty list, followed by an empty submission
+and empty engine return. The Doctor seat's pool grew from zero on turns
+15 and 19 to two on turn 23, three on turn 27 and five on turn 30.
+
+For player 2 at 13 life, choice `choice:1191` opened at 6265 and completed
+at 6266. The engine recorded eight life lost at 6267 and resolution of
+ability 3450 at 6268. The same sequence of game facts appears in the
+archive. The alternatives are evidence from this replay alone. There is
+no claim that sacrificing would have won the game.
+
+- Exported `-log-game` and `-log-decisions` separately. Both validated
+  1,664 decisions. Their `choices.jsonl` files were byte-identical.
+  The closed ledger matched 1,328 starts and 1,328 terminals. The new
+  boundary recorded 13 entries, returns and finishes, with zero omissions
+  or observation failures. All 13 rows retained `trainingReady=false`.
+- Compared the ordered records after excluding run envelopes, AI records
+  and the shifted `eventIndex`. All 2,190 records matched, including four
+  shuffles before `GAME_STARTED` and Y'shtola winning on turn 32.
+- Re-exported the original trace with the reader at `44ced4b12fa` and the
+  current reader. All eight output files were byte-identical.
+- Reviewed the compiled effect. Disabled and simulated games branch past
+  observer creation before stack inspection. The ordinary branch still
+  checks flags and a null handle. The capture-off native test verifies
+  the same life totals, zone outcomes and cleanup. No timing claim follows.
+- The replay had no positive proposal or masked source. Native tests cover
+  those cases. A replacement's final destination, policy quality and
+  other choice families remain outside this evidence. No further defect
+  was found in the selected operation.

@@ -1100,7 +1100,7 @@ stream and pilot information unchanged.
 reconciled all eight trace, log and process results. Seven natural
 results and one timeout. No new execution defect demonstrated.
 Prioritize ST13 before interpreting the one-list change. F1-E2-T1
-owns proposed observation of optional sacrifices during resolution.
+verified [optional sacrifices on a development replay](Optional-Resolution-Choices.md#live-trace-review).
 Keep this outside V22 payment recording and current policy work.
 
 **ST13 Complete (scoped).** The [opening review](Commander-Corpus-and-Rotation.md#initial-deals-and-kept-hands)

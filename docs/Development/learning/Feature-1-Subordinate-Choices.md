@@ -95,7 +95,7 @@ restricts the first adapter to diagnostic use. The shared lifecycle and the sacr
 | F1-E2-T1-ST2 | Complete (scoped), [writer and reader design](Optional-Resolution-Choices.md#writer-and-reader-contract). Includes refusal, cutoff, error and compatibility rules. |
 | F1-E2-T1-ST3 | Complete (scoped). [Native optional sacrifice and strict reader](Optional-Resolution-Choices.md#native-operation-review). Includes original dispatch, masking, loss of binding and cutoff tests. |
 | F1-E2-T1-ST5 | Complete (scoped), prioritized before ST4. [Interruption review](Optional-Resolution-Choices.md#interruption-review) preserves the native interrupt and completion status while withholding partial answers. |
-| F1-E2-T1-ST4 | In progress. Reconcile live full and filtered traces with native outcomes. Review legacy exports, masking, accounting and disabled overhead before considering a second family. |
+| F1-E2-T1-ST4 | Complete (scoped). [Live trace review](Optional-Resolution-Choices.md#live-trace-review) matched 13 operations across both streams, verified legacy exports and checked the disabled path. |
 
 ## F1-E3: Record numeric/X, payment and repeated-operation choices
 
