@@ -168,6 +168,31 @@ python3 tools/commander-benchmark/schedule.py plan.json \
   --prior-inventory docs/Development/assessments/F4-E2-T1/development-seeds.json
 ```
 
+## Check a proposed Doctor challenge split
+
+Run this offline check on **both** proposals before approving any assignments.
+Use the [reviewed lineup and partition rules](../../docs/Development/learning/Commander-Corpus-and-Rotation.md#doctor-challenge-lineup-and-partition-contract).
+Each file must be a COMMANDER_PLAN_V1 H/M plan, with the same ordered decks
+and digest of the same prepared V2 config. Give each plan the same prior
+reservations plus every block seed of the other plan in `excludedSeeds`.
+
+```bash
+python3 -B tools/commander-benchmark/split_review.py calibration.json evaluation.json config.json
+```
+
+The command always checks the repository development inventory. Supply later
+history with the same repeatable options as schedule.py. A prior plan reserves
+both its own blocks and its existing exclusions. A previous exposure cannot
+be covered by listing it only in the opposite partition. The check compares
+effective Java seeds even if two signed longs have different upper bits.
+
+Keep the resulting review alongside both exact plans. It identifies each
+schedule by digest and reports independent blocks and assigned game counts.
+It checks declared identities in config.json without opening the runtime files.
+Sampling provenance, completeness of private history, actual file verification,
+study approval and execution remain separate. The runner still accepts only
+development plans.
+
 ## Comparing intervals on a fixed schedule
 
 ```bash

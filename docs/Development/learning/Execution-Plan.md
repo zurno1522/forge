@@ -27,8 +27,9 @@ challenge matchups can support development without proving comparable power.
    [owner history review](Commander-Corpus-and-Rotation.md#owner-history-review)
    confirmed no additional reported runs. Keep all 70 effective seeds in
    development. ST3 pinned the [challenge lineup and partition rules](Commander-Corpus-and-Rotation.md#doctor-challenge-lineup-and-partition-contract).
-   ST14 then checks calibration and evaluation plans together against the
-   selected lineup and refreshed history. Resource and completion checks
+   ST14 delivered [joint preflight](../../../tools/commander-benchmark/README.md#check-a-proposed-doctor-challenge-split)
+   for calibration and evaluation proposals. Actual allocation awaits
+   study size and operating limits. Resource and completion checks
    remain with F4-E4. No held-out execution is selected.
 2. **Balanced pods only, ST3.** Collect independent evidence for comparable
    Bracket 3 Clash play. The proposed 48-game review is development work.

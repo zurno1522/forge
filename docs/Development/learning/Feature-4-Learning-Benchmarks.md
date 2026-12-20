@@ -1183,9 +1183,20 @@ Checked source and registered files, native deck and printing identities,
 resource trees and reported history. The lineup is fixed for the known pod.
 An actual split still depends on block counts, execution inputs and review.
 
-**F4-E2-T1-ST14 selected.** Check both proposed H/M plans against the same
+**F4-E2-T1-ST14 original scope.** Check both proposed H/M plans against the same
 reviewed challenge lineup, execution config and history. Refuse missing
 reservations, effective seed aliases across plans, reversed roles or input
 drift before publishing any review. Exercise the real scheduler with
 temporary plans and verify failures through the command. Do not launch
 games or grant held-out execution. ST3 retains sampling and freeze.
+
+**ST14 complete for [offline review](../../../tools/commander-benchmark/split_review.py).**
+The CLI accepted the prepared challenge config, a prior plan, 27 local trace
+headers and 70 reservations with temporary test blocks. The development
+runner refused both prospective roles. Review found an unused reservation
+in a supplied plan could be dropped. A failing [test](../../../tools/commander-benchmark/test_split_review.py)
+reproduced that gap before the fix. Both assigned and reserved seeds now
+carry forward. The benchmark suite passed 95 cases with two live systemd
+user-manager checks skipped. The review checks declared input identities.
+It cannot attest live files, verify sampling or approve a study. No fresh
+blocks were reserved for calibration or evaluation.
