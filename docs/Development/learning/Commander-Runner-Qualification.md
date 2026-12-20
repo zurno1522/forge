@@ -239,6 +239,14 @@ with 81 rollout attempts and the same decision counts. The summaries
 cannot establish identical play sequences. Count ten local game executions
 across A–C, eight distinct scheduled slots and one development seed.
 
+**F4-E4-T1-ST3, repeat upload review.** Both subsequent idle ZIPs,
+including the one labeled two attempts, contained the same 39 files as
+the eight-game upload. Every file matched byte for byte. Only ZIP entry
+timestamps on the three generated reports changed. Count zero additional
+executions. Neither upload measures performance after applications closed.
+Use a [fresh quiet pair](../../../tools/commander-benchmark/Windows-Local-Runs.md#fresh-quiet-pair-after-a-completed-rotation)
+to repeat the first two assignments without resuming the completed rotation.
+
 ## Development cost report
 
 Run [resource_report.py](../../../tools/commander-benchmark/resource_report.py)

@@ -1145,6 +1145,13 @@ skipped here. The prior WSL service result covers recovery on its reported
 setup. No fresh game or host qualification is claimed. F4-E4-T1-ST3 owns
 any later timing review. These optional uploads do not gate development.
 
+**ST16 follow-up.** A completed campaign skips all eight slots. The
+quiet repeat now has a separate directory and ZIP name. Tested the guide
+block with a simulated service launch using the archived pair and the
+actual kit and report tools at the reported checkout. The ZIP contents
+matched the pair, a second invocation stopped at the existing directory
+and the original files stayed unchanged. No live WSL execution was tested.
+
 ## F4-E4-T1-ST17 · Windows background activity before quiet runs
 
 **Instructions and operator sample review complete.** The

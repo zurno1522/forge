@@ -190,6 +190,45 @@ You can close the terminal **between** clean sessions and reopen Ubuntu later.
 The next block uses the same results folder and skips published attempts.
 The order of control and candidate alternates by rotation.
 
+### Fresh quiet pair after a completed rotation
+
+Use this only to repeat A with fewer background apps after finishing B.
+Running the original block again with eight attempts gives
+`SCHEDULE_EXHAUSTED` and `newAttempts` of zero. Repackaging that folder
+includes the same eight games even if you rename the ZIP.
+
+Keep the same build and prepared files. Close other games, pause video,
+and wait a minute for the PC to settle. With no other campaign running,
+paste this block once in Ubuntu. It creates a separate folder and stops
+if that folder already exists.
+
+```bash
+(
+  set -e
+  cd ~/forge-benchmark
+  src="$HOME/forge-doctor-check"
+  out="$HOME/forge-quiet-pair"
+  helper="$HOME/forge-local-kit/local_replay.py"
+  if [ ! -f "$helper" ]; then helper=tools/commander-benchmark/local_replay.py; fi
+  mkdir "$out"
+  cp "$src"/{challenge.json,inspection.json,revision.txt} "$out/"
+  unit="forge-benchmark-$(cat /proc/sys/kernel/random/uuid).service"
+  systemd-run --user --wait --pipe --service-type=exec --unit="$unit" \
+    --property=KillMode=control-group -- python3 -B "$PWD/tools/commander-benchmark/campaign.py" \
+    "$out/challenge.json" "$src/config.json" "$out/idle" \
+    --alpha 0.05 --max-games 2 --service-unit "$unit"
+  python3 -B "$helper" idle "$out"
+  cd "$out"
+  mv idle-2-attempts.zip quiet-pair.zip
+  explorer.exe .
+)
+```
+
+Expect `GAME_LIMIT`, `newAttempts` of 2 and `remaining` of 6. Upload
+`quiet-pair.zip` from the folder that opens and mention what was running.
+This block includes packaging, so skip step 5 for this repeat. If it stops
+early, keep the folder and share the output.
+
 ## 4. C · Optional everyday-use comparison
 
 After A or B, use the **same prepared files** while doing something typical,

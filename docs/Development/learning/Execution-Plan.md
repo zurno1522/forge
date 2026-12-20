@@ -49,8 +49,9 @@ can proceed independently of these optional uploads.
 **F4-E4-T1-ST17 Windows sample reviewed.** The
 [process check](../../../tools/commander-benchmark/Windows-Local-Runs.md#optional-windows-process-check)
 identified sustained activity in three optional applications. Keep the
-completed rotation and repeat intact. ST3 owns any follow-up comparison
-using a separate results folder and recorded background conditions.
+completed rotation and repeat intact. ST3 identified two repackaged copies
+of the original eight games. ST16 added a [fresh quiet pair](../../../tools/commander-benchmark/Windows-Local-Runs.md#fresh-quiet-pair-after-a-completed-rotation)
+procedure. ST3 owns any follow-up timing comparison.
 
 1. F4-E1-T9 defines the [native policy comparison](Commander-Pod-Comparison.md).
 2. F4-E3-T1-ST1 delivers the [paired win and uncertainty specification](Commander-Outcome-Analysis.md). ST2 now reports from parent-verified V1 summaries. The development parent now produces verified evidence. Numeric study targets remain.
