@@ -1144,3 +1144,17 @@ The benchmark suite passed 88 tests with two live user-service tests
 skipped here. The prior WSL service result covers recovery on its reported
 setup. No fresh game or host qualification is claimed. F4-E4-T1-ST3 owns
 any later timing review. These optional uploads do not gate development.
+
+## F4-E4-T1-ST17 · Windows background activity before quiet runs
+
+**Instructions complete, operator sample pending.** The
+[process check](../../../tools/commander-benchmark/Windows-Local-Runs.md#optional-windows-process-check)
+collects six snapshots of process names, CPU, private working set and I/O.
+Review sustained activity and distinguish optional apps from system services
+before recommending manual changes. Record actual conditions with the
+next run. A snapshot cannot classify earlier sessions or ongoing GPU load.
+
+**Review.** Exercised the documented block in PowerShell 7 with simulated
+Windows counters. Verified sampling intervals, a process exiting, large
+memory values, omission of private fields and failure on an empty response.
+Live Windows PowerShell 5.1 collection and review remain with ST17.

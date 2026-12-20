@@ -21,6 +21,40 @@ enables standard Monte Carlo search. Both use the same development seed
 `234324971772893`. These runs measure how this workload behaves on your PC.
 They cannot establish deck balance or learned-pilot improvement.
 
+## Optional Windows process check
+
+Before closing anything, leave your usual apps open and keep Forge stopped.
+Paste this whole block into **Windows PowerShell** as a normal user. Leave
+the PC alone for about 20 seconds. No Ubuntu commands or downloads are needed.
+
+```powershell
+& {
+    $ErrorActionPreference = 'Stop'
+    $file = Join-Path $HOME "forge-processes-$(Get-Date -Format yyyyMMdd-HHmmss).json"
+    $fields = 'Name','PercentProcessorTime','WorkingSetPrivate','IODataBytesPersec'
+    $samples = foreach ($i in 1..6) {
+        if ($i -gt 1) { Start-Sleep -Seconds 3 }
+        $rows = Get-CimInstance Win32_PerfFormattedData_PerfProc_Process -Filter 'IDProcess > 0' -Property $fields
+        if (-not $rows) { throw 'Windows returned no process counters.' }
+        [pscustomobject]@{sample = $i; processes = @($rows | Select-Object -Property $fields)}
+    }
+    @{logicalProcessors = [Environment]::ProcessorCount; samples = $samples} |
+        ConvertTo-Json -Depth 5 | Set-Content -Encoding UTF8 -LiteralPath $file
+    Write-Output $file
+}
+```
+
+PowerShell prints the file location in your Windows home folder. Review
+the JSON before sharing. It lists process names, which can reveal apps you
+use. It omits command lines, paths, window titles and account details. The
+check never stops processes. Share the JSON separately from the run ZIP.
+
+Look for repeated CPU or I/O activity across samples. A CPU value of 100
+represents one logical processor. Private working set is in bytes and can
+remain large for an inactive app. I/O includes network traffic. These
+snapshots can miss short bursts and GPU activity. Leave Windows services
+and security tools running. The check does not certify an idle PC.
+
 ## 1. Open Ubuntu and put the kit in place
 
 If you already prepared A and are returning later, open Ubuntu and skip to **3**.
