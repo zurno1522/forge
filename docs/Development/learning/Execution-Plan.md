@@ -31,13 +31,14 @@ challenge matchups can support development without proving comparable power.
    for calibration and evaluation proposals. Actual allocation awaits
    study size and operating limits. Resource and completion checks
    remain with F4-E4. No held-out execution is selected.
-2. **Balanced pods only, ST15 selected under ST3.** Predeclare and review
-   the [48 matched controls](Commander-Corpus-and-Rotation.md#six-matched-development-blocks). The inventory now reserves 76 seeds across all development work. Use six opponent
-   orders and the same seed within each Atarka/Isshin block. Retain all
-   attempts. ST16 delivered the [opening comparison](../../../tools/commander-benchmark/opening_review.py).
-   ST17 added an opening-only check after two external timeouts. ST15
-   retains the attempts as unknown outcomes. F4-E4-T1-ST3 owns the
-   startup window review. No calibration or evaluation seeds are selected.
+2. **Balanced pods, development screen complete.** ST15 retained all
+   [48 controls](Commander-Corpus-and-Rotation.md#matched-screen-results)
+   across six new seeds. The inventory now reserves 76 effective seeds.
+   ST16 and ST17 checked initial deals and kept hands despite wall timeouts.
+   One normal finish cannot establish comparable power.
+3. **F4-E4-T1-ST18 now first.** Diagnose startup and execution time with
+   the first exposed pair before any further sampling. Preserve the
+   original outcomes, reference limits and development-only scope.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

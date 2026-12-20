@@ -1501,3 +1501,64 @@ which lineup goes first for successive pairs. Preserve failures without
 retry. The 48 launches cover all 24 seating permutations per lineup,
 with one seat substitution per pair. Check actual starts and hands
 separately. Outcomes remain development diagnostics.
+
+### Matched screen results
+
+**F4-E2-T1-ST15, inconclusive for deck strength.** [All 48 attempts](../assessments/F4-E2-T1/clash-screen-results.json)
+were retained in the registered order. Only one finished naturally. No
+pair had two verified outcomes. Keep both lineups provisional for balance
+and keep the Doctor challenge selection unchanged.
+
+| Lineup | Assigned | Process timeout | Game timeout | Natural finish | Observed global turns, median |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Atarka | 24 | 21 | 2 | 1 | 23 |
+| Isshin | 24 | 24 | 0 | 0 | 21 |
+
+Y'shtola won block 1, rotation 3 from seat 1. Atarka started in seat 3.
+With unknowns retained, Y'shtola's assigned win fraction in that lineup
+could range from 1/24 to 24/24. Each other deck's range is 0/24 to 23/24.
+In the Isshin lineup every deck's range is 0/24 to 24/24. These are bounds
+before sampling uncertainty. There are six independent blocks. The 45
+external kills interrupted trace writing. Both native timeout draws remain
+unscored even though the processes exited normally.
+
+**Comparability.** Each deck started six times per lineup. Within every
+pair the same seat started. The [opening review](../../../tools/commander-benchmark/opening_review.py)
+verified all 72 unchanged seats received the same initial seven cards in
+order. Final hands agreed in 67. Y'shtola differed three times and Emmara
+twice. Keep all 24 pairs. All four setup shuffles preceded GAME_STARTED in
+each file. Prefix hashes cover records through the first TURN_BEGAN.
+Opening evidence supplies no winner.
+
+**Observed play.** Each player completed at least three personal turns.
+The following counts include intact events in interrupted attempts.
+Exposure lengths differ. Later activity in unfinished games is unknown.
+
+| Doctor/Yasmin observation | Atarka pod | Isshin pod |
+| --- | ---: | ---: |
+| Median personal turns begun | 6 | 5 |
+| At least one land played on each of first three turns | 22/24 | 21/24 |
+| Both partner names entered the battlefield under the focal player | 5/24 | 5/24 |
+| Games with a spell cast from exile or graveyard | 11/24 | 10/24 |
+| Spells cast from exile / graveyard | 9 / 3 | 12 / 2 |
+| Combat damage taken by focal player | 114 | 36 |
+| Focal permanents destroyed with a named source / followed by a spell | 10 / 9 | 13 / 12 |
+
+Partner counts use names and battlefield entries, without requiring both
+partners to be present simultaneously. Spell counts omit copies and
+abilities. A later spell by the affected controller is a limited sign of
+continued play. It cannot establish recovery of lost board position. The
+short observation windows prevent attributing low partner deployment to
+pilot errors or a deck's power.
+
+**Verification.** Checked the predeclared plan digest, each trace's exact
+seed, policy, ordered deck identities and reported revision, process records,
+launch sequence and opening registration. Rechecked the classpath and
+build inputs after play. In interrupted traces count only contiguous
+newline-terminated events. The results retain byte counts for discarded
+tails, full-file hashes and separate opening hashes. Checked the three
+complete traces against control_review.py. Seat arrays follow the listed
+seat order. Trace creation offsets use file birth time, process duration
+and the process record write time. They approximate startup and cannot
+measure the exact game release. F4-E4-T1-ST18 takes priority before
+additional sampling.

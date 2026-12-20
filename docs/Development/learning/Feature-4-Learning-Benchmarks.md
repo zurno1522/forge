@@ -1250,3 +1250,31 @@ version and never infers an outcome. Twenty opening, control and turn tests
 passed, including an unfinished JSON record after a verified opening, a
 missing first turn and an event index gap. The default path still refuses
 truncated input. The game process and its limits remain unchanged.
+
+**ST15 evidence review after block one.** Seven wall kills and one game
+timeout left no verified winner. Preserve the assigned schedule. Before
+interpreting any raw wins, report the clocks and missing results by lineup.
+Separate contemporaneous process evidence from the file timestamps used to
+estimate startup. For interrupted traces, describe only observed events
+through the last intact record and distinguish truncated lines, actual
+turns, commander-name entries and subsequent spells after destruction.
+Compare the first three personal turns only where observed. Never synthesize
+a footer or treat a partial game as a loss. F4-E4-T1-ST3 owns the effect
+of startup on the available game window.
+
+**ST15 complete for the [development screen](Commander-Corpus-and-Rotation.md#matched-screen-results).**
+All 48 attempts, six seed blocks and 24 pairings accounted for. Only one
+verified winner. The evidence cannot determine comparable power. ST3
+retains the balance question pending reliable completion.
+
+## F4-E4-T1-ST18 · Startup and execution cost after the matched screen
+
+**Selected ahead of new sampling.** At the reference allocation, 45 of
+48 processes reached the outer limit. Two more reported native timeouts.
+Measure a bounded diagnostic replay of the first two assignments with
+the existing JVM settings and with HotSpot compilation limited to tier 1.
+Use separate JVMs, alternate setting order across pods and keep the same
+classes, deck files, game and process deadlines, heap, full tracing and
+Default heuristics. Record trace creation, completion, CPU, memory, opening
+agreement and observed outcomes. Check input identities and the actual
+limits. These replays cannot replace the screen or select a new default.
