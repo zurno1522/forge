@@ -30,7 +30,9 @@ new comparison. Deck-specific search tuning is a possible later experiment.
 | Future learned policy | Use only F2-qualified inputs at the supported choice boundary. A native evaluator's access to a Game does not grant that access to a model. |
 
 Select the four exact lists at corpus qualification. Record expected routes to
-win, interaction, speed and the reason the lists seem comparably powerful. Use
+win, interaction, speed and the [purpose of the pod](Commander-Corpus-and-Rotation.md#benchmark-purpose).
+Explain the matchup pressure for a challenge pod or the evidence of comparable
+power for a balanced pod. Use
 all-H development games to investigate severe mismatch, timeouts or a pilot
 unable to execute a deck's plan. Equal win rates are neither expected nor a
 selection target. Log substitutions and reasons, then freeze all four identities

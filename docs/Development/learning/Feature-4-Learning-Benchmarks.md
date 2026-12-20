@@ -357,7 +357,9 @@ policy patch. Keep their qualification in these concrete campaign prerequisites:
   **F4-E2-T1-ST8 Complete (scoped).** The activity report correlates
   LAND_PLAYED with observed battlefield entries by actor, card and turn.
   Missing evidence stays unknown. ST3 retains the permission source review.
-  Matched-power selection, immutable splits and the external history audit remain. Deliver canonical deck/family/seed/split
+  Declare the [benchmark purpose](Commander-Corpus-and-Rotation.md#benchmark-purpose).
+  Both purposes require immutable splits and an external history audit.
+  Balanced pods also require power review. Deliver canonical deck/family/seed/split
   identities and balanced arm/deck/seat exposure with separately observed
   starting player. Existing seat swaps do not alone prove balanced first-player
   exposure. Acceptance: schedule and overlap audit before candidate outcomes,
@@ -1113,6 +1115,13 @@ fixed-pod recommendation. Do not promote these seeds to evaluation.
 [recommendation](Commander-Corpus-and-Rotation.md#fixed-lineup-recommendation-after-isshin)
 keeps the familiar pod and compares Isshin separately. The refreshed
 local inventory has 70 game seeds. Neither lineup qualifies for formal
-evaluation. Further power sampling and external history remain under
-ST3. F4-E4-T1-ST3 retains reference calibration, including search
-completion after T19. No additional block is selected.
+evaluation. F4-E4-T1-ST3 retains reference calibration, including search
+completion after T19.
+
+**ST3 purpose review complete for design.** The familiar Atarka pod can
+support challenge development now. Keep Isshin separate. ST3 retains the
+external history audit and split freeze for both purposes. Independent
+power evidence applies to balanced-pod claims only. The
+[48-game proposal](Commander-Corpus-and-Rotation.md#proposed-independent-development-review)
+uses six independent seeds. It provides no learned-pilot comparison.
+No additional block is selected.

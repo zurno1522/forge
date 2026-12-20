@@ -8,7 +8,7 @@ not run a campaign, implement a learner or assign numeric scoring weights.
 
 | Topic | Recorded direction | Still to design |
 | --- | --- | --- |
-| D1 population | Four-player regular Commander is the primary target. General Magic heuristics can provide foundations; specific evaluation should suit a normal Commander pod. Prior regular-Commander-first instruction keeps Planechase excluded. | Select four comparable lists targeting [Bracket 3 Clash](Commander-Corpus-and-Rotation.md#clash-development-and-field-testing). Exact lists, rules/life/banlist snapshot and matchup remain for corpus qualification. Duels remain development checks, without multiplayer performance claims. |
+| D1 population | Four-player regular Commander is the primary target. General Magic heuristics can provide foundations; specific evaluation should suit a normal Commander pod. Prior regular-Commander-first instruction keeps Planechase excluded. | Declare the [benchmark purpose](Commander-Corpus-and-Rotation.md#benchmark-purpose). Require comparable Bracket 3 Clash play for balanced pods only. Exact lists, rules/life/banlist snapshot and matchup remain for corpus qualification. Duels remain development checks, without multiplayer performance claims. |
 | D2 initial generalization | Begin with a fixed, known pod. Then rotate comparable opponents and measure transfer to separately reserved families. | New seed/schedule/partition identities before evaluation. Report each population separately. Existing exposed runs remain development evidence. Transfer to similar cards/decks is a goal to investigate, not established capability. |
 | D3 policies/opponents | User prefers deck/archetype-sensitive play and asks how fixed opponents relate to Monte Carlo settings. | The [initial comparison](Commander-Pod-Comparison.md) freezes three H opponents and varies standard MC only at the focal seat. Alternative mixtures remain separate. |
 | Containment / part of D8 | User accepts benchmark-scoped game abandonment with externally supervised per-game processes. | F4-E4-T3 fatal propagation/completion/status/supervisor contract and implementation increments. The execution-scope approval blocker is removed; no engine-wide rewrite or repaired-runtime claim follows. |
@@ -105,7 +105,10 @@ requires its own F2 contract, versioning and eligibility work before training.
 
 ## Familiar-pod knowledge and uncertainty
 
-The user selected a matched-power initial pod. Preconstructed decks can differ substantially in power. Choose lists by strategy and development play when testing begins, then freeze the pod before evaluation. They clarify that regular pod members may know an opponent's
+The owner accepts familiar challenge pods for development and matchup-specific
+comparisons. A separate balanced pod needs evidence of comparable power.
+Freeze the intended purpose and lists before evaluation. Both use the same
+public-information rules. Regular pod members may know an opponent's
 winning plan and likely key/game-changing cards without knowing the full current
 99. Record this as the intended familiar-pod scenario for design, not permission
 to read current hidden deck state or to assume remembered cards are still present.

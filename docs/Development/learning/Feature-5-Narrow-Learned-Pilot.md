@@ -15,8 +15,10 @@ it does not by itself prove stronger piloting or learning beyond the teacher.
 
 F5 remains the last feature in the five-feature roadmap. Its implementation
 depends on the applicable F2 training/action contract, the agreed earlier F3
-coverage milestone and F4's accepted benchmark version. A narrow pilot scope can
-use heuristic fallback for other decisions, but cannot quietly reorder the
+coverage milestone and F4's accepted benchmark version. The [challenge pod](Commander-Corpus-and-Rotation.md#benchmark-purpose)
+can support pilot development without a balanced-pod qualification.
+Evidence from that pod supports a claim about that matchup alone.
+A narrow pilot scope can use heuristic fallback for other decisions, but cannot quietly reorder the
 project or declare those earlier features complete. Any change to the agreed
 milestones belongs in the top-level plan before implementation.
 

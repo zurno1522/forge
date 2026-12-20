@@ -27,14 +27,14 @@ creates an explicit version change, not a gain credited to learning.
 
 The primary target is now **four-player regular Commander**. Duels can serve as
 cheaper development checks, without establishing multiplayer performance.
-Planechase remains excluded. The initial four lists should be of comparable power. Exact lists and the rules/life/banlist snapshot are due at corpus qualification. General Magic heuristics remain useful
+Planechase remains excluded. Select a [challenge or balanced pod](Commander-Corpus-and-Rotation.md#benchmark-purpose) before comparing pilots. Exact lists and the rules/life/banlist snapshot are due at corpus qualification. General Magic heuristics remain useful
 foundations, with specific strategy and evaluation geared toward Commander.
 
 ## Decision register
 
 | Decision | Current state / proposal | Decision owner / dependency |
 | --- | --- | --- |
-| D1: population/player count | **ACCEPTED: four-player regular Commander.** Duels are development checks; Planechase excluded. Use a matched-power pod. Exact lists and rules remain. | User scope choice recorded in [current decisions](Benchmark-Scope-Decisions.md); F4-E2-T1 can design four-seat corpus/rotation. |
+| D1: population/player count | **ACCEPTED: four-player regular Commander.** Duels are development checks; Planechase excluded. Comparable power is required for balanced-pod claims only. Exact lists and rules remain. | User scope choice recorded in [current decisions](Benchmark-Scope-Decisions.md); F4-E2-T1 can design four-seat corpus/rotation. |
 | D2: claim/generalization | **ACCEPTED initial scope: known decks and matchups.** Use new declared evaluation seeds/partitions; similarity/transfer is an investigation, not a result. | F4-E2-T1 and proposed F2-E1-T7 representation design. |
 | D3: arms/opponents | **PARTIAL:** deck/archetype-sensitive play preferred; opponents can differ. Propose holding each assigned opponent policy stable across comparisons. The [working comparison](Commander-Pod-Comparison.md) fixes three H opponents and varies only the focal MC master switch. | F4-E1-T9 comparator/strategy design, then F4-E4-T1 binding. |
 | D4: resource meaning/limits | Codex single-game resource reference selected in [D4](Benchmark-Scope-Decisions.md). Matchup and batch budgets await calibration. | F4-E4-T1 calibration/resource proposal; distinguish initialization, evaluation and cleanup costs. |

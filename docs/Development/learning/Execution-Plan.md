@@ -18,22 +18,26 @@ separates interrupted projections from recording closure. [ST4](Optional-Resolut
 verified the full and filtered streams on the original Isshin seed.
 The replay adds no new sample. Gameplay and model permissions are unchanged.
 
-**Next gate, F4-E2-T1-ST3.** Independent power evidence and any external
-exposure history are still needed before freezing the deck and seed split.
-No second resolution family, strategy change or new campaign is selected.
+**F4-E2-T1-ST3 decision.** The owner accepted separate
+[challenge and balanced pods](Commander-Corpus-and-Rotation.md#benchmark-purpose).
+Keep the owner's Doctor/Yasmin list as the first learning target. Familiar
+challenge matchups can support development without proving comparable power.
 
-Development has resumed. Work the four-player Commander comparison designs in
-order and review each increment separately. The initial pod uses four known
-decklists judged to occupy a similar power bracket. Select the actual lists in
-development play before freezing the evaluation schedule. Target Bracket 3
-(Clash). The first learning target is the owner’s Doctor/Yasmin list.
-The benchmark pod remains provisional. See the [scope decisions](Benchmark-Scope-Decisions.md).
+1. **Next for both purposes, ST3.** Reconcile external simulation history
+   with the local reservations. Document unavailable history and limit the
+   claim accordingly. Freeze the purpose, exact lineup and disjoint partitions
+   before formal evaluation. Resource and completion checks remain with F4-E4.
+2. **Balanced pods only, ST3.** Collect independent evidence for comparable
+   Bracket 3 Clash play. The proposed 48-game review is development work.
+   It can proceed independently of challenge qualification.
+
+No new run, learned policy or formal evaluation is selected by this decision.
 
 1. F4-E1-T9 defines the [native policy comparison](Commander-Pod-Comparison.md).
 2. F4-E3-T1-ST1 delivers the [paired win and uncertainty specification](Commander-Outcome-Analysis.md). ST2 now reports from parent-verified V1 summaries. The development parent now produces verified evidence. Numeric study targets remain.
 3. F4-E4-T1-ST1 delivers the [runner and resource calibration design](Commander-Runner-Qualification.md). ST2 now binds actual seat, start and search evidence. Reference-machine calibration remains.
 4. F4-E4-T3-ST1 delivers the [strict child and disposition contract](Strict-Benchmark-Child-Contract.md). ST3 now has a real Linux direct-child/descendant termination boundary. ST2 qualifies the native worker boundary with a real forked-JVM exit. ST3 integrates the development child and durable attempt receipts. ST4 verifies loss of the slot supervisor under a live outer owner. ST5 now censors completions first observed after deadline even if the child exited cleanly. A dedicated service passed the WSL2 supervisor-loss probe. Manager loss and cross-boot recovery remain outside scope.
-5. F4-E2-T1-ST1 delivers the [corpus and seat schedule](Commander-Corpus-and-Rotation.md). ST2 now materializes and validates the paired schedule. Actual corpus/power and seed selection remain under ST3.
+5. F4-E2-T1-ST1 delivers the [corpus and seat schedule](Commander-Corpus-and-Rotation.md). ST2 now materializes and validates the paired schedule. ST3 owns corpus and seed selection for each purpose.
 
 ### Design decisions before further qualification
 
@@ -117,8 +121,8 @@ They provide no strength estimate for the replacement lists.
    **ST3 local exposure review complete (scoped).** The
    [inventory audit](Commander-Corpus-and-Rotation.md#local-exposure-audit-after-the-owner-controls)
    verified all 20 controls, four replays and the original Doctor pool.
-   All 12 families are known. External history and power qualification
-   remain open before any split freeze.
+   All 12 families are known. External history remains open for both
+   purposes. Balanced pods also require power qualification.
    **F4-E4-T1-ST3 and ST11 Complete (scoped).** The
    [paired owner check](Commander-Runner-Qualification.md#paired-owner-deadline-block)
    verified four matched completions with full game windows. Keep limits.
@@ -155,8 +159,8 @@ They provide no strength estimate for the replacement lists.
    matched all initial deals but 34 of 36 kept hands across unchanged seats.
    **F4-E2-T1-ST3 lineup review complete (scoped).** [Keep Atarka for
    regression and Isshin as a separate comparison](Commander-Corpus-and-Rotation.md#fixed-lineup-recommendation-after-isshin).
-   The current development block is closed. Before a split freeze, ST3
-   needs independent power evidence and any additional external history.
+   The current development block is closed. ST3 retains the external
+   history audit and the separate balanced-pod review.
    Keep F4-E4-T1-ST3 completion checks separate from matchup selection.
    The Fandaniel gap led to the F1-E2-T1 design above.
    Hardware retesting and formal campaigns remain deferred.
@@ -190,7 +194,7 @@ No formal campaign, hardware retest or learner is selected.
 The [development rotation review](Commander-Rotation-Development-Review.md)
 reconciles all 16 assignments. F4-E4-T1-ST5 now preserves an observed
 first turn across timeout and is verified in a real killed game. F4-E2-T1-ST3 now exposes native list conformance and has checked all four
-development lists. Power selection and the final split audit remain. The remaining gates, in dependency order, are:
+development lists. The final split audit remains open for both purposes. The remaining gates, in dependency order, are:
 
 1. **F4-E4-T4-ST3 Complete (scoped).** [Managed sessions](Commander-Campaign-Lifecycle.md#managed-campaign-review)
    passed all ten checks on the reviewed WSL2 stack. The eleven reported
@@ -212,8 +216,9 @@ development lists. Power selection and the final split audit remain. The remaini
    global turn 27. By its hits on the Doctor on turn 30, the Doctor had
    begun one intervening turn. Assess the wider board separately under ST3.
 
-   F4-E2-T1-ST3: select four comparably powered lists and record the matchup
-   rationale, rules snapshot, immutable splits and effective-seed exclusions.
+   F4-E2-T1-ST3 records the purpose, matchup rationale, rules snapshot,
+   immutable splits and effective-seed exclusions. A balanced-pod claim
+   also requires a comparable-power rationale for all four lists.
    The development pod passed Forge format checks. Its power has not been established.
    The [first traced power review](Commander-Corpus-and-Rotation.md#development-power-review)
    retained this provisional pod. Inspection V3 and execution V2 now bind

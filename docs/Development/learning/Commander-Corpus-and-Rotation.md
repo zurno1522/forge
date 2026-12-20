@@ -8,10 +8,35 @@ banlist snapshot. A partner pair remains one deck/participant. Exclude planes.
 The public format condition is a pickup pod without added pregame disclosures.
 Personal observations from previous games do not carry across assignments.
 
+## Benchmark purpose
+
+**F4-E2-T1-ST3 decision.** Choose the question before reviewing candidate
+results. Comparable deck power determines whether a balanced-pod claim is
+supported. Pilot development can proceed in a difficult familiar matchup.
+
+| Purpose | Evidence needed for selection | What a paired pilot result can show |
+| --- | --- | --- |
+| Challenge pod | Name the familiar opposing lists and the pressure they test. Record known asymmetries and any difficulty the heuristic has executing a plan. | How the focal pilot performs against those exact opponents under the declared settings. |
+| Balanced pod | Document a comparable Bracket 3 Clash experience across all four lists. Check strategy, speed, interaction and recovery in independent development blocks. | How the focal pilot performs in this reviewed pod. A broader field still requires F4-E2-T2. |
+
+Use Doctor/Yasmin against Atarka, Emmara and Y'shtola as the first familiar
+challenge lineup. Atarka tests flying combat pressure. Keep the Isshin
+substitution separate to examine attack triggers. Neither lineup has yet
+qualified as balanced. Keep development results in development even if
+the same lists later qualify for another purpose.
+
+For both purposes, freeze the lineup and opposing pilots and vary only the
+focal policy in a pilot comparison. For a card-swap comparison, hold the
+pilot fixed and vary only the declared substitution. Use fresh paired seeds,
+rotate seats, verify actual starters and retain every timeout and failure.
+Report each lineup separately with uncertainty. Do not pool results across
+purposes or count a replay as independent evidence. Choosing a purpose gives
+the pilot no additional information about its opponents.
+
 ## Partition and power review
 
-Tag archive games and already inspected seeds as development. Select four
-lists with a written comparable-power rationale. Keep baseline-only development
+Tag archive games and already inspected seeds as development. Record the
+selection rationale for the declared purpose. Keep baseline-only development
 observations of game length, functional opening hands, plan execution, interaction
 and wins by deck/starting position. Consistent early wins merit investigating
 the matchup, the pilot and timeout rates before attributing them to deck power.
@@ -151,8 +176,8 @@ All four development lists passed both native checks. The Doctor/Yasmin deck had
 98 main cards, and Emmara, The Ur-Dragon and Atarka had 99 each. Their resolved
 identities, file digests, conformance checks and per-slot outcomes are in the
 [development rotation receipt](../assessments/F4-E4-T1/commander-development-rotations.json).
-F4-E2-T1-ST3 still needs a curator's matched-power rationale and the frozen
-corpus, split and historical-seed audit for the accepted lists. A successful
+F4-E2-T1-ST3 still needs the frozen corpus, split and historical-seed audit
+for the accepted lists. Balanced pods also need a curator's power review. A successful
 format check is solely evidence for legal construction under this Forge build.
 
 ## Development power review
@@ -694,6 +719,32 @@ These are diagnostic flags only. Never drop a list on win rate alone, tune
 opponents to compensate for a weak pilot, or use these ranges as learning
 targets or improvement thresholds. Review personal turns before elimination,
 threat conversion, interaction and whether each plan actually operated.
+
+### Proposed independent development review
+
+**F4-E2-T1-ST3, proposed sampling only.** Use six fresh development seeds,
+one per permutation of the three opponent positions. Randomly pair seeds
+with permutations before play. For each pair, rotate the Doctor through
+all four seats and repeat the same assignments with Isshin replacing Atarka.
+Alternate which lineup runs first. Use one build and deadline policy,
+Default heuristics at all seats and Monte Carlo off.
+
+**Schedule review.** Use only the control slots of the two H/H development
+plans, as in the [Isshin comparison](#isshin-matchup-check). The scheduler
+also generates candidate slots. Leave those unplayed and outside the planned
+48 controls. Running both arms would double the workload. An in-memory
+check with previously exposed placeholder seeds verified 24 distinct
+arrangements per lineup, each deck in each seat six times. All 24 pairs
+matched by seed and rotation with exactly one seat substituted. No new
+seed was assigned and no game was played.
+
+Report completion, starts, personal turns, mana development, deployment
+of both partners, spells from outside hand, interaction, recovery and
+wins by lineup. Review opening-hand divergence and whether the pilot
+executed the plan before attributing differences to deck strength.
+Each opponent order has only one seed, so this screen cannot isolate an
+order effect or certify balance. If evidence stays inconclusive, retain
+the challenge designation and record what remains uncertain.
 
 ### Field and matchup follow-up
 
