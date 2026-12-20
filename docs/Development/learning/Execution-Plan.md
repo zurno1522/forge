@@ -35,7 +35,9 @@ challenge matchups can support development without proving comparable power.
    the [48 matched controls](Commander-Corpus-and-Rotation.md#six-matched-development-blocks). The inventory now reserves 76 seeds across all development work. Use six opponent
    orders and the same seed within each Atarka/Isshin block. Retain all
    attempts. ST16 delivered the [opening comparison](../../../tools/commander-benchmark/opening_review.py).
-   No new calibration or evaluation seeds are selected.
+   ST17 added an opening-only check after two external timeouts. ST15
+   retains the attempts as unknown outcomes. F4-E4-T1-ST3 owns the
+   startup window review. No calibration or evaluation seeds are selected.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

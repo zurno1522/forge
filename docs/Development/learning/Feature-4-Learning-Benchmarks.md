@@ -1231,3 +1231,22 @@ Review found that a card drawn from a different player's library would have
 counted in the first seven. Reproduced and fixed it before acceptance.
 The report requires complete execution footers. ST15 must retain external
 wall kills separately. An incomplete file cannot supply a verified outcome.
+
+## F4-E2-T1-ST17 · Retain opening evidence on a wall timeout
+
+**Prioritized during ST15.** Both initial processes hit the 120-second
+wall limit before writing footers. Compare openings through the first
+observed turn in a separate mode. Verify registration and event order up
+to that boundary, identify the exact prefix and never publish a game
+outcome from it. Keep the strict full-trace checks unchanged for default
+reports. Check truncation on both sides of the boundary and compare with
+complete historical games. F4-E4-T1-ST3 retains the timing review.
+
+**ST17 complete for [opening evidence](../../../tools/commander-benchmark/README.md#compare-starting-hands-across-two-control-lineups).**
+The first interrupted pair matched on all three unchanged seats. The
+previous eight complete traces reproduced ST13's opening results. The
+prefix digest includes the first turn marker. The report has a distinct
+version and never infers an outcome. Twenty opening, control and turn tests
+passed, including an unfinished JSON record after a verified opening, a
+missing first turn and an event index gap. The default path still refuses
+truncated input. The game process and its limits remain unchanged.

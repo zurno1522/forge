@@ -338,6 +338,15 @@ that precede GAME_STARTED. Missing observations yield null. The result has
 no card names. Use it for diagnostics only. Never filter the paired results
 based on hand agreement.
 
+If a wall timeout left a partial trace, keep that attempt in the process
+failure accounting. Add `--opening-only` to examine only the events through
+the first TURN_BEGAN on **every** supplied trace. This separate
+COMMANDER_OPENING_PREFIX_V1 report requires a complete opening and valid
+first turn. Its SHA-256 covers the uncompressed header and events through
+that turn marker, inclusive. OPENING_ONLY gives no information about
+completion or the winner. Missing inputs stay missing. The default command
+still requires complete execution and run footers.
+
 ### Compare observed activity
 
 Add `--activity` to the control review command for `COMMANDER_CONTROL_ACTIVITY_V1`.

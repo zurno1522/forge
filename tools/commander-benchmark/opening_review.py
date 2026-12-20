@@ -6,7 +6,7 @@ from pathlib import Path
 import zlib
 
 from schedule import build_schedule, effective_seed, load_json
-from turn_report import number, summarize
+from turn_report import number, read_opening, summarize
 
 
 def card_name(card):
@@ -16,7 +16,7 @@ def card_name(card):
     return name
 
 
-def opening(path):
+def opening(path, *, opening_only=False):
     deals = {i: [] for i in range(1, 5)}
     shuffles = Counter()
     hands = {}
@@ -54,7 +54,7 @@ def opening(path):
                 raise ValueError("kept hand contradicts deal or redraw history")
             hands[seat] = (names, count)
 
-    game = summarize(path, observe=observe)
+    game = read_opening(path, observe=observe) if opening_only else summarize(path, observe=observe)
     if (game["pilotMode"] != "HEURISTIC" or any(s["aiProfile"] != "Default" for s in game["seats"])
             or [s["participantId"] for s in game["seats"]] != [1, 2, 3, 4]):
         raise ValueError("expected ordered Default heuristic seats")
@@ -62,12 +62,16 @@ def opening(path):
         raise ValueError("missing final opening hands")
     effective_seed(game["seed"])
     key = (game["seed"], tuple(s["deckSha256"] for s in game["seats"]))
-    facts = {"status": game["status"], "traceSha256": game["traceSha256"],
-             "mulligans": [hands[i][1] if i in hands else None for i in deals]}
+    if opening_only:
+        facts = {"status": "OPENING_ONLY", "openingSha256": game["openingSha256"],
+                 "startingParticipantId": game["startingParticipantId"]}
+    else:
+        facts = {"status": game["status"], "traceSha256": game["traceSha256"]}
+    facts["mulligans"] = [hands[i][1] if i in hands else None for i in deals]
     return key, game["engineRevision"], facts, deals, hands
 
 
-def review(left, right, paths):
+def review(left, right, paths, *, opening_only=False):
     plans = (left, right)
     schedules = [build_schedule(plan) for plan in plans]
     if any(p["partition"] != "development" or p["condition"] != "H/H" for p in plans):
@@ -80,7 +84,7 @@ def review(left, right, paths):
     observed = {}
     revisions = set()
     for path in paths:
-        key, revision, *data = opening(path)
+        key, revision, *data = opening(path, opening_only=opening_only)
         if key not in assigned or key in observed:
             raise ValueError(f"foreign or duplicate opening trace: {path}")
         observed[key] = data
@@ -105,7 +109,8 @@ def review(left, right, paths):
             seats.append({"seat": seat, "deckSha256": d1, "sameDeal": dealt, "sameKeep": kept})
         pairs.append({"id": a["id"], "seed": a["seed"], "left": sides[0][0], "right": sides[1][0],
                       "unchangedSeats": seats})
-    return {"version": "COMMANDER_OPENING_REVIEW_V1", "planDigests": [s["planDigest"] for s in schedules],
+    version = "COMMANDER_OPENING_PREFIX_V1" if opening_only else "COMMANDER_OPENING_REVIEW_V1"
+    return {"version": version, "planDigests": [s["planDigest"] for s in schedules],
             "engineRevision": next(iter(revisions), None), "pairs": pairs}
 
 
@@ -114,8 +119,11 @@ if __name__ == "__main__":
     parser.add_argument("left", type=Path)
     parser.add_argument("right", type=Path)
     parser.add_argument("traces", type=Path, nargs="+")
+    parser.add_argument("--opening-only", action="store_true",
+                        help="inspect only through the first TURN_BEGAN, even on a complete trace")
     args = parser.parse_args()
     try:
-        print(json.dumps(review(load_json(args.left), load_json(args.right), args.traces), indent=2))
+        print(json.dumps(review(load_json(args.left), load_json(args.right), args.traces,
+                                opening_only=args.opening_only), indent=2))
     except (KeyError, TypeError, ValueError, OSError, EOFError, zlib.error) as error:
         parser.exit(2, f"{error}\n")

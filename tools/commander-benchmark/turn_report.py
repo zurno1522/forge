@@ -38,6 +38,15 @@ def snapshot(turn, seat):
 
 
 def summarize(path, *, observe=None):
+    return _read_trace(path, observe, opening_only=False)
+
+
+def read_opening(path, *, observe):
+    """Read through the first TURN_BEGAN. No status or game outcome is inferred."""
+    return _read_trace(path, observe, opening_only=True)
+
+
+def _read_trace(path, observe, *, opening_only):
     sha = hashlib.sha256()
     with history_stream(path) as stream:
         def rows():
@@ -118,6 +127,13 @@ def summarize(path, *, observe=None):
                 status = row["status"]
             if observe is not None:
                 observe(row, players, seats, active)
+            if opening_only and kind == "TURN_BEGAN":
+                return {"openingSha256": sha.hexdigest(), "seed": header.get("seed"),
+                        "pilotMode": header["pilotMode"], "engineRevision": header["engineRevision"],
+                        "seats": list(seats.values()), "startingParticipantId": active}
+
+    if opening_only:
+        raise ValueError("opening missing first turn")
 
     counts = {"NORMAL": "gamesNormal", "TIMEOUT": "gamesTimedOut", "EXCEPTION": "gamesFailed"}
     if (status not in counts or terminal is None or terminal["status"] != status
