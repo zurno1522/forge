@@ -36,8 +36,10 @@ challenge matchups can support development without proving comparable power.
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)
 covers the quiet challenge pair, the rest of its rotation, a separate
-normal-use repeat and packaging existing results. Any returned measurements
-belong to F4-E4-T1-ST3 as personal-host evidence. No fresh seed, calibration
+normal-use repeat and packaging existing results. F4-E4-T1-ST3 reviewed the
+[first quiet pair](Commander-Runner-Qualification.md#quiet-wsl-challenge-pair).
+Both slots completed. The remaining six slots are unobserved. A cumulative
+upload includes this pair, so count it once. No fresh seed, calibration
 campaign or policy evaluation is selected. The challenge split work above
 can proceed independently of these optional uploads.
 

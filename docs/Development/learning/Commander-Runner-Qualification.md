@@ -138,6 +138,39 @@ Older rotation receipts lack these fields and retain unknown host values.
 
 The [Windows hardware report](../../../tools/commander-benchmark/Get-ForgeHardwareReport.ps1) records physical host specifications for optional comparisons. Measure WSL and container allocations on the Linux side.
 
+### Quiet WSL challenge pair
+
+**F4-E4-T1-ST3, development evidence only.** The first quiet upload
+repeated rotation 0 of the [owner block](../assessments/F4-E2-T1/repaired-owner-block.json)
+on seed 234324971772893. The Doctor occupied seat 1. Emmara started in
+seat 4 and Atarka won from seat 2 in both games. Both completed normally.
+The six other scheduled games had no receipts in this upload.
+
+| Setting | Slot preparation | Launch through exit | Native match within that interval | Peak child RSS |
+| --- | ---: | ---: | ---: | ---: |
+| Default heuristics | 2.69 s | 20.38 s | 13.88 s | 737 MiB |
+| Doctor Monte Carlo | 2.57 s | 27.58 s | 21.33 s | 782 MiB |
+
+Preparation plus launch through exit totaled 53.22 seconds. The Doctor
+returned all 16 search calls and attributed all 16 decisions to 81 rollout
+attempts. The reasons were nine overrides, one target override, four retained
+heuristic choices and two holds. No opponent used search. The archived
+staging pair totaled 119.27 seconds by the same measure, with 31 rollout
+attempts and five too-slow returns. The WSL checkout reported
+`4ef5b684ad2` and staging used `adaaa10bb84`. CPU allocations, JVMs and
+engine code differed. This comparison cannot isolate the effect of hardware
+or establish a typical duration, a safe parallelism level or a pilot gain.
+
+**Verification.** Reproduced the outcome, resource and seat reports.
+Matched the plan's assignments to the archived block, checked campaign
+source hashes, receipt and assignment checksums, raw child hashes, registered
+printings, policy settings, starting seats, outcomes and native timings.
+The ZIP omits the full runtime configuration and logs, so build identity
+and worker warnings cannot be verified independently. Keep the existing
+reference budget. Reconcile any cumulative upload by plan, slot and
+receipt before counting the remaining rotations. Keep the everyday-use
+repeat separate even when the plan and slot IDs match.
+
 ## Development cost report
 
 Run [resource_report.py](../../../tools/commander-benchmark/resource_report.py)
