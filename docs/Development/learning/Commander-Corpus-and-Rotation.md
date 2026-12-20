@@ -1424,3 +1424,67 @@ No additional games are needed to reconcile this history. Before assigning
 fresh calibration or evaluation blocks, include any subsequent exposures
 and run preflight against the prospective schedule. The existing games
 stay in development. This review assigns no new seeds or partitions.
+
+## Doctor challenge lineup and partition contract
+
+**F4-E2-T1-ST3, lineup V1 selected.** The [lineup](../assessments/F4-E2-T1/doctor-challenge-v1.json)
+has canonical JSON digest `ea287b87d52541f17b94d91e4a0e4e9d784047850014e20124649865631cb8fb`
+under [schedule.digest](../../../tools/commander-benchmark/schedule.py).
+Use the [December snapshots](../assessments/F4-E2-T1/clash-2026-12-18/README.md)
+in this order before permuting opponents. The first entry is the focal deck.
+
+| Role | List | Why it is here |
+| --- | --- | --- |
+| A | Owner's Thirteenth Doctor and Yasmin Khan | Test sequencing and casting from outside the hand under pressure. |
+| B | Average Atarka, World Render | Flying damage can eliminate the Doctor before the partners establish a board. |
+| C | Average Emmara, Soul of the Accord | Token production and convoke put pressure on creature and mana planning. |
+| D | Average Y'shtola, Night's Blessed | Noncreature spells and life loss can pressure the pod without attacking. |
+
+Use regular Commander, 40 life and the pickup information condition. Keep
+opponents on Default, with the [native H/M comparison](Commander-Pod-Comparison.md)
+changing only A. Losses can reflect the pilot's difficulty deploying both
+partners or finding plays from exile. This matchup supports no bracket parity,
+unseen-family or field-wide claim. Isshin, the average Doctor and the owner's
+Planes section are outside this lineup. A changed list, registration,
+printing, profile or rules snapshot requires a new review.
+
+**Identity review.** Matched the four source file hashes and family records
+to the snapshot inventory. Matched the native V3 inspection's Commander
+and Main sections, 100 cards per player, legality, life, Default properties
+and resolved printings to the [repaired block](../assessments/F4-E2-T1/repaired-owner-block.json)
+and prepared files. Rehashed all eight resource trees. The registration
+hash binds the file rewritten by Forge's inspection helper with explicit
+collector numbers. The source hash binds the original snapshot. Keep the
+exact execution configuration digest separate so a different JVM, build or
+budget cannot silently inherit results.
+
+### Partition ownership
+
+| Role | Permitted use | Boundary |
+| --- | --- | --- |
+| Development | Existing 70 effective seeds, later diagnostics, H/H integrity, pilot tuning and candidate qualification | Every exposed block stays here, including partial games and alternate registrations. |
+| Calibration | Fresh, preassigned H/M blocks for method and operating-limit checks | Keep separate from training and the final estimate. If used to change the configuration, review the new design before sampling again. |
+| Evaluation | Fresh H/M blocks for one frozen question and stopping rule | Open only after independent review of the schedule, budget, reliability and decision criteria. No selection, replacement or extension from observed outcomes. |
+
+The four known families recur by design. Keep every slot, replay, trace,
+decision and derived example with its source block. A future training
+or model-selection split within development needs its own allocation before
+use. Use the [eight-game block](#a-block-of-eight-assigned-games) as the
+independent unit. Sample uniformly without replacement from unused effective
+48-bit seeds, with independent uniform opponent permutation and first arm
+draws per block. Record the generator, version, draw order, fixed block
+counts and complete assignments before viewing outcomes. No outcome-driven
+stopping or balancing of actual starters.
+
+**Exclusion refresh at fc1a544a922.** All 18 WSL executions reuse development
+seed 234324971772893. The 707 assessment JSON files contain 42 distinct
+effective values under integer `seed` keys. Only the synthetic study's
+732629 falls outside the 70 reservations. A supplementary local scan of
+readable trace headers, dataset inputs and plan blocks found no additional
+values. It cannot certify private history or unreadable files. Refresh the
+inventory before allocation and retain any prior reservations.
+
+**Gap review.** Single-plan preflight relies on caller-supplied exclusions.
+ST14 checks the two prospective partitions together before any freeze.
+F4-E4 owns runtime qualification and F4-E3 owns study size and decision
+criteria. No calibration or evaluation seeds have been drawn.

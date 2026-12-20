@@ -364,7 +364,7 @@ policy patch. Keep their qualification in these concrete campaign prerequisites:
   starting player. Existing seat swaps do not alone prove balanced first-player
   exposure. Acceptance: schedule and overlap audit before candidate outcomes,
   all game decisions remain in one partition and multiplayer blocks have a
-  defined analysis unit. No decks/seeds or held-out corpus are selected yet.
+  defined analysis unit. The challenge lineup is selected. Prospective seed allocations remain open.
 - **F4-E2-T2 — Measure transfer across opponent lineups** (Planned).
   After the fixed-pod check, freeze a comparable opponent pool, lineup weights
   and paired exposure schedule. Audit balance and family overlap. Report a
@@ -1175,3 +1175,17 @@ before the quiet check and leaving system and security services running.
 The collector itself can contribute to observed activity. Keep the raw
 inventory private. ST3 owns any subsequent timing comparison. Preserve
 prior results and use a fresh results folder for a repeat of the first pair.
+
+## F4-E2-T1-ST3 · Challenge lineup selection
+
+**Complete for the [lineup and partition contract](Commander-Corpus-and-Rotation.md#doctor-challenge-lineup-and-partition-contract).**
+Checked source and registered files, native deck and printing identities,
+resource trees and reported history. The lineup is fixed for the known pod.
+An actual split still depends on block counts, execution inputs and review.
+
+**F4-E2-T1-ST14 selected.** Check both proposed H/M plans against the same
+reviewed challenge lineup, execution config and history. Refuse missing
+reservations, effective seed aliases across plans, reversed roles or input
+drift before publishing any review. Exercise the real scheduler with
+temporary plans and verify failures through the command. Do not launch
+games or grant held-out execution. ST3 retains sampling and freeze.

@@ -1,0 +1,66 @@
+{
+  "version": "COMMANDER_LINEUP_V1",
+  "purpose": "challenge",
+  "format": "Commander",
+  "startingLife": 40,
+  "information": "pickup",
+  "profile": "Default",
+  "propertiesDigest": "413447c27ce1196bce915b65253833dedc00830ac049fde4902d871d44045cfd",
+  "resourceTrees": {
+    "cardsfolder": "f616ca4c9858c3334a9f0daca931a2a3f278298637a2ae8218f2481c24d93c21",
+    "tokenscripts": "382bc212b9e614043ee37b03c294cee59d4b5cfead1b1f8ec836f36f393b06a2",
+    "editions": "2ebb0df1594bb2d6f0800de0fe7949b3c82d309b0ead662f1caa71564430a2e8",
+    "setlookup": "a448b25ee1b7f7213f9597d04425d8e8934a254324c1a5b1f5ea89df82844df1",
+    "blockdata": "f826e23e9bc584d9f518551ffb20ac4c3323feb3a080137855f51fc0e5d55bb7",
+    "formats": "9f64370b95ad2d433f6e7c00f480445195e5e30ac60158a809739de67d508815",
+    "ai": "65c5ce2943e3fcf4a3b5096d2a104710e74f877ab4ec02d220a3297723eea40f",
+    "lists": "b0da3a8846d932b5df1899e7a232dc37b379329363ff99e3ab287e50c29dd754"
+  },
+  "decks": [
+    {
+      "family": "the-thirteenth-doctor-yasmin-khan",
+      "commanders": [
+        "The Thirteenth Doctor",
+        "Yasmin Khan"
+      ],
+      "file": "owner-the-thirteenth-doctor-yasmin-khan.dck",
+      "fileSha256": "63a5540309f9c80e99e1be8cd96f41293b51da52a66d3d43897ed3d99df0233b",
+      "deckSha256": "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+      "printingsDigest": "811ad68a56b6c194ae2fadd49bb795ad2b14d4ec88cd31eda894ed4732ea2d01",
+      "registrationSha256": "4fd0eabf5bdf7fff3961f758728527228f7f28e37c50d0455cbdf8467901ae02"
+    },
+    {
+      "family": "atarka-world-render",
+      "commanders": [
+        "Atarka, World Render"
+      ],
+      "file": "average-atarka-world-render.dck",
+      "fileSha256": "5b726725b6351eed04c3424b97e1708ce8455fc21614415edc090adaf2793a47",
+      "deckSha256": "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+      "printingsDigest": "903fa072e52189721f2cc158ab578f60fd4cb99361601962faa0344122ffc8e1",
+      "registrationSha256": "31da66aaf36bfb11f17863019e923b12a9aee8e97b1c79f5be9c13c5329ab424"
+    },
+    {
+      "family": "emmara-soul-of-the-accord",
+      "commanders": [
+        "Emmara, Soul of the Accord"
+      ],
+      "file": "average-emmara-soul-of-the-accord.dck",
+      "fileSha256": "2db4b2e798426b95244bb027eca62a371d7538b09a0d017d1184aeef727ad9cd",
+      "deckSha256": "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5",
+      "printingsDigest": "7e659abe14e3399bb050b75f8ef6503154469414b44eba519b76d7bf9dfdd7c4",
+      "registrationSha256": "aa7755346bdb7f2ea25b62be9a82f69395175546353b77e3b8be228b268ee368"
+    },
+    {
+      "family": "yshtola-nights-blessed",
+      "commanders": [
+        "Y'shtola, Night's Blessed"
+      ],
+      "file": "average-yshtola-nights-blessed.dck",
+      "fileSha256": "572cb0546f58c22af6ac624f65347dca73d15d435a5aa378d36e0ff5d6f814c4",
+      "deckSha256": "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0",
+      "printingsDigest": "714c8828d7775be0a39daab743e3e801ad5ab24a4fe3ea5f041cec13e8d70e0e",
+      "registrationSha256": "070ac38cbe4dd8f4c0b967b97542bcbd9fe42cb187f4049eb0863cc68321a657"
+    }
+  ]
+}
