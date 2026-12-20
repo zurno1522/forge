@@ -39,8 +39,10 @@ covers the quiet challenge pair, the rest of its rotation, a separate
 normal-use repeat and packaging existing results. F4-E4-T1-ST3 reviewed the
 [mixed-load rotation](Commander-Runner-Qualification.md#wsl-challenge-rotation-under-mixed-load).
 All eight slots completed on WSL, counting Run A once. A game may have
-been open during A and the operator used the PC during B. Run C repeats
-A's assignments, but A is unconfirmed as a quiet baseline. No fresh seed, calibration
+been open during A and the operator used the PC during B. Both games in the
+[Run C repeat](Commander-Runner-Qualification.md#wsl-everyday-use-repeat)
+completed on A's assignments. A remains unconfirmed as a quiet baseline.
+The repeat adds no new seed or scheduled slot. No fresh seed, calibration
 campaign or policy evaluation is selected. The challenge split work above
 can proceed independently of these optional uploads.
 

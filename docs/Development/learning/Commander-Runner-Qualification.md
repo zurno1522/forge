@@ -210,9 +210,34 @@ informed 62 decisions, including 28 overrides, four target overrides,
 the heuristic once because it lacked a usable simulation for that line.
 No call reported `too-slow`. These summaries cannot identify the specific
 card involved or rule out worker warnings. One seed and no Doctor wins in
-either setting leave pilot strength unresolved. Run C remains optional.
-Run C repeats Run A's assignments, but the uncertain background activity
-in A limits any comparison of quiet and everyday use.
+either setting leave pilot strength unresolved.
+
+### WSL everyday-use repeat
+
+**F4-E4-T1-ST3, Run C verified.** Run C repeated [Run A](#first-wsl-challenge-pair)
+with the Doctor in seat 1. Both games finished normally, with Emmara
+starting and Atarka winning each time. Times include slot preparation
+and launch through exit. The native match runs within that interval.
+
+| Setting | A total | C total | C native match | C peak child RSS |
+| --- | ---: | ---: | ---: | ---: |
+| Default heuristics | 23.07 s | 23.67 s | 14.12 s | 735 MiB |
+| Doctor Monte Carlo | 30.15 s | 30.61 s | 21.63 s | 794 MiB |
+
+The pair took 54.28 seconds compared with 53.22 seconds in A, an increase
+of 1.06 seconds (2.0%). A's background activity is uncertain and the
+receipts do not measure other Windows applications. One repeat cannot
+attribute that difference to multitasking. Keep the reference budget
+unchanged.
+
+**Verification.** Reproduced the outcome, resource and seat reports and
+verified both receipts and child hashes. The plan, reported revision,
+inspection and campaign metadata matched A. The assignments differed only
+in run paths and service identity. The decoded child records differed only
+in native match duration. The Doctor again returned all 16 search calls
+with 81 rollout attempts and the same decision counts. The summaries
+cannot establish identical play sequences. Count ten local game executions
+across A–C, eight distinct scheduled slots and one development seed.
 
 ## Development cost report
 
