@@ -292,3 +292,16 @@ unchanged.
 Validation passed 592 selected TestNG cases on Java 21 and all 557
 decision-records tests. Review identified a separate interruption case
 for ST5 before live trace validation.
+
+## Interruption review
+
+**F1-E2-T1-ST5.** The ST3 review found two paths through an interrupted
+confirmation. With the flag still set, a completed operation lost its
+terminal. Clearing the flag before selection allowed a return to be paired
+with an unobserved confirmation defaulting to false. Both regression
+cases failed on `23fe81bf325`. The operation now stops collecting facts
+after an interrupted step. A live recorder can still emit the real terminal
+status with a null selection. The observer leaves the interrupt flag alone.
+An expired recording permission continues to suppress publication even if
+recording has since resumed. This fix is local to multi-step operations.
+Both cases passed in the Java 21 rerun of 594 selected TestNG cases.

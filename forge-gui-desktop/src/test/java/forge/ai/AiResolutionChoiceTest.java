@@ -256,6 +256,28 @@ public class AiResolutionChoiceTest extends AITest {
         Assert.assertSame(game.getEventObservationFailure(), change.equals("FAILURE") ? failure : null);
     }
 
+    @Test(dataProvider = "captureModes", groups = {"UnitTest", "fast"})
+    public void interruptedProjectionCannotDropAnOpenTerminalOrResumeWithPartialFacts(boolean clearBeforeFinish) {
+        Game game = initAndCreateGame();
+        Player player = game.getPlayers().get(1);
+        var pool = new CardCollection(addCard("Grizzly Bears", player));
+        var events = record(game);
+        var observer = new AiOptionalSacrifice(player, sacrifice(player), 1, pool);
+        try {
+            Thread.currentThread().interrupt();
+            observer.confirmed(true, pool);
+            Assert.assertTrue(Thread.currentThread().isInterrupted());
+            if (clearBeforeFinish) { Thread.interrupted(); }
+            observer.proposed(pool);
+            observer.submitted(pool);
+            observer.returned(pool);
+            observer.finish(true);
+            Assert.assertEquals(Thread.currentThread().isInterrupted(), !clearBeforeFinish);
+        } finally { Thread.interrupted(); }
+        Assert.assertNull(answer(events, starts(events).get(0)));
+        Assert.assertNull(game.getEventObservationFailure());
+    }
+
     @Test(groups = {"UnitTest", "fast"})
     public void recordingClosedAndReopenedDuringStartNeverPublishesAnOldTerminal() {
         Game game = initAndCreateGame();

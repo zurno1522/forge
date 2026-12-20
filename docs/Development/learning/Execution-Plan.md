@@ -13,8 +13,8 @@ and [F2-E3-T3 visibility review](Optional-Resolution-Choices.md#visibility-and-b
 are complete for design. [ST2](Optional-Resolution-Choices.md#writer-and-reader-contract)
 specifies diagnostic capture and strict decoding, including refusal of
 dependent answers when pool visibility is uncertain. [ST3](Optional-Resolution-Choices.md#native-operation-review)
-delivers the first adapter and strict reader. Review added ST5 ahead of ST4.
-Keep interrupted projections separate from recording closure. Then validate full
+delivers the first adapter and strict reader. [ST5](Optional-Resolution-Choices.md#interruption-review)
+separates interrupted projections from recording closure. ST4 is next. Validate full
 and filtered traces on the existing Isshin development seed, check
 accounting and preserve legacy exports. Keep gameplay, model permissions
 and F4 sampling unchanged. The latest Commander evidence

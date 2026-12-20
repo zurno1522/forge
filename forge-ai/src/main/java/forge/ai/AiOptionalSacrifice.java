@@ -54,7 +54,7 @@ final class AiOptionalSacrifice extends AiChoiceRecorder.Operation implements Re
     }
 
     private List<Map<String, Object>> snapshot(CardCollectionView cards, boolean initial) {
-        if (cards == null || cards.size() > AiTargetChoiceRecorder.MAX_REFERENCES) { return null; }
+        if (!open() || !control.isOpen() || cards == null || cards.size() > AiTargetChoiceRecorder.MAX_REFERENCES) { return null; }
         var battlefield = chooser.getZone(ZoneType.Battlefield);
         var current = battlefield.getCards(false);
         var result = new ArrayList<Map<String, Object>>();

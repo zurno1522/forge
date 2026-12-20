@@ -240,7 +240,9 @@ public final class AiChoiceRecorder {
         }
 
         final void capture(Runnable step) {
-            if (!failed && observation != null && observation.visible && open() && observation.open()) {
+            // An interrupted step cannot be reconstructed if the caller later clears the flag.
+            if (!open()) { failed = true; return; }
+            if (!failed && observation != null && observation.visible && observation.open()) {
                 try { step.run(); }
                 catch (RuntimeException failure) {
                     failed = true;
@@ -256,15 +258,16 @@ public final class AiChoiceRecorder {
                 if (accounting != null) {
                     if (completed) { accounting.callbackReturned(); } else { accounting.callbackThrew(); }
                 }
-                if (observation == null || !open()) { return; }
+                // Interruption stops projection. Only the recording lifetime controls publication.
+                if (observation == null || !permission.isOpen()) { return; }
                 Object result = null;
-                if (completed && !failed && observation.visible && observation.open()) {
+                if (completed && !failed && open() && observation.visible && observation.open()) {
                     try { result = selection(); }
                     catch (RuntimeException failure) {
                         if (open()) { observation.failure(failure); }
                     }
                 }
-                if (open()) { observation.finish(completed ? "COMPLETED" : "ERROR", result); }
+                if (permission.isOpen()) { observation.finish(completed ? "COMPLETED" : "ERROR", open() ? result : null); }
             } finally { if (accounting != null) { accounting.exit(); } }
         }
     }
