@@ -38,9 +38,9 @@ challenge matchups can support development without proving comparable power.
 covers the quiet challenge pair, the rest of its rotation, a separate
 normal-use repeat and packaging existing results. F4-E4-T1-ST3 reviewed the
 [mixed-load rotation](Commander-Runner-Qualification.md#wsl-challenge-rotation-under-mixed-load).
-All eight slots completed on WSL, counting the quiet Run A pair once.
-The operator used the PC during the six additional Run B games. Compare
-the optional Run C repeat with Run A only. No fresh seed, calibration
+All eight slots completed on WSL, counting Run A once. A game may have
+been open during A and the operator used the PC during B. Run C repeats
+A's assignments, but A is unconfirmed as a quiet baseline. No fresh seed, calibration
 campaign or policy evaluation is selected. The challenge split work above
 can proceed independently of these optional uploads.
 

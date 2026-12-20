@@ -138,9 +138,9 @@ Older rotation receipts lack these fields and retain unknown host values.
 
 The [Windows hardware report](../../../tools/commander-benchmark/Get-ForgeHardwareReport.ps1) records physical host specifications for optional comparisons. Measure WSL and container allocations on the Linux side.
 
-### Quiet WSL challenge pair
+### First WSL challenge pair
 
-**F4-E4-T1-ST3, development evidence only.** The first quiet upload
+**F4-E4-T1-ST3, development evidence only.** The first upload
 repeated rotation 0 of the [owner block](../assessments/F4-E2-T1/repaired-owner-block.json)
 on seed 234324971772893. The Doctor occupied seat 1. Emmara started in
 seat 4 and Atarka won from seat 2 in both games. Both completed normally.
@@ -175,14 +175,15 @@ repeat separate even when the plan and slot IDs match.
 
 **F4-E4-T1-ST3, local development replay complete.** The cumulative upload
 contained the same plan, revision, inspection, campaign metadata, checksums,
-assignments, receipts and child records as the [first pair](#quiet-wsl-challenge-pair)
+assignments, receipts and child records as the [first pair](#first-wsl-challenge-pair)
 for rotation 0. Count those games once. Verified all eight slots in schedule
 order against the archived owner plan, using the local configuration digest.
 All three uploaded reports reproduced from the evidence. Each deck started
 once per setting. The same build and log verification limits apply.
 
-Run A (Doctor seat 1) was the quiet pair. The operator reported using the
-PC for other tasks during Run B (Doctor seats 2–4). The `idle` directory
+The operator recalls that Slay the Spire 2 may have been open and idle
+during Run A (Doctor seat 1) and reported other activity during Run B
+(Doctor seats 2–4). Neither session establishes a quiet baseline. The `idle` directory
 identifies the cumulative run. It does not measure background activity.
 The assignments changed between A and B, so their timings cannot isolate
 the cost of multitasking or the effect of seating.
@@ -210,7 +211,8 @@ the heuristic once because it lacked a usable simulation for that line.
 No call reported `too-slow`. These summaries cannot identify the specific
 card involved or rule out worker warnings. One seed and no Doctor wins in
 either setting leave pilot strength unresolved. Run C remains optional.
-Compare it with Run A alone because it repeats the same two assignments.
+Run C repeats Run A's assignments, but the uncertain background activity
+in A limits any comparison of quiet and everyday use.
 
 ## Development cost report
 

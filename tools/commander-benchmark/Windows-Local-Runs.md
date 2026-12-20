@@ -113,7 +113,16 @@ if present. A directory already in use is protected.
 
 ## 3. A and B · Run one quiet pair at a time
 
-For **A**, leave the PC otherwise quiet. Keep Windows awake and Ubuntu open.
+For **A**, give Forge a quiet PC. Close other games even if they're paused,
+pause videos and let large downloads or updates finish. Leave normal Windows
+services running. Keep Windows awake and Ubuntu open. There's no need to
+reach 0% CPU usage.
+
+The `idle` folder and ZIP name identify the run. Forge doesn't check whether
+the PC was quiet. If you had other apps running, keep the results and mention
+what was open for each pair when uploading. Even a game waiting for input
+can keep drawing frames.
+
 Paste the entire block **once**. It starts a service with a fresh name and
 waits. There may be no output until the first game ends.
 
