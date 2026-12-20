@@ -275,10 +275,24 @@ candidate game. These runs lack concurrent Windows load measurements.
 One quiet pair with different search effort cannot establish how much
 closing apps saved. Keep the reference budget unchanged.
 
-The extended rotation took 234.20 seconds including C. The six later
-games took 179.92 seconds under unconfirmed background conditions. Keep
-them separate from the quiet pair. All four control winners matched the
-first rotation. With the Doctor in seat 2 using Monte Carlo, the winner
+The extended rotation took 234.20 seconds including C. The operator
+confirmed that the six games at 13:17–13:30 ran after closing applications.
+For the quiet comparison, use those six games (Doctor seats 2–4, 179.92 s)
+and the fresh seat 1 pair (51.17 s). Exclude C. This covers each scheduled
+assignment once across two result folders. The totals sum game costs
+across sessions and exclude gaps between launches.
+
+| Eight assignments | Default mean | Doctor Monte Carlo mean | Total | Mean per game | Rollout attempts |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original, mixed use | 27.64 s | 32.37 s | 240.05 s | 30.01 s | 314 |
+| Quiet, operator confirmed | 25.98 s | 31.79 s | 231.09 s | 28.89 s | 324 |
+
+All eight quiet games completed normally in 8.96 seconds less total time
+(3.7%). Search effort and one outcome varied, so the difference cannot
+be attributed solely to background activity.
+
+All four control winners matched the first rotation. With the Doctor in
+seat 2 using Monte Carlo, the winner
 changed from Atarka to Y'shtola. Search calls changed from 12 to 13 and
 rollout attempts from 51 to 58. The other three candidate winners matched.
 Time-limited search can vary on the same seed. The summaries cannot
