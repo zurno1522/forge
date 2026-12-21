@@ -1562,6 +1562,11 @@ the isolation and fidelity checks in ST29. Require a measured improvement
 on later copies and track whether more searches compare two candidates.
 Revisit finer timing only if sampling cannot distinguish designs.
 
+**ST31 complete for the [alternate copier review](Commander-Runner-Qualification.md#printed-card-copy-fidelity).**
+The existing alternate path failed 13 of 26 tests. Reject it before
+performance testing. ST35 owns the broader fidelity checks and
+measurement for any new design.
+
 ## F4-E4-T1-ST32 · Review repeated replacement-effect lookup
 
 **Selected review.** Separate predictive land entry and tap or untap
@@ -1597,3 +1602,12 @@ actual land selection and fallback with conditional, granted, removed
 and competing effects. Retain the current path on any disagreement.
 Only then measure the same exposed heuristic control and call counts.
 No cross-branch or cross-decision cache is proposed.
+
+## F4-E4-T1-ST35 · Investigate immutable printed card preparation
+
+**Proposed after ST34.** Identify repeated parsing of immutable inputs
+that could be avoided without sharing any mutable game state. Verify
+ST29's isolation checks including attached cards, pending targets,
+commander state and hidden shuffles. Require parity on ST31 before
+comparing later-copy timings and successful candidate comparisons on
+the exposed assignment. Stop if no safe boundary or benefit is found.

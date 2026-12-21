@@ -1073,6 +1073,54 @@ cannot establish unchanged inputs for those calls. Avoid a shared cache.
 ST34 owns any planner experiment and its comparison with the unmodified
 heuristic control. No speedup has been measured.
 
+### Printed card copy fidelity
+
+**F4-E4-T1-ST31.** Keep the current printed card factory path.
+The [same 26 tests](../assessments/F4-E4-T1/clash-copier-fidelity.json)
+passed on that path. Switching to the alternate implementation in a
+temporary build produced 13 failures. These failures apply only to
+the experiment. No benchmark games used the alternate copier.
+
+[GameCopier.createCardCopy](../../../forge-ai/src/main/java/forge/ai/simulation/GameCopier.java)
+normally calls [CardFactory.getCard](../../../forge-game/src/main/java/forge/game/card/CardFactory.java)
+for mutable printed cards outside its special token path. The factory
+constructs each face, reads variables and replacement effects, sets base
+characteristics and builds abilities. The alternate branch copies the
+name, type, static and spell abilities, among other fields. It omits
+parts of that initialization. Reapplying battlefield state later cannot
+recover every missing characteristic, especially for cards in hand.
+
+Two [rollout tests](../../../forge-gui-desktop/src/test/java/forge/ai/simulation/GameCopierPrintedCardTest.java)
+distinguish the paths.
+
+- Move Cinder Glade from hand into two copies with one and two basics.
+  Take a fresh battlefield snapshot before each move, as land play does.
+  The normal path enters tapped only with one basic. The alternate
+  path incorrectly enters untapped with one basic.
+- Switch a copied Delver of Secrets to Insectile Aberration and check
+  its power and flying while the original and sibling stay on the front
+  face. The alternate build fails during simulator construction.
+  A last-known-information copy tries to read a missing back face.
+
+Existing tests also caught changes to static effects, spell choices,
+targeting and flashback. A faster copy with these differences would
+evaluate a different position. No runtime comparison is warranted.
+
+To repeat, compile `GameCopier.java` from the ST27 build and an isolated
+source copy with only `USE_FROM_PAPER_CARD` changed to `false`. Use
+`javac --release 17 -proc:none` with the same classpath. Put each
+output directory first in a fresh JDK 21 test JVM. Run the five TestNG
+classes listed in the evidence, checking the same method set in both
+runs. The normal class matched the ST27 bytecode. Keep the altered
+class outside the benchmark classpath.
+
+The profiles do not identify any entire construction step that is
+safe to skip. A narrower experiment could separate parsing immutable
+printed definitions from instantiating game-bound abilities. Keep
+controllers, targets, views, triggers and replacement effects local to
+each copy. Require the remaining ST29 isolation checks before measuring
+later copies or the number of comparisons completed.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep
