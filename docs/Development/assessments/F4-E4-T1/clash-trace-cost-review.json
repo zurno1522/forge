@@ -1,0 +1,81 @@
+{
+  "planBundleDigest": "479b1fe67e7b8548baa64a929e08c1b3d69a1aa07d4540e83b1924f87d208d8c",
+  "host": {
+    "os": "Linux",
+    "kernel": "6.18.64",
+    "architecture": "x86_64",
+    "affinityCpuCount": 3,
+    "cgroupV2Limits": [
+      {
+        "cpu.max": "200000 100000",
+        "memory.max": "8589934592"
+      }
+    ]
+  },
+  "java": "openjdk version \"21.0.12.1\" 2026-08-18",
+  "limits": {
+    "gameSeconds": 90,
+    "wallSeconds": 120,
+    "cleanupSeconds": 8,
+    "heapMiB": 1024,
+    "profile": "Default",
+    "mc": false,
+    "fullTrace": false
+  },
+  "revision": "6461af622c33b3995d94a4b01bd3675512ff87ec",
+  "scope": "Two separate untraced CLI diagnostics. Only the printed registrations, command inputs, process and CLI statuses are available. No verified game outcomes or new samples.",
+  "attempts": [
+    {
+      "lineup": "atarka",
+      "slotId": "0/0/control",
+      "seed": 152906491004734,
+      "additionalJvmArgs": [
+        "-XX:TieredStopAtLevel=1"
+      ],
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "userCpuSeconds": 112.680845,
+        "systemCpuSeconds": 11.566725,
+        "largestChildMaxRssKiB": 802624,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": null,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 111.04357315803645,
+        "supervisorCleanupSeconds": 4.15960093960166e-05
+      },
+      "logSha256": "f06606004f7c45c3f3ac953598960fb2c6372b88fcb991e0f47e5d57e4ad702d",
+      "matchedTracedLogSha256": "4cef0bd500192033f88f5fb5379e169a59f97293fbefef01544d37c1b451dff8",
+      "registration": "Ai(1)-Clash review - Doctor and Yasmin [Default] vs Ai(2)-Clash average - Yshtola [Default] vs Ai(3)-Clash average - Atarka [Default] vs Ai(4)-Clash average - Emmara [Default] - one game of Commander seed 152906491004734",
+      "status": "TIMEOUT",
+      "nativeMs": 91538
+    },
+    {
+      "lineup": "isshin",
+      "slotId": "0/0/control",
+      "seed": 152906491004734,
+      "additionalJvmArgs": [
+        "-XX:TieredStopAtLevel=1"
+      ],
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "userCpuSeconds": 117.09894,
+        "systemCpuSeconds": 8.293841,
+        "largestChildMaxRssKiB": 749264,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": null,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 113.73566636902979,
+        "supervisorCleanupSeconds": 4.825100768357515e-05
+      },
+      "logSha256": "1082d42b187be30fbd6d43c73c89df4d03a11eba050abe5f90978b7a242f974d",
+      "matchedTracedLogSha256": "bfd68d8a7711ef3060216a35447413d2e896827263ef70dac4f938e2366e43a7",
+      "registration": "Ai(1)-Clash review - Doctor and Yasmin [Default] vs Ai(2)-Clash average - Yshtola [Default] vs Ai(3)-Clash average - Isshin [Default] vs Ai(4)-Clash average - Emmara [Default] - one game of Commander seed 152906491004734",
+      "status": "TIMEOUT",
+      "nativeMs": 91332
+    }
+  ]
+}

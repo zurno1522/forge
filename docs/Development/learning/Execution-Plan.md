@@ -41,9 +41,12 @@ challenge matchups can support development without proving comparable power.
 4. **F4-E4-T1-ST18 complete.** The [startup review](Commander-Runner-Qualification.md#matched-screen-startup-review)
    recovered time before trace creation. Both tier 1 games reached their
    game deadline. Keep the reference settings.
-5. **F4-E4-T1-ST19 first.** Check whether removing full tracing restores
-   completion on the same exposed pair. Close the diagnostic after two
-   launches and revisit operating limits before new sampling.
+5. **F4-E4-T1-ST19 complete.** Both [untraced CLI games](Commander-Runner-Qualification.md#completion-without-full-tracing)
+   reached the game deadline. The six diagnostic launches add no samples.
+6. **F4-E4-T1-ST20 next, pending a budget decision.** The [two-game proposal](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st20--review-a-wider-diagnostic-time-window)
+   would test 180 seconds per game and 240 seconds per process with the
+   existing 8-second cleanup limit. Defaults remain unchanged. Resolve
+   completion before choosing a calibration size or sampling new seeds.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

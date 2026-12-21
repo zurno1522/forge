@@ -382,6 +382,33 @@ restore completion. These are four censored observations on one exposed
 seed. Preserve the 48 original attempts unchanged and keep the WSL
 development-child results separate.
 
+### Completion without full tracing
+
+**F4-E4-T1-ST19.** [Two untraced launches](../assessments/F4-E4-T1/clash-trace-cost-review.json)
+repeated the tier 1 assignments above in reverse order. The only change
+to gameplay options was removing `-log-game` and its path. The printed
+lineups, profiles and seed matched their traced counterparts. Checked
+the same classpath, deck files and build inputs before and after play.
+
+| Lineup | CLI time (ms) | Launch to reap (s) | CPU (s) | Peak RSS (MiB) | Status |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Atarka | 91,538 | 111.04 | 124.25 | 783.8 | Game timeout |
+| Isshin | 91,332 | 113.74 | 125.39 | 731.7 | Game timeout |
+
+Both processes exited zero and printed draw messages during cleanup.
+The [CLI](../../../forge-gui-desktop/src/main/java/forge/view/SimulateMatch.java)
+reported execution TIMEOUT for both. Neither produced a verified winner
+or natural draw. These launches have no evidence of actual openings or
+progress through turns. Matching the printed command inputs cannot
+establish matching trajectories.
+
+Removing full tracing did not restore completion in these two games.
+The clocks cut off all four tier 1 launches. Subtracting their durations
+cannot measure the cost of tracing or estimate uncapped game lengths.
+Preserve diagnostics separately from the strict benchmark child, which
+uses its own release and completion protocol. Keep the current settings
+pending a decision on the time budget.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

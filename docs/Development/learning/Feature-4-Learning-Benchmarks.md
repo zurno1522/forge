@@ -1315,3 +1315,30 @@ Report CPU, elapsed time, memory and missing evidence. Close this check
 after two launches, regardless of results. Without traces, opening and
 trajectory agreement remain unknown. No benchmark results, change of
 defaults or new budgets can follow from this check alone.
+
+**F4-E4-T1-ST19 complete.** The [untraced launches](Commander-Runner-Qualification.md#completion-without-full-tracing)
+both hit the native deadline. Verified the explicit execution result
+against the logs and process records. The unobserved game time and
+progress prevent a trace overhead estimate. Prioritize the budget
+decision before further development runs.
+
+## F4-E4-T1-ST20 · Review a wider diagnostic time window
+
+**Proposed next, pending the owner's budget decision.** Test whether the
+first two exposed assignments can finish on the reference allocation
+with 180 seconds for gameplay, 240 seconds for the process and 8 seconds
+for cleanup. Doubling the game allowance is a diagnostic step. The
+60-second margin is above the largest estimated startup of 46.15 seconds
+in the screen. Neither number estimates the time needed for a win.
+Together the two process and cleanup allowances total 496 seconds,
+excluding preparation and verification.
+
+Keep the original default JVM and full CLI traces so the original
+control evidence is comparable. Change only the two clocks. Use ST18's
+baseline registration and order, one launch per lineup. Verify exact
+decks, openings, event progress, status, clock, CPU and peak memory.
+Retain all six earlier diagnostics and all original screen outcomes.
+If either game still times out, review where play stalls before spending
+more time on it. If both finish, return to F4-E4-T1-ST3 to consider a
+bounded calibration design for the dedicated child. No new seeds,
+permanent settings, calibration campaign or evaluation are selected.
