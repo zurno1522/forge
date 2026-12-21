@@ -491,6 +491,54 @@ original attempts, defaults and split reservations. F4-E4-T1-ST3 owns
 the next development comparison.
 
 
+### Dedicated child under wider deadlines
+
+**F4-E4-T1-ST3, one development pair.** The [two receipts](../assessments/F4-E4-T1/clash-child-pair.json)
+cover rotation 0 of the Atarka lineup on seed 152906491004734. Used a
+fresh development plan and run directory. Verified the executable JARs,
+resource trees, four registered decklists, printings, profiles and policy
+overrides. Both games started with Doctor/Yasmin in seat 1, followed in
+seat order by Y'shtola, Atarka and Emmara. Only the second game enabled
+Monte Carlo, on seat 1 alone. Both used a 1 GiB maximum heap and the same
+180-second game, 240-second process and 8-second cleanup allowances.
+
+| Doctor pilot | Launch to release (s) | Available after release (s) | Launch to reap (s) | CPU (s) | Peak RSS (MiB) | Deadline reached |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Heuristic | 44.81 | 180 | 225.00 | 363.68 | 904.6 | Game |
+| Monte Carlo | 44.37 | 180 | 224.56 | 354.31 | 845.8 | Game |
+
+The supervisor reached the game deadline in each case with about 15
+seconds left on the process clock. Increasing only the process limit
+would leave those deadlines unchanged. The release window includes JVM
+exit. Neither child published a terminal record, so native match times,
+winners, rollout counts and fallback reasons remain unknown. Both starting
+seats survived verification. The deadline, resource, rotation and search
+reports each retain three unplayed rotations per arm as missing.
+
+**Separate AI timeout.** The candidate log contains one TimeoutException
+in the [spell evaluation wait](../../../forge-ai/src/main/java/forge/ai/AiController.java)
+and an empty worker stack sample. The waiting thread was in the original
+game's priority loop. The worker receives the time remaining in the
+shared thinking session. The log identifies neither the acting seat nor
+the expensive operation. Further messages followed. The control printed
+no worker timeout marker. Neither log printed a picker failure.
+
+During the candidate only, an external observer sampled Linux process
+CPU and thread names roughly once per second. Four distinct Game AI Eval
+thread IDs appeared in the final 30-second window, including one around
+179 seconds after release. This suggests continued evaluation activity.
+It cannot count decisions, prove advancement to another turn or attribute
+work to Monte Carlo. The samples and logs are diagnostic and separate
+from the parent's verified outcomes.
+
+**Review.** The earlier full CLI control finished, but this runner uses
+a different launch and recording path. Equal deck registrations, seed
+and starting player do not establish identical draws or play. Neither
+a speed comparison nor an estimate of win rate follows from two censored
+attempts. Keep the old results and settings intact. Prioritize a check
+of turn progress and partial search counters before expanding the rotation.
+
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

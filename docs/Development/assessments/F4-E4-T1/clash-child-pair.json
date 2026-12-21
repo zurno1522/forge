@@ -1,0 +1,386 @@
+{
+  "scope": "One previously exposed development seed, rotation 0 only. Two dedicated child attempts. Unplayed rotations remain missing. No strength or reliability claim.",
+  "plan": {
+    "version": "COMMANDER_PLAN_V1",
+    "executionConfigDigest": "cda6128638026c2825d715d7e3fa9ea49d68880d5d6c88400167adcf58b88aea",
+    "decks": [
+      "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+      "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+      "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5",
+      "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0"
+    ],
+    "partition": "development",
+    "condition": "H/M",
+    "excludedSeeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      41,
+      51,
+      123,
+      7451,
+      12001,
+      12031,
+      12032,
+      12041,
+      12045,
+      12052,
+      12061,
+      12062,
+      12063,
+      12064,
+      12065,
+      12066,
+      12067,
+      12069,
+      12071,
+      12073,
+      12074,
+      12081,
+      12082,
+      12091,
+      12092,
+      12101,
+      12111,
+      12112,
+      12121,
+      12122,
+      12123,
+      12124,
+      12125,
+      12127,
+      12128,
+      12129,
+      12131,
+      13001,
+      31002,
+      31003,
+      31004,
+      31009,
+      31010,
+      112345,
+      12051301,
+      12051302,
+      614738025139,
+      17163255244618,
+      26668192293484,
+      33479277316707,
+      62798860865694,
+      78756303883940,
+      80751215571238,
+      108907648912180,
+      116477620136340,
+      116483218645639,
+      173614750875403,
+      206498640024586,
+      234324971772893,
+      238923460962258,
+      253290263460188,
+      263777206832326,
+      272668445828692
+    ],
+    "blocks": [
+      {
+        "seed": 152906491004734,
+        "opponentOrder": 4,
+        "candidateFirst": false
+      }
+    ]
+  },
+  "planDigest": "8cc33c3926b71392b5d6f75ca4b864bd44f4f826193ba34443f9e55587b8db8f",
+  "lineupDigest": "ea287b87d52541f17b94d91e4a0e4e9d784047850014e20124649865631cb8fb",
+  "engineBuild": "39553a9460704f6b0244f7efc80c50eb86abf9ae",
+  "classPathSha256ListDigest": "eded064e1d3cdb4f70b9037ddca6773dc79418be045118adba0444ac8f4a0828",
+  "limits": {
+    "wallSeconds": 240,
+    "gameSeconds": 180,
+    "cleanupSeconds": 8
+  },
+  "playerSessionSeconds": 5,
+  "heap": [
+    "-Xms256m",
+    "-Xmx1g"
+  ],
+  "inspectedRegistrationSha256": "74dab6c49f47fe92c3d81ac14451ac054b7530a3f4275af51577863157708747",
+  "attempts": [
+    {
+      "receipt": {
+        "version": "COMMANDER_ATTEMPT_V1",
+        "planDigest": "8cc33c3926b71392b5d6f75ca4b864bd44f4f826193ba34443f9e55587b8db8f",
+        "result": {
+          "id": "0/0/control",
+          "status": "TIMEOUT",
+          "outcome": null,
+          "winnerSeat": null,
+          "startingSeat": 1
+        },
+        "process": {
+          "version": "COMMANDER_PROCESS_V1",
+          "host": {
+            "os": "Linux",
+            "kernel": "6.18.64",
+            "architecture": "x86_64",
+            "affinityCpuCount": 3,
+            "cgroupV2Limits": [
+              {
+                "cpu.max": "200000 100000",
+                "memory.max": "8589934592"
+              }
+            ]
+          },
+          "userCpuSeconds": 341.024885,
+          "systemCpuSeconds": 22.659346,
+          "largestChildMaxRssKiB": 926288,
+          "exitCode": -9,
+          "wallTimeout": false,
+          "gameTimeout": true,
+          "launchToGameSeconds": 44.8113703050185,
+          "descendantsReaped": 0,
+          "launchToReapSeconds": 225.0008000190137,
+          "supervisorCleanupSeconds": 0.1645970509853214,
+          "slotPreparationSeconds": 6.223891535017174
+        },
+        "childSha256": "1bc3238c45e7ad075912dce7544cef37bf75dbb30d683dfc165b74f2dc9d0d62"
+      },
+      "assignmentSha256": "dea20422aea9e4be7b53f553cadfb3c7772219b6d3d8484d2e0cd75b5e1ccfd1",
+      "receiptSha256": "1a6bc534f9ca967872933e0e8fcc192a2e01909d81ee2c774109b213cfaa2a79",
+      "childLogSha256": "fabcd56684db82b829e3504adc7db228285814992c39ba0d24b940a0c9fa74a6",
+      "seats": [
+        "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+        "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0",
+        "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+        "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5"
+      ],
+      "policies": [
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "registeredCommanders": [
+        [
+          "The Thirteenth Doctor",
+          "Yasmin Khan"
+        ],
+        [
+          "Y'shtola, Night's Blessed"
+        ],
+        [
+          "Atarka, World Render"
+        ],
+        [
+          "Emmara, Soul of the Accord"
+        ]
+      ],
+      "deadline": {
+        "status": "TIMEOUT",
+        "releaseSeconds": 44.8113703050185,
+        "gameWindowSeconds": 180,
+        "deadlineObserved": "GAME"
+      },
+      "activity": {
+        "id": "0/0/control",
+        "arm": "control",
+        "status": "TIMEOUT",
+        "searchSeats": null,
+        "unverifiedFailureLines": 0,
+        "unverifiedEvaluationTimeouts": []
+      },
+      "unverifiedWaitTimeouts": 0
+    },
+    {
+      "receipt": {
+        "version": "COMMANDER_ATTEMPT_V1",
+        "planDigest": "8cc33c3926b71392b5d6f75ca4b864bd44f4f826193ba34443f9e55587b8db8f",
+        "result": {
+          "id": "0/0/candidate",
+          "status": "TIMEOUT",
+          "outcome": null,
+          "winnerSeat": null,
+          "startingSeat": 1
+        },
+        "process": {
+          "version": "COMMANDER_PROCESS_V1",
+          "host": {
+            "os": "Linux",
+            "kernel": "6.18.64",
+            "architecture": "x86_64",
+            "affinityCpuCount": 3,
+            "cgroupV2Limits": [
+              {
+                "cpu.max": "200000 100000",
+                "memory.max": "8589934592"
+              }
+            ]
+          },
+          "userCpuSeconds": 334.135265,
+          "systemCpuSeconds": 20.178073,
+          "largestChildMaxRssKiB": 866064,
+          "exitCode": -9,
+          "wallTimeout": false,
+          "gameTimeout": true,
+          "launchToGameSeconds": 44.3652163320221,
+          "descendantsReaped": 0,
+          "launchToReapSeconds": 224.5591757770162,
+          "supervisorCleanupSeconds": 0.17575798003235832,
+          "slotPreparationSeconds": 7.916142249014229
+        },
+        "childSha256": "cfa80a0e7ad57c9b08313b22b54a51779da8990871f42a06f7b8189648fab83a"
+      },
+      "assignmentSha256": "a7c1b05c030860f0a96b5ac604b4576590e4de41d2d0876664b83d555304ed1a",
+      "receiptSha256": "ae64faa95f72c9dc6624d5b0e46ed209db401b7f2d9c55214a0277617e05da99",
+      "childLogSha256": "cc1b84219716274aa440e9764589b049eb3b6dc418848e0116055121fbeee9ba",
+      "seats": [
+        "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+        "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0",
+        "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+        "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5"
+      ],
+      "policies": [
+        "M",
+        "H",
+        "H",
+        "H"
+      ],
+      "registeredCommanders": [
+        [
+          "The Thirteenth Doctor",
+          "Yasmin Khan"
+        ],
+        [
+          "Y'shtola, Night's Blessed"
+        ],
+        [
+          "Atarka, World Render"
+        ],
+        [
+          "Emmara, Soul of the Accord"
+        ]
+      ],
+      "deadline": {
+        "status": "TIMEOUT",
+        "releaseSeconds": 44.3652163320221,
+        "gameWindowSeconds": 180,
+        "deadlineObserved": "GAME"
+      },
+      "activity": {
+        "id": "0/0/candidate",
+        "arm": "candidate",
+        "status": "TIMEOUT",
+        "searchSeats": null,
+        "unverifiedFailureLines": 0,
+        "unverifiedEvaluationTimeouts": [
+          {
+            "frames": 0,
+            "firstAbilityHandler": null
+          }
+        ]
+      },
+      "unverifiedWaitTimeouts": 1,
+      "unverifiedWaitingThreadStack": [
+        "at java.base/java.util.concurrent.FutureTask.get(FutureTask.java:204)",
+        "at forge.ai.AiController.chooseSpellAbilitiesToPlayFromList(AiController.java:3484)",
+        "at forge.ai.AiController.chooseSpellAbilityToPlayFromList(AiController.java:2508)",
+        "at forge.ai.AiController.getSpellAbilityToPlay(AiController.java:2485)",
+        "at forge.ai.AiController.chooseSpellAbilityToPlayImpl(AiController.java:2060)",
+        "at forge.ai.AiController.chooseSpellAbilityToPlaySession(AiController.java:1909)",
+        "at forge.ai.AiController.chooseSpellAbilityToPlayNative(AiController.java:1879)",
+        "at forge.ai.AiController.chooseSpellAbilityToPlayWithContext(AiController.java:1870)",
+        "at forge.ai.PlayerControllerAi.chooseSpellAbilityToPlayWithContext(PlayerControllerAi.java:1287)",
+        "at forge.game.phase.PhaseHandler.mainLoopStep(PhaseHandler.java:1262)",
+        "at forge.game.phase.PhaseHandler.mainGameLoop(PhaseHandler.java:1233)",
+        "at forge.game.phase.PhaseHandler.startFirstTurn(PhaseHandler.java:1227)",
+        "at forge.game.GameAction.startGame(GameAction.java:2450)",
+        "at forge.game.Match.startGame(Match.java:92)",
+        "at forge.game.Match.startGame(Match.java:77)",
+        "at forge.view.CommanderBenchmarkChild.play(CommanderBenchmarkChild.java:168)",
+        "at forge.view.CommanderBenchmarkChild.main(CommanderBenchmarkChild.java:48)"
+      ],
+      "unverifiedLinesAfterWorkerMarker": 4
+    }
+  ],
+  "reportDigests": {
+    "deadlines": "ec62b77b390ca311aadcd57c6d0d97d27e773897a791468fc10bffd0c851956e",
+    "resources": "86f4620260f32b43c4e55b1cd9a871b18b59d33181d6de62775b0aa3a6afee9c",
+    "rotations": "aa52e4f8787d9d63440a59109d6690543f6461b442c95bc0ed438b3b45193e4a",
+    "search": "11bcca6ca0beee9dec804e3ad7cb731553e9c4d73fd82ded4c531fb5a18315cc"
+  },
+  "jvm": {
+    "maxHeapBytes": 1073741824,
+    "availableProcessors": 2,
+    "vmName": "OpenJDK 64-Bit Server VM",
+    "runtimeVersion": "21.0.12.1+1-1-deb13u1-Debian"
+  },
+  "unplayedSlots": [
+    "0/1/candidate",
+    "0/1/control",
+    "0/2/control",
+    "0/2/candidate",
+    "0/3/candidate",
+    "0/3/control"
+  ],
+  "unverifiedCandidateSamples": {
+    "scope": "Candidate JVM only. Observed Linux process CPU and Game AI Eval thread names about once per second, grouped by 30-second windows since go file modification. No turn, seat, search or decision attribution. CPU differences omit gaps between groups.",
+    "samplesSha256": "071c2147a14fda39bbbc45976c435e432e29a2664f935e0aba1c4946ab942239",
+    "windows": [
+      {
+        "firstObservedSeconds": 0.576,
+        "lastObservedSeconds": 29.845,
+        "sampleCount": 30,
+        "cpuSecondsBetweenSamples": 47.51,
+        "samplesWithEvalThread": 3,
+        "distinctEvalThreadIds": 3
+      },
+      {
+        "firstObservedSeconds": 30.854,
+        "lastObservedSeconds": 59.145,
+        "sampleCount": 29,
+        "cpuSecondsBetweenSamples": 45.28,
+        "samplesWithEvalThread": 3,
+        "distinctEvalThreadIds": 3
+      },
+      {
+        "firstObservedSeconds": 60.156,
+        "lastObservedSeconds": 89.364,
+        "sampleCount": 30,
+        "cpuSecondsBetweenSamples": 44.77,
+        "samplesWithEvalThread": 12,
+        "distinctEvalThreadIds": 9
+      },
+      {
+        "firstObservedSeconds": 90.419,
+        "lastObservedSeconds": 119.651,
+        "sampleCount": 30,
+        "cpuSecondsBetweenSamples": 47.57,
+        "samplesWithEvalThread": 15,
+        "distinctEvalThreadIds": 10
+      },
+      {
+        "firstObservedSeconds": 120.653,
+        "lastObservedSeconds": 149.963,
+        "sampleCount": 30,
+        "cpuSecondsBetweenSamples": 47.16,
+        "samplesWithEvalThread": 8,
+        "distinctEvalThreadIds": 5
+      },
+      {
+        "firstObservedSeconds": 150.972,
+        "lastObservedSeconds": 179.237,
+        "sampleCount": 29,
+        "cpuSecondsBetweenSamples": 45.71,
+        "samplesWithEvalThread": 4,
+        "distinctEvalThreadIds": 4
+      }
+    ]
+  },
+  "runnerRevision": "662e5dac0ff24fdaea3c7c18166757508433a5f0"
+}

@@ -1350,13 +1350,13 @@ Both finished normally after the old deadlines. The 3,887 recorded
 decisions completed. The new limits remain diagnostic. The CLI replays
 supply no Monte Carlo cost estimate.
 
-### F4-E4-T1-ST3 · Proposed dedicated child comparison
+### F4-E4-T1-ST3 · Dedicated child comparison
 
 Before scheduling more games, compare the two arms on just the Atarka
 assignment above. Use a new development plan and run directory for the
 dedicated child. Reuse the exposed seed, opponent order 4 and rotation 0
 with the Doctor in seat 1. Run the heuristic control first, then enable
-Monte Carlo for that seat alone. Propose the same 180/240/8 second limits
+Monte Carlo for that seat alone. Use the same 180/240/8 second limits
 and the unchanged player session for both. The two process and cleanup
 allowances total 496 seconds before preparation and verification.
 
@@ -1365,7 +1365,12 @@ Check available game time, completion, resource use, actual search and
 fallback. Keep unplayed rotations missing. Preserve either failure and
 review its clock before considering expansion. Two completions would
 justify considering a full rotation, with reliability still unresolved.
-This proposal awaits selection and adds no calibration or held-out seeds.
+Selected for this pair only. No calibration or held-out seeds are added.
+
+**Pair review complete, calibration open.** Both [dedicated games](Commander-Runner-Qualification.md#dedicated-child-under-wider-deadlines)
+received the full game window and reached its limit. One candidate
+evaluation wait also expired. Neither child published a terminal record.
+This comparison cannot isolate search cost.
 
 ## F4-E4-T1-ST21 · Separate player and game deadlines in the matched screen
 
@@ -1379,3 +1384,19 @@ Record what a killed process leaves unknown.
 The single legacy evaluation timeout followed the administrative draw.
 No independent worker timeout was established. ST20 retains the wider
 window proposal. A process kill can hide the last in-flight decision.
+
+## F4-E4-T1-ST22 · Preserve diagnostic progress during a timed game
+
+**Proposed before more rotations or wider limits.** The dedicated
+child records the first turn and reports search counters only at
+completion. Use a separate diagnostic stream for a replay of the same
+development pair. Reuse the original game's turn observer and controller
+counters. At each turn start retain elapsed time, turn number, seat and
+cumulative picker calls, returns, rollout counts and returned reasons.
+Record no card identities. Keep the parent receipt and scoring unchanged.
+
+Verify original-game attribution, monotonic progress, incomplete writes,
+a real interrupted child and agreement with final counts where available.
+A last snapshot may miss ongoing work. Never use it to infer a result.
+Assess overhead and the need for further profiling before changing
+deadlines. Keep ST3 calibration and new sampling deferred.

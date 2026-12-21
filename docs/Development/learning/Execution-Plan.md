@@ -49,10 +49,12 @@ challenge matchups can support development without proving comparable power.
 7. **F4-E4-T1-ST20 complete.** Both [wider deadline replays](Commander-Runner-Qualification.md#wider-game-and-process-deadlines)
    finished normally with 180 seconds for gameplay and 240 seconds for
    the process. Keep the original outcomes and defaults unchanged.
-8. **F4-E4-T1-ST3 proposed next.** The [dedicated child comparison](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st3--proposed-dedicated-child-comparison)
-   would check the same Atarka assignment with heuristics and with
-   Doctor-only Monte Carlo before considering more rotations. No new
-   games or permanent changes are selected.
+8. **F4-E4-T1-ST3 development pair reviewed.** Both [dedicated games](Commander-Runner-Qualification.md#dedicated-child-under-wider-deadlines)
+   reached the 180-second game limit. The process limit shortened neither
+   game. Outcomes and search counts remain unknown. Calibration stays open.
+9. **F4-E4-T1-ST22 proposed next.** [Check turn and search progress](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st22--preserve-diagnostic-progress-during-a-timed-game)
+   before spending additional time on rotations or changing the limits.
+   Retain both timeout receipts and leave the six other slots unplayed.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)
