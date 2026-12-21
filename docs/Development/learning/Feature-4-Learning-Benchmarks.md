@@ -1440,3 +1440,16 @@ terminal discrepancy. Three isolated reruns passed. Reserve the short
 test window for deliberately interrupted children. Recheck both paths
 and the service fixture configuration. Keep production limits and
 historical service evidence unchanged.
+
+**ST25 complete.** In a local reproduction the peer wrote a conflicting
+terminal seat and delayed exit by 350 ms. With the 200 ms deadline the
+supervisor correctly retained a timeout and the first observed seat.
+With the standard three-second fixture allowance it rejected the
+conflict as invalid evidence and credited no seat. Only the V2 peers
+designed to time out retain the short window. All 107 runnable benchmark
+tests passed. Two live service checks were unavailable here.
+
+The service-loss peer, its 60/50 second limits and production supervision
+are unchanged. The shared test file has a new digest. The existing WSL
+service evidence stays tied to its recorded revision. A current-source
+qualification would need fresh live checks.

@@ -56,7 +56,7 @@ challenge matchups can support development without proving comparable power.
    corrected a stale classpath. [Turn observations](Commander-Runner-Qualification.md#turn-progress-under-the-game-deadline)
    reached turns 34 and 40. Both games timed out. All 16 observed
    searches fell back to heuristics.
-10. **F4-E4-T1-ST25 first.** [Separate test deadlines](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st25--separate-completion-and-interruption-test-deadlines)
+10. **F4-E4-T1-ST25 complete.** [Separated test deadlines](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st25--separate-completion-and-interruption-test-deadlines)
     so a short supervisor window does not mask terminal conflicts.
 11. **F4-E4-T1-ST24 selected.** [Explain the fallback reasons](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st24--explain-the-observed-search-fallbacks)
     before further sampling or changes to limits.

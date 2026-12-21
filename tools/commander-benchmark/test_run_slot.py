@@ -106,9 +106,12 @@ class SlotFixture(unittest.TestCase):
         self.plan["decks"] = list(self.files)
 
     def configure(self, mode):
+        # Only peers that intentionally sleep past release need a short deadline.
+        # Give the supervisor time to observe normal exit even for invalid evidence.
+        interrupt = mode in ("v2-timeout", "v2-before-turn", "v2-foreign")
         cfg = {"version": "COMMANDER_DEV_EXECUTION_V1", "javaCommand": [sys.executable, "-c", PEER, mode],
                "classPath": [{"path": str(self.jar), "sha256": file_hash(self.jar)}],
-               "workingDirectory": str(self.work), "wallSeconds": 6, "gameSeconds": .2 if mode.startswith("v2") else 3, "cleanupSeconds": 2,
+               "workingDirectory": str(self.work), "wallSeconds": 6, "gameSeconds": .2 if interrupt else 3, "cleanupSeconds": 2,
                "propertiesDigest": digest({"test": "value"}), "buildFiles": [next(iter(self.files.values()))],
                "deckFiles": self.files}
         if mode == "v2-service-loss":
