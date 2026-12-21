@@ -646,6 +646,67 @@ observations cannot attribute the game timeouts to Monte Carlo. Measure
 candidate preparation, first attempt cost and remaining budget separately
 before considering changes to the picker or the game window.
 
+### Cost of a second candidate
+
+**F4-E4-T1-ST26.** The [timed replay](../assessments/F4-E4-T1/clash-picker-cost.json)
+covers only the Doctor/Yasmin candidate in rotation 0 of the exposed
+Atarka matchup. The clean five-module desktop build passed the same
+native inspection as ST22. The runner used seed 152906491004734, a
+1 GiB heap and the existing 180/240/8 second development limits.
+The [timing option](../../../tools/commander-benchmark/README.md#measure-the-second-candidate)
+collects measurements in the original controllers. Each turn flushes
+the previous interval. The reader reconciles each seat's calls against
+the changes in returns, reasons, attempts and decisions.
+
+**Results.** Doctor/Yasmin started. The last complete snapshot was the
+start of turn 35 at 179.842 seconds. The game deadline expired after a
+full 180-second release window. Launch to release took 41.59 seconds,
+and launch to reap took 221.79 seconds. The process deadline did not
+shorten play. There were no printed AI evaluation timeouts or picker
+failures. The outcome and any work after that snapshot remain unknown.
+The other seven slots remain unplayed.
+
+| Measurement across 12 calls | Minimum (ms) | Median (ms) | Maximum (ms) |
+| --- | ---: | ---: | ---: |
+| Candidate preparation | 0.03 | 0.05 | 212.30 |
+| First attempt | 635.01 | 997.83 | 1,279.35 |
+| Elapsed at second check | 733.90 | 1,018.25 | 1,284.54 |
+| Hard allowance | 396.26 | 900.00 | 900.00 |
+| Projected total for two attempts | 1,368.91 | 1,995.79 | 2,563.89 |
+| Amount over allowance | 583.80 | 1,095.79 | 1,663.89 |
+
+The first attempt accounted for 11.678 of 12.000 seconds summed through
+the second checks (97.3%). Preparation consumed 0.317 seconds. Eleven
+calls received 450 ms of soft budget and one received 198.13 ms. The AI
+session cap reduced none of those requests. Ten had already exceeded
+the hard limit at the check. The other two had time left but too little
+for another attempt at the estimated cost. All 12 returned `too-slow`.
+
+Eight of nine main-phase attempts hit the rollout deadline. The other
+main-phase attempt and all three response attempts produced a score.
+Even among the four scored attempts, the median projected total was
+1,765.69 ms. No second candidate ran. These observations describe
+one game. They cannot establish that search caused the game timeout.
+The 16 earlier returns remain a separate replay without timing data.
+
+**One comparison on turn 13.** The first candidate generated a score.
+The picker had spent 743.74 ms including 3.59 ms preparing candidates
+and 740.06 ms attempting the first one. That left 156.26 ms of its
+900 ms allowance. It estimated that trying the second would take another
+740.06 ms, putting the two together at 1,483.80 ms. The projection
+exceeded the limit by 583.80 ms. A later call that turn received only
+198.13 ms of soft budget after previous searches consumed most of the
+2,000 ms turn allowance. Its hard limit fell to 396.26 ms.
+
+**Interpretation.** The [picker](../../../forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java)
+checks its rollout deadline between simulated plays. An expensive
+operation can cross the deadline before the next check. A score can
+also arrive after the nominal limit if no further check intervenes.
+The projection uses the first attempt's elapsed time even when it
+returned no score. The cost of completing an interrupted rollout is
+unknown. Doubling a measured duration cannot establish a working
+budget for comparing two valid plays.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

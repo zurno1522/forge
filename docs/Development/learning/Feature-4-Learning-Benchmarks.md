@@ -1461,7 +1461,7 @@ qualification would need fresh live checks.
 
 ## F4-E4-T1-ST26 · Measure the cost of reaching a second candidate
 
-**Proposed next diagnostic, ahead of calibration.** First check which
+**Selected for the exposed candidate assignment, ahead of calibration.** First check which
 existing picker measurements can be reused without logging card names.
 For each original-controller call retain the mode, budget after caps,
 candidate build time, first attempt duration and validity, projected
@@ -1471,3 +1471,25 @@ and verify that diagnostics leave search choices and order intact.
 Check agreement with per-turn counters on the exposed development
 assignment before expanding the sample. Keep new seeds, strength
 changes, timeout tuning and campaign runs deferred.
+
+**ST26 complete for the [timed candidate](Commander-Runner-Qualification.md#cost-of-a-second-candidate).**
+All 12 observed returns agreed with the per-seat turn counters. Four
+first attempts scored and eight reached the rollout limit. The projected
+cost exceeded the second-candidate allowance on every call. Tests
+checked the exact time boundary, memory refusal, candidate order,
+heuristic fallback and random stream with diagnostics enabled and
+disabled. Both archived V1 reports remained byte-identical. The largest
+remaining uncertainty is where the first attempt spends its time.
+
+## F4-E4-T1-ST27 · Locate the expensive stages of the first attempt
+
+**Proposed next diagnostic before changing limits.** Split the time for
+the first candidate into revalidation and targeting, game copy and
+hidden-information shuffle, applying the play, simulated follow-up
+actions and scoring. Record where a deadline is first observed and how
+much elapsed since the preceding check. Keep measurements on the
+original call and omit card identities. Separate scored attempts from
+interrupted attempts, check the sum against elapsed time and preserve
+the order of checks, candidate choices and random draws. Use the same
+exposed assignment if selected. Review overhead before drawing timing
+conclusions. No new sample, tuning or permanent budget change is selected.

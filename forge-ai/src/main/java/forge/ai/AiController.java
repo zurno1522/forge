@@ -1756,10 +1756,10 @@ public class AiController {
         for (final Card c : combat.getAttackers()) {
             before.put(c, combat.getDefenderByAttacker(c));
         }
-        if (benchmarkActivity != null) { benchmarkActivity.started++; }
-        final FlatMonteCarloPicker.Result result = FlatMonteCarloPicker.chooseAttack(player, combat, cfg);
+        final PickerTiming timing = beginBenchmarkSearch();
+        final FlatMonteCarloPicker.Result result = FlatMonteCarloPicker.chooseAttack(player, combat, cfg, timing);
         lastFlatMcResult = result;
-        recordSearchResult(result);
+        recordSearchResult(result, timing);
         flatMcTurnSpentNanos += result.elapsedNanos;
         noteFlatMcOutcome(result.reason);
         final boolean changed = result.decidedByRollouts && result.attackers != null && !result.attackers.equals(before);
@@ -1978,11 +1978,11 @@ public class AiController {
         cfg.extraCandidates = 0;
         if (decisionRecorder != null) { decisionRecorder.landSearchCandidates(candidates); }
         try {
-            if (benchmarkActivity != null) { benchmarkActivity.started++; }
+            final PickerTiming timing = beginBenchmarkSearch();
             final FlatMonteCarloPicker.Result result = FlatMonteCarloPicker.choose(player, candidates, Collections.emptyList(), cfg, null,
-                    FlatMonteCarloPicker.Mode.MAIN);
+                    FlatMonteCarloPicker.Mode.MAIN, timing);
             lastFlatMcResult = result;
-            recordSearchResult(result);
+            recordSearchResult(result, timing);
             FlatMonteCarloStats.noteLandChoice(result.decidedByRollouts, result.choice != candidates.get(0));
             flatMcTurnSpentNanos += result.elapsedNanos;
             noteFlatMcOutcome(result.reason);
@@ -2812,12 +2812,12 @@ public class AiController {
         // The heuristics are asked again before a line is rolled out, and that can aim the play somewhere else (at the
         // legend that is already in play): such a line is not simulated, and never played either (see below).
         if (source != null) { source.offered(approved, extras); }
-        if (benchmarkActivity != null) { benchmarkActivity.started++; }
+        final PickerTiming timing = beginBenchmarkSearch();
         final FlatMonteCarloPicker.Result result = FlatMonteCarloPicker.choose(player, approved, extras, cfg,
-                sa -> playDecisionStable(sa) == AiPlayDecision.WillPlay && guardProblem(sa, null, saveCantrips) == null, mode);
+                sa -> playDecisionStable(sa) == AiPlayDecision.WillPlay && guardProblem(sa, null, saveCantrips) == null, mode, timing);
         if (source != null) { source.searchResult(result); }
         lastFlatMcResult = result;
-        recordSearchResult(result);
+        recordSearchResult(result, timing);
         flatMcTurnSpentNanos += result.elapsedNanos;
         noteFlatMcOutcome(result.reason);
         if (result.hold) {
@@ -2941,6 +2941,26 @@ public class AiController {
         private long priorityCalls, started, returned, rollouts, decidedByRollouts;
         private final Map<String, Long> reasons = new TreeMap<>();
 
+        private List<PickerTiming> timings;
+
+        public void enableTiming() {
+            timings = new ArrayList<>();
+        }
+
+        public void disableTiming() {
+            timings = null;
+        }
+
+        /** Drain once per original-game event, outside the timed picker. */
+        public List<Map<String, Object>> drainTimings() {
+            final List<Map<String, Object>> rows = new ArrayList<>(timings.size());
+            for (PickerTiming timing : timings) {
+                rows.add(timing.snapshot());
+            }
+            timings.clear();
+            return rows;
+        }
+
         /** Entries to priority selection, including passes, independent of picker use. */
         public long priorityCalls() {
             return priorityCalls;
@@ -2962,10 +2982,20 @@ public class AiController {
         return benchmarkActivity;
     }
 
-    private void recordSearchResult(final FlatMonteCarloPicker.Result result) {
+    private PickerTiming beginBenchmarkSearch() {
+        if (benchmarkActivity == null) { return null; }
+        benchmarkActivity.started++;
+        return benchmarkActivity.timings == null ? null : new PickerTiming();
+    }
+
+    private void recordSearchResult(final FlatMonteCarloPicker.Result result, final PickerTiming timing) {
         FlatMonteCarloStats.record(result);
         if (benchmarkActivity != null) {
             benchmarkActivity.returned++;
+            if (timing != null && benchmarkActivity.timings != null) {
+                timing.finish(result);
+                benchmarkActivity.timings.add(timing);
+            }
             benchmarkActivity.rollouts += result.rollouts;
             if (result.decidedByRollouts) {
                 benchmarkActivity.decidedByRollouts++;

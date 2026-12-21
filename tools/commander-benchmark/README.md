@@ -436,6 +436,43 @@ file. Its SHA-256 identifies the bytes read at review time. Recording
 errors go to the child log. Use the deadline and outcome reports for
 game dispositions even if progress is unavailable.
 
+### Measure the second candidate
+
+Use `-Dforge.benchmark.searchTiming=true` in a new development config to
+enable timed progress. This implies turn recording and selects
+`COMMANDER_PROGRESS_V2`. The same `progress_report.py` command accepts
+the original V1 stream and the timed stream. A run cannot mix versions.
+
+Each seat's `pickerCalls` contains only returns since the previous
+snapshot. The reader checks each interval against cumulative returns,
+reasons, rollout attempts and decisions. It assigns calls to the turn
+that just ran, with turn 0 covering activity before turn 1. It preserves
+order within a seat. A kill can lose everything since the last flush.
+The counts and times exclude decisions made by simulated opponents in
+copied games. Time spent simulating those decisions is part of the
+original picker's elapsed time.
+
+Inspect `progress.pickerTiming.calls` for individual observations.
+`durations` gives summary statistics in nanoseconds across calls with a
+reading for that field. Divide by 1,000,000 for milliseconds.
+
+| Field | Meaning |
+| --- | --- |
+| `requestedNanos`, `budgetNanos` | Controller allowance on entry and effective soft budget after the AI session cap. Exhausted budgets report zero. |
+| `limitNanos` | Hard allowance for comparing a second candidate, twice the effective soft budget. |
+| `buildNanos` | Picker entry through candidate construction. Excludes earlier AI heuristics. |
+| `firstNanos`, `firstStatus` | Time for revalidation, targeting and any first rollout. Only `SCORED` produced a value. `ROLLOUT_LIMIT` means the playout hit its own deadline. |
+| `checkNanos` | Elapsed time since picker entry at the second-candidate check. Includes preparation and the first attempt. |
+| `projectedNanos` | Check time plus the first attempt's duration as an estimate of the second. |
+| `remainingNanos`, `marginNanos` | Hard allowance minus check time and minus projected time, respectively. Negative margin means the projection exceeded the allowance. |
+| `gate`, `reason` | Admission decision for candidate two and the final picker result. Admission does not guarantee a score. |
+
+Null fields indicate checkpoints that were never observed. The time
+projection is an estimate, including when the first rollout was cut
+short. It cannot establish the budget required to score two valid plays.
+The writer keeps scalar observations in memory until the next turn or
+match end. No card names, targets or game copies are retained.
+
 ## Review search activity and printed failures
 
 From Linux or WSL, run the offline check against a development plan and its existing runs.

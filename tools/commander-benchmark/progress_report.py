@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
+from picker_cost import interval, summarize_calls
 from report import parent_attempts, valid_seat
 from run_slot import check_activity, check_attempt
 from schedule import build_schedule, digest, load_json, unique_fields
@@ -19,12 +20,15 @@ def count(value):
     return value
 
 
-def check_counters(rows, slot, previous):
+def check_counters(rows, slot, previous, calls, turn, elapsed):
     check_activity(rows, slot)
     current = {}
+    fields = {"seat", "priorityCalls", "search"}
+    if calls is not None:
+        fields.add("pickerCalls")
     for row in rows:
         seat, search = row["seat"], row["search"]
-        if (row.keys() != {"seat", "priorityCalls", "search"}
+        if (row.keys() != fields
                 or search.keys() != {*COUNTERS, "returnedReasons"}):
             raise ValueError("unexpected progress activity fields")
         totals = {key: count(search[key]) for key in COUNTERS}
@@ -33,6 +37,8 @@ def check_counters(rows, slot, previous):
             totals["reason:" + reason] = count(n)
         if any(totals.get(k, 0) < n for k, n in previous.get(seat, {}).items()):
             raise ValueError("progress counters decreased")
+        if calls is not None:
+            calls.extend(interval(row, previous.get(seat, {}), totals, turn, elapsed))
         current[seat] = totals
     return current
 
@@ -43,6 +49,7 @@ def read_progress(path, plan_id, slot, start, terminal=None):
     turns = elapsed = cost = tail = 0
     previous = {}
     last = None
+    calls = None
     finished = False
     with path.open("rb") as stream:
         for line in stream:
@@ -54,14 +61,17 @@ def read_progress(path, plan_id, slot, start, terminal=None):
                 break
             row = json.loads(line, object_pairs_hook=unique_fields)
             if (not isinstance(row, dict) or row.keys() != FIELDS
-                    or row["version"] != "COMMANDER_PROGRESS_V1"
+                    or row["version"] not in ("COMMANDER_PROGRESS_V1", "COMMANDER_PROGRESS_V2")
+                    or (last and last["version"] != row["version"])
                     or row["planDigest"] != plan_id or row["id"] != slot["id"]):
                 raise ValueError("unexpected or foreign progress snapshot")
             now, written = count(row["elapsedNanos"]), count(row["priorWriteNanos"])
             if now < elapsed or written < cost or written - cost > now - elapsed or (not last and written):
                 raise ValueError("inconsistent progress clocks")
+            if last is None and row["version"] == "COMMANDER_PROGRESS_V2":
+                calls = []
+            previous = check_counters(row["activity"], slot, previous, calls, turns, now - elapsed)
             elapsed, cost = now, written
-            previous = check_counters(row["activity"], slot, previous)
             turn, seat = count(row["turn"]), count(row["seat"])
             if row["kind"] == "TURN_BEGAN":
                 turns += 1
@@ -79,8 +89,11 @@ def read_progress(path, plan_id, slot, start, terminal=None):
             else:
                 raise ValueError("invalid progress event")
             last = row
-    return {"progressSha256": sha.hexdigest(), "partialTailBytes": tail, "turnsObserved": turns,
-            "finalSearchVerified": finished and terminal is not None, "lastSnapshot": last}
+    result = {"progressSha256": sha.hexdigest(), "partialTailBytes": tail, "turnsObserved": turns,
+              "finalSearchVerified": finished and terminal is not None, "lastSnapshot": last}
+    if calls is not None:
+        result["pickerTiming"] = summarize_calls(calls)
+    return result
 
 
 def summarize(plan, runs):

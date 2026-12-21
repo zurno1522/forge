@@ -91,3 +91,37 @@ class ProgressReportTest(SlotFixture):
                 self.path.write_text(''.join(json.dumps(row) + '\n' for row in rows))
                 with self.assertRaises(ValueError):
                     summarize(self.plan, self.runs)
+
+    def test_timed_returns_belong_to_preceding_turn_and_match_terminal_counts(self):
+        self.play("v2-normal")
+        rows = list(map(json.loads, self.path.read_text().splitlines()))
+        for row in rows:
+            row["version"] = "COMMANDER_PROGRESS_V2"
+            for participant in row["activity"]:
+                participant["pickerCalls"] = []
+        call = dict(mode="MAIN", requestedNanos=50, budgetNanos=30, limitNanos=60, buildNanos=5,
+                    firstNanos=31, firstStatus="SCORED", checkNanos=40, gate="TIME",
+                    reason="too-slow", rollouts=1, decided=False)
+        rows[1]["activity"][0]["pickerCalls"].append(call)
+
+        def review():
+            self.path.write_text("".join(json.dumps(row) + "\n" for row in rows))
+            return summarize(self.plan, self.runs)["games"][0]["progress"]
+
+        progress = review()
+        self.assertTrue(progress["finalSearchVerified"])
+        timing = progress["pickerTiming"]
+        self.assertEqual(timing["calls"], [dict(call, seat=1, turn=1, projectedNanos=71,
+                                                 remainingNanos=20, marginNanos=-11)])
+        self.assertEqual(timing["durations"]["marginNanos"]["median"], -11)
+        self.assertEqual(timing["gates"], {"TIME": 1})
+        for change in ({"gate": "MEMORY"}, {"budgetNanos": 35}, {"checkNanos": 35},
+                       {"rollouts": 0}, {"firstNanos": False}, {"firstStatus": None}, {"checkNanos": 101}):
+            with self.subTest(change=change):
+                rows[1]["activity"][0]["pickerCalls"] = [dict(call, **change)]
+                with self.assertRaises(ValueError):
+                    review()
+        rows[1]["activity"][0]["pickerCalls"] = []
+        rows[2]["activity"][0]["pickerCalls"] = [call]
+        with self.assertRaisesRegex(ValueError, "cumulative"):
+            review()

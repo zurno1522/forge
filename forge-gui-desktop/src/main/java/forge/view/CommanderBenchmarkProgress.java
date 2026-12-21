@@ -17,18 +17,26 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
     private final String planDigest;
     private final String slot;
     private final Map<Integer, AiController.BenchmarkSearchActivity> activity;
+    private final boolean timed;
     private BufferedWriter out;
     private long startNanos;
     private long writeNanos;
 
     CommanderBenchmarkProgress(Path output, String planDigest, String slot,
                                Map<Integer, AiController.BenchmarkSearchActivity> activity, boolean enabled) {
+        this(output, planDigest, slot, activity, enabled, false);
+    }
+
+    CommanderBenchmarkProgress(Path output, String planDigest, String slot,
+                               Map<Integer, AiController.BenchmarkSearchActivity> activity, boolean enabled, boolean timed) {
+        this.timed = timed;
         this.planDigest = planDigest;
         this.slot = slot;
         this.activity = activity;
-        if (enabled) {
+        if (enabled || timed) {
             try {
                 out = Files.newBufferedWriter(output.resolveSibling("progress.jsonl"), StandardOpenOption.CREATE_NEW);
+                if (timed) { activity.values().forEach(AiController.BenchmarkSearchActivity::enableTiming); }
             } catch (IOException | RuntimeException error) {
                 disable(error);
             }
@@ -61,10 +69,16 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
 
     private void snapshot(long elapsed, String kind, int turn, int seat) throws IOException {
         final List<Map<String, Object>> rows = new ArrayList<>(activity.size());
-        activity.forEach((id, counter) -> rows.add(Map.of("seat", id, "priorityCalls", counter.priorityCalls(),
-                "search", counter.snapshot())));
+        activity.forEach((id, counter) -> {
+            final Map<String, Object> row = new java.util.LinkedHashMap<>();
+            row.put("seat", id);
+            row.put("priorityCalls", counter.priorityCalls());
+            row.put("search", counter.snapshot());
+            if (timed) { row.put("pickerCalls", counter.drainTimings()); }
+            rows.add(row);
+        });
         SimulationTraceWriter.appendJson(out, Map.of(
-                "version", "COMMANDER_PROGRESS_V1", "planDigest", planDigest, "id", slot,
+                "version", timed ? "COMMANDER_PROGRESS_V2" : "COMMANDER_PROGRESS_V1", "planDigest", planDigest, "id", slot,
                 "kind", kind, "turn", turn, "seat", seat, "elapsedNanos", elapsed,
                 "priorWriteNanos", writeNanos, "activity", rows));
         out.newLine();
@@ -84,6 +98,7 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
             } catch (IOException | RuntimeException error) {
                 System.err.println("Commander progress close failed: " + error);
             } finally {
+                if (timed) { activity.values().forEach(AiController.BenchmarkSearchActivity::disableTiming); }
                 out = null;
             }
         }

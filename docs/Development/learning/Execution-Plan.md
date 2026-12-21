@@ -60,8 +60,11 @@ challenge matchups can support development without proving comparable power.
     so a short supervisor window does not mask terminal conflicts.
 11. **F4-E4-T1-ST24 complete.** The [second candidate](Commander-Runner-Qualification.md#why-the-picker-returned-too-slow)
     exceeded the projected time allowance on all 16 observed searches.
-12. **F4-E4-T1-ST26 proposed next.** [Measure the picker costs](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st26--measure-the-cost-of-reaching-a-second-candidate)
-    before tuning or expanding the sample.
+12. **F4-E4-T1-ST26 complete.** The [timed replay](Commander-Runner-Qualification.md#cost-of-a-second-candidate)
+    found the first attempt consumed 97.3% of picker time through the
+    second check. Four of 12 produced scores. No second candidate ran.
+13. **F4-E4-T1-ST27 proposed next.** [Measure the first attempt by stage](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st27--locate-the-expensive-stages-of-the-first-attempt)
+    before tuning limits or expanding the sample.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

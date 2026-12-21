@@ -1,0 +1,78 @@
+"""Account for per-call picker observations between original-game progress snapshots."""
+from collections import Counter
+
+from resource_report import distribution
+
+FIELDS = {"mode", "requestedNanos", "budgetNanos", "limitNanos", "buildNanos", "firstNanos",
+          "firstStatus", "checkNanos", "gate", "reason", "rollouts", "decided"}
+FIRST = {"SCORED", "REVALIDATION_FAILED", "TARGET_FAILED", "NO_SCORE", "ROLLOUT_LIMIT", "ERROR"}
+
+
+def measure(call):
+    """Reconstruct the second-candidate projection from the picker's actual clock readings."""
+    if (not isinstance(call, dict) or call.keys() != FIELDS
+            or call["mode"] not in {"MAIN", "ATTACK", "RESPOND", "END_STEP", "BLOCKED"}
+            or type(call["decided"]) is not bool or not isinstance(call["reason"], str)):
+        raise ValueError("invalid picker observation")
+    for key, value in call.items():
+        if key.endswith("Nanos") or key == "rollouts":
+            if value is None and key not in ("rollouts", "requestedNanos"):
+                continue
+            if type(value) is not int or not 0 <= value < 2**63:
+                raise ValueError("invalid picker duration or rollout count")
+    budget, limit = call["budgetNanos"], call["limitNanos"]
+    build, first, check = call["buildNanos"], call["firstNanos"], call["checkNanos"]
+    gate = call["gate"]
+    if (budget is not None and (build is None or budget > call["requestedNanos"])
+            or limit != (2 * budget if budget else None)
+            or (first is None and call["firstStatus"] is not None)
+            or (first is not None and (limit is None or call["firstStatus"] not in FIRST))
+            or (first is None and call["rollouts"])
+            or (call["decided"] and not call["rollouts"])):
+        raise ValueError("inconsistent picker budget or first attempt")
+    if ((gate in {"TIME", "MEMORY", "MEMORY_BEFORE_FIRST"}) != (call["reason"] == "too-slow")
+            or (gate == "MEMORY_BEFORE_FIRST" and (first is not None or limit is None))
+            or (gate in {"TIME", "MEMORY"} and call["rollouts"] != 1)
+            or (call["reason"] == "too-slow" and call["decided"])):
+        raise ValueError("inconsistent picker stop")
+    result = dict(call, projectedNanos=None, remainingNanos=None, marginNanos=None)
+    if check is None:
+        if gate not in {"NOT_REACHED", "MEMORY_BEFORE_FIRST"} or call["rollouts"] > 1:
+            raise ValueError("missing second candidate check")
+    else:
+        if first is None or check < build + first or gate not in {"TIME", "MEMORY", "ALLOWED"}:
+            raise ValueError("inconsistent second candidate check")
+        projected = check + first
+        if (projected > limit) != (gate == "TIME"):
+            raise ValueError("second candidate projection contradicts stop")
+        result.update(projectedNanos=projected, remainingNanos=limit - check, marginNanos=limit - projected)
+    return result
+
+
+def interval(row, previous, totals, turn, elapsed):
+    """The cumulative seat counters must equal the previous counters plus exactly these returns."""
+    calls = row["pickerCalls"]
+    if not isinstance(calls, list):
+        raise ValueError("missing picker observations")
+    observed = [dict(measure(call), seat=row["seat"], turn=turn) for call in calls]
+    # The check includes build and first attempt. The projected second attempt need never run.
+    minimum = sum(c["checkNanos"] if c["checkNanos"] is not None
+                  else (c["buildNanos"] or 0) + (c["firstNanos"] or 0) for c in observed)
+    if minimum > elapsed:
+        raise ValueError("picker observations exceed turn interval")
+    reasons = Counter(call["reason"] for call in observed)
+    increments = {"returned": len(calls), "rollouts": sum(call["rollouts"] for call in observed),
+                  "decidedByRollouts": sum(call["decided"] for call in observed)}
+    increments.update({"reason:" + reason: n for reason, n in reasons.items()})
+    keys = increments.keys() | {k for k in totals if k.startswith("reason:")}
+    if any(totals.get(k, 0) != previous.get(k, 0) + increments.get(k, 0) for k in keys):
+        raise ValueError("picker observations disagree with cumulative search counters")
+    return observed
+
+
+def summarize_calls(calls):
+    return {"calls": calls, "gates": dict(Counter(c["gate"] for c in calls)),
+            "firstStatuses": dict(Counter(c["firstStatus"] for c in calls if c["firstStatus"] is not None)),
+            "durations": {key: distribution(c[key] for c in calls)
+                          for key in ("buildNanos", "firstNanos", "budgetNanos", "limitNanos", "checkNanos",
+                                      "projectedNanos", "remainingNanos", "marginNanos")}}

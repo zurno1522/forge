@@ -138,7 +138,8 @@ public final class CommanderBenchmarkChild {
         final Path output = Path.of(args[inspect ? 1 : 0]);
         try (BufferedWriter out = Files.newBufferedWriter(output, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
              var progress = new CommanderBenchmarkProgress(output, args[1], args[2], activity,
-                     !inspect && Boolean.getBoolean("forge.benchmark.progress"));
+                     !inspect && Boolean.getBoolean("forge.benchmark.progress"),
+                     !inspect && Boolean.getBoolean("forge.benchmark.searchTiming"));
              var subscription = game.observeEventEmission(event -> {
                  if (event instanceof GameEventTurnBegan turn) {
                      if (firstSeat[0] == 0) {

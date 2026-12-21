@@ -29,6 +29,7 @@ import forge.util.MyRandom;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.BooleanSupplier;
 import java.util.function.Predicate;
 
 /**
@@ -502,10 +503,17 @@ public final class FlatMonteCarloPicker {
 
     public static Result choose(final Player player, final List<SpellAbility> approved, final List<SpellAbility> extras,
                                 final Config cfg, final Predicate<SpellAbility> revalidate, final Mode mode) {
+        return choose(player, approved, extras, cfg, revalidate, mode, null);
+    }
+
+    public static Result choose(final Player player, final List<SpellAbility> approved, final List<SpellAbility> extras,
+                                final Config cfg, final Predicate<SpellAbility> revalidate, final Mode mode,
+                                final PickerTiming timing) {
+        if (timing != null) { timing.begin(mode, cfg.budgetNanos); }
         final long start = System.nanoTime();
         final SpellAbility heuristicChoice = approved.isEmpty() ? null : approved.get(0);
         try {
-            final Result result = chooseImpl(player, approved, extras, cfg, revalidate, start, mode);
+            final Result result = chooseImpl(player, approved, extras, cfg, revalidate, start, mode, null, timing);
             if (DEBUG) {
                 System.err.println(player + " " + result);
             }
@@ -522,21 +530,28 @@ public final class FlatMonteCarloPicker {
         }
     }
 
-    private static Result chooseImpl(final Player player, final List<SpellAbility> approved, final List<SpellAbility> extras,
-                                     final Config cfg, final Predicate<SpellAbility> revalidate, final long start,
-                                     final Mode mode) {
-        return chooseImpl(player, approved, extras, cfg, revalidate, start, mode, null);
+    // Keep the clock read, strict comparison and memory check in their original order.
+    static boolean canStartNext(long now, long estimate, long limit, BooleanSupplier memoryLow,
+                                long start, PickerTiming second) {
+        final boolean late = now + estimate > limit;
+        final boolean memory = !late && memoryLow.getAsBoolean();
+        if (second != null) {
+            second.checkNanos = now - start;
+            second.gate = late ? "TIME" : memory ? "MEMORY" : "ALLOWED";
+        }
+        return !late && !memory;
     }
 
     private static Result chooseImpl(final Player player, final List<SpellAbility> approved, final List<SpellAbility> extras,
                                      final Config cfg, final Predicate<SpellAbility> revalidate, final long start,
-                                     final Mode mode, final List<Candidate> prebuilt) {
+                                     final Mode mode, final List<Candidate> prebuilt, final PickerTiming timing) {
         final SpellAbility heuristicChoice = approved.isEmpty() ? null : approved.get(0);
         // When the heuristics approved nothing, "what they would do" is just passing: a discovered play then needs a
         // smaller margin than a play that has to beat the heuristics' own favourite.
         final int bonus0 = approved.isEmpty() && prebuilt == null ? cfg.heuristicBonus / 4 : cfg.heuristicBonus;
         final List<Candidate> cands = prebuilt != null ? prebuilt : buildCandidates(player, approved, extras, cfg, revalidate, mode);
         final long buildNanos = System.nanoTime() - start;
+        if (timing != null) { timing.buildNanos = buildNanos; }
         if (cands.size() < 2) {
             return Result.keepHeuristic(heuristicChoice, "single-candidate");
         }
@@ -545,11 +560,13 @@ public final class FlatMonteCarloPicker {
         }
 
         final long budget = Math.min(cfg.budgetNanos, AITimeoutTracker.remainingNanos() / 2);
+        if (timing != null) { timing.budgetNanos = Math.max(0, budget); }
         if (budget <= 0) {
             return Result.keepHeuristic(heuristicChoice, "no-time");
         }
         final long softDeadline = start + budget;
         final long hardDeadline = start + HARD_DEADLINE_FACTOR * budget;
+        if (timing != null) { timing.limitNanos = hardDeadline - start; }
         rolloutDeadlineNanos = start + ROLLOUT_DEADLINE_FACTOR * budget;
         final long baseSeed = MyRandom.getRandom().nextLong();
 
@@ -599,12 +616,13 @@ public final class FlatMonteCarloPicker {
                 if (rollouts > 0) {
                     // The second candidate is what makes a comparison possible at all, so it may use the hard limit.
                     final long limit = r == 0 && c == 1 || r == 1 ? hardDeadline : softDeadline;
-                    if (System.nanoTime() + maxRolloutNanos > limit) {
+                    if (!canStartNext(System.nanoTime(), maxRolloutNanos, limit, FlatMonteCarloPicker::lowMemory,
+                            start, r == 0 && c == 1 ? timing : null)) {
                         tooSlow = r == 0 && c < 2;
                         break rounds;
                     }
-                }
-                if (lowMemory()) {
+                } else if (lowMemory()) {
+                    if (timing != null) { timing.gate = "MEMORY_BEFORE_FIRST"; }
                     tooSlow = r == 0 && c < 2;
                     break rounds;
                 }
@@ -612,9 +630,17 @@ public final class FlatMonteCarloPicker {
                 final Candidate cand = cands.get(c);
                 final boolean stillWanted = cand.isHold() || cand.extra || revalidate == null || revalidate.test(cand.sa);
                 final boolean aimed = stillWanted && (cand.target == null || applyTarget(cand.sa, cand.target));
-                final Long value = !aimed ? null : rollout(player, cand, seed, rcfg, playoutPlays, mode);
+                final Long value = !aimed ? null : rollout(player, cand, seed, rcfg, playoutPlays, mode,
+                        rollouts == 0 ? timing : null);
                 maxRolloutNanos = Math.max(maxRolloutNanos, System.nanoTime() - t0);
                 rollouts++;
+                if (rollouts == 1 && timing != null) {
+                    timing.firstNanos = maxRolloutNanos;
+                    if (timing.firstStatus == null) {
+                        timing.firstStatus = value != null ? "SCORED" : !stillWanted ? "REVALIDATION_FAILED"
+                                : !aimed ? "TARGET_FAILED" : "NO_SCORE";
+                    }
+                }
                 if (rollouts == 1 && value != null && cfg.scaleToDevice) {
                     limitN = Math.min(limitN, affordableLines(softDeadline - System.nanoTime(), maxRolloutNanos,
                             cfg.rolloutsPerCandidate, n));
@@ -1647,7 +1673,7 @@ public final class FlatMonteCarloPicker {
      * @return the value of the position reached, or null if this candidate cannot be simulated
      */
     private static Long rollout(final Player player, final Candidate cand, final long seed, final Config cfg,
-                                final int playoutPlays, final Mode mode) {
+                                final int playoutPlays, final Mode mode, final PickerTiming first) {
         TOTAL_ROLLOUTS.incrementAndGet();
         final Random savedRandom = MyRandom.getRandom();
         try {
@@ -1682,15 +1708,18 @@ public final class FlatMonteCarloPicker {
         } catch (final AITimeoutTracker.Expired e) {
             throw e;
         } catch (final RolloutTooSlow e) {
+            if (first != null) { first.firstStatus = "ROLLOUT_LIMIT"; }
             lastRolloutProblem = "slow";
             return null;
         } catch (final RuntimeException e) {
             reportFailure(e);
+            if (first != null) { first.firstStatus = "ERROR"; }
             lastRolloutProblem = "error";
             return null;
         } catch (final StackOverflowError | OutOfMemoryError e) {
             // A runaway copy must not kill the real game either (Android has small heaps).
             reportFailure(new RuntimeException(e));
+            if (first != null) { first.firstStatus = "ERROR"; }
             lastRolloutProblem = "error";
             return null;
         } finally {
@@ -1737,13 +1766,20 @@ public final class FlatMonteCarloPicker {
      * @return the verdict; {@link Result#attackers} is the set to attack with when rollouts decided, otherwise null
      */
     public static Result chooseAttack(final Player player, final forge.game.combat.Combat combat, final Config cfg) {
+        return chooseAttack(player, combat, cfg, null);
+    }
+
+    public static Result chooseAttack(final Player player, final forge.game.combat.Combat combat, final Config cfg,
+                                      final PickerTiming timing) {
+        if (timing != null) { timing.begin(Mode.ATTACK, cfg.budgetNanos); }
         final long start = System.nanoTime();
         try {
             final List<Candidate> cands = buildAttackCandidates(player, combat);
             if (cands.size() < 2) {
+                if (timing != null) { timing.buildNanos = System.nanoTime() - start; }
                 return Result.keepHeuristic(null, "single-candidate");
             }
-            return chooseImpl(player, new ArrayList<>(), new ArrayList<>(), cfg, null, start, Mode.ATTACK, cands);
+            return chooseImpl(player, new ArrayList<>(), new ArrayList<>(), cfg, null, start, Mode.ATTACK, cands, timing);
         } catch (final AITimeoutTracker.Expired e) {
             return new Result(null, false, false, 0, 0, System.nanoTime() - start, "deadline");
         } catch (final RuntimeException e) {

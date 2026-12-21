@@ -1,0 +1,559 @@
+{
+  "scope": "Single exposed development assignment. Unobserved work stays unknown. Timing observations are outside the parent receipt.",
+  "base": "5a35a2a851d",
+  "sourceSha256": {
+    "forge-ai/src/main/java/forge/ai/AiController.java": "506850d32a3b78e12827f66e4aa56524bd16fe5ee852cbb93a82a0527aedaf64",
+    "forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java": "b3f34149f60a976b9b2dcdb65a5dfde1dc002c67c2d1081f7f666d08905556f1",
+    "forge-ai/src/main/java/forge/ai/simulation/PickerTiming.java": "b9c9147fde272a80f8ad15ae3d75093f0f111c5db59bcca2d592bc6683b434ef",
+    "forge-gui-desktop/src/main/java/forge/view/CommanderBenchmarkChild.java": "11a0733112f194475cf10c2cef46bf223db2c51c20d6a36b9d0629b01c2a2702",
+    "forge-gui-desktop/src/main/java/forge/view/CommanderBenchmarkProgress.java": "070348c923c23664cc77fd6293b7cbabbd031964f81d9301c7a78b7c6c068b0b"
+  },
+  "classPathDigest": "f285e49f4f8462afdd64ae82dd01dcba2eeb9a6c911dcee9dfc3aec8c75fbb26",
+  "modules": {
+    "forge-gui-desktop.jar": "1361f8092d27b15521b28d227f81b66d6820a265794d921c06f608ced8357cca",
+    "forge-core.jar": "b81596fbaefd3314b91eece8d30f4fd6ddd2646fa0b14306d71a5d8f5dfe05fe",
+    "forge-game.jar": "1e74390ef10946759f79bb37226147f6bade23f811c324ff5ef4a0cfc2dd6c55",
+    "forge-ai.jar": "59024a716e056d46ac4ec8f58c18236e83e761b92bbbe840f4175b8ad04ab922",
+    "forge-gui.jar": "e92760f61948fb1ca9688806a048c2c71e41a88a9702313406ab4ca5f4041444"
+  },
+  "inspectionDigest": "831898cd69d90136503b9c632d8be60341580ddea80ced44fdca48a59b82a53b",
+  "jvm": {
+    "availableProcessors": 2,
+    "maxHeapBytes": 1073741824,
+    "runtimeVersion": "21.0.12.1+1-1-deb13u1-Debian",
+    "vmName": "OpenJDK 64-Bit Server VM"
+  },
+  "limits": {
+    "gameSeconds": 180,
+    "wallSeconds": 240,
+    "cleanupSeconds": 8
+  },
+  "plan": {
+    "version": "COMMANDER_PLAN_V1",
+    "executionConfigDigest": "4735ff39aaa32ad7476ddeaec4274841c156e04314e30878b98f4f9c5fac1978",
+    "decks": [
+      "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+      "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+      "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5",
+      "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0"
+    ],
+    "partition": "development",
+    "condition": "H/M",
+    "excludedSeeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      41,
+      51,
+      123,
+      7451,
+      12001,
+      12031,
+      12032,
+      12041,
+      12045,
+      12052,
+      12061,
+      12062,
+      12063,
+      12064,
+      12065,
+      12066,
+      12067,
+      12069,
+      12071,
+      12073,
+      12074,
+      12081,
+      12082,
+      12091,
+      12092,
+      12101,
+      12111,
+      12112,
+      12121,
+      12122,
+      12123,
+      12124,
+      12125,
+      12127,
+      12128,
+      12129,
+      12131,
+      13001,
+      31002,
+      31003,
+      31004,
+      31009,
+      31010,
+      112345,
+      12051301,
+      12051302,
+      614738025139,
+      17163255244618,
+      26668192293484,
+      33479277316707,
+      62798860865694,
+      78756303883940,
+      80751215571238,
+      108907648912180,
+      116477620136340,
+      116483218645639,
+      173614750875403,
+      206498640024586,
+      234324971772893,
+      238923460962258,
+      253290263460188,
+      263777206832326,
+      272668445828692
+    ],
+    "blocks": [
+      {
+        "seed": 152906491004734,
+        "opponentOrder": 4,
+        "candidateFirst": false
+      }
+    ]
+  },
+  "slot": {
+    "id": "0/0/candidate",
+    "block": 0,
+    "rotation": 0,
+    "arm": "candidate",
+    "seed": 152906491004734,
+    "seats": [
+      "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+      "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0",
+      "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+      "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5"
+    ],
+    "focalSeat": 1,
+    "policies": [
+      "M",
+      "H",
+      "H",
+      "H"
+    ]
+  },
+  "unplayed": [
+    "0/0/control",
+    "0/1/candidate",
+    "0/1/control",
+    "0/2/control",
+    "0/2/candidate",
+    "0/3/candidate",
+    "0/3/control"
+  ],
+  "receipt": {
+    "version": "COMMANDER_ATTEMPT_V1",
+    "planDigest": "9fd30baf9ee71e796ec320817e1e656f1eb0cde7cdac41c14601c9d3d41a41b1",
+    "result": {
+      "id": "0/0/candidate",
+      "status": "TIMEOUT",
+      "outcome": null,
+      "winnerSeat": null,
+      "startingSeat": 1
+    },
+    "process": {
+      "version": "COMMANDER_PROCESS_V1",
+      "host": {
+        "os": "Linux",
+        "kernel": "6.18.64",
+        "architecture": "x86_64",
+        "affinityCpuCount": 3,
+        "cgroupV2Limits": [
+          {
+            "cpu.max": "200000 100000",
+            "memory.max": "8589934592"
+          }
+        ]
+      },
+      "userCpuSeconds": 334.308545,
+      "systemCpuSeconds": 23.663011,
+      "largestChildMaxRssKiB": 926616,
+      "exitCode": -9,
+      "wallTimeout": false,
+      "gameTimeout": true,
+      "launchToGameSeconds": 41.58862001699163,
+      "descendantsReaped": 0,
+      "launchToReapSeconds": 221.78936339198845,
+      "supervisorCleanupSeconds": 0.17276937700808048,
+      "slotPreparationSeconds": 5.165305753995199
+    },
+    "childSha256": "dfc96ef50e802b5cc021d47b0de71636263546c3310925eb8b18f0d8f58da1be"
+  },
+  "logs": {
+    "id": "0/0/candidate",
+    "arm": "candidate",
+    "status": "TIMEOUT",
+    "searchSeats": null,
+    "unverifiedFailureLines": 0,
+    "unverifiedEvaluationTimeouts": []
+  },
+  "progress": {
+    "progressSha256": "5dc3d64d85b90f026a944d809429a4fef5ddc1ea6cec0172b35de53d16b0d04a",
+    "partialTailBytes": 0,
+    "turnsObserved": 35,
+    "finalSearchVerified": false,
+    "lastSnapshot": {
+      "id": "0/0/candidate",
+      "turn": 35,
+      "priorWriteNanos": 79165843,
+      "activity": [
+        {
+          "seat": 1,
+          "priorityCalls": 425,
+          "search": {
+            "rollouts": 12,
+            "decidedByRollouts": 0,
+            "started": 12,
+            "returned": 12,
+            "returnedReasons": {
+              "too-slow": 12
+            }
+          },
+          "pickerCalls": []
+        },
+        {
+          "seat": 2,
+          "priorityCalls": 424,
+          "search": {
+            "rollouts": 0,
+            "decidedByRollouts": 0,
+            "started": 0,
+            "returned": 0,
+            "returnedReasons": {}
+          },
+          "pickerCalls": []
+        },
+        {
+          "seat": 3,
+          "priorityCalls": 413,
+          "search": {
+            "rollouts": 0,
+            "decidedByRollouts": 0,
+            "started": 0,
+            "returned": 0,
+            "returnedReasons": {}
+          },
+          "pickerCalls": []
+        },
+        {
+          "seat": 4,
+          "priorityCalls": 418,
+          "search": {
+            "rollouts": 0,
+            "decidedByRollouts": 0,
+            "started": 0,
+            "returned": 0,
+            "returnedReasons": {}
+          },
+          "pickerCalls": []
+        }
+      ],
+      "kind": "TURN_BEGAN",
+      "elapsedNanos": 179841984061,
+      "version": "COMMANDER_PROGRESS_V2",
+      "planDigest": "9fd30baf9ee71e796ec320817e1e656f1eb0cde7cdac41c14601c9d3d41a41b1",
+      "seat": 3
+    },
+    "pickerTiming": {
+      "calls": [
+        {
+          "mode": "MAIN",
+          "requestedNanos": 450000000,
+          "buildNanos": 1462573,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "firstNanos": 1279347336,
+          "firstStatus": "ROLLOUT_LIMIT",
+          "checkNanos": 1284538257,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "rollouts": 1,
+          "decided": false,
+          "projectedNanos": 2563885593,
+          "remainingNanos": -384538257,
+          "marginNanos": -1663885593,
+          "seat": 1,
+          "turn": 1
+        },
+        {
+          "mode": "MAIN",
+          "requestedNanos": 450000000,
+          "buildNanos": 50430,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "firstNanos": 1094523582,
+          "firstStatus": "ROLLOUT_LIMIT",
+          "checkNanos": 1094670910,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "rollouts": 1,
+          "decided": false,
+          "projectedNanos": 2189194492,
+          "remainingNanos": -194670910,
+          "marginNanos": -1289194492,
+          "seat": 1,
+          "turn": 5
+        },
+        {
+          "mode": "MAIN",
+          "requestedNanos": 450000000,
+          "buildNanos": 212297870,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "firstNanos": 821337830,
+          "firstStatus": "ROLLOUT_LIMIT",
+          "checkNanos": 1033732043,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "rollouts": 1,
+          "decided": false,
+          "projectedNanos": 1855069873,
+          "remainingNanos": -133732043,
+          "marginNanos": -955069873,
+          "seat": 1,
+          "turn": 5
+        },
+        {
+          "mode": "MAIN",
+          "requestedNanos": 450000000,
+          "buildNanos": 50498,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "firstNanos": 947085896,
+          "firstStatus": "ROLLOUT_LIMIT",
+          "checkNanos": 947224904,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "rollouts": 1,
+          "decided": false,
+          "projectedNanos": 1894310800,
+          "remainingNanos": -47224904,
+          "marginNanos": -994310800,
+          "seat": 1,
+          "turn": 9
+        },
+        {
+          "mode": "MAIN",
+          "requestedNanos": 450000000,
+          "buildNanos": 51471,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "firstNanos": 1057897901,
+          "firstStatus": "ROLLOUT_LIMIT",
+          "checkNanos": 1058126376,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "rollouts": 1,
+          "decided": false,
+          "projectedNanos": 2116024277,
+          "remainingNanos": -158126376,
+          "marginNanos": -1216024277,
+          "seat": 1,
+          "turn": 13
+        },
+        {
+          "mode": "MAIN",
+          "requestedNanos": 450000000,
+          "buildNanos": 3589328,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "firstNanos": 740062811,
+          "firstStatus": "SCORED",
+          "checkNanos": 743737619,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "rollouts": 1,
+          "decided": false,
+          "projectedNanos": 1483800430,
+          "remainingNanos": 156262381,
+          "marginNanos": -583800430,
+          "seat": 1,
+          "turn": 13
+        },
+        {
+          "mode": "MAIN",
+          "requestedNanos": 198131914,
+          "buildNanos": 98781068,
+          "budgetNanos": 198131914,
+          "limitNanos": 396263828,
+          "firstNanos": 635010845,
+          "firstStatus": "ROLLOUT_LIMIT",
+          "checkNanos": 733897038,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "rollouts": 1,
+          "decided": false,
+          "projectedNanos": 1368907883,
+          "remainingNanos": -337633210,
+          "marginNanos": -972644055,
+          "seat": 1,
+          "turn": 13
+        },
+        {
+          "mode": "MAIN",
+          "requestedNanos": 450000000,
+          "buildNanos": 49430,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "firstNanos": 1002626743,
+          "firstStatus": "ROLLOUT_LIMIT",
+          "checkNanos": 1002773601,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "rollouts": 1,
+          "decided": false,
+          "projectedNanos": 2005400344,
+          "remainingNanos": -102773601,
+          "marginNanos": -1105400344,
+          "seat": 1,
+          "turn": 17
+        },
+        {
+          "mode": "RESPOND",
+          "requestedNanos": 450000000,
+          "buildNanos": 29911,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "firstNanos": 772561119,
+          "firstStatus": "SCORED",
+          "checkNanos": 772632808,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "rollouts": 1,
+          "decided": false,
+          "projectedNanos": 1545193927,
+          "remainingNanos": 127367192,
+          "marginNanos": -645193927,
+          "seat": 1,
+          "turn": 23
+        },
+        {
+          "mode": "RESPOND",
+          "requestedNanos": 450000000,
+          "buildNanos": 38575,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "firstNanos": 993039911,
+          "firstStatus": "SCORED",
+          "checkNanos": 993144917,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "rollouts": 1,
+          "decided": false,
+          "projectedNanos": 1986184828,
+          "remainingNanos": -93144917,
+          "marginNanos": -1086184828,
+          "seat": 1,
+          "turn": 24
+        },
+        {
+          "mode": "RESPOND",
+          "requestedNanos": 450000000,
+          "buildNanos": 391629,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "firstNanos": 1106148747,
+          "firstStatus": "SCORED",
+          "checkNanos": 1106598987,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "rollouts": 1,
+          "decided": false,
+          "projectedNanos": 2212747734,
+          "remainingNanos": -206598987,
+          "marginNanos": -1312747734,
+          "seat": 1,
+          "turn": 24
+        },
+        {
+          "mode": "MAIN",
+          "requestedNanos": 450000000,
+          "buildNanos": 43342,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "firstNanos": 1228470275,
+          "firstStatus": "ROLLOUT_LIMIT",
+          "checkNanos": 1228597384,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "rollouts": 1,
+          "decided": false,
+          "projectedNanos": 2457067659,
+          "remainingNanos": -328597384,
+          "marginNanos": -1557067659,
+          "seat": 1,
+          "turn": 25
+        }
+      ],
+      "gates": {
+        "TIME": 12
+      },
+      "firstStatuses": {
+        "ROLLOUT_LIMIT": 8,
+        "SCORED": 4
+      },
+      "durations": {
+        "buildNanos": {
+          "observed": 12,
+          "median": 50984.5,
+          "p95": 212297870,
+          "maximum": 212297870
+        },
+        "firstNanos": {
+          "observed": 12,
+          "median": 997833327.0,
+          "p95": 1279347336,
+          "maximum": 1279347336
+        },
+        "budgetNanos": {
+          "observed": 12,
+          "median": 450000000.0,
+          "p95": 450000000,
+          "maximum": 450000000
+        },
+        "limitNanos": {
+          "observed": 12,
+          "median": 900000000.0,
+          "p95": 900000000,
+          "maximum": 900000000
+        },
+        "checkNanos": {
+          "observed": 12,
+          "median": 1018252822.0,
+          "p95": 1284538257,
+          "maximum": 1284538257
+        },
+        "projectedNanos": {
+          "observed": 12,
+          "median": 1995792586.0,
+          "p95": 2563885593,
+          "maximum": 2563885593
+        },
+        "remainingNanos": {
+          "observed": 12,
+          "median": -145929209.5,
+          "p95": 156262381,
+          "maximum": 156262381
+        },
+        "marginNanos": {
+          "observed": 12,
+          "median": -1095792586.0,
+          "p95": -583800430,
+          "maximum": -583800430
+        }
+      }
+    }
+  }
+}
