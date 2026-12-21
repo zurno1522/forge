@@ -1601,7 +1601,7 @@ comparison after the measured cost work.
 
 ## F4-E4-T1-ST34 · Test reuse of a single land prediction
 
-**Proposed after the current reviews.** First check whether omitting the
+First check whether omitting the
 second prediction for a single option changes observable state. Compare
 eligible effect identities and order, stored traits, ability controllers,
 actual land selection and fallback with conditional, granted, removed
@@ -1609,11 +1609,26 @@ and competing effects. Retain the current path on any disagreement.
 Only then measure the same exposed heuristic control and call counts.
 No cross-branch or cross-decision cache is proposed.
 
+**ST34 complete for the [isolated planner trial](Commander-Runner-Qualification.md#reusing-one-land-prediction).**
+The nine positions matched with 76 fewer planner calls. The replays
+do not establish a reliable game speedup. ST36 owns the remaining
+behavior and performance checks before a production decision.
+
 ## F4-E4-T1-ST35 · Investigate immutable printed card preparation
 
-**Proposed after ST34.** Identify repeated parsing of immutable inputs
+**Selected after ST34.** Identify repeated parsing of immutable inputs
 that could be avoided without sharing any mutable game state. Verify
 ST29's isolation checks including attached cards, pending targets,
 commander state and hidden shuffles. Require parity on ST31 before
 comparing later-copy timings and successful candidate comparisons on
 the exposed assignment. Stop if no safe boundary or benefit is found.
+
+## F4-E4-T1-ST36 · Validate the land planner change before adoption
+
+**Proposed after ST35.** Preserve the original name read before the
+predicate and the debug path. Turn the conditional, duplicate and
+competing effect checks into regressions for a production candidate.
+Compare repeated original and trial runs in alternating order on
+exposed seeds, separating startup and gameplay. Compare actual choices
+and fallback, time in planning and game completion. Reject on unexplained
+behavior changes or insufficient repeatable benefit. No shared cache.

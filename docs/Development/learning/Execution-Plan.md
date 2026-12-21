@@ -80,10 +80,12 @@ challenge matchups can support development without proving comparable power.
     failed 13 of 26 tests. Keep the factory path.
 19. **F4-E4-T1-ST33 complete.** [Review of 42 recorded decisions](Commander-Runner-Qualification.md#should-copying-count-against-the-rollout-budget)
     supports keeping copy time charged to the decision.
-20. **F4-E4-T1-ST34 proposed.** [Test reuse of a single land prediction](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st34--test-reuse-of-a-single-land-prediction)
-    only after checking for observable side effects.
-21. **F4-E4-T1-ST35 proposed.** [Investigate immutable printed card preparation](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st35--investigate-immutable-printed-card-preparation)
+20. **F4-E4-T1-ST34 complete.** The [isolated planner trial](Commander-Runner-Qualification.md#reusing-one-land-prediction)
+    preserved nine decisions and reduced planner predictions from 154 to 78.
+21. **F4-E4-T1-ST35 selected after ST34.** [Investigate immutable printed card preparation](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st35--investigate-immutable-printed-card-preparation)
     with fresh per-game instances and copy fidelity checks.
+22. **F4-E4-T1-ST36 proposed.** [Validate the land planner change before adoption](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st36--validate-the-land-planner-change-before-adoption)
+    with regression tests and repeated comparisons in alternating order.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

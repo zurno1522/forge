@@ -1179,6 +1179,96 @@ completed comparisons, fallback reasons, AI session expirations and
 finished games at unchanged outer deadlines against the charged baseline.
 ST3 retains calibration. No timing policy has changed.
 
+### Reusing one land prediction
+
+**F4-E4-T1-ST34.** A single prediction per option merits a follow-up.
+The [fixture observations and control replays](../assessments/F4-E4-T1/clash-land-trial.json)
+cover a temporary build only. The shipping planner is unchanged.
+
+In both `LandPlanner.choose` and `bestFuture`, the trial stored
+`entersTapped.test(land)` in a loop-local boolean. It used that value in
+the deduplication key and, for accepted options, scheduled the source
+at `turn + (tapped ? 1 : 0)` via `addSources`. The first turn is zero.
+It removed the second call in `addLand`. It retained no answers across
+iterations, recursion, fallback or later decisions. Debug output was off.
+
+#### Behavior before timing
+
+Run the ST32 first-main-phase position with one Plains and two land
+options unless specified. Use fresh games with random seed 994 for
+each variant. Observe the real `AiController.chooseBestLandToPlay`,
+recording the effects returned by the handler in order before checking
+the tap conditions. Distinguish land instances by input position and
+replacement IDs by first appearance within a game. The archive lists
+distinct ordered observations for each fixture.
+
+| Position | Original planner calls | Trial calls | Additional fallback calls per variant |
+| --- | ---: | ---: | ---: |
+| One Plains | 8 | 4 | 0 |
+| Two Plains | 8 | 4 | 2 |
+| Add Forest and Island to hand | 80 | 40 | 0 |
+| Add another Mountain to hand | 18 | 10 | 0 |
+| Grant Mountain a tapped-entry effect | 8 | 4 | 2 |
+| Remove the grant before planning | 8 | 4 | 0 |
+| Grant tapped entry and hexproof to lands via a continuous effect | 8 | 4 | 2 |
+| Opposing Root Maze and Kismet | 8 | 4 | 2 |
+| Opposing Blood Moon | 8 | 4 | 2 |
+
+All nine pairs agreed on the planner result, final physical card,
+fallback queries, eligible effects and order, stored replacements and
+keywords, hosts, final activating players, timestamp change and next
+random draw. The planner chose the first Mountain or deferred, in
+which case the caller chose Cinder Glade. Duplicate options still
+require a prediction to identify them. The totals were 154 versus 78
+planner calls plus ten fallback calls on each side.
+
+Prediction has side effects. In the competing case the first check
+assigned Root Maze's tap ability to the opponent. The original second
+check therefore saw that player already set. Both paths finished with
+the same assignment. This evidence covers the observed state only.
+
+#### Exposed control replays
+
+Recompile the trial with the ST27 classpath and `javac --release 17
+-proc:none`. Compare every unpacked AI jar entry. Only
+`forge/ai/LandPlanner.class` differed. No fixture observers ran in
+the games. Run the [ST30 control](#replacement-effect-lookup-with-and-without-monte-carlo)
+with the trial, then repeat with the original jar in another fresh
+process. Keep seed 152906491004734, rotation 0, four heuristic seats,
+1 GiB heap, two processors, 180 s game and 240 s process limits.
+Use JFR profile at depth 128 with dump on exit or request a live stop
+by 169 s after release or 228 s after supervisor launch, whichever
+comes first.
+
+The three runs agreed on the active seat and all per-seat activity
+counters at each of the first 23 turn starts, including 1,038 priority
+calls by the start of turn 23. Those counters cannot prove identical
+actions. Count Java execution samples from release until that turn's
+elapsed time, using the release file timestamp as an approximate origin.
+Each sample column after the first is a subset of the preceding one.
+
+| Build | Seconds to turn 23 | Java samples | Replacement lookup | Via land prediction | Via planner | Via addLand |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Earlier original | 148.11 | 5,206 | 1,871 | 644 | 607 | 287 |
+| Trial | 65.27 | 2,453 | 823 | 219 | 197 | 0 |
+| Fresh original | 70.31 | 2,879 | 1,054 | 410 | 387 | 184 |
+
+Both fresh runs finished on turn 36 with seat 3 winning. All 37
+snapshots matched on turn, seat and activity, ending at 1,792 priority
+calls. Across each full game the land prediction lookup appeared in
+266 of 6,576 samples (4.0%) in the trial and 502 of 6,848 (7.3%) in
+the fresh original. Gameplay took 149.23 s and 150.72 s respectively.
+Launch to release took 28.42 s and 28.69 s. Total process CPU time
+was essentially equal at 305.41 s and 305.27 s.
+
+The earlier original took 66.98 s to start and hit the process deadline.
+The fresh original also finished, so the trial cannot be credited with
+preventing that timeout. A single pair on one exposed seed cannot
+establish a speedup. ST36 should check actual choices and repeat the
+comparison in alternating order. Preserve the original name read before
+the predicate in a production candidate. The trial reads it afterwards.
+No new qualification samples, Monte Carlo results or budget changes.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

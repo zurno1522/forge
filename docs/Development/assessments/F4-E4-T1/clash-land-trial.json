@@ -1,0 +1,720 @@
+{
+  "scope": "Temporary LandPlanner trial. Trial and original planner on the same exposed heuristic slot, no qualification or policy change. Stable effect labels use first-seen ordinals within each fixture.",
+  "baselineJarSha256": "23c6fc554916d61c4743b8f9f04ad50fb7f802857de6993d02c5412550671852",
+  "trialJarSha256": "f81a1597c9fdfb244ca116a2a0631753aabc43b95ed68eb47d57b1dd6561a3b1",
+  "changedClasses": [
+    "forge/ai/LandPlanner.class"
+  ],
+  "trialSourceSha256": "a13de565af4fc68f5ad74a2d50c729fec6d3bbf2b1d93cc6332fc0aeddb46eee",
+  "positions": {
+    "compete": {
+      "baseline": 8,
+      "trial": 4,
+      "fallback": 2,
+      "planner": "none",
+      "selected": "Cinder Glade#0",
+      "stateMatches": true,
+      "eligible": [
+        "Cinder Glade#0[Root Maze#-1/0/Moved/Other/false/Tap-Root Maze#-1-unset, Kismet#-1/1/Moved/Other/false/Tap-Kismet#-1-unset, Cinder Glade#0/2/Moved/Other/false/Tap-Cinder Glade#0-unset]",
+        "Mountain#1[Root Maze#-1/0/Moved/Other/false/Tap-Root Maze#-1-opp, Kismet#-1/1/Moved/Other/false/Tap-Kismet#-1-unset]",
+        "Cinder Glade#0[Root Maze#-1/0/Moved/Other/false/Tap-Root Maze#-1-opp, Kismet#-1/1/Moved/Other/false/Tap-Kismet#-1-unset, Cinder Glade#0/2/Moved/Other/false/Tap-Cinder Glade#0-unset]"
+      ],
+      "start": "[Root Maze#-1:Battlefield:false:[Root Maze#-1/0/Moved/Other/false/Tap-Root Maze#-1-unset]:[]:[], Kismet#-1:Battlefield:false:[Kismet#-1/1/Moved/Other/false/Tap-Kismet#-1-unset]:[]:[], Lightning Bolt#-1:Hand:false:[]:[]:[], Cinder Glade#0:Hand:false:[Cinder Glade#0/2/Moved/Other/false/Tap-Cinder Glade#0-unset]:[]:[], Mountain#1:Hand:false:[]:[]:[], Plains#-1:Battlefield:false:[]:[]:[]]",
+      "end": "[Root Maze#-1:Battlefield:false:[Root Maze#-1/0/Moved/Other/false/Tap-Root Maze#-1-opp]:[]:[], Kismet#-1:Battlefield:false:[Kismet#-1/1/Moved/Other/false/Tap-Kismet#-1-unset]:[]:[], Lightning Bolt#-1:Hand:false:[]:[]:[], Cinder Glade#0:Hand:false:[Cinder Glade#0/2/Moved/Other/false/Tap-Cinder Glade#0-unset]:[]:[], Mountain#1:Hand:false:[]:[]:[], Plains#-1:Battlefield:false:[]:[]:[]]",
+      "timestampDelta": 0,
+      "sameNextRandomDraw": true
+    },
+    "duplicate": {
+      "baseline": 18,
+      "trial": 10,
+      "fallback": 0,
+      "planner": "Mountain#1",
+      "selected": "Mountain#1",
+      "stateMatches": true,
+      "eligible": [
+        "Cinder Glade#0[Cinder Glade#0/0/Moved/Other/false/Tap-Cinder Glade#0-unset]",
+        "Mountain#1[]",
+        "Mountain#2[]"
+      ],
+      "start": "[Lightning Bolt#-1:Hand:false:[]:[]:[], Cinder Glade#0:Hand:false:[Cinder Glade#0/0/Moved/Other/false/Tap-Cinder Glade#0-unset]:[]:[], Mountain#1:Hand:false:[]:[]:[], Mountain#2:Hand:false:[]:[]:[], Plains#-1:Battlefield:false:[]:[]:[]]",
+      "end": "[Lightning Bolt#-1:Hand:false:[]:[]:[], Cinder Glade#0:Hand:false:[Cinder Glade#0/0/Moved/Other/false/Tap-Cinder Glade#0-unset]:[]:[], Mountain#1:Hand:false:[]:[]:[], Mountain#2:Hand:false:[]:[]:[], Plains#-1:Battlefield:false:[]:[]:[]]",
+      "timestampDelta": 0,
+      "sameNextRandomDraw": true
+    },
+    "four": {
+      "baseline": 80,
+      "trial": 40,
+      "fallback": 0,
+      "planner": "Mountain#1",
+      "selected": "Mountain#1",
+      "stateMatches": true,
+      "eligible": [
+        "Cinder Glade#0[Cinder Glade#0/0/Moved/Other/false/Tap-Cinder Glade#0-unset]",
+        "Mountain#1[]",
+        "Forest#2[]",
+        "Island#3[]"
+      ],
+      "start": "[Lightning Bolt#-1:Hand:false:[]:[]:[], Cinder Glade#0:Hand:false:[Cinder Glade#0/0/Moved/Other/false/Tap-Cinder Glade#0-unset]:[]:[], Mountain#1:Hand:false:[]:[]:[], Forest#2:Hand:false:[]:[]:[], Island#3:Hand:false:[]:[]:[], Plains#-1:Battlefield:false:[]:[]:[]]",
+      "end": "[Lightning Bolt#-1:Hand:false:[]:[]:[], Cinder Glade#0:Hand:false:[Cinder Glade#0/0/Moved/Other/false/Tap-Cinder Glade#0-unset]:[]:[], Mountain#1:Hand:false:[]:[]:[], Forest#2:Hand:false:[]:[]:[], Island#3:Hand:false:[]:[]:[], Plains#-1:Battlefield:false:[]:[]:[]]",
+      "timestampDelta": 0,
+      "sameNextRandomDraw": true
+    },
+    "grant": {
+      "baseline": 8,
+      "trial": 4,
+      "fallback": 2,
+      "planner": "none",
+      "selected": "Cinder Glade#0",
+      "stateMatches": true,
+      "eligible": [
+        "Cinder Glade#0[Cinder Glade#0/0/Moved/Other/false/Tap-Cinder Glade#0-unset]",
+        "Mountain#1[Mountain#1/1/Moved/Other/false/Tap-Mountain#1-unset]"
+      ],
+      "start": "[Lightning Bolt#-1:Hand:false:[]:[]:[], Cinder Glade#0:Hand:false:[Cinder Glade#0/0/Moved/Other/false/Tap-Cinder Glade#0-unset]:[]:[], Mountain#1:Hand:false:[Mountain#1/1/Moved/Other/false/Tap-Mountain#1-unset]:[]:[], Plains#-1:Battlefield:false:[]:[]:[]]",
+      "end": "[Lightning Bolt#-1:Hand:false:[]:[]:[], Cinder Glade#0:Hand:false:[Cinder Glade#0/0/Moved/Other/false/Tap-Cinder Glade#0-unset]:[]:[], Mountain#1:Hand:false:[Mountain#1/1/Moved/Other/false/Tap-Mountain#1-unset]:[]:[], Plains#-1:Battlefield:false:[]:[]:[]]",
+      "timestampDelta": 0,
+      "sameNextRandomDraw": true
+    },
+    "moon": {
+      "baseline": 8,
+      "trial": 4,
+      "fallback": 2,
+      "planner": "none",
+      "selected": "Cinder Glade#0",
+      "stateMatches": true,
+      "eligible": [
+        "Cinder Glade#0[]",
+        "Mountain#1[]"
+      ],
+      "start": "[Blood Moon#-1:Battlefield:false:[]:[]:[], Lightning Bolt#-1:Hand:false:[]:[]:[], Cinder Glade#0:Hand:false:[Cinder Glade#0/0/Moved/Other/false/Tap-Cinder Glade#0-unset]:[]:[], Mountain#1:Hand:false:[]:[]:[], Plains#-1:Battlefield:false:[]:[]:[]]",
+      "end": "[Blood Moon#-1:Battlefield:false:[]:[]:[], Lightning Bolt#-1:Hand:false:[]:[]:[], Cinder Glade#0:Hand:false:[Cinder Glade#0/0/Moved/Other/false/Tap-Cinder Glade#0-unset]:[]:[], Mountain#1:Hand:false:[]:[]:[], Plains#-1:Battlefield:false:[]:[]:[]]",
+      "timestampDelta": 0,
+      "sameNextRandomDraw": true
+    },
+    "one": {
+      "baseline": 8,
+      "trial": 4,
+      "fallback": 0,
+      "planner": "Mountain#1",
+      "selected": "Mountain#1",
+      "stateMatches": true,
+      "eligible": [
+        "Cinder Glade#0[Cinder Glade#0/0/Moved/Other/false/Tap-Cinder Glade#0-unset]",
+        "Mountain#1[]"
+      ],
+      "start": "[Lightning Bolt#-1:Hand:false:[]:[]:[], Cinder Glade#0:Hand:false:[Cinder Glade#0/0/Moved/Other/false/Tap-Cinder Glade#0-unset]:[]:[], Mountain#1:Hand:false:[]:[]:[], Plains#-1:Battlefield:false:[]:[]:[]]",
+      "end": "[Lightning Bolt#-1:Hand:false:[]:[]:[], Cinder Glade#0:Hand:false:[Cinder Glade#0/0/Moved/Other/false/Tap-Cinder Glade#0-unset]:[]:[], Mountain#1:Hand:false:[]:[]:[], Plains#-1:Battlefield:false:[]:[]:[]]",
+      "timestampDelta": 0,
+      "sameNextRandomDraw": true
+    },
+    "remove": {
+      "baseline": 8,
+      "trial": 4,
+      "fallback": 0,
+      "planner": "Mountain#1",
+      "selected": "Mountain#1",
+      "stateMatches": true,
+      "eligible": [
+        "Cinder Glade#0[Cinder Glade#0/0/Moved/Other/false/Tap-Cinder Glade#0-unset]",
+        "Mountain#1[]"
+      ],
+      "start": "[Lightning Bolt#-1:Hand:false:[]:[]:[], Cinder Glade#0:Hand:false:[Cinder Glade#0/0/Moved/Other/false/Tap-Cinder Glade#0-unset]:[]:[], Mountain#1:Hand:false:[]:[]:[], Plains#-1:Battlefield:false:[]:[]:[]]",
+      "end": "[Lightning Bolt#-1:Hand:false:[]:[]:[], Cinder Glade#0:Hand:false:[Cinder Glade#0/0/Moved/Other/false/Tap-Cinder Glade#0-unset]:[]:[], Mountain#1:Hand:false:[]:[]:[], Plains#-1:Battlefield:false:[]:[]:[]]",
+      "timestampDelta": 0,
+      "sameNextRandomDraw": true
+    },
+    "stored": {
+      "baseline": 8,
+      "trial": 4,
+      "fallback": 2,
+      "planner": "none",
+      "selected": "Cinder Glade#0",
+      "stateMatches": true,
+      "eligible": [
+        "Cinder Glade#0[Cinder Glade#0/0/Moved/Other/false/Tap-Cinder Glade#0-unset, Cinder Glade#0/2/Moved/Other/false/Tap-Cinder Glade#0-unset]",
+        "Mountain#1[Mountain#1/3/Moved/Other/false/Tap-Mountain#1-unset]"
+      ],
+      "start": "[Lightning Bolt#-1:Hand:false:[]:[]:[], Cinder Glade#0:Hand:false:[Cinder Glade#0/0/Moved/Other/false/Tap-Cinder Glade#0-unset]:[]:[], Mountain#1:Hand:false:[]:[]:[], Plains#-1:Battlefield:false:[Plains#-1/1/Moved/Other/false/Tap-Plains#-1-unset]:[Plains#-1/1/Moved/Other/false/Tap-Plains#-1-unset]:[Hexproof], Grizzly Bears#-1:Battlefield:false:[]:[]:[]]",
+      "end": "[Lightning Bolt#-1:Hand:false:[]:[]:[], Cinder Glade#0:Hand:false:[Cinder Glade#0/0/Moved/Other/false/Tap-Cinder Glade#0-unset]:[Cinder Glade#0/2/Moved/Other/false/Tap-Cinder Glade#0-unset]:[Hexproof], Mountain#1:Hand:false:[]:[Mountain#1/3/Moved/Other/false/Tap-Mountain#1-unset]:[Hexproof], Plains#-1:Battlefield:false:[Plains#-1/1/Moved/Other/false/Tap-Plains#-1-unset]:[Plains#-1/1/Moved/Other/false/Tap-Plains#-1-unset]:[Hexproof], Grizzly Bears#-1:Battlefield:false:[]:[]:[]]",
+      "timestampDelta": 0,
+      "sameNextRandomDraw": true
+    },
+    "two": {
+      "baseline": 8,
+      "trial": 4,
+      "fallback": 2,
+      "planner": "none",
+      "selected": "Cinder Glade#0",
+      "stateMatches": true,
+      "eligible": [
+        "Cinder Glade#0[Cinder Glade#0/0/Moved/Other/false/Tap-Cinder Glade#0-unset]",
+        "Mountain#1[]"
+      ],
+      "start": "[Lightning Bolt#-1:Hand:false:[]:[]:[], Cinder Glade#0:Hand:false:[Cinder Glade#0/0/Moved/Other/false/Tap-Cinder Glade#0-unset]:[]:[], Mountain#1:Hand:false:[]:[]:[], Plains#-1:Battlefield:false:[]:[]:[], Plains#-1:Battlefield:false:[]:[]:[]]",
+      "end": "[Lightning Bolt#-1:Hand:false:[]:[]:[], Cinder Glade#0:Hand:false:[Cinder Glade#0/0/Moved/Other/false/Tap-Cinder Glade#0-unset]:[]:[], Mountain#1:Hand:false:[]:[]:[], Plains#-1:Battlefield:false:[]:[]:[], Plains#-1:Battlefield:false:[]:[]:[]]",
+      "timestampDelta": 0,
+      "sameNextRandomDraw": true
+    }
+  },
+  "replay": {
+    "scope": "Exposed development control only. Trial AI jar, same decks, limits and JVM as clash-jfr.json.",
+    "slot": {
+      "id": "0/0/control",
+      "block": 0,
+      "rotation": 0,
+      "arm": "control",
+      "seed": 152906491004734,
+      "seats": [
+        "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+        "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0",
+        "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+        "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5"
+      ],
+      "focalSeat": 1,
+      "policies": [
+        "H",
+        "H",
+        "H",
+        "H"
+      ]
+    },
+    "planDigest": "f771508311938e74990f209ffdd95aedc9ce0543f0be3777792776649a5b0253",
+    "classPathDigest": "aaac1100e300526e4ec0ccbd69e9b3f41ff337c56ed6e0b9bb5153d9ecc92067",
+    "inspectionDigest": "831898cd69d90136503b9c632d8be60341580ddea80ced44fdca48a59b82a53b",
+    "limits": {
+      "gameSeconds": 180,
+      "wallSeconds": 240,
+      "cleanupSeconds": 8
+    },
+    "jvm": {
+      "vmName": "OpenJDK 64-Bit Server VM",
+      "runtimeVersion": "21.0.12.1+1-1-deb13u1-Debian",
+      "maxHeapBytes": 1073741824,
+      "availableProcessors": 2
+    },
+    "profile": "JDK profile with depth 128. Dump on normal exit before live stop threshold.",
+    "receipt": {
+      "version": "COMMANDER_ATTEMPT_V1",
+      "planDigest": "f771508311938e74990f209ffdd95aedc9ce0543f0be3777792776649a5b0253",
+      "result": {
+        "id": "0/0/control",
+        "status": "NORMAL",
+        "startingSeat": 1,
+        "winnerSeat": 3,
+        "outcome": "WIN"
+      },
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "host": {
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "architecture": "x86_64",
+          "affinityCpuCount": 3,
+          "cgroupV2Limits": [
+            {
+              "cpu.max": "200000 100000",
+              "memory.max": "8589934592"
+            }
+          ]
+        },
+        "userCpuSeconds": 283.928003,
+        "systemCpuSeconds": 21.482689,
+        "largestChildMaxRssKiB": 804248,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": 28.41934541199589,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 177.9294848269783,
+        "supervisorCleanupSeconds": 4.779396113008261e-05,
+        "slotPreparationSeconds": 7.70276414800901,
+        "nativeMatchNanos": 149232534442
+      },
+      "childSha256": "2dc11c3960a961e0655bc5fa6d733d3ada563ee52f159dcc223df6008c6ada67"
+    },
+    "progress": {
+      "progressSha256": "6623849004365da76cff64448b86553d2e289c3023294e83402507e5f0adfd47",
+      "partialTailBytes": 0,
+      "turnsObserved": 36,
+      "finalSearchVerified": true,
+      "lastSnapshot": {
+        "activity": [
+          {
+            "seat": 1,
+            "priorityCalls": 478,
+            "search": {
+              "returnedReasons": {},
+              "returned": 0,
+              "started": 0,
+              "decidedByRollouts": 0,
+              "rollouts": 0
+            },
+            "pickerCalls": []
+          },
+          {
+            "seat": 2,
+            "priorityCalls": 397,
+            "search": {
+              "returnedReasons": {},
+              "returned": 0,
+              "started": 0,
+              "decidedByRollouts": 0,
+              "rollouts": 0
+            },
+            "pickerCalls": []
+          },
+          {
+            "seat": 3,
+            "priorityCalls": 480,
+            "search": {
+              "returnedReasons": {},
+              "returned": 0,
+              "started": 0,
+              "decidedByRollouts": 0,
+              "rollouts": 0
+            },
+            "pickerCalls": []
+          },
+          {
+            "seat": 4,
+            "priorityCalls": 437,
+            "search": {
+              "returnedReasons": {},
+              "returned": 0,
+              "started": 0,
+              "decidedByRollouts": 0,
+              "rollouts": 0
+            },
+            "pickerCalls": []
+          }
+        ],
+        "priorWriteNanos": 54408032,
+        "turn": 0,
+        "id": "0/0/control",
+        "seat": 0,
+        "planDigest": "f771508311938e74990f209ffdd95aedc9ce0543f0be3777792776649a5b0253",
+        "version": "COMMANDER_PROGRESS_V3",
+        "elapsedNanos": 149232534442,
+        "kind": "MATCH_END"
+      },
+      "pickerTiming": {
+        "calls": [],
+        "gates": {},
+        "firstStatuses": {},
+        "durations": {
+          "buildNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "firstNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "budgetNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "limitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "checkNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "projectedNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "remainingNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "marginNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          }
+        },
+        "stagesByStatus": {}
+      }
+    },
+    "logs": {
+      "id": "0/0/control",
+      "arm": "control",
+      "status": "NORMAL",
+      "searchSeats": [],
+      "unverifiedFailureLines": 0,
+      "unverifiedEvaluationTimeouts": []
+    },
+    "jfr": {
+      "lastEventAfterGoNanos": 149277104322,
+      "dataLossEvents": 0,
+      "replacementLookup": {
+        "other": {
+          "samples": 6576,
+          "lookup": 1935,
+          "withTraversal": 1614,
+          "CardState.getReplacementEffects": 1053,
+          "AiController.landEntersTapped": 266,
+          "ReplacementHandler.cantHappenCheck": 761,
+          "Card.canTap": 273,
+          "ComputerUtilMana.groupSourcesByManaColor": 57,
+          "Card.canUntap": 234
+        }
+      },
+      "jfrSha256": "b962706ea4d1b1a8bc172ab20ec7e0542ce61c4dcd4219ecb0712af9d7834f99",
+      "totals": {
+        "events": {
+          "NativeMethodSample": 15,
+          "ExecutionSample": 6576,
+          "ObjectAllocationSample": 25259,
+          "ThreadSleep": 1,
+          "GCPhasePause": 80,
+          "GarbageCollection": 71,
+          "ThreadPark": 337,
+          "ThreadStart": 1661,
+          "JavaMonitorEnter": 1
+        }
+      }
+    }
+  },
+  "originalReplay": {
+    "scope": "Exposed development control only. Original AI jar, same decks, limits and JVM as clash-jfr.json.",
+    "slot": {
+      "id": "0/0/control",
+      "block": 0,
+      "rotation": 0,
+      "arm": "control",
+      "seed": 152906491004734,
+      "seats": [
+        "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+        "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0",
+        "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+        "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5"
+      ],
+      "focalSeat": 1,
+      "policies": [
+        "H",
+        "H",
+        "H",
+        "H"
+      ]
+    },
+    "planDigest": "3094a45ffc8092d95277da2961950478f15f264d6bf6f587e17ee410cccc744f",
+    "classPathDigest": "fa428b364dcb909bbb5f0bbaee8494b5738ee0dcad1d1122b77dd500ea30365f",
+    "inspectionDigest": "831898cd69d90136503b9c632d8be60341580ddea80ced44fdca48a59b82a53b",
+    "limits": {
+      "gameSeconds": 180,
+      "wallSeconds": 240,
+      "cleanupSeconds": 8
+    },
+    "jvm": {
+      "vmName": "OpenJDK 64-Bit Server VM",
+      "runtimeVersion": "21.0.12.1+1-1-deb13u1-Debian",
+      "maxHeapBytes": 1073741824,
+      "availableProcessors": 2
+    },
+    "profile": "JDK profile with depth 128. Dump on normal exit before live stop threshold.",
+    "receipt": {
+      "version": "COMMANDER_ATTEMPT_V1",
+      "planDigest": "3094a45ffc8092d95277da2961950478f15f264d6bf6f587e17ee410cccc744f",
+      "result": {
+        "id": "0/0/control",
+        "status": "NORMAL",
+        "startingSeat": 1,
+        "winnerSeat": 3,
+        "outcome": "WIN"
+      },
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "host": {
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "architecture": "x86_64",
+          "affinityCpuCount": 3,
+          "cgroupV2Limits": [
+            {
+              "cpu.max": "200000 100000",
+              "memory.max": "8589934592"
+            }
+          ]
+        },
+        "userCpuSeconds": 283.257986,
+        "systemCpuSeconds": 22.013559,
+        "largestChildMaxRssKiB": 868024,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": 28.690686827991158,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 179.68384600494755,
+        "supervisorCleanupSeconds": 0.00039345695404335856,
+        "slotPreparationSeconds": 5.223775480000768,
+        "nativeMatchNanos": 150715521166
+      },
+      "childSha256": "a2965809549878e396a849a689e106f1e682024724aa8dbcf1b91699882d7ee1"
+    },
+    "progress": {
+      "progressSha256": "cfcf99e873067cb837a3b18193534d7935abfd6fa867b5f1760dd6ea573445b6",
+      "partialTailBytes": 0,
+      "turnsObserved": 36,
+      "finalSearchVerified": true,
+      "lastSnapshot": {
+        "id": "0/0/control",
+        "turn": 0,
+        "priorWriteNanos": 65520289,
+        "activity": [
+          {
+            "seat": 1,
+            "priorityCalls": 478,
+            "search": {
+              "rollouts": 0,
+              "decidedByRollouts": 0,
+              "started": 0,
+              "returned": 0,
+              "returnedReasons": {}
+            },
+            "pickerCalls": []
+          },
+          {
+            "seat": 2,
+            "priorityCalls": 397,
+            "search": {
+              "rollouts": 0,
+              "decidedByRollouts": 0,
+              "started": 0,
+              "returned": 0,
+              "returnedReasons": {}
+            },
+            "pickerCalls": []
+          },
+          {
+            "seat": 3,
+            "priorityCalls": 480,
+            "search": {
+              "rollouts": 0,
+              "decidedByRollouts": 0,
+              "started": 0,
+              "returned": 0,
+              "returnedReasons": {}
+            },
+            "pickerCalls": []
+          },
+          {
+            "seat": 4,
+            "priorityCalls": 437,
+            "search": {
+              "rollouts": 0,
+              "decidedByRollouts": 0,
+              "started": 0,
+              "returned": 0,
+              "returnedReasons": {}
+            },
+            "pickerCalls": []
+          }
+        ],
+        "kind": "MATCH_END",
+        "elapsedNanos": 150715521166,
+        "version": "COMMANDER_PROGRESS_V3",
+        "planDigest": "3094a45ffc8092d95277da2961950478f15f264d6bf6f587e17ee410cccc744f",
+        "seat": 0
+      },
+      "pickerTiming": {
+        "calls": [],
+        "gates": {},
+        "firstStatuses": {},
+        "durations": {
+          "buildNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "firstNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "budgetNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "limitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "checkNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "projectedNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "remainingNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "marginNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          }
+        },
+        "stagesByStatus": {}
+      }
+    },
+    "logs": {
+      "id": "0/0/control",
+      "arm": "control",
+      "status": "NORMAL",
+      "searchSeats": [],
+      "unverifiedFailureLines": 0,
+      "unverifiedEvaluationTimeouts": []
+    },
+    "jfr": {
+      "lastEventAfterGoNanos": 150756241394,
+      "dataLossEvents": 0,
+      "replacementLookup": {
+        "other": {
+          "samples": 6848,
+          "lookup": 2125,
+          "withTraversal": 1652,
+          "CardState.getReplacementEffects": 1036,
+          "AiController.landEntersTapped": 502,
+          "ReplacementHandler.cantHappenCheck": 706,
+          "Card.canUntap": 209,
+          "Card.canTap": 268,
+          "ComputerUtilMana.groupSourcesByManaColor": 57
+        }
+      },
+      "jfrSha256": "df6f36522539645989f84c6d2cf9f61b742e93109da20e10e44a2c1bccb86edc",
+      "totals": {
+        "events": {
+          "NativeMethodSample": 14,
+          "ExecutionSample": 6848,
+          "ObjectAllocationSample": 26208,
+          "GCPhasePause": 61,
+          "GarbageCollection": 57,
+          "ThreadPark": 305,
+          "ThreadStart": 1661,
+          "JavaMonitorEnter": 1
+        }
+      }
+    }
+  },
+  "windows": {
+    "scope": "JFR ExecutionSample stacks from go. Nested counts. Approximate turn boundary uses elapsedNanos at start of turn 23. Prior from clash-jfr-control.json, trial from replay, repeat from originalReplay.",
+    "matchingTurnStarts": 23,
+    "priorityCallsAtTurn23": 1038,
+    "runs": {
+      "prior": {
+        "toTurn23": {
+          "cutoffAfterGoNanos": 148113462174,
+          "samples": 5206,
+          "lookup": 1871,
+          "landPredictionLookup": 644,
+          "plannerPredictionLookup": 607,
+          "addLandPredictionLookup": 287
+        },
+        "first145s": {
+          "cutoffAfterGoNanos": 145000000000,
+          "samples": 5067,
+          "lookup": 1836,
+          "landPredictionLookup": 644,
+          "plannerPredictionLookup": 607,
+          "addLandPredictionLookup": 287
+        },
+        "all": {
+          "cutoffAfterGoNanos": null,
+          "samples": 6115,
+          "lookup": 2133,
+          "landPredictionLookup": 644,
+          "plannerPredictionLookup": 607,
+          "addLandPredictionLookup": 287
+        }
+      },
+      "trial": {
+        "toTurn23": {
+          "cutoffAfterGoNanos": 65270367371,
+          "samples": 2453,
+          "lookup": 823,
+          "landPredictionLookup": 219,
+          "plannerPredictionLookup": 197,
+          "addLandPredictionLookup": 0
+        },
+        "first145s": {
+          "cutoffAfterGoNanos": 145000000000,
+          "samples": 6459,
+          "lookup": 1917,
+          "landPredictionLookup": 266,
+          "plannerPredictionLookup": 234,
+          "addLandPredictionLookup": 0
+        },
+        "all": {
+          "cutoffAfterGoNanos": null,
+          "samples": 6576,
+          "lookup": 1935,
+          "landPredictionLookup": 266,
+          "plannerPredictionLookup": 234,
+          "addLandPredictionLookup": 0
+        }
+      },
+      "repeat": {
+        "toTurn23": {
+          "cutoffAfterGoNanos": 70309662359,
+          "samples": 2879,
+          "lookup": 1054,
+          "landPredictionLookup": 410,
+          "plannerPredictionLookup": 387,
+          "addLandPredictionLookup": 184
+        },
+        "first145s": {
+          "cutoffAfterGoNanos": 145000000000,
+          "samples": 6644,
+          "lookup": 2094,
+          "landPredictionLookup": 502,
+          "plannerPredictionLookup": 460,
+          "addLandPredictionLookup": 215
+        },
+        "all": {
+          "cutoffAfterGoNanos": null,
+          "samples": 6848,
+          "lookup": 2125,
+          "landPredictionLookup": 502,
+          "plannerPredictionLookup": 460,
+          "addLandPredictionLookup": 215
+        }
+      }
+    },
+    "trialVsRepeatMatchingSnapshots": 37
+  }
+}
