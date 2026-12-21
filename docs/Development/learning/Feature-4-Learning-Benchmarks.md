@@ -1555,7 +1555,7 @@ that outcome separate from the two game timeouts.
 
 ## F4-E4-T1-ST31 · Evaluate repeated printed card construction
 
-**Proposed.** Identify which work in `CardFactory.getCard` can safely
+**Selected review.** Identify which work in `CardFactory.getCard` can safely
 be avoided. Review the copier's existing alternate path for correctness
 before any experiment. Compare behavior with the current copy using
 the isolation and fidelity checks in ST29. Require a measured improvement
@@ -1564,7 +1564,7 @@ Revisit finer timing only if sampling cannot distinguish designs.
 
 ## F4-E4-T1-ST32 · Review repeated replacement-effect lookup
 
-**Proposed first.** Separate predictive land entry and tap or untap
+**Selected review.** Separate predictive land entry and tap or untap
 checks from actual event replacement. Use the ST30 recordings to rank
 callers, then determine which queries repeat on unchanged game state.
 Before proposing a shortcut, identify how zone changes, last known
@@ -1572,3 +1572,12 @@ information, entering permanents, granted or removed effects, competing
 replacements and layer ordering affect the answers. Require equivalent
 eligible effects and ordering against the current engine and a measured
 benefit to the heuristic control. No caching or engine change is selected.
+
+## F4-E4-T1-ST33 · Review rollout budget accounting
+
+**Selected design review after ST32 and ST31.** Keep preparation, including
+copying, charged to the decision by default. Distinguish the projected
+cost of a second candidate from elapsed time, the independent AI session
+and the game and process deadlines. Use the existing first-attempt records
+to bound the effect of a cheaper copy. Identify what evidence could
+justify a policy experiment. No deadline or accounting change is selected.
