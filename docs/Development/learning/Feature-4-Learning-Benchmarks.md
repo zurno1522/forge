@@ -1586,12 +1586,18 @@ and benefit to the heuristic control remain ST34 acceptance conditions.
 
 ## F4-E4-T1-ST33 · Review rollout budget accounting
 
-**Selected design review after ST32 and ST31.** Keep preparation, including
+Keep preparation, including
 copying, charged to the decision by default. Distinguish the projected
 cost of a second candidate from elapsed time, the independent AI session
 and the game and process deadlines. Use the existing first-attempt records
 to bound the effect of a cheaper copy. Identify what evidence could
 justify a policy experiment. No deadline or accounting change is selected.
+
+**ST33 complete for the [budget accounting review](Commander-Runner-Qualification.md#should-copying-count-against-the-rollout-budget).**
+Keep copying charged. Removing all copy time in the fixed-work calculation
+would let only eight of 17 scored first attempts clear the time check.
+No additional comparisons were played. ST3 owns any later policy
+comparison after the measured cost work.
 
 ## F4-E4-T1-ST34 · Test reuse of a single land prediction
 

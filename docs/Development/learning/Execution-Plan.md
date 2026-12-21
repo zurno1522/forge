@@ -78,8 +78,8 @@ challenge matchups can support development without proving comparable power.
     confirmed repeated predictions in land planning. No engine change.
 18. **F4-E4-T1-ST31 complete.** [The alternate copier](Commander-Runner-Qualification.md#printed-card-copy-fidelity)
     failed 13 of 26 tests. Keep the factory path.
-19. **F4-E4-T1-ST33 selected for review.** [Review rollout budget accounting](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st33--review-rollout-budget-accounting)
-    after both cost reviews. Keep copying charged to the decision.
+19. **F4-E4-T1-ST33 complete.** [Review of 42 recorded decisions](Commander-Runner-Qualification.md#should-copying-count-against-the-rollout-budget)
+    supports keeping copy time charged to the decision.
 20. **F4-E4-T1-ST34 proposed.** [Test reuse of a single land prediction](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st34--test-reuse-of-a-single-land-prediction)
     only after checking for observable side effects.
 21. **F4-E4-T1-ST35 proposed.** [Investigate immutable printed card preparation](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st35--investigate-immutable-printed-card-preparation)

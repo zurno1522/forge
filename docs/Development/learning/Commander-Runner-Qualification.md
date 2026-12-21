@@ -1121,6 +1121,64 @@ controllers, targets, views, triggers and replacement effects local to
 each copy. Require the remaining ST29 isolation checks before measuring
 later copies or the number of comparisons completed.
 
+### Should copying count against the rollout budget?
+
+**F4-E4-T1-ST33. Keep copying charged.** Making a copy consumes real
+time on the decision thread. Exempting it from one timer would leave
+the AI session, gameplay and process clocks running. Reducing the work
+itself would help all four clocks.
+
+In the [picker](../../../forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java),
+the initial budget is capped at half the remaining AI session time.
+The hard limit for starting a second candidate is twice that budget.
+The rollout checks use the same nominal limit but run only at specific
+points. The second-candidate test compares elapsed time plus an estimate
+of the next attempt with the hard limit. The first copy contributes to
+elapsed time once. The estimate includes another copy because the next
+candidate needs its own game.
+
+#### Sensitivity to a cheaper copy
+
+Rechecked all 42 observed calls from [ST27](../assessments/F4-E4-T1/clash-rollout-stages.json)
+and [ST28](../assessments/F4-E4-T1/clash-jfr.json). All failed the time
+test. At that point 36 were already past their hard limit. Six still
+had time left but the projected second attempt would not fit.
+
+For each call let `s` be the fraction saved on the recorded `COPY` stage.
+Hold every other measured cost and the observed limit fixed. The time
+test passes when
+
+```text
+checkNanos + firstNanos - 2 × s × stages.nanos.COPY <= limitNanos
+```
+
+The savings enter twice because a cheaper first attempt also reduces
+the estimate for the next one. Verified all 210 scenarios with
+`FlatMonteCarloPicker.canStartNext`, assuming sufficient memory, and
+independently with the [report calculation](../../../tools/commander-benchmark/picker_cost.py).
+The table counts time tests that would pass on the recorded work.
+
+| Reduction in copy time | Scored first attempts (17) | Interrupted first attempts (25) |
+| ---: | ---: | ---: |
+| 0% | 0 | 0 |
+| 25% | 2 | 0 |
+| 50% | 3 | 0 |
+| 75% | 5 | 3 |
+| 100% | 8 | 10 |
+
+The last row removes even simulator setup inside `COPY`. It gives an
+optimistic bound for this arithmetic. Interrupted attempts have no score
+and could run longer if they passed an earlier checkpoint. Even a scored
+attempt that clears the time test still needs a valid second score.
+These are repeated observations of one assignment. They cannot predict
+wins, completed comparisons or game throughput.
+
+Keep ST34 ahead of ST35. Revisit budget policy only if faster, correct
+copies still leave comparisons rare. Any later experiment should measure
+completed comparisons, fallback reasons, AI session expirations and
+finished games at unchanged outer deadlines against the charged baseline.
+ST3 retains calibration. No timing policy has changed.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep
