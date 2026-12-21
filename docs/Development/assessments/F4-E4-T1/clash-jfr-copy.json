@@ -1,0 +1,99 @@
+{
+  "scope": "Breakdown of the direct copy samples in clash-jfr.json. Allocation weights in bytes. copyMethods counts overlapping method presence in execution stacks.",
+  "runs": {
+    "a": {
+      "jfrSha256": "36475b890b8eb0f9ef36c448d6bc1fa8a2ba4bd1a5a57863127dfe513cfa704f",
+      "copyMethods": {
+        "CardFactory.getCard": 171,
+        "CardFactory.readCard": 86,
+        "CardFactory.buildAbilities": 78,
+        "CardFactory.readCardFace": 73,
+        "Card.updateStateForView": 56,
+        "CardView.updateState": 56,
+        "AbilityFactory.getAbility": 39,
+        "CardState.getManaAbilities": 29,
+        "CardState.updateSpellAbilities": 24,
+        "TrackableObject.set": 19
+      },
+      "openingExecutionSample": {
+        "paperCardFactory": 16,
+        "otherAddCard": 7,
+        "mappingAndCombat": 1,
+        "effectsAndTriggers": 2
+      },
+      "laterExecutionSample": {
+        "playerSetup": 1,
+        "paperCardFactory": 155,
+        "otherZoneWork": 1,
+        "otherAddCard": 50,
+        "effectsAndTriggers": 8,
+        "construction": 6,
+        "otherCardConstruction": 2,
+        "stack": 1,
+        "mappingAndCombat": 1
+      },
+      "openingObjectAllocationSample": {
+        "paperCardFactory": 16164808,
+        "otherAddCard": 5233720,
+        "effectsAndTriggers": 523712
+      },
+      "laterObjectAllocationSample": {
+        "paperCardFactory": 195310736,
+        "otherAddCard": 80106008,
+        "construction": 2618472,
+        "otherCardConstruction": 2616696,
+        "effectsAndTriggers": 6284248,
+        "mappingAndCombat": 1571104,
+        "stack": 1047408,
+        "otherZoneWork": 522864
+      }
+    },
+    "b": {
+      "jfrSha256": "8914a714162cc1c840905261fb3258d43fa39fd65265c9ea573b6fbb34615b43",
+      "copyMethods": {
+        "CardFactory.getCard": 120,
+        "CardFactory.readCard": 68,
+        "CardFactory.readCardFace": 55,
+        "CardFactory.buildAbilities": 50,
+        "AbilityFactory.getAbility": 41,
+        "CardView.updateState": 34,
+        "Card.updateStateForView": 34,
+        "TrackableObject.set": 20,
+        "CardState.getManaAbilities": 19,
+        "TriggerHandler.parseTrigger": 11
+      },
+      "openingExecutionSample": {
+        "construction": 1,
+        "paperCardFactory": 14,
+        "otherAddCard": 7,
+        "mappingAndCombat": 1,
+        "effectsAndTriggers": 1
+      },
+      "laterExecutionSample": {
+        "otherAddCard": 26,
+        "paperCardFactory": 106,
+        "otherZoneWork": 3,
+        "effectsAndTriggers": 9,
+        "mappingAndCombat": 4,
+        "playerSetup": 2,
+        "construction": 2,
+        "otherCardConstruction": 1
+      },
+      "openingObjectAllocationSample": {
+        "paperCardFactory": 17278504,
+        "otherAddCard": 3665816,
+        "effectsAndTriggers": 1047408
+      },
+      "laterObjectAllocationSample": {
+        "paperCardFactory": 157075576,
+        "otherAddCard": 68077304,
+        "mappingAndCombat": 2618544,
+        "effectsAndTriggers": 6802312,
+        "construction": 1571040,
+        "otherCardConstruction": 523688,
+        "stack": 1570240,
+        "playerSetup": 523328
+      }
+    }
+  }
+}

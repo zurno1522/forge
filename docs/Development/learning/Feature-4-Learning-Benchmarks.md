@@ -1523,12 +1523,18 @@ recordings. ST30 checks a larger cost across the whole game.
 
 ## F4-E4-T1-ST29 · Break down game copy costs
 
-**Proposed after ST28.** Time player and match creation, card and zone
+Time player and match creation, card and zone
 copying, object remapping, stack copying and static effect refresh in
 the existing simulator. Separate the opening copy from subsequent
 calls. Identify work worth optimizing and the correctness tests it
 would require. Preserve hidden-information boundaries and isolation of
 the live game. No pooling or snapshot reuse is selected.
+
+**ST29 complete for the [sampled copy breakdown](Commander-Runner-Qualification.md#game-copy-samples).**
+All 428 execution samples reconciled with ST28. Printed card construction
+dominated both the opening and later copies. Allocation samples support
+the same priority. Exact internal timings remain unresolved. ST31 owns
+the fidelity and measurement requirements for a possible change.
 
 ## F4-E4-T1-ST30 · Check replacement-effect lookups without Monte Carlo
 
@@ -1539,3 +1545,12 @@ settings and limits. Verify the assignment, progress, receipt and
 absence of rollout activity. Compare caller stacks and card traversal
 before prioritizing any optimization. Preserve engine semantics and
 the existing qualification evidence.
+
+## F4-E4-T1-ST31 · Evaluate repeated printed card construction
+
+**Proposed.** Identify which work in `CardFactory.getCard` can safely
+be avoided. Review the copier's existing alternate path for correctness
+before any experiment. Compare behavior with the current copy using
+the isolation and fidelity checks in ST29. Require a measured improvement
+on later copies and track whether more searches compare two candidates.
+Revisit finer timing only if sampling cannot distinguish designs.

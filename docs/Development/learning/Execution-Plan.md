@@ -69,10 +69,12 @@ challenge matchups can support development without proving comparable power.
 14. **F4-E4-T1-ST28 complete.** [JFR follow-up review](Commander-Runner-Qualification.md#follow-up-play-and-deadline-checks-with-jfr)
     separated phase advancement and resolution from AI evaluation waits.
     Neither replay reached a second candidate. Preserve current deadlines.
-15. **F4-E4-T1-ST29 in progress.** [Break down game copy costs](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st29--break-down-game-copy-costs)
-    using the same two profiles. No new instrumentation or tuning.
+15. **F4-E4-T1-ST29 complete.** [Game copy samples](Commander-Runner-Qualification.md#game-copy-samples)
+    place about 68% of copy samples in printed card construction in both runs.
 16. **F4-E4-T1-ST30 selected.** [Check replacement-effect lookups](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st30--check-replacement-effect-lookups-without-monte-carlo)
     on the exposed heuristic control before selecting optimizations.
+17. **F4-E4-T1-ST31 proposed.** [Evaluate repeated printed card construction](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st31--evaluate-repeated-printed-card-construction)
+    with explicit copy fidelity and isolation checks.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

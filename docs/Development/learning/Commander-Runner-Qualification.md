@@ -907,6 +907,57 @@ completed score under the existing rules pending a separate comparison
 of late wins and fallback behavior. The picker can return a simulated
 win immediately, so dropping all late scores would change policy.
 
+### Game copy samples
+
+**F4-E4-T1-ST29.** The [copy breakdown](../assessments/F4-E4-T1/clash-jfr-copy.json)
+uses the [same recordings](#follow-up-play-and-deadline-checks-with-jfr).
+Select direct rollout stacks under `GameSimulator.forRollout`. Split
+the first copy from later copies using the first turn interval, which
+contains just one observed attempt in each run. The release timestamp
+is approximate. Count execution samples and separately sum
+`jdk.ObjectAllocationSample.weight` in bytes. Allocation weights estimate
+allocation volume and say nothing about retained heap.
+
+| Direct copy samples | A opening | A later | B opening | B later |
+| --- | ---: | ---: | ---: | ---: |
+| Player, match and game creation plus player state | 0 | 7 | 1 | 4 |
+| Printed card construction via the factory | 16 | 155 | 14 | 106 |
+| Other work inside `addCard` | 7 | 52 | 7 | 27 |
+| Other zone work | 0 | 1 | 0 | 3 |
+| Remapping and combat | 1 | 1 | 1 | 4 |
+| Effects and trigger refresh | 2 | 8 | 1 | 9 |
+| Stack copy | 0 | 1 | 0 | 0 |
+| Total | 26 | 225 | 24 | 153 |
+
+The [copier](../../../forge-ai/src/main/java/forge/ai/simulation/GameCopier.java)
+creates the players, match and game, copies the zones, restores links and
+effects, refreshes state and triggers, then optionally copies the stack.
+Group stacks by the corresponding call site in `makeCopy`. Within
+`copyGameState`, distinguish `addCard` from later relationship and
+history work. Within `addCard`, identify construction from printed
+cards by `createCardCopy` line 434 calling `CardFactory.getCard`.
+The method counts in the archive overlap. The call site groups are
+exclusive. A zero sample count leaves the cost unresolved.
+
+The opening copy took 1.064 s in A and 0.699 s in B. The remaining
+observed copies totaled 7.896 s across 15 calls and 5.194 s across
+11 calls. JFR captured 171 of 251 and 120 of 177 copy samples inside
+printed card construction (68.1% and 67.8%). The later copies alone
+showed 68.9% and 69.3%. This path also accounted for 67.8% and 66.9%
+of the copy allocation weights. The cost includes reading card faces
+and building abilities. The profiles support investigating repeated
+construction before match or stack setup. They cannot establish exact
+per-operation elapsed times or the savings of a different design.
+
+Any experiment should compare fresh copies against the current copier
+on the same positions before timing them. Check printed and alternate
+faces, modified and granted abilities, tokens and commanders, remembered
+objects, attachments and pending stack targets. Resolve and mutate one
+copy, then check that the live game and a sibling copy remain unchanged.
+Check independent hidden-zone shuffles and the restored random stream.
+Keep player-specific information and per-game ability objects isolated.
+No shared mutable cards, snapshot reuse or pooling is selected.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep
