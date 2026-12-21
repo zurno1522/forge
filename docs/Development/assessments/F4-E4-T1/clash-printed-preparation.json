@@ -1,0 +1,133 @@
+{
+  "scope": "Inclusive method counts under the printed card factory in direct rollout copies. Missing keys mean no observed samples. ObjectAllocationSample gives estimated bytes.",
+  "runs": {
+    "a": {
+      "jfrSha256": "36475b890b8eb0f9ef36c448d6bc1fa8a2ba4bd1a5a57863127dfe513cfa704f",
+      "ExecutionSample": {
+        "total": 171,
+        "forge.game.card.CardFactory.readCardFace": 73,
+        "forge.game.cost.Cost.<init>": 4,
+        "forge.game.replacement.ReplacementHandler.parseReplacement": 6,
+        "forge.game.card.CardFactory.buildAbilities": 78,
+        "forge.game.trigger.TriggerHandler.parseTrigger": 15,
+        "forge.game.ability.AbilityFactory.getAbility": 39,
+        "regularExpression": 6,
+        "forge.game.card.Card.updateStateForView": 56,
+        "forge.game.card.Card.<init>": 10,
+        "forge.game.spellability.SpellAbility.<init>": 21,
+        "forge.util.FileSection.parseToMap": 3,
+        "forge.game.cost.Cost.parseCostPart": 1
+      },
+      "ObjectAllocationSample": {
+        "total": 211475544,
+        "forge.game.card.CardFactory.buildAbilities": 71671888,
+        "forge.game.card.Card.updateStateForView": 57533456,
+        "forge.game.spellability.SpellAbility.<init>": 61191600,
+        "forge.game.ability.AbilityFactory.getAbility": 59099688,
+        "forge.game.card.Card.<init>": 57075792,
+        "forge.game.replacement.ReplacementHandler.parseReplacement": 5235392,
+        "forge.game.card.CardFactory.readCardFace": 73830192,
+        "forge.game.trigger.TriggerHandler.parseTrigger": 15708168,
+        "regularExpression": 11520320,
+        "forge.game.card.CardState.<init>": 5237048,
+        "forge.game.cost.Cost.<init>": 3142192,
+        "forge.util.TextUtil.splitWithParenthesis": 1047392,
+        "costTokenization": 1047392
+      }
+    },
+    "b": {
+      "jfrSha256": "8914a714162cc1c840905261fb3258d43fa39fd65265c9ea573b6fbb34615b43",
+      "ExecutionSample": {
+        "total": 120,
+        "forge.game.replacement.ReplacementHandler.parseReplacement": 3,
+        "forge.game.card.CardFactory.readCardFace": 55,
+        "forge.game.ability.AbilityFactory.getAbility": 41,
+        "forge.game.card.Card.<init>": 9,
+        "forge.game.spellability.SpellAbility.<init>": 7,
+        "forge.game.card.Card.updateStateForView": 34,
+        "forge.game.card.CardFactory.buildAbilities": 50,
+        "forge.game.trigger.TriggerHandler.parseTrigger": 11,
+        "forge.game.cost.Cost.parseCostPart": 4,
+        "forge.game.cost.Cost.<init>": 7,
+        "forge.util.FileSection.parseToMap": 4,
+        "forge.util.TextUtil.splitWithParenthesis": 2,
+        "costTokenization": 2,
+        "regularExpression": 1
+      },
+      "ObjectAllocationSample": {
+        "total": 174354080,
+        "forge.game.ability.AbilityFactory.getAbility": 46069144,
+        "forge.game.card.CardFactory.readCardFace": 65968056,
+        "forge.game.spellability.SpellAbility.<init>": 55494600,
+        "forge.game.trigger.TriggerHandler.parseTrigger": 8377216,
+        "forge.game.card.Card.updateStateForView": 50265352,
+        "forge.game.card.CardFactory.buildAbilities": 53931048,
+        "regularExpression": 7330872,
+        "forge.game.card.Card.<init>": 49220744,
+        "forge.game.replacement.ReplacementHandler.parseReplacement": 9423360,
+        "forge.game.cost.Cost.<init>": 2615824,
+        "forge.game.card.CardState.<init>": 5760584,
+        "forge.util.TextUtil.splitWithParenthesis": 521024,
+        "costTokenization": 521024,
+        "forge.game.cost.Cost.parseCostPart": 1047376,
+        "forge.util.FileSection.parseToMap": 1046824
+      }
+    }
+  },
+  "fixture": {
+    "scope": "Fresh copies from one four-player test position after loading all cards. Printed commanders in command zones, remaining cards in libraries. No timed games.",
+    "seats": [
+      "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+      "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0",
+      "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+      "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5"
+    ],
+    "cards": 400,
+    "copies": [
+      {
+        "copy": 1,
+        "lookups": 1037,
+        "misses": 0,
+        "costsSplit": 300,
+        "distinctCostInputs": 64,
+        "singleTapCosts": 197
+      },
+      {
+        "copy": 2,
+        "lookups": 1037,
+        "misses": 0,
+        "costsSplit": 300,
+        "distinctCostInputs": 64,
+        "singleTapCosts": 197
+      },
+      {
+        "copy": 3,
+        "lookups": 1037,
+        "misses": 0,
+        "costsSplit": 300,
+        "distinctCostInputs": 64,
+        "singleTapCosts": 197
+      },
+      {
+        "copy": 4,
+        "lookups": 1037,
+        "misses": 0,
+        "costsSplit": 300,
+        "distinctCostInputs": 64,
+        "singleTapCosts": 197
+      }
+    ]
+  },
+  "fidelity": {
+    "gameCopierClassSha256": "f0e715b019d9f2394ed8b1997f14f33febcec9afae2489a91868dfb7e2ae352c",
+    "repeatedST31Tests": 26,
+    "additionalTests": {
+      "forge.ai.simulation.GameCopierIsolationTest.detachingEquipmentAndDealingCommanderDamageAffectOnlyOneRollout": "PASS",
+      "forge.ai.simulation.GameCopierIsolationTest.hiddenRedealLeavesKnownCardsAndOtherGamesInPlace": "PASS",
+      "forge.ai.simulation.GameCopierIsolationTest.pendingSpellTargetsAndActivatingPlayerBelongToTheirRollout": "PASS",
+      "forge.ai.simulation.GameCopierIsolationTest.rememberedTokenBelongsToTheCopyEvenAfterAnotherCopyForgetsIt": "PASS",
+      "forge.ai.simulation.PickerTimingTest.secondCandidateChecksTimeBeforeMemoryAndAllowsExactFit": "PASS",
+      "forge.ai.simulation.PickerTimingTest.timedSearchPreservesRevalidationOrderChoiceAndRandomStream": "PASS"
+    }
+  }
+}

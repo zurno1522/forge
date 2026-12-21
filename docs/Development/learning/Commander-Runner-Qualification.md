@@ -1269,6 +1269,68 @@ comparison in alternating order. Preserve the original name read before
 the predicate in a production candidate. The trial reads it afterwards.
 No new qualification samples, Monte Carlo results or budget changes.
 
+### Printed card preparation in rollout copies
+
+**F4-E4-T1-ST35.** Retain the current factory. The
+[profile counts and copy checks](../assessments/F4-E4-T1/clash-printed-preparation.json)
+provide little evidence that another parsing cache would save enough
+time to change how many candidates a search compares.
+
+[FileSection.parseToMap](../../../forge-core/src/main/java/forge/util/FileSection.java)
+already looks up the script line and separator before splitting. It
+returns an unmodifiable case-insensitive map on this path. In an
+isolated test build, count lookups and insertions there and inputs to
+`splitWithParenthesis` in the [Cost constructor](../../../forge-game/src/main/java/forge/game/cost/Cost.java).
+Load the four ST30 deck files in seat order into a four-player test
+game. Register the commanders in the command zone and place all other
+cards in their owners' libraries. From the first main phase, make four
+fresh `GameSimulator.forRollout` copies of the same 400-card position
+with an empty stack. Reset counters before each copy and verify the
+library count and commander mappings afterwards.
+
+Each copy had 1,037 map lookups, zero insertions and 300 cost strings
+split across 64 distinct inputs. Of those, 197 were just `T`. This
+measures a warmed fixture. It says nothing about cold loading or
+concurrent access. Reusing token strings would still require creating
+cost parts and binding abilities to each copy's cards and players.
+
+In the two original candidate recordings, use the [ST29 copy filter](#game-copy-samples)
+and count frames beneath `CardFactory.getCard` at
+`GameCopier.createCardCopy` line 434. Include opening and later copies.
+Count each frame name once per sample. Rows overlap.
+
+| Java execution samples | A | B |
+| --- | ---: | ---: |
+| Printed card factory | 171 | 120 |
+| Script parameter lookup including hits | 3 | 4 |
+| Cost construction | 4 | 7 |
+| Splitting text within cost construction | 0 | 2 |
+| Card.updateStateForView | 56 | 34 |
+
+The view update accounted for 90 of 291 samples and 107.8 MB of
+385.8 MB in estimated allocation weight. Sampling cannot establish
+how much of that work is redundant. [CardView.updateState](../../../forge-game/src/main/java/forge/game/card/CardView.java)
+tracks alternate faces and other game state. [HiddenInfoShuffler](../../../forge-ai/src/main/java/forge/ai/simulation/HiddenInfoShuffler.java)
+consults original card views to determine what the player can see.
+ST37 should identify repeated updates and their readers before any
+attempt to defer one.
+
+#### Copy isolation checks
+
+Repeat the [ST31 tests](#printed-card-copy-fidelity) on the original
+copier, adding [GameCopierIsolationTest](../../../forge-gui-desktop/src/test/java/forge/ai/simulation/GameCopierIsolationTest.java)
+and [PickerTimingTest](../../../forge-gui-desktop/src/test/java/forge/ai/simulation/PickerTimingTest.java).
+The new checks detach equipment and change commander damage, resolve a
+pending Lightning Bolt, mutate and forget a remembered Treasure, and
+re-deal hidden zones with a fixed seed. Check the live game and a
+second copy after those changes. The picker test also verifies that
+the live generator is restored and advances by only the decision seed.
+All 32 tests passed. The instrumented fixture ran separately.
+
+No new immutable preparation step justified a timed candidate build.
+There is no new later-copy timing, search completion result or seed
+from this review. The ST33 budget still includes copying.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

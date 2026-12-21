@@ -47,20 +47,27 @@ public class PickerTimingTest extends FlatMcTestBase {
         final Random original = MyRandom.getRandom();
         try {
             MyRandom.setRandom(new Random(73));
+            final Random live = MyRandom.getRandom();
             final var plain = FlatMonteCarloPicker.choose(ai, plays, cfg, sa -> {
                 order.add(sa);
                 return false;
             });
-            final long next = MyRandom.getRandom().nextLong();
+            Assert.assertSame(MyRandom.getRandom(), live);
+            final long next = live.nextLong();
+            final Random expected = new Random(73);
+            expected.nextLong(); // Only the base seed for the decision comes from the live game.
+            Assert.assertEquals(next, expected.nextLong());
             Assert.assertEquals(order, plays);
             order.clear();
             MyRandom.setRandom(new Random(73));
+            final Random timedLive = MyRandom.getRandom();
             final PickerTiming timing = new PickerTiming(true);
             final var timed = FlatMonteCarloPicker.choose(ai, plays, List.of(), cfg, sa -> {
                 order.add(sa);
                 return false;
             }, FlatMonteCarloPicker.Mode.MAIN, timing);
             timing.finish(timed);
+            Assert.assertSame(MyRandom.getRandom(), timedLive);
             Assert.assertEquals(MyRandom.getRandom().nextLong(), next);
             Assert.assertEquals(order, plays);
             Assert.assertSame(timed.choice, plays.get(0));

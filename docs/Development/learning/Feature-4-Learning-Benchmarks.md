@@ -1616,12 +1616,17 @@ behavior and performance checks before a production decision.
 
 ## F4-E4-T1-ST35 · Investigate immutable printed card preparation
 
-**Selected after ST34.** Identify repeated parsing of immutable inputs
+Identify repeated parsing of immutable inputs
 that could be avoided without sharing any mutable game state. Verify
 ST29's isolation checks including attached cards, pending targets,
 commander state and hidden shuffles. Require parity on ST31 before
 comparing later-copy timings and successful candidate comparisons on
 the exposed assignment. Stop if no safe boundary or benefit is found.
+
+**ST35 complete for the [printed card preparation review](Commander-Runner-Qualification.md#printed-card-preparation-in-rollout-copies).**
+The warmed fixture hit the script cache on all four copies. Repeated
+cost splitting had little profile support. Keep the factory and use
+the expanded isolation checks for future candidates.
 
 ## F4-E4-T1-ST36 · Validate the land planner change before adoption
 
@@ -1632,3 +1637,13 @@ Compare repeated original and trial runs in alternating order on
 exposed seeds, separating startup and gameplay. Compare actual choices
 and fallback, time in planning and game completion. Reject on unexplained
 behavior changes or insufficient repeatable benefit. No shared cache.
+
+## F4-E4-T1-ST37 · Investigate card view updates during copying
+
+**Proposed after ST36.** Use existing candidate profiles and a temporary
+counter to distinguish initial, redundant and necessary view updates
+during printed card construction. Trace readers, especially visibility,
+alternate faces and game-specific state. Keep fresh views per copy.
+Stop if there is no safely deferrable work. Require ST35 isolation and
+visibility parity before comparing later-copy timings and completed
+candidate comparisons on an exposed assignment. No view bypass.
