@@ -58,8 +58,10 @@ challenge matchups can support development without proving comparable power.
    searches fell back to heuristics.
 10. **F4-E4-T1-ST25 complete.** [Separated test deadlines](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st25--separate-completion-and-interruption-test-deadlines)
     so a short supervisor window does not mask terminal conflicts.
-11. **F4-E4-T1-ST24 selected.** [Explain the fallback reasons](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st24--explain-the-observed-search-fallbacks)
-    before further sampling or changes to limits.
+11. **F4-E4-T1-ST24 complete.** The [second candidate](Commander-Runner-Qualification.md#why-the-picker-returned-too-slow)
+    exceeded the projected time allowance on all 16 observed searches.
+12. **F4-E4-T1-ST26 proposed next.** [Measure the picker costs](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st26--measure-the-cost-of-reaching-a-second-candidate)
+    before tuning or expanding the sample.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

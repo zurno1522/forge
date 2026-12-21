@@ -605,6 +605,47 @@ during termination and disagreement with a valid outcome. Exclude
 the fixture from deck results. Keep default limits and the other
 assignments unchanged pending review of the fallback reasons.
 
+### Why the picker returned too-slow
+
+**F4-E4-T1-ST24.** In the [turn observations](#turn-progress-under-the-game-deadline)
+each of the 16 calls attempted one candidate. The
+[picker](../../../forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java)
+returns `too-slow` only when it stops before evaluating two candidates
+in round one. Two checks can cause this. The memory check runs only
+on heaps up to 768 MiB. A separate JVM probe with the staged JARs and
+the replay's Java command reported `Runtime.maxMemory()` of
+1,073,741,824 bytes and `constrainedHeap()` and `lowMemory()` both false.
+That rules out this guard for the replay. It cannot exclude GC costs.
+
+The remaining check projects the cost of one more attempt using the
+first one's duration. It declines the second when elapsed time plus
+that estimate exceeds twice the effective search budget. Elapsed time
+includes building the candidates. An attempt can include revalidation
+and targeting and can fail to return a usable score. A `too-slow` return
+therefore establishes neither a successful playout nor a worker timeout.
+
+The registered profile starts at 450 ms per decision and 2,000 ms per
+turn. The [controller](../../../forge-ai/src/main/java/forge/ai/AiController.java)
+caps the allowance by remaining turn budget and doubles it for end-step
+search. The picker also caps its budget at half the remaining AI session.
+The snapshots cannot recover the effective budget of any individual call.
+A propagated AI deadline expiration has its own `deadline` reason.
+
+The controller pauses search after four consecutive slow returns.
+The fourth, eighth, twelfth and sixteenth returns fell in turns 9, 17,
+24 and 37. The pauses allow resumption on game turns 12, 23, 33 and
+46 respectively. The next observed calls came on turns 13, 23 and 33.
+The final snapshot was on turn 40. These are pod turns, including other
+players' turns. All 18 [circuit breaker tests](../../../forge-gui-desktop/src/test/java/forge/ai/FlatMcCircuitBreakerTest.java)
+passed on the clean build, including pause, recovery and reduced search.
+
+**Review.** Increasing the process deadline alone would not make the
+second candidate affordable. A longer game could still finish without a
+single search decision. Both pilots reached the game deadline, so these
+observations cannot attribute the game timeouts to Monte Carlo. Measure
+candidate preparation, first attempt cost and remaining budget separately
+before considering changes to the picker or the game window.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

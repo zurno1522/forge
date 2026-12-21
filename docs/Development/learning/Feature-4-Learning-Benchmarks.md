@@ -1426,11 +1426,16 @@ to their original classpath.
 
 ## F4-E4-T1-ST24 · Explain the observed search fallbacks
 
-**Selected for analysis of ST22.** Inspect the exact picker and controller
+**Scope for analysis of ST22.** Inspect the exact picker and controller
 paths, registered properties and heap settings. Check whether an early
 stop reflects the estimated cost of another candidate, a memory guard
 or a worker timeout. Bound what can be concluded from the counters.
 Do not tune search, change deadlines or launch additional matchups.
+
+**ST24 complete for the [fallback review](Commander-Runner-Qualification.md#why-the-picker-returned-too-slow).**
+The projected time for a second candidate exceeded the picker limit
+on every observed call. The heap probe ruled out the small-heap guard.
+The timing breakdown remains unknown and moves to ST26.
 
 ## F4-E4-T1-ST25 · Separate completion and interruption test deadlines
 
@@ -1453,3 +1458,16 @@ The service-loss peer, its 60/50 second limits and production supervision
 are unchanged. The shared test file has a new digest. The existing WSL
 service evidence stays tied to its recorded revision. A current-source
 qualification would need fresh live checks.
+
+## F4-E4-T1-ST26 · Measure the cost of reaching a second candidate
+
+**Proposed next diagnostic, ahead of calibration.** First check which
+existing picker measurements can be reused without logging card names.
+For each original-controller call retain the mode, budget after caps,
+candidate build time, first attempt duration and validity, projected
+time at the second-candidate check and stopping reason. Keep results
+separate from scored evidence. Test timing and memory stops independently
+and verify that diagnostics leave search choices and order intact.
+Check agreement with per-turn counters on the exposed development
+assignment before expanding the sample. Keep new seeds, strength
+changes, timeout tuning and campaign runs deferred.
