@@ -779,6 +779,134 @@ are small relative to the 15.84 seconds of first-attempt work.
 The replay cannot measure indirect effects on scheduling or garbage
 collection. Timing the same seed twice does not isolate overhead.
 
+### Follow-up play and deadline checks with JFR
+
+**F4-E4-T1-ST28.** Two sequential [development replays](../assessments/F4-E4-T1/clash-jfr.json)
+used the ST27 build, inspection and exposed Doctor/Yasmin assignment
+(`0/0/candidate`, seed 152906491004734). Both used a fresh home and run
+root, the same 1 GiB heap and two-CPU quota, V3 stage timing and the same
+180 s game, 240 s process and 8 s cleanup limits. Neither replay adds a
+sample to an evaluation. Timed decisions can diverge on the same seed.
+
+| Observation | ST27 without JFR | A | B |
+| --- | ---: | ---: | ---: |
+| Last observed turn | 37 | 39 | 31 |
+| First attempts | 14 | 16 | 12 |
+| Cut short at a rollout check | 9 | 9 | 7 |
+| Scored, including late scores | 5 | 7 | 5 |
+| Scored past the rollout limit | 1 | 7 | 3 |
+| Total first-attempt time (s) | 15.84 | 18.39 | 12.70 |
+| Simulator and copy (s) | 6.74 | 8.96 | 5.89 |
+| Follow-up (s) | 6.60 | 6.69 | 4.61 |
+
+Both parents reported game timeouts. Launch to reap took 220.35 and
+225.79 seconds. The process limit never shortened gameplay. Neither
+log printed an evaluation timeout or picker failure. All 28 observed
+calls returned `too-slow`. Every stage sum matched its first attempt
+and every second candidate failed the time projection. These calls
+cannot account for most of the 180 seconds in either game. Outcomes
+and final search totals are unknown.
+
+#### Repeating the profile
+
+Add these two JVM arguments to the [stage profile](../../../tools/commander-benchmark/README.md#profile-the-first-rollout-by-stage)
+before freezing a separate diagnostic plan. Use a new private absolute
+path each time. A recording can contain JVM settings and local paths.
+
+```text
+-XX:FlightRecorderOptions=stackdepth=128
+-XX:StartFlightRecording=name=Commander,settings=profile,dumponexit=true,filename=/absolute/path/run.jfr
+```
+
+Observe the supervisor's `go` file. At 169 seconds after release,
+while the child is still alive, use the matching JDK to run
+`jcmd <child-pid> JFR.stop name=Commander filename=/absolute/path/run.jfr`.
+A forced termination skips the exit dump. Check `jfr summary` for data
+loss. Only aggregate evidence and recording digests are archived here.
+
+For each recording use JDK 21's `RecordingFile` and filter by event start
+time from the `go` file modification time. This approximates gameplay
+start. It excludes startup and misses the tail after the recording stops.
+The V3 file independently covers complete intervals through the last
+turn snapshot. Neither stream explains the unfinished turn. Reconcile
+the progress, search, rotation and deadline reports with the parent
+receipt before interpreting the profile. Comparing replays does not
+isolate profiling overhead.
+
+#### What happened inside follow-up play
+
+Count each `jdk.ExecutionSample` with `FlatMonteCarloPicker.rollout`
+once by the outer operation under that frame. Exclude initial application,
+copy, shuffle and scoring from the table. Split resolution invoked by a
+phase advance from direct resolution. Count plays through
+`playChosenSpellAbility` separately even when they resolve effects.
+A sample records a Java stack, not a duration.
+
+| Direct follow-up samples | A | B |
+| --- | ---: | ---: |
+| Phase advance including combat, excluding resolver | 101 | 81 |
+| Stack resolver invoked during advance | 22 | 28 |
+| Direct stack resolver | 44 | 27 |
+| Choose another play on the calling thread | 6 | 6 |
+| Execute that play | 11 | 9 |
+| Other loop work | 0 | 1 |
+| Total | 184 | 152 |
+
+Phase advancement was the largest sampled group in both runs. Attacker
+declaration appeared in 57 and 23 of the non-resolver samples. In the
+response path, the follow-up samples split between direct resolution
+(33 and 20) and phase advancement including its resolver (34 and 31).
+The resolver also checks state and triggers, even for an empty stack.
+
+When the choosing thread blocks on a future it contributes no running
+Java samples. Match `jdk.ThreadStart` under the rollout and
+`AiController.chooseSpellAbilitiesToPlayFromList` to execution samples by
+the new Java thread ID. Count the worker separately. Sum the calling
+thread's `jdk.ThreadPark` durations under `FutureTask.get` for those
+choices (profile threshold 10 ms). These waits overlap worker activity
+and are already inside elapsed stage times.
+
+A and B started six and eight evaluation workers during follow-up.
+All 77 of their sampled stacks (57 and 20) included `canPlayAndPayFor`.
+Five and six recorded waits totaled 1.055 and 0.384 seconds respectively.
+The longest lasted 636 and 103 ms. Across the whole recorded gameplay
+window, GC pauses totaled 3.41 and 2.24 seconds. Neither recording
+reported lost events. Samples cannot assign an exact number of
+milliseconds to each nested operation.
+
+#### Deadline review
+
+The [picker](../../../forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java)
+checks its rollout limit immediately before each follow-up choice in
+`playOut` and `playOutResponding`. A pass can skip both loops and still
+resolve a stack, advance phases and score. The checks in
+`GameSimulator.resolveStack` enforce the separate AI session deadline.
+A late score here means `startOffsetNanos + firstNanos - CLEANUP`
+exceeded `limitNanos` on a scored attempt. A recorded check may have
+passed earlier. The projection for another candidate is a separate gate.
+
+On turn 23 the response took 1,398 and 1,123 ms against 900 ms with
+no rollout check. Both recorded zero application time, consistent
+with passing. On turn 13 in B the third check passed at 770 ms, but
+the attempt finished after 912 ms. The earlier two-second gap did
+not recur. Run A had no recorded end-step attempt. Run B reached its first end-step
+check 663 ms late on a 743 ms limit. In A three attempts were already
+late immediately after copying, one even before copying. In B none
+were late at that boundary. A single extra checkpoint would miss
+several paths.
+
+Keep the current policy for now. A new rollout check cannot make a
+second candidate fit once the first has exhausted the hard limit.
+If testing early exits, check the AI session first and stop at a
+completed operation on the disposable copy, before another costly
+operation such as applying a play, advancing a phase or scoring. Let
+the existing `finally` restore the random stream. Avoid interrupting
+stack mutations, changing the order of candidates or extending the
+player's deadline. Discard a partial position. Preserve an already
+completed score under the existing rules pending a separate comparison
+of late wins and fallback behavior. The picker can return a simulated
+win immediately, so dropping all late scores would change policy.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

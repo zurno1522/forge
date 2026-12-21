@@ -1505,7 +1505,7 @@ rollout deadline and the longest gap spanned over two seconds.
 
 ## F4-E4-T1-ST28 · Review simulated follow-up costs and deadline checks
 
-**Proposed first.** A response scored past its allowance without a rollout
+A response scored past its allowance without a rollout
 check, and the end-step path spent over two seconds between checks.
 Separate time spent choosing follow-up plays, resolving them and
 advancing phases. Identify safe cancellation points and whether a
@@ -1513,6 +1513,13 @@ late score should remain usable. Preserve random state restoration,
 candidate order and the separate AI session deadline. Review the
 trade-off between completing a useful comparison and ending a rollout
 earlier before changing any checks.
+
+**ST28 complete for [sampled follow-up and deadline review](Commander-Runner-Qualification.md#follow-up-play-and-deadline-checks-with-jfr).**
+Both exposed replays reached the game limit. The profile separated
+phase advancement, resolution, choosing, waiting and playing. The
+late response recurred but the long end-step gap did not. Keep
+completed scores and existing deadlines. ST29 uses the same
+recordings. ST30 checks a larger cost across the whole game.
 
 ## F4-E4-T1-ST29 · Break down game copy costs
 
@@ -1522,3 +1529,13 @@ the existing simulator. Separate the opening copy from subsequent
 calls. Identify work worth optimizing and the correctness tests it
 would require. Preserve hidden-information boundaries and isolation of
 the live game. No pooling or snapshot reuse is selected.
+
+## F4-E4-T1-ST30 · Check replacement-effect lookups without Monte Carlo
+
+**Selected diagnostic.** In both ST28 runs about a third of gameplay
+execution samples included `ReplacementHandler.getReplacementList`.
+Replay the exposed ST22 heuristic control once with the same JFR
+settings and limits. Verify the assignment, progress, receipt and
+absence of rollout activity. Compare caller stacks and card traversal
+before prioritizing any optimization. Preserve engine semantics and
+the existing qualification evidence.

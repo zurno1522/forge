@@ -66,10 +66,13 @@ challenge matchups can support development without proving comparable power.
 13. **F4-E4-T1-ST27 complete.** The [stage profile](Commander-Runner-Qualification.md#first-rollout-stage-costs)
     measured 14 first attempts, including five scored and nine cut short.
     Copying and simulated follow-up play together took 84.3% of their time.
-14. **F4-E4-T1-ST28 proposed next.** [Review simulated follow-up costs and deadline checks](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st28--review-simulated-follow-up-costs-and-deadline-checks)
-    before deciding whether a change in deadline handling is warranted.
-15. **F4-E4-T1-ST29 proposed.** [Break down game copy costs](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st29--break-down-game-copy-costs)
-    before considering any changes to the simulator.
+14. **F4-E4-T1-ST28 complete.** [JFR follow-up review](Commander-Runner-Qualification.md#follow-up-play-and-deadline-checks-with-jfr)
+    separated phase advancement and resolution from AI evaluation waits.
+    Neither replay reached a second candidate. Preserve current deadlines.
+15. **F4-E4-T1-ST29 in progress.** [Break down game copy costs](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st29--break-down-game-copy-costs)
+    using the same two profiles. No new instrumentation or tuning.
+16. **F4-E4-T1-ST30 selected.** [Check replacement-effect lookups](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st30--check-replacement-effect-lookups-without-monte-carlo)
+    on the exposed heuristic control before selecting optimizations.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

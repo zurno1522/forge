@@ -1,0 +1,1897 @@
+{
+  "scope": "Repeated development diagnostics of ST27, no new samples. JFR stacks and completed progress intervals have different coverage.",
+  "base": "11fc5056147",
+  "slot": {
+    "id": "0/0/candidate",
+    "block": 0,
+    "rotation": 0,
+    "arm": "candidate",
+    "seed": 152906491004734,
+    "seats": [
+      "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+      "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0",
+      "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+      "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5"
+    ],
+    "focalSeat": 1,
+    "policies": [
+      "M",
+      "H",
+      "H",
+      "H"
+    ]
+  },
+  "classPathDigest": "fa428b364dcb909bbb5f0bbaee8494b5738ee0dcad1d1122b77dd500ea30365f",
+  "inspectionDigest": "831898cd69d90136503b9c632d8be60341580ddea80ced44fdca48a59b82a53b",
+  "jvm": {
+    "vmName": "OpenJDK 64-Bit Server VM",
+    "runtimeVersion": "21.0.12.1+1-1-deb13u1-Debian",
+    "maxHeapBytes": 1073741824,
+    "availableProcessors": 2
+  },
+  "limits": {
+    "gameSeconds": 180,
+    "wallSeconds": 240,
+    "cleanupSeconds": 8
+  },
+  "profile": "JDK profile, stack depth 128, started at VM startup. Live JFR.stop requested 169 s after go.",
+  "runs": {
+    "a": {
+      "planDigest": "7dd6192659f2262a4d9b4c4757ec066ebba444f8f5adb44dbb6f6f2b457684e9",
+      "receipt": {
+        "version": "COMMANDER_ATTEMPT_V1",
+        "planDigest": "7dd6192659f2262a4d9b4c4757ec066ebba444f8f5adb44dbb6f6f2b457684e9",
+        "result": {
+          "id": "0/0/candidate",
+          "status": "TIMEOUT",
+          "outcome": null,
+          "winnerSeat": null,
+          "startingSeat": 1
+        },
+        "process": {
+          "version": "COMMANDER_PROCESS_V1",
+          "host": {
+            "os": "Linux",
+            "kernel": "6.18.64",
+            "architecture": "x86_64",
+            "affinityCpuCount": 3,
+            "cgroupV2Limits": [
+              {
+                "cpu.max": "200000 100000",
+                "memory.max": "8589934592"
+              }
+            ]
+          },
+          "userCpuSeconds": 335.091344,
+          "systemCpuSeconds": 27.626973,
+          "largestChildMaxRssKiB": 920344,
+          "exitCode": -9,
+          "wallTimeout": false,
+          "gameTimeout": true,
+          "launchToGameSeconds": 40.06422435300192,
+          "descendantsReaped": 0,
+          "launchToReapSeconds": 220.35331358201802,
+          "supervisorCleanupSeconds": 0.284185205004178,
+          "slotPreparationSeconds": 8.122764285013545
+        },
+        "childSha256": "61cfcc339a5beca3999b5bd83e4ce093ea729bd9b738dcc1f57b8b5d0087b836"
+      },
+      "logs": {
+        "id": "0/0/candidate",
+        "arm": "candidate",
+        "status": "TIMEOUT",
+        "searchSeats": null,
+        "unverifiedFailureLines": 0,
+        "unverifiedEvaluationTimeouts": []
+      },
+      "progress": {
+        "progressSha256": "c492e8d3375df290a9478c124f23f05326db9fdf1845b48d6559e86b0e647f22",
+        "partialTailBytes": 0,
+        "turnsObserved": 39,
+        "finalSearchVerified": false,
+        "lastSnapshot": {
+          "priorWriteNanos": 47897546,
+          "activity": [
+            {
+              "seat": 1,
+              "priorityCalls": 481,
+              "search": {
+                "rollouts": 16,
+                "decidedByRollouts": 0,
+                "started": 16,
+                "returned": 16,
+                "returnedReasons": {
+                  "too-slow": 16
+                }
+              },
+              "pickerCalls": [
+                {
+                  "mode": "RESPOND",
+                  "requestedNanos": 450000000,
+                  "buildNanos": 58535,
+                  "budgetNanos": 450000000,
+                  "limitNanos": 900000000,
+                  "firstNanos": 1872610102,
+                  "firstStatus": "SCORED",
+                  "checkNanos": 1872728550,
+                  "stages": {
+                    "nanos": {
+                      "REVALIDATE": 2204,
+                      "TARGET": 0,
+                      "SETUP": 51917,
+                      "COPY": 634425135,
+                      "SHUFFLE": 4726020,
+                      "APPLY": 0,
+                      "FOLLOW_UP": 1143080210,
+                      "SCORE": 90319078,
+                      "CLEANUP": 5538
+                    },
+                    "startOffsetNanos": 110140,
+                    "transitions": 8,
+                    "checks": 0,
+                    "lastCheckSite": null,
+                    "lastCheckNanos": null,
+                    "previousGapNanos": null,
+                    "lateByNanos": null,
+                    "interruptedStage": null
+                  },
+                  "gate": "TIME",
+                  "reason": "too-slow",
+                  "rollouts": 1,
+                  "decided": false
+                },
+                {
+                  "mode": "RESPOND",
+                  "requestedNanos": 127267571,
+                  "buildNanos": 36685,
+                  "budgetNanos": 127267571,
+                  "limitNanos": 254535142,
+                  "firstNanos": 571431947,
+                  "firstStatus": "SCORED",
+                  "checkNanos": 571525433,
+                  "stages": {
+                    "nanos": {
+                      "REVALIDATE": 2148,
+                      "TARGET": 0,
+                      "SETUP": 10769,
+                      "COPY": 134905056,
+                      "SHUFFLE": 883142,
+                      "APPLY": 0,
+                      "FOLLOW_UP": 421461640,
+                      "SCORE": 14165124,
+                      "CLEANUP": 4068
+                    },
+                    "startOffsetNanos": 86629,
+                    "transitions": 8,
+                    "checks": 0,
+                    "lastCheckSite": null,
+                    "lastCheckNanos": null,
+                    "previousGapNanos": null,
+                    "lateByNanos": null,
+                    "interruptedStage": null
+                  },
+                  "gate": "TIME",
+                  "reason": "too-slow",
+                  "rollouts": 1,
+                  "decided": false
+                }
+              ]
+            },
+            {
+              "seat": 2,
+              "priorityCalls": 481,
+              "search": {
+                "rollouts": 0,
+                "decidedByRollouts": 0,
+                "started": 0,
+                "returned": 0,
+                "returnedReasons": {}
+              },
+              "pickerCalls": []
+            },
+            {
+              "seat": 3,
+              "priorityCalls": 467,
+              "search": {
+                "rollouts": 0,
+                "decidedByRollouts": 0,
+                "started": 0,
+                "returned": 0,
+                "returnedReasons": {}
+              },
+              "pickerCalls": []
+            },
+            {
+              "seat": 4,
+              "priorityCalls": 471,
+              "search": {
+                "rollouts": 0,
+                "decidedByRollouts": 0,
+                "started": 0,
+                "returned": 0,
+                "returnedReasons": {}
+              },
+              "pickerCalls": []
+            }
+          ],
+          "kind": "TURN_BEGAN",
+          "elapsedNanos": 177142407708,
+          "version": "COMMANDER_PROGRESS_V3",
+          "planDigest": "7dd6192659f2262a4d9b4c4757ec066ebba444f8f5adb44dbb6f6f2b457684e9",
+          "seat": 3,
+          "id": "0/0/candidate",
+          "turn": 39
+        },
+        "pickerTiming": {
+          "calls": [
+            {
+              "mode": "MAIN",
+              "requestedNanos": 450000000,
+              "buildNanos": 1655904,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 1303090510,
+              "firstStatus": "ROLLOUT_LIMIT",
+              "checkNanos": 1307114183,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 23033,
+                  "TARGET": 0,
+                  "SETUP": 32317,
+                  "COPY": 1064058417,
+                  "SHUFFLE": 11172817,
+                  "APPLY": 227701490,
+                  "FOLLOW_UP": 93951,
+                  "SCORE": 0,
+                  "CLEANUP": 8485
+                },
+                "startOffsetNanos": 2387077,
+                "transitions": 6,
+                "checks": 1,
+                "lastCheckSite": "PLAY_OUT",
+                "lastCheckNanos": 1303016603,
+                "previousGapNanos": null,
+                "lateByNanos": 405403680,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 2610204693,
+              "remainingNanos": -407114183,
+              "marginNanos": -1710204693,
+              "seat": 1,
+              "turn": 1
+            },
+            {
+              "mode": "MAIN",
+              "requestedNanos": 450000000,
+              "buildNanos": 45788,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 1014971833,
+              "firstStatus": "ROLLOUT_LIMIT",
+              "checkNanos": 1015098214,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 1947,
+                  "TARGET": 0,
+                  "SETUP": 10851,
+                  "COPY": 880481969,
+                  "SHUFFLE": 9858387,
+                  "APPLY": 124580000,
+                  "FOLLOW_UP": 34941,
+                  "SCORE": 0,
+                  "CLEANUP": 3738
+                },
+                "startOffsetNanos": 80517,
+                "transitions": 6,
+                "checks": 1,
+                "lastCheckSite": "PLAY_OUT",
+                "lastCheckNanos": 1014947089,
+                "previousGapNanos": null,
+                "lateByNanos": 115027606,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 2030070047,
+              "remainingNanos": -115098214,
+              "marginNanos": -1130070047,
+              "seat": 1,
+              "turn": 5
+            },
+            {
+              "mode": "MAIN",
+              "requestedNanos": 450000000,
+              "buildNanos": 124548420,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 943286625,
+              "firstStatus": "ROLLOUT_LIMIT",
+              "checkNanos": 1067913705,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 75914687,
+                  "TARGET": 0,
+                  "SETUP": 19363,
+                  "COPY": 526444245,
+                  "SHUFFLE": 2733971,
+                  "APPLY": 338139617,
+                  "FOLLOW_UP": 30647,
+                  "SCORE": 0,
+                  "CLEANUP": 4095
+                },
+                "startOffsetNanos": 124587007,
+                "transitions": 6,
+                "checks": 1,
+                "lastCheckSite": "PLAY_OUT",
+                "lastCheckNanos": 943263328,
+                "previousGapNanos": null,
+                "lateByNanos": 167850335,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 2011200330,
+              "remainingNanos": -167913705,
+              "marginNanos": -1111200330,
+              "seat": 1,
+              "turn": 5
+            },
+            {
+              "mode": "MAIN",
+              "requestedNanos": 450000000,
+              "buildNanos": 46691,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 949444944,
+              "firstStatus": "ROLLOUT_LIMIT",
+              "checkNanos": 949564356,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 2059,
+                  "TARGET": 0,
+                  "SETUP": 474587,
+                  "COPY": 325293982,
+                  "SHUFFLE": 6993636,
+                  "APPLY": 53789367,
+                  "FOLLOW_UP": 562887487,
+                  "SCORE": 0,
+                  "CLEANUP": 3826
+                },
+                "startOffsetNanos": 83643,
+                "transitions": 6,
+                "checks": 4,
+                "lastCheckSite": "PLAY_OUT",
+                "lastCheckNanos": 949421830,
+                "previousGapNanos": 203140934,
+                "lateByNanos": 49505473,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 1899009300,
+              "remainingNanos": -49564356,
+              "marginNanos": -999009300,
+              "seat": 1,
+              "turn": 9
+            },
+            {
+              "mode": "MAIN",
+              "requestedNanos": 450000000,
+              "buildNanos": 81401,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 1044030451,
+              "firstStatus": "ROLLOUT_LIMIT",
+              "checkNanos": 1044407695,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 3306,
+                  "TARGET": 0,
+                  "SETUP": 13228,
+                  "COPY": 854101094,
+                  "SHUFFLE": 36386658,
+                  "APPLY": 153492994,
+                  "FOLLOW_UP": 29785,
+                  "SCORE": 0,
+                  "CLEANUP": 3386
+                },
+                "startOffsetNanos": 330969,
+                "transitions": 6,
+                "checks": 1,
+                "lastCheckSite": "PLAY_OUT",
+                "lastCheckNanos": 1044006720,
+                "previousGapNanos": null,
+                "lateByNanos": 144337689,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 2088438146,
+              "remainingNanos": -144407695,
+              "marginNanos": -1188438146,
+              "seat": 1,
+              "turn": 13
+            },
+            {
+              "mode": "MAIN",
+              "requestedNanos": 450000000,
+              "buildNanos": 6553852,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 918469310,
+              "firstStatus": "SCORED",
+              "checkNanos": 925094492,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 3153,
+                  "TARGET": 0,
+                  "SETUP": 12754,
+                  "COPY": 563589183,
+                  "SHUFFLE": 2467071,
+                  "APPLY": 0,
+                  "FOLLOW_UP": 213454778,
+                  "SCORE": 138937426,
+                  "CLEANUP": 4945
+                },
+                "startOffsetNanos": 6597506,
+                "transitions": 6,
+                "checks": 0,
+                "lastCheckSite": null,
+                "lastCheckNanos": null,
+                "previousGapNanos": null,
+                "lateByNanos": null,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 1843563802,
+              "remainingNanos": -25094492,
+              "marginNanos": -943563802,
+              "seat": 1,
+              "turn": 13
+            },
+            {
+              "mode": "MAIN",
+              "requestedNanos": 30494158,
+              "buildNanos": 123083840,
+              "budgetNanos": 30494158,
+              "limitNanos": 60988316,
+              "firstNanos": 869665565,
+              "firstStatus": "ROLLOUT_LIMIT",
+              "checkNanos": 992834442,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 61127128,
+                  "TARGET": 0,
+                  "SETUP": 43382,
+                  "COPY": 442634176,
+                  "SHUFFLE": 2131112,
+                  "APPLY": 363690666,
+                  "FOLLOW_UP": 35596,
+                  "SCORE": 0,
+                  "CLEANUP": 3505
+                },
+                "startOffsetNanos": 123124229,
+                "transitions": 6,
+                "checks": 1,
+                "lastCheckSite": "PLAY_OUT",
+                "lastCheckNanos": 869638490,
+                "previousGapNanos": null,
+                "lateByNanos": 931774403,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 1862500007,
+              "remainingNanos": -931846126,
+              "marginNanos": -1801511691,
+              "seat": 1,
+              "turn": 13
+            },
+            {
+              "mode": "MAIN",
+              "requestedNanos": 450000000,
+              "buildNanos": 37996,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 1133003585,
+              "firstStatus": "ROLLOUT_LIMIT",
+              "checkNanos": 1133117995,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 1853,
+                  "TARGET": 0,
+                  "SETUP": 29165,
+                  "COPY": 450927066,
+                  "SHUFFLE": 7904724,
+                  "APPLY": 153759401,
+                  "FOLLOW_UP": 520376063,
+                  "SCORE": 0,
+                  "CLEANUP": 5313
+                },
+                "startOffsetNanos": 69034,
+                "transitions": 6,
+                "checks": 2,
+                "lastCheckSite": "PLAY_OUT",
+                "lastCheckNanos": 1132973214,
+                "previousGapNanos": 520339493,
+                "lateByNanos": 233042248,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 2266121580,
+              "remainingNanos": -233117995,
+              "marginNanos": -1366121580,
+              "seat": 1,
+              "turn": 17
+            },
+            {
+              "mode": "RESPOND",
+              "requestedNanos": 450000000,
+              "buildNanos": 32219,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 1398339585,
+              "firstStatus": "SCORED",
+              "checkNanos": 1398411697,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 2046,
+                  "TARGET": 0,
+                  "SETUP": 9732,
+                  "COPY": 511431396,
+                  "SHUFFLE": 1295561,
+                  "APPLY": 0,
+                  "FOLLOW_UP": 859751837,
+                  "SCORE": 25844910,
+                  "CLEANUP": 4103
+                },
+                "startOffsetNanos": 65671,
+                "transitions": 8,
+                "checks": 0,
+                "lastCheckSite": null,
+                "lastCheckNanos": null,
+                "previousGapNanos": null,
+                "lateByNanos": null,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 2796751282,
+              "remainingNanos": -498411697,
+              "marginNanos": -1896751282,
+              "seat": 1,
+              "turn": 23
+            },
+            {
+              "mode": "RESPOND",
+              "requestedNanos": 450000000,
+              "buildNanos": 28734,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 1338246722,
+              "firstStatus": "SCORED",
+              "checkNanos": 1338313666,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 1997,
+                  "TARGET": 0,
+                  "SETUP": 9047,
+                  "COPY": 916981836,
+                  "SHUFFLE": 3458476,
+                  "APPLY": 0,
+                  "FOLLOW_UP": 369879586,
+                  "SCORE": 47910210,
+                  "CLEANUP": 5570
+                },
+                "startOffsetNanos": 58932,
+                "transitions": 8,
+                "checks": 0,
+                "lastCheckSite": null,
+                "lastCheckNanos": null,
+                "previousGapNanos": null,
+                "lateByNanos": null,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 2676560388,
+              "remainingNanos": -438313666,
+              "marginNanos": -1776560388,
+              "seat": 1,
+              "turn": 24
+            },
+            {
+              "mode": "RESPOND",
+              "requestedNanos": 450000000,
+              "buildNanos": 27422,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 1022778806,
+              "firstStatus": "SCORED",
+              "checkNanos": 1022872925,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 2604,
+                  "TARGET": 0,
+                  "SETUP": 38407,
+                  "COPY": 332991371,
+                  "SHUFFLE": 3364585,
+                  "APPLY": 0,
+                  "FOLLOW_UP": 587484895,
+                  "SCORE": 98890697,
+                  "CLEANUP": 6247
+                },
+                "startOffsetNanos": 62427,
+                "transitions": 8,
+                "checks": 0,
+                "lastCheckSite": null,
+                "lastCheckNanos": null,
+                "previousGapNanos": null,
+                "lateByNanos": null,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 2045651731,
+              "remainingNanos": -122872925,
+              "marginNanos": -1145651731,
+              "seat": 1,
+              "turn": 24
+            },
+            {
+              "mode": "MAIN",
+              "requestedNanos": 450000000,
+              "buildNanos": 41762,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 902618755,
+              "firstStatus": "ROLLOUT_LIMIT",
+              "checkNanos": 902760821,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 1723,
+                  "TARGET": 0,
+                  "SETUP": 12395,
+                  "COPY": 406219578,
+                  "SHUFFLE": 669132,
+                  "APPLY": 46064885,
+                  "FOLLOW_UP": 449646157,
+                  "SCORE": 0,
+                  "CLEANUP": 4885
+                },
+                "startOffsetNanos": 73275,
+                "transitions": 6,
+                "checks": 2,
+                "lastCheckSite": "PLAY_OUT",
+                "lastCheckNanos": 902557353,
+                "previousGapNanos": 449579860,
+                "lateByNanos": 2630628,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 1805379576,
+              "remainingNanos": -2760821,
+              "marginNanos": -905379576,
+              "seat": 1,
+              "turn": 25
+            },
+            {
+              "mode": "MAIN",
+              "requestedNanos": 450000000,
+              "buildNanos": 42120,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 1352637831,
+              "firstStatus": "ROLLOUT_LIMIT",
+              "checkNanos": 1355044346,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 1769,
+                  "TARGET": 0,
+                  "SETUP": 66371,
+                  "COPY": 362862751,
+                  "SHUFFLE": 4922156,
+                  "APPLY": 235902455,
+                  "FOLLOW_UP": 748877182,
+                  "SCORE": 0,
+                  "CLEANUP": 5147
+                },
+                "startOffsetNanos": 75000,
+                "transitions": 6,
+                "checks": 2,
+                "lastCheckSite": "PLAY_OUT",
+                "lastCheckNanos": 1352612242,
+                "previousGapNanos": 748847938,
+                "lateByNanos": 452687242,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 2707682177,
+              "remainingNanos": -455044346,
+              "marginNanos": -1807682177,
+              "seat": 1,
+              "turn": 37
+            },
+            {
+              "mode": "MAIN",
+              "requestedNanos": 450000000,
+              "buildNanos": 1497466,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 1757337709,
+              "firstStatus": "SCORED",
+              "checkNanos": 1758918026,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 3537,
+                  "TARGET": 0,
+                  "SETUP": 12931,
+                  "COPY": 552360803,
+                  "SHUFFLE": 3148040,
+                  "APPLY": 0,
+                  "FOLLOW_UP": 812407749,
+                  "SCORE": 389397237,
+                  "CLEANUP": 7412
+                },
+                "startOffsetNanos": 1570560,
+                "transitions": 6,
+                "checks": 0,
+                "lastCheckSite": null,
+                "lastCheckNanos": null,
+                "previousGapNanos": null,
+                "lateByNanos": null,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 3516255735,
+              "remainingNanos": -858918026,
+              "marginNanos": -2616255735,
+              "seat": 1,
+              "turn": 37
+            },
+            {
+              "mode": "RESPOND",
+              "requestedNanos": 450000000,
+              "buildNanos": 58535,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 1872610102,
+              "firstStatus": "SCORED",
+              "checkNanos": 1872728550,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 2204,
+                  "TARGET": 0,
+                  "SETUP": 51917,
+                  "COPY": 634425135,
+                  "SHUFFLE": 4726020,
+                  "APPLY": 0,
+                  "FOLLOW_UP": 1143080210,
+                  "SCORE": 90319078,
+                  "CLEANUP": 5538
+                },
+                "startOffsetNanos": 110140,
+                "transitions": 8,
+                "checks": 0,
+                "lastCheckSite": null,
+                "lastCheckNanos": null,
+                "previousGapNanos": null,
+                "lateByNanos": null,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 3745338652,
+              "remainingNanos": -972728550,
+              "marginNanos": -2845338652,
+              "seat": 1,
+              "turn": 38
+            },
+            {
+              "mode": "RESPOND",
+              "requestedNanos": 127267571,
+              "buildNanos": 36685,
+              "budgetNanos": 127267571,
+              "limitNanos": 254535142,
+              "firstNanos": 571431947,
+              "firstStatus": "SCORED",
+              "checkNanos": 571525433,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 2148,
+                  "TARGET": 0,
+                  "SETUP": 10769,
+                  "COPY": 134905056,
+                  "SHUFFLE": 883142,
+                  "APPLY": 0,
+                  "FOLLOW_UP": 421461640,
+                  "SCORE": 14165124,
+                  "CLEANUP": 4068
+                },
+                "startOffsetNanos": 86629,
+                "transitions": 8,
+                "checks": 0,
+                "lastCheckSite": null,
+                "lastCheckNanos": null,
+                "previousGapNanos": null,
+                "lateByNanos": null,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 1142957380,
+              "remainingNanos": -316990291,
+              "marginNanos": -888422238,
+              "seat": 1,
+              "turn": 38
+            }
+          ],
+          "gates": {
+            "TIME": 16
+          },
+          "firstStatuses": {
+            "ROLLOUT_LIMIT": 9,
+            "SCORED": 7
+          },
+          "durations": {
+            "buildNanos": {
+              "observed": 16,
+              "median": 46239.5,
+              "p95": 124548420,
+              "maximum": 124548420
+            },
+            "firstNanos": {
+              "observed": 16,
+              "median": 1033404628.5,
+              "p95": 1872610102,
+              "maximum": 1872610102
+            },
+            "budgetNanos": {
+              "observed": 16,
+              "median": 450000000.0,
+              "p95": 450000000,
+              "maximum": 450000000
+            },
+            "limitNanos": {
+              "observed": 16,
+              "median": 900000000.0,
+              "p95": 900000000,
+              "maximum": 900000000
+            },
+            "checkNanos": {
+              "observed": 16,
+              "median": 1056160700.0,
+              "p95": 1872728550,
+              "maximum": 1872728550
+            },
+            "projectedNanos": {
+              "observed": 16,
+              "median": 2067044938.5,
+              "p95": 3745338652,
+              "maximum": 3745338652
+            },
+            "remainingNanos": {
+              "observed": 16,
+              "median": -275054143.0,
+              "p95": -2760821,
+              "maximum": -2760821
+            },
+            "marginNanos": {
+              "observed": 16,
+              "median": -1277279863.0,
+              "p95": -888422238,
+              "maximum": -888422238
+            }
+          },
+          "stagesByStatus": {
+            "ROLLOUT_LIMIT": {
+              "attempts": 9,
+              "firstNanos": 9512750099,
+              "nanos": {
+                "REVALIDATE": 137077505,
+                "TARGET": 0,
+                "SETUP": 701659,
+                "COPY": 5313023278,
+                "SHUFFLE": 82772593,
+                "APPLY": 1697120875,
+                "FOLLOW_UP": 2282011809,
+                "SCORE": 0,
+                "CLEANUP": 42380
+              }
+            },
+            "SCORED": {
+              "attempts": 7,
+              "firstNanos": 8879214181,
+              "nanos": {
+                "REVALIDATE": 17689,
+                "TARGET": 0,
+                "SETUP": 145557,
+                "COPY": 3646684780,
+                "SHUFFLE": 19342895,
+                "APPLY": 0,
+                "FOLLOW_UP": 4407520695,
+                "SCORE": 805464682,
+                "CLEANUP": 37883
+              }
+            }
+          }
+        }
+      },
+      "jfr": {
+        "jfrSha256": "36475b890b8eb0f9ef36c448d6bc1fa8a2ba4bd1a5a57863127dfe513cfa704f",
+        "lastEventAfterGoNanos": 171660986571,
+        "openingTurn": 1,
+        "totals": {
+          "events": {
+            "ExecutionSample": 7396,
+            "NativeMethodSample": 20,
+            "ObjectAllocationSample": 20718,
+            "ThreadSleep": 1,
+            "GarbageCollection": 38,
+            "GCPhasePause": 41,
+            "ThreadStart": 1728,
+            "ThreadPark": 358
+          },
+          "all": {
+            "ExecutionSample": 7396,
+            "ObjectAllocationSample": 11102856560
+          },
+          "ExecutionSample": {
+            "copy": 251,
+            "apply": 70,
+            "shuffle": 5,
+            "play": 11,
+            "resolve": 44,
+            "advance": 101,
+            "advanceResolve": 22,
+            "choose": 6,
+            "score": 38
+          },
+          "ObjectAllocationSample": {
+            "copy": 311999776,
+            "apply": 72264232,
+            "shuffle": 2618200,
+            "choose": 7855096,
+            "play": 15132984,
+            "resolve": 61267584,
+            "advance": 152913272,
+            "advanceResolve": 24088704,
+            "score": 35605800
+          },
+          "magicStack": {
+            "apply": 16,
+            "resolve": 39
+          },
+          "rolloutOtherEvents": {
+            "NativeMethodSample": 2,
+            "ThreadPark": 5,
+            "ThreadStart": 10
+          },
+          "workerCanPlayAndPayFor": {
+            "choose": 57
+          },
+          "startedEvaluationSamples": {
+            "choose": 57
+          },
+          "parkNanos": {
+            "chooseEvaluation": 1054662543
+          },
+          "attackDeclaration": {
+            "advance": 57
+          },
+          "response": {
+            "resolve": 33,
+            "advanceResolve": 6,
+            "advance": 28,
+            "score": 6
+          },
+          "startedEvaluations": {
+            "choose": 6
+          }
+        },
+        "durationsNanos": {
+          "GCPhasePause": {
+            "sum": 3407747528,
+            "maximum": 256048818,
+            "events": 41
+          },
+          "ThreadPark": {
+            "sum": 1054662543,
+            "maximum": 635980738,
+            "events": 5
+          }
+        },
+        "replacementLookup": {
+          "other": {
+            "samples": 6791,
+            "lookup": 2413,
+            "withTraversal": 1900,
+            "CardState.getReplacementEffects": 1160,
+            "ReplacementHandler.cantHappenCheck": 1056,
+            "AiController.landEntersTapped": 545,
+            "Card.canUntap": 278,
+            "Card.canTap": 473,
+            "ComputerUtilMana.groupSourcesByManaColor": 121
+          },
+          "direct": {
+            "samples": 548,
+            "lookup": 97,
+            "withTraversal": 71,
+            "CardState.getReplacementEffects": 46,
+            "Card.canTap": 10,
+            "ReplacementHandler.cantHappenCheck": 25,
+            "ComputerUtilMana.groupSourcesByManaColor": 3,
+            "Card.canUntap": 12
+          },
+          "worker": {
+            "samples": 57,
+            "lookup": 27,
+            "withTraversal": 26,
+            "CardState.getReplacementEffects": 19,
+            "ReplacementHandler.cantHappenCheck": 20,
+            "Card.canTap": 12,
+            "ComputerUtilMana.groupSourcesByManaColor": 2,
+            "Card.canUntap": 5
+          }
+        },
+        "dataLossEvents": 0
+      }
+    },
+    "b": {
+      "planDigest": "f2d49ab2d0bb3575256af9013b961f209a1ea83bcc711838bb5416adaead4293",
+      "receipt": {
+        "version": "COMMANDER_ATTEMPT_V1",
+        "planDigest": "f2d49ab2d0bb3575256af9013b961f209a1ea83bcc711838bb5416adaead4293",
+        "result": {
+          "id": "0/0/candidate",
+          "status": "TIMEOUT",
+          "outcome": null,
+          "winnerSeat": null,
+          "startingSeat": 1
+        },
+        "process": {
+          "version": "COMMANDER_PROCESS_V1",
+          "host": {
+            "os": "Linux",
+            "kernel": "6.18.64",
+            "architecture": "x86_64",
+            "affinityCpuCount": 3,
+            "cgroupV2Limits": [
+              {
+                "cpu.max": "200000 100000",
+                "memory.max": "8589934592"
+              }
+            ]
+          },
+          "userCpuSeconds": 333.715827,
+          "systemCpuSeconds": 29.693044,
+          "largestChildMaxRssKiB": 937332,
+          "exitCode": -9,
+          "wallTimeout": false,
+          "gameTimeout": true,
+          "launchToGameSeconds": 45.57713374099694,
+          "descendantsReaped": 0,
+          "launchToReapSeconds": 225.79265136900358,
+          "supervisorCleanupSeconds": 0.2151603430393152,
+          "slotPreparationSeconds": 10.829323129029945
+        },
+        "childSha256": "ed7e8ea829b507bb690cbf80059af5e74718df1eb584195fb79cb5eb8f4054d5"
+      },
+      "logs": {
+        "id": "0/0/candidate",
+        "arm": "candidate",
+        "status": "TIMEOUT",
+        "searchSeats": null,
+        "unverifiedFailureLines": 0,
+        "unverifiedEvaluationTimeouts": []
+      },
+      "progress": {
+        "progressSha256": "2c205fbf5d617fc07509d4e23fa673b83da0583db3ffab814d74c6d4c843b0d2",
+        "partialTailBytes": 0,
+        "turnsObserved": 31,
+        "finalSearchVerified": false,
+        "lastSnapshot": {
+          "seat": 4,
+          "planDigest": "f2d49ab2d0bb3575256af9013b961f209a1ea83bcc711838bb5416adaead4293",
+          "version": "COMMANDER_PROGRESS_V3",
+          "elapsedNanos": 179474316310,
+          "kind": "TURN_BEGAN",
+          "activity": [
+            {
+              "seat": 1,
+              "priorityCalls": 384,
+              "search": {
+                "returnedReasons": {
+                  "too-slow": 12
+                },
+                "returned": 12,
+                "started": 12,
+                "decidedByRollouts": 0,
+                "rollouts": 12
+              },
+              "pickerCalls": []
+            },
+            {
+              "seat": 2,
+              "priorityCalls": 333,
+              "search": {
+                "returnedReasons": {},
+                "returned": 0,
+                "started": 0,
+                "decidedByRollouts": 0,
+                "rollouts": 0
+              },
+              "pickerCalls": []
+            },
+            {
+              "seat": 3,
+              "priorityCalls": 380,
+              "search": {
+                "returnedReasons": {},
+                "returned": 0,
+                "started": 0,
+                "decidedByRollouts": 0,
+                "rollouts": 0
+              },
+              "pickerCalls": []
+            },
+            {
+              "seat": 4,
+              "priorityCalls": 379,
+              "search": {
+                "returnedReasons": {},
+                "returned": 0,
+                "started": 0,
+                "decidedByRollouts": 0,
+                "rollouts": 0
+              },
+              "pickerCalls": []
+            }
+          ],
+          "priorWriteNanos": 103875985,
+          "turn": 31,
+          "id": "0/0/candidate"
+        },
+        "pickerTiming": {
+          "calls": [
+            {
+              "mode": "MAIN",
+              "requestedNanos": 450000000,
+              "buildNanos": 3716525,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 906717955,
+              "firstStatus": "ROLLOUT_LIMIT",
+              "checkNanos": 910984520,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 10514,
+                  "TARGET": 0,
+                  "SETUP": 37278,
+                  "COPY": 698769698,
+                  "SHUFFLE": 5994294,
+                  "APPLY": 201799749,
+                  "FOLLOW_UP": 97350,
+                  "SCORE": 0,
+                  "CLEANUP": 9072
+                },
+                "startOffsetNanos": 3862518,
+                "transitions": 6,
+                "checks": 1,
+                "lastCheckSite": "PLAY_OUT",
+                "lastCheckNanos": 906645610,
+                "previousGapNanos": null,
+                "lateByNanos": 10508128,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 1817702475,
+              "remainingNanos": -10984520,
+              "marginNanos": -917702475,
+              "seat": 1,
+              "turn": 1
+            },
+            {
+              "mode": "MAIN",
+              "requestedNanos": 450000000,
+              "buildNanos": 39897,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 1199749168,
+              "firstStatus": "ROLLOUT_LIMIT",
+              "checkNanos": 1199899525,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 1903,
+                  "TARGET": 0,
+                  "SETUP": 10735,
+                  "COPY": 524999041,
+                  "SHUFFLE": 2664156,
+                  "APPLY": 63931997,
+                  "FOLLOW_UP": 608136890,
+                  "SCORE": 0,
+                  "CLEANUP": 4446
+                },
+                "startOffsetNanos": 74395,
+                "transitions": 6,
+                "checks": 2,
+                "lastCheckSite": "PLAY_OUT",
+                "lastCheckNanos": 1199720646,
+                "previousGapNanos": 608098620,
+                "lateByNanos": 299795041,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 2399648693,
+              "remainingNanos": -299899525,
+              "marginNanos": -1499648693,
+              "seat": 1,
+              "turn": 5
+            },
+            {
+              "mode": "MAIN",
+              "requestedNanos": 450000000,
+              "buildNanos": 106531804,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 1443630246,
+              "firstStatus": "ROLLOUT_LIMIT",
+              "checkNanos": 1550256009,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 50631269,
+                  "TARGET": 0,
+                  "SETUP": 12452,
+                  "COPY": 325517147,
+                  "SHUFFLE": 1524279,
+                  "APPLY": 363410455,
+                  "FOLLOW_UP": 702527882,
+                  "SCORE": 0,
+                  "CLEANUP": 6762
+                },
+                "startOffsetNanos": 106580731,
+                "transitions": 6,
+                "checks": 2,
+                "lastCheckSite": "PLAY_OUT",
+                "lastCheckNanos": 1443599122,
+                "previousGapNanos": 702488214,
+                "lateByNanos": 650179853,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 2993886255,
+              "remainingNanos": -650256009,
+              "marginNanos": -2093886255,
+              "seat": 1,
+              "turn": 5
+            },
+            {
+              "mode": "MAIN",
+              "requestedNanos": 450000000,
+              "buildNanos": 45537,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 902951231,
+              "firstStatus": "ROLLOUT_LIMIT",
+              "checkNanos": 903117951,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 2213,
+                  "TARGET": 0,
+                  "SETUP": 12815,
+                  "COPY": 437550617,
+                  "SHUFFLE": 2321500,
+                  "APPLY": 49405206,
+                  "FOLLOW_UP": 413652705,
+                  "SCORE": 0,
+                  "CLEANUP": 6175
+                },
+                "startOffsetNanos": 116756,
+                "transitions": 6,
+                "checks": 3,
+                "lastCheckSite": "PLAY_OUT",
+                "lastCheckNanos": 902919874,
+                "previousGapNanos": 191311210,
+                "lateByNanos": 3036630,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 1806069182,
+              "remainingNanos": -3117951,
+              "marginNanos": -906069182,
+              "seat": 1,
+              "turn": 9
+            },
+            {
+              "mode": "MAIN",
+              "requestedNanos": 450000000,
+              "buildNanos": 39915,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 911721720,
+              "firstStatus": "SCORED",
+              "checkNanos": 911815142,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 1664,
+                  "TARGET": 0,
+                  "SETUP": 10399,
+                  "COPY": 279360477,
+                  "SHUFFLE": 1912555,
+                  "APPLY": 83673125,
+                  "FOLLOW_UP": 454093832,
+                  "SCORE": 92666068,
+                  "CLEANUP": 3600
+                },
+                "startOffsetNanos": 71863,
+                "transitions": 7,
+                "checks": 3,
+                "lastCheckSite": "PLAY_OUT",
+                "lastCheckNanos": 769597196,
+                "previousGapNanos": 293878767,
+                "lateByNanos": 0,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 1823536862,
+              "remainingNanos": -11815142,
+              "marginNanos": -923536862,
+              "seat": 1,
+              "turn": 13
+            },
+            {
+              "mode": "MAIN",
+              "requestedNanos": 450000000,
+              "buildNanos": 609715,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 497834803,
+              "firstStatus": "SCORED",
+              "checkNanos": 498487151,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 2321,
+                  "TARGET": 0,
+                  "SETUP": 10335,
+                  "COPY": 375155471,
+                  "SHUFFLE": 1790530,
+                  "APPLY": 0,
+                  "FOLLOW_UP": 52640861,
+                  "SCORE": 68230946,
+                  "CLEANUP": 4339
+                },
+                "startOffsetNanos": 641334,
+                "transitions": 6,
+                "checks": 0,
+                "lastCheckSite": null,
+                "lastCheckNanos": null,
+                "previousGapNanos": null,
+                "lateByNanos": null,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 996321954,
+              "remainingNanos": 401512849,
+              "marginNanos": -96321954,
+              "seat": 1,
+              "turn": 13
+            },
+            {
+              "mode": "MAIN",
+              "requestedNanos": 450000000,
+              "buildNanos": 113989349,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 801327055,
+              "firstStatus": "ROLLOUT_LIMIT",
+              "checkNanos": 915398140,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 45585499,
+                  "TARGET": 0,
+                  "SETUP": 16664,
+                  "COPY": 516270161,
+                  "SHUFFLE": 4415710,
+                  "APPLY": 235007888,
+                  "FOLLOW_UP": 28128,
+                  "SCORE": 0,
+                  "CLEANUP": 3005
+                },
+                "startOffsetNanos": 114034854,
+                "transitions": 6,
+                "checks": 1,
+                "lastCheckSite": "PLAY_OUT",
+                "lastCheckNanos": 801306890,
+                "previousGapNanos": null,
+                "lateByNanos": 15341744,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 1716725195,
+              "remainingNanos": -15398140,
+              "marginNanos": -816725195,
+              "seat": 1,
+              "turn": 13
+            },
+            {
+              "mode": "MAIN",
+              "requestedNanos": 450000000,
+              "buildNanos": 62398,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 1698052466,
+              "firstStatus": "ROLLOUT_LIMIT",
+              "checkNanos": 1698225706,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 1904,
+                  "TARGET": 0,
+                  "SETUP": 12469,
+                  "COPY": 662043849,
+                  "SHUFFLE": 4380224,
+                  "APPLY": 176694359,
+                  "FOLLOW_UP": 854914720,
+                  "SCORE": 0,
+                  "CLEANUP": 4941
+                },
+                "startOffsetNanos": 125959,
+                "transitions": 6,
+                "checks": 2,
+                "lastCheckSite": "PLAY_OUT",
+                "lastCheckNanos": 1698025152,
+                "previousGapNanos": 854881581,
+                "lateByNanos": 798151111,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 3396278172,
+              "remainingNanos": -798225706,
+              "marginNanos": -2496278172,
+              "seat": 1,
+              "turn": 17
+            },
+            {
+              "mode": "RESPOND",
+              "requestedNanos": 450000000,
+              "buildNanos": 48133,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 1122589490,
+              "firstStatus": "SCORED",
+              "checkNanos": 1122686654,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 2224,
+                  "TARGET": 0,
+                  "SETUP": 19804,
+                  "COPY": 383061109,
+                  "SHUFFLE": 2286084,
+                  "APPLY": 0,
+                  "FOLLOW_UP": 721511159,
+                  "SCORE": 15704945,
+                  "CLEANUP": 4165
+                },
+                "startOffsetNanos": 91482,
+                "transitions": 8,
+                "checks": 0,
+                "lastCheckSite": null,
+                "lastCheckNanos": null,
+                "previousGapNanos": null,
+                "lateByNanos": null,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 2245276144,
+              "remainingNanos": -222686654,
+              "marginNanos": -1345276144,
+              "seat": 1,
+              "turn": 23
+            },
+            {
+              "mode": "RESPOND",
+              "requestedNanos": 450000000,
+              "buildNanos": 34306,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 861952324,
+              "firstStatus": "SCORED",
+              "checkNanos": 862026512,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 2088,
+                  "TARGET": 0,
+                  "SETUP": 8617,
+                  "COPY": 634306072,
+                  "SHUFFLE": 7753437,
+                  "APPLY": 0,
+                  "FOLLOW_UP": 161325003,
+                  "SCORE": 58552486,
+                  "CLEANUP": 4621
+                },
+                "startOffsetNanos": 68221,
+                "transitions": 8,
+                "checks": 0,
+                "lastCheckSite": null,
+                "lastCheckNanos": null,
+                "previousGapNanos": null,
+                "lateByNanos": null,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 1723978836,
+              "remainingNanos": 37973488,
+              "marginNanos": -823978836,
+              "seat": 1,
+              "turn": 24
+            },
+            {
+              "mode": "RESPOND",
+              "requestedNanos": 450000000,
+              "buildNanos": 33198,
+              "budgetNanos": 450000000,
+              "limitNanos": 900000000,
+              "firstNanos": 952244390,
+              "firstStatus": "SCORED",
+              "checkNanos": 952322611,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 2270,
+                  "TARGET": 0,
+                  "SETUP": 10074,
+                  "COPY": 559712878,
+                  "SHUFFLE": 7408368,
+                  "APPLY": 0,
+                  "FOLLOW_UP": 308060953,
+                  "SCORE": 77044734,
+                  "CLEANUP": 5113
+                },
+                "startOffsetNanos": 71382,
+                "transitions": 8,
+                "checks": 0,
+                "lastCheckSite": null,
+                "lastCheckNanos": null,
+                "previousGapNanos": null,
+                "lateByNanos": null,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 1904567001,
+              "remainingNanos": -52322611,
+              "marginNanos": -1004567001,
+              "seat": 1,
+              "turn": 24
+            },
+            {
+              "mode": "END_STEP",
+              "requestedNanos": 371286612,
+              "buildNanos": 4144759,
+              "budgetNanos": 371286612,
+              "limitNanos": 742573224,
+              "firstNanos": 1401285436,
+              "firstStatus": "ROLLOUT_LIMIT",
+              "checkNanos": 1405503320,
+              "stages": {
+                "nanos": {
+                  "REVALIDATE": 11360840,
+                  "TARGET": 0,
+                  "SETUP": 18176,
+                  "COPY": 496229217,
+                  "SHUFFLE": 1890409,
+                  "APPLY": 555998246,
+                  "FOLLOW_UP": 335784093,
+                  "SCORE": 0,
+                  "CLEANUP": 4455
+                },
+                "startOffsetNanos": 4180430,
+                "transitions": 6,
+                "checks": 1,
+                "lastCheckSite": "PLAY_OUT",
+                "lastCheckNanos": 1401259841,
+                "previousGapNanos": null,
+                "lateByNanos": 662867047,
+                "interruptedStage": null
+              },
+              "gate": "TIME",
+              "reason": "too-slow",
+              "rollouts": 1,
+              "decided": false,
+              "projectedNanos": 2806788756,
+              "remainingNanos": -662930096,
+              "marginNanos": -2064215532,
+              "seat": 1,
+              "turn": 24
+            }
+          ],
+          "gates": {
+            "TIME": 12
+          },
+          "firstStatuses": {
+            "ROLLOUT_LIMIT": 7,
+            "SCORED": 5
+          },
+          "durations": {
+            "buildNanos": {
+              "observed": 12,
+              "median": 55265.5,
+              "p95": 113989349,
+              "maximum": 113989349
+            },
+            "firstNanos": {
+              "observed": 12,
+              "median": 931983055.0,
+              "p95": 1698052466,
+              "maximum": 1698052466
+            },
+            "budgetNanos": {
+              "observed": 12,
+              "median": 450000000.0,
+              "p95": 450000000,
+              "maximum": 450000000
+            },
+            "limitNanos": {
+              "observed": 12,
+              "median": 900000000.0,
+              "p95": 900000000,
+              "maximum": 900000000
+            },
+            "checkNanos": {
+              "observed": 12,
+              "median": 933860375.5,
+              "p95": 1698225706,
+              "maximum": 1698225706
+            },
+            "projectedNanos": {
+              "observed": 12,
+              "median": 1864051931.5,
+              "p95": 3396278172,
+              "maximum": 3396278172
+            },
+            "remainingNanos": {
+              "observed": 12,
+              "median": -33860375.5,
+              "p95": 401512849,
+              "maximum": 401512849
+            },
+            "marginNanos": {
+              "observed": 12,
+              "median": -964051931.5,
+              "p95": -96321954,
+              "maximum": -96321954
+            }
+          },
+          "stagesByStatus": {
+            "ROLLOUT_LIMIT": {
+              "attempts": 7,
+              "firstNanos": 8353713557,
+              "nanos": {
+                "REVALIDATE": 107594142,
+                "TARGET": 0,
+                "SETUP": 120589,
+                "COPY": 3661379730,
+                "SHUFFLE": 23190572,
+                "APPLY": 1646247900,
+                "FOLLOW_UP": 2915141768,
+                "SCORE": 0,
+                "CLEANUP": 38856
+              }
+            },
+            "SCORED": {
+              "attempts": 5,
+              "firstNanos": 4346342727,
+              "nanos": {
+                "REVALIDATE": 10567,
+                "TARGET": 0,
+                "SETUP": 59229,
+                "COPY": 2231596007,
+                "SHUFFLE": 21150974,
+                "APPLY": 83673125,
+                "FOLLOW_UP": 1697631808,
+                "SCORE": 312199179,
+                "CLEANUP": 21838
+              }
+            }
+          }
+        }
+      },
+      "jfr": {
+        "jfrSha256": "8914a714162cc1c840905261fb3258d43fa39fd65265c9ea573b6fbb34615b43",
+        "lastEventAfterGoNanos": 171993360074,
+        "openingTurn": 1,
+        "totals": {
+          "events": {
+            "ThreadSleep": 1,
+            "ExecutionSample": 6522,
+            "NativeMethodSample": 20,
+            "ObjectAllocationSample": 13516,
+            "GCPhasePause": 30,
+            "GarbageCollection": 28,
+            "ThreadStart": 1307,
+            "ThreadPark": 327,
+            "JavaMonitorEnter": 1
+          },
+          "all": {
+            "ExecutionSample": 6522,
+            "ObjectAllocationSample": 7287546008
+          },
+          "ExecutionSample": {
+            "copy": 177,
+            "shuffle": 2,
+            "apply": 61,
+            "play": 9,
+            "resolve": 27,
+            "choose": 6,
+            "advanceResolve": 28,
+            "advance": 81,
+            "loopOther": 1,
+            "score": 10
+          },
+          "ObjectAllocationSample": {
+            "copy": 260753760,
+            "apply": 53409216,
+            "play": 9946480,
+            "resolve": 48878688,
+            "shuffle": 2094344,
+            "choose": 6283960,
+            "other": 523680,
+            "advanceResolve": 25660248,
+            "advance": 95304472,
+            "score": 14662920
+          },
+          "workerCanPlayAndPayFor": {
+            "choose": 20
+          },
+          "startedEvaluationSamples": {
+            "choose": 20
+          },
+          "rolloutOtherEvents": {
+            "ThreadPark": 6,
+            "ThreadStart": 10
+          },
+          "parkNanos": {
+            "chooseEvaluation": 384117770
+          },
+          "magicStack": {
+            "resolve": 23,
+            "apply": 22,
+            "advanceResolve": 1
+          },
+          "attackDeclaration": {
+            "advance": 23
+          },
+          "response": {
+            "resolve": 20,
+            "advance": 26,
+            "advanceResolve": 5,
+            "score": 5
+          },
+          "endStep": {
+            "apply": 17,
+            "advance": 12,
+            "advanceResolve": 4
+          },
+          "startedEvaluations": {
+            "choose": 8
+          }
+        },
+        "durationsNanos": {
+          "GCPhasePause": {
+            "sum": 2241780603,
+            "maximum": 183906369,
+            "events": 30
+          },
+          "ThreadPark": {
+            "sum": 384117770,
+            "maximum": 102895101,
+            "events": 6
+          }
+        },
+        "replacementLookup": {
+          "other": {
+            "samples": 6100,
+            "lookup": 2156,
+            "withTraversal": 1661,
+            "CardState.getReplacementEffects": 1091,
+            "AiController.landEntersTapped": 502,
+            "Card.canUntap": 225,
+            "ReplacementHandler.cantHappenCheck": 854,
+            "Card.canTap": 346,
+            "ComputerUtilMana.groupSourcesByManaColor": 92
+          },
+          "direct": {
+            "samples": 402,
+            "lookup": 67,
+            "withTraversal": 49,
+            "CardState.getReplacementEffects": 34,
+            "Card.canTap": 7,
+            "ReplacementHandler.cantHappenCheck": 15,
+            "ComputerUtilMana.groupSourcesByManaColor": 4,
+            "Card.canUntap": 7
+          },
+          "worker": {
+            "samples": 20,
+            "lookup": 14,
+            "withTraversal": 11,
+            "ReplacementHandler.cantHappenCheck": 14,
+            "CardState.getReplacementEffects": 7,
+            "Card.canUntap": 3,
+            "Card.canTap": 2,
+            "ComputerUtilMana.groupSourcesByManaColor": 1
+          }
+        },
+        "dataLossEvents": 0
+      }
+    }
+  }
+}
