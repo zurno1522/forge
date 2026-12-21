@@ -1387,8 +1387,8 @@ window proposal. A process kill can hide the last in-flight decision.
 
 ## F4-E4-T1-ST22 · Preserve diagnostic progress during a timed game
 
-**Selected for the same two slots with 180/240/8 second limits.** The dedicated
-child records the first turn and reports search counters only at
+**Scope for the same two slots with 180/240/8 second limits.** The primary
+child stream records the first turn and reports search counters only at
 completion. Use a separate diagnostic stream for a replay of the same
 development pair. Reuse the original game's turn observer and controller
 counters. At each turn start retain elapsed time, turn number, seat and
@@ -1402,6 +1402,11 @@ a real interrupted child and agreement with final counts where available.
 A last snapshot may miss ongoing work. Never use it to infer a result.
 Assess overhead and the need for further profiling before changing
 deadlines. Keep ST3 calibration and new sampling deferred.
+
+**ST22 complete for the [development replay](Commander-Runner-Qualification.md#turn-progress-under-the-game-deadline).**
+Both games progressed near the game limit. All 16 observed picker
+returns were `too-slow`. A separate protocol fixture verified the end
+record. ST24 owns the reason review before any further sampling.
 
 ## F4-E4-T1-ST23 · Verify compiled sources before the progress replay
 
@@ -1418,3 +1423,20 @@ confirmed the missing method and call sites. The clean build passed the
 same native deck inspection. The Windows guides now require a clean
 build when preparing a new comparison. The prior runs remain attached
 to their original classpath.
+
+## F4-E4-T1-ST24 · Explain the observed search fallbacks
+
+**Selected for analysis of ST22.** Inspect the exact picker and controller
+paths, registered properties and heap settings. Check whether an early
+stop reflects the estimated cost of another candidate, a memory guard
+or a worker timeout. Bound what can be concluded from the counters.
+Do not tune search, change deadlines or launch additional matchups.
+
+## F4-E4-T1-ST25 · Separate completion and interruption test deadlines
+
+**Prioritized during ST22 verification.** The supervisor conflict test
+once timed out after recording the first seat and missed the intended
+terminal discrepancy. Three isolated reruns passed. Reserve the short
+test window for deliberately interrupted children. Recheck both paths
+and the service fixture configuration. Keep production limits and
+historical service evidence unchanged.

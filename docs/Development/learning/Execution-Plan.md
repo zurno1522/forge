@@ -52,9 +52,14 @@ challenge matchups can support development without proving comparable power.
 8. **F4-E4-T1-ST3 development pair reviewed.** Both [dedicated games](Commander-Runner-Qualification.md#dedicated-child-under-wider-deadlines)
    reached the 180-second game limit. The process limit shortened neither
    game. Outcomes and search counts remain unknown. Calibration stays open.
-9. **F4-E4-T1-ST22 selected.** [Check turn and search progress](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st22--preserve-diagnostic-progress-during-a-timed-game)
-   on a separate replay of the same two assignments with unchanged
-   limits. Retain both original receipts and leave the other slots unplayed.
+9. **F4-E4-T1-ST23 and ST22 complete.** The [clean build](Commander-Runner-Qualification.md#compiled-baseline-correction)
+   corrected a stale classpath. [Turn observations](Commander-Runner-Qualification.md#turn-progress-under-the-game-deadline)
+   reached turns 34 and 40. Both games timed out. All 16 observed
+   searches fell back to heuristics.
+10. **F4-E4-T1-ST25 first.** [Separate test deadlines](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st25--separate-completion-and-interruption-test-deadlines)
+    so a short supervisor window does not mask terminal conflicts.
+11. **F4-E4-T1-ST24 selected.** [Explain the fallback reasons](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st24--explain-the-observed-search-fallbacks)
+    before further sampling or changes to limits.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

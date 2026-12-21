@@ -137,14 +137,19 @@ public final class CommanderBenchmarkChild {
         final int[] firstSeat = {0};
         final Path output = Path.of(args[inspect ? 1 : 0]);
         try (BufferedWriter out = Files.newBufferedWriter(output, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
+             var progress = new CommanderBenchmarkProgress(output, args[1], args[2], activity,
+                     !inspect && Boolean.getBoolean("forge.benchmark.progress"));
              var subscription = game.observeEventEmission(event -> {
-                 if (firstSeat[0] == 0 && event instanceof GameEventTurnBegan turn) {
-                     firstSeat[0] = playerSeats.get(turn.turnOwner().getId());
-                     try {
-                         write(out, Map.of("kind", "FIRST_TURN", "startingSeat", firstSeat[0]));
-                     } catch (IOException ex) {
-                         throw new UncheckedIOException(ex);
+                 if (event instanceof GameEventTurnBegan turn) {
+                     if (firstSeat[0] == 0) {
+                         firstSeat[0] = playerSeats.get(turn.turnOwner().getId());
+                         try {
+                             write(out, Map.of("kind", "FIRST_TURN", "startingSeat", firstSeat[0]));
+                         } catch (IOException ex) {
+                             throw new UncheckedIOException(ex);
+                         }
                      }
+                     progress.turn(turn, playerSeats);
                  }
              })) {
             if (inspect) {
@@ -165,6 +170,7 @@ public final class CommanderBenchmarkChild {
                 Thread.sleep(10);
             }
             final long matchStart = System.nanoTime();
+            progress.start(matchStart);
             match.startGame(game);
             final long matchNanos = System.nanoTime() - matchStart;
             if (game.getEventObservationFailure() != null || game.getOutcome() == null) {
@@ -192,6 +198,7 @@ public final class CommanderBenchmarkChild {
             activity.forEach((seat, counter) -> observations.add(Map.of("seat", seat, "search", counter.snapshot())));
             result.put("activity", observations);
             write(out, result);
+            progress.finish(matchNanos);
         }
     }
 

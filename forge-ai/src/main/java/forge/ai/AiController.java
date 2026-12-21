@@ -1871,6 +1871,7 @@ public class AiController {
     }
 
     private List<SpellAbility> chooseSpellAbilityToPlayNative(final forge.game.phase.PriorityDecisionRequest request) {
+        if (benchmarkActivity != null) { benchmarkActivity.priorityCalls++; }
         if (actionTracker != null) { actionTracker.abandonPending("SUPERSEDED_BY_NEXT_SELECTION"); }
         final PhaseHandler phase = game.getPhaseHandler();
         final var observation = priorityObservation;
@@ -2937,8 +2938,13 @@ public class AiController {
 
     /** Counters on this particular controller, attached only for a dedicated benchmark game. */
     public static final class BenchmarkSearchActivity {
-        private long started, returned, rollouts, decidedByRollouts;
+        private long priorityCalls, started, returned, rollouts, decidedByRollouts;
         private final Map<String, Long> reasons = new TreeMap<>();
+
+        /** Entries to priority selection, including passes, independent of picker use. */
+        public long priorityCalls() {
+            return priorityCalls;
+        }
 
         public Map<String, Object> snapshot() {
             return Map.of("started", started, "returned", returned, "rollouts", rollouts,

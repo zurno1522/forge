@@ -405,6 +405,37 @@ that secondary observation in `deadlineObserved`. Use resource_report.py
 for measured duration distributions and host settings. A full CLI game
 log alone cannot supply this supervisor evidence.
 
+## Follow a development game turn by turn
+
+For a **new** development run, add `-Dforge.benchmark.progress=true` as an
+element of `javaCommand` after the Java executable **before** computing
+the execution config digest. Use a clean build, a fresh plan and a new
+run directory. The default is off. This adds no full trace requirement.
+
+The child flushes `progress.jsonl` beside `child.jsonl` at each turn start.
+While a game runs, follow that file with `tail -f`. After the supervisor
+publishes its receipt, run this command from the repository root with the
+original run directory in place.
+
+```sh
+python3 -B tools/commander-benchmark/progress_report.py plan.json runs
+```
+
+Each `TURN_BEGAN` row reports the active seat and elapsed nanoseconds
+since native match start. Per-seat counters cover priority selections
+(including passes) and picker activity up to that instant. The next row
+includes elapsed time spent producing earlier rows in `priorWriteNanos`.
+Extra turns can repeat seats. A killed process may lose the current turn
+and its last write. The reader reports incomplete tail bytes separately.
+Missing files give null progress. A malformed complete row stops review.
+
+Only a `MATCH_END` agreeing with the verified normal child's search totals
+and native elapsed time sets `finalSearchVerified`. Priority counts have
+no independent terminal check. The parent does not sign or score this
+file. Its SHA-256 identifies the bytes read at review time. Recording
+errors go to the child log. Use the deadline and outcome reports for
+game dispositions even if progress is unavailable.
+
 ## Review search activity and printed failures
 
 From Linux or WSL, run the offline check against a development plan and its existing runs.

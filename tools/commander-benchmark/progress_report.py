@@ -1,0 +1,131 @@
+"""Review per-turn child diagnostics without changing the parent disposition."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+from report import parent_attempts, valid_seat
+from run_slot import check_activity, check_attempt
+from schedule import build_schedule, digest, load_json, unique_fields
+from search_report import COUNTERS
+
+FIELDS = {"version", "planDigest", "id", "kind", "turn", "seat", "elapsedNanos",
+          "priorWriteNanos", "activity"}
+
+
+def count(value):
+    if type(value) is not int or not 0 <= value < 2**63:
+        raise ValueError("invalid progress counter")
+    return value
+
+
+def check_counters(rows, slot, previous):
+    check_activity(rows, slot)
+    current = {}
+    for row in rows:
+        seat, search = row["seat"], row["search"]
+        if (row.keys() != {"seat", "priorityCalls", "search"}
+                or search.keys() != {*COUNTERS, "returnedReasons"}):
+            raise ValueError("unexpected progress activity fields")
+        totals = {key: count(search[key]) for key in COUNTERS}
+        totals["priorityCalls"] = count(row["priorityCalls"])
+        for reason, n in search["returnedReasons"].items():
+            totals["reason:" + reason] = count(n)
+        if any(totals.get(k, 0) < n for k, n in previous.get(seat, {}).items()):
+            raise ValueError("progress counters decreased")
+        current[seat] = totals
+    return current
+
+
+def read_progress(path, plan_id, slot, start, terminal=None):
+    """Accept only newline-terminated observations. An interrupted final write is unknown."""
+    sha = hashlib.sha256()
+    turns = elapsed = cost = tail = 0
+    previous = {}
+    last = None
+    finished = False
+    with path.open("rb") as stream:
+        for line in stream:
+            sha.update(line)
+            if finished:
+                raise ValueError("data after final progress snapshot")
+            if not line.endswith(b"\n"):
+                tail = len(line)
+                break
+            row = json.loads(line, object_pairs_hook=unique_fields)
+            if (not isinstance(row, dict) or row.keys() != FIELDS
+                    or row["version"] != "COMMANDER_PROGRESS_V1"
+                    or row["planDigest"] != plan_id or row["id"] != slot["id"]):
+                raise ValueError("unexpected or foreign progress snapshot")
+            now, written = count(row["elapsedNanos"]), count(row["priorWriteNanos"])
+            if now < elapsed or written < cost or written - cost > now - elapsed or (not last and written):
+                raise ValueError("inconsistent progress clocks")
+            elapsed, cost = now, written
+            previous = check_counters(row["activity"], slot, previous)
+            turn, seat = count(row["turn"]), count(row["seat"])
+            if row["kind"] == "TURN_BEGAN":
+                turns += 1
+                if turn != turns or not valid_seat(seat) or (turn == 1 and start != seat):
+                    raise ValueError("inconsistent turn or starting seat")
+            elif row["kind"] == "MATCH_END" and turn == seat == 0:
+                finished = True
+                if (start is not None) != bool(turns):
+                    raise ValueError("inconsistent first turn evidence")
+                if terminal is not None:
+                    expected = {r["seat"]: r["search"] for r in terminal["activity"]}
+                    actual = {r["seat"]: r["search"] for r in row["activity"]}
+                    if now != terminal["nativeMatchNanos"] or expected != actual:
+                        raise ValueError("final progress disagrees with verified child")
+            else:
+                raise ValueError("invalid progress event")
+            last = row
+    return {"progressSha256": sha.hexdigest(), "partialTailBytes": tail, "turnsObserved": turns,
+            "finalSearchVerified": finished and terminal is not None, "lastSnapshot": last}
+
+
+def summarize(plan, runs):
+    schedule = build_schedule(plan)
+    plan_id = schedule["planDigest"]
+    base = runs.resolve() / plan_id
+    config = load_json(base / "config.json")
+    if digest(config) != plan["executionConfigDigest"]:
+        raise ValueError("frozen configuration differs from plan")
+    attempts = parent_attempts(schedule, runs)
+    games = []
+    for slot in schedule["slots"]:
+        key = slot["id"]
+        receipt = attempts.get(key)
+        status = receipt["result"]["status"] if receipt else "MISSING_RECEIPT"
+        game = {"id": key, "status": status, "progress": None}
+        games.append(game)
+        work = base / key
+        path = work / "progress.jsonl"
+        if status not in ("NORMAL", "TIMEOUT", "CHILD_FAILURE", "EVALUATION_ABANDONED") or not path.is_file():
+            continue
+        scope = load_json(work / "assignment.json").get("serviceScope")
+        check_attempt(base, config, slot, receipt, scope)
+        process = receipt["process"]
+        if process["launchToGameSeconds"] is None:
+            raise ValueError("progress without game release")
+        terminal = None
+        if status == "NORMAL":
+            terminal = json.loads((work / "child.jsonl").read_bytes().splitlines()[-1],
+                                  object_pairs_hook=unique_fields)
+        progress = read_progress(path, plan_id, slot, receipt["result"]["startingSeat"], terminal)
+        last = progress["lastSnapshot"]
+        window = process["launchToReapSeconds"] - process["launchToGameSeconds"]
+        if last and last["elapsedNanos"] / 1e9 > window + 1e-6:
+            raise ValueError("progress exceeds parent release window")
+        game["progress"] = progress
+    return {"version": "COMMANDER_PROGRESS_REPORT_V1", "planDigest": plan_id, "games": games}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("plan", type=Path)
+    parser.add_argument("runs", type=Path)
+    args = parser.parse_args()
+    try:
+        print(json.dumps(summarize(load_json(args.plan), args.runs), indent=2, allow_nan=False))
+    except (OSError, KeyError, ValueError, TypeError, AttributeError, OverflowError) as error:
+        parser.exit(2, f"Progress review stopped: {error}\n")

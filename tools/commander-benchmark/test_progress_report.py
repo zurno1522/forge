@@ -1,0 +1,93 @@
+import json
+from unittest.mock import patch
+
+from progress_report import summarize
+from report import collect_attempts
+from schedule import digest
+from test_run_slot import PEER, SlotFixture
+
+
+# Write before the supervisor deadline, using the actual assignment and activity
+# that the child will also publish if allowed to finish.
+OBSERVE = """
+    row['nativeMatchNanos'] = 1000000
+    path_progress = path.with_name('progress.jsonl')
+    with path_progress.open('x') as progress:
+        def observe(turn, seat, elapsed):
+            print(json.dumps(dict(version='COMMANDER_PROGRESS_V1', planDigest=plan, id=slot,
+                kind='TURN_BEGAN' if turn else 'MATCH_END', turn=turn, seat=seat, elapsedNanos=elapsed,
+                priorWriteNanos=10 if elapsed > 100 else 0,
+                activity=[dict(a, priorityCalls=elapsed//100) for a in activity])), file=progress)
+        observe(1, 1, 100)
+        activity[int(mc)-1]['search'].update(started=1, returned=1, rollouts=1, returnedReasons={'too-slow':1})
+        observe(2, 1, 200)
+        if mode == 'v2-timeout':
+            progress.write('{"part')
+        else:
+            observe(0, 0, row['nativeMatchNanos'])
+"""
+
+
+class ProgressReportTest(SlotFixture):
+    def play(self, mode):
+        marker = "    if mode == 'v2-service-loss'"
+        with patch("test_run_slot.PEER", PEER.replace(marker, OBSERVE + marker)):
+            self.configure(mode)
+        run = self.run_attempt()
+        self.assertEqual(run.returncode, 1 if mode == "v2-timeout" else 0, run.stderr)
+        self.runs = self.work / "runs"
+        self.path = self.runs / digest(self.plan) / "0/0/candidate/progress.jsonl"
+        return summarize(self.plan, self.runs)["games"]
+
+    def test_killed_child_retains_extra_turn_but_no_final_counts_or_outcome(self):
+        games = self.play("v2-timeout")
+        self.assertEqual(games[0]["status"], "TIMEOUT")
+        progress = games[0]["progress"]
+        self.assertEqual(progress["partialTailBytes"], 6)
+        self.assertEqual(progress["turnsObserved"], 2)
+        self.assertEqual(progress["lastSnapshot"]["activity"][0]["search"]["returnedReasons"], {"too-slow": 1})
+        self.assertFalse(progress["finalSearchVerified"])
+        self.assertTrue(all(g["progress"] is None for g in games[1:]))
+        self.assertIsNone(collect_attempts(self.plan, self.runs)["attempts"][0]["outcome"])
+        first, second, _ = self.path.read_text().splitlines()
+        late = dict(json.loads(second), elapsedNanos=10**12)
+        self.path.write_text(first + "\n" + json.dumps(late) + "\n")
+        with self.assertRaisesRegex(ValueError, "release window"):
+            summarize(self.plan, self.runs)
+
+    def test_final_snapshot_checked_against_verified_search_and_clock_without_rescoring(self):
+        games = self.play("v2-normal")
+        self.assertTrue(games[0]["progress"]["finalSearchVerified"])
+        scored = collect_attempts(self.plan, self.runs)
+        lines = self.path.read_text().splitlines(keepends=True)
+        for change in ('clock', 'rollouts'):
+            end = json.loads(lines[-1])
+            if change == 'clock':
+                end["elapsedNanos"] += 1
+            else:
+                end["activity"][0]["search"]["rollouts"] += 1
+            self.path.write_text(''.join(lines[:-1]) + json.dumps(end) + '\n')
+            with self.assertRaisesRegex(ValueError, 'disagrees'):
+                summarize(self.plan, self.runs)
+            self.assertEqual(collect_attempts(self.plan, self.runs), scored)
+        self.path.unlink()
+        self.assertIsNone(summarize(self.plan, self.runs)["games"][0]["progress"])
+
+    def test_reject_foreign_turns_impossible_clocks_and_rewritten_cumulative_counts(self):
+        self.play("v2-normal")
+        original = self.path.read_text()
+        for name, change in [
+            ("foreign", lambda rows: rows[1].update(planDigest="foreign")),
+            ("starter", lambda rows: rows[0].update(seat=2)),
+            ("gap", lambda rows: rows[1].update(turn=3)),
+            ("write cost", lambda rows: rows[1].update(priorWriteNanos=101)),
+            ("priority", lambda rows: rows[1]["activity"][3].update(priorityCalls=0)),
+            ("reason", lambda rows: rows[1]["activity"][0]["search"].update(returnedReasons={"other": 1})),
+            ("duplicate", lambda rows: rows.append(rows[-1])),
+        ]:
+            with self.subTest(name=name):
+                rows = list(map(json.loads, original.splitlines()))
+                change(rows)
+                self.path.write_text(''.join(json.dumps(row) + '\n' for row in rows))
+                with self.assertRaises(ValueError):
+                    summarize(self.plan, self.runs)

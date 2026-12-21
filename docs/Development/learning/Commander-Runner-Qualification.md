@@ -562,6 +562,49 @@ attempts. Keep the old results and settings intact. Prioritize a check
 of turn progress and partial search counters before expanding the rotation.
 
 
+### Turn progress under the game deadline
+
+**F4-E4-T1-ST22.** Replayed the same two rotation 0 assignments from
+the dedicated pair with the [clean build](#compiled-baseline-correction)
+and [turn diagnostics](../../../tools/commander-benchmark/README.md#follow-a-development-game-turn-by-turn).
+The [receipts and observations](../assessments/F4-E4-T1/clash-turn-progress.json)
+retain the original seed, seat order and policy assignments. Doctor/Yasmin
+started both games. Both received the full 180 seconds after release.
+The 240-second process limit and eight-second cleanup allowance were unchanged.
+
+| Doctor pilot | Launch to release (s) | Launch to reap (s) | Last turn start | Native elapsed (s) | Priority calls across the pod | Prior writes (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Heuristic | 48.08 | 228.20 | 34, Atarka | 174.97 | 1,667 | 58.02 |
+| Monte Carlo | 35.57 | 215.79 | 40, Doctor/Yasmin | 177.57 | 1,964 | 78.76 |
+
+The longest observed intervals between successive turn starts were
+18.49 seconds on turn 25 and 11.70 seconds on turn 24 respectively.
+Each interval spans many actions. Neither log printed an AI evaluation
+timeout marker or rollout failure. Both games advanced close to the
+deadline. The final unfinished turns remain unobserved. Both receipts
+remain game timeouts with unknown outcomes and three missing rotations
+per arm. This replay adds no independent sample.
+
+Only Doctor/Yasmin in the candidate game recorded searches. By turn
+40 the picker had started and returned 16 times, with 16 rollout
+attempts, 16 `too-slow` returns and zero rollout decisions. These are
+partial counts. The regular search report still has no completed games.
+
+The 33 and 39 measured writes took under 0.05% of elapsed time in
+each game. This measures time inside the observer through the previous
+flush. It excludes the last write and indirect effects on gameplay,
+scheduling and garbage collection. The older binaries differ, so the
+earlier pair cannot serve as an overhead control.
+
+**Verification.** A separate four-seat test used deliberately short,
+nonconforming libraries of nine basic lands to reach a native finish.
+Its 23 turn starts and final record survived. All four search totals
+(zero) and the 27,277,546,067 ns match duration agreed with the child.
+The supervisor tests also check a nonzero search, a partial write
+during termination and disagreement with a valid outcome. Exclude
+the fixture from deck results. Keep default limits and the other
+assignments unchanged pending review of the fallback reasons.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep
