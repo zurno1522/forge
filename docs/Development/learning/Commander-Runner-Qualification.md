@@ -449,6 +449,48 @@ progress under wider game and process limits. If a game still stops,
 capture live progress or worker stacks before inferring a stall from a
 partial trace.
 
+### Wider game and process deadlines
+
+**F4-E4-T1-ST20.** Both [approved replays](../assessments/F4-E4-T1/clash-wider-deadlines.json)
+finished normally. Repeated the default JVM assignments from the
+[startup review](#matched-screen-startup-review), Isshin then Atarka,
+on development seed 152906491004734. Raised the CLI game limit from
+90 to 180 seconds and the process limit from 120 to 240 seconds.
+Kept the five-second player session, eight-second cleanup allowance,
+1 GiB maximum heap, full trace, four Default heuristics and serial launch.
+Verified both live command lines, host limits and the pinned inputs.
+
+| Lineup | Winner | Global turns | CLI game (s) | Process (s) | CPU (s) | Peak RSS (MiB) | Completed decisions | Longest decision (s) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Isshin | Y'shtola | 45 | 162.824 | 193.28 | 373.58 | 884.9 | 2,194 | 3.258 |
+| Atarka | Atarka | 32 | 138.902 | 171.86 | 333.31 | 847.7 | 1,693 | 1.799 |
+
+The CLI stopwatch includes game creation. The process window runs from
+launch through reap. Both exceeded their respective previous limits.
+Neither log contained an AI worker timeout marker or interrupted wait.
+Both game and run footers reported NORMAL, and both winners matched
+the CLI result. The Doctor was the last opponent eliminated in each game.
+
+Verified all four registrations, starting seats, initial deals, mulligan
+counts and keeps against each earlier attempt. Comparing parsed records
+after the header with AI events omitted, Isshin matched all 1,032 intact
+events from the original screen and 1,165 from the default JVM replay.
+Atarka matched all 1,265 and 1,298 respectively. This covers both
+earlier cutoffs. The launcher polled for trace creation every 50 ms and
+file growth every 250 ms thereafter. Turn times in the receipt indicate
+when a file size observation first covered the complete turn start
+record. Buffering and polling delay these observations. They cannot
+measure individual decision latency.
+
+**Interpretation.** The earlier stops are consistent with running out
+of time during continuing play. Keep the player limit unchanged. The
+longer game used most of the new allowance even without Monte Carlo.
+These two games share one exposed seed and cannot establish reliability
+for the full screen or the dedicated benchmark child. Preserve the
+original attempts, defaults and split reservations. F4-E4-T1-ST3 owns
+the next development comparison.
+
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

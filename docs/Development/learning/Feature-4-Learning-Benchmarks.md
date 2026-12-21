@@ -1324,7 +1324,7 @@ decision before further development runs.
 
 ## F4-E4-T1-ST20 · Review a wider diagnostic time window
 
-**Proposed next, pending the owner's budget decision.** Test whether the
+**Approved for two development replays.** Test whether the
 first two exposed assignments can finish on the reference allocation
 with 180 seconds for gameplay, 240 seconds for the process and 8 seconds
 for cleanup. Doubling the game allowance is a diagnostic step. The
@@ -1344,6 +1344,28 @@ If either game still times out, review where play stalls before spending
 more time on it. If both finish, return to F4-E4-T1-ST3 to consider a
 bounded calibration design for the dedicated child. No new seeds,
 permanent settings, calibration campaign or evaluation are selected.
+
+**ST20 complete for the [two approved games](Commander-Runner-Qualification.md#wider-game-and-process-deadlines).**
+Both finished normally after the old deadlines. The 3,887 recorded
+decisions completed. The new limits remain diagnostic. The CLI replays
+supply no Monte Carlo cost estimate.
+
+### F4-E4-T1-ST3 · Proposed dedicated child comparison
+
+Before scheduling more games, compare the two arms on just the Atarka
+assignment above. Use a new development plan and run directory for the
+dedicated child. Reuse the exposed seed, opponent order 4 and rotation 0
+with the Doctor in seat 1. Run the heuristic control first, then enable
+Monte Carlo for that seat alone. Propose the same 180/240/8 second limits
+and the unchanged player session for both. The two process and cleanup
+allowances total 496 seconds before preparation and verification.
+
+Require parent-verified assignments, release and terminal receipts.
+Check available game time, completion, resource use, actual search and
+fallback. Keep unplayed rotations missing. Preserve either failure and
+review its clock before considering expansion. Two completions would
+justify considering a full rotation, with reliability still unresolved.
+This proposal awaits selection and adds no calibration or held-out seeds.
 
 ## F4-E4-T1-ST21 · Separate player and game deadlines in the matched screen
 

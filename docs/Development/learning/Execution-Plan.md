@@ -46,10 +46,13 @@ challenge matchups can support development without proving comparable power.
 6. **F4-E4-T1-ST21 complete.** The [player deadline audit](Commander-Runner-Qualification.md#player-deadlines-in-the-matched-screen)
    found no confirmed independent decision timeout. Keep the five-second
    player session limit unchanged.
-7. **F4-E4-T1-ST20 next, pending a budget decision.** The [two-game proposal](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st20--review-a-wider-diagnostic-time-window)
-   would test 180 seconds per game and 240 seconds per process with the
-   existing 8-second cleanup limit. Defaults remain unchanged. Resolve
-   completion before choosing a calibration size or sampling new seeds.
+7. **F4-E4-T1-ST20 complete.** Both [wider deadline replays](Commander-Runner-Qualification.md#wider-game-and-process-deadlines)
+   finished normally with 180 seconds for gameplay and 240 seconds for
+   the process. Keep the original outcomes and defaults unchanged.
+8. **F4-E4-T1-ST3 proposed next.** The [dedicated child comparison](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st3--proposed-dedicated-child-comparison)
+   would check the same Atarka assignment with heuristics and with
+   Doctor-only Monte Carlo before considering more rotations. No new
+   games or permanent changes are selected.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

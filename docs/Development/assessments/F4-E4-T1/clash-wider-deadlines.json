@@ -1,0 +1,294 @@
+{
+  "planBundleDigest": "479b1fe67e7b8548baa64a929e08c1b3d69a1aa07d4540e83b1924f87d208d8c",
+  "host": {
+    "os": "Linux",
+    "kernel": "6.18.64",
+    "architecture": "x86_64",
+    "affinityCpuCount": 3,
+    "cgroupV2Limits": [
+      {
+        "cpu.max": "200000 100000",
+        "memory.max": "8589934592"
+      }
+    ]
+  },
+  "java": "openjdk version \"21.0.12.1\" 2026-08-18",
+  "revision": "6461af622c33b3995d94a4b01bd3675512ff87ec",
+  "traceReaderSha256": {
+    "turn_report.py": "3390b2695bde7e4b36c2679b07b5ef0231bcd5b10f488db35ed80307558ec94f",
+    "opening_review.py": "9d78a834ff94bf5868ff7b2070af62261101c54d0b4b87ce4d282600970916fd",
+    "control_review.py": "461b09b394c121c1305571d21a3433d773853cc7b564c0a02a6213cac9fc4bf9"
+  },
+  "scope": "Two serial diagnostic replays of previously exposed assignments with the default JVM. No additional samples. Trace observations are from the outer launcher and include stream buffering.",
+  "limits": {
+    "gameSeconds": 180,
+    "wallSeconds": 240,
+    "cleanupSeconds": 8,
+    "heapMiB": 1024,
+    "profile": "Default",
+    "mc": false,
+    "fullTrace": true,
+    "playerSessionSeconds": 5
+  },
+  "attempts": [
+    {
+      "lineup": "isshin",
+      "slotId": "0/0/control",
+      "seed": 152906491004734,
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "userCpuSeconds": 352.986223,
+        "systemCpuSeconds": 20.591928,
+        "largestChildMaxRssKiB": 906116,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": null,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 193.27638016897254,
+        "supervisorCleanupSeconds": 3.144302172586322e-05
+      },
+      "traceSha256": "d67335069dfe8f618ae92648b574985899a974cc04fb8b36fec25c5516cf5ba9",
+      "logSha256": "0549f28fab640ddd30472978b0fa3873d41a2a3654902380f5a30291567fff77",
+      "progressSha256": "3e71fdb956301a367639a1820a2aa63e70c720010bd74f745058ec6e8e595443",
+      "traceCreationObservedSeconds": 30.365,
+      "opening": {
+        "status": "OPENING_ONLY",
+        "openingSha256": "1e45bfeedd158202362cea872607e78ce42f0d2859f0e26e385659fb357be8cf",
+        "startingParticipantId": 1,
+        "mulligans": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "status": "NORMAL",
+      "winnerSeat": 2,
+      "draw": false,
+      "nativeMs": 162824,
+      "turnsBegunBySeat": [
+        12,
+        12,
+        11,
+        10
+      ],
+      "commandersBySeat": [
+        [
+          "The Thirteenth Doctor",
+          "Yasmin Khan"
+        ],
+        [
+          "Y'shtola, Night's Blessed"
+        ],
+        [
+          "Isshin, Two Heavens as One"
+        ],
+        [
+          "Emmara, Soul of the Accord"
+        ]
+      ],
+      "observedGlobalTurns": 45,
+      "completeNonAiEvents": 3113,
+      "partialTailBytes": 0,
+      "decisionStatuses": {
+        "COMPLETED": 2194
+      },
+      "maxDecisionNanos": 3258227971,
+      "workerTimeoutSamples": [],
+      "loggedInterrupts": 0,
+      "observedTurnStartSeconds": [
+        40.049,
+        42.066,
+        43.333,
+        45.35,
+        46.618,
+        48.89,
+        50.645,
+        52.652,
+        54.417,
+        56.937,
+        58.943,
+        60.453,
+        63.992,
+        68.508,
+        71.543,
+        77.141,
+        80.659,
+        85.178,
+        91.223,
+        98.001,
+        102.533,
+        113.699,
+        115.963,
+        117.981,
+        119.989,
+        122.254,
+        126.028,
+        128.557,
+        130.315,
+        132.336,
+        134.09,
+        138.107,
+        140.875,
+        143.644,
+        145.654,
+        147.665,
+        150.685,
+        154.711,
+        156.471,
+        159.229,
+        163.252,
+        175.064,
+        182.195,
+        183.197,
+        188.589
+      ],
+      "largestGapBetweenObservedWritesSeconds": 5.381,
+      "lastObservedWriteSeconds": 193.366,
+      "comparisons": {
+        "screen": {
+          "traceSha256": "eb30bbb5c953bfce93e182d111a9d2747f8bcfdaed9dd98c0d023dea99319627",
+          "observedGlobalTurns": 21,
+          "completeNonAiEvents": 1032,
+          "matchingNonAiPrefixLength": 1032,
+          "sameStartingSeat": true,
+          "sameDeals": true,
+          "sameKeepsAndMulligans": true
+        },
+        "baseline": {
+          "traceSha256": "2d342caed05c8b6cef67f5424157bbd19ed28f4883fc60fe83e6b48aa6eeb6e4",
+          "observedGlobalTurns": 22,
+          "completeNonAiEvents": 1165,
+          "matchingNonAiPrefixLength": 1165,
+          "sameStartingSeat": true,
+          "sameDeals": true,
+          "sameKeepsAndMulligans": true
+        }
+      }
+    },
+    {
+      "lineup": "atarka",
+      "slotId": "0/0/control",
+      "seed": 152906491004734,
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "userCpuSeconds": 317.754446,
+        "systemCpuSeconds": 15.553373,
+        "largestChildMaxRssKiB": 868024,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": null,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 171.86172655399423,
+        "supervisorCleanupSeconds": 0.00027616199804469943
+      },
+      "traceSha256": "3d2a520df7abe64b3b03095dad85dcfd40b205ae19bb93c118b80afd0ad98b06",
+      "logSha256": "075a326b923498c657459224fb8500568170a1f467f083653cabd9fcec7f8881",
+      "progressSha256": "334db63cb9c83087b284265c05845ededbfa792b0fa9ba26c529369dbc6114ea",
+      "traceCreationObservedSeconds": 32.797,
+      "opening": {
+        "status": "OPENING_ONLY",
+        "openingSha256": "58c53bf92894b9f604fbf711d374121abb764ffc08afd73ba6acfdfeaa2cac05",
+        "startingParticipantId": 1,
+        "mulligans": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "status": "NORMAL",
+      "winnerSeat": 3,
+      "draw": false,
+      "nativeMs": 138902,
+      "turnsBegunBySeat": [
+        9,
+        7,
+        9,
+        7
+      ],
+      "commandersBySeat": [
+        [
+          "The Thirteenth Doctor",
+          "Yasmin Khan"
+        ],
+        [
+          "Y'shtola, Night's Blessed"
+        ],
+        [
+          "Atarka, World Render"
+        ],
+        [
+          "Emmara, Soul of the Accord"
+        ]
+      ],
+      "observedGlobalTurns": 32,
+      "completeNonAiEvents": 2260,
+      "partialTailBytes": 0,
+      "decisionStatuses": {
+        "COMPLETED": 1693
+      },
+      "maxDecisionNanos": 1798692666,
+      "workerTimeoutSamples": [],
+      "loggedInterrupts": 0,
+      "observedTurnStartSeconds": [
+        39.664,
+        42.18,
+        43.447,
+        44.723,
+        45.977,
+        48.539,
+        50.562,
+        52.07,
+        53.862,
+        55.371,
+        57.382,
+        58.388,
+        61.423,
+        63.179,
+        65.187,
+        67.215,
+        69.477,
+        73.542,
+        76.813,
+        80.585,
+        84.614,
+        89.383,
+        94.659,
+        103.223,
+        110.529,
+        121.014,
+        135.135,
+        145.197,
+        152.013,
+        159.593,
+        165.628,
+        168.421
+      ],
+      "largestGapBetweenObservedWritesSeconds": 4.076,
+      "lastObservedWriteSeconds": 171.942,
+      "comparisons": {
+        "screen": {
+          "traceSha256": "3aca004890964fb36de394acff6eabf7c662184190a62a7eef8e3239b76fbbdd",
+          "observedGlobalTurns": 23,
+          "completeNonAiEvents": 1265,
+          "matchingNonAiPrefixLength": 1265,
+          "sameStartingSeat": true,
+          "sameDeals": true,
+          "sameKeepsAndMulligans": true
+        },
+        "baseline": {
+          "traceSha256": "fff7336518d27a6ea93de3b2118ddf00c7a601040895c7d58265b684366ed38d",
+          "observedGlobalTurns": 24,
+          "completeNonAiEvents": 1298,
+          "matchingNonAiPrefixLength": 1298,
+          "sameStartingSeat": true,
+          "sameDeals": true,
+          "sameKeepsAndMulligans": true
+        }
+      }
+    }
+  ]
+}
