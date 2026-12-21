@@ -74,12 +74,14 @@ challenge matchups can support development without proving comparable power.
 16. **F4-E4-T1-ST30 complete.** [The heuristic control](Commander-Runner-Qualification.md#replacement-effect-lookup-with-and-without-monte-carlo)
     reproduced the replacement lookup cost. Startup reduced the available
     game window to 173 seconds. ST3 retains process headroom calibration.
-17. **F4-E4-T1-ST32 selected first.** [Review repeated replacement-effect lookup](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st32--review-repeated-replacement-effect-lookup)
-    across both pilot types before changing rules processing.
+17. **F4-E4-T1-ST32 complete.** [The caller review](Commander-Runner-Qualification.md#which-replacement-queries-repeat)
+    confirmed repeated predictions in land planning. No engine change.
 18. **F4-E4-T1-ST31 selected next.** [Evaluate repeated printed card construction](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st31--evaluate-repeated-printed-card-construction)
     with explicit copy fidelity and isolation checks.
 19. **F4-E4-T1-ST33 selected for review.** [Review rollout budget accounting](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st33--review-rollout-budget-accounting)
     after both cost reviews. Keep copying charged to the decision.
+20. **F4-E4-T1-ST34 proposed.** [Test reuse of a single land prediction](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st34--test-reuse-of-a-single-land-prediction)
+    only after checking for observable side effects.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

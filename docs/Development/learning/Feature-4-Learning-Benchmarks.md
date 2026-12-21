@@ -1573,6 +1573,12 @@ replacements and layer ordering affect the answers. Require equivalent
 eligible effects and ordering against the current engine and a measured
 benefit to the heuristic control. No caching or engine change is selected.
 
+**ST32 complete for the [caller review and repetition probe](Commander-Runner-Qualification.md#which-replacement-queries-repeat).**
+Land entry was the top individual caller in all three profiles. Six
+planner calls confirmed repeated predictions within a decision and
+different answers across board states. Equivalence of skipped calls
+and benefit to the heuristic control remain ST34 acceptance conditions.
+
 ## F4-E4-T1-ST33 · Review rollout budget accounting
 
 **Selected design review after ST32 and ST31.** Keep preparation, including
@@ -1581,3 +1587,13 @@ cost of a second candidate from elapsed time, the independent AI session
 and the game and process deadlines. Use the existing first-attempt records
 to bound the effect of a cheaper copy. Identify what evidence could
 justify a policy experiment. No deadline or accounting change is selected.
+
+## F4-E4-T1-ST34 · Test reuse of a single land prediction
+
+**Proposed after the current reviews.** First check whether omitting the
+second prediction for a single option changes observable state. Compare
+eligible effect identities and order, stored traits, ability controllers,
+actual land selection and fallback with conditional, granted, removed
+and competing effects. Retain the current path on any disagreement.
+Only then measure the same exposed heuristic control and call counts.
+No cross-branch or cross-decision cache is proposed.

@@ -334,6 +334,25 @@ public class LandPlannerTest extends FlatMcTestBase {
     }
 
     @Test
+    public void rechecksIndividualCopiesOfTheSameLandOnEachDecision() {
+        setUpGame();
+        final Card first = put("Mountain", ai, ZoneType.Hand);
+        final Card second = put("Mountain", ai, ZoneType.Hand);
+        put("Lightning Bolt", ai, ZoneType.Hand);
+        final CardCollection playable = collection(first, second);
+        final CardCollection enterTapped = collection(first);
+
+        assertSame(LandPlanner.choose(ai, playable, enterTapped::contains), second,
+                "Only the second copy can cast Bolt this turn");
+        enterTapped.clear();
+        assertNull(LandPlanner.choose(ai, playable, enterTapped::contains),
+                "Both copies now cast Bolt, so the planner must defer");
+        enterTapped.add(second);
+        assertSame(LandPlanner.choose(ai, playable, enterTapped::contains), first,
+                "The preferred copy must change even though the cards and order stayed the same");
+    }
+
+    @Test
     public void playsTheLandThatMakesTheColourTheHandNeeds() {
         setUpGame();
         put("Island", ai, ZoneType.Battlefield);

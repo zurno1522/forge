@@ -1,0 +1,98 @@
+{
+  "scope": "Gameplay execution samples from ST28 and ST30. One outermost lookup per stack. Separately, six real land-planning calls on small constructed positions.",
+  "runs": {
+    "a": {
+      "recording": "36475b890b8eb0f9ef36c448d6bc1fa8a2ba4bd1a5a57863127dfe513cfa704f",
+      "samples": 7396,
+      "lookup": 2537,
+      "nested": 0,
+      "groups": {
+        "run": 493,
+        "otherCannotHappen": 311,
+        "land": 545,
+        "untap": 295,
+        "tap": 495,
+        "other": 398
+      },
+      "callers": {
+        "forge.ai.AiController.landEntersTapped": 545,
+        "forge.game.card.Card.canTap -> cantHappenCheck": 495,
+        "forge.game.replacement.ReplacementHandler.run": 493,
+        "forge.ai.ComputerUtilCombat.isCombatDamagePrevented": 300,
+        "forge.game.card.Card.canUntap -> cantHappenCheck": 295,
+        "forge.game.player.Player.cantLoseCheck -> cantHappenCheck": 151,
+        "forge.ai.ComputerUtil.isETBprevented -> cantHappenCheck": 136,
+        "forge.game.replacement.ReplacementHandler.wouldPhaseBeSkipped": 51,
+        "forge.ai.ComputerUtilMana.groupSourcesByManaColor": 30,
+        "forge.game.spellability.Spell.isCounterableBy -> cantHappenCheck": 24,
+        "forge.ai.ComputerUtilMana.predictManaReplacement": 15,
+        "forge.game.replacement.ReplacementHandler.getPossibleReplaceDamageList": 2
+      }
+    },
+    "b": {
+      "recording": "8914a714162cc1c840905261fb3258d43fa39fd65265c9ea573b6fbb34615b43",
+      "samples": 6522,
+      "lookup": 2237,
+      "nested": 0,
+      "groups": {
+        "run": 460,
+        "land": 502,
+        "untap": 235,
+        "otherCannotHappen": 293,
+        "tap": 355,
+        "other": 392
+      },
+      "callers": {
+        "forge.ai.AiController.landEntersTapped": 502,
+        "forge.game.replacement.ReplacementHandler.run": 460,
+        "forge.game.card.Card.canTap -> cantHappenCheck": 355,
+        "forge.ai.ComputerUtilCombat.isCombatDamagePrevented": 316,
+        "forge.game.card.Card.canUntap -> cantHappenCheck": 235,
+        "forge.ai.ComputerUtil.isETBprevented -> cantHappenCheck": 138,
+        "forge.game.player.Player.cantLoseCheck -> cantHappenCheck": 134,
+        "forge.game.replacement.ReplacementHandler.wouldPhaseBeSkipped": 39,
+        "forge.game.spellability.Spell.isCounterableBy -> cantHappenCheck": 21,
+        "forge.ai.ComputerUtilMana.groupSourcesByManaColor": 19,
+        "forge.ai.ComputerUtilMana.predictManaReplacement": 15,
+        "forge.game.replacement.ReplacementHandler.getPossibleReplaceDamageList": 2,
+        "forge.game.mana.ManaPool.willManaBeLostAtEndOfPhase": 1
+      }
+    },
+    "h": {
+      "recording": "2e6ce45bda59a7cd41d79c43244203285006279e38300f0b9df3800806289716",
+      "samples": 6115,
+      "lookup": 2133,
+      "nested": 0,
+      "groups": {
+        "run": 401,
+        "otherCannotHappen": 280,
+        "land": 644,
+        "untap": 160,
+        "tap": 227,
+        "other": 421
+      },
+      "callers": {
+        "forge.ai.AiController.landEntersTapped": 644,
+        "forge.game.replacement.ReplacementHandler.run": 401,
+        "forge.ai.ComputerUtilCombat.isCombatDamagePrevented": 356,
+        "forge.game.card.Card.canTap -> cantHappenCheck": 227,
+        "forge.game.card.Card.canUntap -> cantHappenCheck": 160,
+        "forge.ai.ComputerUtil.isETBprevented -> cantHappenCheck": 143,
+        "forge.game.player.Player.cantLoseCheck -> cantHappenCheck": 118,
+        "forge.game.replacement.ReplacementHandler.wouldPhaseBeSkipped": 44,
+        "forge.game.spellability.Spell.isCounterableBy -> cantHappenCheck": 19,
+        "forge.ai.ComputerUtilMana.groupSourcesByManaColor": 13,
+        "forge.ai.ComputerUtilMana.predictManaReplacement": 7,
+        "forge.game.replacement.ReplacementHandler.getPossibleReplaceDamageList": 1
+      }
+    }
+  },
+  "plannerProbe": [
+    "PROBE n=2 basics=1 counts=[4, 4] tapped=[true, false] selected=Mountain",
+    "PROBE n=2 basics=2 counts=[4, 4] tapped=[false, false] selected=fallback",
+    "PROBE n=3 basics=1 counts=[10, 10, 10] tapped=[true, false, false] selected=Mountain",
+    "PROBE n=3 basics=2 counts=[10, 10, 10] tapped=[false, false, false] selected=fallback",
+    "PROBE n=4 basics=1 counts=[20, 20, 20, 20] tapped=[true, false, false, false] selected=Mountain",
+    "PROBE n=4 basics=2 counts=[20, 20, 20, 20] tapped=[false, false, false, false] selected=fallback"
+  ]
+}

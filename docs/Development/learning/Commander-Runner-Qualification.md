@@ -1004,6 +1004,75 @@ calls or a specific speedup. Sample proportions are neither wall-time
 fractions nor estimates of timeout reduction. The different startup
 times, game paths and profiling work preclude a throughput comparison.
 
+### Which replacement queries repeat
+
+**F4-E4-T1-ST32.** The [caller counts and planner observations](../assessments/F4-E4-T1/clash-replacement-callers.json)
+reuse all three ST30 profiles. Assign each stack to the caller of the
+outermost `getReplacementList`, looking through `cantHappenCheck` to
+its caller. Each sample contributes to exactly one row above the total.
+
+| Lookup caller | A | B | Heuristic control |
+| --- | ---: | ---: | ---: |
+| AI prediction of tapped land entry | 545 | 502 | 644 |
+| Can tap | 495 | 355 | 227 |
+| Can untap | 295 | 235 | 160 |
+| Other checks for prohibited events | 311 | 293 | 280 |
+| Replacement processing through `run` | 493 | 460 | 401 |
+| Other lookups, including combat damage predictions | 398 | 392 | 421 |
+| Total | 2,537 | 2,237 | 2,133 |
+
+These samples identify expensive callers. They do not count invocations
+or identify repeated requests. The following separate probe counts calls.
+
+#### Land planning
+
+In a two-player test game at the first main phase, give the AI Lightning
+Bolt and the first two, three or four lands from Cinder Glade, Mountain,
+Forest and Island, in that order. With debug off, pass all those lands
+to [LandPlanner.choose](../../../forge-ai/src/main/java/forge/ai/LandPlanner.java).
+Wrap the actual `AiController.landEntersTapped` predicate to count calls
+and compare results by card identity. Repeat on the same hand after
+adding a second Plains to the battlefield. No land was played.
+
+| Lands | Calls per land in one plan | Total calls in one plan |
+| ---: | ---: | ---: |
+| 2 | 4 | 8 |
+| 3 | 10 | 30 |
+| 4 | 20 | 80 |
+
+The predicate returned a consistent answer for each physical card
+within each plan. With one Plains only Cinder Glade entered tapped.
+Mountain won. With two Plains all lands entered untapped and the planner
+deferred to its caller. The [decision regression](../../../forge-gui-desktop/src/test/java/forge/ai/LandPlannerTest.java)
+also checks two same-name lands whose entry conditions change between
+decisions. The callback count is diagnostic and can improve.
+
+The planner asks once to identify equivalent options and again to
+schedule each accepted mana source. Recursion repeats those questions
+while changing hypothetical source lists. The predicate sees the actual
+board. The smallest experiment would pass the answer for one option
+to source scheduling within that iteration. This would avoid a second
+prediction without retaining answers between branches or decisions.
+First verify observable side effects, including the fallback path.
+
+#### Rules constraints
+
+[Land prediction](../../../forge-ai/src/main/java/forge/ai/AiController.java)
+asks about a move from the current zone into play at the Other layer,
+then checks the tap ability's conditions and sets its activating player.
+The [handler](../../../forge-game/src/main/java/forge/game/replacement/ReplacementHandler.java)
+models the entering card, applies static abilities, restores hosts and
+stored traits and updates parameters. Repeated answers alone cannot
+prove that skipping a call preserves this work.
+
+Tap legality depends on combat context. Untap checks depend on player,
+exertion and prediction mode. Actual replacement processing also depends
+on layer, zone, last known state, effects already used and the ordered
+eligible effects. A prohibited event can stop the scan early. The profiles
+cannot establish unchanged inputs for those calls. Avoid a shared cache.
+ST34 owns any planner experiment and its comparison with the unmodified
+heuristic control. No speedup has been measured.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep
