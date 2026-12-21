@@ -63,8 +63,13 @@ challenge matchups can support development without proving comparable power.
 12. **F4-E4-T1-ST26 complete.** The [timed replay](Commander-Runner-Qualification.md#cost-of-a-second-candidate)
     found the first attempt consumed 97.3% of picker time through the
     second check. Four of 12 produced scores. No second candidate ran.
-13. **F4-E4-T1-ST27 proposed next.** [Measure the first attempt by stage](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st27--locate-the-expensive-stages-of-the-first-attempt)
-    before tuning limits or expanding the sample.
+13. **F4-E4-T1-ST27 complete.** The [stage profile](Commander-Runner-Qualification.md#first-rollout-stage-costs)
+    measured 14 first attempts, including five scored and nine cut short.
+    Copying and simulated follow-up play together took 84.3% of their time.
+14. **F4-E4-T1-ST28 proposed next.** [Review simulated follow-up costs and deadline checks](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st28--review-simulated-follow-up-costs-and-deadline-checks)
+    before deciding whether a change in deadline handling is warranted.
+15. **F4-E4-T1-ST29 proposed.** [Break down game copy costs](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st29--break-down-game-copy-costs)
+    before considering any changes to the simulator.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

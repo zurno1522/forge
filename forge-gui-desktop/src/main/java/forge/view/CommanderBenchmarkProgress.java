@@ -17,6 +17,17 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
     private final String planDigest;
     private final String slot;
     private final Map<Integer, AiController.BenchmarkSearchActivity> activity;
+    enum Detail {
+        OFF, TURN, SEARCH, STAGES;
+
+        static Detail configured() {
+            if (Boolean.getBoolean("forge.benchmark.rolloutStages")) { return STAGES; }
+            if (Boolean.getBoolean("forge.benchmark.searchTiming")) { return SEARCH; }
+            return Boolean.getBoolean("forge.benchmark.progress") ? TURN : OFF;
+        }
+    }
+
+    private final Detail detail;
     private final boolean timed;
     private BufferedWriter out;
     private long startNanos;
@@ -24,19 +35,20 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
 
     CommanderBenchmarkProgress(Path output, String planDigest, String slot,
                                Map<Integer, AiController.BenchmarkSearchActivity> activity, boolean enabled) {
-        this(output, planDigest, slot, activity, enabled, false);
+        this(output, planDigest, slot, activity, enabled ? Detail.TURN : Detail.OFF);
     }
 
     CommanderBenchmarkProgress(Path output, String planDigest, String slot,
-                               Map<Integer, AiController.BenchmarkSearchActivity> activity, boolean enabled, boolean timed) {
-        this.timed = timed;
+                               Map<Integer, AiController.BenchmarkSearchActivity> activity, Detail detail) {
+        this.detail = detail;
+        timed = detail == Detail.SEARCH || detail == Detail.STAGES;
         this.planDigest = planDigest;
         this.slot = slot;
         this.activity = activity;
-        if (enabled || timed) {
+        if (detail != Detail.OFF) {
             try {
                 out = Files.newBufferedWriter(output.resolveSibling("progress.jsonl"), StandardOpenOption.CREATE_NEW);
-                if (timed) { activity.values().forEach(AiController.BenchmarkSearchActivity::enableTiming); }
+                if (timed) { activity.values().forEach(counter -> counter.enableTiming(detail == Detail.STAGES)); }
             } catch (IOException | RuntimeException error) {
                 disable(error);
             }
@@ -77,8 +89,10 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
             if (timed) { row.put("pickerCalls", counter.drainTimings()); }
             rows.add(row);
         });
+        final String version = detail == Detail.STAGES ? "COMMANDER_PROGRESS_V3"
+                : timed ? "COMMANDER_PROGRESS_V2" : "COMMANDER_PROGRESS_V1";
         SimulationTraceWriter.appendJson(out, Map.of(
-                "version", timed ? "COMMANDER_PROGRESS_V2" : "COMMANDER_PROGRESS_V1", "planDigest", planDigest, "id", slot,
+                "version", version, "planDigest", planDigest, "id", slot,
                 "kind", kind, "turn", turn, "seat", seat, "elapsedNanos", elapsed,
                 "priorWriteNanos", writeNanos, "activity", rows));
         out.newLine();

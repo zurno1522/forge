@@ -125,3 +125,34 @@ class ProgressReportTest(SlotFixture):
         rows[2]["activity"][0]["pickerCalls"] = [call]
         with self.assertRaisesRegex(ValueError, "cumulative"):
             review()
+
+    def test_rollout_stage_report_keeps_scored_and_interrupted_calls_separate(self):
+        from rollout_stages import STAGES
+
+        self.play("v2-timeout")
+        lines = self.path.read_text().splitlines()
+        rows = list(map(json.loads, lines[:2]))
+        for row in rows:
+            row["version"] = "COMMANDER_PROGRESS_V3"
+            for participant in row["activity"]:
+                participant["pickerCalls"] = []
+        times = dict.fromkeys(STAGES, 0)
+        times.update(COPY=10, FOLLOW_UP=20, SCORE=4)
+        stages = dict(nanos=times, startOffsetNanos=5, transitions=6, checks=1, lastCheckSite="PLAY_OUT",
+                      lastCheckNanos=20, previousGapNanos=None, lateByNanos=0, interruptedStage=None)
+        scored = dict(mode="MAIN", requestedNanos=30, budgetNanos=30, limitNanos=60, buildNanos=4,
+                      firstNanos=34, firstStatus="SCORED", checkNanos=40, gate="TIME",
+                      reason="too-slow", rollouts=1, decided=False, stages=stages)
+        stopped = dict(scored, budgetNanos=15, limitNanos=30, firstStatus="ROLLOUT_LIMIT", stages=dict(
+            stages, nanos=dict(times, FOLLOW_UP=24, SCORE=0), lastCheckNanos=33, lateByNanos=8))
+        seat = rows[1]["activity"][0]
+        seat["pickerCalls"] = [scored, stopped]
+        seat["search"].update(started=2, returned=2, rollouts=2, returnedReasons={"too-slow": 2})
+        self.path.write_text("".join(json.dumps(row) + "\n" for row in rows) + lines[-1])
+        progress = summarize(self.plan, self.runs)["games"][0]["progress"]
+        self.assertEqual(progress["partialTailBytes"], 6)
+        groups = progress["pickerTiming"]["stagesByStatus"]
+        self.assertEqual(groups["SCORED"]["nanos"]["SCORE"], 4)
+        self.assertEqual(groups["ROLLOUT_LIMIT"]["nanos"]["SCORE"], 0)
+        self.assertEqual(groups["ROLLOUT_LIMIT"]["firstNanos"], 34)
+        self.assertEqual(progress["pickerTiming"]["calls"][1]["turn"], 1)

@@ -21,3 +21,22 @@ class PickerCostTest(unittest.TestCase):
         self.assertEqual(costs["gates"], {"MEMORY": 1, "ALLOWED": 1, "NOT_REACHED": 1})
         with self.assertRaisesRegex(ValueError, "projection"):
             measure(dict(call, gate="TIME"))
+
+    def test_stage_clocks_and_deadline_gaps_must_fit_the_original_attempt(self):
+        from rollout_stages import STAGES
+
+        nanos = dict.fromkeys(STAGES, 0)
+        nanos.update(COPY=350, SHUFFLE=20, APPLY=50, FOLLOW_UP=500)
+        stages = dict(nanos=nanos, startOffsetNanos=60, transitions=7, checks=2, lastCheckSite="PLAY_OUT",
+                      lastCheckNanos=915, previousGapNanos=400, lateByNanos=75, interruptedStage=None)
+        call = dict(mode="MAIN", requestedNanos=450, budgetNanos=450, limitNanos=900,
+                    buildNanos=50, firstNanos=920, firstStatus="ROLLOUT_LIMIT", checkNanos=981,
+                    gate="TIME", reason="too-slow", rollouts=1, decided=False, stages=stages)
+        self.assertEqual(measure(call, staged=True)["remainingNanos"], -81)
+        for change in ({"nanos": dict(nanos, APPLY=51)}, {"checks": 1}, {"lateByNanos": 74},
+                       {"previousGapNanos": 74}, {"previousGapNanos": 510}, {"lastCheckSite": "RESPONSE"},
+                       {"startOffsetNanos": 62}, {"interruptedStage": "COPY"}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                measure(dict(call, stages=dict(stages, **change)), staged=True)
+        with self.assertRaisesRegex(ValueError, "deadline"):
+            measure(dict(call, firstStatus="SCORED"), staged=True)

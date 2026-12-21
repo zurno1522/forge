@@ -1483,7 +1483,7 @@ remaining uncertainty is where the first attempt spends its time.
 
 ## F4-E4-T1-ST27 · Locate the expensive stages of the first attempt
 
-**Proposed next diagnostic before changing limits.** Split the time for
+**Scope for the exposed Doctor/Yasmin candidate.** Split the time for
 the first candidate into revalidation and targeting, game copy and
 hidden-information shuffle, applying the play, simulated follow-up
 actions and scoring. Record where a deadline is first observed and how
@@ -1491,5 +1491,34 @@ much elapsed since the preceding check. Keep measurements on the
 original call and omit card identities. Separate scored attempts from
 interrupted attempts, check the sum against elapsed time and preserve
 the order of checks, candidate choices and random draws. Use the same
-exposed assignment if selected. Review overhead before drawing timing
+exposed assignment. Review overhead before drawing timing
 conclusions. No new sample, tuning or permanent budget change is selected.
+
+**ST27 complete for the [stage profile](Commander-Runner-Qualification.md#first-rollout-stage-costs).**
+All 14 per-call totals reconciled. Copying and follow-up play accounted
+for 84.3% of measured first-attempt time together. A second candidate
+never ran. Tests covered repeated stages, AI session interruption, a
+two-candidate rollout, unchanged revalidation order and random draws,
+and invalid checkpoint timing. Archived V1 and V2 reports were unchanged.
+ST28 takes priority because some lines reach scoring without testing the
+rollout deadline and the longest gap spanned over two seconds.
+
+## F4-E4-T1-ST28 · Review simulated follow-up costs and deadline checks
+
+**Proposed first.** A response scored past its allowance without a rollout
+check, and the end-step path spent over two seconds between checks.
+Separate time spent choosing follow-up plays, resolving them and
+advancing phases. Identify safe cancellation points and whether a
+late score should remain usable. Preserve random state restoration,
+candidate order and the separate AI session deadline. Review the
+trade-off between completing a useful comparison and ending a rollout
+earlier before changing any checks.
+
+## F4-E4-T1-ST29 · Break down game copy costs
+
+**Proposed after ST28.** Time player and match creation, card and zone
+copying, object remapping, stack copying and static effect refresh in
+the existing simulator. Separate the opening copy from subsequent
+calls. Identify work worth optimizing and the correctness tests it
+would require. Preserve hidden-information boundaries and isolation of
+the live game. No pooling or snapshot reuse is selected.

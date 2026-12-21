@@ -55,7 +55,7 @@ public class PickerTimingTest extends FlatMcTestBase {
             Assert.assertEquals(order, plays);
             order.clear();
             MyRandom.setRandom(new Random(73));
-            final PickerTiming timing = new PickerTiming();
+            final PickerTiming timing = new PickerTiming(true);
             final var timed = FlatMonteCarloPicker.choose(ai, plays, List.of(), cfg, sa -> {
                 order.add(sa);
                 return false;

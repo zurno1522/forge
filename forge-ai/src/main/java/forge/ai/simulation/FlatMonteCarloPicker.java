@@ -1,6 +1,7 @@
 package forge.ai.simulation;
 
 import forge.ai.AiController;
+import forge.ai.simulation.RolloutTiming.Stage;
 import forge.ai.AiProps;
 import forge.ai.ComputerUtil;
 import forge.ai.ComputerUtilCombat;
@@ -126,8 +127,11 @@ public final class FlatMonteCarloPicker {
         }
     }
 
-    private static void checkRolloutDeadline() {
-        if (System.nanoTime() > rolloutDeadlineNanos) {
+    private static void checkRolloutDeadline(final RolloutTiming stages, final String site) {
+        final long now = System.nanoTime();
+        final long deadline = rolloutDeadlineNanos;
+        if (stages != null) { stages.check(site, now, deadline); }
+        if (now > deadline) {
             throw new RolloutTooSlow();
         }
     }
@@ -626,13 +630,18 @@ public final class FlatMonteCarloPicker {
                     tooSlow = r == 0 && c < 2;
                     break rounds;
                 }
+                final PickerTiming first = rollouts == 0 ? timing : null;
+                final RolloutTiming stages = first == null ? null : first.stages;
                 final long t0 = System.nanoTime();
+                if (stages != null) { stages.begin(t0, start); }
                 final Candidate cand = cands.get(c);
                 final boolean stillWanted = cand.isHold() || cand.extra || revalidate == null || revalidate.test(cand.sa);
+                if (stages != null && stillWanted && cand.target != null) { stages.enter(Stage.TARGET); }
                 final boolean aimed = stillWanted && (cand.target == null || applyTarget(cand.sa, cand.target));
-                final Long value = !aimed ? null : rollout(player, cand, seed, rcfg, playoutPlays, mode,
-                        rollouts == 0 ? timing : null);
-                maxRolloutNanos = Math.max(maxRolloutNanos, System.nanoTime() - t0);
+                final Long value = !aimed ? null : rollout(player, cand, seed, rcfg, playoutPlays, mode, first);
+                final long end = System.nanoTime();
+                if (stages != null) { stages.transition(null, end); }
+                maxRolloutNanos = Math.max(maxRolloutNanos, end - t0);
                 rollouts++;
                 if (rollouts == 1 && timing != null) {
                     timing.firstNanos = maxRolloutNanos;
@@ -1674,50 +1683,61 @@ public final class FlatMonteCarloPicker {
      */
     private static Long rollout(final Player player, final Candidate cand, final long seed, final Config cfg,
                                 final int playoutPlays, final Mode mode, final PickerTiming first) {
+        final RolloutTiming stages = first == null ? null : first.stages;
+        if (stages != null) { stages.enter(Stage.SETUP); }
         TOTAL_ROLLOUTS.incrementAndGet();
         final Random savedRandom = MyRandom.getRandom();
         try {
             // MyRandom is global state; this is safe because the game thread is waiting for this AI decision.
             MyRandom.setRandom(new Random(seed));
 
+            if (stages != null) { stages.enter(Stage.COPY); }
             final GameSimulator sim = GameSimulator.forRollout(player.getGame(), player, mode == Mode.RESPOND || mode == Mode.BLOCKED);
             final Game simGame = sim.getSimulatedGameState();
             final Player simAi = sim.getSimulatedAiPlayer();
             simGame.AI_TIMEOUT = Math.min(simGame.AI_TIMEOUT, ROLLOUT_AI_TIMEOUT_SECONDS);
+            if (stages != null) { stages.enter(Stage.SHUFFLE); }
             HiddenInfoShuffler.shuffle(simGame, sim.getGameCopier(), player, new Random(seed ^ HIDDEN_INFO_SALT));
 
+            if (stages != null) {
+                stages.enter(mode != Mode.ATTACK && cand.isHold() ? Stage.FOLLOW_UP : Stage.APPLY);
+            }
             final Long value;
             switch (mode) {
                 case RESPOND:
-                    value = rolloutRespond(sim, simGame, simAi, cand, cfg, playoutPlays);
+                    value = rolloutRespond(sim, simGame, simAi, cand, cfg, playoutPlays, stages);
                     break;
                 case END_STEP:
-                    value = rolloutEndStep(sim, simGame, simAi, cand, cfg, playoutPlays);
+                    value = rolloutEndStep(sim, simGame, simAi, cand, cfg, playoutPlays, stages);
                     break;
                 case ATTACK:
-                    value = rolloutAttack(sim, simGame, simAi, cand, cfg, playoutPlays);
+                    value = rolloutAttack(sim, simGame, simAi, cand, cfg, playoutPlays, stages);
                     break;
                 case BLOCKED:
-                    value = rolloutBlocked(sim, simGame, simAi, cand, cfg, playoutPlays);
+                    value = rolloutBlocked(sim, simGame, simAi, cand, cfg, playoutPlays, stages);
                     break;
                 default:
-                    value = rolloutMain(sim, simGame, simAi, cand, cfg, playoutPlays);
+                    value = rolloutMain(sim, simGame, simAi, cand, cfg, playoutPlays, stages);
                     break;
             }
+            if (stages != null) { stages.enter(Stage.CLEANUP); }
             return value;
         } catch (final AITimeoutTracker.Expired e) {
             throw e;
         } catch (final RolloutTooSlow e) {
+            if (stages != null) { stages.enter(Stage.CLEANUP); }
             if (first != null) { first.firstStatus = "ROLLOUT_LIMIT"; }
             lastRolloutProblem = "slow";
             return null;
         } catch (final RuntimeException e) {
+            if (stages != null) { stages.enter(Stage.CLEANUP); }
             reportFailure(e);
             if (first != null) { first.firstStatus = "ERROR"; }
             lastRolloutProblem = "error";
             return null;
         } catch (final StackOverflowError | OutOfMemoryError e) {
             // A runaway copy must not kill the real game either (Android has small heaps).
+            if (stages != null) { stages.enter(Stage.CLEANUP); }
             reportFailure(new RuntimeException(e));
             if (first != null) { first.firstStatus = "ERROR"; }
             lastRolloutProblem = "error";
@@ -1728,13 +1748,14 @@ public final class FlatMonteCarloPicker {
     }
 
     private static Long rolloutMain(final GameSimulator sim, final Game simGame, final Player simAi, final Candidate cand,
-                                    final Config cfg, final int playoutPlays) {
+                                    final Config cfg, final int playoutPlays, final RolloutTiming stages) {
         if (!cand.isHold()) {
             if (!sim.applySpellAbility(cand.sa)) {
                 lastRolloutProblem = "apply";
                 return null;
             }
-            playOut(simGame, simAi, playoutPlays);
+            if (stages != null) { stages.enter(Stage.FOLLOW_UP); }
+            playOut(simGame, simAi, playoutPlays, stages);
         }
 
         final PhaseHandler ph = simGame.getPhaseHandler();
@@ -1743,14 +1764,14 @@ public final class FlatMonteCarloPicker {
             ph.devAdvanceToPhase(PhaseType.MAIN2,
                     () -> GameSimulator.resolveStack(simGame, simAi.getWeakestOpponent()));
             if (!cand.isHold()) {
-                playOut(simGame, simAi, playoutPlays);
+                playOut(simGame, simAi, playoutPlays, stages);
             }
         }
-        final Long own = valueAtSecondMain(simGame, simAi, cand, cfg, true);
+        final Long own = valueAtSecondMain(simGame, simAi, cand, cfg, true, stages);
         if (cfg.opponentLookaheadPercent <= 0 || own == null || own == WIN_VALUE || own == LOSS_VALUE) {
             return own;
         }
-        return withOpponentTurn(simGame, simAi, cand, cfg, playoutPlays, own);
+        return withOpponentTurn(simGame, simAi, cand, cfg, playoutPlays, own, stages);
     }
 
     // ------------------------------------------------------------------------------------------------ attacks
@@ -1875,7 +1896,7 @@ public final class FlatMonteCarloPicker {
 
     /** One sample of one attack set: declare it in the copy, let the opponent block, play on to the second main phase. */
     private static Long rolloutAttack(final GameSimulator sim, final Game simGame, final Player simAi, final Candidate cand,
-                                      final Config cfg, final int playoutPlays) {
+                                      final Config cfg, final int playoutPlays, final RolloutTiming stages) {
         final PhaseHandler ph = simGame.getPhaseHandler();
         final forge.game.combat.Combat simCombat = ph.getCombat();
         if (simCombat == null || !ph.is(PhaseType.COMBAT_DECLARE_ATTACKERS)
@@ -1896,13 +1917,14 @@ public final class FlatMonteCarloPicker {
         simCombat.clearAttackers();
         ((PlayerControllerAi) simAi.getController()).getAi().setAttackOverride(mapped);
         ph.devDeclareAttackers();
+        if (stages != null) { stages.enter(Stage.FOLLOW_UP); }
         if (!simGame.isGameOver()) {
             ph.devAdvanceToPhase(PhaseType.MAIN2, () -> GameSimulator.resolveStack(simGame, simAi.getWeakestOpponent()));
             if (!simGame.isGameOver()) {
-                playOut(simGame, simAi, playoutPlays);
+                playOut(simGame, simAi, playoutPlays, stages);
             }
         }
-        return valueAtSecondMain(simGame, simAi, cand, cfg, true);
+        return valueAtSecondMain(simGame, simAi, cand, cfg, true, stages);
     }
 
     /** What a line that loses the game during the opponent's turn is worth, relative to how it looked before. */
@@ -1914,7 +1936,8 @@ public final class FlatMonteCarloPicker {
      * opponent draw and hand hit every line: only what the line changes shows up in the difference.
      */
     private static Long withOpponentTurn(final Game simGame, final Player simAi, final Candidate cand, final Config cfg,
-                                         final int playoutPlays, final long own) {
+                                         final int playoutPlays, final long own, final RolloutTiming stages) {
+        if (stages != null) { stages.enter(Stage.FOLLOW_UP); }
         final Player simOpp = simAi.getWeakestOpponent();
         if (simOpp == null || simGame.isGameOver()) {
             return own;
@@ -1929,16 +1952,16 @@ public final class FlatMonteCarloPicker {
             later = simAi.hasWon() ? own + LOOKAHEAD_LOSS_PENALTY : own - LOOKAHEAD_LOSS_PENALTY;
         } else {
             if (ph.isPlayerTurn(simOpp)) {
-                playOut(simGame, simOpp, playoutPlays);
+                playOut(simGame, simOpp, playoutPlays, stages);
                 if (!simGame.isGameOver() && ph.getPhase().isBefore(PhaseType.MAIN2)) {
                     ph.devAdvanceToPhase(PhaseType.MAIN2, () -> GameSimulator.resolveStack(simGame, simAi));
-                    playOut(simGame, simOpp, playoutPlays);
+                    playOut(simGame, simOpp, playoutPlays, stages);
                 }
             }
             if (simGame.isGameOver() || !simAi.isInGame()) {
                 later = simAi.hasWon() ? own + LOOKAHEAD_LOSS_PENALTY : own - LOOKAHEAD_LOSS_PENALTY;
             } else {
-                final Long v = valueAtSecondMain(simGame, simAi, cand, cfg, false);
+                final Long v = valueAtSecondMain(simGame, simAi, cand, cfg, false, stages);
                 later = v == null ? own : v;
             }
         }
@@ -1951,7 +1974,8 @@ public final class FlatMonteCarloPicker {
      * the terms for open mana, the crack-back and the strategic ones. A finished game is a win or a loss.
      */
     private static Long valueAtSecondMain(final Game simGame, final Player simAi, final Candidate cand, final Config cfg,
-                                          final boolean holdAndRisk) {
+                                          final boolean holdAndRisk, final RolloutTiming stages) {
+        if (stages != null) { stages.enter(Stage.SCORE); }
         if (simGame.isGameOver() || !simAi.isInGame()) {
             return simAi.hasWon() ? WIN_VALUE : LOSS_VALUE;
         }
@@ -1983,7 +2007,8 @@ public final class FlatMonteCarloPicker {
      * then let the rest resolve and play the turn on to its end step.
      */
     private static Long rolloutRespond(final GameSimulator sim, final Game simGame, final Player simAi,
-                                       final Candidate cand, final Config cfg, final int playoutPlays) {
+                                       final Candidate cand, final Config cfg, final int playoutPlays,
+                                       final RolloutTiming stages) {
         final Player simOpp = simAi.getWeakestOpponent();
         if (!cand.isHold()) {
             if (!sim.applySpellAbility(cand.sa, false)) {
@@ -1991,10 +2016,13 @@ public final class FlatMonteCarloPicker {
                 return null;
             }
             GameSimulator.resolveOwnTop(simGame, simAi, simOpp);
-            playOutResponding(simGame, simAi, simOpp, Math.min(RESPONSE_FOLLOW_UPS, playoutPlays));
+            if (stages != null) { stages.enter(Stage.FOLLOW_UP); }
+            playOutResponding(simGame, simAi, simOpp, Math.min(RESPONSE_FOLLOW_UPS, playoutPlays), stages);
         }
+        if (stages != null) { stages.enter(Stage.SCORE); }
         // Mana and instants still open for the rest of the turn are worth something, but the turn is nearly over.
         final long held = simGame.isGameOver() ? 0 : holdUpBonus(simAi, cfg) / 2;
+        if (stages != null) { stages.enter(Stage.FOLLOW_UP); }
         if (!simGame.isGameOver()) {
             GameSimulator.resolveStack(simGame, simOpp);
         }
@@ -2002,7 +2030,7 @@ public final class FlatMonteCarloPicker {
         if (!simGame.isGameOver() && ph.getPhase().isBefore(PhaseType.END_OF_TURN)) {
             ph.devAdvanceToPhase(PhaseType.END_OF_TURN, () -> GameSimulator.resolveStack(simGame, simOpp));
         }
-        final Long base = valueAtSecondMain(simGame, simAi, cand, cfg, false);
+        final Long base = valueAtSecondMain(simGame, simAi, cand, cfg, false, stages);
         return base == null || base == WIN_VALUE || base == LOSS_VALUE ? base
                 : Math.max(LOSS_VALUE + 1, Math.min(WIN_VALUE - 1, base + held));
     }
@@ -2013,7 +2041,8 @@ public final class FlatMonteCarloPicker {
      * the damage and the blocked creature it saves or kills are worth more.
      */
     private static Long rolloutBlocked(final GameSimulator sim, final Game simGame, final Player simAi,
-                                       final Candidate cand, final Config cfg, final int playoutPlays) {
+                                       final Candidate cand, final Config cfg, final int playoutPlays,
+                                       final RolloutTiming stages) {
         final Player simOpp = simAi.getWeakestOpponent();
         if (!cand.isHold()) {
             if (!sim.applySpellAbility(cand.sa, false)) {
@@ -2022,15 +2051,16 @@ public final class FlatMonteCarloPicker {
             }
             GameSimulator.resolveOwnTop(simGame, simAi, simOpp);
         }
+        if (stages != null) { stages.enter(Stage.FOLLOW_UP); }
         final PhaseHandler ph = simGame.getPhaseHandler();
         if (!simGame.isGameOver()) {
             GameSimulator.resolveStack(simGame, simOpp);
         }
         if (!simGame.isGameOver() && ph.getPhase().isBefore(PhaseType.MAIN2)) {
             ph.devAdvanceToPhase(PhaseType.MAIN2, () -> GameSimulator.resolveStack(simGame, simOpp));
-            playOut(simGame, simAi, playoutPlays);
+            playOut(simGame, simAi, playoutPlays, stages);
         }
-        return valueAtSecondMain(simGame, simAi, cand, cfg, true);
+        return valueAtSecondMain(simGame, simAi, cand, cfg, true, stages);
     }
 
     /**
@@ -2381,12 +2411,14 @@ public final class FlatMonteCarloPicker {
      * turn shows up as a worse turn.
      */
     private static Long rolloutEndStep(final GameSimulator sim, final Game simGame, final Player simAi,
-                                       final Candidate cand, final Config cfg, final int playoutPlays) {
+                                       final Candidate cand, final Config cfg, final int playoutPlays,
+                                       final RolloutTiming stages) {
         final Player simOpp = simAi.getWeakestOpponent();
         if (!cand.isHold() && !sim.applySpellAbility(cand.sa)) {
             lastRolloutProblem = "apply";
             return null;
         }
+        if (stages != null) { stages.enter(Stage.FOLLOW_UP); }
         final PhaseHandler ph = simGame.getPhaseHandler();
         if (!simGame.isGameOver()
                 && !ph.devAdvanceThroughTurnEnd(PhaseType.MAIN1, () -> GameSimulator.resolveStack(simGame, simOpp))
@@ -2395,26 +2427,26 @@ public final class FlatMonteCarloPicker {
             return null;
         }
         if (!simGame.isGameOver() && ph.isPlayerTurn(simAi)) {
-            playOut(simGame, simAi, playoutPlays);
+            playOut(simGame, simAi, playoutPlays, stages);
             if (!simGame.isGameOver() && ph.getPhase().isBefore(PhaseType.MAIN2)) {
                 ph.devAdvanceToPhase(PhaseType.MAIN2, () -> GameSimulator.resolveStack(simGame, simOpp));
-                playOut(simGame, simAi, playoutPlays);
+                playOut(simGame, simAi, playoutPlays, stages);
             }
         }
-        return valueAtSecondMain(simGame, simAi, cand, cfg, true);
+        return valueAtSecondMain(simGame, simAi, cand, cfg, true, stages);
     }
 
     /** Follow-up plays the AI may make after its response while the opponent's spell is still on the stack. */
     private static final int RESPONSE_FOLLOW_UPS = 3;
 
-    private static void playOutResponding(final Game simGame, final Player simAi, final Player simOpp, final int maxPlays) {
+    private static void playOutResponding(final Game simGame, final Player simAi, final Player simOpp, final int maxPlays, final RolloutTiming stages) {
         if (!(simAi.getController() instanceof PlayerControllerAi)) {
             return;
         }
         final PlayerControllerAi pc = (PlayerControllerAi) simAi.getController();
         for (int i = 0; i < maxPlays && !simGame.isGameOver() && !simGame.getStack().isEmpty(); i++) {
             AITimeoutTracker.check();
-            checkRolloutDeadline();
+            checkRolloutDeadline(stages, "RESPONSE");
             final List<SpellAbility> next = pc.chooseSpellAbilityToPlay();
             if (next == null || next.isEmpty()) {
                 return;
@@ -2425,14 +2457,14 @@ public final class FlatMonteCarloPicker {
     }
 
     /** Lets the heuristic AI keep playing in the copied game, like it would for real. */
-    private static void playOut(final Game simGame, final Player simAi, final int maxPlays) {
+    private static void playOut(final Game simGame, final Player simAi, final int maxPlays, final RolloutTiming stages) {
         if (!(simAi.getController() instanceof PlayerControllerAi)) {
             return;
         }
         final PlayerControllerAi pc = (PlayerControllerAi) simAi.getController();
         for (int i = 0; i < maxPlays && !simGame.isGameOver(); i++) {
             AITimeoutTracker.check();
-            checkRolloutDeadline();
+            checkRolloutDeadline(stages, "PLAY_OUT");
             final List<SpellAbility> next = pc.chooseSpellAbilityToPlay();
             if (next == null || next.isEmpty()) {
                 return;

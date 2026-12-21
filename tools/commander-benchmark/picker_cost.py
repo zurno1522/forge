@@ -1,6 +1,7 @@
 """Account for per-call picker observations between original-game progress snapshots."""
 from collections import Counter
 
+import rollout_stages
 from resource_report import distribution
 
 FIELDS = {"mode", "requestedNanos", "budgetNanos", "limitNanos", "buildNanos", "firstNanos",
@@ -8,9 +9,11 @@ FIELDS = {"mode", "requestedNanos", "budgetNanos", "limitNanos", "buildNanos", "
 FIRST = {"SCORED", "REVALIDATION_FAILED", "TARGET_FAILED", "NO_SCORE", "ROLLOUT_LIMIT", "ERROR"}
 
 
-def measure(call):
+def measure(call, *, staged=False):
     """Reconstruct the second-candidate projection from the picker's actual clock readings."""
-    if (not isinstance(call, dict) or call.keys() != FIELDS
+    fields = FIELDS | {"stages"} if staged else FIELDS
+    first_statuses = FIRST | {"AI_DEADLINE"} if staged else FIRST
+    if (not isinstance(call, dict) or call.keys() != fields
             or call["mode"] not in {"MAIN", "ATTACK", "RESPOND", "END_STEP", "BLOCKED"}
             or type(call["decided"]) is not bool or not isinstance(call["reason"], str)):
         raise ValueError("invalid picker observation")
@@ -26,7 +29,7 @@ def measure(call):
     if (budget is not None and (build is None or budget > call["requestedNanos"])
             or limit != (2 * budget if budget else None)
             or (first is None and call["firstStatus"] is not None)
-            or (first is not None and (limit is None or call["firstStatus"] not in FIRST))
+            or (first is not None and (limit is None or call["firstStatus"] not in first_statuses))
             or (first is None and call["rollouts"])
             or (call["decided"] and not call["rollouts"])):
         raise ValueError("inconsistent picker budget or first attempt")
@@ -46,18 +49,25 @@ def measure(call):
         if (projected > limit) != (gate == "TIME"):
             raise ValueError("second candidate projection contradicts stop")
         result.update(projectedNanos=projected, remainingNanos=limit - check, marginNanos=limit - projected)
+    if staged:
+        rollout_stages.validate(call)
     return result
 
 
-def interval(row, previous, totals, turn, elapsed):
+def interval(row, previous, totals, turn, elapsed, *, staged=False):
     """The cumulative seat counters must equal the previous counters plus exactly these returns."""
     calls = row["pickerCalls"]
     if not isinstance(calls, list):
         raise ValueError("missing picker observations")
-    observed = [dict(measure(call), seat=row["seat"], turn=turn) for call in calls]
+    observed = [dict(measure(call, staged=staged), seat=row["seat"], turn=turn) for call in calls]
     # The check includes build and first attempt. The projected second attempt need never run.
-    minimum = sum(c["checkNanos"] if c["checkNanos"] is not None
-                  else (c["buildNanos"] or 0) + (c["firstNanos"] or 0) for c in observed)
+    minimum = 0
+    for call in observed:
+        if call["checkNanos"] is not None:
+            minimum += call["checkNanos"]
+        else:
+            start = call["stages"]["startOffsetNanos"] if call.get("stages") else call["buildNanos"]
+            minimum += (start or 0) + (call["firstNanos"] or 0)
     if minimum > elapsed:
         raise ValueError("picker observations exceed turn interval")
     reasons = Counter(call["reason"] for call in observed)

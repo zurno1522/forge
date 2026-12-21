@@ -707,6 +707,78 @@ returned no score. The cost of completing an interrupted rollout is
 unknown. Doubling a measured duration cannot establish a working
 budget for comparing two valid plays.
 
+### First rollout stage costs
+
+**F4-E4-T1-ST27.** The [individual measurements](../assessments/F4-E4-T1/clash-rollout-stages.json)
+cover the original Doctor/Yasmin controller in seat 1 of the Atarka
+development matchup, rotation 0, seed 152906491004734. The clean build
+matched the previous inspection of the decks, printings, profile and
+JVM settings. The [V3 diagnostic](../../../tools/commander-benchmark/README.md#profile-the-first-rollout-by-stage)
+records only the first attempt and uses the existing deadline checks.
+The other seven assignments were left unplayed. This is a separate
+replay of an exposed assignment. The number of calls and game trajectory
+can vary between runs.
+
+**Results.** The last complete snapshot was turn 37 at 171.646 seconds.
+The supervisor released the game after 43.97 seconds of startup, granted
+the full 180 seconds and reaped the process after 224.12 seconds. The
+game deadline expired. No worker timeout or picker failure was printed.
+The unfinished turn and outcome are unknown. All 14 observed returns
+agreed with the per-seat counters at every turn. They all returned
+`too-slow` before the second candidate. Five attempts scored and nine
+reached the rollout limit.
+
+| Stage | 5 scored (ms) | 9 cut short (ms) | All 14 (ms) | Share of attempt time |
+| --- | ---: | ---: | ---: | ---: |
+| Simulator and game copy | 1,710.58 | 5,033.09 | 6,743.66 | 42.58% |
+| Simulated follow-up play | 2,318.63 | 4,284.07 | 6,602.71 | 41.69% |
+| Apply candidate | 39.47 | 1,952.41 | 1,991.89 | 12.58% |
+| Score position | 278.96 | 0 | 278.96 | 1.76% |
+| Revalidation and targeting | 0.01 | 182.52 | 182.53 | 1.15% |
+| Shuffle hidden information | 9.88 | 26.15 | 36.03 | 0.23% |
+| Setup and cleanup | 0.08 | 0.21 | 0.29 | <0.01% |
+| Total | 4,357.61 | 11,478.45 | 15,836.06 | 100% |
+
+These are summed wall times inside first attempts. Each attempt's
+exclusive stage durations added up exactly before rounding. Excluding
+the opening attempt, follow-up play accounts for 46.48% and copying
+for 38.29%. The difference between the two depends heavily on a few
+calls. In particular, the single end-step search contributed 2,594 ms
+of follow-up time. The game cannot establish a suitable budget for other pods.
+
+Of the nine rollout limits, three were first detected at check one,
+five at check two and one at check three. The median delay past the
+deadline was 142 ms. The six gaps from a previous check ranged from
+207 to 2,083 ms. Four of the five scored attempts made no rollout
+check. AI session and process limits remain separate.
+
+**What the deadline checks reveal.** The [picker](../../../forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java)
+checks the rollout clock inside loops for simulated follow-up choices.
+The clock starts at picker entry, before the first attempt. A long
+operation can run past the nominal deadline, and some lines reach
+scoring without entering either loop.
+
+- On turn 1, creating the simulator and copying the game took 1,304 ms.
+  Applying the candidate took another 323 ms. The first rollout check
+  found the 900 ms deadline already exceeded by 738 ms.
+- On turn 23 a response produced a score after 1,811 ms without a
+  rollout check. Follow-up play took 1,291 ms. The second-candidate
+  time check still stopped the comparison.
+- On turn 24 an end-step rollout went 2,083 ms between the second and
+  third checks. The third check detected the 1,800 ms deadline 1,423 ms
+  late. The gap can include more than one operation.
+
+**Overhead and limits.** A separate probe on the same JVM and heap
+allocated the timing record, recorded eight stage transitions and two
+checks and built its output map. After ten warmup batches, the median
+of 21 batch means was 2.88 microseconds per attempt (2,000 iterations
+per batch). The probe excludes actual gameplay and file output.
+The child recorded 51.55 ms spent writing the first 36 snapshots.
+This excludes the final recorded write. The probe and write measurements
+are small relative to the 15.84 seconds of first-attempt work.
+The replay cannot measure indirect effects on scheduling or garbage
+collection. Timing the same seed twice does not isolate overhead.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

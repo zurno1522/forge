@@ -473,6 +473,44 @@ short. It cannot establish the budget required to score two valid plays.
 The writer keeps scalar observations in memory until the next turn or
 match end. No card names, targets or game copies are retained.
 
+### Profile the first rollout by stage
+
+Add `-Dforge.benchmark.rolloutStages=true` to the JVM options **before**
+freezing a fresh development plan. This implies search timing and turn
+recording. Run the same `progress_report.py` command. The V3 progress
+stream uses the same separate file and leaves the outcome protocol alone.
+
+Each original controller records the first attempt of each picker call.
+Only that attempt contributes to `stages`, even when more candidates or
+rounds run. A null `stages` means the first attempt never started.
+`stages.nanos` partitions `firstNanos` into exclusive elapsed times.
+Stages can recur. Zero can indicate a stage the attempt never reached.
+
+| Stage | What is measured |
+| --- | --- |
+| `REVALIDATE`, `TARGET` | Recheck the proposed play and apply any target variant. |
+| `SETUP`, `CLEANUP` | Seed the playout, restore the random stream and handle local failures. |
+| `COPY` | Create the rollout simulator and obtain the copied game and player. |
+| `SHUFFLE` | Randomize hidden information in the copied game. |
+| `APPLY` | Apply the first candidate, including any resolution performed by that operation. A pass skips this stage. |
+| `FOLLOW_UP` | Simulate subsequent choices, stack resolution, phase advances and combat. |
+| `SCORE` | Evaluate the position and apply scoring adjustments. |
+
+`startOffsetNanos` measures picker entry to attempt start. The last
+rollout deadline check records its site (`PLAY_OUT` or `RESPONSE`),
+elapsed time from attempt start, and lateness. A first check has no
+`previousGapNanos`. From the second check onward it gives the elapsed
+time since the preceding check. Zero checks means the playout never
+tested its deadline. The recorded times use the existing deadline checks.
+A propagated AI session timeout instead records `AI_DEADLINE` and the
+interrupted stage. A process kill can still lose an entire turn.
+
+`progress.pickerTiming.stagesByStatus` groups stage sums by first
+attempt status. Compare scored and interrupted attempts separately.
+A cutoff identifies the point where Forge noticed the deadline. The
+work that consumed the time may have started in an earlier stage.
+The parent receipt remains the authority on whether the game finished.
+
 ## Review search activity and printed failures
 
 From Linux or WSL, run the offline check against a development plan and its existing runs.

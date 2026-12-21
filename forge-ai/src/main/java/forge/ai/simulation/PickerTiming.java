@@ -5,6 +5,7 @@ import java.util.Map;
 
 /** Optional diagnostics for a single original-controller search. No game objects or labels retained. */
 public final class PickerTiming {
+    final RolloutTiming stages;
     private FlatMonteCarloPicker.Mode mode;
     private long requestedNanos;
     Long buildNanos, budgetNanos, limitNanos, firstNanos, checkNanos;
@@ -14,6 +15,14 @@ public final class PickerTiming {
     private int rollouts;
     private boolean decided;
 
+    public PickerTiming() {
+        this(false);
+    }
+
+    public PickerTiming(boolean profileStages) {
+        stages = profileStages ? new RolloutTiming() : null;
+    }
+
     void begin(FlatMonteCarloPicker.Mode mode, long requestedNanos) {
         this.mode = mode;
         this.requestedNanos = requestedNanos;
@@ -21,6 +30,11 @@ public final class PickerTiming {
 
     public void finish(FlatMonteCarloPicker.Result result) {
         reason = result.reason;
+        // A propagated AI deadline or failure bypasses the normal end of the attempt.
+        if (stages != null && stages.active()) {
+            firstNanos = stages.interrupt(result.elapsedNanos);
+            firstStatus = "deadline".equals(reason) ? "AI_DEADLINE" : "ERROR";
+        }
         rollouts = result.rollouts;
         decided = result.decidedByRollouts;
     }
@@ -36,6 +50,7 @@ public final class PickerTiming {
         row.put("firstNanos", firstNanos);
         row.put("firstStatus", firstStatus);
         row.put("checkNanos", checkNanos);
+        if (stages != null) { row.put("stages", firstNanos == null ? null : stages.snapshot()); }
         row.put("gate", gate);
         row.put("reason", reason);
         row.put("rollouts", rollouts);
