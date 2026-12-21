@@ -1,0 +1,238 @@
+{
+  "scope": "Exposed development control only. Same classpath, inspection, limits and JVM as clash-jfr.json.",
+  "slot": {
+    "id": "0/0/control",
+    "block": 0,
+    "rotation": 0,
+    "arm": "control",
+    "seed": 152906491004734,
+    "seats": [
+      "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+      "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0",
+      "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+      "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5"
+    ],
+    "focalSeat": 1,
+    "policies": [
+      "H",
+      "H",
+      "H",
+      "H"
+    ]
+  },
+  "planDigest": "b0148632106ae6d80dbd72a03f1542cfaa4131a50401a580d8756b450cad9472",
+  "classPathDigest": "fa428b364dcb909bbb5f0bbaee8494b5738ee0dcad1d1122b77dd500ea30365f",
+  "inspectionDigest": "831898cd69d90136503b9c632d8be60341580ddea80ced44fdca48a59b82a53b",
+  "limits": {
+    "gameSeconds": 180,
+    "wallSeconds": 240,
+    "cleanupSeconds": 8
+  },
+  "jvm": {
+    "vmName": "OpenJDK 64-Bit Server VM",
+    "runtimeVersion": "21.0.12.1+1-1-deb13u1-Debian",
+    "maxHeapBytes": 1073741824,
+    "availableProcessors": 2
+  },
+  "profile": "JDK profile, stack depth 128, started at VM startup. Live JFR.stop requested 169 s after go.",
+  "receipt": {
+    "version": "COMMANDER_ATTEMPT_V1",
+    "planDigest": "b0148632106ae6d80dbd72a03f1542cfaa4131a50401a580d8756b450cad9472",
+    "result": {
+      "id": "0/0/control",
+      "status": "TIMEOUT",
+      "outcome": null,
+      "winnerSeat": null,
+      "startingSeat": 1
+    },
+    "process": {
+      "version": "COMMANDER_PROCESS_V1",
+      "host": {
+        "os": "Linux",
+        "kernel": "6.18.64",
+        "architecture": "x86_64",
+        "affinityCpuCount": 3,
+        "cgroupV2Limits": [
+          {
+            "cpu.max": "200000 100000",
+            "memory.max": "8589934592"
+          }
+        ]
+      },
+      "userCpuSeconds": 331.949902,
+      "systemCpuSeconds": 36.001718,
+      "largestChildMaxRssKiB": 916544,
+      "exitCode": -9,
+      "wallTimeout": true,
+      "gameTimeout": false,
+      "launchToGameSeconds": 66.98282442899654,
+      "descendantsReaped": 0,
+      "launchToReapSeconds": 240.27796208899235,
+      "supervisorCleanupSeconds": 0.27666662097908556,
+      "slotPreparationSeconds": 8.060800189035945
+    },
+    "childSha256": "a005c1c1cf44f162c55ae8d1a3007480b4ba2bfcb1fb9ce3619084d08bd2e5e4"
+  },
+  "progress": {
+    "progressSha256": "521240256d47d8f4eaf772cbef2cf46af25c994669a05ca72eec7b42a16bd674",
+    "partialTailBytes": 0,
+    "turnsObserved": 23,
+    "finalSearchVerified": false,
+    "lastSnapshot": {
+      "version": "COMMANDER_PROGRESS_V3",
+      "planDigest": "b0148632106ae6d80dbd72a03f1542cfaa4131a50401a580d8756b450cad9472",
+      "seat": 3,
+      "id": "0/0/control",
+      "turn": 23,
+      "priorWriteNanos": 90909667,
+      "activity": [
+        {
+          "seat": 1,
+          "priorityCalls": 262,
+          "search": {
+            "returned": 0,
+            "returnedReasons": {},
+            "rollouts": 0,
+            "decidedByRollouts": 0,
+            "started": 0
+          },
+          "pickerCalls": []
+        },
+        {
+          "seat": 2,
+          "priorityCalls": 263,
+          "search": {
+            "returned": 0,
+            "returnedReasons": {},
+            "rollouts": 0,
+            "decidedByRollouts": 0,
+            "started": 0
+          },
+          "pickerCalls": []
+        },
+        {
+          "seat": 3,
+          "priorityCalls": 256,
+          "search": {
+            "returned": 0,
+            "returnedReasons": {},
+            "rollouts": 0,
+            "decidedByRollouts": 0,
+            "started": 0
+          },
+          "pickerCalls": []
+        },
+        {
+          "seat": 4,
+          "priorityCalls": 257,
+          "search": {
+            "returned": 0,
+            "returnedReasons": {},
+            "rollouts": 0,
+            "decidedByRollouts": 0,
+            "started": 0
+          },
+          "pickerCalls": []
+        }
+      ],
+      "kind": "TURN_BEGAN",
+      "elapsedNanos": 148113462174
+    },
+    "pickerTiming": {
+      "calls": [],
+      "gates": {},
+      "firstStatuses": {},
+      "durations": {
+        "buildNanos": {
+          "observed": 0,
+          "median": null,
+          "p95": null,
+          "maximum": null
+        },
+        "firstNanos": {
+          "observed": 0,
+          "median": null,
+          "p95": null,
+          "maximum": null
+        },
+        "budgetNanos": {
+          "observed": 0,
+          "median": null,
+          "p95": null,
+          "maximum": null
+        },
+        "limitNanos": {
+          "observed": 0,
+          "median": null,
+          "p95": null,
+          "maximum": null
+        },
+        "checkNanos": {
+          "observed": 0,
+          "median": null,
+          "p95": null,
+          "maximum": null
+        },
+        "projectedNanos": {
+          "observed": 0,
+          "median": null,
+          "p95": null,
+          "maximum": null
+        },
+        "remainingNanos": {
+          "observed": 0,
+          "median": null,
+          "p95": null,
+          "maximum": null
+        },
+        "marginNanos": {
+          "observed": 0,
+          "median": null,
+          "p95": null,
+          "maximum": null
+        }
+      },
+      "stagesByStatus": {}
+    }
+  },
+  "logs": {
+    "id": "0/0/control",
+    "arm": "control",
+    "status": "TIMEOUT",
+    "searchSeats": null,
+    "unverifiedFailureLines": 0,
+    "unverifiedEvaluationTimeouts": []
+  },
+  "jfr": {
+    "lastEventAfterGoNanos": 171619421073,
+    "dataLossEvents": 0,
+    "replacementLookup": {
+      "other": {
+        "samples": 6115,
+        "lookup": 2133,
+        "withTraversal": 1552,
+        "CardState.getReplacementEffects": 928,
+        "ReplacementHandler.cantHappenCheck": 667,
+        "AiController.landEntersTapped": 644,
+        "Card.canUntap": 160,
+        "Card.canTap": 227,
+        "ComputerUtilMana.groupSourcesByManaColor": 54
+      }
+    },
+    "jfrSha256": "2e6ce45bda59a7cd41d79c43244203285006279e38300f0b9df3800806289716",
+    "totals": {
+      "events": {
+        "ExecutionSample": 6115,
+        "NativeMethodSample": 35,
+        "ObjectAllocationSample": 9749,
+        "ThreadSleep": 1,
+        "GCPhasePause": 24,
+        "GarbageCollection": 23,
+        "ThreadStart": 994,
+        "ThreadPark": 280,
+        "JavaMonitorEnter": 7,
+        "ActiveRecording": 1
+      }
+    }
+  }
+}

@@ -1538,13 +1538,20 @@ the fidelity and measurement requirements for a possible change.
 
 ## F4-E4-T1-ST30 · Check replacement-effect lookups without Monte Carlo
 
-**Selected diagnostic.** In both ST28 runs about a third of gameplay
+In both ST28 runs about a third of gameplay
 execution samples included `ReplacementHandler.getReplacementList`.
 Replay the exposed ST22 heuristic control once with the same JFR
 settings and limits. Verify the assignment, progress, receipt and
 absence of rollout activity. Compare caller stacks and card traversal
 before prioritizing any optimization. Preserve engine semantics and
 the existing qualification evidence.
+
+**ST30 complete for the [heuristic comparison](Commander-Runner-Qualification.md#replacement-effect-lookup-with-and-without-monte-carlo).**
+The control reproduced the lookup cost without any rollout activity.
+ST32 takes priority over ST31 because both pilot types use this path.
+ST3 retains startup variation and process headroom for calibration.
+The process cap shortened this control by about seven seconds. Keep
+that outcome separate from the two game timeouts.
 
 ## F4-E4-T1-ST31 · Evaluate repeated printed card construction
 
@@ -1554,3 +1561,14 @@ before any experiment. Compare behavior with the current copy using
 the isolation and fidelity checks in ST29. Require a measured improvement
 on later copies and track whether more searches compare two candidates.
 Revisit finer timing only if sampling cannot distinguish designs.
+
+## F4-E4-T1-ST32 · Review repeated replacement-effect lookup
+
+**Proposed first.** Separate predictive land entry and tap or untap
+checks from actual event replacement. Use the ST30 recordings to rank
+callers, then determine which queries repeat on unchanged game state.
+Before proposing a shortcut, identify how zone changes, last known
+information, entering permanents, granted or removed effects, competing
+replacements and layer ordering affect the answers. Require equivalent
+eligible effects and ordering against the current engine and a measured
+benefit to the heuristic control. No caching or engine change is selected.

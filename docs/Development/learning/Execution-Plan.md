@@ -71,9 +71,12 @@ challenge matchups can support development without proving comparable power.
     Neither replay reached a second candidate. Preserve current deadlines.
 15. **F4-E4-T1-ST29 complete.** [Game copy samples](Commander-Runner-Qualification.md#game-copy-samples)
     place about 68% of copy samples in printed card construction in both runs.
-16. **F4-E4-T1-ST30 selected.** [Check replacement-effect lookups](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st30--check-replacement-effect-lookups-without-monte-carlo)
-    on the exposed heuristic control before selecting optimizations.
-17. **F4-E4-T1-ST31 proposed.** [Evaluate repeated printed card construction](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st31--evaluate-repeated-printed-card-construction)
+16. **F4-E4-T1-ST30 complete.** [The heuristic control](Commander-Runner-Qualification.md#replacement-effect-lookup-with-and-without-monte-carlo)
+    reproduced the replacement lookup cost. Startup reduced the available
+    game window to 173 seconds. ST3 retains process headroom calibration.
+17. **F4-E4-T1-ST32 proposed first.** [Review repeated replacement-effect lookup](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st32--review-repeated-replacement-effect-lookup)
+    across both pilot types before changing rules processing.
+18. **F4-E4-T1-ST31 proposed next.** [Evaluate repeated printed card construction](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st31--evaluate-repeated-printed-card-construction)
     with explicit copy fidelity and isolation checks.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The

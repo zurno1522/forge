@@ -958,6 +958,52 @@ Check independent hidden-zone shuffles and the restored random stream.
 Keep player-specific information and per-game ability objects isolated.
 No shared mutable cards, snapshot reuse or pooling is selected.
 
+### Replacement-effect lookup with and without Monte Carlo
+
+**F4-E4-T1-ST30.** Replayed the [all-heuristic control](../assessments/F4-E4-T1/clash-jfr-control.json)
+on the same exposed seed, seats, build and settings as the
+[two candidate runs](#follow-up-play-and-deadline-checks-with-jfr).
+The assignment disabled Monte Carlo on all four seats. No observed
+controller started a search and no execution sample included a rollout.
+The control used an extra safety dump after 153 seconds. Only the final
+recording is counted. JFR reported no data loss.
+
+Startup took 66.98 seconds. The 240-second process deadline left
+173.02 seconds for gameplay and expired first. The last snapshot began
+turn 23 at 148.11 seconds. No evaluation timeout or picker failure was
+printed. The unfinished interval and outcome are unknown. Allowing
+the full game window on this launch would have required about seven
+more seconds on the process clock. This says nothing about whether
+the game would have finished in that time.
+
+Count each gameplay `jdk.ExecutionSample` once per row across all
+threads. The last four rows are subsets of lookup samples and can
+overlap. The denominators exclude startup and the unrecorded tail.
+
+| Stack contains | A | B | Heuristic control |
+| --- | ---: | ---: | ---: |
+| All sampled Java stacks | 7,396 | 6,522 | 6,115 |
+| `ReplacementHandler.getReplacementList` | 2,537 (34.3%) | 2,237 (34.3%) | 2,133 (34.9%) |
+| Card traversal below lookup | 1,997 | 1,721 | 1,552 |
+| `CardState.getReplacementEffects` | 1,225 | 1,132 | 928 |
+| `AiController.landEntersTapped` | 545 | 502 | 644 |
+| `ReplacementHandler.cantHappenCheck` | 1,101 | 883 | 667 |
+
+In the candidate archives, `direct` means the stack contained
+`FlatMonteCarloPicker.rollout`. The `worker` group covers threads
+started directly under that frame, identified via `jdk.ThreadStart`.
+All remaining samples fall under `other`. This last group may
+include work delegated indirectly. The control independently confirms
+that lookup is common without Monte Carlo.
+
+The [lookup](../../../forge-game/src/main/java/forge/game/replacement/ReplacementHandler.java)
+visits cards across the game and fetches replacement effects before
+it can skip many cards. The stacks show both AI predictions and rules
+processing. They establish a recurring cost, with no proof of redundant
+calls or a specific speedup. Sample proportions are neither wall-time
+fractions nor estimates of timeout reduction. The different startup
+times, game paths and profiling work preclude a throughput comparison.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep
