@@ -333,6 +333,29 @@ starting and seat 4 (The Ur-Dragon) winning in both arms. The candidate made
 rotations. Use this as a reporting check only. ST3 still requires qualified
 containment, a selected matchup, setup costs, repeated blocks and limits.
 
+### Compiled baseline correction
+
+**F4-E4-T1-ST23.** Treat the [matched screen](../assessments/F4-E2-T1/clash-screen-plans.json)
+and its CLI and [dedicated child replays](../assessments/F4-E4-T1/clash-child-pair.json)
+as evidence for the archived classpath beginning `eded064e1d3c`.
+The checkout revision and the CLI revision argument overstated which
+fixes were present. Inspecting the archived classes showed that
+AITimeoutTracker lacked effectiveDeadlineNanos and that AiController and
+AiAttackController lacked the corresponding calls. The AI JAR also
+lacked AiOptionalSacrifice. Preserve the actual outcomes and clock
+measurements. They cannot establish whether the nested deadline fixes
+worked. This finding applies to these specific local binaries.
+
+For the [progress build](../assessments/F4-E4-T1/progress-build.json), compiled all production sources of core, game,
+AI, GUI and desktop in dependency order into empty directories using
+JDK 21 with Java 17 release compatibility and the same external JARs.
+Checked the corrected deadline method and both callers, then reran
+native inspection of the four pinned decks. The complete parsed inspection
+matched, including properties and printings. Identical inspection output
+alone cannot prove identical engine code. The new build and progress
+instrumentation changed together, so the replay cannot isolate their
+individual effects on elapsed time.
+
 ### Matched screen startup review
 
 **F4-E4-T1-ST18.** The [development screen](Commander-Corpus-and-Rotation.md#matched-screen-results)

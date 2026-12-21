@@ -1387,12 +1387,14 @@ window proposal. A process kill can hide the last in-flight decision.
 
 ## F4-E4-T1-ST22 · Preserve diagnostic progress during a timed game
 
-**Proposed before more rotations or wider limits.** The dedicated
+**Selected for the same two slots with 180/240/8 second limits.** The dedicated
 child records the first turn and reports search counters only at
 completion. Use a separate diagnostic stream for a replay of the same
 development pair. Reuse the original game's turn observer and controller
 counters. At each turn start retain elapsed time, turn number, seat and
-cumulative picker calls, returns, rollout counts and returned reasons.
+cumulative priority selections, picker calls, returns, rollout counts
+and returned reasons. Flush each record and compare final search totals
+with the terminal child record on normal completion.
 Record no card identities. Keep the parent receipt and scoring unchanged.
 
 Verify original-game attribution, monotonic progress, incomplete writes,
@@ -1400,3 +1402,19 @@ a real interrupted child and agreement with final counts where available.
 A last snapshot may miss ongoing work. Never use it to infer a result.
 Assess overhead and the need for further profiling before changing
 deadlines. Keep ST3 calibration and new sampling deferred.
+
+## F4-E4-T1-ST23 · Verify compiled sources before the progress replay
+
+**Selected during ST22.** The previous local classpath lacked the
+nested deadline fix present in the cited checkout. Inspect the archived
+bytecode, rebuild every Forge module used by the desktop runner from
+current source in empty directories, and verify that the staged JARs
+contain the corrected handoff. Keep old observations tied to the
+executables actually used. Recheck the inspected matchup and record
+the new build identity before interpreting costs.
+
+**ST23 compiled baseline review complete.** The [binary review](Commander-Runner-Qualification.md#compiled-baseline-correction)
+confirmed the missing method and call sites. The clean build passed the
+same native deck inspection. The Windows guides now require a clean
+build when preparing a new comparison. The prior runs remain attached
+to their original classpath.

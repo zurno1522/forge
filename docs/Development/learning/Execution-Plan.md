@@ -52,9 +52,9 @@ challenge matchups can support development without proving comparable power.
 8. **F4-E4-T1-ST3 development pair reviewed.** Both [dedicated games](Commander-Runner-Qualification.md#dedicated-child-under-wider-deadlines)
    reached the 180-second game limit. The process limit shortened neither
    game. Outcomes and search counts remain unknown. Calibration stays open.
-9. **F4-E4-T1-ST22 proposed next.** [Check turn and search progress](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st22--preserve-diagnostic-progress-during-a-timed-game)
-   before spending additional time on rotations or changing the limits.
-   Retain both timeout receipts and leave the six other slots unplayed.
+9. **F4-E4-T1-ST22 selected.** [Check turn and search progress](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st22--preserve-diagnostic-progress-during-a-timed-game)
+   on a separate replay of the same two assignments with unchanged
+   limits. Retain both original receipts and leave the other slots unplayed.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

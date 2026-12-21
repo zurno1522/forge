@@ -119,11 +119,12 @@ it on the same setup. For a changed WSL or service setup, follow
 **Check managed campaign restart** in `tools/commander-benchmark/Windows-First-Run.md`.
 
 Use the existing branch revision for this comparison. Build it once. This
-also refreshes the Java classpath used to inspect the decks.
+removes previous module build outputs and refreshes the classpath used
+to inspect the decks. Use this step only for a new comparison.
 
 ```bash
 cd ~/forge-benchmark
-xvfb-run -a mvn -B -pl forge-gui-desktop -am -Dtest=CommanderPodInspectionTest -Dsurefire.failIfNoSpecifiedTests=false test
+xvfb-run -a mvn -B -pl forge-gui-desktop -am -Dtest=CommanderPodInspectionTest -Dsurefire.failIfNoSpecifiedTests=false clean test
 ```
 
 Wait for **BUILD SUCCESS**. If Maven fails, send the first error instead of

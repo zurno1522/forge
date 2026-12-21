@@ -1,0 +1,34 @@
+{
+  "scope": "Local desktop progress replay. The previous pinned classpath lacked effectiveDeadlineNanos in AITimeoutTracker, AiController and AiAttackController. The fresh build contains it in all three.",
+  "previousClassPathDigest": "eded064e1d3cdb4f70b9037ddca6773dc79418be045118adba0444ac8f4a0828",
+  "classPathDigest": "e4f0985a4c83f9329286aaf4bc9353513a4888d02e53f988d2c23675de2de47e",
+  "moduleJars": {
+    "forge-gui-desktop.jar": {
+      "previous": "9a69c84a48f4f1751173affdba635b34012c7d577ef3d3911f5fc8dcee84c9e8",
+      "new": "9c1dd557cd030795246a1c2f78e481941ffc96dac0216da14c0b131cd94f0f10"
+    },
+    "forge-core.jar": {
+      "previous": "d1a6c9c9647b13383774ff6af79ecc50cf314c8927f48a3372330b815d2224be",
+      "new": "0b65c4f0e30336614851a8efea13623b82b384cf7a16f7069d4f4dcdab477899"
+    },
+    "forge-game.jar": {
+      "previous": "4db59d898a116c255a4485ee67597e8fdb5b5c37ec15b479ad28bc40e16056cf",
+      "new": "d21b545927226bc7295037b85424ea17f0e236e60b88b4e4d7dc7604068c4c8f"
+    },
+    "forge-ai.jar": {
+      "previous": "34fbaf9059c76bbc00b877d22dbcb76557076bc6b2cdaab7187cfa62a07b4052",
+      "new": "128e4af4378bd95345dfa7ecf7540ab5c65593fbc042705d5938efe9bd09f62e"
+    },
+    "forge-gui.jar": {
+      "previous": "e7900dab4e5804d4ed11ecbec0fc2d7220233c5fcc6e895ee2f1d295998f4b93",
+      "new": "ba16e68a190acda4c4abd8305df365ac33b517b3acb0c239b66261a5f5966fba"
+    }
+  },
+  "inspectionDigest": "831898cd69d90136503b9c632d8be60341580ddea80ced44fdca48a59b82a53b",
+  "baseRevision": "a19fdbf08af",
+  "changedProductionSources": {
+    "forge-ai/src/main/java/forge/ai/AiController.java": "091b79e4f73a4558d922788f83ad11d400781f2780a3fe1992bb8859ca5b1247",
+    "forge-gui-desktop/src/main/java/forge/view/CommanderBenchmarkChild.java": "3020ae4f25a28c45aaf906396db2e2bbdf487fcf2385eebb575a988e759baf5a",
+    "forge-gui-desktop/src/main/java/forge/view/CommanderBenchmarkProgress.java": "33b3881923e59c206d03baa2ebb7e3e52801c7cd1a7821ae160e4406d3f49391"
+  }
+}

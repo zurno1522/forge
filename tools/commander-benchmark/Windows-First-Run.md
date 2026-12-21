@@ -73,10 +73,10 @@ git rev-parse --short HEAD
 Expect `goldfish-trace` and a short revision. Keep that revision with your results. If you already have this Linux checkout, enter it with `cd ~/forge-benchmark`, check the branch, and use `git pull --ff-only` to update it.
 
 ```bash
-xvfb-run -a mvn -B -pl forge-gui-desktop -am -Dtest=CommanderPodInspectionTest -Dsurefire.failIfNoSpecifiedTests=false test
+xvfb-run -a mvn -B -pl forge-gui-desktop -am -Dtest=CommanderPodInspectionTest -Dsurefire.failIfNoSpecifiedTests=false clean test
 ```
 
-Maven downloads dependencies, builds the desktop engine and runs a deck-inspection test. The virtual display lets the test run from a terminal. Wait for **BUILD SUCCESS**. If the build fails, keep the first Maven error and stop here. Repeat this build after changing Forge revisions.
+The clean step removes previous build outputs from the selected modules. Maven downloads dependencies, builds the desktop engine and runs a deck-inspection test. The virtual display lets the test run from a terminal. Wait for **BUILD SUCCESS**. If the build fails, keep the first Maven error and stop here. Repeat this build after changing Forge revisions.
 
 ## 4. Prepare the four decks and the two pilot settings
 
