@@ -43,7 +43,10 @@ challenge matchups can support development without proving comparable power.
    game deadline. Keep the reference settings.
 5. **F4-E4-T1-ST19 complete.** Both [untraced CLI games](Commander-Runner-Qualification.md#completion-without-full-tracing)
    reached the game deadline. The six diagnostic launches add no samples.
-6. **F4-E4-T1-ST20 next, pending a budget decision.** The [two-game proposal](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st20--review-a-wider-diagnostic-time-window)
+6. **F4-E4-T1-ST21 complete.** The [player deadline audit](Commander-Runner-Qualification.md#player-deadlines-in-the-matched-screen)
+   found no confirmed independent decision timeout. Keep the five-second
+   player session limit unchanged.
+7. **F4-E4-T1-ST20 next, pending a budget decision.** The [two-game proposal](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st20--review-a-wider-diagnostic-time-window)
    would test 180 seconds per game and 240 seconds per process with the
    existing 8-second cleanup limit. Defaults remain unchanged. Resolve
    completion before choosing a calibration size or sampling new seeds.

@@ -1337,8 +1337,23 @@ Keep the original default JVM and full CLI traces so the original
 control evidence is comparable. Change only the two clocks. Use ST18's
 baseline registration and order, one launch per lineup. Verify exact
 decks, openings, event progress, status, clock, CPU and peak memory.
+Check worker markers and interrupted waits against game cancellation
+before attributing a failure to a player. Keep the player timer unchanged.
 Retain all six earlier diagnostics and all original screen outcomes.
 If either game still times out, review where play stalls before spending
 more time on it. If both finish, return to F4-E4-T1-ST3 to consider a
 bounded calibration design for the dedicated child. No new seeds,
 permanent settings, calibration campaign or evaluation are selected.
+
+## F4-E4-T1-ST21 · Separate player and game deadlines in the matched screen
+
+**Selected before the ST20 budget decision.** Check the archived CLI
+logs and complete decision records for player deadline evidence. Compare
+the sole ambiguous main-phase status with the actual cancellation path.
+Preserve engine event order, scoring, trace format and all time limits.
+Record what a killed process leaves unknown.
+
+**ST21 complete for the [deadline audit](Commander-Runner-Qualification.md#player-deadlines-in-the-matched-screen).**
+The single legacy evaluation timeout followed the administrative draw.
+No independent worker timeout was established. ST20 retains the wider
+window proposal. A process kill can hide the last in-flight decision.

@@ -409,6 +409,46 @@ Preserve diagnostics separately from the strict benchmark child, which
 uses its own release and completion protocol. Keep the current settings
 pending a decision on the time budget.
 
+### Player deadlines in the matched screen
+
+**F4-E4-T1-ST21.** Rechecked the [48 controls](../assessments/F4-E2-T1/clash-screen-results.json)
+and the four traced and two untraced replays above. Verified the recorded
+hashes for all 54 logs and 52 traces. Only the original 48 games contribute
+to the decision counts below. All used heuristics with Monte Carlo off.
+
+* All 45 process kills occurred in games where the trace first appeared
+  more than 30 seconds after launch by the file timestamp estimate.
+  The median was 38.46 seconds. That left about 81.54 seconds at most
+  for gameplay in a 120-second process. The game timer starts later.
+  These games had begun 16–33 global turns, with a median of 21.
+* The 42,951 intact AI_DECISION records comprised 39,088 reactive and
+  3,863 main-phase selections. Median elapsed time was 20.8 ms, the
+  99th percentile about 460 ms and the maximum 4.395 seconds. There
+  were 42,950 COMPLETED records, zero AI_TIMEOUT and one EVALUATION_TIMEOUT.
+  The [five-second default](../../../forge-game/src/main/java/forge/game/Game.java)
+  applies to a player's thinking session. Nested work can share its
+  remaining time. Elapsed selection time alone cannot prove expiry.
+* The [worker log check](../../../tools/commander-benchmark/search_report.py)
+  found no AI evaluation timeout stack marker in any of the 54 logs.
+  All six native game timeouts printed InterruptedException while waiting
+  on spell evaluation. Neither a silent worker expiry nor unfinished work
+  in a killed JVM can be excluded.
+
+**Atarka block 0, rotation 1.** On turn 28 event 3979 was the administrative
+draw. Event 3980 was main-phase decision `3:1202`, marked EVALUATION_TIMEOUT
+after 64,588,741 ns. Event 3982 reported a game timeout.
+[SimulateMatch](../../../forge-gui-desktop/src/main/java/forge/view/SimulateMatch.java)
+registers the draw callback that [TimeLimitedCodeBlock](../../../forge-gui-desktop/src/main/java/forge/view/TimeLimitedCodeBlock.java)
+runs before interrupting the game thread. [AiController](../../../forge-ai/src/main/java/forge/ai/AiController.java)
+uses the same legacy status for an interrupted wait and an expired wait.
+The log and ordering support cancellation by the game clock. Do not
+count this record as evidence that the player exhausted five seconds.
+
+Keep the player limit unchanged. ST20 should compare completion and
+progress under wider game and process limits. If a game still stops,
+capture live progress or worker stacks before inferring a stall from a
+partial trace.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep
