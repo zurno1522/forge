@@ -1299,3 +1299,19 @@ reproduces the archived opening report exactly across 192 hands and 77
 mulligans. The earlier eight Atarka and Isshin controls still match
 12 initial deals and 10 keeps. This checks names and multiplicity only.
 Distinct copies of the same card remain interchangeable.
+
+**F4-E4-T1-ST18 complete for the [four replays](Commander-Runner-Qualification.md#matched-screen-startup-review).**
+Both tier 1 games progressed farther and still reached the game timeout.
+Keep the original budget and defaults. The cost of full tracing remains
+unresolved and could affect comparisons with the dedicated child.
+
+## F4-E4-T1-ST19 · Check completion without full tracing
+
+**Selected before any new seeds.** Repeat only the two tier 1 launches
+from ST18, Atarka then Isshin, omitting the full trace option in both.
+Keep the same CLI, seed, registration order, limits and isolated homes.
+Check the printed lineup, seed, process and explicit CLI execution status.
+Report CPU, elapsed time, memory and missing evidence. Close this check
+after two launches, regardless of results. Without traces, opening and
+trajectory agreement remain unknown. No benchmark results, change of
+defaults or new budgets can follow from this check alone.

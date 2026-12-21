@@ -1,0 +1,262 @@
+{
+  "scope": "Four serial diagnostic launches. No new samples. Trace creation was polled every 50 ms from the outer launcher. This is not a native game release time.",
+  "planBundleDigest": "479b1fe67e7b8548baa64a929e08c1b3d69a1aa07d4540e83b1924f87d208d8c",
+  "host": {
+    "os": "Linux",
+    "kernel": "6.18.64",
+    "architecture": "x86_64",
+    "affinityCpuCount": 3,
+    "cgroupV2Limits": [
+      {
+        "cpu.max": "200000 100000",
+        "memory.max": "8589934592"
+      }
+    ]
+  },
+  "java": "openjdk version \"21.0.12.1\" 2026-08-18",
+  "attempts": [
+    {
+      "order": 1,
+      "lineup": "isshin",
+      "additionalJvmArgs": [],
+      "slotId": "0/0/control",
+      "seed": 152906491004734,
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "userCpuSeconds": 212.991684,
+        "systemCpuSeconds": 16.350122,
+        "largestChildMaxRssKiB": 861624,
+        "exitCode": -9,
+        "wallTimeout": true,
+        "gameTimeout": false,
+        "launchToGameSeconds": null,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 120.17491177702323,
+        "supervisorCleanupSeconds": 0.17463698500068858
+      },
+      "traceCreationObservedSeconds": 29.816,
+      "traceSha256": "2d342caed05c8b6cef67f5424157bbd19ed28f4883fc60fe83e6b48aa6eeb6e4",
+      "logSha256": "64c65272d1d6b19d1373c1e49f2490012958b79f9b91cc55b54511bd1ba1090e",
+      "status": "WALL_TIMEOUT",
+      "winnerSeat": null,
+      "observedGlobalTurns": 22,
+      "nativeMs": null,
+      "opening": {
+        "status": "OPENING_ONLY",
+        "openingSha256": "79d2d148ea27cbd333d68124dee99f3c9e8160ec7087d9fed2333b09000d85a5",
+        "startingParticipantId": 1,
+        "mulligans": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "originalTraceSha256": "eb30bbb5c953bfce93e182d111a9d2747f8bcfdaed9dd98c0d023dea99319627",
+      "sameDealBySeat": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "sameKeepBySeat": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "sameMulliganCounts": true,
+      "partialTailBytes": 965,
+      "completeNonAiEvents": 1165,
+      "originalCompleteNonAiEvents": 1032,
+      "matchingNonAiPrefixLength": 1032
+    },
+    {
+      "order": 2,
+      "lineup": "isshin",
+      "additionalJvmArgs": [
+        "-XX:TieredStopAtLevel=1"
+      ],
+      "slotId": "0/0/control",
+      "seed": 152906491004734,
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "userCpuSeconds": 115.621425,
+        "systemCpuSeconds": 9.244366,
+        "largestChildMaxRssKiB": 813628,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": null,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 113.22729236603482,
+        "supervisorCleanupSeconds": 3.0479044653475285e-05
+      },
+      "traceCreationObservedSeconds": 21.903,
+      "traceSha256": "599786c8c36043c3ae2738b0d6dbd4922382a0047ed20948d06844d2bd5db8b9",
+      "logSha256": "bfd68d8a7711ef3060216a35447413d2e896827263ef70dac4f938e2366e43a7",
+      "status": "TIMEOUT",
+      "winnerSeat": null,
+      "observedGlobalTurns": 32,
+      "nativeMs": 91374,
+      "opening": {
+        "status": "OPENING_ONLY",
+        "openingSha256": "44e29143a55333adaf3d31e8b24e6382eda03a266851997e6cadcb495bd48bdd",
+        "startingParticipantId": 1,
+        "mulligans": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "originalTraceSha256": "eb30bbb5c953bfce93e182d111a9d2747f8bcfdaed9dd98c0d023dea99319627",
+      "sameDealBySeat": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "sameKeepBySeat": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "sameMulliganCounts": true,
+      "partialTailBytes": 0,
+      "completeNonAiEvents": 1791,
+      "originalCompleteNonAiEvents": 1032,
+      "matchingNonAiPrefixLength": 1032
+    },
+    {
+      "order": 3,
+      "lineup": "atarka",
+      "additionalJvmArgs": [
+        "-XX:TieredStopAtLevel=1"
+      ],
+      "slotId": "0/0/control",
+      "seed": 152906491004734,
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "userCpuSeconds": 114.241635,
+        "systemCpuSeconds": 8.105945,
+        "largestChildMaxRssKiB": 789740,
+        "exitCode": 0,
+        "wallTimeout": false,
+        "gameTimeout": false,
+        "launchToGameSeconds": null,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 111.02602748695062,
+        "supervisorCleanupSeconds": 2.983299782499671e-05
+      },
+      "traceCreationObservedSeconds": 19.536,
+      "traceSha256": "1ac53c7286ca3f1ea47701dab83213cbc9f95abddfd7555fd7cae6ca699e0936",
+      "logSha256": "4cef0bd500192033f88f5fb5379e169a59f97293fbefef01544d37c1b451dff8",
+      "status": "TIMEOUT",
+      "winnerSeat": null,
+      "observedGlobalTurns": 26,
+      "nativeMs": 91468,
+      "opening": {
+        "status": "OPENING_ONLY",
+        "openingSha256": "d9dcaeb44efd45595c766eaed447bcd991895ad44925fccd6166d97eaaa0c339",
+        "startingParticipantId": 1,
+        "mulligans": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "originalTraceSha256": "3aca004890964fb36de394acff6eabf7c662184190a62a7eef8e3239b76fbbdd",
+      "sameDealBySeat": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "sameKeepBySeat": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "sameMulliganCounts": true,
+      "partialTailBytes": 0,
+      "completeNonAiEvents": 1581,
+      "originalCompleteNonAiEvents": 1265,
+      "matchingNonAiPrefixLength": 1265
+    },
+    {
+      "order": 4,
+      "lineup": "atarka",
+      "additionalJvmArgs": [],
+      "slotId": "0/0/control",
+      "seed": 152906491004734,
+      "process": {
+        "version": "COMMANDER_PROCESS_V1",
+        "userCpuSeconds": 216.545736,
+        "systemCpuSeconds": 13.394738,
+        "largestChildMaxRssKiB": 756880,
+        "exitCode": -9,
+        "wallTimeout": true,
+        "gameTimeout": false,
+        "launchToGameSeconds": null,
+        "descendantsReaped": 0,
+        "launchToReapSeconds": 120.12070228299126,
+        "supervisorCleanupSeconds": 0.119592706032563
+      },
+      "traceCreationObservedSeconds": 28.838,
+      "traceSha256": "fff7336518d27a6ea93de3b2118ddf00c7a601040895c7d58265b684366ed38d",
+      "logSha256": "7f7513682b1ab291f81b7713aee6267616cb42d3961facf1cb502d7e27e6754e",
+      "status": "WALL_TIMEOUT",
+      "winnerSeat": null,
+      "observedGlobalTurns": 24,
+      "nativeMs": null,
+      "opening": {
+        "status": "OPENING_ONLY",
+        "openingSha256": "ad03b9f9d716b21706cb3fab963b11d6c63cfc88b77d379d319c7974a7a70f2c",
+        "startingParticipantId": 1,
+        "mulligans": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "originalTraceSha256": "3aca004890964fb36de394acff6eabf7c662184190a62a7eef8e3239b76fbbdd",
+      "sameDealBySeat": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "sameKeepBySeat": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "sameMulliganCounts": true,
+      "partialTailBytes": 829,
+      "completeNonAiEvents": 1298,
+      "originalCompleteNonAiEvents": 1265,
+      "matchingNonAiPrefixLength": 1265
+    }
+  ],
+  "limits": {
+    "gameSeconds": 90,
+    "wallSeconds": 120,
+    "cleanupSeconds": 8,
+    "heapMiB": 1024,
+    "profile": "Default",
+    "mc": false,
+    "fullTrace": true
+  },
+  "revision": "6461af622c33b3995d94a4b01bd3675512ff87ec",
+  "traceReaderSha256": {
+    "turn_report.py": "3390b2695bde7e4b36c2679b07b5ef0231bcd5b10f488db35ed80307558ec94f",
+    "opening_review.py": "9d78a834ff94bf5868ff7b2070af62261101c54d0b4b87ce4d282600970916fd",
+    "control_review.py": "461b09b394c121c1305571d21a3433d773853cc7b564c0a02a6213cac9fc4bf9"
+  }
+}

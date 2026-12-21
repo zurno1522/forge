@@ -333,6 +333,55 @@ starting and seat 4 (The Ur-Dragon) winning in both arms. The candidate made
 rotations. Use this as a reporting check only. ST3 still requires qualified
 containment, a selected matchup, setup costs, repeated blocks and limits.
 
+### Matched screen startup review
+
+**F4-E4-T1-ST18.** The [development screen](Commander-Corpus-and-Rotation.md#matched-screen-results)
+left only one natural finish. In 46 of the 48 launches, estimated time
+to trace creation exceeded the 30 seconds available for everything
+outside the 90-second game within the 120-second process window. Median
+estimated time was 37.9 seconds. A shorter startup could leave room for
+the entire game clock.
+
+[Four diagnostic replays](../assessments/F4-E4-T1/clash-startup-review.json)
+reused block 0, rotation 0 of both [frozen lineups](../assessments/F4-E2-T1/clash-screen-plans.json).
+Ran serially in the order below on the reference allocation. Each launch
+used a fresh Java 21 process, isolated home, 256 MiB initial and 1 GiB
+maximum heap, Default heuristics, no search, full CLI tracing and the
+original 90/120/8 second game, wall and cleanup limits. Tier 1 adds only
+`-XX:TieredStopAtLevel=1`. Checked the classpath, lists and build inputs.
+The parent polled for trace creation at 50 ms intervals. This includes
+launcher overhead and precedes gameplay. The CLI has no release handshake.
+
+| Lineup | JVM | Trace seen (s) | Launch to reap (s) | CPU (s) | Peak RSS (MiB) | Turns begun | Deadline |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Isshin | Default | 29.82 | 120.17 | 229.34 | 841.4 | 22 | Process |
+| Isshin | Tier 1 | 21.90 | 113.23 | 124.87 | 794.6 | 32 | Game |
+| Atarka | Tier 1 | 19.54 | 111.03 | 122.35 | 771.2 | 26 | Game |
+| Atarka | Default | 28.84 | 120.12 | 229.94 | 739.1 | 24 | Process |
+
+The JVM setting recovered 7.91 and 9.30 seconds before trace creation.
+Both tier 1 games still timed out. The CLI reported 91,374 and 91,468 ms
+on its stopwatch, which includes game creation and timeout handling.
+Both processes exited zero. Neither administrative draw counts as a
+verified result. The two baseline processes reached the outer deadline.
+The process supervisor did not own the CLI game timer, so its gameTimeout
+flag remains false in all four records. The game classifications come
+from the two complete traces.
+
+All four starters and all 16 seat comparisons matched the original deals,
+mulligan counts and keeps. Checked event order and compared parsed records
+after the header, omitting AI events with per-run measurements. The first
+1,032 Isshin and 1,265 Atarka non-AI records matched through the end of
+the intact original evidence. Both tier 1 traces also matched through the
+entire intact baseline sequence, 1,165 and 1,298 records respectively.
+Only newline-terminated events counted. These comparisons do not establish
+deterministic replay or equal search behavior.
+
+**Decision.** Keep the defaults. Faster trace creation alone did not
+restore completion. These are four censored observations on one exposed
+seed. Preserve the 48 original attempts unchanged and keep the WSL
+development-child results separate.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

@@ -38,9 +38,12 @@ challenge matchups can support development without proving comparable power.
    One normal finish cannot establish comparable power.
 3. **F4-E2-T1-ST18 complete for standard Commander.** Verified redraws
    and bottomed cards from zone changes. All 24 paired comparisons stand.
-4. **F4-E4-T1-ST18 in progress.** Diagnose startup and execution time with
-   the first exposed pair before any further sampling. Preserve the
-   original outcomes, reference limits and development-only scope.
+4. **F4-E4-T1-ST18 complete.** The [startup review](Commander-Runner-Qualification.md#matched-screen-startup-review)
+   recovered time before trace creation. Both tier 1 games reached their
+   game deadline. Keep the reference settings.
+5. **F4-E4-T1-ST19 first.** Check whether removing full tracing restores
+   completion on the same exposed pair. Close the diagnostic after two
+   launches and revisit operating limits before new sampling.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

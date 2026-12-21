@@ -1560,5 +1560,5 @@ tails, full-file hashes and separate opening hashes. Checked the three
 complete traces against control_review.py. Seat arrays follow the listed
 seat order. Trace creation offsets use file birth time, process duration
 and the process record write time. They approximate startup and cannot
-measure the exact game release. F4-E4-T1-ST18 takes priority before
-additional sampling.
+measure the exact game release. The [startup review](Commander-Runner-Qualification.md#matched-screen-startup-review)
+found that recovering startup time alone did not restore completion.
