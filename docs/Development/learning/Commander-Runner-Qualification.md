@@ -1383,6 +1383,79 @@ hand stays intact. The controller filters equivalent lands before
 planning. The direct planner test separately changes the tapped status
 of two same-name cards between decisions.
 
+### Card view updates during rollout copies
+
+**F4-E4-T1-ST37.** Keep the full initialization. The
+[profile breakdown and counter results](../assessments/F4-E4-T1/clash-view-updates.json)
+show a single full update for each printed card in the fixture. It
+also constructs abilities used by the rules engine.
+
+Use the ST35 factory samples. In both recordings every sampled call to
+`Card.updateStateForView` under that factory came from
+[CardFactory.buildAbilities](../../../forge-game/src/main/java/forge/game/card/CardFactory.java).
+Count each Java sample once per matching method. The rows overlap.
+
+| Stack contains | A | B |
+| --- | ---: | ---: |
+| Full state update | 56 | 34 |
+| Updating keywords on the state view | 45 | 26 |
+| Computing background mana colors | 32 | 20 |
+| Reading mana abilities within the color calculation | 29 | 19 |
+| Constructing a SpellAbility within the color calculation | 13 | 4 |
+
+The color calculation accounted for 71.7 MB of the estimated 107.8 MB
+allocation weight under view updates. Of that 71.7 MB, 52.3 MB included
+the spell ability constructor. Removing a caller could shift this work
+to a later lookup. These weights do not measure achievable savings.
+
+#### Which updates can be deferred?
+
+Repeat the [ST35 fixture](#printed-card-preparation-in-rollout-copies)
+with temporary identity counters around `Card.updateStateForView` and
+`CardStateView.updateManaColorBG`. Count each first and repeated call
+by card and state object respectively. Record changes to both mana
+properties. Count lazy ability creation in `CardState` while the color
+calculation is on the stack. Reset before each fresh rollout copy.
+Exclude four immutable Commander effects without printed cards.
+
+All four copies before and four after ST38 produced identical counts.
+
+- Each of 400 printed cards had a fresh `DummyCardView` and one full
+  update. Current state references and all three alternate views
+  matched their local models. Visibility agreed with the original in
+  all 1,600 seat/card checks per copy (20 visible, 1,580 hidden).
+- There were 403 first color calculations and zero repeats. 149
+  changed at least one display property. 254 left both unchanged.
+  An unchanged display value alone cannot establish a redundant call.
+- The color calculation initialized 144 land abilities, 165 permanent
+  spells and nine Aura spells per copy. These 318 objects are stored
+  on card states. The probe counts constructions independently of
+  whether the two display values changed.
+
+[GameCopier](../../../forge-ai/src/main/java/forge/ai/simulation/GameCopier.java)
+sets the simulation game to headless mode.
+[DummyCardView](../../../forge-game/src/main/java/forge/game/card/DummyCardView.java)
+already suppresses ability text. [CardView](../../../forge-game/src/main/java/forge/game/card/CardView.java)
+still binds faces and refreshes the keyword cache, including changed
+keywords. The direct readers of the two mana properties are renderers
+and sound code. Their producer calls
+[CardState.getManaAbilities](../../../forge-game/src/main/java/forge/game/card/CardState.java),
+which assembles spell abilities before filtering. Creation allocates
+[ability IDs](../../../forge-game/src/main/java/forge/game/spellability/SpellAbility.java).
+Skipping this step could alter initialization order and which card
+state supplies a newly created ability.
+
+[HiddenInfoShuffler](../../../forge-ai/src/main/java/forge/ai/simulation/HiddenInfoShuffler.java)
+checks original views when deciding which slots may move. Copied
+views also need correct permissions. A separate four-seat exile
+regression failed on the original copier and passed after
+[ST38](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st38--restore-face-down-exile-visibility-in-copied-games).
+The library and command fixture alone could not expose this defect.
+
+No full update or color pass was shown to be safely deferrable.
+Stop before a timed copy candidate. No new rollout timing, fallback
+rate or search-budget change follows from the profiles.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

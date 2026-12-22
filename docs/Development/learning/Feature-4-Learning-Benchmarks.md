@@ -1645,13 +1645,19 @@ reassessment during calibration.
 
 ## F4-E4-T1-ST37 · Investigate card view updates during copying
 
-**Selected after ST36.** Use existing candidate profiles and a temporary
+Use existing candidate profiles and a temporary
 counter to distinguish initial, redundant and necessary view updates
 during printed card construction. Trace readers, especially visibility,
 alternate faces and game-specific state. Keep fresh views per copy.
 Stop if there is no safely deferrable work. Require ST35 isolation and
 visibility parity before comparing later-copy timings and completed
 candidate comparisons on an exposed assignment. No view bypass.
+
+**ST37 complete for the [view review](Commander-Runner-Qualification.md#card-view-updates-during-rollout-copies).**
+One full initialization per printed card, no redundant passes in the
+fixture. The color calculation also creates game abilities. Retain it.
+ST38 resolved the visibility defect. ST39 owns any later separation
+of presentation and ability construction.
 
 ## F4-E4-T1-ST38 · Restore face-down exile visibility in copied games
 
@@ -1672,3 +1678,13 @@ action. The original 32 ST35 tests and the added regression passed,
 as did five GameSimulationTest cases covering player departure, exile,
 effect cards, IDs and transformable token copies. The defect concerns
 the view in a simulation. No change in actual game outcomes was shown.
+
+## F4-E4-T1-ST39 · Separate mana display cost from ability construction
+
+**Deferred behind ST3 calibration.** Revisit only if fresh profiles
+still place this work on the path limiting completed comparisons.
+Measure display-only work after accounting for ability creation and
+subsequent access. Preserve lazy initialization order, IDs, hosts,
+mana production, alternate faces and visibility. Require ST35 and
+ST38 parity before measuring later-copy time and completed candidate
+comparisons. Stop if isolating the display cost yields little benefit.

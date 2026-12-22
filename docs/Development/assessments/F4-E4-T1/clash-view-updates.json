@@ -1,0 +1,102 @@
+{
+  "scope": "ST35 printed factory samples within Card.updateStateForView. Inclusive counts overlap. Allocation weights are estimated bytes. Only sampled keys are shown.",
+  "colorFilters": "Within updateManaColorBG, colorManaAbilities counts CardState.getManaAbilities, colorStateAbilitySetup counts CardState.updateSpellAbilities and colorSpellAbilityConstructor counts SpellAbility.<init>.",
+  "runs": {
+    "a": {
+      "jfrSha256": "36475b890b8eb0f9ef36c448d6bc1fa8a2ba4bd1a5a57863127dfe513cfa704f",
+      "inclusive": {
+        "ExecutionSample": {
+          "total": 56,
+          "colorManaAbilities": 29,
+          "colorStateAbilitySetup": 22,
+          "forge.game.card.CardView$CardStateView.updateKeywords": 45,
+          "forge.game.card.CardView.updateState": 56,
+          "forge.game.card.CardView$CardStateView.updateManaColorBG": 32,
+          "forge.game.card.Card.updateKeywordsCache": 4,
+          "forge.game.card.CardView.updateDamage": 3,
+          "forge.game.card.CardView.updateLethalDamage": 3,
+          "colorSpellAbilityConstructor": 13,
+          "forge.game.card.CardView.updateMarkerText": 2
+        },
+        "ObjectAllocationSample": {
+          "total": 57533456,
+          "forge.game.card.CardView$CardStateView.updateKeywords": 51773216,
+          "forge.game.card.CardView.updateState": 57533456,
+          "colorManaAbilities": 37109728,
+          "colorSpellAbilityConstructor": 25588520,
+          "forge.game.card.CardView$CardStateView.updateManaColorBG": 38157136,
+          "colorStateAbilitySetup": 29322272,
+          "forge.game.card.Card.updateKeywordsCache": 5237000,
+          "forge.game.card.CardView.updateDamage": 3142224,
+          "forge.game.card.CardView.updateLethalDamage": 3142224
+        }
+      },
+      "callers": {
+        "ExecutionSample": {
+          "forge.game.card.CardFactory.buildAbilities": 56
+        },
+        "ObjectAllocationSample": {
+          "forge.game.card.CardFactory.buildAbilities": 57533456
+        }
+      }
+    },
+    "b": {
+      "jfrSha256": "8914a714162cc1c840905261fb3258d43fa39fd65265c9ea573b6fbb34615b43",
+      "inclusive": {
+        "ExecutionSample": {
+          "total": 34,
+          "colorManaAbilities": 19,
+          "colorStateAbilitySetup": 9,
+          "colorSpellAbilityConstructor": 4,
+          "forge.game.card.CardView$CardStateView.updateKeywords": 26,
+          "forge.game.card.CardView.updateState": 34,
+          "forge.game.card.CardView$CardStateView.updateManaColorBG": 20,
+          "forge.game.card.CardView.updateMergeCollections": 3,
+          "forge.game.card.CardView.updateLethalDamage": 2,
+          "forge.game.card.CardView.updateDamage": 2,
+          "forge.game.card.Card.updateKeywordsCache": 3
+        },
+        "ObjectAllocationSample": {
+          "total": 50265352,
+          "forge.game.card.CardView$CardStateView.updateKeywords": 46076008,
+          "forge.game.card.CardView.updateState": 50265352,
+          "colorManaAbilities": 33510920,
+          "colorStateAbilitySetup": 27751488,
+          "colorSpellAbilityConstructor": 26703200,
+          "forge.game.card.CardView$CardStateView.updateManaColorBG": 33510920,
+          "forge.game.card.Card.updateKeywordsCache": 4710112,
+          "forge.game.card.CardView.updateDamage": 2618472,
+          "forge.game.card.CardView.updateLethalDamage": 2618472
+        }
+      },
+      "callers": {
+        "ExecutionSample": {
+          "forge.game.card.CardFactory.buildAbilities": 34
+        },
+        "ObjectAllocationSample": {
+          "forge.game.card.CardFactory.buildAbilities": 50265352
+        }
+      }
+    }
+  },
+  "fixture": {
+    "scope": "ST35 fixture. Four fresh copies on each build. Excludes four immutable Commander effects. Same counts on every pass. Checks visibility to all four viewers and matching state views.",
+    "builds": [
+      "f0e715b019d9f2394ed8b1997f14f33febcec9afae2489a91868dfb7e2ae352c",
+      "24edb83b78814802993cea6161ed66ca659cd81da34f34f84b7d98084d8b8678"
+    ],
+    "perCopy": {
+      "visible": 20,
+      "hidden": 1580,
+      "alternate": 3,
+      "initial": 400,
+      "update.buildAbilities": 400,
+      "withinView.aura": 9,
+      "withinView.changedColor": 149,
+      "withinView.firstColor": 403,
+      "withinView.land": 144,
+      "withinView.permanent": 165,
+      "withinView.sameColor": 254
+    }
+  }
+}
