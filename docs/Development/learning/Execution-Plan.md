@@ -130,8 +130,9 @@ challenge matchups can support development without proving comparable power.
     improved on all three isolated Lieutenant boards.
 42. **F4-E4-T1-ST56 complete.** [Revised engine replay](Commander-Runner-Qualification.md#revised-engine-replay-of-the-seat-3-candidate)
     finished on turn 42. Retain the earlier timeout.
-43. **F4-E4-T1-ST57 selected.** Classify the recurring default
-    confirmation warning before more timing studies.
+43. **F4-E4-T1-ST57 complete.** [Commander return check](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st57--classify-the-default-confirmation-warning)
+    reproduced the generic warning without a timeout. Reference calibration
+    under ST3 remains ahead of the deferred [F1-E2-T2 observation design](Feature-1-Subordinate-Choices.md#f1-e2-t2--identify-commander-return-choices).
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

@@ -97,6 +97,18 @@ restricts the first adapter to diagnostic use. The shared lifecycle and the sacr
 | F1-E2-T1-ST5 | Complete (scoped), prioritized before ST4. [Interruption review](Optional-Resolution-Choices.md#interruption-review) preserves the native interrupt and completion status while withholding partial answers. |
 | F1-E2-T1-ST4 | Complete (scoped). [Live trace review](Optional-Resolution-Choices.md#live-trace-review) matched 13 operations across both streams, verified legacy exports and checked the disabled path. |
 
+### F1-E2-T2 · Identify commander return choices
+
+**Deferred design after reference calibration.** [F4-E4-T1-ST57](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st57--classify-the-default-confirmation-warning)
+reproduced a generic confirmation warning during the rule 903.9a
+state-based action. The warning omits the mode and game context.
+If selected, design how to distinguish owner, source zone, offer,
+answer and actual destination in the original game while excluding
+rollout decisions. Separate this path from replacement effects and
+optional sacrifice during resolution. Require evidence for declined,
+accepted and bypassed offers and review visibility before capture.
+Do not infer an answer from a warning or change the AI default.
+
 ## F1-E3: Record numeric/X, payment and repeated-operation choices
 
 **Contribution:** distinguish proposed quantities, actual selector returns,

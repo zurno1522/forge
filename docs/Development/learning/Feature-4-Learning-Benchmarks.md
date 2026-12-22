@@ -1999,8 +1999,25 @@ handler but omits the mode and whether it occurred in a simulation copy.
 
 ## F4-E4-T1-ST57 · Classify the default confirmation warning
 
-**Selected before further timing studies.** Reproduce the exact warning
-on a native commander zone change and verify the destination and
-confirmation behavior. Check whether it signals an exception, fallback
-or timeout. Keep historical log attribution limited to information in
-the log. Do not change the AI policy or introduce new telemetry.
+**Complete for warning classification.** GameAction.stateBasedAction_Commander
+asks the owner to confirm ChangeZoneToAltDestination under rule 903.9a
+using the first spell ability with fallback. AiController dispatches by
+API. PermanentCreatureAi inherits SpellAbilityAi.confirmAction, which
+prints the warning and returns true. That path has no timer or exception.
+
+A temporary four-player native fixture enabled the Commander variant
+and placed Yasmin Khan or Emmara, Soul of the Accord on the battlefield.
+For each card, test both with and without Player.addCommander. Move it
+through GameAction.moveTo to the graveyard or exile, verify arrival,
+then run checkStateEffects twice. All eight cases passed on the ST56
+engine. Each commander produced one warning on the first check and
+entered the command zone. Ordinary copies stayed in the destination
+without a warning. No second check produced a warning. The warning
+strings matched all five lines from ST56.
+
+**Review.** The warning alone cannot establish which question was
+asked or whether it happened during a rollout. It is insufficient
+evidence of a timeout, illegal play or poor strategy. Preserve the
+policy and log classification. [F1-E2-T2](Feature-1-Subordinate-Choices.md#f1-e2-t2--identify-commander-return-choices)
+owns the deferred observation design. ST3 retains priority for
+reference calibration with a separately selected seed and run budget.
