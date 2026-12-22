@@ -2076,3 +2076,20 @@ interrupted and unrelated stacks, nested callers and absent logs.
 different threads. Adjacency can be lost in mixed output. Leave unknown
 paths unattributed. ST61 owns counts for the entire batch and ST62 owns
 actual picker counters. No outcome or historical report version changed.
+
+## F4-E4-T1-ST60 · Run the frozen four-block schedule
+
+**Complete.** The [32 parent receipts](../assessments/F4-E4-T1/clash-development-receipts.json)
+follow ST59 schedule order. Run each slot once via run_slot.py with
+the same staged jars and home, one new process per game. slotSeconds
+uses monotonic time around that command, including its Python work,
+input verification, startup and receipt handling. It excludes the
+one-time study setup and offline checks. All 32 outcomes were normal.
+
+**Review.** Replayed check_attempt against the original assignments,
+child hashes, outcomes and native durations. Host limits matched
+before and after every slot. Both arms agreed on all starting seats.
+Three blocks started in seat 2 and one in seat 4, giving each deck
+four starts per arm by rotation. Retain the uneven seat distribution.
+Logs include five evaluation waits, handled separately under ST61
+and ST65. No replacement games or independent confirmation claims.

@@ -143,8 +143,8 @@ balanced-pod qualification and held-out results.
 1. ST58 complete. Verified the engine, decks, host limits and settings.
 2. ST59 complete. Audited history, drew four development blocks and reserved
    them before launching either arm.
-3. ST60 run those 32 assignments serially. Preserve failures, verify
-   parent receipts and never replace a result.
+3. ST60 complete. Ran the 32 assignments serially. Verified
+   all parent receipts without replacing any results.
 4. ST65 complete. [Optional wait classification](../../../tools/commander-benchmark/README.md#check-ai-evaluation-timeouts)
    distinguishes logged rollout and main-loop callers before ST61.
 5. ST61 compare completion, stage times, resources and failures by arm.
