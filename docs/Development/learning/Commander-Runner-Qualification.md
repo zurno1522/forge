@@ -1806,6 +1806,44 @@ No process limit shortened a game. These are two development seeds
 with different starting seats and opponent orders. Their completion
 counts do not qualify a reference budget or a pilot.
 
+### Search activity during slow turns
+
+**F4-E4-T1-ST50.** We reviewed 583 observed intervals from the
+[16 scheduled games](../assessments/F4-E4-T1/clash-slow-turns.json)
+in ST41 and ST49. We checked each progress digest against its archived
+game and validated the stream with `progress_report.py`. For every
+turn opening with a following snapshot, subtract the opening counters
+from the following counters, including a final match snapshot when
+present. Exclude startup and interrupted final turns. Keep the longest
+observed interval per game. Check outstanding searches at entry by
+subtracting returns from starts across all seats.
+
+The longest observed interval in four of eight candidate games had
+no search outstanding at entry and no starts or returns. These include
+both candidates that reached the game limit. The three timed-out games
+had the following observations.
+
+| Seed | Doctor seat and pilot | Longest observed turn | Seconds | Priority calls | Progress write (ms) | Unobserved tail estimate (s) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 152906491004734 | 4 Monte Carlo | 28 | 13.42 | 38 | 0.93 | 93.95 |
+| 152906491004734 | 4 heuristic | 32 | 44.42 | 71 | 1.69 | 3.67 |
+| 238923460962258 | 3 Monte Carlo | 42 | 52.24 | 63 | 1.53 | 0.23 |
+
+Tail estimates subtract the last observed native elapsed time from
+the 180 s game allowance. They are approximate because the supervisor
+releases the child before the match clock starts. The first candidate
+has a large unobserved interval. Its slowest completed turn cannot
+explain that tail.
+
+On the second seed, turn 42 opened at 127.53 s and turn 43 at
+179.77 s. Starts and returns both stayed at 31. The interval covered
+29% of the game allowance without an active picker. The 63 priority
+calls span all seats. The active player is not necessarily the one
+doing the expensive work. This rules out directly charging that
+interval to Monte Carlo search or diagnostic writes. It leaves the
+cost of ordinary priority evaluation, game actions and earlier
+choices unresolved. No change to the decision limit is justified.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

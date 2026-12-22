@@ -1850,7 +1850,7 @@ longest intervals before considering a budget change.
 
 ## F4-E4-T1-ST50 · Check slow turns for search activity
 
-**Selected after ST49.** The second seed's seat 3 candidate spent
+The second seed's seat 3 candidate spent
 over 52 seconds between turn openings with no picker returns. Review
 the slowest fully observed interval per game on both ST41 and ST49
 blocks using the validated progress files. Check outstanding searches
@@ -1858,3 +1858,22 @@ at entry, starts and returns across all seats, elapsed time, priority
 calls and previous write costs. Keep the unobserved tail of a timeout
 separate. Do not attribute elapsed time to the active player or a card
 from turn boundaries alone. No new games or writer changes.
+
+**ST50 complete for the [two-block interval review](Commander-Runner-Qualification.md#search-activity-during-slow-turns).**
+No search was active in the longest fully observed turn of either
+timed-out candidate. Snapshot writes took under 2 ms on those turns.
+The 94-second unobserved tail on the first seed remains unknown.
+ST3 retains the reference budget decision.
+
+## F4-E4-T1-ST51 · Separate ordinary evaluation from game actions
+
+**Proposed before more picker optimization.** Existing counters can
+exclude active searches but cannot apportion a slow turn among priority
+evaluation, stack resolution and other work. For the next diagnostic
+run on the second seed, align sampled JVM stacks with observed turn
+boundaries. Document clock alignment uncertainty, sample loss, overlap
+and unmatched or unfinished intervals. Separate original games and
+copies and report only aggregate samples. Check whether the long
+interval recurs before attributing cost. Do not infer a cause for a
+previous run, record hidden game state or increase session limits.
+Keep new seed allocation, held-out execution and promotion separate.

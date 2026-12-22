@@ -1,0 +1,433 @@
+{
+  "scope": "ST50. Longest observed interval from a turn opening to the following snapshot in each ST41 and ST49 game. Interrupted tails excluded. Deltas cover all seats.",
+  "blocks": [
+    {
+      "seed": 152906491004734,
+      "planDigest": "c95fad4444052d2fec1d1f59a63e3c47648b37ae428d13b9201f067ad6a4cc4f",
+      "games": [
+        {
+          "id": "0/0/control",
+          "status": "NORMAL",
+          "observedIntervals": 36,
+          "lastObservedNanos": 60069476045,
+          "remainingGameBudgetNanos": null,
+          "longest": {
+            "turn": 25,
+            "activeSeat": 1,
+            "closingSnapshot": "TURN_BEGAN",
+            "atOpen": {
+              "elapsedNanos": 37629148445,
+              "priorWriteNanos": 9026479,
+              "priorityCalls": 1183,
+              "started": 0,
+              "returned": 0
+            },
+            "atClose": {
+              "elapsedNanos": 42775369650,
+              "priorWriteNanos": 9428563,
+              "priorityCalls": 1255,
+              "started": 0,
+              "returned": 0
+            }
+          }
+        },
+        {
+          "id": "0/0/candidate",
+          "status": "NORMAL",
+          "observedIntervals": 32,
+          "lastObservedNanos": 79471657956,
+          "remainingGameBudgetNanos": null,
+          "longest": {
+            "turn": 30,
+            "activeSeat": 2,
+            "closingSnapshot": "TURN_BEGAN",
+            "atOpen": {
+              "elapsedNanos": 58158077336,
+              "priorWriteNanos": 23342314,
+              "priorityCalls": 1458,
+              "started": 27,
+              "returned": 27
+            },
+            "atClose": {
+              "elapsedNanos": 68904914625,
+              "priorWriteNanos": 24869101,
+              "priorityCalls": 1573,
+              "started": 29,
+              "returned": 29
+            }
+          }
+        },
+        {
+          "id": "0/1/candidate",
+          "status": "NORMAL",
+          "observedIntervals": 33,
+          "lastObservedNanos": 42325175343,
+          "remainingGameBudgetNanos": null,
+          "longest": {
+            "turn": 28,
+            "activeSeat": 4,
+            "closingSnapshot": "TURN_BEGAN",
+            "atOpen": {
+              "elapsedNanos": 33173415339,
+              "priorWriteNanos": 13324355,
+              "priorityCalls": 1155,
+              "started": 11,
+              "returned": 11
+            },
+            "atClose": {
+              "elapsedNanos": 36846672527,
+              "priorWriteNanos": 14813265,
+              "priorityCalls": 1225,
+              "started": 11,
+              "returned": 11
+            }
+          }
+        },
+        {
+          "id": "0/1/control",
+          "status": "NORMAL",
+          "observedIntervals": 31,
+          "lastObservedNanos": 36569648308,
+          "remainingGameBudgetNanos": null,
+          "longest": {
+            "turn": 25,
+            "activeSeat": 1,
+            "closingSnapshot": "TURN_BEGAN",
+            "atOpen": {
+              "elapsedNanos": 21634164573,
+              "priorWriteNanos": 8501056,
+              "priorityCalls": 1053,
+              "started": 0,
+              "returned": 0
+            },
+            "atClose": {
+              "elapsedNanos": 25010727793,
+              "priorWriteNanos": 8710871,
+              "priorityCalls": 1191,
+              "started": 0,
+              "returned": 0
+            }
+          }
+        },
+        {
+          "id": "0/2/control",
+          "status": "NORMAL",
+          "observedIntervals": 30,
+          "lastObservedNanos": 44325441722,
+          "remainingGameBudgetNanos": null,
+          "longest": {
+            "turn": 25,
+            "activeSeat": 1,
+            "closingSnapshot": "TURN_BEGAN",
+            "atOpen": {
+              "elapsedNanos": 29927487316,
+              "priorWriteNanos": 12440256,
+              "priorityCalls": 1003,
+              "started": 0,
+              "returned": 0
+            },
+            "atClose": {
+              "elapsedNanos": 34255239035,
+              "priorWriteNanos": 12629212,
+              "priorityCalls": 1065,
+              "started": 0,
+              "returned": 0
+            }
+          }
+        },
+        {
+          "id": "0/2/candidate",
+          "status": "NORMAL",
+          "observedIntervals": 38,
+          "lastObservedNanos": 70764116300,
+          "remainingGameBudgetNanos": null,
+          "longest": {
+            "turn": 30,
+            "activeSeat": 2,
+            "closingSnapshot": "TURN_BEGAN",
+            "atOpen": {
+              "elapsedNanos": 38523374763,
+              "priorWriteNanos": 10997719,
+              "priorityCalls": 1341,
+              "started": 12,
+              "returned": 12
+            },
+            "atClose": {
+              "elapsedNanos": 47715733329,
+              "priorWriteNanos": 11201392,
+              "priorityCalls": 1378,
+              "started": 12,
+              "returned": 12
+            }
+          }
+        },
+        {
+          "id": "0/3/candidate",
+          "status": "TIMEOUT",
+          "observedIntervals": 28,
+          "lastObservedNanos": 86051052682,
+          "remainingGameBudgetNanos": 93948947318,
+          "longest": {
+            "turn": 28,
+            "activeSeat": 1,
+            "closingSnapshot": "TURN_BEGAN",
+            "atOpen": {
+              "elapsedNanos": 72631415671,
+              "priorWriteNanos": 47008764,
+              "priorityCalls": 1355,
+              "started": 21,
+              "returned": 21
+            },
+            "atClose": {
+              "elapsedNanos": 86051052682,
+              "priorWriteNanos": 47937914,
+              "priorityCalls": 1393,
+              "started": 21,
+              "returned": 21
+            }
+          }
+        },
+        {
+          "id": "0/3/control",
+          "status": "TIMEOUT",
+          "observedIntervals": 33,
+          "lastObservedNanos": 176326334595,
+          "remainingGameBudgetNanos": 3673665405,
+          "longest": {
+            "turn": 32,
+            "activeSeat": 4,
+            "closingSnapshot": "TURN_BEGAN",
+            "atOpen": {
+              "elapsedNanos": 106738398451,
+              "priorWriteNanos": 15815089,
+              "priorityCalls": 1547,
+              "started": 0,
+              "returned": 0
+            },
+            "atClose": {
+              "elapsedNanos": 151160520075,
+              "priorWriteNanos": 17508300,
+              "priorityCalls": 1618,
+              "started": 0,
+              "returned": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 238923460962258,
+      "planDigest": "c0462a1c4e84fc0c81e4feadec9663388601c997e09dd93c557690dd32688835",
+      "games": [
+        {
+          "id": "0/0/control",
+          "status": "NORMAL",
+          "observedIntervals": 41,
+          "lastObservedNanos": 38804424579,
+          "remainingGameBudgetNanos": null,
+          "longest": {
+            "turn": 1,
+            "activeSeat": 3,
+            "closingSnapshot": "TURN_BEGAN",
+            "atOpen": {
+              "elapsedNanos": 1983734453,
+              "priorWriteNanos": 0,
+              "priorityCalls": 0,
+              "started": 0,
+              "returned": 0
+            },
+            "atClose": {
+              "elapsedNanos": 4209715056,
+              "priorWriteNanos": 2169660,
+              "priorityCalls": 38,
+              "started": 0,
+              "returned": 0
+            }
+          }
+        },
+        {
+          "id": "0/0/candidate",
+          "status": "NORMAL",
+          "observedIntervals": 45,
+          "lastObservedNanos": 61910828929,
+          "remainingGameBudgetNanos": null,
+          "longest": {
+            "turn": 36,
+            "activeSeat": 2,
+            "closingSnapshot": "TURN_BEGAN",
+            "atOpen": {
+              "elapsedNanos": 48185257385,
+              "priorWriteNanos": 19557447,
+              "priorityCalls": 1564,
+              "started": 13,
+              "returned": 13
+            },
+            "atClose": {
+              "elapsedNanos": 53646222118,
+              "priorWriteNanos": 19954216,
+              "priorityCalls": 1635,
+              "started": 14,
+              "returned": 14
+            }
+          }
+        },
+        {
+          "id": "0/1/candidate",
+          "status": "NORMAL",
+          "observedIntervals": 45,
+          "lastObservedNanos": 63109642129,
+          "remainingGameBudgetNanos": null,
+          "longest": {
+            "turn": 32,
+            "activeSeat": 2,
+            "closingSnapshot": "TURN_BEGAN",
+            "atOpen": {
+              "elapsedNanos": 40843559283,
+              "priorWriteNanos": 52381164,
+              "priorityCalls": 1328,
+              "started": 21,
+              "returned": 21
+            },
+            "atClose": {
+              "elapsedNanos": 48729479516,
+              "priorWriteNanos": 53207096,
+              "priorityCalls": 1391,
+              "started": 23,
+              "returned": 23
+            }
+          }
+        },
+        {
+          "id": "0/1/control",
+          "status": "NORMAL",
+          "observedIntervals": 48,
+          "lastObservedNanos": 42710940875,
+          "remainingGameBudgetNanos": null,
+          "longest": {
+            "turn": 13,
+            "activeSeat": 3,
+            "closingSnapshot": "TURN_BEGAN",
+            "atOpen": {
+              "elapsedNanos": 10438618744,
+              "priorWriteNanos": 6206388,
+              "priorityCalls": 444,
+              "started": 0,
+              "returned": 0
+            },
+            "atClose": {
+              "elapsedNanos": 12325688608,
+              "priorWriteNanos": 7161369,
+              "priorityCalls": 489,
+              "started": 0,
+              "returned": 0
+            }
+          }
+        },
+        {
+          "id": "0/2/control",
+          "status": "NORMAL",
+          "observedIntervals": 48,
+          "lastObservedNanos": 53081316119,
+          "remainingGameBudgetNanos": null,
+          "longest": {
+            "turn": 21,
+            "activeSeat": 3,
+            "closingSnapshot": "TURN_BEGAN",
+            "atOpen": {
+              "elapsedNanos": 20146988078,
+              "priorWriteNanos": 8795446,
+              "priorityCalls": 859,
+              "started": 0,
+              "returned": 0
+            },
+            "atClose": {
+              "elapsedNanos": 23341604402,
+              "priorWriteNanos": 9431272,
+              "priorityCalls": 902,
+              "started": 0,
+              "returned": 0
+            }
+          }
+        },
+        {
+          "id": "0/2/candidate",
+          "status": "TIMEOUT",
+          "observedIntervals": 42,
+          "lastObservedNanos": 179769892688,
+          "remainingGameBudgetNanos": 230107312,
+          "longest": {
+            "turn": 42,
+            "activeSeat": 4,
+            "closingSnapshot": "TURN_BEGAN",
+            "atOpen": {
+              "elapsedNanos": 127526322982,
+              "priorWriteNanos": 25665114,
+              "priorityCalls": 2049,
+              "started": 31,
+              "returned": 31
+            },
+            "atClose": {
+              "elapsedNanos": 179769892688,
+              "priorWriteNanos": 27198770,
+              "priorityCalls": 2112,
+              "started": 31,
+              "returned": 31
+            }
+          }
+        },
+        {
+          "id": "0/3/candidate",
+          "status": "NORMAL",
+          "observedIntervals": 27,
+          "lastObservedNanos": 32435100925,
+          "remainingGameBudgetNanos": null,
+          "longest": {
+            "turn": 24,
+            "activeSeat": 4,
+            "closingSnapshot": "TURN_BEGAN",
+            "atOpen": {
+              "elapsedNanos": 25376930803,
+              "priorWriteNanos": 10396370,
+              "priorityCalls": 996,
+              "started": 12,
+              "returned": 12
+            },
+            "atClose": {
+              "elapsedNanos": 29220156507,
+              "priorWriteNanos": 10820222,
+              "priorityCalls": 1049,
+              "started": 15,
+              "returned": 15
+            }
+          }
+        },
+        {
+          "id": "0/3/control",
+          "status": "NORMAL",
+          "observedIntervals": 26,
+          "lastObservedNanos": 20900606952,
+          "remainingGameBudgetNanos": null,
+          "longest": {
+            "turn": 17,
+            "activeSeat": 3,
+            "closingSnapshot": "TURN_BEGAN",
+            "atOpen": {
+              "elapsedNanos": 13847550636,
+              "priorWriteNanos": 7338264,
+              "priorityCalls": 646,
+              "started": 0,
+              "returned": 0
+            },
+            "atClose": {
+              "elapsedNanos": 16555163446,
+              "priorWriteNanos": 16553804,
+              "priorityCalls": 734,
+              "started": 0,
+              "returned": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

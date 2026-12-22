@@ -116,8 +116,10 @@ challenge matchups can support development without proving comparable power.
     finished in both arms. Rollouts decided 5/6 late searches.
 35. **F4-E4-T1-ST49 complete.** [Second Atarka rotation](Commander-Runner-Qualification.md#second-atarka-rotation)
     finished seven of eight games. The seat 3 candidate timed out.
-36. **F4-E4-T1-ST50 selected.** Check the slowest observed turn in each
-    game for started, outstanding and returned searches.
+36. **F4-E4-T1-ST50 complete.** [Slow-turn review](Commander-Runner-Qualification.md#search-activity-during-slow-turns)
+    found a 52.24 s interval with no active search.
+37. **F4-E4-T1-ST51 proposed.** [Distinguish ordinary evaluation from game actions](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st51--separate-ordinary-evaluation-from-game-actions)
+    before further picker optimization. Keep the current deadlines.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)
