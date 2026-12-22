@@ -1583,6 +1583,55 @@ references ST40 for the shared plan and build. The parent receipts,
 final counts and progress digests were cross-checked against the
 scheduled slots. The child log stacks are diagnostic only.
 
+### Maximum X during mass removal
+
+**F4-E4-T1-ST43.** The two seat 4 evaluation stacks in the
+[rotation archive](../assessments/F4-E4-T1/clash-search-rotation.json)
+both reached `ComputerUtilMana.determineLeftoverMana` through
+`DestroyAllAi.doMassRemovalLogic`. One was ordering required mana
+sources. The other was sorting sources and checking untap replacement
+effects. These samples show the worker evaluating payments. They give
+no duration for any particular payment or for recording X.
+
+Among the 317 distinct card names in the four inspected decks, five
+scripts contain `DestroyAll`. Only Atarka's [Steel Hellkite](../../../forge-gui/res/cardsfolder/s/steel_hellkite.txt)
+also uses `Count$xPaid` and X in the affected permanent filter.
+It can destroy permanents only for players it dealt combat damage to
+this turn. The generic handler computes maximum X before filtering
+permanents. It tests payments from 1 until the first failure or its
+cap of 99, even when nobody took damage from the dragon.
+
+#### Isolated four-player check
+
+Use the ST40 jars, TestNG and the Forge desktop `SimulationTest`
+fixture with a 1 GiB heap. Start a fresh four-player game per row with
+`initAndCreateGame(false, 4)`. Give the second player Steel Hellkite,
+Sol Ring, four Mountains and the indicated number of untapped
+`c_a_treasure_sac` tokens in their first main phase. Set that player
+as activator of the dragon's DestroyAll ability. Clear X before each
+of three calls to `DestroyAllAi.doMassRemovalLogic`. Time only the
+handler with `System.nanoTime()`. Repeat in reverse order in a fresh
+JVM. In every call the AI declined to activate, X matched the available
+mana up to the cap, and all permanents remained present and untapped.
+
+| Treasures | X | Increasing order (ms per call) | Decreasing order (ms per call) |
+| ---: | ---: | --- | --- |
+| 0 | 6 | 572.5, 102.4, 92.4 | 9.2, 2.1, 1.3 |
+| 4 | 10 | 123.3, 109.0, 92.4 | 5.0, 3.2, 3.9 |
+| 16 | 22 | 237.5, 175.7, 116.9 | 34.5, 35.9, 30.7 |
+| 32 | 38 | 377.0, 343.1, 312.6 | 205.7, 189.3, 169.9 |
+| 64 | 70 | 1331.2, 1074.9, 985.7 | 1513.5, 856.9, 768.0 |
+| 96 | 99 | 2338.7, 2400.4, 1770.8 | 6401.9, 4014.0, 4332.8 |
+
+Both orders reached seconds per call with 96 Treasures. Warm-up and
+host load affect the magnitude. These are stress cases, with no
+evidence for a specific Treasure count or even the card in the
+unfinished game. No single call reproduced a player timeout. ST45
+should measure how often this path repeats and its share of gameplay
+before considering an optimization. Skipping X can alter recorded
+choices and the ability's state. Searching by halves would assume
+that payment success is monotone. Keep the existing algorithm.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

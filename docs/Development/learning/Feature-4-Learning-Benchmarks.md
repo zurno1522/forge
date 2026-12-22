@@ -1739,13 +1739,19 @@ older formats, inconsistent timing and overlapping stop conditions.
 
 ## F4-E4-T1-ST43 · Investigate maximum X during mass removal
 
-**Selected after ST41.** Two player timeouts on the unfinished seat 4
+Two player timeouts on the unfinished seat 4
 assignment sampled the same maximum-X payment path. Match the saved
 stacks to the current code and the four deck lists. Probe that path
 in an isolated four-player fixture with increasing mana sources.
 Check the choice, X and source state. Separate a plausible workload
 from proof of what happened in that game. No change to the mana
 algorithm, picker, card rules, player session or reference budgets.
+
+**ST43 complete for the [maximum-X review](Commander-Runner-Qualification.md#maximum-x-during-mass-removal).**
+The stress fixture reproduced expensive payment planning across two
+orders, with correct X and intact sources in 36 calls. It could not
+identify the live ability or reproduce the full timeout. ST45 owns
+that attribution gap.
 
 ## F4-E4-T1-ST44 · Verify fallback after an unsuccessful copied play
 
@@ -1754,3 +1760,14 @@ picker. Exercise a real copied first play that fails to apply while a
 second play can be scored. Verify the live choice, payment isolation,
 timing and fallback reason. Identify what V3 leaves unknown. Preserve
 the per-call format and live AI behavior.
+
+## F4-E4-T1-ST45 · Attribute repeated maximum-X work
+
+**Proposed under ST3 after ST44.** On an isolated diagnostic replay
+of the exposed seat 4 assignment, measure the count, elapsed time and
+maximum X of mass removal evaluations, separating original games from
+rollouts. Preserve the original receipts and limits. Compare the total
+with elapsed game time without double counting nested evaluations.
+Keep identity and hidden game state out of the output. If the slow path
+does not recur, record that limitation. Require evidence of repeated
+material cost before considering changes to X selection or payment.
