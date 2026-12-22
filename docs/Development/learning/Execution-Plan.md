@@ -149,7 +149,8 @@ balanced-pod qualification and held-out results.
    distinguishes logged rollout and main-loop callers before ST61.
 5. ST61 complete. Compared paired costs and separated worker waits.
 6. ST62 complete. Reconciled all 308 search returns and first-attempt costs.
-7. ST66 review the five logged waits before drawing budget conclusions.
+7. ST66 complete. Reviewed five logged waits. ST67 combat prediction
+   investigation is deferred pending evidence of material impact.
 8. ST63 propose operating limits and capacity based on observed cost.
 9. ST64 assess practical precision and feasibility for 7–14 days.
    Review the evidence before selecting any expansion.

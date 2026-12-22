@@ -2167,3 +2167,32 @@ budget. The late window incurred more past-limit stops, with follow-up
 time increasing from 32.36 to 53.31 seconds and copying decreasing from
 23.54 to 13.37. The observations support checking existing wait
 evidence under ST66 before any proposed change to limits.
+
+### ST66 review
+
+**Complete.** Split each of the five ST61 worker samples at its marker
+and retain at most 30 consecutive printed frames. Compare the methods
+within each ST65 caller group. The two rollout samples (28 and 30
+frames) both included CountersPutAi.checkApiLogic, shouldPumpCard,
+attacker selection and predicted blocks through makeGoodBlocks.
+One was reading triggers, the other keywords. Three main-loop samples
+in one game all included ComputerUtilCost.canPayCost and
+ComputerUtilMana.payManaCostImpl. Two extended back to makeGoodBlocks.
+The other reached the 30-frame cap in canDestroyAttacker.
+
+**Review.** Four samples share a blocker evaluation path. The fifth
+also contains combat prediction, but no single Forge method is visible
+in all five. Every sample is conditional on a wait expiring and the
+three main-loop samples share a game. Neither prevalence across
+regular decisions nor time spent in any method follows from that.
+No evidence here of a process failure or a need for a longer player
+session. Proceed with ST63.
+
+## F4-E4-T1-ST67 · Conditional combat prediction investigation
+
+**Deferred behind operating and study design.** Revisit only if
+additional independent blocks show recurring evaluation waits during
+combat prediction with material lost decisions or incomplete games.
+Compare timed ordinary decisions with the slow cases before proposing
+a change. Keep copied and main-game work separate and verify legal
+attackers, blockers and payment decisions if a trial is warranted.
