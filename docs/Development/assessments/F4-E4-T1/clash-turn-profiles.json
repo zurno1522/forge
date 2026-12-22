@@ -1,0 +1,415 @@
+{
+  "scope": "ST51. Two independent profiling processes for the same exposed assignment. Original receipts unchanged. Only closed turn intervals with two clock boundaries are grouped. Execution samples are counts. Park and GC times overlap other work.",
+  "original": "clash-second-rotation.json",
+  "slot": "0/2/candidate",
+  "seed": 238923460962258,
+  "jars": {
+    "forge-gui-desktop.jar": "c6c67af1019041cd19dc5e777f9ad61920e64f7c6a73d001694e761c4fa42e89",
+    "forge-ai.jar": "f8f0fe1990f1275d34ea4526e2a65de96bdf63f5102b07165cab48f8e53407bc"
+  },
+  "runs": [
+    {
+      "name": "a",
+      "recordingSha256": "3397b0b58e03aa324d56408d20535534a7562bd391120af40e4dfdb92e2ac076",
+      "progressSha256": "f12355253a41830b0dc5ae7e68a3ec26ef70c12aab4dd5832c67514550fc9b80",
+      "executionConfigDigest": "d41bceecc30832c2e72c2b2250d1dbeb3e179c66c82a3146b18f3f6cfbb34e5d",
+      "receipt": {
+        "version": "COMMANDER_ATTEMPT_V1",
+        "planDigest": "8c4a4761c57a02491a301a380b8868b79e448e41b4fa23f653571d88f537e7c0",
+        "result": {
+          "id": "0/2/candidate",
+          "status": "NORMAL",
+          "startingSeat": 3,
+          "winnerSeat": 4,
+          "outcome": "WIN"
+        },
+        "process": {
+          "version": "COMMANDER_PROCESS_V1",
+          "host": {
+            "os": "Linux",
+            "kernel": "6.18.64",
+            "architecture": "x86_64",
+            "affinityCpuCount": 3,
+            "cgroupV2Limits": [
+              {
+                "cpu.max": "200000 100000",
+                "memory.max": "8589934592"
+              }
+            ]
+          },
+          "userCpuSeconds": 150.661939,
+          "systemCpuSeconds": 8.86132,
+          "largestChildMaxRssKiB": 820556,
+          "exitCode": 0,
+          "wallTimeout": false,
+          "gameTimeout": false,
+          "launchToGameSeconds": 15.2067806069972,
+          "descendantsReaped": 0,
+          "launchToReapSeconds": 82.36766829399858,
+          "supervisorCleanupSeconds": 0.0003640039940364659,
+          "slotPreparationSeconds": 3.106891617004294,
+          "nativeMatchNanos": 66917677145
+        },
+        "childSha256": "4db615839deaec2411928c344fdad1b9eed188359ea210a1ff5a3e6e0879cbc1"
+      },
+      "logs": {
+        "id": "0/2/candidate",
+        "arm": "candidate",
+        "status": "NORMAL",
+        "searchSeats": [
+          {
+            "seat": 3,
+            "search": {
+              "started": 27,
+              "returned": 27,
+              "rollouts": 40,
+              "decidedByRollouts": 13,
+              "returnedReasons": {
+                "override": 1,
+                "kept-heuristic": 7,
+                "too-slow": 14,
+                "hold": 5
+              }
+            }
+          }
+        ],
+        "unverifiedFailureLines": 0,
+        "unverifiedEvaluationTimeouts": []
+      },
+      "turnsObserved": 36,
+      "lastSnapshotNanos": 66917677145,
+      "finalSearchVerified": true,
+      "lastSearchCounts": {
+        "started": 27,
+        "returned": 27,
+        "decidedByRollouts": 13
+      },
+      "profiledIntervals": 36,
+      "anchors": 38,
+      "maxMarkerWidthNanos": 109206,
+      "maxAbsoluteClockDifferenceNanos": 8140,
+      "unmatchedSnapshots": 0,
+      "lostBytes": 0,
+      "truncatedSamples": 0,
+      "workerThreads": {
+        "original": 1548,
+        "copy": 50
+      },
+      "unmatchedWorkerThreads": 0,
+      "executionSamples": 3855,
+      "coverage": {
+        "before": 406,
+        "preamble": 53,
+        "turns": 3396
+      },
+      "samples": {
+        "otherMain": 5,
+        "loop": 696,
+        "priority": 751,
+        "workerStartup": 3,
+        "originalWorker": 671,
+        "rollout": 791,
+        "otherThread": 4,
+        "copyWorker": 81,
+        "picker": 18,
+        "play": 126,
+        "resolve": 250
+      },
+      "otherCategoryWithResolveFrame": {
+        "rollout": 125
+      },
+      "intervals": [
+        {"turn": 1, "seat": 3, "elapsedNanos": 2168503684, "durationNanos": 2263259177, "started": 1, "returned": 1, "outstandingAtOpen": 0, "priorityCalls": 33, "samples": {"otherMain": 1, "loop": 14, "priority": 24, "workerStartup": 1, "originalWorker": 4, "rollout": 21, "otherThread": 1, "copyWorker": 3, "picker": 1, "play": 3}, "priorityParkNanos": 182529941, "searchParkNanos": 42857443, "gcPauseNanos": 0},
+        {"turn": 2, "seat": 4, "elapsedNanos": 4431762861, "durationNanos": 1126182993, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 33, "samples": {"priority": 20, "loop": 5, "originalWorker": 2, "play": 2}, "priorityParkNanos": 19999588, "searchParkNanos": 0, "gcPauseNanos": 114458250},
+        {"turn": 3, "seat": 1, "elapsedNanos": 5557945854, "durationNanos": 632773489, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 33, "samples": {"loop": 6, "priority": 12, "play": 2}, "priorityParkNanos": 32624225, "searchParkNanos": 0, "gcPauseNanos": 0},
+        {"turn": 4, "seat": 2, "elapsedNanos": 6190719343, "durationNanos": 506651132, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 33, "samples": {"loop": 12, "originalWorker": 3, "priority": 11, "play": 2, "workerStartup": 1}, "priorityParkNanos": 61890424, "searchParkNanos": 0, "gcPauseNanos": 0},
+        {"turn": 5, "seat": 3, "elapsedNanos": 6697370475, "durationNanos": 1080966883, "started": 1, "returned": 1, "outstandingAtOpen": 0, "priorityCalls": 33, "samples": {"loop": 6, "priority": 16, "originalWorker": 5, "rollout": 12, "copyWorker": 1, "play": 3}, "priorityParkNanos": 82502329, "searchParkNanos": 63409734, "gcPauseNanos": 28451379},
+        {"turn": 6, "seat": 4, "elapsedNanos": 7778337358, "durationNanos": 947708191, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 38, "samples": {"originalWorker": 6, "priority": 13, "play": 1, "loop": 7}, "priorityParkNanos": 121139595, "searchParkNanos": 0, "gcPauseNanos": 0},
+        {"turn": 7, "seat": 1, "elapsedNanos": 8726045549, "durationNanos": 633515069, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 38, "samples": {"loop": 8, "originalWorker": 7, "priority": 4, "resolve": 1}, "priorityParkNanos": 137939184, "searchParkNanos": 0, "gcPauseNanos": 0},
+        {"turn": 8, "seat": 2, "elapsedNanos": 9359560618, "durationNanos": 504055906, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 33, "samples": {"loop": 6, "originalWorker": 9, "priority": 10, "play": 1}, "priorityParkNanos": 135995855, "searchParkNanos": 0, "gcPauseNanos": 22618205},
+        {"turn": 9, "seat": 3, "elapsedNanos": 9863616524, "durationNanos": 2072013109, "started": 2, "returned": 2, "outstandingAtOpen": 0, "priorityCalls": 38, "samples": {"priority": 4, "originalWorker": 11, "loop": 9, "rollout": 26, "copyWorker": 4, "play": 3, "picker": 3, "otherMain": 2, "resolve": 4}, "priorityParkNanos": 213965312, "searchParkNanos": 82824351, "gcPauseNanos": 20718815},
+        {"turn": 10, "seat": 4, "elapsedNanos": 11935629633, "durationNanos": 940203736, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 46, "samples": {"loop": 12, "originalWorker": 17, "priority": 7, "play": 3, "resolve": 2}, "priorityParkNanos": 383091926, "searchParkNanos": 0, "gcPauseNanos": 0},
+        {"turn": 11, "seat": 1, "elapsedNanos": 12875833369, "durationNanos": 1106130499, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 54, "samples": {"originalWorker": 37, "priority": 6, "loop": 14, "play": 1, "resolve": 4, "workerStartup": 1}, "priorityParkNanos": 580161205, "searchParkNanos": 0, "gcPauseNanos": 9253747},
+        {"turn": 12, "seat": 2, "elapsedNanos": 13981963868, "durationNanos": 687741198, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 38, "samples": {"originalWorker": 15, "priority": 5, "loop": 4, "play": 1}, "priorityParkNanos": 326452579, "searchParkNanos": 0, "gcPauseNanos": 6865181},
+        {"turn": 13, "seat": 3, "elapsedNanos": 14669705066, "durationNanos": 2789187384, "started": 3, "returned": 3, "outstandingAtOpen": 0, "priorityCalls": 38, "samples": {"originalWorker": 29, "priority": 3, "rollout": 49, "copyWorker": 15, "play": 2, "loop": 5, "picker": 2, "resolve": 1}, "priorityParkNanos": 520497335, "searchParkNanos": 260031331, "gcPauseNanos": 23186628},
+        {"turn": 14, "seat": 4, "elapsedNanos": 17458892450, "durationNanos": 796165220, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 62, "samples": {"loop": 12, "resolve": 1, "originalWorker": 9, "play": 3, "priority": 4}, "priorityParkNanos": 101860540, "searchParkNanos": 0, "gcPauseNanos": 0},
+        {"turn": 15, "seat": 1, "elapsedNanos": 18255057670, "durationNanos": 704269213, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 57, "samples": {"originalWorker": 6, "loop": 18, "resolve": 6, "priority": 5}, "priorityParkNanos": 65845283, "searchParkNanos": 0, "gcPauseNanos": 13038124},
+        {"turn": 16, "seat": 2, "elapsedNanos": 18959326883, "durationNanos": 687025429, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 38, "samples": {"priority": 10, "play": 4, "originalWorker": 6, "loop": 4, "resolve": 3}, "priorityParkNanos": 68172956, "searchParkNanos": 0, "gcPauseNanos": 0},
+        {"turn": 17, "seat": 3, "elapsedNanos": 19646352312, "durationNanos": 1925097007, "started": 2, "returned": 2, "outstandingAtOpen": 0, "priorityCalls": 38, "samples": {"loop": 15, "priority": 9, "originalWorker": 29, "rollout": 52, "play": 3, "picker": 2, "copyWorker": 1}, "priorityParkNanos": 460997088, "searchParkNanos": 17108755, "gcPauseNanos": 37578471},
+        {"turn": 18, "seat": 4, "elapsedNanos": 21571449319, "durationNanos": 793472884, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 68, "samples": {"loop": 9, "originalWorker": 12, "resolve": 8, "priority": 3, "play": 2}, "priorityParkNanos": 124215891, "searchParkNanos": 0, "gcPauseNanos": 0},
+        {"turn": 19, "seat": 1, "elapsedNanos": 22364922203, "durationNanos": 1781362938, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 37, "samples": {"loop": 25, "originalWorker": 51, "priority": 11, "play": 1}, "priorityParkNanos": 867067309, "searchParkNanos": 0, "gcPauseNanos": 88215983},
+        {"turn": 20, "seat": 2, "elapsedNanos": 24146285141, "durationNanos": 1104768020, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 66, "samples": {"loop": 18, "originalWorker": 15, "priority": 13, "resolve": 7, "play": 4}, "priorityParkNanos": 149373420, "searchParkNanos": 0, "gcPauseNanos": 13440575},
+        {"turn": 21, "seat": 3, "elapsedNanos": 25251053161, "durationNanos": 4716192199, "started": 3, "returned": 3, "outstandingAtOpen": 0, "priorityCalls": 43, "samples": {"loop": 22, "priority": 46, "originalWorker": 102, "picker": 4, "rollout": 94, "copyWorker": 26, "resolve": 7, "play": 2}, "priorityParkNanos": 1310800483, "searchParkNanos": 406003861, "gcPauseNanos": 69022625},
+        {"turn": 22, "seat": 4, "elapsedNanos": 29967245360, "durationNanos": 2191677084, "started": 1, "returned": 1, "outstandingAtOpen": 0, "priorityCalls": 74, "samples": {"loop": 37, "priority": 23, "play": 2, "resolve": 20, "rollout": 27, "originalWorker": 8}, "priorityParkNanos": 93159709, "searchParkNanos": 0, "gcPauseNanos": 29651534},
+        {"turn": 23, "seat": 1, "elapsedNanos": 32158922444, "durationNanos": 1916172722, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 43, "samples": {"loop": 44, "priority": 15, "play": 9, "originalWorker": 41, "resolve": 7}, "priorityParkNanos": 531498173, "searchParkNanos": 0, "gcPauseNanos": 10034754},
+        {"turn": 24, "seat": 2, "elapsedNanos": 34075095166, "durationNanos": 928134587, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 49, "samples": {"priority": 13, "originalWorker": 9, "play": 3, "resolve": 3, "loop": 21}, "priorityParkNanos": 36740808, "searchParkNanos": 0, "gcPauseNanos": 13505877},
+        {"turn": 25, "seat": 3, "elapsedNanos": 35003229753, "durationNanos": 3287239038, "started": 3, "returned": 3, "outstandingAtOpen": 0, "priorityCalls": 50, "samples": {"loop": 16, "priority": 33, "originalWorker": 20, "rollout": 72, "copyWorker": 9, "play": 4, "picker": 1, "resolve": 1}, "priorityParkNanos": 156272436, "searchParkNanos": 204389020, "gcPauseNanos": 96589077},
+        {"turn": 26, "seat": 4, "elapsedNanos": 38290468791, "durationNanos": 998259084, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 71, "samples": {"loop": 23, "originalWorker": 10, "play": 3, "resolve": 9, "priority": 14}, "priorityParkNanos": 155371351, "searchParkNanos": 0, "gcPauseNanos": 7523477},
+        {"turn": 27, "seat": 1, "elapsedNanos": 39288727875, "durationNanos": 555349959, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 37, "samples": {"loop": 9, "priority": 9, "originalWorker": 12, "play": 2, "resolve": 2}, "priorityParkNanos": 154783244, "searchParkNanos": 0, "gcPauseNanos": 8950644},
+        {"turn": 28, "seat": 2, "elapsedNanos": 39844077834, "durationNanos": 1077549638, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 66, "samples": {"priority": 12, "originalWorker": 28, "loop": 21, "play": 2, "resolve": 5}, "priorityParkNanos": 363856678, "searchParkNanos": 0, "gcPauseNanos": 11141587},
+        {"turn": 29, "seat": 3, "elapsedNanos": 40921627472, "durationNanos": 4077760902, "started": 4, "returned": 4, "outstandingAtOpen": 0, "priorityCalls": 60, "samples": {"loop": 20, "originalWorker": 45, "priority": 22, "rollout": 93, "copyWorker": 19, "resolve": 5, "play": 4, "picker": 1}, "priorityParkNanos": 763925226, "searchParkNanos": 357549980, "gcPauseNanos": 98481170},
+        {"turn": 30, "seat": 4, "elapsedNanos": 44999388374, "durationNanos": 1775195684, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 78, "samples": {"priority": 30, "loop": 43, "originalWorker": 3, "resolve": 20, "play": 11, "otherMain": 1}, "priorityParkNanos": 60462628, "searchParkNanos": 0, "gcPauseNanos": 17184441},
+        {"turn": 31, "seat": 2, "elapsedNanos": 46774584058, "durationNanos": 989440964, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 46, "samples": {"priority": 30, "loop": 22, "resolve": 4, "originalWorker": 5, "otherThread": 1}, "priorityParkNanos": 68372637, "searchParkNanos": 0, "gcPauseNanos": 15178583},
+        {"turn": 32, "seat": 3, "elapsedNanos": 47764025022, "durationNanos": 3254629557, "started": 2, "returned": 2, "outstandingAtOpen": 0, "priorityCalls": 42, "samples": {"priority": 47, "originalWorker": 7, "rollout": 84, "loop": 30, "copyWorker": 1, "play": 7, "resolve": 5, "otherMain": 1}, "priorityParkNanos": 90205407, "searchParkNanos": 31890471, "gcPauseNanos": 68432781},
+        {"turn": 33, "seat": 4, "elapsedNanos": 51018654579, "durationNanos": 2675209658, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 67, "samples": {"loop": 52, "priority": 82, "resolve": 33, "originalWorker": 9, "play": 11}, "priorityParkNanos": 64079900, "searchParkNanos": 0, "gcPauseNanos": 13042127},
+        {"turn": 34, "seat": 2, "elapsedNanos": 53693864237, "durationNanos": 2546161305, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 38, "samples": {"priority": 44, "originalWorker": 75, "loop": 23, "resolve": 9, "play": 5, "otherThread": 1}, "priorityParkNanos": 1251284577, "searchParkNanos": 0, "gcPauseNanos": 71473974},
+        {"turn": 35, "seat": 3, "elapsedNanos": 56240025542, "durationNanos": 3757498957, "started": 3, "returned": 3, "outstandingAtOpen": 0, "priorityCalls": 32, "samples": {"loop": 43, "priority": 44, "originalWorker": 10, "play": 9, "resolve": 6, "rollout": 121, "copyWorker": 2, "otherThread": 1, "picker": 4}, "priorityParkNanos": 82482168, "searchParkNanos": 0, "gcPauseNanos": 65748663},
+        {"turn": 36, "seat": 4, "elapsedNanos": 59997524499, "durationNanos": 6920152646, "started": 2, "returned": 2, "outstandingAtOpen": 0, "priorityCalls": 66, "samples": {"loop": 61, "priority": 97, "resolve": 77, "play": 11, "rollout": 140, "originalWorker": 14}, "priorityParkNanos": 129406137, "searchParkNanos": 0, "gcPauseNanos": 624489831}
+      ],
+      "overlaps": {
+        "priority": {
+          "forge.game.GameActionUtil.getAlternativeCosts": 380,
+          "forge.game.GameAction.checkStaticAbilities": 83,
+          "forge.ai.ComputerUtilMana.determineLeftoverMana": 1,
+          "forge.game.replacement.ReplacementHandler.getReplacementList": 172,
+          "forge.game.zone.MagicStack.resolveStack": 0
+        },
+        "originalWorker": {
+          "forge.game.GameActionUtil.getAlternativeCosts": 13,
+          "forge.game.GameAction.checkStaticAbilities": 26,
+          "forge.ai.ComputerUtilMana.determineLeftoverMana": 30,
+          "forge.game.replacement.ReplacementHandler.getReplacementList": 367,
+          "forge.game.zone.MagicStack.resolveStack": 0
+        },
+        "loop": {
+          "forge.game.GameActionUtil.getAlternativeCosts": 0,
+          "forge.game.GameAction.checkStaticAbilities": 354,
+          "forge.ai.ComputerUtilMana.determineLeftoverMana": 0,
+          "forge.game.replacement.ReplacementHandler.getReplacementList": 84,
+          "forge.game.zone.MagicStack.resolveStack": 0
+        },
+        "resolve": {
+          "forge.game.GameActionUtil.getAlternativeCosts": 0,
+          "forge.game.GameAction.checkStaticAbilities": 138,
+          "forge.ai.ComputerUtilMana.determineLeftoverMana": 0,
+          "forge.game.replacement.ReplacementHandler.getReplacementList": 103,
+          "forge.game.zone.MagicStack.resolveStack": 250
+        },
+        "play": {
+          "forge.game.GameActionUtil.getAlternativeCosts": 0,
+          "forge.game.GameAction.checkStaticAbilities": 70,
+          "forge.ai.ComputerUtilMana.determineLeftoverMana": 0,
+          "forge.game.replacement.ReplacementHandler.getReplacementList": 51,
+          "forge.game.zone.MagicStack.resolveStack": 0
+        },
+        "rollout": {
+          "forge.game.GameActionUtil.getAlternativeCosts": 12,
+          "forge.game.GameAction.checkStaticAbilities": 225,
+          "forge.ai.ComputerUtilMana.determineLeftoverMana": 3,
+          "forge.game.replacement.ReplacementHandler.getReplacementList": 207,
+          "forge.game.zone.MagicStack.resolveStack": 125
+        },
+        "copyWorker": {
+          "forge.game.GameActionUtil.getAlternativeCosts": 0,
+          "forge.game.GameAction.checkStaticAbilities": 0,
+          "forge.ai.ComputerUtilMana.determineLeftoverMana": 1,
+          "forge.game.replacement.ReplacementHandler.getReplacementList": 43,
+          "forge.game.zone.MagicStack.resolveStack": 0
+        }
+      }
+    },
+    {
+      "name": "b",
+      "recordingSha256": "1bce908553dcb3b4a2a518ab4d04145a6722ef66ca154be7f46e780d290b4e74",
+      "progressSha256": "89a6067743e5d683b29c5caa85d2d7116c0c40753f0778ab65343b9ead093626",
+      "executionConfigDigest": "d77480e39cac242479208ac2bc3365aede9239608fbf562b3b1d1441679e49e0",
+      "receipt": {
+        "version": "COMMANDER_ATTEMPT_V1",
+        "planDigest": "6421822c5a3997ece8fa3df714791cb3eaed48e98d630145c235209f22504bf0",
+        "result": {
+          "id": "0/2/candidate",
+          "status": "NORMAL",
+          "startingSeat": 3,
+          "winnerSeat": 4,
+          "outcome": "WIN"
+        },
+        "process": {
+          "version": "COMMANDER_PROCESS_V1",
+          "host": {
+            "os": "Linux",
+            "kernel": "6.18.64",
+            "architecture": "x86_64",
+            "affinityCpuCount": 3,
+            "cgroupV2Limits": [
+              {
+                "cpu.max": "200000 100000",
+                "memory.max": "8589934592"
+              }
+            ]
+          },
+          "userCpuSeconds": 145.412685,
+          "systemCpuSeconds": 9.000733,
+          "largestChildMaxRssKiB": 986108,
+          "exitCode": 0,
+          "wallTimeout": false,
+          "gameTimeout": false,
+          "launchToGameSeconds": 14.37991715897806,
+          "descendantsReaped": 0,
+          "launchToReapSeconds": 82.14979081699857,
+          "supervisorCleanupSeconds": 4.46789781562984e-05,
+          "slotPreparationSeconds": 3.453578535001725,
+          "nativeMatchNanos": 67456587421
+        },
+        "childSha256": "a76abdbed6d957cda989fdd2a6b37513bc0bf6bb2dca6092fc6f7921f61b434b"
+      },
+      "logs": {
+        "id": "0/2/candidate",
+        "arm": "candidate",
+        "status": "NORMAL",
+        "searchSeats": [
+          {
+            "seat": 3,
+            "search": {
+              "started": 24,
+              "returned": 24,
+              "rollouts": 46,
+              "decidedByRollouts": 15,
+              "returnedReasons": {
+                "too-slow": 9,
+                "hold": 8,
+                "kept-heuristic": 7
+              }
+            }
+          }
+        ],
+        "unverifiedFailureLines": 0,
+        "unverifiedEvaluationTimeouts": []
+      },
+      "turnsObserved": 40,
+      "lastSnapshotNanos": 67456587421,
+      "finalSearchVerified": true,
+      "lastSearchCounts": {
+        "started": 24,
+        "returned": 24,
+        "decidedByRollouts": 15
+      },
+      "profiledIntervals": 40,
+      "anchors": 42,
+      "maxMarkerWidthNanos": 20105,
+      "maxAbsoluteClockDifferenceNanos": 11622,
+      "unmatchedSnapshots": 0,
+      "lostBytes": 0,
+      "truncatedSamples": 0,
+      "workerThreads": {
+        "original": 1689,
+        "copy": 47
+      },
+      "unmatchedWorkerThreads": 0,
+      "executionSamples": 3812,
+      "coverage": {
+        "before": 363,
+        "preamble": 62,
+        "turns": 3387
+      },
+      "samples": {
+        "otherMain": 6,
+        "loop": 650,
+        "priority": 429,
+        "rollout": 556,
+        "otherThread": 5,
+        "copyWorker": 148,
+        "play": 111,
+        "originalWorker": 1293,
+        "workerStartup": 2,
+        "resolve": 161,
+        "picker": 26
+      },
+      "otherCategoryWithResolveFrame": {
+        "rollout": 72
+      },
+      "intervals": [
+        {"turn": 1, "seat": 3, "elapsedNanos": 1792654243, "durationNanos": 1667854203, "started": 1, "returned": 1, "outstandingAtOpen": 0, "priorityCalls": 33, "samples": {"otherMain": 1, "loop": 8, "priority": 9, "rollout": 11, "otherThread": 2, "copyWorker": 1, "play": 3, "originalWorker": 1}, "priorityParkNanos": 150966043, "searchParkNanos": 50181204, "gcPauseNanos": 0},
+        {"turn": 2, "seat": 4, "elapsedNanos": 3460508446, "durationNanos": 942108682, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 33, "samples": {"originalWorker": 1, "loop": 7, "priority": 27}, "priorityParkNanos": 12827802, "searchParkNanos": 0, "gcPauseNanos": 0},
+        {"turn": 3, "seat": 1, "elapsedNanos": 4402617128, "durationNanos": 355875466, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 33, "samples": {"loop": 3, "priority": 9, "originalWorker": 4}, "priorityParkNanos": 15673978, "searchParkNanos": 0, "gcPauseNanos": 0},
+        {"turn": 4, "seat": 2, "elapsedNanos": 4758492594, "durationNanos": 463304800, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 33, "samples": {"loop": 9, "priority": 7, "originalWorker": 9, "workerStartup": 1}, "priorityParkNanos": 89790549, "searchParkNanos": 0, "gcPauseNanos": 0},
+        {"turn": 5, "seat": 3, "elapsedNanos": 5221797394, "durationNanos": 1075023560, "started": 1, "returned": 1, "outstandingAtOpen": 0, "priorityCalls": 33, "samples": {"loop": 7, "originalWorker": 4, "priority": 9, "rollout": 23, "copyWorker": 2, "play": 1}, "priorityParkNanos": 85318777, "searchParkNanos": 39717742, "gcPauseNanos": 36305161},
+        {"turn": 6, "seat": 4, "elapsedNanos": 6296820954, "durationNanos": 608371730, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 38, "samples": {"loop": 6, "originalWorker": 5, "priority": 12, "play": 2, "resolve": 1}, "priorityParkNanos": 81761403, "searchParkNanos": 0, "gcPauseNanos": 0},
+        {"turn": 7, "seat": 1, "elapsedNanos": 6905192684, "durationNanos": 490113535, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 38, "samples": {"originalWorker": 7, "loop": 6, "priority": 5}, "priorityParkNanos": 89449679, "searchParkNanos": 0, "gcPauseNanos": 0},
+        {"turn": 8, "seat": 2, "elapsedNanos": 7395306219, "durationNanos": 431158854, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 33, "samples": {"originalWorker": 10, "priority": 2, "loop": 5}, "priorityParkNanos": 162747343, "searchParkNanos": 0, "gcPauseNanos": 28602110},
+        {"turn": 9, "seat": 3, "elapsedNanos": 7826465073, "durationNanos": 1917454776, "started": 2, "returned": 2, "outstandingAtOpen": 0, "priorityCalls": 38, "samples": {"loop": 10, "originalWorker": 13, "priority": 6, "rollout": 31, "copyWorker": 4, "picker": 6, "workerStartup": 1, "otherMain": 2, "play": 1}, "priorityParkNanos": 195812334, "searchParkNanos": 50743848, "gcPauseNanos": 0},
+        {"turn": 10, "seat": 4, "elapsedNanos": 9743919849, "durationNanos": 970809068, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 46, "samples": {"loop": 7, "originalWorker": 14, "priority": 5, "play": 1, "resolve": 3}, "priorityParkNanos": 395563624, "searchParkNanos": 0, "gcPauseNanos": 25897294},
+        {"turn": 11, "seat": 1, "elapsedNanos": 10714728917, "durationNanos": 1052005543, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 54, "samples": {"loop": 9, "originalWorker": 28, "priority": 3, "play": 1, "resolve": 3}, "priorityParkNanos": 576895935, "searchParkNanos": 0, "gcPauseNanos": 0},
+        {"turn": 12, "seat": 2, "elapsedNanos": 11766734460, "durationNanos": 1026857796, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 38, "samples": {"loop": 10, "originalWorker": 25, "priority": 6, "play": 1, "otherMain": 1, "resolve": 3}, "priorityParkNanos": 415239755, "searchParkNanos": 0, "gcPauseNanos": 64090618},
+        {"turn": 13, "seat": 3, "elapsedNanos": 12793592256, "durationNanos": 2857922298, "started": 3, "returned": 3, "outstandingAtOpen": 0, "priorityCalls": 38, "samples": {"loop": 5, "otherMain": 1, "originalWorker": 34, "priority": 8, "rollout": 81, "copyWorker": 22, "play": 2, "picker": 2}, "priorityParkNanos": 560876395, "searchParkNanos": 399989530, "gcPauseNanos": 38009325},
+        {"turn": 14, "seat": 4, "elapsedNanos": 15651514554, "durationNanos": 1273630953, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 75, "samples": {"loop": 16, "resolve": 5, "priority": 9, "originalWorker": 38, "play": 1}, "priorityParkNanos": 549591396, "searchParkNanos": 0, "gcPauseNanos": 43619342},
+        {"turn": 15, "seat": 1, "elapsedNanos": 16925145507, "durationNanos": 822840146, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 57, "samples": {"priority": 7, "loop": 8, "originalWorker": 28, "resolve": 3}, "priorityParkNanos": 406974133, "searchParkNanos": 0, "gcPauseNanos": 0},
+        {"turn": 16, "seat": 2, "elapsedNanos": 17747985653, "durationNanos": 784024434, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 38, "samples": {"originalWorker": 19, "loop": 7, "priority": 8, "resolve": 3}, "priorityParkNanos": 388988810, "searchParkNanos": 0, "gcPauseNanos": 55580621},
+        {"turn": 17, "seat": 3, "elapsedNanos": 18532010087, "durationNanos": 2545804145, "started": 2, "returned": 2, "outstandingAtOpen": 0, "priorityCalls": 38, "samples": {"loop": 13, "originalWorker": 39, "priority": 7, "rollout": 64, "copyWorker": 11, "play": 4, "picker": 1, "resolve": 1}, "priorityParkNanos": 653781376, "searchParkNanos": 198225310, "gcPauseNanos": 41715362},
+        {"turn": 18, "seat": 4, "elapsedNanos": 21077814232, "durationNanos": 1441466438, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 72, "samples": {"priority": 14, "play": 9, "originalWorker": 12, "resolve": 10, "loop": 27, "otherMain": 1}, "priorityParkNanos": 168352382, "searchParkNanos": 0, "gcPauseNanos": 28011710},
+        {"turn": 19, "seat": 1, "elapsedNanos": 22519280670, "durationNanos": 2229058190, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 38, "samples": {"loop": 24, "priority": 11, "originalWorker": 57, "otherThread": 1, "play": 6, "resolve": 3}, "priorityParkNanos": 1114414302, "searchParkNanos": 0, "gcPauseNanos": 64809377},
+        {"turn": 20, "seat": 2, "elapsedNanos": 24748338860, "durationNanos": 1692476453, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 70, "samples": {"loop": 48, "originalWorker": 15, "priority": 20, "resolve": 12, "play": 3, "otherThread": 1}, "priorityParkNanos": 177507176, "searchParkNanos": 0, "gcPauseNanos": 15437382},
+        {"turn": 21, "seat": 3, "elapsedNanos": 26440815313, "durationNanos": 5327780283, "started": 3, "returned": 3, "outstandingAtOpen": 0, "priorityCalls": 48, "samples": {"loop": 22, "priority": 17, "play": 6, "originalWorker": 87, "picker": 3, "rollout": 83, "copyWorker": 33, "resolve": 8}, "priorityParkNanos": 1622119410, "searchParkNanos": 474106093, "gcPauseNanos": 99958469},
+        {"turn": 22, "seat": 4, "elapsedNanos": 31768595596, "durationNanos": 2036866616, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 63, "samples": {"priority": 16, "loop": 26, "originalWorker": 61, "play": 6, "resolve": 7}, "priorityParkNanos": 1110345759, "searchParkNanos": 0, "gcPauseNanos": 21080811},
+        {"turn": 23, "seat": 1, "elapsedNanos": 33805462212, "durationNanos": 2482753101, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 37, "samples": {"loop": 26, "priority": 11, "originalWorker": 103, "play": 9, "resolve": 4}, "priorityParkNanos": 1589575060, "searchParkNanos": 0, "gcPauseNanos": 47727171},
+        {"turn": 24, "seat": 2, "elapsedNanos": 36288215313, "durationNanos": 984137533, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 49, "samples": {"priority": 13, "originalWorker": 14, "play": 2, "loop": 11, "resolve": 3}, "priorityParkNanos": 226602142, "searchParkNanos": 0, "gcPauseNanos": 30767015},
+        {"turn": 25, "seat": 3, "elapsedNanos": 37272352846, "durationNanos": 2501653924, "started": 3, "returned": 3, "outstandingAtOpen": 0, "priorityCalls": 46, "samples": {"loop": 14, "originalWorker": 17, "priority": 11, "picker": 2, "rollout": 49, "copyWorker": 14, "play": 2, "resolve": 3}, "priorityParkNanos": 204750615, "searchParkNanos": 219435117, "gcPauseNanos": 63769614},
+        {"turn": 26, "seat": 4, "elapsedNanos": 39774006770, "durationNanos": 2508260864, "started": 2, "returned": 2, "outstandingAtOpen": 0, "priorityCalls": 62, "samples": {"loop": 15, "priority": 13, "originalWorker": 12, "play": 3, "resolve": 3, "rollout": 41, "copyWorker": 2}, "priorityParkNanos": 227819406, "searchParkNanos": 12922578, "gcPauseNanos": 28632548},
+        {"turn": 27, "seat": 1, "elapsedNanos": 42282267634, "durationNanos": 1130149839, "started": 1, "returned": 1, "outstandingAtOpen": 0, "priorityCalls": 37, "samples": {"loop": 9, "originalWorker": 5, "priority": 6, "play": 3, "rollout": 21, "copyWorker": 1, "resolve": 2}, "priorityParkNanos": 78515271, "searchParkNanos": 17938536, "gcPauseNanos": 26123004},
+        {"turn": 28, "seat": 2, "elapsedNanos": 43412417473, "durationNanos": 2853789495, "started": 2, "returned": 2, "outstandingAtOpen": 0, "priorityCalls": 87, "samples": {"priority": 17, "originalWorker": 32, "loop": 33, "play": 3, "rollout": 49, "resolve": 8}, "priorityParkNanos": 355664185, "searchParkNanos": 28565215, "gcPauseNanos": 53661578},
+        {"turn": 29, "seat": 3, "elapsedNanos": 46266206968, "durationNanos": 2452279007, "started": 1, "returned": 1, "outstandingAtOpen": 0, "priorityCalls": 53, "samples": {"originalWorker": 32, "picker": 4, "rollout": 29, "loop": 18, "priority": 18, "copyWorker": 7, "play": 4, "resolve": 4, "otherThread": 1}, "priorityParkNanos": 467418638, "searchParkNanos": 133715842, "gcPauseNanos": 41750483},
+        {"turn": 30, "seat": 4, "elapsedNanos": 48718485975, "durationNanos": 1156121290, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 71, "samples": {"loop": 23, "originalWorker": 33, "priority": 7, "play": 3, "resolve": 10}, "priorityParkNanos": 358931012, "searchParkNanos": 0, "gcPauseNanos": 10073245},
+        {"turn": 31, "seat": 1, "elapsedNanos": 49874607265, "durationNanos": 902088521, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 37, "samples": {"originalWorker": 37, "loop": 17, "play": 1, "priority": 6, "resolve": 1}, "priorityParkNanos": 468643778, "searchParkNanos": 0, "gcPauseNanos": 12127458},
+        {"turn": 32, "seat": 2, "elapsedNanos": 50776695786, "durationNanos": 1774317974, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 50, "samples": {"originalWorker": 75, "loop": 21, "resolve": 4, "play": 4, "priority": 3}, "priorityParkNanos": 1142916152, "searchParkNanos": 0, "gcPauseNanos": 12300476},
+        {"turn": 33, "seat": 3, "elapsedNanos": 52551013760, "durationNanos": 2906724599, "started": 1, "returned": 1, "outstandingAtOpen": 0, "priorityCalls": 56, "samples": {"loop": 28, "priority": 20, "originalWorker": 73, "play": 4, "picker": 3, "rollout": 24, "copyWorker": 34, "resolve": 6}, "priorityParkNanos": 1038594872, "searchParkNanos": 490534664, "gcPauseNanos": 52741591},
+        {"turn": 34, "seat": 4, "elapsedNanos": 55457738359, "durationNanos": 1503573586, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 55, "samples": {"loop": 27, "priority": 16, "originalWorker": 39, "play": 5, "resolve": 8}, "priorityParkNanos": 478171105, "searchParkNanos": 0, "gcPauseNanos": 18148016},
+        {"turn": 35, "seat": 2, "elapsedNanos": 56961311945, "durationNanos": 2217828011, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 38, "samples": {"loop": 13, "originalWorker": 106, "priority": 8, "resolve": 4, "play": 3}, "priorityParkNanos": 1726412367, "searchParkNanos": 0, "gcPauseNanos": 38528747},
+        {"turn": 36, "seat": 3, "elapsedNanos": 59179139956, "durationNanos": 1645013479, "started": 1, "returned": 1, "outstandingAtOpen": 0, "priorityCalls": 32, "samples": {"loop": 21, "priority": 12, "originalWorker": 20, "picker": 3, "rollout": 28, "copyWorker": 11, "play": 4, "resolve": 4}, "priorityParkNanos": 281661622, "searchParkNanos": 185544993, "gcPauseNanos": 45457199},
+        {"turn": 37, "seat": 4, "elapsedNanos": 60824153435, "durationNanos": 1793101992, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 44, "samples": {"priority": 18, "originalWorker": 50, "loop": 36, "play": 2, "resolve": 9}, "priorityParkNanos": 737153240, "searchParkNanos": 0, "gcPauseNanos": 25503604},
+        {"turn": 38, "seat": 2, "elapsedNanos": 62617255427, "durationNanos": 2505613925, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 54, "samples": {"loop": 23, "originalWorker": 122, "priority": 13, "play": 5, "resolve": 11}, "priorityParkNanos": 1674988378, "searchParkNanos": 0, "gcPauseNanos": 69774259},
+        {"turn": 39, "seat": 3, "elapsedNanos": 65122869352, "durationNanos": 1445673989, "started": 1, "returned": 1, "outstandingAtOpen": 0, "priorityCalls": 42, "samples": {"loop": 16, "priority": 14, "originalWorker": 11, "play": 4, "resolve": 10, "picker": 2, "rollout": 22, "copyWorker": 6}, "priorityParkNanos": 137441923, "searchParkNanos": 68975072, "gcPauseNanos": 27878014},
+        {"turn": 40, "seat": 4, "elapsedNanos": 66568543341, "durationNanos": 888044080, "started": 0, "returned": 0, "outstandingAtOpen": 0, "priorityCalls": 27, "samples": {"priority": 6, "loop": 16, "play": 3, "originalWorker": 1, "resolve": 5}, "priorityParkNanos": 41855126, "searchParkNanos": 0, "gcPauseNanos": 397096891}
+      ],
+      "overlaps": {
+        "priority": {
+          "forge.game.GameActionUtil.getAlternativeCosts": 111,
+          "forge.game.GameAction.checkStaticAbilities": 48,
+          "forge.ai.ComputerUtilMana.determineLeftoverMana": 1,
+          "forge.game.replacement.ReplacementHandler.getReplacementList": 131,
+          "forge.game.zone.MagicStack.resolveStack": 0
+        },
+        "originalWorker": {
+          "forge.game.GameActionUtil.getAlternativeCosts": 9,
+          "forge.game.GameAction.checkStaticAbilities": 41,
+          "forge.ai.ComputerUtilMana.determineLeftoverMana": 42,
+          "forge.game.replacement.ReplacementHandler.getReplacementList": 619,
+          "forge.game.zone.MagicStack.resolveStack": 0
+        },
+        "loop": {
+          "forge.game.GameActionUtil.getAlternativeCosts": 0,
+          "forge.game.GameAction.checkStaticAbilities": 296,
+          "forge.ai.ComputerUtilMana.determineLeftoverMana": 0,
+          "forge.game.replacement.ReplacementHandler.getReplacementList": 84,
+          "forge.game.zone.MagicStack.resolveStack": 0
+        },
+        "resolve": {
+          "forge.game.GameActionUtil.getAlternativeCosts": 0,
+          "forge.game.GameAction.checkStaticAbilities": 69,
+          "forge.ai.ComputerUtilMana.determineLeftoverMana": 0,
+          "forge.game.replacement.ReplacementHandler.getReplacementList": 53,
+          "forge.game.zone.MagicStack.resolveStack": 161
+        },
+        "play": {
+          "forge.game.GameActionUtil.getAlternativeCosts": 0,
+          "forge.game.GameAction.checkStaticAbilities": 58,
+          "forge.ai.ComputerUtilMana.determineLeftoverMana": 0,
+          "forge.game.replacement.ReplacementHandler.getReplacementList": 49,
+          "forge.game.zone.MagicStack.resolveStack": 0
+        },
+        "rollout": {
+          "forge.game.GameActionUtil.getAlternativeCosts": 3,
+          "forge.game.GameAction.checkStaticAbilities": 120,
+          "forge.ai.ComputerUtilMana.determineLeftoverMana": 1,
+          "forge.game.replacement.ReplacementHandler.getReplacementList": 159,
+          "forge.game.zone.MagicStack.resolveStack": 72
+        },
+        "copyWorker": {
+          "forge.game.GameActionUtil.getAlternativeCosts": 0,
+          "forge.game.GameAction.checkStaticAbilities": 1,
+          "forge.ai.ComputerUtilMana.determineLeftoverMana": 0,
+          "forge.game.replacement.ReplacementHandler.getReplacementList": 76,
+          "forge.game.zone.MagicStack.resolveStack": 0
+        }
+      }
+    }
+  ]
+}

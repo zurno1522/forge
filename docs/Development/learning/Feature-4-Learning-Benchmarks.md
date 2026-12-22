@@ -1867,7 +1867,8 @@ ST3 retains the reference budget decision.
 
 ## F4-E4-T1-ST51 · Separate ordinary evaluation from game actions
 
-**Proposed before more picker optimization.** Existing counters can
+Compare two diagnostic replays of ST49 rotation 2 in the candidate arm.
+Existing counters can
 exclude active searches but cannot apportion a slow turn among priority
 evaluation, stack resolution and other work. For the next diagnostic
 run on the second seed, align sampled JVM stacks with observed turn
@@ -1877,3 +1878,27 @@ copies and report only aggregate samples. Check whether the long
 interval recurs before attributing cost. Do not infer a cause for a
 previous run, record hidden game state or increase session limits.
 Keep new seed allocation, held-out execution and promotion separate.
+
+**ST51 complete for the [two turn profiles](Commander-Runner-Qualification.md#turn-profiles-for-the-second-seat-3-assignment).**
+Both matches ended before turn 42. The original slowdown remains
+unattributed. ST3 retains completion variability during calibration.
+Review found a possible missing replacement cache dependency and
+a costly precondition in the alternative-cost query.
+
+## F4-E4-T1-ST52 · Check Vengeance replacement cache coherence
+
+**Selected before performance work.** Compare a warmed CardState
+with the rules replacement required after gaining and losing the
+Vengeance subtype. Exercise the actual move-to-exile override and
+the read without host rules. Fix any demonstrated stale read and
+run related cache and simulation regressions. Preserve the original
+benchmark build and exclude unrelated card or rule changes.
+
+## F4-E4-T1-ST53 · Reject irrelevant static abilities before zone checks
+
+**Selected after ST52.** Review the stack-zone query used by
+alternative costs. Test whether cheap layer or default-zone exclusions
+can precede expensive continuous conditions. Preserve suppression,
+zone lists, conditional effects, null layers, ordering and live
+changes. Compare the original and trial in an isolated fixture. Do
+not cache answers across changes or claim a game speedup.

@@ -118,8 +118,12 @@ challenge matchups can support development without proving comparable power.
     finished seven of eight games. The seat 3 candidate timed out.
 36. **F4-E4-T1-ST50 complete.** [Slow-turn review](Commander-Runner-Qualification.md#search-activity-during-slow-turns)
     found a 52.24 s interval with no active search.
-37. **F4-E4-T1-ST51 proposed.** [Distinguish ordinary evaluation from game actions](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st51--separate-ordinary-evaluation-from-game-actions)
-    before further picker optimization. Keep the current deadlines.
+37. **F4-E4-T1-ST51 complete.** [Two turn profiles](Commander-Runner-Qualification.md#turn-profiles-for-the-second-seat-3-assignment)
+    ended before the earlier slow turn. Keep the current limits.
+38. **F4-E4-T1-ST52 selected.** Verify Vengeance replacement cache
+    coherence before further optimization.
+39. **F4-E4-T1-ST53 selected.** Review layer and zone exclusions
+    during alternative-cost checks.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

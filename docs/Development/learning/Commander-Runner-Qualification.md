@@ -1844,6 +1844,86 @@ interval to Monte Carlo search or diagnostic writes. It leaves the
 cost of ordinary priority evaluation, game actions and earlier
 choices unresolved. No change to the decision limit is justified.
 
+### Turn profiles for the second seat 3 assignment
+
+**F4-E4-T1-ST51.** Neither [diagnostic replay](../assessments/F4-E4-T1/clash-turn-profiles.json)
+reached turn 42. The earlier 52.24-second interval remains unexplained.
+Both parents verified a normal win by Y'shtola. The Doctor started both
+games. The original timeout stands. These runs add no independent seed.
+
+| Observation | A | B |
+| --- | ---: | ---: |
+| Gameplay (s) | 66.92 | 67.46 |
+| Turns | 36 | 40 |
+| Choices decided by rollouts / picker returns | 13/27 | 15/24 |
+| Longest turn (number, s) | 36, 6.92 | 21, 5.33 |
+| Longest turn without an active picker (number, s) | 33, 2.68 | 38, 2.51 |
+| Matched progress snapshots | 37/37 | 41/41 |
+| Largest timestamp bracket (µs) | 109.21 | 20.11 |
+
+#### Aligning the turn clocks
+
+Repeat the ST28 JFR procedure with the ST49 candidate assignment
+`0/2/candidate` on seed 238923460962258. Keep the original planner,
+copier, progress format and limits. Use a fresh home and run root
+per process. In temporary desktop and AI jars, add two JFR events
+with stack traces disabled. Recompute the input digests before launch.
+
+* Bracket each original match start, turn opening and match end
+  `System.nanoTime()` call with `Event.begin()` and `Event.end()`.
+  Commit the turn number and the same elapsed timestamp used for
+  progress. Use a distinct start marker. Match each subsequent marker
+  in order against its progress row. Use the end of the opening bracket
+  and the start of the next bracket as the sampling interval. Exclude
+  samples inside brackets and turns without a closing marker.
+* Tag every evaluation worker at entry with the game's
+  `isSimulationCopy()` flag. Match the event thread ID to
+  `jdk.ThreadStart` from `chooseSpellAbilitiesToPlayFromList`. Separate
+  samples preceding a worker's tag from evaluation.
+
+The maximum difference between elapsed time and the difference in
+marker starts was 8.14 µs in A and 11.62 µs in B. No sample fell inside
+an uncertain boundary. All 1,598 and 1,736 worker IDs matched. No
+truncated in-turn stack or JFR data loss event appeared. Respectively
+406 and 363 execution samples preceded match start, and 53 and 62
+preceded the first turn within the match. Both recordings covered
+every turn through match end.
+
+#### Where the JVM sampled work
+
+| Exclusive execution samples during turns | A | B |
+| --- | ---: | ---: |
+| Original game evaluation workers | 671 | 1,293 |
+| Original main thread choosing at priority | 751 | 429 |
+| Original stack resolution | 250 | 161 |
+| Playing the selected action | 126 | 111 |
+| Other main-loop work | 696 | 650 |
+| Rollout on the calling thread | 791 | 556 |
+| Evaluation workers in copies | 81 | 148 |
+| Other picker work | 18 | 26 |
+| Worker startup, other threads or other main work | 12 | 13 |
+| Total | 3,396 | 3,387 |
+
+Count each `jdk.ExecutionSample` once. Identify rollout frames first,
+then tagged workers. For the main thread distinguish picker work,
+priority choice, resolution, playing a choice and remaining loop work
+in that order. In particular 125 and 72 samples inside rollouts also
+contained `MagicStack.resolveStack`. They stay in the rollout row.
+
+Original priority waits in `FutureTask.get` totaled 9.95 and 20.26 s.
+Picker waits totaled 1.47 and 2.37 s. These are unions of recorded
+main-thread parks clipped to each turn, subject to the profile threshold.
+They overlap worker execution. GC pauses totaled 1.60 and 1.57 s.
+Adding those durations to sampled work would double count elapsed time.
+
+Replacement lookups occurred in 367 and 619 original worker samples.
+Main-thread alternative-cost checks appeared in 380 and 111 priority
+samples. Of those, 275 and 23 respectively were directly inside the
+zone applicability query. These counts vary greatly even with similar
+game durations. Review replacement correctness first under ST52. ST53
+owns the narrower question of avoiding irrelevant zone checks. Neither
+profile warrants raising a deadline.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep
