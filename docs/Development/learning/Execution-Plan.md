@@ -84,11 +84,11 @@ challenge matchups can support development without proving comparable power.
     preserved nine decisions and reduced planner predictions from 154 to 78.
 21. **F4-E4-T1-ST35 complete.** The [printed card preparation review](Commander-Runner-Qualification.md#printed-card-preparation-in-rollout-copies)
     found little benefit in more parsing caches. Retain the current factory.
-22. **F4-E4-T1-ST36 proposed.** [Validate the land planner change before adoption](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st36--validate-the-land-planner-change-before-adoption)
-    with regression tests and repeated comparisons in alternating order.
-23. **F4-E4-T1-ST37 proposed.** [Investigate card view updates during copying](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st37--investigate-card-view-updates-during-copying)
-    after ST36. The planner affects both pilots and already has a trial.
-    View updates have a measured cost but no proven safe reduction.
+22. **F4-E4-T1-ST36 complete.** The [repeated comparison](Commander-Runner-Qualification.md#repeated-land-planner-comparisons)
+    matched 72 choices. Planning improved, game timing was mixed. Keep
+    the shipping planner unchanged.
+23. **F4-E4-T1-ST37 selected after ST36.** [Investigate card view updates during copying](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st37--investigate-card-view-updates-during-copying)
+    with counts and visibility checks before any timing trial.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

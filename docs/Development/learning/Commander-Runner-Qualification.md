@@ -1331,6 +1331,58 @@ No new immutable preparation step justified a timed candidate build.
 There is no new later-copy timing, search completion result or seed
 from this review. The ST33 budget still includes copying.
 
+### Repeated land planner comparisons
+
+**F4-E4-T1-ST36.** Keep the production planner unchanged. The trial
+consistently reduced planning work. The evidence for faster games was
+mixed. The [observations](../assessments/F4-E4-T1/clash-land-replays.json)
+cover four fresh processes on two previously exposed assignments.
+
+Run rotation 0 of the first two Atarka blocks in the
+[development screen](../assessments/F4-E2-T1/clash-screen-plans.json).
+Use the ST34 classpath, JVM limits and heuristic control, with a fresh
+home per process, sequentially in table order. Use the ST34 trial with
+the name read before the prediction in both loops. Leave the separate
+debug call in place and debug off. In both builds instrument
+`AiController.chooseBestLandToPlay` to capture the turn, player, ordered
+land IDs at entry, planner result, final choice and fallback prediction
+count. Time only `LandPlanner.choose` with `System.nanoTime`, counting
+calls in the predicate. Write observations after the choice. Only
+`LandPlanner.class` differed between the two instrumented AI jars.
+No JFR recording or full tracing ran during this comparison.
+
+| Seed | Build | Startup (s) | Gameplay (s) | Planning (s) | Planner predictions |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 152906491004734 | Original | 14.28 | 47.99 | 2.795 | 1,211 |
+| 152906491004734 | Trial | 12.63 | 57.15 | 1.955 | 617 |
+| 238923460962258 | Trial | 12.27 | 29.96 | 0.857 | 280 |
+| 238923460962258 | Original | 13.95 | 32.61 | 1.326 | 554 |
+
+All games ended normally with seat 3 winning. The two pairs matched
+on all 41 and 31 controller calls, including 24 of 25 and 15 of 19
+planner calls deferring to the fallback. They also matched on 88 and
+51 fallback predictions and all 37 and 42 progress snapshots after
+excluding timing and plan identifiers. The comparison covers the
+controller's selection. A land can still be held for a later phase.
+
+The trial took less time on 37 of 44 matched planner calls. Total
+planner time fell from 4.121 to 2.812 seconds (31.8%). These calls
+share game state and are not independent samples. The first game
+took 9.15 seconds longer overall and the second took 2.65 seconds less.
+The two original games spent only 5.1% of gameplay in the planner.
+Neither pair established a change in deadline outcomes. Reconsider
+adoption under ST3 if planning is a material constraint during broader
+calibration. No extrapolation to Monte Carlo or held-out results.
+
+The [land tests](../../../forge-gui-desktop/src/test/java/forge/ai/LandPlannerTest.java)
+passed all 40 cases on both uninstrumented paths. The controller tests
+check the physical land choice before and after gaining a second basic
+and when Root Maze and Kismet compete with Cinder Glade. They verify
+the overriding ability's host and activating player and check that the
+hand stays intact. The controller filters equivalent lands before
+planning. The direct planner test separately changes the tapped status
+of two same-name cards between decisions.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

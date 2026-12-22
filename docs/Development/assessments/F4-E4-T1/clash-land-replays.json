@@ -1,0 +1,518 @@
+{
+  "scope": "Diagnostic original/trial runs only, with the same instrumented AiController. H seats, development, no new seeds. Unprofiled. Times in nanoseconds except as labeled.",
+  "jvm": {
+    "vmName": "OpenJDK 64-Bit Server VM",
+    "runtimeVersion": "21.0.12.1+1-1-deb13u1-Debian",
+    "maxHeapBytes": 1073741824,
+    "availableProcessors": 2
+  },
+  "limits": {
+    "gameSeconds": 180,
+    "wallSeconds": 240,
+    "cleanupSeconds": 8
+  },
+  "inspectionDigest": "831898cd69d90136503b9c632d8be60341580ddea80ced44fdca48a59b82a53b",
+  "observerSourceSha256": "881bd81b185f48f5337f1822dd771da0eefe88a7241e48a6bd69aafdd0401811",
+  "trialSourceSha256": "905d98bb9e954c7316c5ac4339293d6eaf2ce00ed9af60f657325462389ebeee",
+  "jarSha256": {
+    "original": "0db8d124a6d3158e1dd7a462daffbbfa94fca60fecef7b727124cb9361bddc9b",
+    "trial": "342bd5a674087ff0aec498eaa8cf1b733ead432b3ea318312fc8b7667599d4be"
+  },
+  "games": [
+    {
+      "build": "original",
+      "slot": {
+        "id": "0/0/control",
+        "block": 0,
+        "rotation": 0,
+        "arm": "control",
+        "seed": 152906491004734,
+        "seats": [
+          "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+          "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0",
+          "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+          "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5"
+        ],
+        "focalSeat": 1,
+        "policies": [
+          "H",
+          "H",
+          "H",
+          "H"
+        ]
+      },
+      "receipt": {
+        "version": "COMMANDER_ATTEMPT_V1",
+        "planDigest": "681ce0301ae06137388a2803d774a10698e25dec9e5bb1b70e61fbd0f57f540e",
+        "result": {
+          "id": "0/0/control",
+          "status": "NORMAL",
+          "startingSeat": 1,
+          "winnerSeat": 3,
+          "outcome": "WIN"
+        },
+        "process": {
+          "version": "COMMANDER_PROCESS_V1",
+          "host": {
+            "os": "Linux",
+            "kernel": "6.18.64",
+            "architecture": "x86_64",
+            "affinityCpuCount": 3,
+            "cgroupV2Limits": [
+              {
+                "cpu.max": "200000 100000",
+                "memory.max": "8589934592"
+              }
+            ]
+          },
+          "userCpuSeconds": 107.409132,
+          "systemCpuSeconds": 6.737951,
+          "largestChildMaxRssKiB": 825124,
+          "exitCode": 0,
+          "wallTimeout": false,
+          "gameTimeout": false,
+          "launchToGameSeconds": 14.276910722022876,
+          "descendantsReaped": 0,
+          "launchToReapSeconds": 62.36623890104238,
+          "supervisorCleanupSeconds": 0.000848124036565423,
+          "slotPreparationSeconds": 3.8713831499917433,
+          "nativeMatchNanos": 47992562199
+        },
+        "childSha256": "846ab14a2cf21ef195a15a157c3f8c4c29806f1e0635e4fb4f3e4ab13e45df5a"
+      },
+      "progressSha256": "aee15f42c3e636858bc5324c6d091de0b6812a3fa7b9a163b12e4bd183ab61b4",
+      "search": {
+        "id": "0/0/control",
+        "arm": "control",
+        "status": "NORMAL",
+        "searchSeats": [],
+        "unverifiedFailureLines": 0,
+        "unverifiedEvaluationTimeouts": []
+      },
+      "activitySha256": "53be0fd116187ae6f03b527156a0ee110669464fe683944f721bf400066f6196",
+      "snapshots": 37,
+      "controllerCalls": 41,
+      "choicesSha256": "b87a571c81572937a4f7ec3d92d849d113d3cb5afdf10eead9db87675f2fc45c",
+      "plannerCalls": 25,
+      "plannerDeferrals": 24,
+      "fallbackPredictions": 88,
+      "plannerPredictions": 1211,
+      "plannerNanos": 2794703894,
+      "measurements": [
+        [1, 170, 848241758],
+        [2, 80, 208494865],
+        [3, 28, 49392560],
+        [4, 59, 129575854],
+        [5, 170, 281498502],
+        [6, 80, 151153935],
+        [7, 17, 32929425],
+        [8, 23, 45979463],
+        [9, 170, 253942566],
+        [10, 30, 40735302],
+        [11, 8, 11118628],
+        [13, 80, 148073532],
+        [17, 30, 59586775],
+        [20, 30, 59383478],
+        [21, 30, 54249612],
+        [27, 50, 101927599],
+        [28, 50, 103383195],
+        [29, 50, 134447094],
+        [30, 8, 15671143],
+        [31, 8, 12003411],
+        [32, 8, 12090733],
+        [33, 8, 12211873],
+        [34, 8, 9990952],
+        [35, 8, 9028226],
+        [36, 8, 9593413]
+      ]
+    },
+    {
+      "build": "trial",
+      "slot": {
+        "id": "0/0/control",
+        "block": 0,
+        "rotation": 0,
+        "arm": "control",
+        "seed": 152906491004734,
+        "seats": [
+          "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+          "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0",
+          "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+          "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5"
+        ],
+        "focalSeat": 1,
+        "policies": [
+          "H",
+          "H",
+          "H",
+          "H"
+        ]
+      },
+      "receipt": {
+        "version": "COMMANDER_ATTEMPT_V1",
+        "planDigest": "ccba53925a3b8f501d98ec5a40e8e046dbea1101e8e90db23131ceb476799bb3",
+        "result": {
+          "id": "0/0/control",
+          "status": "NORMAL",
+          "startingSeat": 1,
+          "winnerSeat": 3,
+          "outcome": "WIN"
+        },
+        "process": {
+          "version": "COMMANDER_PROCESS_V1",
+          "host": {
+            "os": "Linux",
+            "kernel": "6.18.64",
+            "architecture": "x86_64",
+            "affinityCpuCount": 3,
+            "cgroupV2Limits": [
+              {
+                "cpu.max": "200000 100000",
+                "memory.max": "8589934592"
+              }
+            ]
+          },
+          "userCpuSeconds": 120.225025,
+          "systemCpuSeconds": 5.564286,
+          "largestChildMaxRssKiB": 690748,
+          "exitCode": 0,
+          "wallTimeout": false,
+          "gameTimeout": false,
+          "launchToGameSeconds": 12.632150242978241,
+          "descendantsReaped": 0,
+          "launchToReapSeconds": 69.88770770299016,
+          "supervisorCleanupSeconds": 4.4373038690537214e-05,
+          "slotPreparationSeconds": 2.6827339439769275,
+          "nativeMatchNanos": 57145087074
+        },
+        "childSha256": "11999145a160578cbf0457dced3fbbba1d9c5ff0ea74a8ee1417df842e16d9ae"
+      },
+      "progressSha256": "e4ca5aef41ceca9593164125b735b49314d15489517684a3b13a99c1b60afefb",
+      "search": {
+        "id": "0/0/control",
+        "arm": "control",
+        "status": "NORMAL",
+        "searchSeats": [],
+        "unverifiedFailureLines": 0,
+        "unverifiedEvaluationTimeouts": []
+      },
+      "activitySha256": "53be0fd116187ae6f03b527156a0ee110669464fe683944f721bf400066f6196",
+      "snapshots": 37,
+      "controllerCalls": 41,
+      "choicesSha256": "b87a571c81572937a4f7ec3d92d849d113d3cb5afdf10eead9db87675f2fc45c",
+      "plannerCalls": 25,
+      "plannerDeferrals": 24,
+      "fallbackPredictions": 88,
+      "plannerPredictions": 617,
+      "plannerNanos": 1955161191,
+      "measurements": [
+        [1, 85, 548656086],
+        [2, 40, 99761043],
+        [3, 16, 46899353],
+        [4, 36, 73047201],
+        [5, 85, 189231858],
+        [6, 40, 56228028],
+        [7, 9, 16519936],
+        [8, 14, 16269096],
+        [9, 85, 132047649],
+        [10, 15, 50485288],
+        [11, 4, 9526759],
+        [13, 40, 220114157],
+        [17, 15, 43026163],
+        [20, 15, 50126849],
+        [21, 15, 27560619],
+        [27, 25, 63988629],
+        [28, 25, 189725710],
+        [29, 25, 53457663],
+        [30, 4, 13594240],
+        [31, 4, 8960531],
+        [32, 4, 9885814],
+        [33, 4, 8500400],
+        [34, 4, 5774319],
+        [35, 4, 12777964],
+        [36, 4, 8995836]
+      ]
+    },
+    {
+      "build": "trial",
+      "slot": {
+        "id": "0/0/control",
+        "block": 0,
+        "rotation": 0,
+        "arm": "control",
+        "seed": 238923460962258,
+        "seats": [
+          "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+          "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0",
+          "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5",
+          "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b"
+        ],
+        "focalSeat": 1,
+        "policies": [
+          "H",
+          "H",
+          "H",
+          "H"
+        ]
+      },
+      "receipt": {
+        "version": "COMMANDER_ATTEMPT_V1",
+        "planDigest": "71d84cc74bf176963de811c36a32490a4a1941af6a108599a86dda8a24f92a9d",
+        "result": {
+          "id": "0/0/control",
+          "status": "NORMAL",
+          "startingSeat": 3,
+          "winnerSeat": 3,
+          "outcome": "WIN"
+        },
+        "process": {
+          "version": "COMMANDER_PROCESS_V1",
+          "host": {
+            "os": "Linux",
+            "kernel": "6.18.64",
+            "architecture": "x86_64",
+            "affinityCpuCount": 3,
+            "cgroupV2Limits": [
+              {
+                "cpu.max": "200000 100000",
+                "memory.max": "8589934592"
+              }
+            ]
+          },
+          "userCpuSeconds": 71.313368,
+          "systemCpuSeconds": 5.847153,
+          "largestChildMaxRssKiB": 890084,
+          "exitCode": 0,
+          "wallTimeout": false,
+          "gameTimeout": false,
+          "launchToGameSeconds": 12.274305650033057,
+          "descendantsReaped": 0,
+          "launchToReapSeconds": 42.356551014003344,
+          "supervisorCleanupSeconds": 2.8408016078174114e-05,
+          "slotPreparationSeconds": 2.502292691031471,
+          "nativeMatchNanos": 29958416902
+        },
+        "childSha256": "e74f8102e8f3224545a4f3142b23363954dacfa7a711c26d006e9f117f7aca3b"
+      },
+      "progressSha256": "065e6891d714883a2885d82ac767d65086544f95eff015a9eba7b112e0766510",
+      "search": {
+        "id": "0/0/control",
+        "arm": "control",
+        "status": "NORMAL",
+        "searchSeats": [],
+        "unverifiedFailureLines": 0,
+        "unverifiedEvaluationTimeouts": []
+      },
+      "activitySha256": "0b56624e992006aff043afd822e0f23793a9877cedbaac5a3d263e5b87801608",
+      "snapshots": 42,
+      "controllerCalls": 31,
+      "choicesSha256": "c1813626e6acef6a80529bf9b790a9797e2c80d7779221c6a76d5f3cb5199e5a",
+      "plannerCalls": 19,
+      "plannerDeferrals": 15,
+      "fallbackPredictions": 51,
+      "plannerPredictions": 280,
+      "plannerNanos": 856824592,
+      "measurements": [
+        [1, 15, 199433771],
+        [2, 9, 45977315],
+        [3, 85, 216360046],
+        [4, 26, 41521696],
+        [5, 4, 7663174],
+        [7, 40, 102609455],
+        [8, 9, 20453042],
+        [10, 4, 8252088],
+        [11, 15, 37643318],
+        [12, 15, 31996461],
+        [13, 4, 8280354],
+        [14, 15, 30449255],
+        [15, 4, 7925104],
+        [16, 4, 5669448],
+        [17, 15, 18187116],
+        [19, 4, 39534160],
+        [20, 4, 4960702],
+        [21, 4, 24225015],
+        [22, 4, 5683072]
+      ]
+    },
+    {
+      "build": "original",
+      "slot": {
+        "id": "0/0/control",
+        "block": 0,
+        "rotation": 0,
+        "arm": "control",
+        "seed": 238923460962258,
+        "seats": [
+          "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+          "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0",
+          "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5",
+          "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b"
+        ],
+        "focalSeat": 1,
+        "policies": [
+          "H",
+          "H",
+          "H",
+          "H"
+        ]
+      },
+      "receipt": {
+        "version": "COMMANDER_ATTEMPT_V1",
+        "planDigest": "f92fef918b3619e61d88a15f6a82851acf32331f29e523f4ca2a45c637b1d6d7",
+        "result": {
+          "id": "0/0/control",
+          "status": "NORMAL",
+          "startingSeat": 3,
+          "winnerSeat": 3,
+          "outcome": "WIN"
+        },
+        "process": {
+          "version": "COMMANDER_PROCESS_V1",
+          "host": {
+            "os": "Linux",
+            "kernel": "6.18.64",
+            "architecture": "x86_64",
+            "affinityCpuCount": 3,
+            "cgroupV2Limits": [
+              {
+                "cpu.max": "200000 100000",
+                "memory.max": "8589934592"
+              }
+            ]
+          },
+          "userCpuSeconds": 78.966745,
+          "systemCpuSeconds": 5.3096499999999995,
+          "largestChildMaxRssKiB": 694428,
+          "exitCode": 0,
+          "wallTimeout": false,
+          "gameTimeout": false,
+          "launchToGameSeconds": 13.951832073973492,
+          "descendantsReaped": 0,
+          "launchToReapSeconds": 46.646223548974376,
+          "supervisorCleanupSeconds": 3.054901026189327e-05,
+          "slotPreparationSeconds": 2.5497030210099183,
+          "nativeMatchNanos": 32607787541
+        },
+        "childSha256": "d688f61d802bf9d663c7aad1f106e109e9ca3a66a662c467e6d5461a840caa3e"
+      },
+      "progressSha256": "11785dbf5b936f24ee181e96194de7b87209f28cca2a2344f256a83903e461c7",
+      "search": {
+        "id": "0/0/control",
+        "arm": "control",
+        "status": "NORMAL",
+        "searchSeats": [],
+        "unverifiedFailureLines": 0,
+        "unverifiedEvaluationTimeouts": []
+      },
+      "activitySha256": "0b56624e992006aff043afd822e0f23793a9877cedbaac5a3d263e5b87801608",
+      "snapshots": 42,
+      "controllerCalls": 31,
+      "choicesSha256": "c1813626e6acef6a80529bf9b790a9797e2c80d7779221c6a76d5f3cb5199e5a",
+      "plannerCalls": 19,
+      "plannerDeferrals": 15,
+      "fallbackPredictions": 51,
+      "plannerPredictions": 554,
+      "plannerNanos": 1326168876,
+      "measurements": [
+        [1, 30, 311509149],
+        [2, 17, 53833547],
+        [3, 170, 349793115],
+        [4, 48, 69521933],
+        [5, 8, 34541803],
+        [7, 80, 125786770],
+        [8, 17, 28836247],
+        [10, 8, 12366500],
+        [11, 30, 37606533],
+        [12, 30, 72113625],
+        [13, 8, 14038721],
+        [14, 30, 68123000],
+        [15, 8, 13307624],
+        [16, 8, 12291081],
+        [17, 30, 60336820],
+        [19, 8, 13867174],
+        [20, 8, 21845309],
+        [21, 8, 10560839],
+        [22, 8, 15889086]
+      ]
+    }
+  ],
+  "format": "Measurements are [1-based controller call index, predictions, planner nanoseconds]. Choices are [turn, player ID, ordered option IDs, planner ID or dash, final ID or dash, fallback checks, planner called].",
+  "choicesByDigest": {
+    "b87a571c81572937a4f7ec3d92d849d113d3cb5afdf10eead9db87675f2fc45c": [
+      [1, 0, "36,34,82,37,1", "-", "37", 5, true],
+      [2, 1, "139,166,189,134", "-", "166", 4, true],
+      [3, 2, "227,261", "-", "227", 2, true],
+      [4, 3, "344,396,382", "396", "396", 0, true],
+      [5, 0, "36,34,82,1,58", "-", "58", 5, true],
+      [6, 1, "139,189,134,150", "-", "150", 4, true],
+      [7, 2, "261,290", "-", "261", 2, true],
+      [8, 3, "344,382", "-", "344", 2, true],
+      [9, 0, "36,34,82,1,41", "-", "1", 5, true],
+      [10, 1, "139,189,134", "-", "189", 3, true],
+      [11, 2, "290,253", "-", "253", 2, true],
+      [12, 3, "382", "-", "382", 1, false],
+      [13, 0, "36,34,82,41", "-", "36", 4, true],
+      [14, 1, "174", "-", "174", 1, false],
+      [15, 2, "290", "-", "290", 1, false],
+      [16, 3, "355", "-", "355", 1, false],
+      [17, 0, "34,82,41", "-", "82", 3, true],
+      [18, 1, "126", "-", "126", 1, false],
+      [20, 3, "383", "-", "383", 1, false],
+      [21, 0, "34,41,29", "-", "29", 3, true],
+      [21, 0, "34,41,29", "-", "29", 3, true],
+      [22, 1, "171", "-", "171", 1, false],
+      [23, 2, "225", "-", "225", 1, false],
+      [23, 2, "225", "-", "225", 1, false],
+      [23, 2, "225", "-", "225", 1, false],
+      [24, 3, "331", "-", "331", 1, false],
+      [25, 0, "34,41,89,49", "-", "41", 4, true],
+      [25, 0, "34,41,89,49", "-", "41", 4, true],
+      [25, 0, "34,41,89,49", "-", "41", 4, true],
+      [26, 1, "169,142", "-", "169", 2, true],
+      [27, 2, "217,235", "-", "235", 2, true],
+      [29, 0, "34,89", "-", "89", 2, true],
+      [29, 0, "34,89", "-", "89", 2, true],
+      [30, 1, "142,161", "-", "161", 2, true],
+      [30, 1, "142,161", "-", "161", 2, true],
+      [31, 2, "217,228", "-", "228", 2, true],
+      [32, 3, "342", "-", "342", 1, false],
+      [33, 0, "34", "-", "34", 1, false],
+      [33, 0, "34", "-", "34", 1, false],
+      [34, 2, "217", "-", "217", 1, false],
+      [36, 2, "241", "-", "241", 0, false]
+    ],
+    "c1813626e6acef6a80529bf9b790a9797e2c80d7779221c6a76d5f3cb5199e5a": [
+      [1, 2, "280,297,295", "297", "297", 0, true],
+      [2, 3, "354,361", "361", "361", 0, true],
+      [3, 0, "36,14,3,9,61", "-", "36", 5, true],
+      [4, 1, "153,181,150", "-", "150", 3, true],
+      [5, 2, "280,295", "-", "280", 2, true],
+      [6, 3, "354", "-", "354", 1, false],
+      [7, 0, "14,3,9,61", "-", "14", 4, true],
+      [8, 1, "153,181", "181", "181", 0, true],
+      [9, 2, "295", "-", "295", 1, false],
+      [10, 3, "353,330", "-", "330", 2, true],
+      [11, 0, "3,9,61", "61", "61", 0, true],
+      [12, 1, "153,120,164", "-", "153", 3, true],
+      [14, 3, "353,328", "-", "353", 2, true],
+      [15, 0, "3,9,11", "-", "11", 3, true],
+      [16, 1, "120,164", "-", "164", 2, true],
+      [18, 3, "328,342", "-", "342", 2, true],
+      [19, 0, "3,9,77", "-", "3", 3, true],
+      [20, 1, "120", "-", "120", 1, false],
+      [22, 3, "328,323", "-", "323", 2, true],
+      [22, 3, "328,323", "-", "323", 2, true],
+      [23, 0, "9,77", "-", "77", 2, true],
+      [23, 0, "9,77", "-", "77", 2, true],
+      [25, 2, "207", "-", "207", 1, false],
+      [26, 3, "328", "-", "328", 1, false],
+      [27, 0, "9", "-", "9", 1, false],
+      [27, 0, "9", "-", "9", 1, false],
+      [27, 0, "9", "-", "9", 1, false],
+      [28, 1, "127", "-", "127", 1, false],
+      [32, 1, "155", "-", "155", 1, false],
+      [34, 3, "393", "-", "393", 1, false],
+      [38, 1, "179", "-", "179", 1, false]
+    ]
+  }
+}

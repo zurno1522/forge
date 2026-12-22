@@ -17,6 +17,7 @@ import forge.ai.simulation.FlatMcTestBase;
 import forge.card.mana.ManaAtom;
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
+import forge.game.phase.PhaseType;
 import forge.game.zone.ZoneType;
 
 /**
@@ -331,6 +332,52 @@ public class LandPlannerTest extends FlatMcTestBase {
         put("Grizzly Bears", ai, ZoneType.Hand); // {1}{G}
         final Card chosen = LandPlanner.choose(ai, collection(cove, forest), c -> c == cove);
         assertSame(chosen, forest, "the tapland would cost the Bears a turn");
+    }
+
+    private Card selectedLand() {
+        game.getAction().checkStaticAbilities(false);
+        game.copyLastState();
+        final var selected = brain().chooseSpellAbilityToPlay();
+        assertEquals(selected.size(), 1);
+        assertTrue(selected.get(0).isLandAbility());
+        return selected.get(0).getHostCard();
+    }
+
+    @Test
+    public void changesLandChoiceWhenCinderGladeCanEnterUntapped() {
+        setUpGame();
+        at(PhaseType.MAIN2, ai);
+        put("Plains", ai, ZoneType.Battlefield);
+        put("Lightning Bolt", ai, ZoneType.Hand);
+        final Card glade = put("Cinder Glade", ai, ZoneType.Hand);
+        final Card mountain = put("Mountain", ai, ZoneType.Hand);
+
+        assertSame(selectedLand(), mountain, "Only Mountain can cast Bolt this turn");
+        put("Plains", ai, ZoneType.Battlefield);
+        assertSame(selectedLand(), glade, "With two basics the fallback can take both colours");
+    }
+
+    @Test
+    public void competingTapEffectsLeaveTheFallbackAndLiveHandIntact() {
+        setUpGame();
+        at(PhaseType.MAIN2, ai);
+        put("Plains", ai, ZoneType.Battlefield);
+        put("Lightning Bolt", ai, ZoneType.Hand);
+        final Card glade = put("Cinder Glade", ai, ZoneType.Hand);
+        final Card mountain = put("Mountain", ai, ZoneType.Hand);
+        final Card duplicate = put("Mountain", ai, ZoneType.Hand);
+        assertSame(selectedLand(), mountain, "The first equivalent untapped option wins");
+
+        final Card maze = put("Root Maze", opp, ZoneType.Battlefield);
+        put("Kismet", opp, ZoneType.Battlefield);
+        assertSame(selectedLand(), glade, "Every option now enters tapped");
+        final var tap = maze.getReplacementEffects().iterator().next().getOverridingAbility();
+        assertSame(tap.getHostCard(), maze);
+        assertSame(tap.getActivatingPlayer(), opp);
+        for (final Card land : List.of(glade, mountain, duplicate)) {
+            assertTrue(land.isInZone(ZoneType.Hand));
+            assertFalse(land.isTapped());
+        }
     }
 
     @Test

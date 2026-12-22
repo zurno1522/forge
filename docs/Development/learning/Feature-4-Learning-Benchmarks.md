@@ -1630,7 +1630,7 @@ the expanded isolation checks for future candidates.
 
 ## F4-E4-T1-ST36 · Validate the land planner change before adoption
 
-**Proposed after ST35.** Preserve the original name read before the
+Preserve the original name read before the
 predicate and the debug path. Turn the conditional, duplicate and
 competing effect checks into regressions for a production candidate.
 Compare repeated original and trial runs in alternating order on
@@ -1638,9 +1638,14 @@ exposed seeds, separating startup and gameplay. Compare actual choices
 and fallback, time in planning and game completion. Reject on unexplained
 behavior changes or insufficient repeatable benefit. No shared cache.
 
+**ST36 complete for the [repeated comparisons](Commander-Runner-Qualification.md#repeated-land-planner-comparisons).**
+Matched all 72 land choices and reduced planning time in both pairs.
+Keep the trial isolated given mixed gameplay times. ST3 retains any
+reassessment during calibration.
+
 ## F4-E4-T1-ST37 · Investigate card view updates during copying
 
-**Proposed after ST36.** Use existing candidate profiles and a temporary
+**Selected after ST36.** Use existing candidate profiles and a temporary
 counter to distinguish initial, redundant and necessary view updates
 during printed card construction. Trace readers, especially visibility,
 alternate faces and game-specific state. Keep fresh views per copy.
