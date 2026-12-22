@@ -1632,6 +1632,41 @@ before considering an optimization. Skipping X can alter recorded
 choices and the ability's state. Searching by halves would assume
 that payment success is monotone. Keep the existing algorithm.
 
+### Repeated maximum-X payment checks
+
+**F4-E4-T1-ST45.** The [separate diagnostic replay](../assessments/F4-E4-T1/clash-maximum-x.json)
+of `0/3/candidate` spent 39.07 seconds in 54 completed maximum-X
+calculations. This is 21.7% of the 180 s gameplay window. All 54
+were in the original game. None came from a simulation copy. The
+last progress snapshot opened turn 30 at 177.99 s. The parent recorded
+a gameplay timeout, with no winner or terminal search counts. The
+original eight receipts are unchanged. The replay adds no sample.
+
+| Global turn | Returned calculations | Returned X range | Total seconds |
+| ---: | ---: | ---: | ---: |
+| 26 | 6 | 23–28 | 3.04 |
+| 27 | 10 | 23 | 3.34 |
+| 28 | 12 | 23 | 3.18 |
+| 29 | 26 | 9–99 | 29.50 |
+
+Use the ST40 inputs with a fresh home and run root. In a temporary
+AI jar, change only `DestroyAllAi.doMassRemovalLogic`. Read
+`ai.getGame().isSimulationCopy()` and the phase handler's turn before
+the call to `ComputerUtilCost.setMaxXValue`. Take `System.nanoTime()`
+immediately before and after the call and write those two times, the
+returned value, turn and copy flag to stderr after it returns. Recompute
+the jar and configuration digests before launching. The archive uses
+offsets from the first observed start. Sort the intervals by start and
+measure their union. No recorded calls overlapped.
+
+One evaluation timeout stack reached cost adjustment while listing
+available mana sources. The other had no frames. The longest completed
+call took 5.33 seconds. The log cannot show unfinished calls or prove
+which permanent supplied the ability. This timing includes nested
+payment work. Do not add its duration to samples from that same work.
+ST46 profiles the repeated checks before considering changes to the
+payment path. Keep the X selection rules and current limits.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

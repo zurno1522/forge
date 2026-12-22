@@ -1,0 +1,191 @@
+{
+  "scope": "Separate ST45 diagnostic replay. Same ST40 plan except for the instrumented AI jar and fresh home. Intervals cover returned maximum-X calls only. Offsets relative to first recorded start. Child log observations are unverified.",
+  "base": "clash-corrected-pair.json",
+  "executionConfigDigest": "60754613026eef94e62e4efbc06201b5660272673d4f2b85b4b7b52a38c8f846",
+  "probeJarSha256": "0a6bf2a0a9826a948e601a8021661a970eee4bb10c6a5360a9684375a528fef0",
+  "slot": {
+    "id": "0/3/candidate",
+    "block": 0,
+    "rotation": 3,
+    "arm": "candidate",
+    "seed": 152906491004734,
+    "seats": [
+      "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0",
+      "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+      "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5",
+      "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3"
+    ],
+    "focalSeat": 4,
+    "policies": [
+      "H",
+      "H",
+      "H",
+      "M"
+    ]
+  },
+  "receipt": {
+    "version": "COMMANDER_ATTEMPT_V1",
+    "planDigest": "7e6982c226ce6a4b6c5db2c5a6b910f9afb90aedd7500c1e8120daa9d50e1134",
+    "result": {
+      "id": "0/3/candidate",
+      "status": "TIMEOUT",
+      "outcome": null,
+      "winnerSeat": null,
+      "startingSeat": 1
+    },
+    "process": {
+      "version": "COMMANDER_PROCESS_V1",
+      "host": {
+        "os": "Linux",
+        "kernel": "6.18.64",
+        "architecture": "x86_64",
+        "affinityCpuCount": 3,
+        "cgroupV2Limits": [
+          {
+            "cpu.max": "200000 100000",
+            "memory.max": "8589934592"
+          }
+        ]
+      },
+      "userCpuSeconds": 310.902306,
+      "systemCpuSeconds": 8.609703,
+      "largestChildMaxRssKiB": 874372,
+      "exitCode": -9,
+      "wallTimeout": false,
+      "gameTimeout": true,
+      "launchToGameSeconds": 15.316586722969078,
+      "descendantsReaped": 0,
+      "launchToReapSeconds": 195.38386443600757,
+      "supervisorCleanupSeconds": 0.06675910600461066,
+      "slotPreparationSeconds": 4.031725499953609
+    },
+    "childSha256": "ee30db850120ad1e0ba61308164a1ce5adade52d51e09a23441e700344c53ede"
+  },
+  "logs": {
+    "id": "0/3/candidate",
+    "arm": "candidate",
+    "status": "TIMEOUT",
+    "searchSeats": null,
+    "unverifiedFailureLines": 0,
+    "unverifiedEvaluationTimeouts": [
+      {
+        "frames": 30,
+        "firstAbilityHandler": "DestroyAllAi"
+      },
+      {
+        "frames": 0,
+        "firstAbilityHandler": null
+      }
+    ]
+  },
+  "logSha256": "34c6460962fd128f46ca05eeb835916a3ea31157d1a4775dca4c8ba0822eca17",
+  "lastSnapshot": {
+    "turn": 30,
+    "kind": "TURN_BEGAN",
+    "elapsedNanos": 177993968185,
+    "seat": 4
+  },
+  "turnsObserved": 30,
+  "finalSearchVerified": false,
+  "progressSha256": "4cd8adf214da360bf0f7b8cf795b0a1cc5f46198645693f9a0ca89896a3f0582",
+  "elapsedOrGameLimitNanos": 180000000000,
+  "observed": {
+    "original": {
+      "returned": 54,
+      "turns": {
+        "26": 6,
+        "27": 10,
+        "28": 12,
+        "29": 26
+      },
+      "maxX": 99,
+      "unionNanos": 39069390284,
+      "summedNanos": 39069390284,
+      "longestNanos": 5334565856
+    },
+    "copied": {
+      "returned": 0,
+      "turns": {},
+      "maxX": null,
+      "unionNanos": 0,
+      "summedNanos": 0,
+      "longestNanos": null
+    },
+    "all": {
+      "returned": 54,
+      "turns": {
+        "26": 6,
+        "27": 10,
+        "28": 12,
+        "29": 26
+      },
+      "maxX": 99,
+      "unionNanos": 39069390284,
+      "summedNanos": 39069390284,
+      "longestNanos": 5334565856
+    }
+  },
+  "columns": [
+    "simulationCopy",
+    "turn",
+    "startOffsetNanos",
+    "endOffsetNanos",
+    "x"
+  ],
+  "calls": [
+    [false, 26, 0, 627386701, 28],
+    [false, 26, 826681742, 1293795307, 26],
+    [false, 26, 1489044084, 1862702758, 26],
+    [false, 26, 2113123770, 2907110233, 24],
+    [false, 26, 3198629815, 3605502924, 23],
+    [false, 26, 3752904743, 4125380602, 23],
+    [false, 27, 4182744306, 4453113717, 23],
+    [false, 27, 5518532134, 5826555436, 23],
+    [false, 27, 6478903363, 6974349141, 23],
+    [false, 27, 7530076369, 7903178195, 23],
+    [false, 27, 8630399648, 9180125028, 23],
+    [false, 27, 9734935370, 9955356086, 23],
+    [false, 27, 10021748463, 10267728749, 23],
+    [false, 27, 10477775458, 10961625412, 23],
+    [false, 27, 11985964249, 12184486901, 23],
+    [false, 27, 12712951669, 12910327284, 23],
+    [false, 28, 12933598287, 13303225400, 23],
+    [false, 28, 14239105725, 14650184601, 23],
+    [false, 28, 15537216322, 15775615032, 23],
+    [false, 28, 17085992192, 17378602787, 23],
+    [false, 28, 18132814973, 18371059717, 23],
+    [false, 28, 19109723843, 19322059379, 23],
+    [false, 28, 21648278043, 21820143898, 23],
+    [false, 28, 22415518523, 22656692534, 23],
+    [false, 28, 23142636466, 23329453684, 23],
+    [false, 28, 23840877039, 24138994279, 23],
+    [false, 28, 24644540827, 24875134040, 23],
+    [false, 28, 25460481109, 25749759082, 23],
+    [false, 29, 26208946040, 26648488719, 35],
+    [false, 29, 27502003507, 27958945666, 35],
+    [false, 29, 28634533781, 29374229332, 36],
+    [false, 29, 30367421335, 31095630319, 36],
+    [false, 29, 32460713825, 33074361249, 36],
+    [false, 29, 45229790982, 45407969527, 20],
+    [false, 29, 47009382452, 47277464142, 20],
+    [false, 29, 47831470585, 48024931207, 19],
+    [false, 29, 49219051370, 49503618651, 18],
+    [false, 29, 50156284877, 50268863484, 17],
+    [false, 29, 50765663189, 50886666368, 16],
+    [false, 29, 51631832341, 51748324636, 15],
+    [false, 29, 52105761231, 52182395827, 14],
+    [false, 29, 52519641782, 52601048036, 13],
+    [false, 29, 53006607248, 53086553472, 12],
+    [false, 29, 53475760512, 53528770003, 11],
+    [false, 29, 53820935884, 53868343443, 10],
+    [false, 29, 54202143224, 54258875463, 9],
+    [false, 29, 57822106590, 58989875309, 42],
+    [false, 29, 65309748677, 68132054852, 75],
+    [false, 29, 69369581403, 71435856420, 75],
+    [false, 29, 73137424044, 75107156937, 75],
+    [false, 29, 78298358479, 80285930571, 75],
+    [false, 29, 91223625625, 95759277534, 99],
+    [false, 29, 106673399779, 112007965635, 99],
+    [false, 29, 114255361223, 119228893092, 99]
+  ]
+}

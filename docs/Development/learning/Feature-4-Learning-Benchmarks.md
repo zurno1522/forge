@@ -1776,7 +1776,7 @@ fallback frequency before adding finer diagnostics.
 
 ## F4-E4-T1-ST45 · Attribute repeated maximum-X work
 
-**Selected under ST3 after ST44.** On one isolated diagnostic replay
+Under ST3, on one isolated diagnostic replay
 of the exposed seat 4 candidate assignment, measure the count, elapsed time and
 maximum X of mass removal evaluations, separating original games from
 rollouts. Preserve the original receipts and limits. Compare the total
@@ -1784,3 +1784,18 @@ with elapsed game time without double counting nested evaluations.
 Keep identity and hidden game state out of the output. If the slow path
 does not recur, record that limitation. Require evidence of repeated
 material cost before considering changes to X selection or payment.
+
+**ST45 complete for the [diagnostic replay](Commander-Runner-Qualification.md#repeated-maximum-x-payment-checks).**
+54 completed calls in the original game took 39.07 seconds. All
+measurements exclude incomplete calls. Keep the old receipts and
+budgets. Prioritize payment profiling over further copy work.
+
+## F4-E4-T1-ST46 · Profile repeated payment checks
+
+**Selected under ST3.** Profile the ST43 four-player maximum-X
+fixture with JFR. Restrict samples to the timed maximum-X call.
+Check source ordering, cost adjustment and replacement queries
+separately, accounting for overlap. Verify X, decisions and mana
+sources. Use the measured hot path to choose a narrow trial only if
+it can preserve payment order, state, recording and game rules.
+No change to gameplay or campaign settings.
