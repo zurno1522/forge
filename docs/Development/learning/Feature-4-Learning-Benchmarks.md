@@ -2236,3 +2236,18 @@ separately. The ST58–ST66 work adds no pilot policy or new data
 permissions. The full benchmark suite ran 118 tests with 116 passing
 and two live service tests skipped because the host lacks a systemd
 user manager.
+
+## F4-E4-T1-ST68 · Fixed development reliability check
+
+**Selected.** The [29-block plan](../assessments/F4-E4-T1/clash-reliability-plan.json)
+keeps the verified ST58 configuration and the ST59 sampling procedure.
+Reserved 29 fresh seeds after checking 80 prior game seeds, the synthetic
+interval seed, 53 local plan files including copies, 93 headers and four
+export manifests. Starts alternate within each block. Each arm leads
+58 pairs. No resampling on the basis of a starter, failure or outcome.
+
+Use the local campaign controller, one worker, alpha 0.05. Count complete
+eight-game blocks following the [fixed criterion](Commander-Outcome-Analysis.md#proposed-next-reliability-check).
+Preserve receipts across sessions. A verified prefix can resume under
+the same plan. An active marker after a controller loss needs inspection
+before any further admission. Keep the four exploratory blocks separate.

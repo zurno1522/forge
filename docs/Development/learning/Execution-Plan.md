@@ -155,10 +155,12 @@ balanced-pod qualification and held-out results.
 9. ST64 complete. [Feasibility review](Commander-Outcome-Analysis.md#four-block-feasibility-review)
    compares 7–14 day schedules. Four effective seeds leave broad uncertainty.
 
-**Next proposed work.** [ST68 and F4-E3-T1-ST5](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st64--review-feasible-study-size)
-prioritize a fixed reliability study and low-win sensitivity analysis.
-Select the reliability target and time budget before expansion.
-No additional blocks or held-out runs selected.
+**F4-E4-T1-ST68 selected.** Run the [fixed reliability check](Commander-Outcome-Analysis.md#proposed-next-reliability-check)
+on 29 fresh development blocks at the ST58 settings, serially, with no
+retries. All eight assignments must complete normally for block success.
+Assess a 90% block floor at one-sided 95% confidence. Keep partial
+evidence if interrupted. No held-out play, policy or limit changes.
+F4-E3-T1-ST5 remains proposed.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)
