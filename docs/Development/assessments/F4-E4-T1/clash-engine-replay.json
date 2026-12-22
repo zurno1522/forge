@@ -1,0 +1,263 @@
+{
+  "scope": "ST56. Single diagnostic replay of ST49 slot 0/2/candidate with the revised engine. No additional seed. Calls cover the Doctor only. Stage columns are first attempt nanoseconds.",
+  "priorPlan": "clash-second-assignment.json",
+  "priorResult": "clash-second-rotation.json",
+  "engineRevision": "b1cda11b8bb",
+  "plan": {
+    "version": "COMMANDER_PLAN_V1",
+    "executionConfigDigest": "bc117e1567cd635a058a3ec34692f6a925cd373a6e08620fa26eac0674420665",
+    "decks": [
+      "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+      "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+      "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5",
+      "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0"
+    ],
+    "partition": "development",
+    "condition": "H/M",
+    "excludedSeeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      41,
+      51,
+      123,
+      7451,
+      12001,
+      12031,
+      12032,
+      12041,
+      12045,
+      12052,
+      12061,
+      12062,
+      12063,
+      12064,
+      12065,
+      12066,
+      12067,
+      12069,
+      12071,
+      12073,
+      12074,
+      12081,
+      12082,
+      12091,
+      12092,
+      12101,
+      12111,
+      12112,
+      12121,
+      12122,
+      12123,
+      12124,
+      12125,
+      12127,
+      12128,
+      12129,
+      12131,
+      13001,
+      31002,
+      31003,
+      31004,
+      31009,
+      31010,
+      112345,
+      12051301,
+      12051302,
+      614738025139,
+      17163255244618,
+      26668192293484,
+      33479277316707,
+      62798860865694,
+      78756303883940,
+      80751215571238,
+      108907648912180,
+      116477620136340,
+      116483218645639,
+      173614750875403,
+      206498640024586,
+      234324971772893,
+      253290263460188,
+      263777206832326,
+      272668445828692,
+      152906491004734
+    ],
+    "blocks": [
+      {
+        "seed": 238923460962258,
+        "opponentOrder": 5,
+        "candidateFirst": false
+      }
+    ]
+  },
+  "planDigest": "f51de4a397a29e49fba603f382abaae50d71676d2c9a013ce6369ce424985909",
+  "limits": {
+    "gameSeconds": 180,
+    "wallSeconds": 240,
+    "cleanupSeconds": 8
+  },
+  "jvm": {
+    "vmName": "OpenJDK 64-Bit Server VM",
+    "runtimeVersion": "21.0.12.1+1-1-deb13u1-Debian",
+    "maxHeapBytes": 1073741824,
+    "availableProcessors": 2
+  },
+  "inspectionDigest": "831898cd69d90136503b9c632d8be60341580ddea80ced44fdca48a59b82a53b",
+  "oldGameJar": "4d2834ace5776a47c37c8def4995f2e8a45be1f31eaf4e2eae8f39d36a9fa6e9",
+  "gameJar": "fbafa934827513b513cc971e624d4be08816dcf74160b55446dad6739a5b0562",
+  "changedEntries": [
+    "forge/game/GameAction$1.class",
+    "forge/game/GameAction.class",
+    "forge/game/card/CardProperty$1CheckCanPayManaCost.class",
+    "forge/game/card/CardProperty.class",
+    "forge/game/card/CardState$ReplacementEffectsCache.class",
+    "forge/game/card/CardState.class"
+  ],
+  "classPathDigest": "f34110df2a75482d87809bb9f7cbfd176971d250517d19e10fc7799f125334bd",
+  "fromTurn": 25,
+  "callColumns": [
+    "turn",
+    "mode",
+    "reason",
+    "decided",
+    "rollouts",
+    "gate",
+    "firstStatus",
+    "budgetNanos",
+    "firstNanos",
+    "remainingNanos",
+    "marginNanos",
+    "COPY",
+    "APPLY",
+    "FOLLOW_UP",
+    "SCORE",
+    "transitions",
+    "checks",
+    "lateByNanos",
+    "lastCheckSite"
+  ],
+  "games": [
+    {
+      "receipt": {
+        "version": "COMMANDER_ATTEMPT_V1",
+        "planDigest": "f51de4a397a29e49fba603f382abaae50d71676d2c9a013ce6369ce424985909",
+        "result": {
+          "id": "0/2/candidate",
+          "status": "NORMAL",
+          "startingSeat": 3,
+          "winnerSeat": 4,
+          "outcome": "WIN"
+        },
+        "process": {
+          "version": "COMMANDER_PROCESS_V1",
+          "host": {
+            "os": "Linux",
+            "kernel": "6.18.64",
+            "architecture": "x86_64",
+            "affinityCpuCount": 3,
+            "cgroupV2Limits": [
+              {
+                "cpu.max": "200000 100000",
+                "memory.max": "8589934592"
+              }
+            ]
+          },
+          "userCpuSeconds": 154.018493,
+          "systemCpuSeconds": 7.609512,
+          "largestChildMaxRssKiB": 939228,
+          "exitCode": 0,
+          "wallTimeout": false,
+          "gameTimeout": false,
+          "launchToGameSeconds": 17.5005637150025,
+          "descendantsReaped": 0,
+          "launchToReapSeconds": 89.87678122898797,
+          "supervisorCleanupSeconds": 0.00016330997459590435,
+          "slotPreparationSeconds": 4.263012683019042,
+          "nativeMatchNanos": 72297545627
+        },
+        "childSha256": "dd4fd44a3c604233977d136a023cfb913971d48f3aac7239564f1230817c024f"
+      },
+      "seats": [
+        "C",
+        "B",
+        "A",
+        "D"
+      ],
+      "startingDeck": "A",
+      "winningDeck": "D",
+      "logs": {
+        "id": "0/2/candidate",
+        "arm": "candidate",
+        "status": "NORMAL",
+        "searchSeats": [
+          {
+            "seat": 3,
+            "search": {
+              "started": 28,
+              "returned": 28,
+              "rollouts": 63,
+              "decidedByRollouts": 20,
+              "returnedReasons": {
+                "kept-heuristic": 9,
+                "too-slow": 8,
+                "hold": 7,
+                "override": 4
+              }
+            }
+          }
+        ],
+        "unverifiedFailureLines": 0,
+        "unverifiedEvaluationTimeouts": []
+      },
+      "turnsObserved": 42,
+      "lastSnapshot": {
+        "kind": "MATCH_END",
+        "turn": 0,
+        "seat": 0,
+        "elapsedNanos": 72297545627
+      },
+      "finalSearchVerified": true,
+      "progressSha256": "c85c792273d9dc2dac5c1f2af37b56371ef36db0d3c240b3e46accce4c4d6274",
+      "coverage": "COMPLETE",
+      "calls": [
+        [1, "MAIN", "too-slow", false, 1, "TIME", "SCORED", 450000000, 690065019, 198219942, -491845077, 320951022, 100851083, 243684934, 22158495, 7, 2, 0, "PLAY_OUT"],
+        [5, "MAIN", "too-slow", false, 1, "TIME", "SCORED", 450000000, 527556232, 372087291, -155468941, 230517706, 33936849, 259503342, 2247213, 7, 2, 0, "PLAY_OUT"],
+        [9, "MAIN", "kept-heuristic", true, 2, "ALLOWED", "SCORED", 450000000, 321906269, 577368231, 255461962, 121084413, 51872237, 123739882, 23748205, 7, 3, 0, "PLAY_OUT"],
+        [9, "MAIN", "kept-heuristic", true, 2, "ALLOWED", "SCORED", 450000000, 209704677, 657382148, 447677471, 119397110, 40496722, 12265525, 29640385, 7, 1, 0, "PLAY_OUT"],
+        [13, "MAIN", "too-slow", false, 1, "TIME", "SCORED", 450000000, 548637890, 351265486, -197372404, 135998839, 31819661, 332806420, 44740428, 7, 3, 0, "PLAY_OUT"],
+        [13, "MAIN", "hold", true, 2, "ALLOWED", "SCORED", 450000000, 344315725, 555275645, 210959920, 81692919, 0, 202566832, 59143186, 6, 0, null, null],
+        [13, "MAIN", "kept-heuristic", true, 2, "ALLOWED", "SCORED", 450000000, 247649904, 637380164, 389730260, 158978600, 42878870, 10292044, 32057748, 7, 1, 0, "PLAY_OUT"],
+        [17, "MAIN", "override", true, 2, "ALLOWED", "SCORED", 450000000, 294790390, 604823706, 310033316, 91226482, 0, 125733030, 76625442, 6, 0, null, null],
+        [17, "MAIN", "too-slow", false, 1, "TIME", "SCORED", 450000000, 523490074, 376441349, -147048725, 62164900, 10849556, 304020966, 145708622, 7, 3, 0, "PLAY_OUT"],
+        [21, "MAIN", "too-slow", false, 1, "TIME", "SCORED", 450000000, 1089775920, -189852241, -1279628161, 153459140, 31880534, 810853990, 93010047, 7, 3, 0, "PLAY_OUT"],
+        [21, "MAIN", "too-slow", false, 1, "TIME", "ROLLOUT_LIMIT", 450000000, 1094137124, -205897011, -1300034135, 139998826, 151377038, 796482741, 0, 6, 2, 204343957, "PLAY_OUT"],
+        [25, "MAIN", "too-slow", false, 1, "TIME", "SCORED", 450000000, 718552762, 181371550, -537181212, 75086769, 68607802, 565755192, 8338323, 7, 3, 0, "PLAY_OUT"],
+        [29, "MAIN", "too-slow", false, 1, "TIME", "ROLLOUT_LIMIT", 450000000, 915815472, -102213204, -1018028676, 145484133, 193365557, 479089245, 0, 6, 3, 102066606, "PLAY_OUT"],
+        [29, "BLOCKED", "hold", true, 2, "ALLOWED", "SCORED", 450000000, 265626601, 634315912, 368689311, 44478795, 0, 203247305, 17389911, 6, 2, 0, "PLAY_OUT"],
+        [29, "MAIN", "kept-heuristic", true, 2, "ALLOWED", "SCORED", 282468823, 169862876, 381865736, 212002860, 34948835, 91828485, 9499167, 29651305, 7, 1, 0, "PLAY_OUT"],
+        [33, "MAIN", "hold", true, 2, "ALLOWED", "SCORED", 450000000, 288490178, 610857271, 322367093, 40780066, 0, 218977255, 28272239, 6, 0, null, null],
+        [33, "MAIN", "override", true, 3, "ALLOWED", "SCORED", 450000000, 176778649, 711414018, 534635369, 36294069, 91661133, 15460911, 28025079, 7, 1, 0, "PLAY_OUT"],
+        [33, "MAIN", "kept-heuristic", true, 4, "ALLOWED", "SCORED", 450000000, 192103455, 704868294, 512764839, 33308786, 109703577, 7859923, 37746988, 7, 1, 0, "PLAY_OUT"],
+        [36, "MAIN", "override", true, 2, "ALLOWED", "SCORED", 450000000, 302773780, 596722453, 293948673, 46127004, 0, 193698790, 62378171, 6, 0, null, null],
+        [36, "MAIN", "kept-heuristic", true, 2, "ALLOWED", "SCORED", 450000000, 266165776, 615898393, 349732617, 35294048, 57895191, 116469022, 49942704, 7, 2, 0, "PLAY_OUT"],
+        [39, "MAIN", "hold", true, 2, "ALLOWED", "SCORED", 450000000, 170412708, 728238298, 557825590, 43081180, 0, 116376014, 9680661, 6, 0, null, null],
+        [39, "MAIN", "kept-heuristic", true, 8, "ALLOWED", "SCORED", 450000000, 79806365, 814606941, 734800576, 14689148, 46358837, 4927441, 10922133, 7, 1, 0, "PLAY_OUT"],
+        [39, "MAIN", "hold", true, 4, "ALLOWED", "SCORED", 450000000, 31783791, 868015026, 836231235, 20005461, 0, 6789, 11535602, 6, 0, null, null],
+        [40, "RESPOND", "hold", true, 2, "ALLOWED", "SCORED", 450000000, 296377700, 603543994, 307166294, 16462674, 0, 279336392, 392539, 8, 0, null, null],
+        [40, "RESPOND", "hold", true, 4, "ALLOWED", "SCORED", 450000000, 36786078, 863115302, 826329224, 18460121, 0, 15604408, 2525844, 8, 0, null, null],
+        [41, "MAIN", "override", true, 2, "ALLOWED", "SCORED", 450000000, 271014883, 628317464, 357302581, 21144737, 0, 201519048, 48159143, 6, 0, null, null],
+        [41, "MAIN", "kept-heuristic", true, 3, "ALLOWED", "SCORED", 450000000, 166567913, 721787949, 555220036, 38478722, 43624006, 36441249, 45389160, 7, 2, 0, "PLAY_OUT"],
+        [41, "MAIN", "kept-heuristic", true, 3, "ALLOWED", "SCORED", 450000000, 91766978, 802533949, 710766971, 15850647, 21382418, 4399572, 48062964, 7, 1, 0, "PLAY_OUT"]
+      ]
+    }
+  ]
+}

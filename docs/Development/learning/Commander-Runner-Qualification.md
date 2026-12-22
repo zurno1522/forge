@@ -1924,6 +1924,33 @@ game durations. Review replacement correctness first under ST52. ST53
 owns the narrower question of avoiding irrelevant zone checks. Neither
 profile warrants raising a deadline.
 
+### Revised engine replay of the seat 3 candidate
+
+**F4-E4-T1-ST56.** The [receipt and picker calls](../assessments/F4-E4-T1/clash-engine-replay.json)
+cover one replay of the [ST49 timeout assignment](#second-atarka-rotation)
+on revision `b1cda11b8bb`. Rebuild forge-game with the ST40 compiler
+and dependencies. The six changed classes belong to GameAction,
+CardProperty and CardState and match the focused test binaries byte
+for byte. Other classpath entries were unchanged. The fresh roster
+inspection had different JSON key order but identical decoded data.
+The same schedule, search settings, and 180/240/8 second limits applied
+with a fresh home and run directory, without JFR.
+
+The Doctor started in seat 3. The parent verified a normal win for
+Y'shtola in seat 4. Launch to readiness for play took 17.50 seconds,
+gameplay 72.30 seconds and launch through reap 89.88 seconds. Peak
+child RSS was 917 MiB. Progress covered 42 turns and match end.
+Turn 34 was the longest observed interval at 4.89 seconds. Turn 42
+lasted 0.58 seconds before the match ended.
+
+The Doctor returned 28 choices and completed 63 rollouts. Rollouts
+decided 5/11 before turn 25 and 15/17 thereafter. Eight returned
+too slow. Final search counters agreed with progress and the log
+showed no evaluation timeout or picker failure. Five inherited
+confirmation warnings remain for ST57. Both ST51 profiles also
+finished without the production changes. Keep the earlier timeout
+and do not infer a speedup or revised success rate from this replay.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

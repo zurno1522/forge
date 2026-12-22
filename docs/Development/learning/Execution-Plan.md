@@ -128,8 +128,10 @@ challenge matchups can support development without proving comparable power.
     keeps condition order and the next seeded draw intact.
 41. **F4-E4-T1-ST55 complete.** [Commander presence checks](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st55--check-the-commander-property-cost-in-presence-tests)
     improved on all three isolated Lieutenant boards.
-42. **F4-E4-T1-ST56 selected.** Rebuild and verify the engine on the
-    earlier development timeout assignment once.
+42. **F4-E4-T1-ST56 complete.** [Revised engine replay](Commander-Runner-Qualification.md#revised-engine-replay-of-the-seat-3-candidate)
+    finished on turn 42. Retain the earlier timeout.
+43. **F4-E4-T1-ST57 selected.** Classify the recurring default
+    confirmation warning before more timing studies.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

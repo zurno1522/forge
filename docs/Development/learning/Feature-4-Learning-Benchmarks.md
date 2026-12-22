@@ -1987,10 +1987,20 @@ whole-game savings or cause for the earlier timeout.
 
 ## F4-E4-T1-ST56 · Check the revised engine on the earlier timeout assignment
 
-**Selected under ST3.** Rebuild forge-game from source and verify the
-changed jar entries against ST40. Reinspect the four pinned decks.
-Exercise the exposed ST49 seat 3 candidate once with the new engine,
-original limits, no JFR and a fresh output root. Verify the parent
-receipt, progress, search counts and diagnostics. Preserve all old
-outcomes, including the timeout. This smoke run adds no independent
-sample and cannot establish throughput or justify new defaults.
+**Complete for the [engine replay](Commander-Runner-Qualification.md#revised-engine-replay-of-the-seat-3-candidate).**
+A clean rebuild changed only the expected six classes. Parent outcome,
+search counters and progress reconciled. The game ended normally on
+turn 42. ST3 retains completion variability and reference calibration.
+No new seed or change to budgets.
+
+**Review.** A default PermanentCreatureAi confirmation warning appeared
+in all eight ST48/ST49 games and the replay. It identifies the host and
+handler but omits the mode and whether it occurred in a simulation copy.
+
+## F4-E4-T1-ST57 · Classify the default confirmation warning
+
+**Selected before further timing studies.** Reproduce the exact warning
+on a native commander zone change and verify the destination and
+confirmation behavior. Check whether it signals an exception, fallback
+or timeout. Keep historical log attribution limited to information in
+the log. Do not change the AI policy or introduce new telemetry.
