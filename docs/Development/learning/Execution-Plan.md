@@ -110,8 +110,10 @@ challenge matchups can support development without proving comparable power.
     took 39.07 seconds in the original game during the seat 4 replay.
 32. **F4-E4-T1-ST46 complete.** [Payment profile](Commander-Runner-Qualification.md#payment-profile-on-the-isolated-board)
     found 62 of 592 maximum-X samples checking evasion.
-33. **F4-E4-T1-ST47 selected.** Compare zero-damage evasion scoring
-    and payment timing on isolated boards.
+33. **F4-E4-T1-ST47 complete.** [Zero-damage evasion trial](Commander-Runner-Qualification.md#zero-damage-evasion-trial)
+    preserved scores and source order with mixed timing. Keep the original.
+34. **F4-E4-T1-ST48 selected.** Check one control and candidate on
+    the second exposed ST36 assignment before any more optimization.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

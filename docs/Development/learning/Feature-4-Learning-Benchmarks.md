@@ -1806,10 +1806,25 @@ Do not share scores between payments or assume identical tokens.
 
 ## F4-E4-T1-ST47 · Check zero-damage evasion scoring
 
-**Selected under ST3.** Trial a guard on the evasion terms in
+Under ST3, trial a guard on the evasion terms in
 `CreatureEvaluator` when the actual combat damage used in scoring
 is exactly zero. Compare scores, mana order, decision, X and payment
 state on matched boards. Include negative damage, power boosts and
 toughness-based assignment. Alternate original and trial without JFR.
 Retain the original if improvement is inconsistent or parity fails.
 No shared cache or change to the X algorithm, budgets or card rules.
+
+**ST47 complete for the [isolated trial](Commander-Runner-Qualification.md#zero-damage-evasion-trial).**
+Score and source order checks passed. Mixed timing at 32 Treasures
+leaves the change out of production. Defer further evasion work until
+ST3 finds material impact across representative games.
+
+## F4-E4-T1-ST48 · Check the second exposed Atarka assignment
+
+**Selected under ST3.** Use the second ST36 development seed
+238923460962258 with opponent order 5 and rotation 0 only. Run a
+fresh control then candidate under the unmodified ST40 build, same
+limits, no JFR or trial code. Validate the pinned roster, parent
+results, process headroom, logs and search windows. Preserve any
+failure and stop after this pair. Compare with the earlier seat 1
+observations. No new seed, held-out game, campaign or policy change.

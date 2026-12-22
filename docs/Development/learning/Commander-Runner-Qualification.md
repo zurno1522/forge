@@ -1696,6 +1696,44 @@ reached `cantBlockBy` and 31 reached `assignCombatDamageAsUnblocked`.
 All 62 were in the evasion calculation. Each bonus there scales with
 net combat damage. ST47 tests the case where that multiplier is zero.
 
+### Zero-damage evasion trial
+
+**F4-E4-T1-ST47.** On a temporary build, guard the evasion terms in
+`CreatureEvaluator.evaluateCreature` with `power != 0` after accounting
+for prevention. Here `power` is the computed combat damage. Negative
+values still affect the score. The simulator's scoring subclass ignores
+zero-value debug entries. Avoid caching any evaluation across payments.
+
+Run the ST43 fixture in a fresh JVM without JFR. For each size compare
+the two implementations on the same board. Discard one warm-up call
+per implementation. Alternate the order within four pairs, starting
+with the trial first. Reverse both board order and first implementation
+in the second JVM. Each entry below is one call to the mass removal
+handler, in milliseconds, rounded after pairing.
+
+| Treasures | Board order | Original | Trial | Faster pairs |
+| ---: | --- | --- | --- | ---: |
+| 32 | Increasing | 287.3, 245.9, 239.8, 207.2 | 298.5, 428.3, 247.0, 195.4 | 1/4 |
+| 64 | Increasing | 679.4, 532.6, 607.5, 765.8 | 537.9, 457.9, 450.6, 544.3 | 4/4 |
+| 96 | Increasing | 1283.0, 1370.1, 1412.7, 1469.6 | 1105.5, 1357.8, 1266.1, 1227.4 | 4/4 |
+| 96 | Decreasing | 1609.6, 1632.5, 1732.0, 1286.5 | 1381.9, 1601.9, 1623.1, 1439.7 | 3/4 |
+| 64 | Decreasing | 493.9, 534.4, 516.5, 539.2 | 439.8, 723.7, 411.6, 454.9 | 3/4 |
+| 32 | Decreasing | 83.4, 88.6, 94.4, 79.1 | 70.8, 77.6, 166.7, 102.2 | 2/4 |
+
+All 60 calls including warm-ups produced the expected X, declined
+activation and left all sources present and untapped. The ordered
+source IDs agreed before each call. The scores for all 210 board
+permanents matched across the six setups. Slither Blade scored
+141, 111, 126 and 171 at 1, −1, 0 and 3 combat damage respectively.
+With power restored to zero and Doran in play, it assigned damage
+using its toughness of 2 and scored 156. Both scorers gave Doran 241.
+
+The trial was faster in 14 of 16 pairs at 64 or 96 Treasures but
+only 3 of 8 at 32. At 32 the trial median was slower in both orders.
+Keep the production evaluator unchanged. This artificial board
+does not establish a game-level improvement. ST48 returns to the
+second exposed Atarka assignment before more optimization.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep
