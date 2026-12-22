@@ -1772,6 +1772,40 @@ order, starting player and game path. Neither late fallback nor the
 benefit of a budget change can be inferred from the seat alone. Keep
 the diagnostic limits, count copying and retain both ST41 timeouts.
 
+### Second Atarka rotation
+
+**F4-E4-T1-ST49.** The [six remaining receipts and calls](../assessments/F4-E4-T1/clash-second-rotation.json)
+complete the [ST48 pair](../assessments/F4-E4-T1/clash-second-assignment.json)
+on seed 238923460962258. The ST48 records matched exactly before and
+after the run. We verified the same jars, deck files, inspection and
+limits. Seat 3 started every game. Only the Doctor used Monte Carlo in
+the candidate arm. The control went first with the Doctor in seats 1
+and 3. All games received the full 180 seconds of available game time.
+
+| Doctor seat | Starter | Control seconds / winner | Candidate seconds / winner | Before 25 | From 25 |
+| ---: | --- | --- | --- | ---: | ---: |
+| 1 | Emmara | 38.80 / Emmara | 61.91 / Y'shtola | 5/8 | 5/6 |
+| 2 | Y'shtola | 42.71 / Doctor | 63.11 / Atarka | 12/15 | 14/17 |
+| 3 | Doctor | 53.08 / Atarka | 180 limit / unknown | 10/16 observed | 3/15 observed |
+| 4 | Atarka | 20.90 / Atarka | 32.44 / Y'shtola | 9/15 | No searches |
+
+The three completed candidate games used rollout results in 26/38
+early and 19/23 late searches. Seat 2 alone supplied 17 of those 23
+late searches. Seat 4 reached turn 27 without any returns from turn
+25 onward. All 61 returns matched final counts, with 119 rollouts
+and 16 time rejections. The controls recorded no searches. No log
+printed an evaluation timeout or picker failure.
+
+Seat 3's game deadline interrupted the candidate after turn 43 began.
+Its 31 observed returns stay out of the completed totals. ST50 reviews
+the 52-second preceding turn. The control finished. Both seat 4 games
+finished here after timing out on the first seed. Across the two
+blocks, six pairs finished together, one finished only the control
+and one finished neither. The three timeouts were gameplay deadlines.
+No process limit shortened a game. These are two development seeds
+with different starting seats and opponent orders. Their completion
+counts do not qualify a reference budget or a pilot.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

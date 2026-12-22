@@ -1837,12 +1837,24 @@ surfaced. Keep ST39 and further evaluator optimization deferred.
 
 ## F4-E4-T1-ST49 · Check completion across the second rotation
 
-**Proposed under ST3 before budget changes or new seed allocation.**
-The remaining three pairs of the ST48 block can show whether both
-pilots again time out together or finish normally with a different
-starter. Preserve the pair and validate the same inputs, deadlines
-and original evaluator before using the remaining slots. Report
-paired completion and verified early and late returns by seat. Keep
-partial returns separate. Compare game, process and evaluation
-timeouts independently. Do not estimate a win rate or threshold
-from two exposed development blocks. No Windows test is needed.
+Under ST3, complete the remaining three pairs of the ST48 block
+on the original evaluator. Validate the frozen inputs, prior pair,
+paired completion and early and late search counts. Keep incomplete
+observations separate and distinguish game, process and player limits.
+
+**ST49 complete for the [second rotation](Commander-Runner-Qualification.md#second-atarka-rotation).**
+Seven games finished. The seat 3 candidate reached its game limit
+after 31 observed searches. No printed evaluation timeout or shortened
+game window explained it. ST50 checks search activity during the
+longest intervals before considering a budget change.
+
+## F4-E4-T1-ST50 · Check slow turns for search activity
+
+**Selected after ST49.** The second seed's seat 3 candidate spent
+over 52 seconds between turn openings with no picker returns. Review
+the slowest fully observed interval per game on both ST41 and ST49
+blocks using the validated progress files. Check outstanding searches
+at entry, starts and returns across all seats, elapsed time, priority
+calls and previous write costs. Keep the unobserved tail of a timeout
+separate. Do not attribute elapsed time to the active player or a card
+from turn boundaries alone. No new games or writer changes.
