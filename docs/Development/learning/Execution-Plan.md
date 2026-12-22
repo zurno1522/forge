@@ -151,7 +151,7 @@ balanced-pod qualification and held-out results.
 6. ST62 complete. Reconciled all 308 search returns and first-attempt costs.
 7. ST66 complete. Reviewed five logged waits. ST67 combat prediction
    investigation is deferred pending evidence of material impact.
-8. ST63 propose operating limits and capacity based on observed cost.
+8. ST63 complete. Retain the existing single-worker development limits.
 9. ST64 assess practical precision and feasibility for 7–14 days.
    Review the evidence before selecting any expansion.
 

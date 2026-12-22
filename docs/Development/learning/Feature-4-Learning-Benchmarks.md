@@ -2196,3 +2196,15 @@ combat prediction with material lost decisions or incomplete games.
 Compare timed ordinary decisions with the slow cases before proposing
 a change. Keep copied and main-game work separate and verify legal
 attackers, blockers and payment decisions if a trial is warranted.
+
+## F4-E4-T1-ST63 · Propose development operating limits
+
+**Complete.** Retain the [current single-worker settings](Commander-Runner-Qualification.md#four-fresh-development-blocks-on-the-revised-engine)
+for further development measurements. Mean observed cost is 86.80
+seconds per assignment across both arms.
+
+**Review.** One block took 938 seconds while the other three took
+609–618 seconds. Show both mean and slow-block capacity. The original
+13,000 verified game target leaves little time for shared desktop use,
+failure or interruption. Reassess study precision before increasing
+scale. No operating defaults or formal qualification limits changed.

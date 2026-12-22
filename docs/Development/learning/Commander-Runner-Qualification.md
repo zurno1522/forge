@@ -1951,6 +1951,59 @@ confirmation warnings remain for ST57. Both ST51 profiles also
 finished without the production changes. Keep the earlier timeout
 and do not infer a speedup or revised success rate from this replay.
 
+### Four fresh development blocks on the revised engine
+
+**F4-E4-T1-ST63.** The [ST58 host](../assessments/F4-E4-T1/clash-development-host.json),
+[ST59 plan](../assessments/F4-E4-T1/clash-development-plan.json),
+[ST60 receipts](../assessments/F4-E4-T1/clash-development-receipts.json),
+[ST61 costs](../assessments/F4-E4-T1/clash-development-costs.json) and
+[ST62 search windows](../assessments/F4-E4-T1/clash-development-search.json)
+describe one serial development batch with the regular Doctor challenge
+pod and ST56 build. For reproduction on the original run root use
+resource_report.py, deadline_report.py, search_report.py with
+`--evaluation-callers`, and search_windows.py with global turn 25.
+For an offline cost projection, sum slotSeconds in each consecutive
+group of eight receipts. The four totals in schedule order are
+617.95, 938.30, 612.18 and 609.27 seconds.
+
+All 32 games finished. The commands took 2,777.69 seconds, including
+2,111.68 seconds of native play. Use the mean slot time of 86.80
+seconds (41.47 assignments/hour) for capacity. The 74.10-second
+median understates total work. The heuristic arm averaged 79.48
+seconds and the candidate arm 94.13 seconds. Sixteen matched pairs
+give the observed comparison cost. Other decks, concurrent execution,
+full tracing, service management and a busy PC can change that cost.
+
+**Proposed working limits for the next development check**
+
+| Setting | Recommendation and evidence |
+| --- | --- |
+| Workers and heap | Keep one isolated child with 1 GiB maximum Java heap. Peak observed child RSS was 917.4 MiB. RSS includes non-heap memory and says little about whole-host capacity. |
+| Gameplay | Keep 180 seconds. The longest native match was 148.91 seconds. Earlier development timeouts still count in their original runs. |
+| Process and cleanup | Keep 240 seconds plus 8 seconds for cleanup. Maximum launch-to-release time was 22.64 seconds, leaving at least 37 seconds of headroom above a full gameplay allowance. |
+| AI | Keep the five-second player session and existing picker settings. Time-based fallbacks and worker waits warrant monitoring separately. An increase would change the policy comparison. |
+
+At the observed mean, whole blocks affordable in a session equal
+floor(available seconds / 694.4229253). Use full precision from
+the receipts near a boundary. The last column instead repeats the
+slowest observed block to show sensitivity. Neither is a guarantee.
+
+| Days | Hours/day | Blocks | Assignments at mean | Assignments at slowest block |
+| ---: | ---: | ---: | ---: | ---: |
+| 7 | 8 | 290 | 2,320 | 1,712 |
+| 7 | 12 | 435 | 3,480 | 2,576 |
+| 14 | 8 | 580 | 4,640 | 3,432 |
+| 14 | 12 | 870 | 6,960 | 5,152 |
+| 14 | 16 | 1,161 | 9,288 | 6,872 |
+| 14 | 24 | 1,741 | 13,928 | 10,312 |
+
+Even with perfect completion, 13,000 games at the mean require
+313.45 hours, or 22.39 hours/day for two weeks. A full 14,000–15,000
+assignments would take about 338–362 hours. For a shared computer
+use a smaller fixed question or measure another configuration before
+promising the original scale. The ST64 statistical review
+addresses the precision a smaller study can support.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep
