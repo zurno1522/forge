@@ -134,6 +134,26 @@ challenge matchups can support development without proving comparable power.
     reproduced the generic warning without a timeout. Reference calibration
     under ST3 remains ahead of the deferred [F1-E2-T2 observation design](Feature-1-Subordinate-Choices.md#f1-e2-t2--identify-commander-return-choices).
 
+**Selected F4-E4-T1-ST3 development calibration batch.** The owner
+approved the initial 32 games. Use regular Commander and the revised
+ST56 engine. The Doctor/Yasmin list faces Atarka, Emmara and Y'shtola.
+Keep the challenger pod and development partition separate from
+balanced-pod qualification and held-out results.
+
+1. ST58 complete. Verified the engine, decks, host limits and settings.
+2. ST59 audit history, draw four fresh development blocks and reserve
+   them before launching either arm.
+3. ST60 run those 32 assignments serially. Preserve failures, verify
+   parent receipts and never replace a result.
+4. ST61 compare completion, stage times, resources and failures by arm.
+5. ST62 reconcile search participation, fallbacks and rollout cost.
+6. ST63 propose operating limits and capacity based on observed cost.
+7. ST64 assess practical precision and feasibility for 7–14 days.
+   Review the evidence before selecting any expansion.
+
+Review each step before proceeding. Preserve the current policies,
+timeouts and workload. No additional blocks or held-out runs selected.
+
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)
 covers the quiet challenge pair, the rest of its rotation, a separate

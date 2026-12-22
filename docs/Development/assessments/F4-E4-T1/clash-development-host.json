@@ -1,0 +1,41 @@
+{
+  "version": "F4_ST58",
+  "engineRevision": "b1cda11b8bb",
+  "classPathDigest": "f34110df2a75482d87809bb9f7cbfd176971d250517d19e10fc7799f125334bd",
+  "inspectionDigest": "831898cd69d90136503b9c632d8be60341580ddea80ced44fdca48a59b82a53b",
+  "gameJar": "fbafa934827513b513cc971e624d4be08816dcf74160b55446dad6739a5b0562",
+  "limits": {
+    "gameSeconds": 180,
+    "wallSeconds": 240,
+    "cleanupSeconds": 8
+  },
+  "javaOptions": [
+    "-Xms256m",
+    "-Xmx1g",
+    "--add-opens=java.base/java.util=ALL-UNNAMED",
+    "--add-opens=java.base/java.lang=ALL-UNNAMED",
+    "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
+    "--add-opens=java.base/java.text=ALL-UNNAMED",
+    "--add-opens=java.base/java.time=ALL-UNNAMED",
+    "-Djava.awt.headless=true",
+    "-Dforge.benchmark.progress=true",
+    "-Dforge.benchmark.searchTiming=true",
+    "-Dforge.benchmark.rolloutStages=true"
+  ],
+  "host": {
+    "affinity": [
+      0,
+      1,
+      2
+    ],
+    "cpuMax": "200000 100000",
+    "memoryMax": 8589934592,
+    "kernel": "6.18.64",
+    "architecture": "x86_64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "jdk": "openjdk version \"21.0.12.1\" 2026-08-18",
+    "storage": "tmpfs",
+    "workers": 1
+  },
+  "executionConfigDigest": "9cce95f9a4b8dd574496f18121d5ec710d4044bc93f362d97e93748c578446a1"
+}

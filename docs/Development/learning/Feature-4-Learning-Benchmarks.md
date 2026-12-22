@@ -2021,3 +2021,18 @@ evidence of a timeout, illegal play or poor strategy. Preserve the
 policy and log classification. [F1-E2-T2](Feature-1-Subordinate-Choices.md#f1-e2-t2--identify-commander-return-choices)
 owns the deferred observation design. ST3 retains priority for
 reference calibration with a separately selected seed and run budget.
+
+## F4-E4-T1-ST58 · Verify the development reference host
+
+**Complete.** The [host record](../assessments/F4-E4-T1/clash-development-host.json)
+matches ST56 for the engine, full classpath and decoded deck inspection.
+A fresh inspection resolved all four pinned lists. The reference CPU
+quota, affinity and memory limit match. Use one isolated JVM at a time
+and keep progress, search and rollout-stage timing enabled without JFR.
+Keep the 180-second game, 240-second process and 8-second cleanup
+allowances and the existing player session. The new home and inspection
+path change the execution digest.
+
+**Review.** Run artifacts reside on tmpfs given limited checkout space.
+That storage and the shared CPU quota limit transfer to a home PC.
+Check limits during the batch. ST59 owns seed isolation and allocation.
