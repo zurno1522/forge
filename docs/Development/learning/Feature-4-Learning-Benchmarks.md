@@ -1652,3 +1652,23 @@ alternate faces and game-specific state. Keep fresh views per copy.
 Stop if there is no safely deferrable work. Require ST35 isolation and
 visibility parity before comparing later-copy timings and completed
 candidate comparisons on an exposed assignment. No view bypass.
+
+## F4-E4-T1-ST38 · Restore face-down exile visibility in copied games
+
+Check that
+face-down exile has the right visible face and explicit viewers after a
+copy, including foretell, non-owner permission and cards with no viewer.
+Preserve public exile and isolate later permission changes. Avoid
+replaying a game action or changing the live game.
+
+**ST38 complete.** The [four-seat regression](../../../forge-gui-desktop/src/test/java/forge/ai/simulation/GameCopierIsolationTest.java)
+failed on the ST27 runtime. The copied view allowed the owner to see
+a face-down card only an opponent could inspect. The copied card's
+rules state was already face down. [GameCopier](../../../forge-ai/src/main/java/forge/ai/simulation/GameCopier.java)
+now maps explicit viewers to their copied players and refreshes the
+view after insertion, when the exile-dependent foretell flag is
+available. This restores state without replaying a turn-face-down
+action. The original 32 ST35 tests and the added regression passed,
+as did five GameSimulationTest cases covering player departure, exile,
+effect cards, IDs and transformable token copies. The defect concerns
+the view in a simulation. No change in actual game outcomes was shown.

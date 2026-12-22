@@ -87,7 +87,9 @@ challenge matchups can support development without proving comparable power.
 22. **F4-E4-T1-ST36 complete.** The [repeated comparison](Commander-Runner-Qualification.md#repeated-land-planner-comparisons)
     matched 72 choices. Planning improved, game timing was mixed. Keep
     the shipping planner unchanged.
-23. **F4-E4-T1-ST37 selected after ST36.** [Investigate card view updates during copying](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st37--investigate-card-view-updates-during-copying)
+23. **F4-E4-T1-ST38 complete.** [Restored face-down exile visibility](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st38--restore-face-down-exile-visibility-in-copied-games)
+    and explicit permissions in the copied game. All 38 focused tests passed.
+24. **F4-E4-T1-ST37 selected after ST36.** [Investigate card view updates during copying](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st37--investigate-card-view-updates-during-copying)
     with counts and visibility checks before any timing trial.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The

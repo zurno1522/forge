@@ -26,6 +26,7 @@ PR-001/002/006 historical review and upstream validation: **2026-11-14**, upstre
 | PR-018 | Recover a stolen spell by host during player elimination | Fixed locally and verified on a copied stack. | Recheck Game and MagicStack before proposing. |
 | PR-019 | Evaluate available mana for the intended activator | Reproduced stale and overwritten activators. | Adapt to upstream mana replacement changes before proposing. |
 | PR-020 | Reserve the intended unblockable attacker during AI mana payment | Reproduced a self-defeating Rogue's Passage activation. | Port native payment tests to current master and recheck the mana planner. |
+| PR-022 | Preserve face-down exile visibility when copying games | Reproduced and fixed locally during ST37. | Check current upstream copier and foretell changes before proposing. |
 
 ## PR-001: temporary grants and expiry in copied games
 
@@ -547,3 +548,12 @@ attack worker had 59.89 seconds remaining despite a 10-second caller
 limit. invokeAll already considered the caller. Now both the pool and
 the wait use one captured deadline, including when predicting a human
 player's attack without opening a session.
+
+## PR-022 — Face-down exile visibility in AI game copies
+
+**Local reproduction and fix.** [F4-E4-T1-ST38](learning/Feature-4-Learning-Benchmarks.md#f4-e4-t1-st38--restore-face-down-exile-visibility-in-copied-games)
+found that the copied card was face down while its view remained face
+up. A player could be shown an exiled card visible only to another
+player. The existing model-state regression passed in that situation.
+Include the four-player visibility regression and preserve the order
+of zone insertion and view refresh. Upstream applicability is unverified.

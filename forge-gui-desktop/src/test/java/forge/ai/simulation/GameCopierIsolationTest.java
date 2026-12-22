@@ -16,6 +16,39 @@ import forge.game.zone.ZoneType;
 
 public class GameCopierIsolationTest extends SimulationTest {
     @Test
+    public void faceDownExilePreservesExplicitViewersInTheCopy() {
+        final Game game = initAndCreateGame(false, 4);
+        final Player owner = game.getPlayers().get(0);
+        final Player ai = game.getPlayers().get(1);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, owner);
+        final Card foretold = addCardToZone("Behold the Multiverse", owner, ZoneType.Exile);
+        foretold.setForetold(true);
+        foretold.turnFaceDown(true);
+        foretold.addMayLookFaceDownExile(owner);
+        final Card hidden = addCardToZone("Lightning Bolt", owner, ZoneType.Exile);
+        hidden.turnFaceDown(true);
+        hidden.addMayLookFaceDownExile(ai);
+        final Card unknown = addCardToZone("Forest", ai, ZoneType.Exile);
+        unknown.turnFaceDown(true);
+        final Card publicCard = addCardToZone("Island", owner, ZoneType.Exile);
+
+        final GameCopier copy = GameSimulator.forRollout(game, ai, false).getGameCopier();
+        for (final Player viewer : game.getPlayers()) {
+            final var copiedViewer = copy.find(viewer).getView();
+            Assert.assertEquals(copy.find(foretold).getView().canBeShownTo(copiedViewer), viewer == owner);
+            Assert.assertEquals(copy.find(hidden).getView().canBeShownTo(copiedViewer), viewer == ai);
+            Assert.assertFalse(copy.find(unknown).getView().canBeShownTo(copiedViewer));
+            Assert.assertTrue(copy.find(publicCard).getView().canBeShownTo(copiedViewer));
+        }
+        Assert.assertTrue(copy.find(foretold).getView().isForeTold());
+        Assert.assertTrue(copy.find(foretold).getView().isFaceDown());
+        Assert.assertSame(copy.find(hidden).getView().getCurrentState(), copy.find(hidden).getCurrentState().getView());
+        copy.find(foretold).addMayLookFaceDownExile(copy.find(ai));
+        Assert.assertTrue(copy.find(foretold).mayPlayerLook(copy.find(ai)));
+        Assert.assertFalse(foretold.mayPlayerLook(ai));
+    }
+
+    @Test
     public void detachingEquipmentAndDealingCommanderDamageAffectOnlyOneRollout() {
         final Game game = initAndCreateGame(false, 4);
         final Player ai = game.getPlayers().get(1);

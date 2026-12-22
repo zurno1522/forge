@@ -580,12 +580,23 @@ public class GameCopier {
                     newCard.setForetoldCostByEffect(true);
                 }
             }
+            // The player allowed to look at the card need not be its owner.
+            for (final Map.Entry<Player, Player> viewer : playerMap.entrySet()) {
+                if (c.mayPlayerLook(viewer.getKey())) {
+                    newCard.addMayLookFaceDownExile(viewer.getValue());
+                }
+            }
         }
 
         if (zone == ZoneType.Stack) {
             newGame.getStackZone().add(newCard);
         } else {
             zoneOwner.getZone(zone).add(newCard);
+            // isForetold() depends on being in exile. Refresh the view only after insertion,
+            // without firing a turn-face-down event or advancing the game timestamp.
+            if (zone == ZoneType.Exile && newCard.isFaceDown()) {
+                newCard.updateStateForView();
+            }
         }
     }
 
