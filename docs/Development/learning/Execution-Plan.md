@@ -108,8 +108,10 @@ challenge matchups can support development without proving comparable power.
     verified heuristic fallback even with a payable alternative.
 31. **F4-E4-T1-ST45 complete.** [Repeated maximum-X calls](Commander-Runner-Qualification.md#repeated-maximum-x-payment-checks)
     took 39.07 seconds in the original game during the seat 4 replay.
-32. **F4-E4-T1-ST46 selected.** Profile repeated payment checks
-    in the isolated four-player fixture before selecting a trial.
+32. **F4-E4-T1-ST46 complete.** [Payment profile](Commander-Runner-Qualification.md#payment-profile-on-the-isolated-board)
+    found 62 of 592 maximum-X samples checking evasion.
+33. **F4-E4-T1-ST47 selected.** Compare zero-damage evasion scoring
+    and payment timing on isolated boards.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

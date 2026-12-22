@@ -1667,6 +1667,35 @@ payment work. Do not add its duration to samples from that same work.
 ST46 profiles the repeated checks before considering changes to the
 payment path. Keep the X selection rules and current limits.
 
+### Payment profile on the isolated board
+
+**F4-E4-T1-ST46.** Repeat the descending ST43 fixture with JDK 21
+Flight Recorder, profile settings and stack depth 128. All 18 checks
+passed. The recording digest was
+`b2047bc55765dbc485aaa6a4f8c962412c726865495554a7fe03aee2fc6108b6`.
+No data loss event appeared. Count a stack once per method, requiring
+both `DestroyAllAi.doMassRemovalLogic` and `ComputerUtilCost.setMaxXValue`.
+That selects 592 of 1,020 execution samples.
+
+| Path within maximum X | Samples | Interpretation |
+| --- | ---: | --- |
+| `getSourcesForShards` | 471 | Finding and ordering mana sources |
+| `getAvailableManaSources` | 331 | Includes the two rows below |
+| Filtering possible mana sources | 97 | Line 1760 in ComputerUtilMana |
+| Sorting creatures and limited resources | 178 | Line 1900, includes Treasures |
+| `sortManaAbilities` | 40 | Later ordering by ability |
+| `requiredSourcesFirst` | 3 | Ordering necessary multi-mana sources |
+| `CostAdjustment.adjust` | 76 | Includes 29 within the initial filter |
+| `ReplacementHandler.getReplacementList` | 156 | Includes 30 within the creature sort |
+
+Rows overlap. These sample counts describe this synthetic workload.
+They cannot be converted directly to time saved during a game.
+The sort already caches by card identity for each invocation. Sharing
+scores across payments risks stale state. Within the sort, 31 samples
+reached `cantBlockBy` and 31 reached `assignCombatDamageAsUnblocked`.
+All 62 were in the evasion calculation. Each bonus there scales with
+net combat damage. ST47 tests the case where that multiplier is zero.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

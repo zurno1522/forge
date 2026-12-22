@@ -1792,10 +1792,24 @@ budgets. Prioritize payment profiling over further copy work.
 
 ## F4-E4-T1-ST46 · Profile repeated payment checks
 
-**Selected under ST3.** Profile the ST43 four-player maximum-X
+Under ST3, profile the ST43 four-player maximum-X
 fixture with JFR. Restrict samples to the timed maximum-X call.
 Check source ordering, cost adjustment and replacement queries
 separately, accounting for overlap. Verify X, decisions and mana
 sources. Use the measured hot path to choose a narrow trial only if
 it can preserve payment order, state, recording and game rules.
 No change to gameplay or campaign settings.
+
+**ST46 complete.** The [payment profile](Commander-Runner-Qualification.md#payment-profile-on-the-isolated-board)
+identified 62 evasion samples out of 592 in the maximum-X calculation.
+Do not share scores between payments or assume identical tokens.
+
+## F4-E4-T1-ST47 · Check zero-damage evasion scoring
+
+**Selected under ST3.** Trial a guard on the evasion terms in
+`CreatureEvaluator` when the actual combat damage used in scoring
+is exactly zero. Compare scores, mana order, decision, X and payment
+state on matched boards. Include negative damage, power boosts and
+toughness-based assignment. Alternate original and trial without JFR.
+Retain the original if improvement is inconsistent or parity fails.
+No shared cache or change to the X algorithm, budgets or card rules.
