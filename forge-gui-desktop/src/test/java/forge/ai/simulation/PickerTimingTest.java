@@ -84,4 +84,46 @@ public class PickerTimingTest extends FlatMcTestBase {
             MyRandom.setRandom(original);
         }
     }
+
+    @Test
+    public void unpayableFirstPlayKeepsTheHeuristicEvenWithAPayableAlternative() {
+        setUpGame();
+        at(PhaseType.MAIN2, ai);
+        final var forest = put("Forest", ai, ZoneType.Battlefield);
+        final SpellAbility bears = put("Grizzly Bears", ai, ZoneType.Hand).getFirstSpellAbility();
+        final SpellAbility elves = put("Llanowar Elves", ai, ZoneType.Hand).getFirstSpellAbility();
+        bears.setActivatingPlayer(ai);
+        elves.setActivatingPlayer(ai);
+
+        // Both plays pass revalidation. Only the second can be paid for in a copy.
+        Assert.assertFalse(GameSimulator.forRollout(game, ai, false).applySpellAbility(bears));
+        final FlatMonteCarloPicker.Config cfg = new FlatMonteCarloPicker.Config();
+        cfg.targetVariants = 0;
+        cfg.considerHolding = false;
+        cfg.budgetNanos = TimeUnit.SECONDS.toNanos(10);
+        cfg.rolloutsPerCandidate = 1;
+        cfg.pruning = false;
+        final PickerTiming timing = new PickerTiming(true);
+        final var result = FlatMonteCarloPicker.choose(ai, List.of(bears, elves), List.of(),
+                cfg, sa -> true, FlatMonteCarloPicker.Mode.MAIN, timing);
+        timing.finish(result);
+
+        Assert.assertEquals(timing.firstStatus, "NO_SCORE");
+        Assert.assertEquals(timing.gate, "ALLOWED");
+        Assert.assertEquals(result.rollouts, 2);
+        Assert.assertEquals(result.reason, "heuristic-unsimulatable");
+        Assert.assertFalse(result.decidedByRollouts);
+        Assert.assertSame(result.choice, bears);
+
+        // Reverse the order so the first-attempt diagnostic covers the affordable play.
+        final PickerTiming reversed = new PickerTiming(true);
+        final var control = FlatMonteCarloPicker.choose(ai, List.of(elves, bears), List.of(),
+                cfg, sa -> true, FlatMonteCarloPicker.Mode.MAIN, reversed);
+        reversed.finish(control);
+        Assert.assertEquals(reversed.firstStatus, "SCORED");
+        Assert.assertSame(control.choice, elves);
+        Assert.assertFalse(forest.isTapped());
+        Assert.assertTrue(bears.getHostCard().isInZone(ZoneType.Hand));
+        Assert.assertTrue(elves.getHostCard().isInZone(ZoneType.Hand));
+    }
 }

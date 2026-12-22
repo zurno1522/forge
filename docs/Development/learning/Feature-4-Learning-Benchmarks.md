@@ -1755,16 +1755,29 @@ that attribution gap.
 
 ## F4-E4-T1-ST44 · Verify fallback after an unsuccessful copied play
 
-**Selected after ST43.** Trace the seat 3 turn 19 return to the
+Trace the seat 3 turn 19 return to the
 picker. Exercise a real copied first play that fails to apply while a
 second play can be scored. Verify the live choice, payment isolation,
 timing and fallback reason. Identify what V3 leaves unknown. Preserve
 the per-call format and live AI behavior.
 
+**ST44 complete.** On turn 19 the first attempt in the [seat 3 game](../assessments/F4-E4-T1/clash-search-rotation.json)
+spent 2.04 ms applying the main-phase play with no follow-up, score or
+deadline check. In `rolloutMain` this path returns null when
+`applySpellAbility` fails. The picker tried three rollouts but retained
+the heuristic because it lacked a score for the original choice.
+The [picker regression](../../../forge-gui-desktop/src/test/java/forge/ai/simulation/PickerTimingTest.java)
+isolates a failed payment and reverses the candidate order to verify
+that the alternative scores. All 23 focused simulation tests passed.
+V3 cannot tell a missing ability from a failed payment in the observed
+game. The fixture establishes fallback behavior only. No live
+legality failure was demonstrated. ST3 retains monitoring of non-time
+fallback frequency before adding finer diagnostics.
+
 ## F4-E4-T1-ST45 · Attribute repeated maximum-X work
 
-**Proposed under ST3 after ST44.** On an isolated diagnostic replay
-of the exposed seat 4 assignment, measure the count, elapsed time and
+**Selected under ST3 after ST44.** On one isolated diagnostic replay
+of the exposed seat 4 candidate assignment, measure the count, elapsed time and
 maximum X of mass removal evaluations, separating original games from
 rollouts. Preserve the original receipts and limits. Compare the total
 with elapsed game time without double counting nested evaluations.

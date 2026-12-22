@@ -104,9 +104,9 @@ challenge matchups can support development without proving comparable power.
     Both seat 4 games reached the gameplay limit.
 29. **F4-E4-T1-ST43 complete.** The [maximum-X stress check](Commander-Runner-Qualification.md#maximum-x-during-mass-removal)
     found multi-second payments on a large synthetic board.
-30. **F4-E4-T1-ST44 selected.** Verify fallback after a failed copied
-    play with a payable alternative. No local run is required.
-31. **F4-E4-T1-ST45 proposed.** Measure repeated maximum-X work on the
+30. **F4-E4-T1-ST44 complete.** [Copied play regression](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st44--verify-fallback-after-an-unsuccessful-copied-play)
+    verified heuristic fallback even with a payable alternative.
+31. **F4-E4-T1-ST45 selected.** Measure repeated maximum-X work on the
     exposed seat 4 assignment before changing payment or time limits.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
