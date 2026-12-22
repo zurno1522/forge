@@ -122,8 +122,12 @@ challenge matchups can support development without proving comparable power.
     ended before the earlier slow turn. Keep the current limits.
 38. **F4-E4-T1-ST52 complete.** [Vengeance cache correction](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st52--check-vengeance-replacement-cache-coherence)
     covers gaining and losing the subtype on a warmed state.
-39. **F4-E4-T1-ST53 selected.** Review layer and zone exclusions
-    during alternative-cost checks.
+39. **F4-E4-T1-ST53 complete.** [Early zone exclusion](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st53--reject-irrelevant-static-abilities-before-zone-checks)
+    changed random consumption in a custom condition. Reject that variant.
+40. **F4-E4-T1-ST54 selected.** Preserve live condition order and remove
+    only the implicit battlefield parse.
+41. **F4-E4-T1-ST55 selected.** Check the cost of commander presence
+    predicates independently of the zone change.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

@@ -1903,9 +1903,49 @@ tracks upstream review. ST53 remains next.
 
 ## F4-E4-T1-ST53 · Reject irrelevant static abilities before zone checks
 
-**Selected after ST52.** Review the stack-zone query used by
-alternative costs. Test whether cheap layer or default-zone exclusions
-can precede expensive continuous conditions. Preserve suppression,
-zone lists, conditional effects, null layers, ordering and live
-changes. Compare the original and trial in an isolated fixture. Do
-not cache answers across changes or claim a game speedup.
+**Complete for the trial.** The stack query in GameActionUtil calls
+GameAction.hasStaticAbilityAffectingZone. Among the 275 and 23 ST51
+samples directly inside that query, 234 and 4 were checking conditions,
+including 229 and 0 filtering cards. Only 11 and 4 were parsing zones.
+These are observed stacks. They do not identify which cards ran.
+
+A temporary native four-player fixture compared the original, moving
+layer and implicit battlefield exclusion before conditions, and replacing
+only the default zone parse with an enum comparison after conditions.
+Each board started with six Grizzly Bears per player. All three agreed
+for every ZoneType and each of null, ABILITIES and MODIFYPT. Median ns
+per Stack/ABILITIES query in two JVMs follow. Each rotated trial order
+over six warmup and nine measured batches of 2,000 per variant, reversing
+the rotation in the second JVM. These are isolated timings.
+
+| Added cards | Original | Early exclusion | Default enum only |
+| --- | ---: | ---: | ---: |
+| None | 1,364 / 1,055 | 919 / 3,186 | 1,492 / 926 |
+| Three Winged Slivers per player | 6,542 / 10,003 | 1,664 / 1,946 | 2,537 / 2,624 |
+| Jetmir, Nexus of Revels | 47,347 / 46,823 | 1,038 / 934 | 45,246 / 45,458 |
+| Flamekin Herald | 861 / 875 | 907 / 918 | 1,030 / 866 |
+
+**Review.** Reject early exclusion. A synthetic battlefield grant with
+a CheckSVar condition using Count$Random.1.2 produced false in all three
+queries but consumed one, zero and one draws respectively in both JVMs.
+This can change later draws without changing the immediate answer.
+No production change in ST53. Preserve condition order in ST54 before
+considering another approach to card filtering in ST55.
+
+## F4-E4-T1-ST54 · Preserve condition evaluation in zone queries
+
+**Selected first.** Keep conditions, layer checks and explicit zone
+parsing in order. Use the default enum directly only when AffectedZone
+is absent. Verify live changes, suppression, zone lists, null layers,
+random consumption and first match behavior in the engine. Avoid
+persistent caches and claims about whole-game times.
+
+## F4-E4-T1-ST55 · Check the commander property cost in presence tests
+
+**Selected after ST54.** Thunderfoot Baloth and Tyrant’s Familiar in
+the pinned pod use Card.IsCommander+YouOwn+YouCtrl. Test an earlier
+exact IsCommander comparison inside CardProperty, preserving phasing,
+ownership, control and per-card evaluation order. Compare the native
+stack query on representative boards with and without that predicate.
+Do not infer that either card caused the ST49 timeout. Retain only a
+safe and repeatable improvement.
