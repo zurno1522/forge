@@ -145,10 +145,12 @@ balanced-pod qualification and held-out results.
    them before launching either arm.
 3. ST60 run those 32 assignments serially. Preserve failures, verify
    parent receipts and never replace a result.
-4. ST61 compare completion, stage times, resources and failures by arm.
-5. ST62 reconcile search participation, fallbacks and rollout cost.
-6. ST63 propose operating limits and capacity based on observed cost.
-7. ST64 assess practical precision and feasibility for 7–14 days.
+4. ST65 complete. [Optional wait classification](../../../tools/commander-benchmark/README.md#check-ai-evaluation-timeouts)
+   distinguishes logged rollout and main-loop callers before ST61.
+5. ST61 compare completion, stage times, resources and failures by arm.
+6. ST62 reconcile search participation, fallbacks and rollout cost.
+7. ST63 propose operating limits and capacity based on observed cost.
+8. ST64 assess practical precision and feasibility for 7–14 days.
    Review the evidence before selecting any expansion.
 
 Review each step before proceeding. Preserve the current policies,

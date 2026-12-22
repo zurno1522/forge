@@ -2054,3 +2054,25 @@ all four before play, bringing the total to 80.
 eight pairs. Order 5 occurred twice by chance. Retain both draws.
 The 32 assignments give four independent blocks. No replays, held-out
 execution or adjustment to obtain a desired number of completions.
+
+## F4-E4-T1-ST65 · Identify callers of logged evaluation waits
+
+**Selected during ST60.** The second block has worker timeout samples
+from both a rollout and ordinary priority while both games finished.
+Before comparing arm reliability, distinguish these paths when the
+adjacent waiting stack permits it. Preserve unknowns, V1 and V2 outputs,
+and parent authority. Test nested waits, missing evidence, and
+interrupted or interleaved logs. Keep diagnostics separate from policy,
+training data, and scoring. No change to the running workload.
+
+**Complete.** The opt-in V3 reader identified one rollout wait in
+1/1/candidate and three main-loop waits in 1/2/candidate, matching
+manual inspection of the two logs. The rollout’s stack also includes
+the outer main loop. Use the innermost priority caller. The eight
+search report tests include parent-verified normal and timed-out games,
+interrupted and unrelated stacks, nested callers and absent logs.
+
+**Review.** The waiting trace and the sampled worker trace describe
+different threads. Adjacency can be lost in mixed output. Leave unknown
+paths unattributed. ST61 owns counts for the entire batch and ST62 owns
+actual picker counters. No outcome or historical report version changed.

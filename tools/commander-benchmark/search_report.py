@@ -16,23 +16,60 @@ FAILURE_PREFIX = b"Flat Monte Carlo rollout failed, using the heuristic choice i
 
 EVALUATION_MARKER = b"AI eval thread at timeout:"
 ABILITY_FRAME = re.compile(rb"\tat forge\.ai\.ability\.([A-Za-z0-9_$]+)\.")
+WAIT_HEADER = b"java.util.concurrent.TimeoutException"
+WAIT_FRAME = re.compile(rb"\tat (?:java\.base/)?([\w.$]+)\([^()\r\n]+\)")
+MAX_WAIT_FRAMES = 128
 
 
-def log_diagnostics(path, include_evaluations):
+def evaluation_caller(stack):
+    """Classify only a contiguous wait trace ending at the benchmark entry point."""
+    if (not stack or stack[:2] != [b"java.util.concurrent.FutureTask.get",
+                                   b"forge.ai.AiController.chooseSpellAbilitiesToPlayFromList"]
+            or stack[-1] != b"forge.view.CommanderBenchmarkChild.main"):
+        return "UNKNOWN"
+    # A rollout can itself be nested under mainLoopStep. Inspect the innermost
+    # player decision and its direct caller, never the sampled worker frames.
+    for decision, caller in zip(stack, stack[1:]):
+        if decision in (b"forge.ai.PlayerControllerAi.chooseSpellAbilityToPlay",
+                        b"forge.ai.PlayerControllerAi.chooseSpellAbilityToPlayWithContext"):
+            if caller == b"forge.ai.simulation.FlatMonteCarloPicker.playOut":
+                return "ROLLOUT"
+            if caller == b"forge.game.phase.PhaseHandler.mainLoopStep":
+                return "MAIN_LOOP"
+            break
+    return "UNKNOWN"
+
+
+def log_diagnostics(path, include_evaluations, *, evaluation_callers=False):
     # Optional local observations only. The parent authenticates child.jsonl, not child.log.
     failures = 0
     samples = []
     frames = None
+    waiting = None
     try:
         with path.open("rb") as stream:
             for line in stream:
                 failures += line.startswith(FAILURE_PREFIX)
-                if not include_evaluations:
+                if not (include_evaluations or evaluation_callers):
                     continue
-                if line.rstrip(b"\r\n") == EVALUATION_MARKER:
+                text = line.rstrip(b"\r\n")
+                if text == EVALUATION_MARKER:
                     frames = {"frames": 0, "firstAbilityHandler": None}
+                    if evaluation_callers:
+                        frames["caller"] = evaluation_caller(waiting)
+                        waiting = None
                     samples.append(frames)
-                elif frames is not None:
+                    continue
+                if evaluation_callers:
+                    if text == WAIT_HEADER:
+                        waiting = []
+                    elif waiting is not None:
+                        match = WAIT_FRAME.fullmatch(text)
+                        if match and len(waiting) < MAX_WAIT_FRAMES:
+                            waiting.append(match[1])
+                        else:
+                            waiting = None
+                if frames is not None:
                     # AiController prints up to 30 frames. A kill can truncate the sample.
                     if (frames["frames"] == 30 or not line.startswith(b"\tat ")
                             or not line.rstrip(b"\r\n").endswith(b")")):
@@ -59,7 +96,8 @@ def completed_search(work, slot, config, attempt):
             for row in activity if slot["policies"][row["seat"] - 1] == "M"]
 
 
-def summarize(plan, runs, *, evaluation_timeouts=False):
+def summarize(plan, runs, *, evaluation_timeouts=False, evaluation_callers=False):
+    evaluation_timeouts = evaluation_timeouts or evaluation_callers
     schedule = build_schedule(plan)
     base = runs / schedule["planDigest"]
     config = load_json(base / "config.json")
@@ -72,7 +110,10 @@ def summarize(plan, runs, *, evaluation_timeouts=False):
         work = base / key
         attempt = attempts.get(key)
         status = attempt["result"]["status"] if attempt else "MISSING_RECEIPT"
-        failures, samples = log_diagnostics(work / "child.log", evaluation_timeouts) if attempt else (None, None)
+        failures = samples = None
+        if attempt:
+            failures, samples = log_diagnostics(work / "child.log", evaluation_timeouts,
+                                                evaluation_callers=evaluation_callers)
         rows.append({"id": key, "arm": slot["arm"], "status": status,
                      "searchSeats": completed_search(work, slot, config, attempt) if status == "NORMAL" else None,
                      "unverifiedFailureLines": failures})
@@ -100,11 +141,17 @@ def summarize(plan, runs, *, evaluation_timeouts=False):
             sampled = [g for g in games if g["unverifiedEvaluationTimeouts"]]
             arms[arm]["gamesWithEvaluationTimeoutsByStatus"] = dict(Counter(g["status"] for g in sampled))
             arms[arm]["evaluationTimeoutMarkers"] = sum(len(g["unverifiedEvaluationTimeouts"]) for g in sampled)
+            if evaluation_callers:
+                arms[arm]["evaluationTimeoutMarkersByCaller"] = dict(Counter(
+                    sample["caller"] for g in sampled for sample in g["unverifiedEvaluationTimeouts"]))
     version = "COMMANDER_SEARCH_REPORT_V2" if evaluation_timeouts else "COMMANDER_SEARCH_REPORT_V1"
     caveat = "Unverified messages capped at five per JVM. Neither messages nor returned reasons count all exceptions."
     if evaluation_timeouts:
         caveat = ("Picker messages are capped at five per JVM. Worker samples are separate, unverified and possibly "
                   "incomplete. Neither measure determines game status or timeout cause.")
+    if evaluation_callers:
+        version = "COMMANDER_SEARCH_REPORT_V3"
+        caveat += " Caller labels describe adjacent wait stacks only and do not identify the player."
     return {"version": version, "planDigest": schedule["planDigest"],
             "partition": plan["partition"], "condition": plan["condition"],
             "logCaveat": caveat,
@@ -117,8 +164,12 @@ if __name__ == "__main__":
     parser.add_argument("runs", type=Path)
     parser.add_argument("--evaluation-timeouts", action="store_true",
                         help="include unverified AI worker stack samples in the V2 report")
+    parser.add_argument("--evaluation-callers", action="store_true",
+                        help="include worker samples and unverified waiting paths in the V3 report")
     args = parser.parse_args()
     try:
-        print(json.dumps(summarize(load_json(args.plan), args.runs, evaluation_timeouts=args.evaluation_timeouts), indent=2, allow_nan=False))
+        result = summarize(load_json(args.plan), args.runs, evaluation_timeouts=args.evaluation_timeouts,
+                           evaluation_callers=args.evaluation_callers)
+        print(json.dumps(result, indent=2, allow_nan=False))
     except (KeyError, TypeError, ValueError, OSError, OverflowError) as error:
         parser.exit(2, f"{error}\n")

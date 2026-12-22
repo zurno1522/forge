@@ -118,3 +118,59 @@ class SearchReportTest(SlotFixture):
         report = summarize(self.plan, self.work / "runs", evaluation_timeouts=True)
         self.assertIsNone(report["games"][0]["unverifiedEvaluationTimeouts"])
         self.assertEqual(report["arms"]["candidate"]["logsObserved"], 0)
+
+    def test_wait_path_uses_innermost_decision_and_never_changes_scoring(self):
+        self.configure("normal")
+        self.assertEqual(self.run_attempt().returncode, 0)
+        work = self.slot("0/0/candidate")
+        original = self.report()
+        wait = (b"java.util.concurrent.TimeoutException\n"
+                b"\tat java.base/java.util.concurrent.FutureTask.get(FutureTask.java:204)\n"
+                b"\tat forge.ai.AiController.chooseSpellAbilitiesToPlayFromList(AiController.java:3526)\n")
+        rollout = (b"\tat forge.ai.PlayerControllerAi.chooseSpellAbilityToPlay(PlayerControllerAi.java:1294)\n"
+                   b"\tat forge.ai.simulation.FlatMonteCarloPicker.playOut(FlatMonteCarloPicker.java:2468)\n")
+        outer = (b"\tat forge.ai.PlayerControllerAi.chooseSpellAbilityToPlayWithContext(PlayerControllerAi.java:1300)\n"
+                 b"\tat forge.game.phase.PhaseHandler.mainLoopStep(PhaseHandler.java:1262)\n"
+                 b"\tat forge.view.CommanderBenchmarkChild.main(CommanderBenchmarkChild.java:48)\n")
+        marker = b"AI eval thread at timeout:\n"
+        worker = b"\tat forge.ai.ability.CountersPutAi.canPlay(CountersPutAi.java:17)\n"
+        # The first sampled worker even contains a rollout frame. Only the preceding wait counts.
+        log = wait + outer + marker + worker + rollout + wait + rollout + outer + marker + worker
+        (work / "child.log").write_bytes(log.replace(b"\n", b"\r\n"))
+        v3 = summarize(self.plan, self.work / "runs", evaluation_callers=True)
+        self.assertEqual(v3["version"], "COMMANDER_SEARCH_REPORT_V3")
+        self.assertEqual(v3["games"][0]["unverifiedEvaluationTimeouts"], [
+            dict(frames=3, firstAbilityHandler="CountersPutAi", caller="MAIN_LOOP"),
+            dict(frames=1, firstAbilityHandler="CountersPutAi", caller="ROLLOUT")])
+        self.assertEqual(v3["arms"]["candidate"]["evaluationTimeoutMarkersByCaller"],
+                         {"MAIN_LOOP": 1, "ROLLOUT": 1})
+        self.assertEqual(v3["games"][0]["status"], "NORMAL")
+        self.assertEqual(v3["games"][0]["searchSeats"], original["games"][0]["searchSeats"])
+        self.assertEqual(self.report(), original)
+        v2 = summarize(self.plan, self.work / "runs", evaluation_timeouts=True)
+        self.assertNotIn("caller", v2["games"][0]["unverifiedEvaluationTimeouts"][0])
+        self.assertNotIn("evaluationTimeoutMarkersByCaller", v2["arms"]["candidate"])
+
+    def test_incomplete_or_unrelated_wait_cannot_attribute_an_evaluation_marker(self):
+        self.configure("v2-timeout")
+        self.assertEqual(self.run_attempt().returncode, 1)
+        log = self.slot("0/0/candidate") / "child.log"
+        wait = (b"java.util.concurrent.TimeoutException\n"
+                b"\tat java.util.concurrent.FutureTask.get(FutureTask.java:204)\n"
+                b"\tat forge.ai.AiController.chooseSpellAbilitiesToPlayFromList(AiController.java:3526)\n"
+                b"\tat forge.ai.PlayerControllerAi.chooseSpellAbilityToPlay(PlayerControllerAi.java:1294)\n"
+                b"\tat forge.ai.simulation.FlatMonteCarloPicker.playOut(FlatMonteCarloPicker.java:2468)\n")
+        end = b"\tat forge.view.CommanderBenchmarkChild.main(CommanderBenchmarkChild.java:48)\n"
+        marker = b"AI eval thread at timeout:\n"
+        log.write_bytes(wait + marker + wait + end + b"interleaved message\n" + marker
+                        + wait.replace(b"FutureTask.get", b"Other.get") + end + marker
+                        + wait + end + marker + marker)
+        report = summarize(self.plan, self.work / "runs", evaluation_callers=True)
+        game = report["games"][0]
+        self.assertEqual([s["caller"] for s in game["unverifiedEvaluationTimeouts"]],
+                         ["UNKNOWN", "UNKNOWN", "UNKNOWN", "ROLLOUT", "UNKNOWN"])
+        self.assertEqual(game["status"], "TIMEOUT")
+        self.assertIsNone(game["searchSeats"])
+        log.unlink()
+        missing = summarize(self.plan, self.work / "runs", evaluation_callers=True)
+        self.assertIsNone(missing["games"][0]["unverifiedEvaluationTimeouts"])

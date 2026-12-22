@@ -585,3 +585,20 @@ evidence was available for a published attempt.
 contributes only once to `gamesWithEvaluationTimeoutsByStatus`. A worker
 can time out during normal play. For the actual game or process deadline,
 consult the [paired report](#check-paired-completion-and-deadlines).
+
+To distinguish logged waits during a rollout from main-loop waits,
+request the V3 report. It includes the V2 worker information.
+
+```bash
+python3 -B tools/commander-benchmark/search_report.py plan.json runs --evaluation-callers
+```
+
+Each marker adds a `caller` label. `ROLLOUT` means FlatMonteCarloPicker.playOut
+called the innermost priority decision. `MAIN_LOOP` means PhaseHandler.mainLoopStep
+did. Both may occur on one stack. The reader uses only the waiting thread’s
+TimeoutException immediately before a worker marker, requiring contiguous
+frames through CommanderBenchmarkChild.main. Missing, interrupted, unfamiliar
+and overlong traces (more than 128 frames) yield `UNKNOWN`. Missing logs
+still yield null. Each arm sums labels in `evaluationTimeoutMarkersByCaller`.
+These unverified messages identify neither the player nor the reason for
+a slow evaluation. The parent receipt remains authoritative for outcomes.
