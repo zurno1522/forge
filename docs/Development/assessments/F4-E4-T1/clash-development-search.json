@@ -1,0 +1,1397 @@
+{
+  "planDigest": "7b9e4f0808b265af46ff706b094a2fa2b5bcb7e2b3ce85ec130731087ff174fa",
+  "scope": "ST62 verified final counters and observed picker returns. Global turn 25 begins the late window. Stage durations cover the first attempted rollout only.",
+  "games": [
+    {
+      "id": "0/0/candidate",
+      "turns": 33,
+      "progressSha256": "752839b20cf22b2ba418268a6f09e8952ae6918057d38f962f0845cf548cc32d",
+      "finalSearchVerified": true,
+      "coverage": "COMPLETE",
+      "before": {
+        "returned": 3,
+        "decidedByRollouts": 1,
+        "rollouts": 4,
+        "reasons": {
+          "kept-heuristic": 1,
+          "too-slow": 2
+        },
+        "gates": {
+          "ALLOWED": 1,
+          "TIME": 2
+        },
+        "timeStopsPastLimit": 0,
+        "firstStatuses": {
+          "SCORED": 3
+        },
+        "firstNanos": 1557872188,
+        "copyNanos": 539625452,
+        "followUpNanos": 292246694
+      },
+      "fromTurn": {
+        "returned": 2,
+        "decidedByRollouts": 0,
+        "rollouts": 2,
+        "reasons": {
+          "too-slow": 2
+        },
+        "gates": {
+          "TIME": 2
+        },
+        "timeStopsPastLimit": 1,
+        "firstStatuses": {
+          "ROLLOUT_LIMIT": 1,
+          "SCORED": 1
+        },
+        "firstNanos": 1776195284,
+        "copyNanos": 258964734,
+        "followUpNanos": 1108264927
+      }
+    },
+    {
+      "id": "0/0/control",
+      "turns": 34,
+      "progressSha256": "482dc44ed1440cf251a703341faa36bad30118cfdb0be64bcbd0cb658c48794b",
+      "finalSearchVerified": true,
+      "coverage": "HEURISTIC",
+      "before": null,
+      "fromTurn": null
+    },
+    {
+      "id": "0/1/control",
+      "turns": 41,
+      "progressSha256": "f0443076ae767e5cedd5d6964bdacc2ee739d707b6274e63302f9e218a123826",
+      "finalSearchVerified": true,
+      "coverage": "HEURISTIC",
+      "before": null,
+      "fromTurn": null
+    },
+    {
+      "id": "0/1/candidate",
+      "turns": 47,
+      "progressSha256": "6c18c51e83c6712bde2574459e2031813050d17d392b21e80a83eb5cee23548e",
+      "finalSearchVerified": true,
+      "coverage": "COMPLETE",
+      "before": {
+        "returned": 19,
+        "decidedByRollouts": 9,
+        "rollouts": 34,
+        "reasons": {
+          "too-slow": 10,
+          "kept-heuristic": 2,
+          "hold": 7
+        },
+        "gates": {
+          "TIME": 10,
+          "ALLOWED": 9
+        },
+        "timeStopsPastLimit": 3,
+        "firstStatuses": {
+          "SCORED": 17,
+          "ROLLOUT_LIMIT": 2
+        },
+        "firstNanos": 10739165092,
+        "copyNanos": 3261983409,
+        "followUpNanos": 5534701437
+      },
+      "fromTurn": {
+        "returned": 24,
+        "decidedByRollouts": 16,
+        "rollouts": 46,
+        "reasons": {
+          "override": 4,
+          "kept-heuristic": 4,
+          "too-slow": 7,
+          "hold": 6,
+          "wins": 2,
+          "single-candidate": 1
+        },
+        "gates": {
+          "ALLOWED": 14,
+          "TIME": 7,
+          "NOT_REACHED": 3
+        },
+        "timeStopsPastLimit": 1,
+        "firstStatuses": {
+          "SCORED": 23
+        },
+        "firstNanos": 6276522515,
+        "copyNanos": 1391596833,
+        "followUpNanos": 3129273672
+      }
+    },
+    {
+      "id": "0/2/candidate",
+      "turns": 33,
+      "progressSha256": "f05350e107313ea13982eaadd9e29b95dd0a1e225859c8834ed23b43c0cb6324",
+      "finalSearchVerified": true,
+      "coverage": "COMPLETE",
+      "before": {
+        "returned": 13,
+        "decidedByRollouts": 9,
+        "rollouts": 24,
+        "reasons": {
+          "too-slow": 4,
+          "kept-heuristic": 5,
+          "hold": 2,
+          "override": 2
+        },
+        "gates": {
+          "TIME": 4,
+          "ALLOWED": 9
+        },
+        "timeStopsPastLimit": 0,
+        "firstStatuses": {
+          "SCORED": 13
+        },
+        "firstNanos": 4970646186,
+        "copyNanos": 1711251548,
+        "followUpNanos": 2058519532
+      },
+      "fromTurn": {
+        "returned": 7,
+        "decidedByRollouts": 4,
+        "rollouts": 11,
+        "reasons": {
+          "hold": 2,
+          "kept-heuristic": 1,
+          "override": 1,
+          "too-slow": 3
+        },
+        "gates": {
+          "ALLOWED": 4,
+          "TIME": 3
+        },
+        "timeStopsPastLimit": 2,
+        "firstStatuses": {
+          "SCORED": 7
+        },
+        "firstNanos": 3829146322,
+        "copyNanos": 937418476,
+        "followUpNanos": 2156211012
+      }
+    },
+    {
+      "id": "0/2/control",
+      "turns": 39,
+      "progressSha256": "264d05003df16c5c3acfd0b4fdbeed5199d5093147b8221472e141ffe81278b2",
+      "finalSearchVerified": true,
+      "coverage": "HEURISTIC",
+      "before": null,
+      "fromTurn": null
+    },
+    {
+      "id": "0/3/control",
+      "turns": 39,
+      "progressSha256": "f51f3e53818ba59bae0676788eb522cd5a34c41d84d34f47ad39660a7e7d8ae5",
+      "finalSearchVerified": true,
+      "coverage": "HEURISTIC",
+      "before": null,
+      "fromTurn": null
+    },
+    {
+      "id": "0/3/candidate",
+      "turns": 38,
+      "progressSha256": "7f9be28bef15fb16ae16bcf36271104304ddd5b7b36878d6e43e7a52a935d0e8",
+      "finalSearchVerified": true,
+      "coverage": "COMPLETE",
+      "before": {
+        "returned": 6,
+        "decidedByRollouts": 3,
+        "rollouts": 9,
+        "reasons": {
+          "too-slow": 3,
+          "hold": 1,
+          "kept-heuristic": 2
+        },
+        "gates": {
+          "TIME": 3,
+          "ALLOWED": 3
+        },
+        "timeStopsPastLimit": 2,
+        "firstStatuses": {
+          "SCORED": 4,
+          "ROLLOUT_LIMIT": 2
+        },
+        "firstNanos": 3394590368,
+        "copyNanos": 1001178226,
+        "followUpNanos": 1827447837
+      },
+      "fromTurn": {
+        "returned": 7,
+        "decidedByRollouts": 2,
+        "rollouts": 9,
+        "reasons": {
+          "override": 1,
+          "too-slow": 5,
+          "kept-heuristic": 1
+        },
+        "gates": {
+          "ALLOWED": 2,
+          "TIME": 5
+        },
+        "timeStopsPastLimit": 4,
+        "firstStatuses": {
+          "SCORED": 3,
+          "ROLLOUT_LIMIT": 4
+        },
+        "firstNanos": 5475934777,
+        "copyNanos": 980610456,
+        "followUpNanos": 3467301450
+      }
+    },
+    {
+      "id": "1/0/candidate",
+      "turns": 41,
+      "progressSha256": "6c60e1cbdbba73ea57ea65c081d240abef32599c14227898a2ec21f55d9c7989",
+      "finalSearchVerified": true,
+      "coverage": "COMPLETE",
+      "before": {
+        "returned": 4,
+        "decidedByRollouts": 1,
+        "rollouts": 5,
+        "reasons": {
+          "too-slow": 3,
+          "kept-heuristic": 1
+        },
+        "gates": {
+          "TIME": 3,
+          "ALLOWED": 1
+        },
+        "timeStopsPastLimit": 1,
+        "firstStatuses": {
+          "SCORED": 4
+        },
+        "firstNanos": 2461334625,
+        "copyNanos": 775316723,
+        "followUpNanos": 1056674690
+      },
+      "fromTurn": {
+        "returned": 6,
+        "decidedByRollouts": 1,
+        "rollouts": 7,
+        "reasons": {
+          "too-slow": 5,
+          "kept-heuristic": 1
+        },
+        "gates": {
+          "TIME": 5,
+          "ALLOWED": 1
+        },
+        "timeStopsPastLimit": 4,
+        "firstStatuses": {
+          "SCORED": 2,
+          "ROLLOUT_LIMIT": 4
+        },
+        "firstNanos": 5191283017,
+        "copyNanos": 561340798,
+        "followUpNanos": 3573692885
+      }
+    },
+    {
+      "id": "1/0/control",
+      "turns": 48,
+      "progressSha256": "adfe02456e3699d3f4ce3724801ae7c2761efad53f8592c8f2647bda86b7e8a3",
+      "finalSearchVerified": true,
+      "coverage": "HEURISTIC",
+      "before": null,
+      "fromTurn": null
+    },
+    {
+      "id": "1/1/control",
+      "turns": 48,
+      "progressSha256": "02084a8da570be7abf47fc78795e542ab89e5a206b417df227aebf087adee3d4",
+      "finalSearchVerified": true,
+      "coverage": "HEURISTIC",
+      "before": null,
+      "fromTurn": null
+    },
+    {
+      "id": "1/1/candidate",
+      "turns": 40,
+      "progressSha256": "f651f485ed58b501c7fd667c20e96ee3d5368d3d77303e41652d84f1ad62c9ad",
+      "finalSearchVerified": true,
+      "coverage": "COMPLETE",
+      "before": {
+        "returned": 7,
+        "decidedByRollouts": 0,
+        "rollouts": 7,
+        "reasons": {
+          "too-slow": 7
+        },
+        "gates": {
+          "TIME": 7
+        },
+        "timeStopsPastLimit": 2,
+        "firstStatuses": {
+          "ROLLOUT_LIMIT": 2,
+          "SCORED": 5
+        },
+        "firstNanos": 5629215159,
+        "copyNanos": 2946111240,
+        "followUpNanos": 1514921710
+      },
+      "fromTurn": {
+        "returned": 12,
+        "decidedByRollouts": 2,
+        "rollouts": 14,
+        "reasons": {
+          "too-slow": 8,
+          "deadline": 1,
+          "hold": 2,
+          "heuristic-unsimulatable": 1
+        },
+        "gates": {
+          "TIME": 8,
+          "NOT_REACHED": 1,
+          "ALLOWED": 3
+        },
+        "timeStopsPastLimit": 5,
+        "firstStatuses": {
+          "SCORED": 10,
+          "AI_DEADLINE": 1,
+          "NO_SCORE": 1
+        },
+        "firstNanos": 11358787177,
+        "copyNanos": 1299383270,
+        "followUpNanos": 7101281595
+      }
+    },
+    {
+      "id": "1/2/candidate",
+      "turns": 43,
+      "progressSha256": "5687233c0e8b65c9d2afb310a98a7b5ba6aeefcce93be34c86ec0533030ea325",
+      "finalSearchVerified": true,
+      "coverage": "COMPLETE",
+      "before": {
+        "returned": 4,
+        "decidedByRollouts": 0,
+        "rollouts": 4,
+        "reasons": {
+          "too-slow": 4
+        },
+        "gates": {
+          "TIME": 4
+        },
+        "timeStopsPastLimit": 1,
+        "firstStatuses": {
+          "SCORED": 3,
+          "ROLLOUT_LIMIT": 1
+        },
+        "firstNanos": 3129810944,
+        "copyNanos": 1331496476,
+        "followUpNanos": 1144017793
+      },
+      "fromTurn": {
+        "returned": 2,
+        "decidedByRollouts": 0,
+        "rollouts": 2,
+        "reasons": {
+          "too-slow": 2
+        },
+        "gates": {
+          "TIME": 2
+        },
+        "timeStopsPastLimit": 2,
+        "firstStatuses": {
+          "SCORED": 2
+        },
+        "firstNanos": 3550685227,
+        "copyNanos": 405180434,
+        "followUpNanos": 1014413711
+      }
+    },
+    {
+      "id": "1/2/control",
+      "turns": 42,
+      "progressSha256": "804a1d0cb7b010f2e47265eb0bbe04e1c9463529d58b3db6ee9a1d5f1fef0df1",
+      "finalSearchVerified": true,
+      "coverage": "HEURISTIC",
+      "before": null,
+      "fromTurn": null
+    },
+    {
+      "id": "1/3/control",
+      "turns": 31,
+      "progressSha256": "5721783120084051035dd57cc6c57c3845afa36ca4196aee445b21d346f51849",
+      "finalSearchVerified": true,
+      "coverage": "HEURISTIC",
+      "before": null,
+      "fromTurn": null
+    },
+    {
+      "id": "1/3/candidate",
+      "turns": 36,
+      "progressSha256": "bd354a397765f92af641abbcc92fddead40f0ee5e113e50bd7b786fd16297f12",
+      "finalSearchVerified": true,
+      "coverage": "COMPLETE",
+      "before": {
+        "returned": 21,
+        "decidedByRollouts": 17,
+        "rollouts": 59,
+        "reasons": {
+          "kept-heuristic": 7,
+          "hold": 8,
+          "too-slow": 3,
+          "override": 2,
+          "heuristic-unsimulatable": 1
+        },
+        "gates": {
+          "ALLOWED": 18,
+          "TIME": 3
+        },
+        "timeStopsPastLimit": 2,
+        "firstStatuses": {
+          "SCORED": 18,
+          "ROLLOUT_LIMIT": 2,
+          "REVALIDATION_FAILED": 1
+        },
+        "firstNanos": 5021511871,
+        "copyNanos": 1625371008,
+        "followUpNanos": 2455951083
+      },
+      "fromTurn": {
+        "returned": 3,
+        "decidedByRollouts": 3,
+        "rollouts": 8,
+        "reasons": {
+          "override": 2,
+          "kept-heuristic": 1
+        },
+        "gates": {
+          "ALLOWED": 3
+        },
+        "timeStopsPastLimit": 0,
+        "firstStatuses": {
+          "SCORED": 3
+        },
+        "firstNanos": 382056038,
+        "copyNanos": 104533244,
+        "followUpNanos": 44085924
+      }
+    },
+    {
+      "id": "2/0/control",
+      "turns": 35,
+      "progressSha256": "a686a4ab4ac597cfc97cd6e4f537387b07c46365f193d1fd38e673536594546c",
+      "finalSearchVerified": true,
+      "coverage": "HEURISTIC",
+      "before": null,
+      "fromTurn": null
+    },
+    {
+      "id": "2/0/candidate",
+      "turns": 38,
+      "progressSha256": "dfcceffbe423e28e2b6cbbce27cec54e49d9230c0c167086b4414d86bfcb4312",
+      "finalSearchVerified": true,
+      "coverage": "COMPLETE",
+      "before": {
+        "returned": 17,
+        "decidedByRollouts": 7,
+        "rollouts": 28,
+        "reasons": {
+          "too-slow": 10,
+          "kept-heuristic": 3,
+          "override": 1,
+          "hold": 3
+        },
+        "gates": {
+          "TIME": 10,
+          "ALLOWED": 7
+        },
+        "timeStopsPastLimit": 3,
+        "firstStatuses": {
+          "SCORED": 15,
+          "ROLLOUT_LIMIT": 2
+        },
+        "firstNanos": 11592270732,
+        "copyNanos": 2174619347,
+        "followUpNanos": 7755071947
+      },
+      "fromTurn": {
+        "returned": 16,
+        "decidedByRollouts": 10,
+        "rollouts": 34,
+        "reasons": {
+          "hold": 7,
+          "too-slow": 6,
+          "wins": 3
+        },
+        "gates": {
+          "ALLOWED": 8,
+          "TIME": 6,
+          "NOT_REACHED": 2
+        },
+        "timeStopsPastLimit": 4,
+        "firstStatuses": {
+          "SCORED": 12,
+          "ROLLOUT_LIMIT": 4
+        },
+        "firstNanos": 13570451131,
+        "copyNanos": 730862343,
+        "followUpNanos": 12454814355
+      }
+    },
+    {
+      "id": "2/1/candidate",
+      "turns": 39,
+      "progressSha256": "517cceb05eba64abb27ee960f3999f091faa8d9801f48f1a8548dd28a6729d0e",
+      "finalSearchVerified": true,
+      "coverage": "COMPLETE",
+      "before": {
+        "returned": 9,
+        "decidedByRollouts": 8,
+        "rollouts": 21,
+        "reasons": {
+          "too-slow": 1,
+          "kept-heuristic": 5,
+          "override": 3
+        },
+        "gates": {
+          "TIME": 1,
+          "ALLOWED": 8
+        },
+        "timeStopsPastLimit": 0,
+        "firstStatuses": {
+          "SCORED": 9
+        },
+        "firstNanos": 2629907754,
+        "copyNanos": 1166960381,
+        "followUpNanos": 838709594
+      },
+      "fromTurn": {
+        "returned": 6,
+        "decidedByRollouts": 1,
+        "rollouts": 7,
+        "reasons": {
+          "too-slow": 5,
+          "hold": 1
+        },
+        "gates": {
+          "TIME": 5,
+          "ALLOWED": 1
+        },
+        "timeStopsPastLimit": 2,
+        "firstStatuses": {
+          "SCORED": 6
+        },
+        "firstNanos": 3970195799,
+        "copyNanos": 582770957,
+        "followUpNanos": 2140654532
+      }
+    },
+    {
+      "id": "2/1/control",
+      "turns": 41,
+      "progressSha256": "6887178cbc11941f39ce160323c354182277a52c68e082591b062acbcadc4cd8",
+      "finalSearchVerified": true,
+      "coverage": "HEURISTIC",
+      "before": null,
+      "fromTurn": null
+    },
+    {
+      "id": "2/2/control",
+      "turns": 33,
+      "progressSha256": "e7c5b85bed47dbe8ed273eddcc6c5486b43e67ae029cfe3c09fce6b662cec519",
+      "finalSearchVerified": true,
+      "coverage": "HEURISTIC",
+      "before": null,
+      "fromTurn": null
+    },
+    {
+      "id": "2/2/candidate",
+      "turns": 35,
+      "progressSha256": "3d8af1ce19f40dbd9db46e608722dac9bb53edd7bdb61cd59cc5155634fe1639",
+      "finalSearchVerified": true,
+      "coverage": "COMPLETE",
+      "before": {
+        "returned": 6,
+        "decidedByRollouts": 5,
+        "rollouts": 11,
+        "reasons": {
+          "too-slow": 1,
+          "override": 2,
+          "kept-heuristic": 3
+        },
+        "gates": {
+          "TIME": 1,
+          "ALLOWED": 5
+        },
+        "timeStopsPastLimit": 0,
+        "firstStatuses": {
+          "SCORED": 6
+        },
+        "firstNanos": 2045975990,
+        "copyNanos": 855122017,
+        "followUpNanos": 737492952
+      },
+      "fromTurn": {
+        "returned": 11,
+        "decidedByRollouts": 9,
+        "rollouts": 24,
+        "reasons": {
+          "hold": 5,
+          "too-slow": 1,
+          "kept-heuristic": 4,
+          "heuristic-unsimulatable": 1
+        },
+        "gates": {
+          "ALLOWED": 10,
+          "TIME": 1
+        },
+        "timeStopsPastLimit": 0,
+        "firstStatuses": {
+          "SCORED": 10,
+          "NO_SCORE": 1
+        },
+        "firstNanos": 2390470602,
+        "copyNanos": 779396823,
+        "followUpNanos": 945968091
+      }
+    },
+    {
+      "id": "2/3/candidate",
+      "turns": 48,
+      "progressSha256": "eb2211b168c76dfef452822e80d3eacf9a6dff024f7b0675af6463dff035ab50",
+      "finalSearchVerified": true,
+      "coverage": "COMPLETE",
+      "before": {
+        "returned": 6,
+        "decidedByRollouts": 5,
+        "rollouts": 11,
+        "reasons": {
+          "too-slow": 1,
+          "kept-heuristic": 4,
+          "override": 1
+        },
+        "gates": {
+          "TIME": 1,
+          "ALLOWED": 5
+        },
+        "timeStopsPastLimit": 0,
+        "firstStatuses": {
+          "SCORED": 6
+        },
+        "firstNanos": 1759380606,
+        "copyNanos": 774394421,
+        "followUpNanos": 529864731
+      },
+      "fromTurn": {
+        "returned": 15,
+        "decidedByRollouts": 10,
+        "rollouts": 29,
+        "reasons": {
+          "kept-heuristic": 2,
+          "hold": 6,
+          "override": 2,
+          "too-slow": 5
+        },
+        "gates": {
+          "ALLOWED": 10,
+          "TIME": 5
+        },
+        "timeStopsPastLimit": 2,
+        "firstStatuses": {
+          "SCORED": 14,
+          "ROLLOUT_LIMIT": 1
+        },
+        "firstNanos": 6323368351,
+        "copyNanos": 1392881684,
+        "followUpNanos": 3415973642
+      }
+    },
+    {
+      "id": "2/3/control",
+      "turns": 45,
+      "progressSha256": "25de2c535a9856717ede2532808df5f4dd1a64c8c7d996d70dd012c494162bf2",
+      "finalSearchVerified": true,
+      "coverage": "HEURISTIC",
+      "before": null,
+      "fromTurn": null
+    },
+    {
+      "id": "3/0/candidate",
+      "turns": 45,
+      "progressSha256": "69c03e844a12226971be7226edfc980098c852e20c87075f264ba4755d9819dc",
+      "finalSearchVerified": true,
+      "coverage": "COMPLETE",
+      "before": {
+        "returned": 11,
+        "decidedByRollouts": 7,
+        "rollouts": 21,
+        "reasons": {
+          "too-slow": 4,
+          "kept-heuristic": 5,
+          "hold": 1,
+          "target-override": 1
+        },
+        "gates": {
+          "TIME": 4,
+          "ALLOWED": 7
+        },
+        "timeStopsPastLimit": 0,
+        "firstStatuses": {
+          "SCORED": 11
+        },
+        "firstNanos": 3825792966,
+        "copyNanos": 1577769612,
+        "followUpNanos": 1525346346
+      },
+      "fromTurn": {
+        "returned": 16,
+        "decidedByRollouts": 13,
+        "rollouts": 37,
+        "reasons": {
+          "kept-heuristic": 5,
+          "too-slow": 3,
+          "hold": 5,
+          "override": 3
+        },
+        "gates": {
+          "ALLOWED": 13,
+          "TIME": 3
+        },
+        "timeStopsPastLimit": 1,
+        "firstStatuses": {
+          "SCORED": 15,
+          "ROLLOUT_LIMIT": 1
+        },
+        "firstNanos": 3976611834,
+        "copyNanos": 1347453359,
+        "followUpNanos": 1312244000
+      }
+    },
+    {
+      "id": "3/0/control",
+      "turns": 41,
+      "progressSha256": "a678e35759754af0012f83e5d79570ed2dfa85655f7a3533e05dd0852fc629d6",
+      "finalSearchVerified": true,
+      "coverage": "HEURISTIC",
+      "before": null,
+      "fromTurn": null
+    },
+    {
+      "id": "3/1/control",
+      "turns": 38,
+      "progressSha256": "1a4a25208928e5d706e6a40758e5fa7726e75936cf27a80ac6733bf1907519a7",
+      "finalSearchVerified": true,
+      "coverage": "HEURISTIC",
+      "before": null,
+      "fromTurn": null
+    },
+    {
+      "id": "3/1/candidate",
+      "turns": 50,
+      "progressSha256": "012d3655b55e2c71607fb0590d6700635add811aa7c6b67cbadf5db611b347fd",
+      "finalSearchVerified": true,
+      "coverage": "COMPLETE",
+      "before": {
+        "returned": 7,
+        "decidedByRollouts": 5,
+        "rollouts": 12,
+        "reasons": {
+          "kept-heuristic": 4,
+          "too-slow": 2,
+          "hold": 1
+        },
+        "gates": {
+          "ALLOWED": 5,
+          "TIME": 2
+        },
+        "timeStopsPastLimit": 1,
+        "firstStatuses": {
+          "SCORED": 6,
+          "ROLLOUT_LIMIT": 1
+        },
+        "firstNanos": 3126846690,
+        "copyNanos": 1033318507,
+        "followUpNanos": 1345882500
+      },
+      "fromTurn": {
+        "returned": 21,
+        "decidedByRollouts": 11,
+        "rollouts": 34,
+        "reasons": {
+          "kept-heuristic": 3,
+          "too-slow": 10,
+          "hold": 8
+        },
+        "gates": {
+          "ALLOWED": 11,
+          "TIME": 10
+        },
+        "timeStopsPastLimit": 6,
+        "firstStatuses": {
+          "SCORED": 18,
+          "ROLLOUT_LIMIT": 3
+        },
+        "firstNanos": 12136662882,
+        "copyNanos": 1696451958,
+        "followUpNanos": 8578787953
+      }
+    },
+    {
+      "id": "3/2/candidate",
+      "turns": 36,
+      "progressSha256": "45c21ec312177012fb73724e70bcfb797fe6bf81302d6f8fbe77a95f2aa535ed",
+      "finalSearchVerified": true,
+      "coverage": "COMPLETE",
+      "before": {
+        "returned": 8,
+        "decidedByRollouts": 4,
+        "rollouts": 13,
+        "reasons": {
+          "too-slow": 3,
+          "kept-heuristic": 4,
+          "heuristic-unsimulatable": 1
+        },
+        "gates": {
+          "TIME": 3,
+          "ALLOWED": 5
+        },
+        "timeStopsPastLimit": 0,
+        "firstStatuses": {
+          "SCORED": 7,
+          "NO_SCORE": 1
+        },
+        "firstNanos": 2882199348,
+        "copyNanos": 1091085353,
+        "followUpNanos": 1043859274
+      },
+      "fromTurn": {
+        "returned": 3,
+        "decidedByRollouts": 1,
+        "rollouts": 4,
+        "reasons": {
+          "too-slow": 2,
+          "hold": 1
+        },
+        "gates": {
+          "TIME": 2,
+          "ALLOWED": 1
+        },
+        "timeStopsPastLimit": 2,
+        "firstStatuses": {
+          "ROLLOUT_LIMIT": 2,
+          "SCORED": 1
+        },
+        "firstNanos": 1545279487,
+        "copyNanos": 291391144,
+        "followUpNanos": 628107939
+      }
+    },
+    {
+      "id": "3/2/control",
+      "turns": 30,
+      "progressSha256": "b2f4b7c309164fc16d705f5c0ecede7a0f0a2536cedff9810f5f5544cf914f4d",
+      "finalSearchVerified": true,
+      "coverage": "HEURISTIC",
+      "before": null,
+      "fromTurn": null
+    },
+    {
+      "id": "3/3/control",
+      "turns": 42,
+      "progressSha256": "121beac012e0158713b3ee160a5fb18e7680957595efde98e54039279bbf906a",
+      "finalSearchVerified": true,
+      "coverage": "HEURISTIC",
+      "before": null,
+      "fromTurn": null
+    },
+    {
+      "id": "3/3/candidate",
+      "turns": 42,
+      "progressSha256": "6b2b2382aef64250e79fcc716a8bad0f8c1ec1413e15fb374497fc328857a601",
+      "finalSearchVerified": true,
+      "coverage": "COMPLETE",
+      "before": {
+        "returned": 11,
+        "decidedByRollouts": 7,
+        "rollouts": 18,
+        "reasons": {
+          "too-slow": 4,
+          "kept-heuristic": 5,
+          "override": 1,
+          "target-override": 1
+        },
+        "gates": {
+          "TIME": 4,
+          "ALLOWED": 7
+        },
+        "timeStopsPastLimit": 2,
+        "firstStatuses": {
+          "SCORED": 11
+        },
+        "firstNanos": 5342049239,
+        "copyNanos": 1674391392,
+        "followUpNanos": 2697427299
+      },
+      "fromTurn": {
+        "returned": 5,
+        "decidedByRollouts": 2,
+        "rollouts": 7,
+        "reasons": {
+          "too-slow": 3,
+          "kept-heuristic": 2
+        },
+        "gates": {
+          "TIME": 3,
+          "ALLOWED": 2
+        },
+        "timeStopsPastLimit": 2,
+        "firstStatuses": {
+          "SCORED": 4,
+          "ROLLOUT_LIMIT": 1
+        },
+        "firstNanos": 3510643276,
+        "copyNanos": 608201917,
+        "followUpNanos": 2242774637
+      }
+    }
+  ],
+  "all": {
+    "total": {
+      "returned": 308,
+      "decidedByRollouts": 173,
+      "rollouts": 556,
+      "reasons": {
+        "kept-heuristic": 75,
+        "too-slow": 129,
+        "hold": 66,
+        "override": 25,
+        "wins": 5,
+        "single-candidate": 1,
+        "deadline": 1,
+        "heuristic-unsimulatable": 4,
+        "target-override": 2
+      },
+      "gates": {
+        "ALLOWED": 173,
+        "TIME": 129,
+        "NOT_REACHED": 6
+      },
+      "timeStopsPastLimit": 55,
+      "firstStatuses": {
+        "SCORED": 269,
+        "ROLLOUT_LIMIT": 33,
+        "AI_DEADLINE": 1,
+        "NO_SCORE": 3,
+        "REVALIDATION_FAILED": 1
+      },
+      "firstNanos": 155372863477,
+      "copyNanos": 36908433542,
+      "followUpNanos": 85671985744
+    },
+    "byMode": {
+      "MAIN": {
+        "returned": 249,
+        "decidedByRollouts": 134,
+        "rollouts": 423,
+        "reasons": {
+          "kept-heuristic": 75,
+          "too-slow": 110,
+          "hold": 28,
+          "override": 24,
+          "wins": 5,
+          "deadline": 1,
+          "heuristic-unsimulatable": 4,
+          "target-override": 2
+        },
+        "gates": {
+          "ALLOWED": 134,
+          "TIME": 110,
+          "NOT_REACHED": 5
+        },
+        "timeStopsPastLimit": 47,
+        "firstStatuses": {
+          "SCORED": 214,
+          "ROLLOUT_LIMIT": 30,
+          "AI_DEADLINE": 1,
+          "NO_SCORE": 3,
+          "REVALIDATION_FAILED": 1
+        },
+        "firstNanos": 124146986334,
+        "copyNanos": 31680619518,
+        "followUpNanos": 61388473149
+      },
+      "END_STEP": {
+        "returned": 8,
+        "decidedByRollouts": 2,
+        "rollouts": 12,
+        "reasons": {
+          "too-slow": 6,
+          "hold": 2
+        },
+        "gates": {
+          "TIME": 6,
+          "ALLOWED": 2
+        },
+        "timeStopsPastLimit": 3,
+        "firstStatuses": {
+          "SCORED": 5,
+          "ROLLOUT_LIMIT": 3
+        },
+        "firstNanos": 13455603183,
+        "copyNanos": 811631249,
+        "followUpNanos": 11817111411
+      },
+      "RESPOND": {
+        "returned": 47,
+        "decidedByRollouts": 34,
+        "rollouts": 115,
+        "reasons": {
+          "hold": 33,
+          "too-slow": 13,
+          "override": 1
+        },
+        "gates": {
+          "ALLOWED": 34,
+          "TIME": 13
+        },
+        "timeStopsPastLimit": 5,
+        "firstStatuses": {
+          "SCORED": 47
+        },
+        "firstNanos": 16674540716,
+        "copyNanos": 4198354253,
+        "followUpNanos": 11738879074
+      },
+      "BLOCKED": {
+        "returned": 4,
+        "decidedByRollouts": 3,
+        "rollouts": 6,
+        "reasons": {
+          "single-candidate": 1,
+          "hold": 3
+        },
+        "gates": {
+          "NOT_REACHED": 1,
+          "ALLOWED": 3
+        },
+        "timeStopsPastLimit": 0,
+        "firstStatuses": {
+          "SCORED": 3
+        },
+        "firstNanos": 1095733244,
+        "copyNanos": 217828522,
+        "followUpNanos": 727522110
+      }
+    }
+  },
+  "before": {
+    "total": {
+      "returned": 152,
+      "decidedByRollouts": 88,
+      "rollouts": 281,
+      "reasons": {
+        "kept-heuristic": 51,
+        "too-slow": 62,
+        "hold": 23,
+        "override": 12,
+        "heuristic-unsimulatable": 2,
+        "target-override": 2
+      },
+      "gates": {
+        "ALLOWED": 90,
+        "TIME": 62
+      },
+      "timeStopsPastLimit": 17,
+      "firstStatuses": {
+        "SCORED": 138,
+        "ROLLOUT_LIMIT": 12,
+        "REVALIDATION_FAILED": 1,
+        "NO_SCORE": 1
+      },
+      "firstNanos": 70108569758,
+      "copyNanos": 23539995112,
+      "followUpNanos": 32358135419
+    },
+    "byMode": {
+      "MAIN": {
+        "returned": 132,
+        "decidedByRollouts": 72,
+        "rollouts": 231,
+        "reasons": {
+          "kept-heuristic": 51,
+          "too-slow": 58,
+          "hold": 7,
+          "override": 12,
+          "heuristic-unsimulatable": 2,
+          "target-override": 2
+        },
+        "gates": {
+          "ALLOWED": 74,
+          "TIME": 58
+        },
+        "timeStopsPastLimit": 16,
+        "firstStatuses": {
+          "SCORED": 119,
+          "ROLLOUT_LIMIT": 11,
+          "REVALIDATION_FAILED": 1,
+          "NO_SCORE": 1
+        },
+        "firstNanos": 60036536154,
+        "copyNanos": 21287442257,
+        "followUpNanos": 25198388238
+      },
+      "END_STEP": {
+        "returned": 5,
+        "decidedByRollouts": 2,
+        "rollouts": 9,
+        "reasons": {
+          "too-slow": 3,
+          "hold": 2
+        },
+        "gates": {
+          "TIME": 3,
+          "ALLOWED": 2
+        },
+        "timeStopsPastLimit": 1,
+        "firstStatuses": {
+          "SCORED": 4,
+          "ROLLOUT_LIMIT": 1
+        },
+        "firstNanos": 6633860884,
+        "copyNanos": 497429616,
+        "followUpNanos": 5678008685
+      },
+      "RESPOND": {
+        "returned": 13,
+        "decidedByRollouts": 12,
+        "rollouts": 37,
+        "reasons": {
+          "hold": 12,
+          "too-slow": 1
+        },
+        "gates": {
+          "ALLOWED": 12,
+          "TIME": 1
+        },
+        "timeStopsPastLimit": 0,
+        "firstStatuses": {
+          "SCORED": 13
+        },
+        "firstNanos": 2766237256,
+        "copyNanos": 1587037610,
+        "followUpNanos": 1082003464
+      },
+      "BLOCKED": {
+        "returned": 2,
+        "decidedByRollouts": 2,
+        "rollouts": 4,
+        "reasons": {
+          "hold": 2
+        },
+        "gates": {
+          "ALLOWED": 2
+        },
+        "timeStopsPastLimit": 0,
+        "firstStatuses": {
+          "SCORED": 2
+        },
+        "firstNanos": 671935464,
+        "copyNanos": 168085629,
+        "followUpNanos": 399735032
+      }
+    }
+  },
+  "fromTurn": {
+    "total": {
+      "returned": 156,
+      "decidedByRollouts": 85,
+      "rollouts": 275,
+      "reasons": {
+        "too-slow": 67,
+        "override": 13,
+        "kept-heuristic": 24,
+        "hold": 43,
+        "wins": 5,
+        "single-candidate": 1,
+        "deadline": 1,
+        "heuristic-unsimulatable": 2
+      },
+      "gates": {
+        "TIME": 67,
+        "ALLOWED": 83,
+        "NOT_REACHED": 6
+      },
+      "timeStopsPastLimit": 38,
+      "firstStatuses": {
+        "ROLLOUT_LIMIT": 21,
+        "SCORED": 131,
+        "AI_DEADLINE": 1,
+        "NO_SCORE": 2
+      },
+      "firstNanos": 85264293719,
+      "copyNanos": 13368438430,
+      "followUpNanos": 53313850325
+    },
+    "byMode": {
+      "MAIN": {
+        "returned": 117,
+        "decidedByRollouts": 62,
+        "rollouts": 192,
+        "reasons": {
+          "too-slow": 52,
+          "override": 12,
+          "kept-heuristic": 24,
+          "hold": 21,
+          "wins": 5,
+          "deadline": 1,
+          "heuristic-unsimulatable": 2
+        },
+        "gates": {
+          "TIME": 52,
+          "ALLOWED": 60,
+          "NOT_REACHED": 5
+        },
+        "timeStopsPastLimit": 31,
+        "firstStatuses": {
+          "ROLLOUT_LIMIT": 19,
+          "SCORED": 95,
+          "AI_DEADLINE": 1,
+          "NO_SCORE": 2
+        },
+        "firstNanos": 64110450180,
+        "copyNanos": 10393177261,
+        "followUpNanos": 36190084911
+      },
+      "RESPOND": {
+        "returned": 34,
+        "decidedByRollouts": 22,
+        "rollouts": 78,
+        "reasons": {
+          "hold": 21,
+          "too-slow": 12,
+          "override": 1
+        },
+        "gates": {
+          "ALLOWED": 22,
+          "TIME": 12
+        },
+        "timeStopsPastLimit": 5,
+        "firstStatuses": {
+          "SCORED": 34
+        },
+        "firstNanos": 13908303460,
+        "copyNanos": 2611316643,
+        "followUpNanos": 10656875610
+      },
+      "BLOCKED": {
+        "returned": 2,
+        "decidedByRollouts": 1,
+        "rollouts": 2,
+        "reasons": {
+          "single-candidate": 1,
+          "hold": 1
+        },
+        "gates": {
+          "NOT_REACHED": 1,
+          "ALLOWED": 1
+        },
+        "timeStopsPastLimit": 0,
+        "firstStatuses": {
+          "SCORED": 1
+        },
+        "firstNanos": 423797780,
+        "copyNanos": 49742893,
+        "followUpNanos": 327787078
+      },
+      "END_STEP": {
+        "returned": 3,
+        "decidedByRollouts": 0,
+        "rollouts": 3,
+        "reasons": {
+          "too-slow": 3
+        },
+        "gates": {
+          "TIME": 3
+        },
+        "timeStopsPastLimit": 2,
+        "firstStatuses": {
+          "ROLLOUT_LIMIT": 2,
+          "SCORED": 1
+        },
+        "firstNanos": 6821742299,
+        "copyNanos": 314201633,
+        "followUpNanos": 6139102726
+      }
+    }
+  },
+  "gateByReason": [
+    {
+      "gate": "ALLOWED",
+      "reason": "heuristic-unsimulatable",
+      "decided": false,
+      "count": 4
+    },
+    {
+      "gate": "ALLOWED",
+      "reason": "hold",
+      "decided": true,
+      "count": 66
+    },
+    {
+      "gate": "ALLOWED",
+      "reason": "kept-heuristic",
+      "decided": true,
+      "count": 75
+    },
+    {
+      "gate": "ALLOWED",
+      "reason": "override",
+      "decided": true,
+      "count": 25
+    },
+    {
+      "gate": "ALLOWED",
+      "reason": "target-override",
+      "decided": true,
+      "count": 2
+    },
+    {
+      "gate": "ALLOWED",
+      "reason": "wins",
+      "decided": true,
+      "count": 1
+    },
+    {
+      "gate": "NOT_REACHED",
+      "reason": "deadline",
+      "decided": false,
+      "count": 1
+    },
+    {
+      "gate": "NOT_REACHED",
+      "reason": "single-candidate",
+      "decided": false,
+      "count": 1
+    },
+    {
+      "gate": "NOT_REACHED",
+      "reason": "wins",
+      "decided": true,
+      "count": 4
+    },
+    {
+      "gate": "TIME",
+      "reason": "too-slow",
+      "decided": false,
+      "count": 129
+    }
+  ],
+  "firstAttemptStages": {
+    "REVALIDATE": 2642673855,
+    "TARGET": 0,
+    "SETUP": 9181546,
+    "COPY": 36908433542,
+    "SHUFFLE": 499130957,
+    "APPLY": 16055288984,
+    "FOLLOW_UP": 85671985744,
+    "SCORE": 13583543999,
+    "CLEANUP": 2624850
+  },
+  "firstAttemptStops": {
+    "PLAY_OUT": 33
+  }
+}

@@ -2134,3 +2134,36 @@ and the waiting paths. Separate direct evidence of common calls from
 hypotheses about the reason for a timeout. Check whether similar
 patterns merit investigation ahead of budget selection. No new games,
 policy changes or extra profiling.
+
+## F4-E4-T1-ST62 · Reconcile Monte Carlo activity
+
+**Complete.** [Search windows and stage totals](../assessments/F4-E4-T1/clash-development-search.json)
+agree with all final child counters and progress hashes. Only the
+Doctor in candidate games recorded searches. Across 16 games all
+308 starts returned, with 556 reported rollouts. Turn 25 is a global
+turn boundary. All 16 games reached it.
+
+| Window | Returned | Informed by rollouts | Time stops | Already past limit at check | Rollouts |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Before 25 | 152 | 88 | 62 | 17 | 281 |
+| From 25 | 156 | 85 | 67 | 38 | 275 |
+| Total | 308 | 173 | 129 | 55 | 556 |
+
+Of the 173 informed decisions, 75 kept the heuristic, 66 held,
+25 overrode, two changed a target and five returned the picker’s
+wins reason. None of those labels establishes a match win. The other
+135 include the 129 time stops, four unsimulatable heuristic choices,
+one single candidate and one deadline. The 173 allowed second-candidate
+checks happen to equal the informed count. Four first wins bypassed
+the check and four allowed checks returned unsimulatable.
+
+**Review.** The picker projects the cost of a second candidate from
+the first attempt. In 74 time stops the check had not passed the limit
+but the projection exceeded it. All 33 first attempts reporting a rollout
+limit stopped at PLAY_OUT. Of 155.37 seconds in first attempts, follow-up
+play took 85.67, copying 36.91, applying the choice 16.06 and scoring
+13.58. These times are already inside gameplay. Keep copying in the
+budget. The late window incurred more past-limit stops, with follow-up
+time increasing from 32.36 to 53.31 seconds and copying decreasing from
+23.54 to 13.37. The observations support checking existing wait
+evidence under ST66 before any proposed change to limits.
