@@ -1734,6 +1734,44 @@ Keep the production evaluator unchanged. This artificial board
 does not establish a game-level improvement. ST48 returns to the
 second exposed Atarka assignment before more optimization.
 
+### Second exposed Atarka assignment
+
+**F4-E4-T1-ST48.** The [second pair](../assessments/F4-E4-T1/clash-second-assignment.json)
+used ST36 seed 238923460962258, opponent order 5 and rotation 0.
+We verified the ST40 jars, deck files and inspection digest and ran
+sequentially with a fresh home. No trial code or JFR ran. The seats
+were Doctor/Yasmin, Y'shtola, Emmara and Atarka. Emmara started both
+games. The six other assignments remain unplayed.
+
+| Doctor pilot | Startup (s) | Gameplay (s) | Launch to reap (s) | Turns | Winner |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Heuristic | 14.63 | 38.80 | 53.58 | 41 | Emmara |
+| Monte Carlo | 16.57 | 61.91 | 78.57 | 45 | Y'shtola |
+
+Both parents verified normal completion and the full 180 s game
+window. Progress matched the terminal counters. The control had no
+searches. Neither log printed a picker failure or evaluation timeout.
+
+Of the Doctor's 14 searches, 10 used rollout results. The picker
+retained the heuristic eight times and overrode it twice. All 14
+first attempts scored. The four time rejections on turns 3, 7, 11
+and 31 occurred with time still left. The second attempt was projected
+to exceed the limit. The 30 rollouts include later attempts
+whose individual deadline results are unavailable.
+
+The Doctor used rollout results for 5/8 early and 5/6 late searches,
+including both overrides after turn 25. The earlier seat 1 game had
+0/8 late decisions by rollouts. Mean first-attempt follow-up play
+from turn 25 took 127 ms here and 693 ms in that game. Holding work
+constant, removing copy cost would put all four rejected projections
+inside the limit here, including the late one. This sensitivity varies
+by game and ignores the cost of the copies the AI actually needs.
+
+The two games with the Doctor in seat 1 differed in seed, opponent
+order, starting player and game path. Neither late fallback nor the
+benefit of a budget change can be inferred from the seat alone. Keep
+the diagnostic limits, count copying and retain both ST41 timeouts.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

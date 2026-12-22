@@ -1821,10 +1821,28 @@ ST3 finds material impact across representative games.
 
 ## F4-E4-T1-ST48 · Check the second exposed Atarka assignment
 
-**Selected under ST3.** Use the second ST36 development seed
+Under ST3, use the second ST36 development seed
 238923460962258 with opponent order 5 and rotation 0 only. Run a
 fresh control then candidate under the unmodified ST40 build, same
 limits, no JFR or trial code. Validate the pinned roster, parent
 results, process headroom, logs and search windows. Preserve any
 failure and stop after this pair. Compare with the earlier seat 1
 observations. No new seed, held-out game, campaign or policy change.
+
+**ST48 complete for the [second pair](Commander-Runner-Qualification.md#second-exposed-atarka-assignment).**
+Both games finished. The Doctor used rollouts for 5/6 late choices.
+The ST40 turn pattern did not recur. The two seat 1 games differ in
+several ways. No defect in receipt validation or window attribution
+surfaced. Keep ST39 and further evaluator optimization deferred.
+
+## F4-E4-T1-ST49 · Check completion across the second rotation
+
+**Proposed under ST3 before budget changes or new seed allocation.**
+The remaining three pairs of the ST48 block can show whether both
+pilots again time out together or finish normally with a different
+starter. Preserve the pair and validate the same inputs, deadlines
+and original evaluator before using the remaining slots. Report
+paired completion and verified early and late returns by seat. Keep
+partial returns separate. Compare game, process and evaluation
+timeouts independently. Do not estimate a win rate or threshold
+from two exposed development blocks. No Windows test is needed.

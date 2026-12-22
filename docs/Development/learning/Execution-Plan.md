@@ -112,8 +112,10 @@ challenge matchups can support development without proving comparable power.
     found 62 of 592 maximum-X samples checking evasion.
 33. **F4-E4-T1-ST47 complete.** [Zero-damage evasion trial](Commander-Runner-Qualification.md#zero-damage-evasion-trial)
     preserved scores and source order with mixed timing. Keep the original.
-34. **F4-E4-T1-ST48 selected.** Check one control and candidate on
-    the second exposed ST36 assignment before any more optimization.
+34. **F4-E4-T1-ST48 complete.** [Second exposed assignment](Commander-Runner-Qualification.md#second-exposed-atarka-assignment)
+    finished in both arms. Rollouts decided 5/6 late searches.
+35. **F4-E4-T1-ST49 proposed.** [Check the remaining three pairs](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st49--check-completion-across-the-second-rotation)
+    before further optimization or changes to reference budgets.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)
