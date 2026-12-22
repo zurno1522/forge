@@ -1071,7 +1071,8 @@ public class GameAction {
         return holdCheckingStaticAbilities;
     }
 
-    // This doesn't check layers or if the ability gets removed by other effects
+    // A null layer matches any continuous effect. Conditions can consume randomness,
+    // so evaluate them in source order before filtering by layer or affected zone.
     public boolean hasStaticAbilityAffectingZone(ZoneType zone, StaticAbilityLayer layer) {
         for (final Card ca : game.getCardsIn(ZoneType.STATIC_ABILITIES_SOURCE_ZONES)) {
             for (final StaticAbility stAb : ca.getStaticAbilities()) {
@@ -1081,7 +1082,8 @@ public class GameAction {
                 if (layer != null && !stAb.getLayers().contains(layer)) {
                     continue;
                 }
-                if (ZoneType.listValueOf(stAb.getParamOrDefault("AffectedZone", ZoneType.Battlefield.toString())).contains(zone)) {
+                final String affectedZone = stAb.getParam("AffectedZone");
+                if (affectedZone == null ? zone == ZoneType.Battlefield : ZoneType.listValueOf(affectedZone).contains(zone)) {
                     return true;
                 }
             }

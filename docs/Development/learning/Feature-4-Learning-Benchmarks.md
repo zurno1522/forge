@@ -1934,11 +1934,19 @@ considering another approach to card filtering in ST55.
 
 ## F4-E4-T1-ST54 · Preserve condition evaluation in zone queries
 
-**Selected first.** Keep conditions, layer checks and explicit zone
-parsing in order. Use the default enum directly only when AffectedZone
-is absent. Verify live changes, suppression, zone lists, null layers,
-random consumption and first match behavior in the engine. Avoid
-persistent caches and claims about whole-game times.
+**Complete.** GameAction uses the battlefield enum when AffectedZone
+is absent. Explicit lists still use ZoneType.listValueOf. All three
+StaticAbilityZoneTest cases passed on the original and changed code.
+The tests exercise Jetmir’s threshold with an opponent’s creature,
+null and mismatched layers, explicit lists and All, suppression and the
+next seeded draw after two skipped grants, a match and an unvisited grant.
+All 14 related flashback, picker timing and copy isolation tests passed.
+
+**Review.** The only change to evaluation is avoiding parsing the
+implicit zone. The order of conditions, layer checks and the first
+match stays intact. No results survive a query. The ST53 timings
+support a saving when many grants use the default zone. Card
+filtering remains expensive and ST55 tests one predicate separately.
 
 ## F4-E4-T1-ST55 · Check the commander property cost in presence tests
 

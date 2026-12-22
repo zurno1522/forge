@@ -124,8 +124,8 @@ challenge matchups can support development without proving comparable power.
     covers gaining and losing the subtype on a warmed state.
 39. **F4-E4-T1-ST53 complete.** [Early zone exclusion](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st53--reject-irrelevant-static-abilities-before-zone-checks)
     changed random consumption in a custom condition. Reject that variant.
-40. **F4-E4-T1-ST54 selected.** Preserve live condition order and remove
-    only the implicit battlefield parse.
+40. **F4-E4-T1-ST54 complete.** [Default battlefield lookup](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st54--preserve-condition-evaluation-in-zone-queries)
+    keeps condition order and the next seeded draw intact.
 41. **F4-E4-T1-ST55 selected.** Check the cost of commander presence
     predicates independently of the zone change.
 
