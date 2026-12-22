@@ -2001,7 +2001,7 @@ Even with perfect completion, 13,000 games at the mean require
 313.45 hours, or 22.39 hours/day for two weeks. A full 14,000–15,000
 assignments would take about 338–362 hours. For a shared computer
 use a smaller fixed question or measure another configuration before
-promising the original scale. The ST64 statistical review
+promising the original scale. The [ST64 statistical review](Commander-Outcome-Analysis.md#four-block-feasibility-review)
 addresses the precision a smaller study can support.
 
 ### Timing boundaries

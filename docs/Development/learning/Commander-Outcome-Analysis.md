@@ -262,3 +262,93 @@ supplies enough seeds to estimate practical power. F4-E4-T1-ST3 should
 measure paired variability and completion per arm on representative
 development blocks. F4-E3-T1 retains final method and threshold selection
 after calibration. No held-out decision rule changed.
+
+### Four-block feasibility review
+
+**F4-E4-T1-ST64 with F4-E3-T1.** Apply paired_report.compare to the
+[32 parent outcomes](../assessments/F4-E4-T1/clash-development-receipts.json)
+under the [frozen schedule](../assessments/F4-E4-T1/clash-development-plan.json)
+at alpha 0.05. The [results and synthetic scenarios](../assessments/F4-E3-T1/clash-development-feasibility.json)
+keep observed and generated evidence separate.
+
+| Deck | Heuristic wins | Candidate wins |
+| --- | ---: | ---: |
+| Doctor/Yasmin | 0 | 2 |
+| Atarka | 3 | 2 |
+| Emmara | 1 | 3 |
+| Y'shtola | 12 | 9 |
+
+The Doctor’s observed win difference was +12.5 percentage points.
+The four paired block differences were +25, 0, +25 and 0 points
+(sample SD 14.43 points). The 95% V1 interval spans −100 to +100
+points. The exploratory mixture interval spans −70.54 to +77.17.
+There were no missing results. With no control wins we cannot estimate
+win correlation between policies. Y'shtola won 21 of the 32 games.
+This remains a challenge matchup. Neither performance improvement
+nor balanced power follows from this batch.
+
+**Time and precision.** At the [observed serial cost](Commander-Runner-Qualification.md#four-fresh-development-blocks-on-the-revised-engine),
+the schedules below fit in the indicated time on average. Assume no
+missing results for the V1 sampling radius. A five-point radius alone
+would require 2,952 blocks (23,616 games, about 569 worker hours)
+under that conservative rule. A radius is not a detection probability.
+
+The last four columns count synthetic trials out of 1,000 in which
+the exploratory mixture interval excluded zero in favor of the candidate
+when the true gain was five points. The model assumes 25% control wins
+and 30% candidate wins for sensitivity analysis. Those assumptions
+are not estimates for the Doctor. Shared repeats the same outcomes
+in all four rotations. Missing independently hides 1% per arm. Hidden
+wins hides 10% of candidate wins only.
+
+| Days × hours/day | Blocks | V1 radius, points | Default | Shared | Missing | Hidden wins |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 7 × 12 | 435 | 13.02 | 741 | 65 | 393 | 41 |
+| 14 × 8 | 580 | 11.28 | 877 | 139 | 565 | 77 |
+| 14 × 12 | 870 | 9.21 | 990 | 269 | 804 | 121 |
+
+To reproduce all 24 scenarios from tools/commander-benchmark, use
+the existing study function in this order with a single random stream.
+
+```python
+from random import Random
+from study_intervals import SEED, study
+
+rng = Random(SEED)
+reviews = [study(rng, blocks, gain, **options)
+           for blocks in (435, 580, 870)
+           for options in ({}, {"shared": True}, {"missing": .01}, {"hide_wins": .10})
+           for gain in (0, .05)]
+```
+
+With zero true gain the mixture reported a positive result at most
+once in 1,000 trials per row. The Monte Carlo standard error of any
+reported proportion is at most 1.6 percentage points. The default
+870-block result supports exploring a positive difference. It does
+not establish a gain exceeding five points or validate this estimator
+for the observed low-win matchup. Keep V1 and the fixed stopping rule.
+
+### Proposed next reliability check
+
+**F4-E4-T1-ST68, pending selection.** Before spending a week on a
+strength comparison, consider testing a narrower question on fresh
+development data. How often does a complete eight-game block finish
+on this setup? Define success as all eight parent-verified normal
+outcomes. Any incomplete assignment prevents a successful block.
+Preserve partial outcomes and arm-specific failure costs.
+
+With four successful blocks, a one-sided exact 95% lower bound on the
+block completion probability is only 47.29%, assuming independent
+blocks with a common success probability. For an all-success fixed
+sample of B blocks, the bound is 0.05 raised to the power 1/B.
+For a proposed 90% minimum at that confidence, 29 fresh blocks
+(232 games) would suffice if all finish. That is about 5.59 hours
+at the observed mean or 7.56 hours repeating the slowest block.
+These figures are scenarios. Shared host load could correlate blocks.
+A 90% block criterion differs from the desired verified-game yield.
+
+Use a fresh fixed sample if selected. Keep the four exploratory
+blocks separate. Check host stability, costs and imbalance even if
+the completion criterion passes. Do not keep adding blocks until
+the criterion passes. A study of win rates still needs its own
+threshold, method, reliability and split review.

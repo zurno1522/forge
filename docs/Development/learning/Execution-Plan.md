@@ -134,7 +134,7 @@ challenge matchups can support development without proving comparable power.
     reproduced the generic warning without a timeout. Reference calibration
     under ST3 remains ahead of the deferred [F1-E2-T2 observation design](Feature-1-Subordinate-Choices.md#f1-e2-t2--identify-commander-return-choices).
 
-**Selected F4-E4-T1-ST3 development calibration batch.** The owner
+**F4-E4-T1-ST3 initial development calibration batch complete.** The owner
 approved the initial 32 games. Use regular Commander and the revised
 ST56 engine. The Doctor/Yasmin list faces Atarka, Emmara and Y'shtola.
 Keep the challenger pod and development partition separate from
@@ -152,11 +152,13 @@ balanced-pod qualification and held-out results.
 7. ST66 complete. Reviewed five logged waits. ST67 combat prediction
    investigation is deferred pending evidence of material impact.
 8. ST63 complete. Retain the existing single-worker development limits.
-9. ST64 assess practical precision and feasibility for 7–14 days.
-   Review the evidence before selecting any expansion.
+9. ST64 complete. [Feasibility review](Commander-Outcome-Analysis.md#four-block-feasibility-review)
+   compares 7–14 day schedules. Four effective seeds leave broad uncertainty.
 
-Review each step before proceeding. Preserve the current policies,
-timeouts and workload. No additional blocks or held-out runs selected.
+**Next proposed work.** [ST68 and F4-E3-T1-ST5](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st64--review-feasible-study-size)
+prioritize a fixed reliability study and low-win sensitivity analysis.
+Select the reliability target and time budget before expansion.
+No additional blocks or held-out runs selected.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

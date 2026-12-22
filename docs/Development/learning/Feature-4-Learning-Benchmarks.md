@@ -2208,3 +2208,31 @@ seconds per assignment across both arms.
 13,000 verified game target leaves little time for shared desktop use,
 failure or interruption. Reassess study precision before increasing
 scale. No operating defaults or formal qualification limits changed.
+
+## F4-E4-T1-ST64 · Review feasible study size
+
+**Complete.** The [paired review and 24 synthetic scenarios](Commander-Outcome-Analysis.md#four-block-feasibility-review)
+show why a shared-PC development run can be informative while a
+formal improvement claim remains uncertain. Four successful blocks
+and two candidate wins are too few to choose a new statistical
+method or establish reliability.
+
+**Review and priority.** Keep the challenge lineup and current
+settings. The two observed gaps require separate designs.
+
+1. **F4-E4-T1-ST68 proposed first.** Select a reliability criterion
+   and time allowance before the [fixed block check](Commander-Outcome-Analysis.md#proposed-next-reliability-check).
+   Recheck the host and all seed reservations before drawing. No
+   additional games or partition allocation selected.
+2. **F4-E3-T1-ST5 proposed before confirmation.** Compare low control
+   win probabilities with partial rotation correlation and arm-specific
+   missingness in the paired interval study. Predeclare a range of
+   baselines, overlap and failure patterns. Report false positives,
+   coverage, power and cost for each fixed schedule. Retain V1 until
+   method selection. Avoid fitting scenarios to two observed wins.
+
+ST67 stays conditional. F4-E2-T1-ST3 retains balanced-pod review
+separately. The ST58–ST66 work adds no pilot policy or new data
+permissions. The full benchmark suite ran 118 tests with 116 passing
+and two live service tests skipped because the host lacks a systemd
+user manager.

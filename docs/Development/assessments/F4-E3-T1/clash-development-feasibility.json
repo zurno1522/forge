@@ -1,0 +1,603 @@
+{
+  "scope": "ST64. Historical development blocks and separate synthetic interval scenarios. No new game seeds.",
+  "planDigest": "7b9e4f0808b265af46ff706b094a2fa2b5bcb7e2b3ce85ec130731087ff174fa",
+  "blockSeconds": 694.4229253147787,
+  "pairedReview": {
+    "version": "COMMANDER_PAIRED_REVIEW_V1",
+    "baseline": {
+      "version": "COMMANDER_ANALYSIS_V1",
+      "planDigest": "7b9e4f0808b265af46ff706b094a2fa2b5bcb7e2b3ce85ec130731087ff174fa",
+      "partition": "development",
+      "condition": "H/M",
+      "blocks": 4,
+      "arms": {
+        "control": {
+          "assigned": 16,
+          "verifiedGames": 16,
+          "wins": 0,
+          "losses": 16,
+          "draws": 0,
+          "unknown": 0,
+          "completionRate": 1.0,
+          "conditionalWinRate": 0.0,
+          "statuses": {
+            "NORMAL": 16
+          },
+          "startsBySeatAndDeck": {
+            "2/e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0": 3,
+            "2/fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3": 3,
+            "2/4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b": 3,
+            "2/96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5": 3,
+            "4/e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0": 1,
+            "4/4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b": 1,
+            "4/96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5": 1,
+            "4/fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3": 1
+          },
+          "unknownStarts": 0
+        },
+        "candidate": {
+          "assigned": 16,
+          "verifiedGames": 16,
+          "wins": 2,
+          "losses": 14,
+          "draws": 0,
+          "unknown": 0,
+          "completionRate": 1.0,
+          "conditionalWinRate": 0.125,
+          "statuses": {
+            "NORMAL": 16
+          },
+          "startsBySeatAndDeck": {
+            "2/e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0": 3,
+            "2/fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3": 3,
+            "2/4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b": 3,
+            "2/96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5": 3,
+            "4/e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0": 1,
+            "4/4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b": 1,
+            "4/96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5": 1,
+            "4/fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3": 1
+          },
+          "unknownStarts": 0
+        }
+      },
+      "pairedStarts": {
+        "agree": 16
+      },
+      "assignedWinDifference": [
+        0.125,
+        0.125
+      ],
+      "alpha": 0.05,
+      "independentBlockInterval": [
+        -1,
+        1
+      ]
+    },
+    "completeBlocks": 4,
+    "endpointSampleSD": [
+      0.14433756729740643,
+      0.14433756729740643
+    ],
+    "mixtureInterval": [
+      -0.7053832798292206,
+      0.7717329055376467
+    ],
+    "blockEndpoints": [
+      [
+        0.25,
+        0.25
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.25,
+        0.25
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "synthetic": {
+    "seed": 732629,
+    "trialsPerRow": 1000,
+    "alpha": 0.05,
+    "reviews": [
+      {
+        "blocks": 435,
+        "trueGain": 0,
+        "settings": {},
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.260464
+          },
+          "mixture": {
+            "covers": 999,
+            "aboveZero": 1,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.077394
+          }
+        }
+      },
+      {
+        "blocks": 435,
+        "trueGain": 0.05,
+        "settings": {},
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.260464
+          },
+          "mixture": {
+            "covers": 998,
+            "aboveZero": 741,
+            "aboveFivePoints": 2,
+            "meanWidth": 0.085147
+          }
+        }
+      },
+      {
+        "blocks": 435,
+        "trueGain": 0,
+        "settings": {
+          "shared": true
+        },
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.260464
+          },
+          "mixture": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.162944
+          }
+        }
+      },
+      {
+        "blocks": 435,
+        "trueGain": 0.05,
+        "settings": {
+          "shared": true
+        },
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.260464
+          },
+          "mixture": {
+            "covers": 1000,
+            "aboveZero": 65,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.175207
+          }
+        }
+      },
+      {
+        "blocks": 435,
+        "trueGain": 0,
+        "settings": {
+          "missing": 0.01
+        },
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.280489
+          },
+          "mixture": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.098391
+          }
+        }
+      },
+      {
+        "blocks": 435,
+        "trueGain": 0.05,
+        "settings": {
+          "missing": 0.01
+        },
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.280306
+          },
+          "mixture": {
+            "covers": 1000,
+            "aboveZero": 393,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.105925
+          }
+        }
+      },
+      {
+        "blocks": 435,
+        "trueGain": 0,
+        "settings": {
+          "hide_wins": 0.1
+        },
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.285448
+          },
+          "mixture": {
+            "covers": 999,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.102524
+          }
+        }
+      },
+      {
+        "blocks": 435,
+        "trueGain": 0.05,
+        "settings": {
+          "hide_wins": 0.1
+        },
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.290411
+          },
+          "mixture": {
+            "covers": 1000,
+            "aboveZero": 41,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.114933
+          }
+        }
+      },
+      {
+        "blocks": 580,
+        "trueGain": 0,
+        "settings": {},
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.225568
+          },
+          "mixture": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.067725
+          }
+        }
+      },
+      {
+        "blocks": 580,
+        "trueGain": 0.05,
+        "settings": {},
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.225568
+          },
+          "mixture": {
+            "covers": 1000,
+            "aboveZero": 877,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.074506
+          }
+        }
+      },
+      {
+        "blocks": 580,
+        "trueGain": 0,
+        "settings": {
+          "shared": true
+        },
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.225568
+          },
+          "mixture": {
+            "covers": 997,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.138936
+          }
+        }
+      },
+      {
+        "blocks": 580,
+        "trueGain": 0.05,
+        "settings": {
+          "shared": true
+        },
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 4,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.225568
+          },
+          "mixture": {
+            "covers": 1000,
+            "aboveZero": 139,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.150821
+          }
+        }
+      },
+      {
+        "blocks": 580,
+        "trueGain": 0,
+        "settings": {
+          "missing": 0.01
+        },
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.245569
+          },
+          "mixture": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.088604
+          }
+        }
+      },
+      {
+        "blocks": 580,
+        "trueGain": 0.05,
+        "settings": {
+          "missing": 0.01
+        },
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.245662
+          },
+          "mixture": {
+            "covers": 1000,
+            "aboveZero": 565,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.095157
+          }
+        }
+      },
+      {
+        "blocks": 580,
+        "trueGain": 0,
+        "settings": {
+          "hide_wins": 0.1
+        },
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.250619
+          },
+          "mixture": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.093113
+          }
+        }
+      },
+      {
+        "blocks": 580,
+        "trueGain": 0.05,
+        "settings": {
+          "hide_wins": 0.1
+        },
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.255731
+          },
+          "mixture": {
+            "covers": 1000,
+            "aboveZero": 77,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.104659
+          }
+        }
+      },
+      {
+        "blocks": 870,
+        "trueGain": 0,
+        "settings": {},
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.184176
+          },
+          "mixture": {
+            "covers": 998,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.056165
+          }
+        }
+      },
+      {
+        "blocks": 870,
+        "trueGain": 0.05,
+        "settings": {},
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.184176
+          },
+          "mixture": {
+            "covers": 999,
+            "aboveZero": 990,
+            "aboveFivePoints": 1,
+            "meanWidth": 0.061711
+          }
+        }
+      },
+      {
+        "blocks": 870,
+        "trueGain": 0,
+        "settings": {
+          "shared": true
+        },
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.184176
+          },
+          "mixture": {
+            "covers": 999,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.113164
+          }
+        }
+      },
+      {
+        "blocks": 870,
+        "trueGain": 0.05,
+        "settings": {
+          "shared": true
+        },
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 11,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.184176
+          },
+          "mixture": {
+            "covers": 1000,
+            "aboveZero": 269,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.124105
+          }
+        }
+      },
+      {
+        "blocks": 870,
+        "trueGain": 0,
+        "settings": {
+          "missing": 0.01
+        },
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.204188
+          },
+          "mixture": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.07676
+          }
+        }
+      },
+      {
+        "blocks": 870,
+        "trueGain": 0.05,
+        "settings": {
+          "missing": 0.01
+        },
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.204249
+          },
+          "mixture": {
+            "covers": 1000,
+            "aboveZero": 804,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.082425
+          }
+        }
+      },
+      {
+        "blocks": 870,
+        "trueGain": 0,
+        "settings": {
+          "hide_wins": 0.1
+        },
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.209324
+          },
+          "mixture": {
+            "covers": 999,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.081402
+          }
+        }
+      },
+      {
+        "blocks": 870,
+        "trueGain": 0.05,
+        "settings": {
+          "hide_wins": 0.1
+        },
+        "methods": {
+          "hoeffding": {
+            "covers": 1000,
+            "aboveZero": 0,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.214313
+          },
+          "mixture": {
+            "covers": 1000,
+            "aboveZero": 121,
+            "aboveFivePoints": 0,
+            "meanWidth": 0.091802
+          }
+        }
+      }
+    ]
+  }
+}
