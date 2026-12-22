@@ -120,8 +120,8 @@ challenge matchups can support development without proving comparable power.
     found a 52.24 s interval with no active search.
 37. **F4-E4-T1-ST51 complete.** [Two turn profiles](Commander-Runner-Qualification.md#turn-profiles-for-the-second-seat-3-assignment)
     ended before the earlier slow turn. Keep the current limits.
-38. **F4-E4-T1-ST52 selected.** Verify Vengeance replacement cache
-    coherence before further optimization.
+38. **F4-E4-T1-ST52 complete.** [Vengeance cache correction](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st52--check-vengeance-replacement-cache-coherence)
+    covers gaining and losing the subtype on a warmed state.
 39. **F4-E4-T1-ST53 selected.** Review layer and zone exclusions
     during alternative-cost checks.
 

@@ -2,6 +2,7 @@ package forge.gamesimulationtests.util;
 
 import forge.ai.simulation.GameSimulationTest;
 import forge.card.CardStateName;
+import forge.card.CardType;
 import forge.game.CardTraitBase;
 import forge.game.Game;
 import forge.game.ability.AbilityKey;
@@ -313,6 +314,36 @@ public class PerfPatchRulesTest extends GameSimulationTest {
     // =====================================================================================
     // Card states: split / adventure / MDFC / saga / planeswalker / battle (flags in replacementFlags)
     // =====================================================================================
+
+    @Test
+    public void gainingVengeanceAddsExileRuleToWarmCache() {
+        Player player = initAndCreateGame().getPlayers().get(0);
+        CardState state = addCardToZone("Divination", player, ZoneType.Graveyard).getState(CardStateName.Original);
+        Assert.assertTrue(state.getReplacementEffects(true).isEmpty());
+        state.setType(CardType.parse("Sorcery Vengeance", false));
+        assertVengeanceRule(state);
+    }
+
+    @Test
+    public void losingVengeanceRemovesExileRuleFromWarmCache() {
+        Player player = initAndCreateGame().getPlayers().get(0);
+        Card hela = addCardToZone("Hela, Mistress of Darkness", player, ZoneType.Graveyard);
+        CardState tutor = hela.getState(CardStateName.Secondary);
+        assertVengeanceRule(tutor);
+        tutor.setType(CardType.parse("Sorcery", false));
+        Assert.assertTrue(tutor.getReplacementEffects(true).isEmpty());
+        Assert.assertTrue(tutor.getReplacementEffects(false).isEmpty());
+    }
+
+    private static void assertVengeanceRule(CardState state) {
+        Assert.assertTrue(state.getReplacementEffects(false).isEmpty());
+        Assert.assertEquals(state.getReplacementEffects(true).size(), 1);
+        ReplacementEffect rule = state.getReplacementEffects(true).get(0);
+        Assert.assertSame(rule.getHostCard(), state.getCard());
+        Assert.assertEquals(rule.getParam("ValidStackSa"), "Spell.Vengeance");
+        Assert.assertEquals(rule.getParam("Origin"), "Stack");
+        Assert.assertEquals(rule.getOverridingAbility().getParam("Destination"), "Exile");
+    }
 
     @Test
     public void multiStateCards_cacheMatchesGroundTruthInEveryState() throws Exception {

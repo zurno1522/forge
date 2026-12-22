@@ -557,3 +557,12 @@ up. A player could be shown an exiled card visible only to another
 player. The existing model-state regression passed in that situation.
 Include the four-player visibility regression and preserve the order
 of zone insertion and view refresh. Upstream applicability is unverified.
+
+## PR-023 — Vengeance replacement rules after subtype changes
+
+**Local reproduction and fix.** [F4-E4-T1-ST52](learning/Feature-4-Learning-Benchmarks.md#f4-e4-t1-st52--check-vengeance-replacement-cache-coherence)
+found that a warmed rules cache missed the exile replacement after a
+sorcery gained Vengeance and retained it after Dark Tutor lost the subtype.
+Include the two native CardState regressions with the missing cache flag.
+These tests change the type directly. Whether a particular game reaches
+either transition and whether upstream still needs the fix are unverified.

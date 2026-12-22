@@ -1887,12 +1887,19 @@ a costly precondition in the alternative-cost query.
 
 ## F4-E4-T1-ST52 · Check Vengeance replacement cache coherence
 
-**Selected before performance work.** Compare a warmed CardState
-with the rules replacement required after gaining and losing the
-Vengeance subtype. Exercise the actual move-to-exile override and
-the read without host rules. Fix any demonstrated stale read and
-run related cache and simulation regressions. Preserve the original
-benchmark build and exclude unrelated card or rule changes.
+**Complete.** Both new PerfPatchRulesTest cases failed on the ST51
+engine. After a type change on a warmed CardState, Divination lacked
+the Vengeance rule and Dark Tutor retained it. The rules cache now
+tracks the same Vengeance subtype that the builder reads. The tests
+check host identity, the spell restriction, stack origin, exile
+override and the separate read without global rules.
+
+**Review.** All 26 declared rules tests and 14 flashback, picker timing
+and copy isolation tests passed. Adventure, Omen and the three counter
+flags already covered the other conditional rules. There is no evidence
+this defect occurred in ST49 or explains the timeout. Keep pre-fix
+measurements tied to their original build. [PR-023](../Upstream-PR-Candidates.md#pr-023--vengeance-replacement-rules-after-subtype-changes)
+tracks upstream review. ST53 remains next.
 
 ## F4-E4-T1-ST53 · Reject irrelevant static abilities before zone checks
 

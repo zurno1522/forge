@@ -883,6 +883,7 @@ public class CardState implements GameObject, IHasSVars, ITranslatable {
         if (rulesHost) {
             if (type.hasSubtype("Adventure")) flags |= 16;
             if (type.hasSubtype("Omen")) flags |= 32;
+            if (type.hasSubtype("Vengeance")) flags |= 512;
             // Card.updateReplacementEffects
             if (card.getCounters(CounterEnumType.SHIELD) > 0) flags |= 64;
             if (card.getCounters(CounterEnumType.STUN) > 0) flags |= 128;
