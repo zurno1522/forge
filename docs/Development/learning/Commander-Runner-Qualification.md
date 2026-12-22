@@ -1511,6 +1511,78 @@ charged and ST39 deferred. ST41 should check whether late fallbacks
 recur across seat rotations before changing the budget. The existing
 WSL evidence is sufficient for this Codex comparison.
 
+### Late searches across seats
+
+**F4-E4-T1-ST41.** The [eight scheduled games](../assessments/F4-E4-T1/clash-search-rotation.json)
+include the two original ST40 receipts. We checked the build, decks,
+inspection, configuration, original observations and receipts before
+resuming. We ran the six remaining assignments sequentially on Codex
+with the same limits. The first seat started every game. The Doctor
+rotated from seat 1 through seat 4, so each deck started one pair.
+The heuristic arm went first in seats 1 and 3. Only the Doctor used
+Monte Carlo in the candidate arm.
+
+| Doctor seat | Starter | Control seconds / winner | Candidate seconds / winner | Before 25 | From 25 |
+| ---: | --- | --- | --- | ---: | ---: |
+| 1 | Doctor | 60.07 / Atarka | 79.47 / Emmara | 17/21 | 0/8 |
+| 2 | Emmara | 36.57 / Doctor | 42.33 / Atarka | 6/11 | 2/2 |
+| 3 | Atarka | 44.33 / Atarka | 70.76 / Atarka | 8/11 | 2/7 |
+| 4 | Y'shtola | 180 limit / unknown | 180 limit / unknown | 10/20 | 0/1 observed |
+
+Seconds measure native gameplay on completion. Fractions give choices
+decided by rollouts over picker returns. The [window report](../../../tools/commander-benchmark/README.md#compare-searches-before-and-from-a-turn)
+assigns returns to the turn played, including global turn 25 in the
+later window. All three completed candidate games reached turn 25 and
+had searches afterward. Their combined counts were 31/43 before and
+4/17 from turn 25. A late fallback was common but not inevitable.
+
+#### Completed candidate games
+
+| Global turns | Main phase | Response | End step | Time rejections | Already over limit | First rollout hit deadline |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Before 25 | 26/37 | 5/5 | 0/1 | 11 | 0 | 0 |
+| From 25 | 4/13 | 0/4 | none | 13 | 6 | 4 |
+
+The last two columns overlap with time rejections. Seven late checks
+still had time remaining but projected a second attempt would exceed
+the limit. The four internal deadlines occurred during follow-up play.
+One earlier main-phase search in seat 3 admitted a second candidate
+but returned `heuristic-unsimulatable`. ST44 reviews that separate case.
+
+First attempts averaged 352 ms before the boundary and 658 ms after.
+Mean follow-up cost rose from 152 to 465 ms while mean copy cost fell
+from 143 to 73 ms. Under the [ST33 fixed-work calculation](#should-copying-count-against-the-rollout-budget),
+removing all copy cost would admit nine earlier checks and zero late
+checks. Keep copying charged and ST39 deferred. The smaller number of
+rollout decisions also appears within main-phase play. The four late
+responses alone cannot explain it. The one seed and different game
+states cannot establish a seat effect, win rate or a better budget.
+
+#### Two incomplete games
+
+Both seat 4 games hit the 180 s gameplay limit. No process deadline
+shortened any of the eight game windows. The heuristic game reached
+turn 34 at 176.33 s without a printed evaluation timeout. The other
+game last reported the start of Atarka's turn 29 at 86.05 s. Its last
+snapshot covers 21 returned searches through turn 28, including one
+late response on turn 25. No final count or winner is available for
+either game. Neither counts as a loss.
+
+Two evaluation timeout stacks in the candidate log show maximum-X
+payment checks in `DestroyAllAi`. ST43 takes priority over ST44 because
+a slow evaluation could affect either pilot. The optional stacks lack
+a card identity and timestamp. They cannot establish what occupied the
+remaining 94 seconds. Preserve the game limits pending investigation.
+
+To audit the archived counts, read each call using `callColumns`.
+Use only candidate rows with `finalSearchVerified` for the completed
+comparison. Split on `turn >= 25` and count `decided` independently of
+`gate`. A time rejection has negative `marginNanos`. Only a negative
+`remainingNanos` puts the check itself past the limit. The archive
+references ST40 for the shared plan and build. The parent receipts,
+final counts and progress digests were cross-checked against the
+scheduled slots. The child log stacks are diagnostic only.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

@@ -1704,7 +1704,7 @@ limits and review additional seats before drawing conclusions.
 
 ## F4-E4-T1-ST41 · Check late search decisions across seats
 
-**Selected under ST3.** Use the remaining three rotations of the ST40
+Under ST3, use the remaining three rotations of the ST40
 development block on Codex, preserving the first pair and all existing
 limits. Validate the same frozen build and inputs before starting.
 Check completion, starting player, progress and search outcomes by
@@ -1713,6 +1713,13 @@ from late turns without searches. Compare the second-candidate time
 checks, follow-up cost and internal deadline stops with ST40. Keep
 failures and missing observations explicit. This is a diagnostic
 rotation on one exposed seed. No held-out games or policy change.
+
+**ST41 complete for the [exposed rotation](Commander-Runner-Qualification.md#late-searches-across-seats).**
+The six normal games had matching terminal counts. Both games with
+the Doctor in seat 4 timed out during gameplay. Three completed pairs
+showed fewer late decisions by rollouts. The late time rejections
+remain even with hypothetical free copying. Keep ST39 deferred and
+review the incomplete pair under ST43 before the isolated ST44 case.
 
 ## F4-E4-T1-ST42 · Compare search timing across turn windows
 
@@ -1729,3 +1736,21 @@ game that could show zero searches when only the opening of the boundary
 turn had been recorded. The report now leaves that window null until an
 interval covers it. Tests exercise normal and interrupted supervisor runs,
 older formats, inconsistent timing and overlapping stop conditions.
+
+## F4-E4-T1-ST43 · Investigate maximum X during mass removal
+
+**Selected after ST41.** Two player timeouts on the unfinished seat 4
+assignment sampled the same maximum-X payment path. Match the saved
+stacks to the current code and the four deck lists. Probe that path
+in an isolated four-player fixture with increasing mana sources.
+Check the choice, X and source state. Separate a plausible workload
+from proof of what happened in that game. No change to the mana
+algorithm, picker, card rules, player session or reference budgets.
+
+## F4-E4-T1-ST44 · Verify fallback after an unsuccessful copied play
+
+**Selected after ST43.** Trace the seat 3 turn 19 return to the
+picker. Exercise a real copied first play that fails to apply while a
+second play can be scored. Verify the live choice, payment isolation,
+timing and fallback reason. Identify what V3 leaves unknown. Preserve
+the per-call format and live AI behavior.

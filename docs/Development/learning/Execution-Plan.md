@@ -99,8 +99,13 @@ challenge matchups can support development without proving comparable power.
     finished on Codex. The Doctor used rollout results on 17 of 29 searches.
 27. **F4-E4-T1-ST42 complete.** [Compare searches by turn and mode](../../../tools/commander-benchmark/README.md#compare-searches-before-and-from-a-turn)
     from existing progress records, including interrupted games.
-28. **F4-E4-T1-ST41 selected.** [Check late search decisions across seats](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st41--check-late-search-decisions-across-seats)
-    before revisiting time limits or display costs. No local run is required.
+28. **F4-E4-T1-ST41 complete.** [Late searches across seats](Commander-Runner-Qualification.md#late-searches-across-seats)
+    showed 4/17 late decisions by rollouts in the three complete pairs.
+    Both seat 4 games reached the gameplay limit.
+29. **F4-E4-T1-ST43 selected.** Investigate the two maximum-X payment
+    samples before considering budget changes.
+30. **F4-E4-T1-ST44 selected.** Verify fallback after a failed copied
+    play with a payable alternative. No local run is required.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)
