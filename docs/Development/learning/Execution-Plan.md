@@ -97,7 +97,9 @@ challenge matchups can support development without proving comparable power.
     comparison of the two pilot settings on the corrected build.
 26. **F4-E4-T1-ST40 complete.** Both [corrected games](Commander-Runner-Qualification.md#dedicated-pair-after-the-exile-fix)
     finished on Codex. The Doctor used rollout results on 17 of 29 searches.
-27. **F4-E4-T1-ST41 proposed.** [Check late search decisions across seats](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st41--check-late-search-decisions-across-seats)
+27. **F4-E4-T1-ST42 complete.** [Compare searches by turn and mode](../../../tools/commander-benchmark/README.md#compare-searches-before-and-from-a-turn)
+    from existing progress records, including interrupted games.
+28. **F4-E4-T1-ST41 selected.** [Check late search decisions across seats](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st41--check-late-search-decisions-across-seats)
     before revisiting time limits or display costs. No local run is required.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The

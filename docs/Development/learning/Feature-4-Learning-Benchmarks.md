@@ -1704,7 +1704,7 @@ limits and review additional seats before drawing conclusions.
 
 ## F4-E4-T1-ST41 · Check late search decisions across seats
 
-**Proposed under ST3.** Use the remaining three rotations of the ST40
+**Selected under ST3.** Use the remaining three rotations of the ST40
 development block on Codex, preserving the first pair and all existing
 limits. Validate the same frozen build and inputs before starting.
 Check completion, starting player, progress and search outcomes by
@@ -1713,3 +1713,19 @@ from late turns without searches. Compare the second-candidate time
 checks, follow-up cost and internal deadline stops with ST40. Keep
 failures and missing observations explicit. This is a diagnostic
 rotation on one exposed seed. No held-out games or policy change.
+
+## F4-E4-T1-ST42 · Compare search timing across turn windows
+
+For ST41 reporting, group the existing verified picker
+observations by focal seat, mode and an explicit global turn boundary.
+Keep incomplete observations, absent timing and games ending before
+the boundary distinguishable. Test that second-candidate rejection,
+rollout decisions and first-attempt cost remain distinct. No change
+to the writer, controller, process or outcome protocol.
+
+**ST42 complete.** The [offline report](../../../tools/commander-benchmark/README.md#compare-searches-before-and-from-a-turn)
+uses the progress reader's decision turn. Review caught an interrupted
+game that could show zero searches when only the opening of the boundary
+turn had been recorded. The report now leaves that window null until an
+interval covers it. Tests exercise normal and interrupted supervisor runs,
+older formats, inconsistent timing and overlapping stop conditions.

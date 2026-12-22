@@ -511,6 +511,36 @@ A cutoff identifies the point where Forge noticed the deadline. The
 work that consumed the time may have started in an earlier stage.
 The parent receipt remains the authority on whether the game finished.
 
+### Compare searches before and from a turn
+
+Run this offline against the existing progress files. Choose the first
+global turn of the later window, counting turns by all players.
+
+```bash
+python3 -B tools/commander-benchmark/search_windows.py plan.json runs --from-turn 25
+```
+
+The report uses the same validation as `progress_report.py`. For each
+scheduled slot, read the parent `status` alongside the timing `coverage`.
+The example counts turns 0 through 24 in `before` and includes turn 25
+in `fromTurn`. Each window has totals and a breakdown by decision mode.
+
+| Coverage | Interpretation |
+| --- | --- |
+| `COMPLETE` | Final search counts verified and the game reached the boundary. A zero return count means no picker returned in that window. |
+| `ENDED_BEFORE_TURN` | Final counts verified, but the game ended earlier. The later window is null. |
+| `PARTIAL` | Only observed returns count. A missing tail may include more searches. The later window stays null until a snapshot covers returns during the boundary turn. |
+| `NO_TIMING` | No usable per-call observations, including older V1 streams. |
+| `HEURISTIC` | The focal seat was scheduled without Monte Carlo. |
+
+For the fraction of searches decided by rollouts, divide
+`decidedByRollouts` by `returned` only when returns exist. Count time
+rejections with `gates.TIME`. The subset `timeStopsPastLimit` had passed
+the hard limit before the second candidate check. A first attempt
+hitting `ROLLOUT_LIMIT` can also be a time rejection. Do not add those
+counts. `firstNanos`, `copyNanos` and `followUpNanos` sum first attempts
+only. Copy and follow-up costs are null without V3 stages.
+
 ## Review search activity and printed failures
 
 From Linux or WSL, run the offline check against a development plan and its existing runs.
