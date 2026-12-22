@@ -126,8 +126,10 @@ challenge matchups can support development without proving comparable power.
     changed random consumption in a custom condition. Reject that variant.
 40. **F4-E4-T1-ST54 complete.** [Default battlefield lookup](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st54--preserve-condition-evaluation-in-zone-queries)
     keeps condition order and the next seeded draw intact.
-41. **F4-E4-T1-ST55 selected.** Check the cost of commander presence
-    predicates independently of the zone change.
+41. **F4-E4-T1-ST55 complete.** [Commander presence checks](Feature-4-Learning-Benchmarks.md#f4-e4-t1-st55--check-the-commander-property-cost-in-presence-tests)
+    improved on all three isolated Lieutenant boards.
+42. **F4-E4-T1-ST56 selected.** Rebuild and verify the engine on the
+    earlier development timeout assignment once.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

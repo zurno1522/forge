@@ -16,6 +16,34 @@ import java.util.Random;
 
 public class StaticAbilityZoneTest extends SimulationTest {
     @Test
+    public void lieutenantNeedsAnOwnedControlledCommanderInPhase() {
+        Game game = initAndCreateGame(false, 4);
+        Player player = game.getPlayers().get(0);
+        Player opponent = game.getPlayers().get(1);
+        Card baloth = addCard("Thunderfoot Baloth", player);
+        Card atarka = addCard("Atarka, World Render", player);
+        Card stolen = addCard("Isamaru, Hound of Konda", opponent);
+        opponent.addCommander(stolen);
+        stolen.addTempController(player, game.getNextTimestamp());
+        GameAction action = game.getAction();
+        Assert.assertFalse(action.hasStaticAbilityAffectingZone(ZoneType.Battlefield, StaticAbilityLayer.MODIFYPT));
+
+        player.addCommander(atarka);
+        Assert.assertTrue(action.hasStaticAbilityAffectingZone(ZoneType.Battlefield, StaticAbilityLayer.MODIFYPT));
+        atarka.addTempController(opponent, game.getNextTimestamp());
+        Assert.assertFalse(action.hasStaticAbilityAffectingZone(ZoneType.Battlefield, StaticAbilityLayer.MODIFYPT));
+        atarka.removeTempController(opponent);
+        Assert.assertTrue(action.hasStaticAbilityAffectingZone(ZoneType.Battlefield, StaticAbilityLayer.MODIFYPT));
+
+        atarka.phase(false);
+        Assert.assertFalse(atarka.hasProperty("IsCommander", player, baloth, null));
+        Assert.assertTrue(atarka.hasProperty("phasedOutIsCommander", player, baloth, null));
+        Assert.assertFalse(action.hasStaticAbilityAffectingZone(ZoneType.Battlefield, StaticAbilityLayer.MODIFYPT));
+        atarka.phase(false);
+        Assert.assertTrue(action.hasStaticAbilityAffectingZone(ZoneType.Battlefield, StaticAbilityLayer.MODIFYPT));
+    }
+
+    @Test
     public void implicitBattlefieldTracksLiveCreatureThresholds() {
         Game game = initAndCreateGame(false, 4);
         GameAction action = game.getAction();

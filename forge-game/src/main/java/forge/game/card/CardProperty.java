@@ -56,6 +56,9 @@ public class CardProperty {
             }
         }
 
+        if (property.equals("IsCommander")) {
+            return card.isCommander();
+        }
         if (property.equals("noName")) {
             if (!card.hasNoName()) {
                 return false;
@@ -1981,10 +1984,6 @@ public class CardProperty {
             final ZoneType realZone = ZoneType.smartValueOf(strZone);
 
             if (!card.isInZone(realZone)) {
-                return false;
-            }
-        } else if (property.equals("IsCommander")) {
-            if (!card.isCommander()) {
                 return false;
             }
         } else if (property.startsWith("NotedFor")) {

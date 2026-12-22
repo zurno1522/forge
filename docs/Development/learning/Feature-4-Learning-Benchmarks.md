@@ -1950,10 +1950,47 @@ filtering remains expensive and ST55 tests one predicate separately.
 
 ## F4-E4-T1-ST55 · Check the commander property cost in presence tests
 
-**Selected after ST54.** Thunderfoot Baloth and Tyrant’s Familiar in
-the pinned pod use Card.IsCommander+YouOwn+YouCtrl. Test an earlier
-exact IsCommander comparison inside CardProperty, preserving phasing,
-ownership, control and per-card evaluation order. Compare the native
-stack query on representative boards with and without that predicate.
-Do not infer that either card caused the ST49 timeout. Retain only a
-safe and repeatable improvement.
+**Complete.** ST51 had 224 samples in CardProperty.cardHasProperty
+during one profile’s alternative-cost zone queries. The other profile
+had none there. The stacks identify the method but do not name the
+predicate. Two cards in the pinned pod, Thunderfoot Baloth and
+Tyrant’s Familiar, use Card.IsCommander+YouOwn+YouCtrl. The exact
+IsCommander check moved from near the end of the property chain to
+immediately after the phasing check. It still calls Card.isCommander,
+which accounts for melded and merged cards.
+
+The native four-player fixture gave each player six Grizzly Bears,
+then added Atarka, World Render as the first player’s commander and
+the indicated permanents under that player’s control. Four fresh JVMs
+ran original, trial, trial, original. Each rotated the six boards over
+six warmup rounds and twelve measured rounds of 900 Stack/ABILITIES
+queries per board. Every query returned false. Median ns per query
+follow in run order.
+
+| Added cards | Original 1 | Trial 1 | Trial 2 | Original 2 |
+| --- | ---: | ---: | ---: | ---: |
+| None | 1,537 | 1,567 | 1,262 | 1,411 |
+| Beastmaster Ascension | 30,878 | 32,765 | 34,024 | 45,853 |
+| Jetmir, Nexus of Revels | 59,014 | 57,397 | 68,561 | 75,321 |
+| Thunderfoot Baloth | 234,957 | 17,358 | 19,184 | 347,078 |
+| Tyrant’s Familiar | 118,052 | 11,101 | 9,658 | 136,360 |
+| Both Lieutenant cards | 365,292 | 25,354 | 25,575 | 480,919 |
+
+**Review.** All three Lieutenant boards improved in both comparisons.
+Controls varied in both directions. The regression for Thunderfoot
+Baloth passed before and after the move. It covers a stolen commander,
+a commander under opposing control, returned control, phasing out and
+back in, and explicit access to a phased-out commander. All 44 focused
+rules and simulation tests passed on the changed build. Card traversal
+and compound restrictions are unchanged. This gives no estimate of
+whole-game savings or cause for the earlier timeout.
+
+## F4-E4-T1-ST56 · Check the revised engine on the earlier timeout assignment
+
+**Selected under ST3.** Rebuild forge-game from source and verify the
+changed jar entries against ST40. Reinspect the four pinned decks.
+Exercise the exposed ST49 seat 3 candidate once with the new engine,
+original limits, no JFR and a fresh output root. Verify the parent
+receipt, progress, search counts and diagnostics. Preserve all old
+outcomes, including the timeout. This smoke run adds no independent
+sample and cannot establish throughput or justify new defaults.
