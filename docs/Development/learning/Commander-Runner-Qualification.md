@@ -1456,6 +1456,61 @@ No full update or color pass was shown to be safely deferrable.
 Stop before a timed copy candidate. No new rollout timing, fallback
 rate or search-budget change follows from the profiles.
 
+### Dedicated pair after the exile fix
+
+**F4-E4-T1-ST40.** Both games finished within the existing limits.
+The [parent receipts and picker observations](../assessments/F4-E4-T1/clash-corrected-pair.json)
+cover rotation 0 of one exposed development seed, 152906491004734.
+They add no independent seed. The other six slots were unplayed.
+
+Rebuild the five modules from revision `411aef29a6c` as in ST27 and
+repeat the native deck inspection. It matched the earlier digest.
+Only the GameCopier classes and build label differed in the unpacked
+jars. The copier matched the ST38 test build by class digest. Use the
+original planner and sequential fresh JVMs with progress, picker timing
+and rollout stages enabled, full trace and JFR off. Keep the 1 GiB heap,
+two processors and 180/240/8 second limits for gameplay, process and
+cleanup. Run the heuristic control first. Change only seat 1 to Monte
+Carlo in the second game. The Doctor and Yasmin started both games
+against Y'shtola, Atarka and Emmara in that seat order.
+
+| Doctor pilot | Startup (s) | Gameplay (s) | Launch to reap (s) | Peak child RSS (MiB) | Turns | Winner |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Heuristic | 12.12 | 60.07 | 72.29 | 773.9 | 36 | Atarka |
+| Monte Carlo | 12.14 | 79.47 | 91.69 | 779.6 | 32 | Emmara |
+
+The parent verified both assignments and normal outcomes. Final search
+counters matched the progress reports. The control recorded no searches.
+No evaluation timeout or search failure appeared in the child logs.
+The two games took different paths. Their duration difference cannot
+isolate search overhead. Earlier timeouts remain in the record. These
+completions do not establish an effect of the exile fix or a win rate.
+
+#### Search decisions
+
+The Doctor completed 29 searches with 52 rollouts. Rollout results
+determined 17 choices, retaining the heuristic six times, overriding it
+four times and holding seven times. The other 12 returned the heuristic
+because the projection for a second candidate exceeded the limit.
+Eight still had some time left when checked, four were already over the
+limit. Three first rollouts reached their internal deadline. These
+stops are separate from game and process timeouts.
+
+| Decision mode | Used rollout result | Time fallback |
+| --- | ---: | ---: |
+| Main phase | 12 | 8 |
+| Response | 5 | 3 |
+| End step | 0 | 1 |
+
+All eight searches from turn 25 onward fell back. Across first attempts,
+follow-up play consumed 9.073 of 14.085 seconds and copying took 3.270
+seconds. Repeating the [ST33 calculation](#should-copying-count-against-the-rollout-budget)
+with zero copy cost moves only the checks on turns 1, 5 and 9 inside
+their limits. All eight late checks would still fail. Keep copying
+charged and ST39 deferred. ST41 should check whether late fallbacks
+recur across seat rotations before changing the budget. The existing
+WSL evidence is sufficient for this Codex comparison.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

@@ -1688,3 +1688,28 @@ subsequent access. Preserve lazy initialization order, IDs, hosts,
 mana production, alternate faces and visibility. Require ST35 and
 ST38 parity before measuring later-copy time and completed candidate
 comparisons. Stop if isolating the display cost yields little benefit.
+
+## F4-E4-T1-ST40 · Repeat the dedicated pair after the exile fix
+
+Under ST3, use the first exposed Atarka assignment in two
+fresh processes with the original planner and ST38 copier. Recheck the
+native deck inspection and parent receipts. Keep the 180/240/8 second
+limits. Compare progress, actual search, fallback and resource use.
+No new seeds, held-out games or changes to reference budgets.
+
+**ST40 complete for the [corrected pair](Commander-Runner-Qualification.md#dedicated-pair-after-the-exile-fix).**
+Both games completed. The Doctor used rollout results on 17 of 29
+searches. The final eight searches all fell back. Keep the current
+limits and review additional seats before drawing conclusions.
+
+## F4-E4-T1-ST41 · Check late search decisions across seats
+
+**Proposed under ST3.** Use the remaining three rotations of the ST40
+development block on Codex, preserving the first pair and all existing
+limits. Validate the same frozen build and inputs before starting.
+Check completion, starting player, progress and search outcomes by
+seat, decision mode and turn. Separate games ending before turn 25
+from late turns without searches. Compare the second-candidate time
+checks, follow-up cost and internal deadline stops with ST40. Keep
+failures and missing observations explicit. This is a diagnostic
+rotation on one exposed seed. No held-out games or policy change.
