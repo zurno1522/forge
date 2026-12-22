@@ -1,0 +1,286 @@
+{
+  "planDigest": "7b9e4f0808b265af46ff706b094a2fa2b5bcb7e2b3ce85ec130731087ff174fa",
+  "completion": {
+    "assignedPairs": 16,
+    "both": 16,
+    "controlOnly": 0,
+    "candidateOnly": 0,
+    "neither": 0
+  },
+  "logScope": "Picker messages are capped at five per JVM. Worker samples are separate, unverified and possibly incomplete. Neither measure determines game status or timeout cause. Caller labels describe adjacent wait stacks only and do not identify the player.",
+  "markerGames": [
+    {
+      "id": "1/1/candidate",
+      "samples": [
+        {
+          "frames": 28,
+          "firstAbilityHandler": "CountersPutAi",
+          "caller": "ROLLOUT"
+        }
+      ]
+    },
+    {
+      "id": "1/2/candidate",
+      "samples": [
+        {
+          "frames": 30,
+          "firstAbilityHandler": null,
+          "caller": "MAIN_LOOP"
+        },
+        {
+          "frames": 30,
+          "firstAbilityHandler": null,
+          "caller": "MAIN_LOOP"
+        },
+        {
+          "frames": 30,
+          "firstAbilityHandler": null,
+          "caller": "MAIN_LOOP"
+        }
+      ]
+    },
+    {
+      "id": "2/0/candidate",
+      "samples": [
+        {
+          "frames": 30,
+          "firstAbilityHandler": "CountersPutAi",
+          "caller": "ROLLOUT"
+        }
+      ]
+    }
+  ],
+  "arms": {
+    "control": {
+      "deadlines": {
+        "statuses": {
+          "NORMAL": 16
+        },
+        "observedReleases": 16,
+        "shortenedWindows": 0,
+        "timeoutsByDeadline": {}
+      },
+      "costs": {
+        "host": {
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "architecture": "x86_64",
+          "affinityCpuCount": 3,
+          "cgroupV2Limits": [
+            {
+              "cpu.max": "200000 100000",
+              "memory.max": "8589934592"
+            }
+          ]
+        },
+        "observedProcesses": 16,
+        "statuses": {
+          "NORMAL": 16
+        },
+        "timeoutClocks": {},
+        "totalLaunchToReapSeconds": 1167.5494880798506,
+        "totalChildCpuSeconds": 2120.284567,
+        "launchToReapSeconds": {
+          "observed": 16,
+          "median": 62.56362352296128,
+          "p95": 133.2652863409603,
+          "maximum": 133.2652863409603
+        },
+        "normalLaunchToReapSeconds": {
+          "observed": 16,
+          "median": 62.56362352296128,
+          "p95": 133.2652863409603,
+          "maximum": 133.2652863409603
+        },
+        "normalReleaseToReapSeconds": {
+          "observed": 16,
+          "median": 47.37651704100426,
+          "p95": 119.6712378829834,
+          "maximum": 119.6712378829834
+        },
+        "slotPreparationSeconds": {
+          "observed": 16,
+          "median": 2.741926030459581,
+          "p95": 4.031773095019162,
+          "maximum": 4.031773095019162
+        },
+        "nativeMatchSeconds": {
+          "observed": 16,
+          "median": 47.196605937,
+          "p95": 119.575759221,
+          "maximum": 119.575759221
+        },
+        "supervisorCleanupSeconds": {
+          "observed": 16,
+          "median": 0.00020509000751189888,
+          "p95": 0.0003281779936514795,
+          "maximum": 0.0003281779936514795
+        },
+        "launchToGameSeconds": {
+          "observed": 16,
+          "median": 13.800914002000354,
+          "p95": 19.964404740952887,
+          "maximum": 19.964404740952887
+        },
+        "childCpuSeconds": {
+          "observed": 16,
+          "median": 116.47730849999999,
+          "p95": 223.413783,
+          "maximum": 223.413783
+        },
+        "largestChildMaxRssKiB": {
+          "observed": 16,
+          "median": 813584.0,
+          "p95": 914988,
+          "maximum": 914988
+        }
+      },
+      "slotSeconds": {
+        "observed": 16,
+        "median": 68.42107036849484,
+        "p95": 139.53657444700366,
+        "maximum": 139.53657444700366
+      },
+      "totalSlotSeconds": 1271.6730639541056,
+      "otherSlotSeconds": {
+        "observed": 16,
+        "median": 3.106524150032783,
+        "p95": 7.122993180993944,
+        "maximum": 7.122993180993944
+      },
+      "logs": {
+        "logsObserved": 16,
+        "gamesWithPrintedFailures": 0,
+        "gamesWithEvaluationTimeoutsByStatus": {},
+        "evaluationTimeoutMarkersByCaller": {}
+      }
+    },
+    "candidate": {
+      "deadlines": {
+        "statuses": {
+          "NORMAL": 16
+        },
+        "observedReleases": 16,
+        "shortenedWindows": 0,
+        "timeoutsByDeadline": {}
+      },
+      "costs": {
+        "host": {
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "architecture": "x86_64",
+          "affinityCpuCount": 3,
+          "cgroupV2Limits": [
+            {
+              "cpu.max": "200000 100000",
+              "memory.max": "8589934592"
+            }
+          ]
+        },
+        "observedProcesses": 16,
+        "statuses": {
+          "NORMAL": 16
+        },
+        "timeoutClocks": {},
+        "totalLaunchToReapSeconds": 1405.750503393996,
+        "totalChildCpuSeconds": 2586.809586,
+        "launchToReapSeconds": {
+          "observed": 16,
+          "median": 80.6345843684976,
+          "p95": 171.64391533698654,
+          "maximum": 171.64391533698654
+        },
+        "normalLaunchToReapSeconds": {
+          "observed": 16,
+          "median": 80.6345843684976,
+          "p95": 171.64391533698654,
+          "maximum": 171.64391533698654
+        },
+        "normalReleaseToReapSeconds": {
+          "observed": 16,
+          "median": 66.86425570450956,
+          "p95": 149.00742030801484,
+          "maximum": 149.00742030801484
+        },
+        "slotPreparationSeconds": {
+          "observed": 16,
+          "median": 2.877950707974378,
+          "p95": 5.2682111720205285,
+          "maximum": 5.2682111720205285
+        },
+        "nativeMatchSeconds": {
+          "observed": 16,
+          "median": 66.7911523665,
+          "p95": 148.905340382,
+          "maximum": 148.905340382
+        },
+        "supervisorCleanupSeconds": {
+          "observed": 16,
+          "median": 0.00014732798445038497,
+          "p95": 0.00030345801496878266,
+          "maximum": 0.00030345801496878266
+        },
+        "launchToGameSeconds": {
+          "observed": 16,
+          "median": 13.418849427485839,
+          "p95": 22.636495028971694,
+          "maximum": 22.636495028971694
+        },
+        "childCpuSeconds": {
+          "observed": 16,
+          "median": 146.1406145,
+          "p95": 308.449785,
+          "maximum": 308.449785
+        },
+        "largestChildMaxRssKiB": {
+          "observed": 16,
+          "median": 794602.0,
+          "p95": 939404,
+          "maximum": 939404
+        }
+      },
+      "slotSeconds": {
+        "observed": 16,
+        "median": 86.89220307552023,
+        "p95": 179.05568931199377,
+        "maximum": 179.05568931199377
+      },
+      "totalSlotSeconds": 1506.0186373050092,
+      "otherSlotSeconds": {
+        "observed": 16,
+        "median": 3.0647403490147553,
+        "p95": 4.5007044990197755,
+        "maximum": 4.5007044990197755
+      },
+      "logs": {
+        "logsObserved": 16,
+        "gamesWithPrintedFailures": 0,
+        "gamesWithEvaluationTimeoutsByStatus": {
+          "NORMAL": 3
+        },
+        "evaluationTimeoutMarkersByCaller": {
+          "ROLLOUT": 2,
+          "MAIN_LOOP": 3
+        }
+      }
+    }
+  },
+  "candidateMinusControlSlotSeconds": [
+    -3.2848076269729063,
+    26.28708466893295,
+    22.598505547037348,
+    4.707747956039384,
+    -13.083091948006768,
+    35.21952753094956,
+    55.89665009098826,
+    13.996282817970496,
+    55.1333168829442,
+    -0.4568433809909038,
+    -3.4676489659468643,
+    -61.252276860992424,
+    25.602890758018475,
+    43.0223418190144,
+    19.05322865996277,
+    14.3726654019556
+  ]
+}

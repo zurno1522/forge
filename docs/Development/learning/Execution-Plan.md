@@ -147,10 +147,11 @@ balanced-pod qualification and held-out results.
    all parent receipts without replacing any results.
 4. ST65 complete. [Optional wait classification](../../../tools/commander-benchmark/README.md#check-ai-evaluation-timeouts)
    distinguishes logged rollout and main-loop callers before ST61.
-5. ST61 compare completion, stage times, resources and failures by arm.
+5. ST61 complete. Compared paired costs and separated worker waits.
 6. ST62 reconcile search participation, fallbacks and rollout cost.
-7. ST63 propose operating limits and capacity based on observed cost.
-8. ST64 assess practical precision and feasibility for 7–14 days.
+7. ST66 review the five logged waits before drawing budget conclusions.
+8. ST63 propose operating limits and capacity based on observed cost.
+9. ST64 assess practical precision and feasibility for 7–14 days.
    Review the evidence before selecting any expansion.
 
 Review each step before proceeding. Preserve the current policies,

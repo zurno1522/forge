@@ -2093,3 +2093,44 @@ Three blocks started in seat 2 and one in seat 4, giving each deck
 four starts per arm by rotation. Retain the uneven seat distribution.
 Logs include five evaluation waits, handled separately under ST61
 and ST65. No replacement games or independent confirmation claims.
+
+## F4-E4-T1-ST61 · Compare completion and cost by arm
+
+**Complete.** [Deadline checks and costs](../assessments/F4-E4-T1/clash-development-costs.json)
+reconcile with all 16 pairs. Every game had all 180 seconds available.
+No game or process timed out and no evaluation was abandoned. Each cell
+below gives median / maximum, in seconds unless indicated. At 16 games
+per arm the report’s nearest-rank p95 is the maximum. These observations
+do not establish rare failure rates or the uncapped duration tail.
+
+| Measurement | Heuristic | Doctor with Monte Carlo |
+| --- | ---: | ---: |
+| Full slot command | 68.42 / 139.54 | 86.89 / 179.06 |
+| Slot preparation | 2.74 / 4.03 | 2.88 / 5.27 |
+| JVM launch to game release | 13.80 / 19.96 | 13.42 / 22.64 |
+| Native match | 47.20 / 119.58 | 66.79 / 148.91 |
+| Launch through reap | 62.56 / 133.27 | 80.63 / 171.64 |
+| Child CPU | 116.48 / 223.41 | 146.14 / 308.45 |
+| Peak child RSS in MiB | 794.5 / 893.5 | 776.0 / 917.4 |
+
+Supervisor cleanup stayed under 1 ms. Full slot time includes other
+Python and verification work. Launch through reap already includes
+startup and gameplay. The candidate took longer in 11 pairs. Its
+median paired difference was +16.71 seconds, ranging from −61.25
+to +55.90 seconds. The mean difference was +14.65 seconds. Different
+play and game lengths contribute alongside search work.
+
+**Review.** All 32 logs were available. No picker failure lines were
+observed. V3 found two rollout wait markers in separate candidate games
+and three main-loop markers in a third. Neither player identity nor
+the cause of a wait follows from a marker. Both rollout worker samples
+included CountersPutAi. Check repeated stack paths under ST66 before
+considering a budget change. ST62 still owns verified search activity.
+
+## F4-E4-T1-ST66 · Check common work across the five logged waits
+
+**Selected after ST62.** Inspect only the existing capped worker frames
+and the waiting paths. Separate direct evidence of common calls from
+hypotheses about the reason for a timeout. Check whether similar
+patterns merit investigation ahead of budget selection. No new games,
+policy changes or extra profiling.
