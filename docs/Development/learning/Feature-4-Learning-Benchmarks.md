@@ -2036,3 +2036,21 @@ path change the execution digest.
 **Review.** Run artifacts reside on tmpfs given limited checkout space.
 That storage and the shared CPU quota limit transfer to a home PC.
 Check limits during the batch. ST59 owns seed isolation and allocation.
+
+## F4-E4-T1-ST59 · Reserve four development blocks
+
+**Complete.** The [frozen plan](../assessments/F4-E4-T1/clash-development-plan.json)
+uses the ST58 config. Cross-checked the 76 historical effective game
+seeds against assessment JSON, 51 local plan files including copies,
+93 trace headers and four export manifests. Also excluded 732629 from
+the synthetic interval study. Unreported external history is outside
+this check. Python 3.12.14 secrets drew 48-bit values without replacement
+against exclusions, an independent uniform opponent order from 0–5 and
+a bit for candidate first in rotation zero, alternating thereafter.
+The [inventory](../assessments/F4-E2-T1/development-seeds.json) reserves
+all four before play, bringing the total to 80.
+
+**Review.** All 16 pairs share their seed and seats. Each arm leads
+eight pairs. Order 5 occurred twice by chance. Retain both draws.
+The 32 assignments give four independent blocks. No replays, held-out
+execution or adjustment to obtain a desired number of completions.

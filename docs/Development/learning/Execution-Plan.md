@@ -33,7 +33,7 @@ challenge matchups can support development without proving comparable power.
    remain with F4-E4. No held-out execution is selected.
 2. **Balanced pods, development screen complete.** ST15 retained all
    [48 controls](Commander-Corpus-and-Rotation.md#matched-screen-results)
-   across six new seeds. The inventory now reserves 76 effective seeds.
+   across six new seeds. This brought the inventory to 76 effective seeds.
    ST16 and ST17 checked initial deals and kept hands despite wall timeouts.
    One normal finish cannot establish comparable power.
 3. **F4-E2-T1-ST18 complete for standard Commander.** Verified redraws
@@ -141,7 +141,7 @@ Keep the challenger pod and development partition separate from
 balanced-pod qualification and held-out results.
 
 1. ST58 complete. Verified the engine, decks, host limits and settings.
-2. ST59 audit history, draw four fresh development blocks and reserve
+2. ST59 complete. Audited history, drew four development blocks and reserved
    them before launching either arm.
 3. ST60 run those 32 assignments serially. Preserve failures, verify
    parent receipts and never replace a result.
