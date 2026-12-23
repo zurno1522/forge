@@ -3,6 +3,7 @@ from collections import Counter
 
 import picker_evidence
 import rollout_stages
+import search_work
 from resource_report import distribution
 
 FIELDS = {"mode", "requestedNanos", "budgetNanos", "limitNanos", "buildNanos", "firstNanos",
@@ -10,9 +11,11 @@ FIELDS = {"mode", "requestedNanos", "budgetNanos", "limitNanos", "buildNanos", "
 FIRST = {"SCORED", "REVALIDATION_FAILED", "TARGET_FAILED", "NO_SCORE", "ROLLOUT_LIMIT", "ERROR"}
 
 
-def measure(call, *, staged=False, evidence=False):
+def measure(call, *, staged=False, evidence=False, work=False):
     """Reconstruct the second-candidate projection from the picker's actual clock readings."""
     fields = FIELDS | {"stages"} if staged else FIELDS
+    if work and not (staged and evidence):
+        raise ValueError("work requires stages and evidence")
     if evidence:
         fields = fields | {"evidence"}
     first_statuses = FIRST | {"AI_DEADLINE"} if staged else FIRST
@@ -55,19 +58,25 @@ def measure(call, *, staged=False, evidence=False):
     if staged:
         rollout_stages.validate(call)
     if evidence:
-        result["comparison"], result["pairedRounds"] = picker_evidence.classify(call)
+        result["comparison"], result["pairedRounds"] = picker_evidence.classify(call, work=work)
+        if work:
+            search_work.validate(call)
     return result
 
 
-def interval(row, previous, totals, turn, elapsed, *, staged=False, evidence=False):
+def interval(row, previous, totals, turn, elapsed, *, staged=False, evidence=False, work=False):
     """The cumulative seat counters must equal the previous counters plus exactly these returns."""
     calls = row["pickerCalls"]
     if not isinstance(calls, list):
         raise ValueError("missing picker observations")
-    observed = [dict(measure(call, staged=staged, evidence=evidence), seat=row["seat"], turn=turn) for call in calls]
+    observed = [dict(measure(call, staged=staged, evidence=evidence, work=work), seat=row["seat"], turn=turn) for call in calls]
     # The check includes build and first attempt. The projected second attempt need never run.
     minimum = 0
     for call in observed:
+        if work and len(call["evidence"]["attempts"]) > 1:
+            last = call["evidence"]["attempts"][-1]
+            minimum += last["work"]["startOffsetNanos"] + last["nanos"]
+            continue
         if call["checkNanos"] is not None:
             minimum += call["checkNanos"]
         else:

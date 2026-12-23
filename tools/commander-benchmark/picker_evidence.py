@@ -13,7 +13,7 @@ def count(value):
     return type(value) is int and 0 <= value < 2**31
 
 
-def classify(call):
+def classify(call, *, work=False):
     """Use completed common rounds. A selection here does not establish execution."""
     data = call["evidence"]
     if not isinstance(data, dict) or data.keys() != FIELDS:
@@ -43,8 +43,9 @@ def classify(call):
     scores = Counter()
     failed = set()
     previous = (-1, -1)
+    fields = ATTEMPT | {"work"} if work else ATTEMPT
     for a in attempts:
-        if not isinstance(a, dict) or a.keys() != ATTEMPT:
+        if not isinstance(a, dict) or a.keys() != fields:
             raise ValueError("unexpected attempt fields")
         r, c, nanos = a["round"], a["candidate"], a["nanos"]
         if (not count(r) or not count(c) or c >= width or type(nanos) is not int or not 0 <= nanos < 2**63

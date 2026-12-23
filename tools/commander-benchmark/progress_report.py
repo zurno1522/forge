@@ -7,14 +7,17 @@ from pathlib import Path
 import picker_evidence
 import rollout_stages
 import search_availability
+import search_work
 from picker_cost import interval, summarize_calls
 from report import parent_attempts, valid_seat
 from run_slot import check_activity, check_attempt
 from schedule import build_schedule, digest, load_json, unique_fields
 from search_report import COUNTERS
 
-STAGED = {"COMMANDER_PROGRESS_V3", "COMMANDER_PROGRESS_V4", "COMMANDER_PROGRESS_V5"}
-EVIDENCE = {"COMMANDER_PROGRESS_V4", "COMMANDER_PROGRESS_V5"}
+WORK = "COMMANDER_PROGRESS_V6"
+AVAILABILITY = {"COMMANDER_PROGRESS_V5", WORK}
+EVIDENCE = {"COMMANDER_PROGRESS_V4"} | AVAILABILITY
+STAGED = {"COMMANDER_PROGRESS_V3"} | EVIDENCE
 VERSIONS = STAGED | {"COMMANDER_PROGRESS_V1", "COMMANDER_PROGRESS_V2"}
 FIELDS = {"version", "planDigest", "id", "kind", "turn", "seat", "elapsedNanos",
           "priorWriteNanos", "activity"}
@@ -26,7 +29,7 @@ def count(value):
     return value
 
 
-def check_counters(rows, slot, previous, calls, turn, elapsed, staged, evidence=False, availability=None):
+def check_counters(rows, slot, previous, calls, turn, elapsed, staged, evidence=False, availability=None, work=False):
     check_activity(rows, slot)
     current = {}
     fields = {"seat", "priorityCalls", "search"}
@@ -47,7 +50,7 @@ def check_counters(rows, slot, previous, calls, turn, elapsed, staged, evidence=
             raise ValueError("progress counters decreased")
         if calls is not None:
             prior = previous.get(seat, {})
-            observed = interval(row, prior, totals, turn, elapsed, staged=staged, evidence=evidence)
+            observed = interval(row, prior, totals, turn, elapsed, staged=staged, evidence=evidence, work=work)
             if availability is not None:
                 if seat not in availability:
                     availability[seat] = search_availability.seat_totals()
@@ -85,11 +88,11 @@ def read_progress(path, plan_id, slot, start, terminal=None):
                 raise ValueError("inconsistent progress clocks")
             if last is None and row["version"] != "COMMANDER_PROGRESS_V1":
                 calls = []
-                if row["version"] == "COMMANDER_PROGRESS_V5":
+                if row["version"] in AVAILABILITY:
                     availability = {}
             previous = check_counters(row["activity"], slot, previous, calls, turns, now - elapsed,
                                       row["version"] in STAGED,
-                                      row["version"] in EVIDENCE, availability)
+                                      row["version"] in EVIDENCE, availability, row["version"] == WORK)
             elapsed, cost = now, written
             turn, seat = count(row["turn"]), count(row["seat"])
             if row["kind"] == "TURN_BEGAN":
@@ -114,6 +117,8 @@ def read_progress(path, plan_id, slot, start, terminal=None):
         result["pickerTiming"] = summarize_calls(calls)
         if availability is not None:
             result["pickerTiming"]["availabilityBySeat"] = availability
+        if last["version"] == WORK:
+            result["pickerTiming"]["work"] = search_work.summarize(calls)
         if last["version"] in EVIDENCE:
             result["pickerTiming"]["comparisons"] = picker_evidence.summarize(calls)
         if last["version"] in STAGED:

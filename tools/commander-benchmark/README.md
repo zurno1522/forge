@@ -766,3 +766,34 @@ refusal, admission of a second attempt and all other cases. The exact
 limit still permits a check. pastLimitNanos covers only first attempts
 ending after the picker limit, including setup and cleanup. It excludes
 later candidates. Analysis keeps incomplete games separate.
+
+### Measure the first challenger and later samples
+
+Add `-Dforge.benchmark.searchWork=true` to a fresh development run
+instead of searchAvailability. This selects V6 and includes all earlier
+picker diagnostics. Use the same progress_report.py command. In each
+game's pickerTiming, work summarizes the baseline, first challenger,
+additional challengers in round zero, and repeat samples. Each captured
+attempt under calls[].evidence.attempts has a work object.
+
+| Field | What it counts |
+| --- | --- |
+| startOffsetNanos | Time from picker start to this attempt, including any earlier attempts |
+| loops | Explicit simulated follow-up loops entered across phases and players |
+| choices | Simulated priority selections started after deadline checks |
+| passes | Those selections that returned no play |
+| submissions | Calls to play the chosen ability in a copy |
+
+A choice can throw before returning. A submission can fail. Submissions
+exclude the initial candidate itself. Combat, automatic triggers and
+other nested engine work still contribute to elapsed time. The configured
+play cap applies to each loop. A response loop has its own lower maximum
+of three. A loop can start and perform zero choices.
+
+pastLimitNanos is the positive difference between attempt end and the
+shared picker deadline, among attempts finishing late. Do not add it
+across attempts as independent time. Work summaries include only
+captured, completed attempts. An interrupted or truncated record
+cannot establish the cost of missing work. The first-challenger sample
+is limited to searches that admitted a challenger. No timing exists
+for alternatives skipped by the projection.

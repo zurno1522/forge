@@ -199,3 +199,16 @@ class ProgressReportTest(SlotFixture):
                     review()
                 finally:
                     seat["availability"] = original
+
+        # V6 requires the work on each captured attempt. The same bypass and
+        # execution accounting must survive the additional observation.
+        for row in rows:
+            row["version"] = "COMMANDER_PROGRESS_V6"
+        with self.assertRaisesRegex(ValueError, "attempt fields"):
+            review()
+        call["evidence"]["attempts"][0]["work"] = dict(
+            startOffsetNanos=2, loops=0, choices=0, passes=0, submissions=0)
+        measured = review()
+        self.assertEqual(measured["availabilityBySeat"], totals)
+        self.assertEqual(measured["work"]["baseline"]["pastLimitNanos"]["observed"], 0)
+        self.assertEqual(measured["work"]["baseline"]["scored"], 1)

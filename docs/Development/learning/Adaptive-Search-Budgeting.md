@@ -329,3 +329,24 @@ size, turn counts and search activity. This measures a small matched
 workload, with possible timing-driven divergence. It cannot isolate
 CPU cost or validate a performance threshold. Inspect scored pairs
 and play callbacks on V6 only. No change to actual search budgets.
+
+### ST5b · Measurement implementation review
+
+[V6 progress](../../../tools/commander-benchmark/README.md#measure-the-first-challenger-and-later-samples)
+reuses the picker's attempt timestamps. One counter object follows
+each captured attempt through main phases, combat follow-up, reactive
+choices and optional opponent lookahead. The recorder makes no new
+game or clock queries for these counts. It discards work after the
+existing attempt bound. The original chooser, deadline and engine
+callbacks are unchanged. A submitted play in a copy can fail.
+
+The native fixture casts Grizzly Bears and Runeclaw Bear as competing
+lines. With two Forests each copy passed twice. With four, each copy
+also submitted the other Bear. All eleven focused Java tests passed.
+Reader tests reject overlapping intervals, missing fields and impossible
+totals. The reader cross-checks the first candidate against independent
+deadline checkpoints and checks the full interval including time
+between attempts. Later choices are bounded by the number of actual
+loops and the configured play cap. Candidate cost includes copying and
+cleanup. A pass can include a timeout inside the simulated chooser.
+The report does not claim that every simulated choice was voluntary.
