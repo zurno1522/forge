@@ -749,3 +749,20 @@ status first. Under `progress.pickerTiming`, inspect the following.
 Turn progress can end early. Final verification reconciles search totals
 with the child. It cannot authenticate individual dispositions, establish
 target identity or resolution, or supply preference labels for training.
+
+### Measure first-attempt follow-up work
+
+Run `python3 -B tools/commander-benchmark/search_costs.py PLAN RUNS --from-turn 25 --follow-ups`
+on V3 or later progress. The optional flag produces a separate report.
+It requires no replay. Each histogram maps the number of simulated
+priority selections admitted to the number of first attempts. Zero
+includes attempts that never entered a follow-up loop. A refused
+deadline check does not call the chooser. An admitted choice can pass,
+throw, or fail to play. This count spans loops and measures neither
+completed actions nor recursive search depth.
+
+The gate groups distinguish a projected time refusal, an elapsed time
+refusal, admission of a second attempt and all other cases. The exact
+limit still permits a check. pastLimitNanos covers only first attempts
+ending after the picker limit, including setup and cleanup. It excludes
+later candidates. Analysis keeps incomplete games separate.

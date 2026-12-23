@@ -2454,6 +2454,6 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    fallbacks played successfully. The single rollout decision had no
    scored challenger. ST4d proposes an isolated engine review of the
    loyalty exception before changing the baseline.
-5. **ST5a selected.** Use existing stage clocks to measure first-attempt
-   follow-up work and overruns. ST5b owns challenger depth, recording
+5. **[ST5a complete](Adaptive-Search-Budgeting.md#st5a--first-simulated-follow-ups).**
+   Reused ST68 stage clocks. ST5b is next for challenger costs, recording
    overhead and paired execution evidence. ST5c owns the matched trial.

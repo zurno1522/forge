@@ -1,0 +1,2140 @@
+{
+  "planDigest": "3bd78aa766c32d16f168eceae3e1ee068007b81d45ca1512ecf2b6bd5b55cc20",
+  "fromTurn": 25,
+  "withoutStageTiming": {},
+  "groups": {
+    "candidate/partial": {
+      "games": 6,
+      "totals": {
+        "returns": 119,
+        "withoutFirstAttempt": 3,
+        "firstStatuses": {
+          "ROLLOUT_LIMIT": 26,
+          "SCORED": 87,
+          "AI_DEADLINE": 2,
+          "NO_SCORE": 1
+        },
+        "refusedAtFirstCheck": 7,
+        "admittedFollowUps": {
+          "0": 47,
+          "1": 32,
+          "2": 12,
+          "3": 22,
+          "4": 3
+        },
+        "firstNanosByAdmissions": {
+          "0": {
+            "observed": 47,
+            "median": 346443435,
+            "p95": 1862876892,
+            "maximum": 3784842295
+          },
+          "1": {
+            "observed": 32,
+            "median": 638675836.0,
+            "p95": 2310796111,
+            "maximum": 2992966406
+          },
+          "2": {
+            "observed": 12,
+            "median": 670297683.5,
+            "p95": 1552917645,
+            "maximum": 1552917645
+          },
+          "3": {
+            "observed": 22,
+            "median": 671030704.0,
+            "p95": 968703353,
+            "maximum": 1002506236
+          },
+          "4": {
+            "observed": 3,
+            "median": 692495003,
+            "p95": 766895976,
+            "maximum": 766895976
+          }
+        },
+        "pastLimitNanos": {
+          "observed": 39,
+          "median": 210818950,
+          "p95": 2100435609,
+          "maximum": 2886183601
+        },
+        "totalPastLimitNanos": 18597023573
+      },
+      "byGate": {
+        "admitted": {
+          "returns": 36,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 35,
+            "NO_SCORE": 1
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 22,
+            "1": 11,
+            "2": 2,
+            "4": 1
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 22,
+              "median": 256522242.0,
+              "p95": 376831635,
+              "maximum": 421733044
+            },
+            "1": {
+              "observed": 11,
+              "median": 377165504,
+              "p95": 425518247,
+              "maximum": 425518247
+            },
+            "2": {
+              "observed": 2,
+              "median": 393005687.5,
+              "p95": 441796281,
+              "maximum": 441796281
+            },
+            "4": {
+              "observed": 1,
+              "median": 672608796,
+              "p95": 672608796,
+              "maximum": 672608796
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "elapsed": {
+          "returns": 36,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "ROLLOUT_LIMIT": 26,
+            "SCORED": 10
+          },
+          "refusedAtFirstCheck": 7,
+          "admittedFollowUps": {
+            "0": 13,
+            "1": 15,
+            "2": 4,
+            "3": 4
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 13,
+              "median": 1110758422,
+              "p95": 3784842295,
+              "maximum": 3784842295
+            },
+            "1": {
+              "observed": 15,
+              "median": 1066220751,
+              "p95": 2992966406,
+              "maximum": 2992966406
+            },
+            "2": {
+              "observed": 4,
+              "median": 1102512322.0,
+              "p95": 1552917645,
+              "maximum": 1552917645
+            },
+            "3": {
+              "observed": 4,
+              "median": 953551960.5,
+              "p95": 1002506236,
+              "maximum": 1002506236
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 36,
+            "median": 209302770.0,
+            "p95": 1271724457,
+            "maximum": 2886183601
+          },
+          "totalPastLimitNanos": 14919132657
+        },
+        "other": {
+          "returns": 6,
+          "withoutFirstAttempt": 3,
+          "firstStatuses": {
+            "AI_DEADLINE": 2,
+            "SCORED": 1
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 2,
+            "1": 1
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 2,
+              "median": 1794959239.0,
+              "p95": 2996040783,
+              "maximum": 2996040783
+            },
+            "1": {
+              "observed": 1,
+              "median": 2310796111,
+              "p95": 2310796111,
+              "maximum": 2310796111
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 3,
+            "median": 1428707023,
+            "p95": 2100435609,
+            "maximum": 2100435609
+          },
+          "totalPastLimitNanos": 3677890916
+        },
+        "projected": {
+          "returns": 41,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 41
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 10,
+            "1": 5,
+            "2": 6,
+            "3": 18,
+            "4": 2
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 10,
+              "median": 563638850.5,
+              "p95": 740990133,
+              "maximum": 740990133
+            },
+            "1": {
+              "observed": 5,
+              "median": 530900552,
+              "p95": 585968652,
+              "maximum": 585968652
+            },
+            "2": {
+              "observed": 6,
+              "median": 636971604.5,
+              "p95": 724372198,
+              "maximum": 724372198
+            },
+            "3": {
+              "observed": 18,
+              "median": 627753165.0,
+              "p95": 945891312,
+              "maximum": 945891312
+            },
+            "4": {
+              "observed": 2,
+              "median": 729695489.5,
+              "p95": 766895976,
+              "maximum": 766895976
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        }
+      },
+      "byWindowModeGate": {
+        "before/END_STEP/admitted": {
+          "returns": 1,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 1
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "4": 1
+          },
+          "firstNanosByAdmissions": {
+            "4": {
+              "observed": 1,
+              "median": 672608796,
+              "p95": 672608796,
+              "maximum": 672608796
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "before/END_STEP/projected": {
+          "returns": 1,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 1
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "3": 1
+          },
+          "firstNanosByAdmissions": {
+            "3": {
+              "observed": 1,
+              "median": 945891312,
+              "p95": 945891312,
+              "maximum": 945891312
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "before/MAIN/admitted": {
+          "returns": 22,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 21,
+            "NO_SCORE": 1
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 11,
+            "1": 9,
+            "2": 2
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 11,
+              "median": 290269277,
+              "p95": 421733044,
+              "maximum": 421733044
+            },
+            "1": {
+              "observed": 9,
+              "median": 329187992,
+              "p95": 404235193,
+              "maximum": 404235193
+            },
+            "2": {
+              "observed": 2,
+              "median": 393005687.5,
+              "p95": 441796281,
+              "maximum": 441796281
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "before/MAIN/elapsed": {
+          "returns": 14,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "ROLLOUT_LIMIT": 11,
+            "SCORED": 3
+          },
+          "refusedAtFirstCheck": 3,
+          "admittedFollowUps": {
+            "0": 4,
+            "1": 7,
+            "2": 1,
+            "3": 2
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 4,
+              "median": 616041986.0,
+              "p95": 963602001,
+              "maximum": 963602001
+            },
+            "1": {
+              "observed": 7,
+              "median": 992644465,
+              "p95": 2156845381,
+              "maximum": 2156845381
+            },
+            "2": {
+              "observed": 1,
+              "median": 897562066,
+              "p95": 897562066,
+              "maximum": 897562066
+            },
+            "3": {
+              "observed": 2,
+              "median": 953551960.5,
+              "p95": 968703353,
+              "maximum": 968703353
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 14,
+            "median": 82511704.5,
+            "p95": 1271724457,
+            "maximum": 1271724457
+          },
+          "totalPastLimitNanos": 2615813901
+        },
+        "before/MAIN/projected": {
+          "returns": 23,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 23
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 2,
+            "1": 3,
+            "2": 3,
+            "3": 14,
+            "4": 1
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 2,
+              "median": 567613195.0,
+              "p95": 605932186,
+              "maximum": 605932186
+            },
+            "1": {
+              "observed": 3,
+              "median": 530900552,
+              "p95": 585968652,
+              "maximum": 585968652
+            },
+            "2": {
+              "observed": 3,
+              "median": 594119491,
+              "p95": 620542856,
+              "maximum": 620542856
+            },
+            "3": {
+              "observed": 14,
+              "median": 605577484.5,
+              "p95": 784480113,
+              "maximum": 784480113
+            },
+            "4": {
+              "observed": 1,
+              "median": 692495003,
+              "p95": 692495003,
+              "maximum": 692495003
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "before/RESPOND/admitted": {
+          "returns": 2,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 2
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 2
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 2,
+              "median": 165955959.5,
+              "p95": 182133593,
+              "maximum": 182133593
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "fromTurn/BLOCKED/projected": {
+          "returns": 1,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 1
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "2": 1
+          },
+          "firstNanosByAdmissions": {
+            "2": {
+              "observed": 1,
+              "median": 687195014,
+              "p95": 687195014,
+              "maximum": 687195014
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "fromTurn/END_STEP/elapsed": {
+          "returns": 2,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "ROLLOUT_LIMIT": 2
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "1": 1,
+            "2": 1
+          },
+          "firstNanosByAdmissions": {
+            "1": {
+              "observed": 1,
+              "median": 2992966406,
+              "p95": 2992966406,
+              "maximum": 2992966406
+            },
+            "2": {
+              "observed": 1,
+              "median": 1552917645,
+              "p95": 1552917645,
+              "maximum": 1552917645
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 2,
+            "median": 905971965.5,
+            "p95": 1193602096,
+            "maximum": 1193602096
+          },
+          "totalPastLimitNanos": 1811943931
+        },
+        "fromTurn/MAIN/admitted": {
+          "returns": 3,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 3
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 1,
+            "1": 2
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 1,
+              "median": 204486832,
+              "p95": 204486832,
+              "maximum": 204486832
+            },
+            "1": {
+              "observed": 2,
+              "median": 410273702.0,
+              "p95": 425518247,
+              "maximum": 425518247
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "fromTurn/MAIN/elapsed": {
+          "returns": 18,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "ROLLOUT_LIMIT": 13,
+            "SCORED": 5
+          },
+          "refusedAtFirstCheck": 4,
+          "admittedFollowUps": {
+            "0": 7,
+            "1": 7,
+            "2": 2,
+            "3": 2
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 7,
+              "median": 1428805542,
+              "p95": 3784842295,
+              "maximum": 3784842295
+            },
+            "1": {
+              "observed": 7,
+              "median": 1153112667,
+              "p95": 2062053847,
+              "maximum": 2062053847
+            },
+            "2": {
+              "observed": 2,
+              "median": 1102512322.0,
+              "p95": 1126809830,
+              "maximum": 1126809830
+            },
+            "3": {
+              "observed": 2,
+              "median": 963175204.0,
+              "p95": 1002506236,
+              "maximum": 1002506236
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 18,
+            "median": 255708703.0,
+            "p95": 2886183601,
+            "maximum": 2886183601
+          },
+          "totalPastLimitNanos": 9616919667
+        },
+        "fromTurn/MAIN/other": {
+          "returns": 6,
+          "withoutFirstAttempt": 3,
+          "firstStatuses": {
+            "AI_DEADLINE": 2,
+            "SCORED": 1
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 2,
+            "1": 1
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 2,
+              "median": 1794959239.0,
+              "p95": 2996040783,
+              "maximum": 2996040783
+            },
+            "1": {
+              "observed": 1,
+              "median": 2310796111,
+              "p95": 2310796111,
+              "maximum": 2310796111
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 3,
+            "median": 1428707023,
+            "p95": 2100435609,
+            "maximum": 2100435609
+          },
+          "totalPastLimitNanos": 3677890916
+        },
+        "fromTurn/MAIN/projected": {
+          "returns": 10,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 10
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 2,
+            "1": 2,
+            "2": 2,
+            "3": 3,
+            "4": 1
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 2,
+              "median": 430741723.5,
+              "p95": 740990133,
+              "maximum": 740990133
+            },
+            "1": {
+              "observed": 2,
+              "median": 451637309.0,
+              "p95": 551594061,
+              "maximum": 551594061
+            },
+            "2": {
+              "observed": 2,
+              "median": 688886275.5,
+              "p95": 724372198,
+              "maximum": 724372198
+            },
+            "3": {
+              "observed": 3,
+              "median": 668630270,
+              "p95": 789106671,
+              "maximum": 789106671
+            },
+            "4": {
+              "observed": 1,
+              "median": 766895976,
+              "p95": 766895976,
+              "maximum": 766895976
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "fromTurn/RESPOND/admitted": {
+          "returns": 8,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 8
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 8
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 8,
+              "median": 196547233.5,
+              "p95": 346443435,
+              "maximum": 346443435
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "fromTurn/RESPOND/elapsed": {
+          "returns": 2,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 2
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 2
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 2,
+              "median": 1337166465.5,
+              "p95": 1563574509,
+              "maximum": 1563574509
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 2,
+            "median": 437227579.0,
+            "p95": 663636208,
+            "maximum": 663636208
+          },
+          "totalPastLimitNanos": 874455158
+        },
+        "fromTurn/RESPOND/projected": {
+          "returns": 6,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 6
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 6
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 6,
+              "median": 531255974.0,
+              "p95": 709693336,
+              "maximum": 709693336
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        }
+      }
+    },
+    "candidate/verified": {
+      "games": 110,
+      "totals": {
+        "returns": 2003,
+        "withoutFirstAttempt": 5,
+        "firstStatuses": {
+          "ROLLOUT_LIMIT": 254,
+          "SCORED": 1716,
+          "NO_SCORE": 24,
+          "AI_DEADLINE": 3,
+          "REVALIDATION_FAILED": 1
+        },
+        "refusedAtFirstCheck": 47,
+        "admittedFollowUps": {
+          "0": 734,
+          "1": 463,
+          "2": 386,
+          "3": 323,
+          "4": 80,
+          "5": 9,
+          "6": 2,
+          "7": 1
+        },
+        "firstNanosByAdmissions": {
+          "0": {
+            "observed": 734,
+            "median": 334982086.5,
+            "p95": 1215308620,
+            "maximum": 3952433832
+          },
+          "1": {
+            "observed": 463,
+            "median": 442384458,
+            "p95": 1165552622,
+            "maximum": 3356322961
+          },
+          "2": {
+            "observed": 386,
+            "median": 648778667.5,
+            "p95": 1126630216,
+            "maximum": 3974015077
+          },
+          "3": {
+            "observed": 323,
+            "median": 720852244,
+            "p95": 1115659175,
+            "maximum": 1654951314
+          },
+          "4": {
+            "observed": 80,
+            "median": 798698655.0,
+            "p95": 1190171076,
+            "maximum": 2012878644
+          },
+          "5": {
+            "observed": 9,
+            "median": 853808227,
+            "p95": 2064542565,
+            "maximum": 2064542565
+          },
+          "6": {
+            "observed": 2,
+            "median": 583972387.0,
+            "p95": 697031443,
+            "maximum": 697031443
+          },
+          "7": {
+            "observed": 1,
+            "median": 617004111,
+            "p95": 617004111,
+            "maximum": 617004111
+          }
+        },
+        "pastLimitNanos": {
+          "observed": 473,
+          "median": 122061447,
+          "p95": 735900301,
+          "maximum": 3074268860
+        },
+        "totalPastLimitNanos": 105762446649
+      },
+      "byGate": {
+        "admitted": {
+          "returns": 740,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 717,
+            "NO_SCORE": 23
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 437,
+            "1": 207,
+            "2": 60,
+            "3": 24,
+            "4": 10,
+            "5": 1,
+            "7": 1
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 437,
+              "median": 251103507,
+              "p95": 419591274,
+              "maximum": 447102787
+            },
+            "1": {
+              "observed": 207,
+              "median": 318853654,
+              "p95": 416996355,
+              "maximum": 432949497
+            },
+            "2": {
+              "observed": 60,
+              "median": 363096811.5,
+              "p95": 432512752,
+              "maximum": 449373637
+            },
+            "3": {
+              "observed": 24,
+              "median": 385923937.0,
+              "p95": 449396884,
+              "maximum": 571393135
+            },
+            "4": {
+              "observed": 10,
+              "median": 587269505.0,
+              "p95": 787091550,
+              "maximum": 787091550
+            },
+            "5": {
+              "observed": 1,
+              "median": 853808227,
+              "p95": 853808227,
+              "maximum": 853808227
+            },
+            "7": {
+              "observed": 1,
+              "median": 617004111,
+              "p95": 617004111,
+              "maximum": 617004111
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "elapsed": {
+          "returns": 468,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "ROLLOUT_LIMIT": 254,
+            "SCORED": 213,
+            "REVALIDATION_FAILED": 1
+          },
+          "refusedAtFirstCheck": 47,
+          "admittedFollowUps": {
+            "0": 140,
+            "1": 110,
+            "2": 117,
+            "3": 71,
+            "4": 27,
+            "5": 3
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 140,
+              "median": 976134103.0,
+              "p95": 1906395234,
+              "maximum": 3952433832
+            },
+            "1": {
+              "observed": 110,
+              "median": 978165001.0,
+              "p95": 1791535177,
+              "maximum": 3356322961
+            },
+            "2": {
+              "observed": 117,
+              "median": 971759249,
+              "p95": 1522195577,
+              "maximum": 3974015077
+            },
+            "3": {
+              "observed": 71,
+              "median": 978829673,
+              "p95": 1262917281,
+              "maximum": 1602217441
+            },
+            "4": {
+              "observed": 27,
+              "median": 941025157,
+              "p95": 1911079189,
+              "maximum": 2012878644
+            },
+            "5": {
+              "observed": 3,
+              "median": 1068329554,
+              "p95": 2064542565,
+              "maximum": 2064542565
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 468,
+            "median": 122817758.5,
+            "p95": 735900301,
+            "maximum": 3074268860
+          },
+          "totalPastLimitNanos": 104931818612
+        },
+        "other": {
+          "returns": 16,
+          "withoutFirstAttempt": 5,
+          "firstStatuses": {
+            "SCORED": 8,
+            "AI_DEADLINE": 3
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "1": 5,
+            "2": 4,
+            "3": 1,
+            "4": 1
+          },
+          "firstNanosByAdmissions": {
+            "1": {
+              "observed": 5,
+              "median": 486554774,
+              "p95": 1544458025,
+              "maximum": 1544458025
+            },
+            "2": {
+              "observed": 4,
+              "median": 779473832.0,
+              "p95": 907972953,
+              "maximum": 907972953
+            },
+            "3": {
+              "observed": 1,
+              "median": 620518511,
+              "p95": 620518511,
+              "maximum": 620518511
+            },
+            "4": {
+              "observed": 1,
+              "median": 1143364461,
+              "p95": 1143364461,
+              "maximum": 1143364461
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 5,
+            "median": 28232698,
+            "p95": 645724399,
+            "maximum": 645724399
+          },
+          "totalPastLimitNanos": 830628037
+        },
+        "projected": {
+          "returns": 779,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 778,
+            "NO_SCORE": 1
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 157,
+            "1": 141,
+            "2": 205,
+            "3": 227,
+            "4": 42,
+            "5": 5,
+            "6": 2
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 157,
+              "median": 547729186,
+              "p95": 796926320,
+              "maximum": 830284010
+            },
+            "1": {
+              "observed": 141,
+              "median": 507561028,
+              "p95": 778311611,
+              "maximum": 856596578
+            },
+            "2": {
+              "observed": 205,
+              "median": 592720043,
+              "p95": 821015181,
+              "maximum": 865977522
+            },
+            "3": {
+              "observed": 227,
+              "median": 688997231,
+              "p95": 869876339,
+              "maximum": 1654951314
+            },
+            "4": {
+              "observed": 42,
+              "median": 749986668.5,
+              "p95": 890000126,
+              "maximum": 1256361089
+            },
+            "5": {
+              "observed": 5,
+              "median": 815938321,
+              "p95": 1050437120,
+              "maximum": 1050437120
+            },
+            "6": {
+              "observed": 2,
+              "median": 583972387.0,
+              "p95": 697031443,
+              "maximum": 697031443
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        }
+      },
+      "byWindowModeGate": {
+        "before/BLOCKED/admitted": {
+          "returns": 1,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 1
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "2": 1
+          },
+          "firstNanosByAdmissions": {
+            "2": {
+              "observed": 1,
+              "median": 426418750,
+              "p95": 426418750,
+              "maximum": 426418750
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "before/BLOCKED/elapsed": {
+          "returns": 1,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "ROLLOUT_LIMIT": 1
+          },
+          "refusedAtFirstCheck": 1,
+          "admittedFollowUps": {
+            "0": 1
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 1,
+              "median": 241717820,
+              "p95": 241717820,
+              "maximum": 241717820
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 1,
+            "median": 98096449,
+            "p95": 98096449,
+            "maximum": 98096449
+          },
+          "totalPastLimitNanos": 98096449
+        },
+        "before/BLOCKED/projected": {
+          "returns": 5,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 5
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "2": 3,
+            "3": 2
+          },
+          "firstNanosByAdmissions": {
+            "2": {
+              "observed": 3,
+              "median": 517667551,
+              "p95": 671012484,
+              "maximum": 671012484
+            },
+            "3": {
+              "observed": 2,
+              "median": 552191200.5,
+              "p95": 643593834,
+              "maximum": 643593834
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "before/END_STEP/admitted": {
+          "returns": 5,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 5
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "4": 5
+          },
+          "firstNanosByAdmissions": {
+            "4": {
+              "observed": 5,
+              "median": 660347554,
+              "p95": 787091550,
+              "maximum": 787091550
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "before/END_STEP/elapsed": {
+          "returns": 1,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 1
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "4": 1
+          },
+          "firstNanosByAdmissions": {
+            "4": {
+              "observed": 1,
+              "median": 1911079189,
+              "p95": 1911079189,
+              "maximum": 1911079189
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 1,
+            "median": 118216394,
+            "p95": 118216394,
+            "maximum": 118216394
+          },
+          "totalPastLimitNanos": 118216394
+        },
+        "before/END_STEP/projected": {
+          "returns": 2,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 2
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "3": 1,
+            "4": 1
+          },
+          "firstNanosByAdmissions": {
+            "3": {
+              "observed": 1,
+              "median": 1285024929,
+              "p95": 1285024929,
+              "maximum": 1285024929
+            },
+            "4": {
+              "observed": 1,
+              "median": 1256361089,
+              "p95": 1256361089,
+              "maximum": 1256361089
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "before/MAIN/admitted": {
+          "returns": 324,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 312,
+            "NO_SCORE": 12
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 158,
+            "1": 124,
+            "2": 29,
+            "3": 13
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 158,
+              "median": 285621782.0,
+              "p95": 424662041,
+              "maximum": 444496955
+            },
+            "1": {
+              "observed": 124,
+              "median": 332453820.0,
+              "p95": 424621292,
+              "maximum": 432949497
+            },
+            "2": {
+              "observed": 29,
+              "median": 395332768,
+              "p95": 441866796,
+              "maximum": 449373637
+            },
+            "3": {
+              "observed": 13,
+              "median": 396673386,
+              "p95": 449396884,
+              "maximum": 449396884
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "before/MAIN/elapsed": {
+          "returns": 221,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "ROLLOUT_LIMIT": 128,
+            "SCORED": 92,
+            "REVALIDATION_FAILED": 1
+          },
+          "refusedAtFirstCheck": 28,
+          "admittedFollowUps": {
+            "0": 50,
+            "1": 52,
+            "2": 62,
+            "3": 43,
+            "4": 14
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 50,
+              "median": 908489703.0,
+              "p95": 1505484277,
+              "maximum": 1959507154
+            },
+            "1": {
+              "observed": 52,
+              "median": 973382100.5,
+              "p95": 1373361537,
+              "maximum": 3020197013
+            },
+            "2": {
+              "observed": 62,
+              "median": 984788422.5,
+              "p95": 1242706196,
+              "maximum": 3974015077
+            },
+            "3": {
+              "observed": 43,
+              "median": 960010192,
+              "p95": 1197875114,
+              "maximum": 1312948095
+            },
+            "4": {
+              "observed": 14,
+              "median": 924426885.5,
+              "p95": 1000703509,
+              "maximum": 1000703509
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 221,
+            "median": 94869554,
+            "p95": 451355351,
+            "maximum": 3074268860
+          },
+          "totalPastLimitNanos": 36479972799
+        },
+        "before/MAIN/projected": {
+          "returns": 513,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 513
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 50,
+            "1": 100,
+            "2": 151,
+            "3": 188,
+            "4": 22,
+            "5": 2
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 50,
+              "median": 528123248.0,
+              "p95": 768637971,
+              "maximum": 829276057
+            },
+            "1": {
+              "observed": 100,
+              "median": 504981593.5,
+              "p95": 776524728,
+              "maximum": 817093783
+            },
+            "2": {
+              "observed": 151,
+              "median": 603458962,
+              "p95": 821015181,
+              "maximum": 865977522
+            },
+            "3": {
+              "observed": 188,
+              "median": 686681612.5,
+              "p95": 862077205,
+              "maximum": 898238821
+            },
+            "4": {
+              "observed": 22,
+              "median": 779346552.0,
+              "p95": 879636781,
+              "maximum": 890000126
+            },
+            "5": {
+              "observed": 2,
+              "median": 797693964.0,
+              "p95": 815938321,
+              "maximum": 815938321
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "before/RESPOND/admitted": {
+          "returns": 27,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 27
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 27
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 27,
+              "median": 268208885,
+              "p95": 410566977,
+              "maximum": 440947567
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "before/RESPOND/elapsed": {
+          "returns": 11,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 11
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 11
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 11,
+              "median": 1098798053,
+              "p95": 2164386215,
+              "maximum": 2164386215
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 11,
+            "median": 198870544,
+            "p95": 1264484748,
+            "maximum": 1264484748
+          },
+          "totalPastLimitNanos": 5249364822
+        },
+        "before/RESPOND/projected": {
+          "returns": 14,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 14
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 14
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 14,
+              "median": 578338650.5,
+              "p95": 804794341,
+              "maximum": 804794341
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "fromTurn/BLOCKED/admitted": {
+          "returns": 8,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 8
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 1,
+            "2": 7
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 1,
+              "median": 102100948,
+              "p95": 102100948,
+              "maximum": 102100948
+            },
+            "2": {
+              "observed": 7,
+              "median": 289786151,
+              "p95": 426208530,
+              "maximum": 426208530
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "fromTurn/BLOCKED/elapsed": {
+          "returns": 6,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "ROLLOUT_LIMIT": 5,
+            "SCORED": 1
+          },
+          "refusedAtFirstCheck": 1,
+          "admittedFollowUps": {
+            "0": 1,
+            "1": 1,
+            "2": 4
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 1,
+              "median": 110475173,
+              "p95": 110475173,
+              "maximum": 110475173
+            },
+            "1": {
+              "observed": 1,
+              "median": 1816034428,
+              "p95": 1816034428,
+              "maximum": 1816034428
+            },
+            "2": {
+              "observed": 4,
+              "median": 1055279392.0,
+              "p95": 1113464406,
+              "maximum": 1113464406
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 6,
+            "median": 309858127.0,
+            "p95": 935384101,
+            "maximum": 935384101
+          },
+          "totalPastLimitNanos": 2218710065
+        },
+        "fromTurn/BLOCKED/other": {
+          "returns": 4,
+          "withoutFirstAttempt": 4,
+          "firstStatuses": {},
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {},
+          "firstNanosByAdmissions": {},
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "fromTurn/BLOCKED/projected": {
+          "returns": 6,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 6
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "2": 4,
+            "3": 2
+          },
+          "firstNanosByAdmissions": {
+            "2": {
+              "observed": 4,
+              "median": 572747968.5,
+              "p95": 786740864,
+              "maximum": 786740864
+            },
+            "3": {
+              "observed": 2,
+              "median": 646857334.5,
+              "p95": 733010598,
+              "maximum": 733010598
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "fromTurn/END_STEP/admitted": {
+          "returns": 6,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 6
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "3": 1,
+            "4": 3,
+            "5": 1,
+            "7": 1
+          },
+          "firstNanosByAdmissions": {
+            "3": {
+              "observed": 1,
+              "median": 571393135,
+              "p95": 571393135,
+              "maximum": 571393135
+            },
+            "4": {
+              "observed": 3,
+              "median": 638512679,
+              "p95": 783072693,
+              "maximum": 783072693
+            },
+            "5": {
+              "observed": 1,
+              "median": 853808227,
+              "p95": 853808227,
+              "maximum": 853808227
+            },
+            "7": {
+              "observed": 1,
+              "median": 617004111,
+              "p95": 617004111,
+              "maximum": 617004111
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "fromTurn/END_STEP/elapsed": {
+          "returns": 4,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 2,
+            "ROLLOUT_LIMIT": 2
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "1": 1,
+            "3": 1,
+            "4": 1,
+            "5": 1
+          },
+          "firstNanosByAdmissions": {
+            "1": {
+              "observed": 1,
+              "median": 2316872149,
+              "p95": 2316872149,
+              "maximum": 2316872149
+            },
+            "3": {
+              "observed": 1,
+              "median": 1602217441,
+              "p95": 1602217441,
+              "maximum": 1602217441
+            },
+            "4": {
+              "observed": 1,
+              "median": 2012878644,
+              "p95": 2012878644,
+              "maximum": 2012878644
+            },
+            "5": {
+              "observed": 1,
+              "median": 2064542565,
+              "p95": 2064542565,
+              "maximum": 2064542565
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 4,
+            "median": 239553218.5,
+            "p95": 524585428,
+            "maximum": 524585428
+          },
+          "totalPastLimitNanos": 1082973404
+        },
+        "fromTurn/END_STEP/other": {
+          "returns": 2,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 2
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "3": 1,
+            "4": 1
+          },
+          "firstNanosByAdmissions": {
+            "3": {
+              "observed": 1,
+              "median": 620518511,
+              "p95": 620518511,
+              "maximum": 620518511
+            },
+            "4": {
+              "observed": 1,
+              "median": 1143364461,
+              "p95": 1143364461,
+              "maximum": 1143364461
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "fromTurn/END_STEP/projected": {
+          "returns": 5,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 5
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "3": 3,
+            "4": 1,
+            "5": 1
+          },
+          "firstNanosByAdmissions": {
+            "3": {
+              "observed": 3,
+              "median": 1172445678,
+              "p95": 1654951314,
+              "maximum": 1654951314
+            },
+            "4": {
+              "observed": 1,
+              "median": 1190171076,
+              "p95": 1190171076,
+              "maximum": 1190171076
+            },
+            "5": {
+              "observed": 1,
+              "median": 1050437120,
+              "p95": 1050437120,
+              "maximum": 1050437120
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "fromTurn/MAIN/admitted": {
+          "returns": 249,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 238,
+            "NO_SCORE": 11
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 131,
+            "1": 83,
+            "2": 23,
+            "3": 10,
+            "4": 2
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 131,
+              "median": 226736381,
+              "p95": 428092743,
+              "maximum": 447102787
+            },
+            "1": {
+              "observed": 83,
+              "median": 299968787,
+              "p95": 412534028,
+              "maximum": 427232472
+            },
+            "2": {
+              "observed": 23,
+              "median": 342913733,
+              "p95": 430364509,
+              "maximum": 431673782
+            },
+            "3": {
+              "observed": 10,
+              "median": 351407178.0,
+              "p95": 430672956,
+              "maximum": 430672956
+            },
+            "4": {
+              "observed": 2,
+              "median": 420294145.5,
+              "p95": 440555276,
+              "maximum": 440555276
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "fromTurn/MAIN/elapsed": {
+          "returns": 192,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "ROLLOUT_LIMIT": 118,
+            "SCORED": 74
+          },
+          "refusedAtFirstCheck": 17,
+          "admittedFollowUps": {
+            "0": 45,
+            "1": 56,
+            "2": 51,
+            "3": 27,
+            "4": 11,
+            "5": 2
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 45,
+              "median": 954737258,
+              "p95": 1634676673,
+              "maximum": 1713758360
+            },
+            "1": {
+              "observed": 56,
+              "median": 990026067.5,
+              "p95": 1791535177,
+              "maximum": 3356322961
+            },
+            "2": {
+              "observed": 51,
+              "median": 964401642,
+              "p95": 1602213589,
+              "maximum": 1887070017
+            },
+            "3": {
+              "observed": 27,
+              "median": 1035988128,
+              "p95": 1262917281,
+              "maximum": 1423817532
+            },
+            "4": {
+              "observed": 11,
+              "median": 976065728,
+              "p95": 1350856475,
+              "maximum": 1350856475
+            },
+            "5": {
+              "observed": 2,
+              "median": 990329545.5,
+              "p95": 1068329554,
+              "maximum": 1068329554
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 192,
+            "median": 149007981.5,
+            "p95": 735900301,
+            "maximum": 2477187726
+          },
+          "totalPastLimitNanos": 46270265006
+        },
+        "fromTurn/MAIN/other": {
+          "returns": 9,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 6,
+            "AI_DEADLINE": 3
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "1": 5,
+            "2": 4
+          },
+          "firstNanosByAdmissions": {
+            "1": {
+              "observed": 5,
+              "median": 486554774,
+              "p95": 1544458025,
+              "maximum": 1544458025
+            },
+            "2": {
+              "observed": 4,
+              "median": 779473832.0,
+              "p95": 907972953,
+              "maximum": 907972953
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 5,
+            "median": 28232698,
+            "p95": 645724399,
+            "maximum": 645724399
+          },
+          "totalPastLimitNanos": 830628037
+        },
+        "fromTurn/MAIN/projected": {
+          "returns": 189,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 188,
+            "NO_SCORE": 1
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 49,
+            "1": 40,
+            "2": 47,
+            "3": 31,
+            "4": 18,
+            "5": 2,
+            "6": 2
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 49,
+              "median": 552746436,
+              "p95": 778726397,
+              "maximum": 802819248
+            },
+            "1": {
+              "observed": 40,
+              "median": 525873885.5,
+              "p95": 778311611,
+              "maximum": 856596578
+            },
+            "2": {
+              "observed": 47,
+              "median": 559027819,
+              "p95": 824193580,
+              "maximum": 851395522
+            },
+            "3": {
+              "observed": 31,
+              "median": 704649382,
+              "p95": 855036604,
+              "maximum": 869876339
+            },
+            "4": {
+              "observed": 18,
+              "median": 642609260.5,
+              "p95": 864017178,
+              "maximum": 864017178
+            },
+            "5": {
+              "observed": 2,
+              "median": 806404681.5,
+              "p95": 839359290,
+              "maximum": 839359290
+            },
+            "6": {
+              "observed": 2,
+              "median": 583972387.0,
+              "p95": 697031443,
+              "maximum": 697031443
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "fromTurn/RESPOND/admitted": {
+          "returns": 120,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 120
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 120
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 120,
+              "median": 215824810.5,
+              "p95": 404129841,
+              "maximum": 442412572
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "fromTurn/RESPOND/elapsed": {
+          "returns": 32,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 32
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 32
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 32,
+              "median": 1073109547.5,
+              "p95": 2124730130,
+              "maximum": 3952433832
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 32,
+            "median": 173204266.5,
+            "p95": 1224785585,
+            "maximum": 3052509974
+          },
+          "totalPastLimitNanos": 13414219673
+        },
+        "fromTurn/RESPOND/other": {
+          "returns": 1,
+          "withoutFirstAttempt": 1,
+          "firstStatuses": {},
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {},
+          "firstNanosByAdmissions": {},
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        },
+        "fromTurn/RESPOND/projected": {
+          "returns": 45,
+          "withoutFirstAttempt": 0,
+          "firstStatuses": {
+            "SCORED": 45
+          },
+          "refusedAtFirstCheck": 0,
+          "admittedFollowUps": {
+            "0": 44,
+            "1": 1
+          },
+          "firstNanosByAdmissions": {
+            "0": {
+              "observed": 44,
+              "median": 564576501.5,
+              "p95": 811693842,
+              "maximum": 830284010
+            },
+            "1": {
+              "observed": 1,
+              "median": 669842413,
+              "p95": 669842413,
+              "maximum": 669842413
+            }
+          },
+          "pastLimitNanos": {
+            "observed": 0,
+            "median": null,
+            "p95": null,
+            "maximum": null
+          },
+          "totalPastLimitNanos": 0
+        }
+      }
+    }
+  }
+}

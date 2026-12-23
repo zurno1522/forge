@@ -257,13 +257,13 @@ identity remain with F1/F2. No new training eligibility.
 
 ## F4-E4-T5-ST5 · Calibration before changing a timer
 
-1. **ST5a selected.** Use V3 and later first-attempt clocks to measure
+1. **ST5a complete for first attempts.** Use V3 and later first-attempt clocks to measure
    how much scheduled work first attempts complete before the deadline.
    Count admissions to simulated priority selection, including a pass,
    and exclude the final refused check. Compare zero and positive counts
    with elapsed and projected time stops. Keep attempts missing stage
    clocks and partial games separate. Reuse the ST68 campaign.
-2. **ST5b planned.** Capture work for challengers, separate simulated
+2. **ST5b next.** Capture work for challengers, separate simulated
    passes from attempts to play, and include all follow-up loops in a
    shared counter. Compare instrumentation overhead on repeated matched
    assignments before selecting limits. Distinguish play submissions
@@ -273,3 +273,44 @@ identity remain with F1/F2. No new training eligibility.
    over. Require comparable scored horizons and track elapsed overruns
    separately from refused starts. Freeze the development comparison
    before running it. Preserve the unmodified reference policy.
+
+### ST5a · First simulated follow-ups
+
+The two deadline checks in playOut and playOutResponding occur directly
+before a simulated priority call. A late check throws before the call.
+The [offline report](../../../tools/commander-benchmark/README.md#measure-first-attempt-follow-up-work)
+therefore counts checks minus one on a rollout-limit refusal. These
+observations span the first candidate's loops and can include passes.
+No additional clocks or gameplay changes were required.
+
+The [ST68 report](../assessments/F4-E4-T5/first-attempt-work.json)
+covers 110 verified Monte Carlo games. The six partial Monte Carlo
+games contribute another 119 returns in a separate group. Heuristic
+control games have no searches. Of 2,003 verified returns, 1,998 had a
+first attempt. The second-candidate gate divided them as follows.
+
+| Second attempt | Returns | Zero admitted follow-ups | First attempt scored |
+| --- | ---: | ---: | ---: |
+| Projected time refusal | 779 | 157 | 778 |
+| Already past limit | 468 | 140 | 213 |
+| Admitted | 740 | 437 | 717 |
+| Other, including five without attempts | 16 | 0 | 8 |
+
+Of the 468 elapsed refusals, 47 hit the deadline on the first check.
+Another 93 had no check at all, including 92 scored attempts. A cap
+on simulated choices alone cannot address all overruns. Across all
+modes, 473 first attempts ended beyond the limit, with a median excess
+of 122 ms and a 95th percentile of 736 ms among those overruns.
+
+**Verification and priorities.** Independently recomputed every
+admission histogram from raw progress, checked per-game call counts
+and reproduced the earlier ST69 report exactly. Boundary tests cover
+deadline equality, refusal before and after a prior call, cleanup and
+an overrun without a check. The benchmark suite passed 129 tests with
+two live service checks skipped.
+
+ST5b should measure the cost of challengers first. The 779 projected
+refusals tell us how many searches stopped while time remained. Their
+unattempted challenger costs are unknown. Observed challengers form
+a selected sample. Use matched trials before claiming recoverable
+comparisons. Do not use realized effort as a pre-decision feature.

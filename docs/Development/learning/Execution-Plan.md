@@ -186,9 +186,10 @@ has the ST1 contract, [ST2 picker measurement](Adaptive-Search-Budgeting.md#f4-e
 and [ST3 replay review](Adaptive-Search-Budgeting.md#f4-e4-t5-st3--development-replay-review).
 [ST4a–c](Adaptive-Search-Budgeting.md#st4c--replay-and-gap-review)
 reconciled skipped searches, controller selections and internal play
-results. Leave the ST4d loyalty policy proposal separate. Start
-ST5a with existing first-attempt clocks before ST5b measurements
-and ST5c trials. Preserve fixed budgets and the original campaign.
+results. Leave the ST4d loyalty policy proposal separate.
+[ST5a](Adaptive-Search-Budgeting.md#st5a--first-simulated-follow-ups)
+measured admitted first-attempt follow-ups. Next is ST5b challenger
+cost and depth measurement before ST5c trials. Preserve fixed budgets and the original campaign.
 F4-E4-T1-ST72 retains combat
 attribution. F4-E3-T1-ST6 remains open before confirmation.
 

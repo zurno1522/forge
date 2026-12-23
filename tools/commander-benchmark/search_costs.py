@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 import json
 from pathlib import Path
 
+import first_attempt_work
 import progress_report
 from resource_report import distribution
 from schedule import build_schedule, load_json
@@ -55,7 +56,7 @@ def group(games, boundary):
             "byGame": sorted(ranked, key=lambda r: (-r["stoppedFirstNanos"], r["id"]))}
 
 
-def compare(schedule, report, boundary):
+def compare(schedule, report, boundary, *, follow_ups=False):
     if type(boundary) is not int or boundary < 1 or report["planDigest"] != schedule["planDigest"]:
         raise ValueError("expected positive global turn and matching plan")
     groups = defaultdict(dict)
@@ -76,12 +77,13 @@ def compare(schedule, report, boundary):
             raise ValueError("picker outside focal seat")
         coverage = "verified" if progress["finalSearchVerified"] else "partial"
         groups[slot["arm"], coverage][key] = calls
+    summarize_group = first_attempt_work.group if follow_ups else group
     return {"planDigest": schedule["planDigest"], "fromTurn": boundary, "withoutStageTiming": unavailable,
-            "groups": {f"{a}/{c}": group(games, boundary) for (a, c), games in sorted(groups.items())}}
+            "groups": {f"{a}/{c}": summarize_group(games, boundary) for (a, c), games in sorted(groups.items())}}
 
 
-def summarize(plan, runs, boundary):
-    return compare(build_schedule(plan), progress_report.summarize(plan, runs), boundary)
+def summarize(plan, runs, boundary, *, follow_ups=False):
+    return compare(build_schedule(plan), progress_report.summarize(plan, runs), boundary, follow_ups=follow_ups)
 
 
 if __name__ == "__main__":
@@ -89,8 +91,11 @@ if __name__ == "__main__":
     parser.add_argument("plan", type=Path)
     parser.add_argument("runs", type=Path)
     parser.add_argument("--from-turn", type=int, required=True)
+    parser.add_argument("--follow-ups", action="store_true",
+                        help="measure simulated priority calls admitted during the first attempt")
     args = parser.parse_args()
     try:
-        print(json.dumps(summarize(load_json(args.plan), args.runs, args.from_turn), indent=2, allow_nan=False))
+        print(json.dumps(summarize(load_json(args.plan), args.runs, args.from_turn,
+                                   follow_ups=args.follow_ups), indent=2, allow_nan=False))
     except (OSError, KeyError, ValueError, TypeError, AttributeError, OverflowError) as error:
         parser.exit(2, f"Search cost review stopped: {error}\n")
