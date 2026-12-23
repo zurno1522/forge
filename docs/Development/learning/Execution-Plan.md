@@ -164,12 +164,10 @@ includes the eight game timeouts.
 found recurring predicted combat in three interrupted blocks and
 1,247 time stops across 2,003 searches in finished games.
 
-**Selected development follow-up.** Proceed in order and review each
-result. ST67 uses opt-in supervised worker timing. Replay 0/0 candidate
-with timing off and on for a cost check, then 9/3, 10/0 and 25/2 candidate
-and both 28/2 arms with timing. Keep the existing limits, separate run
-roots and original outcomes. Use existing snapshots for ST70 and
-synthetic scenarios for ST5. No new seeds for play or policy changes.
+**Development follow-up reviewed.** ST67 replayed 0/0 candidate with
+timing off and on, then 9/3, 10/0 and 25/2 candidate and both 28/2
+arms with timing. Retain original outcomes and limits. ST70 used
+existing snapshots. ST5 and ST6 used synthetic trials.
 
 1. F4-E4-T1-ST67 complete. [Timed worker observations](Commander-Runner-Qualification.md#combat-prediction-in-spell-evaluations)
    show substantial prediction costs even when worker waits succeed.
@@ -179,10 +177,14 @@ synthetic scenarios for ST5. No new seeds for play or policy changes.
    shows substantial power loss with unequal missingness.
 4. F4-E4-T1-ST71 complete for design. The [caller review](Commander-Runner-Qualification.md#combat-prediction-callers-and-state-lifetime)
    found that identical collection references can represent different choices.
-5. F4-E3-T1-ST6 selected for synthetic sensitivity analysis only.
-   Retain V1 and leave the prospective decision to the owner.
-6. F4-E4-T1-ST72 proposed next for attribution before any performance
-   trial. Additional instrumentation and play are outside this review.
+5. F4-E3-T1-ST6 [decision support](Commander-Outcome-Analysis.md#completion-and-detection-probability)
+   complete. Retain V1. Choose the primary interval, desired sensitivity
+   and acceptable missingness with the owner before confirmation.
+
+**Next priorities after review.** Prioritize F4-E4-T1-ST72 to measure
+which combat predictions have different inputs. Keep the F4-E3-T1-ST6
+operating decision open before allocating fresh seeds. No cache,
+new diagnostic runs or change to the acceptance rule is selected.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

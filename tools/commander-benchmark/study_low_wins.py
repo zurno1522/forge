@@ -1,4 +1,5 @@
 """Fixed synthetic sensitivity study for low control win rates. No Forge launches."""
+import argparse
 from collections import Counter
 from functools import lru_cache
 import json
@@ -93,5 +94,22 @@ def review():
     return dict(seed=SEED, trialsPerRow=TRIALS, alpha=ALPHA, reviews=rows)
 
 
+def reliability_review():
+    """Hold the outcome model fixed while varying missingness independently by arm."""
+    rng = Random(SEED)
+    rows = []
+    for blocks in (636, 1272):
+        for gain in (0, .05, .08):
+            for h, m in ((0, 0), (.005, .005), (.01, .01), (.01, .02), (.02, .05)):
+                row = study(rng, blocks, gain, sampler=experiment, control=.10, overlap=.05,
+                            shared=.5, missing_control=h, missing_candidate=m, hide_wins=0)
+                rows.append(dict(row, expectedBlockCompletion=((1 - h) * (1 - m))**4,
+                                 workerHours=blocks * BLOCK_SECONDS / 3600))
+    return dict(seed=SEED, trialsPerRow=TRIALS, alpha=ALPHA, reviews=rows)
+
+
 if __name__ == "__main__":
-    print(json.dumps(review(), indent=2, allow_nan=False))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--reliability", action="store_true", help="run the separate missingness grid")
+    args = parser.parse_args()
+    print(json.dumps(reliability_review() if args.reliability else review(), indent=2, allow_nan=False))

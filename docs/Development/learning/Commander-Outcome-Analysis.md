@@ -457,3 +457,46 @@ lowers it to 1.025 points. Doubling the schedule leaves this ambiguity.
 Improving completion is therefore a priority before spending two weeks
 on pilot strength. Keep V1 as the reporting baseline and the mixture
 exploratory pending a prospective method and reliability decision.
+
+### Completion and detection probability
+
+**F4-E3-T1-ST6, decision support.** The [separate sensitivity grid](../assessments/F4-E3-T1/low-win-reliability.json)
+fixes control wins at 10%, joint wins at 5% and partial sharing at
+50% of blocks. Vary true gain and mask each game independently by
+arm. With masking rates h and m, expected block completion is
+((1 − h) × (1 − m))⁴. Correlated timeouts or outcome-dependent losses
+could produce different results. Reproduce with
+`python3 -B tools/commander-benchmark/study_low_wins.py --reliability`.
+
+The last four columns give the percentage of 1,000 trials reporting a
+positive difference under the exploratory mixture. Hours per day
+refer to two weeks at the ST68 pace, with 636 or 1,272 whole blocks.
+
+| Missing heuristic / candidate | Expected complete blocks | +5 pts, 12 h/day | +5 pts, 24 h/day | +8 pts, 12 h/day | +8 pts, 24 h/day |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0% / 0% | 100% | 79.7% | 99.7% | 99.5% | 100% |
+| 0.5% / 0.5% | 96.1% | 62.3% | 96.8% | 99.1% | 100% |
+| 1% / 1% | 92.3% | 45.5% | 89.1% | 97.9% | 100% |
+| 1% / 2% | 88.6% | 42.5% | 87.5% | 95.9% | 100% |
+| 2% / 5% | 75.1% | 8.5% | 32.9% | 78.6% | 99.4% |
+
+Each scenario uses a different segment of one deterministic random
+stream. Matching assumptions in ST5 and ST6 can give slightly
+different counts. As in ST5, allow up to 1.59 percentage points of
+Monte Carlo standard error per cell. V1 detected a five-point gain
+at most once per 1,000. At zero gain there was at most one positive
+mixture result per 1,000 and none under V1. Minimum empirical coverage
+was 99.9% for the mixture and 100% for V1. At an eight-point gain,
+even the continuous no-loss scenario exceeded a five-point lower
+bound in only 453 of 1,000 mixture trials.
+
+**Recommendation for the owner.** Keep the 90% block criterion as an
+operational check. A passing run can still miss useful improvements.
+For a shared PC consider a two-week, 12-hour/day development screen
+designed to detect an eight-point gain with at least 80% probability
+under the stated assumptions. Target at most 1% missing in each arm.
+Reserve a five-point sensitivity claim for a larger or faster schedule.
+In either case a positive result means the lower bound exceeds zero.
+Choose the desired sensitivity and primary interval prospectively.
+This proposal changes no acceptance rule. The observed ST68 completion
+rate still requires improvement before a strength campaign.

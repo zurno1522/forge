@@ -2240,6 +2240,13 @@ predictions before proposing reuse. Any measured trial must preserve
 legal assignments, random consumption and isolation across copies. Keep
 new play, caching and changes to the AI policy outside this design.
 
+### F4-E4-T1-ST71 review
+
+**Complete for design.** The [caller inventory](Commander-Runner-Qualification.md#combat-prediction-callers-and-state-lifetime)
+found variable exclusion sets, early exits, affordability checks and
+possible random draws. Seven native fidelity tests passed against the
+ST67 build. No safe reuse boundary follows from the available counters.
+
 ## F4-E4-T1-ST63 · Propose development operating limits
 
 **Complete.** Retain the [current single-worker settings](Commander-Runner-Qualification.md#four-fresh-development-blocks-on-the-revised-engine)
@@ -2395,24 +2402,9 @@ interval with the owner before allocating fresh blocks. Retain shared
 seed accounting and distinguish positive gain from exceeding a
 minimum useful effect. No scoring change is selected.
 
-### F4-E4-T1-ST71 review
-
-**Complete for design.** The [caller inventory](Commander-Runner-Qualification.md#combat-prediction-callers-and-state-lifetime)
-found variable exclusion sets, early exits, affordability checks and
-possible random draws. Seven native fidelity tests passed against the
-ST67 build. No safe reuse boundary follows from the available counters.
-
-## F4-E4-T1-ST72 · Distinguish repeated inputs from different blocker trials
-
-**Proposed before any optimization.** Follow the ST71 measurement
-design. Reconcile total worker counts and durations, quantify distinct
-opponent and exclusion trials separately and assess the cost of the
-new counters. Require a bounded diagnostic replay plan before further
-play. No cache or heuristic change selected.
-
 ### F4-E3-T1-ST6 · Sensitivity grid before owner selection
 
-**Selected for analysis only.** Use the ST5 partial-sharing model
+**Analysis complete.** Use the ST5 partial-sharing model
 with 10% control wins, half-control overlap and 636 or 1,272 blocks.
 Cross true gains of 0, 5 and 8 points with control/candidate masking
 of 0/0, 0.5/0.5, 1/1, 1/2 and 2/5 percent. Mask independently without
@@ -2421,3 +2413,21 @@ methods in a separate synthetic stream. Compare the probability of
 detecting a positive gain with the expected share of complete blocks.
 This grid tests assumptions. The primary method, detection target and
 acceptable missingness still need owner selection.
+
+### F4-E3-T1-ST6 review
+
+The [30,000 trials](Commander-Outcome-Analysis.md#completion-and-detection-probability)
+separate completion from detection probability. Verified in all 30
+scenarios that the mass of equal endpoints matches the probability
+of a complete block and that expected endpoint width equals the sum
+of arm masking probabilities. The reporting baseline stays unchanged.
+ST72 is the next proposed engineering item because the observed losses
+and throughput limit useful sensitivity on a shared PC.
+
+## F4-E4-T1-ST72 · Distinguish repeated inputs from different blocker trials
+
+**Proposed before any optimization.** Follow the ST71 measurement
+design. Reconcile total worker counts and durations, quantify distinct
+opponent and exclusion trials separately and assess the cost of the
+new counters. Require a bounded diagnostic replay plan before further
+play. No cache or heuristic change selected.
