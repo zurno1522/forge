@@ -1746,10 +1746,16 @@ public class AiController {
                 || attacker != player || !game.getPhaseHandler().is(PhaseType.COMBAT_DECLARE_ATTACKERS)
                 // the rollouts choose a whole attack, so they would withdraw a teammate's attackers (CR 805.10b)
                 || combat.getAttackers().anyMatch(c -> !attacker.equals(c.getController()))) {
+            if (availability() != null) {
+                availability().skipAttack(Boolean.FALSE.equals(flatMcAttackOverride) ? "DISABLED"
+                        : (flatMcOverride != null ? flatMcOverride : game.getAIFlatMonteCarlo())
+                        && !flatMcTripped && flatMcOff() ? "PAUSE_GATE" : "INELIGIBLE");
+            }
             return;
         }
         final FlatMonteCarloPicker.Config cfg = flatMonteCarloConfig();
         if (cfg == null) {
+            if (availability() != null) { availability().skipAttack("BUDGET"); }
             return;
         }
         final java.util.Map<Card, GameEntity> before = new java.util.LinkedHashMap<>();
@@ -1759,7 +1765,7 @@ public class AiController {
         final PickerTiming timing = beginBenchmarkSearch();
         final FlatMonteCarloPicker.Result result = FlatMonteCarloPicker.chooseAttack(player, combat, cfg, timing);
         lastFlatMcResult = result;
-        recordSearchResult(result, timing);
+        recordSearchResult(result, timing, "ATTACK");
         flatMcTurnSpentNanos += result.elapsedNanos;
         noteFlatMcOutcome(result.reason);
         final boolean changed = result.decidedByRollouts && result.attackers != null && !result.attackers.equals(before);
@@ -1876,9 +1882,14 @@ public class AiController {
         final PhaseHandler phase = game.getPhaseHandler();
         final var observation = priorityObservation;
         final var invocation = observation == null ? null : observation.begin(request, phase, true);
+        final var observer = availability();
+        if (observer != null) { observer.begin(); }
         try {
-            return chooseSpellAbilityToPlaySession(phase, invocation);
+            final var chosen = chooseSpellAbilityToPlaySession(phase, invocation);
+            if (observer != null) { observer.finish(chosen, null); }
+            return chosen;
         } catch (RuntimeException | Error failure) {
+            if (observer != null) { observer.finish(null, "ERROR"); }
             if (invocation != null) { invocation.threw(failure); }
             throw failure;
         } finally { if (observation != null) { observation.end(invocation); } }
@@ -1889,6 +1900,7 @@ public class AiController {
         final AiDecisionRecorder decision;
         try { decision = beginDecisionCapture(phase); }
         catch (AITimeoutTracker.Expired expired) {
+            if (availability() != null) { availability().expired(); }
             if (invocation != null) { invocation.returned(null, AiPriorityDecisionRecorder.Status.AI_TIMEOUT); }
             return null;
         }
@@ -1921,6 +1933,7 @@ public class AiController {
             if (decision != null) {
                 publishDecision(decision, null, "AI_TIMEOUT", null);
             }
+            if (availability() != null) { availability().expired(); }
             if (invocation != null) { invocation.returned(null, AiPriorityDecisionRecorder.Status.AI_TIMEOUT); }
             return null; // out of time: pass priority
         } catch (RuntimeException e) {
@@ -1947,10 +1960,15 @@ public class AiController {
      */
     private List<SpellAbility> refineLandChoice(final CardCollection playable, final List<SpellAbility> heuristicAbilities) {
         if (!usesFlatMonteCarlo(false) || playable.size() < 2) {
+            if (availability() != null) {
+                benchmarkBypass(playable.size() < 2 ? "LAND_SINGLE" :
+                        isSearchPaused() && mainWindow() ? "LAND_PAUSED" : "LAND_INELIGIBLE");
+            }
             return heuristicAbilities;
         }
         final FlatMonteCarloPicker.Config cfg = flatMonteCarloConfig();
         if (cfg == null || !cfg.landChoice) {
+            benchmarkBypass(cfg == null ? "LAND_BUDGET" : "LAND_DISABLED");
             return heuristicAbilities;
         }
         final Set<String> names = new HashSet<>();
@@ -1970,6 +1988,7 @@ public class AiController {
             }
         }
         if (candidates.size() < 2) {
+            benchmarkBypass("LAND_NO_ALTERNATIVE");
             return heuristicAbilities; // all the same land
         }
         cfg.holdForbidden = true;
@@ -1982,7 +2001,7 @@ public class AiController {
             final FlatMonteCarloPicker.Result result = FlatMonteCarloPicker.choose(player, candidates, Collections.emptyList(), cfg, null,
                     FlatMonteCarloPicker.Mode.MAIN, timing);
             lastFlatMcResult = result;
-            recordSearchResult(result, timing);
+            recordSearchResult(result, timing, "LAND");
             FlatMonteCarloStats.noteLandChoice(result.decidedByRollouts, result.choice != candidates.get(0));
             flatMcTurnSpentNanos += result.elapsedNanos;
             noteFlatMcOutcome(result.reason);
@@ -2281,6 +2300,15 @@ public class AiController {
             mustRespond |= top.isTrigger() && top.getTrigger().isKeyword(Keyword.EVOKE); // Evoke sacrifice trigger
         }
         if (source != null) { source.mustRespond(mustRespond); }
+        if (availability() != null) {
+            if (mustRespond) { benchmarkBypass("FORCED"); }
+            else if (isSearchPaused()) {
+                if (mainWindow()) { benchmarkBypass("MAIN_PAUSED"); }
+                else if (getBoolProperty(AiProps.FLAT_MC_REACTIVE) && reactiveWindow() != null) {
+                    benchmarkBypass("REACTIVE_PAUSED");
+                } else { benchmarkBypass("INELIGIBLE"); }
+            } else if (flatMcTripped) { benchmarkBypass("TRIPPED"); }
+        }
         if (topOwnedByAI) {
             // AI's own spell: should probably let my stuff resolve first, but may want to copy the SA or respond to it
             // in a scripted timed fashion.
@@ -2481,6 +2509,7 @@ public class AiController {
                 chosenSa = approved.isEmpty() ? null : approved.get(0);
             }
         } else {
+            if (availability() != null) { availability().heuristic(); }
             if (source != null) { source.branch(AiPriorityStages.Branch.HEURISTIC); source.fallback(AiPriorityStages.Fallback.HEURISTIC_ONLY); }
             final var evaluation = source == null ? null : source.beginEvaluation(AiPriorityEvaluation.Role.FINAL_HEURISTIC);
             chosenSa = chooseSpellAbilityToPlayFromList(saList, true, source, evaluation);
@@ -2527,6 +2556,10 @@ public class AiController {
                 || simMode != null || !getBoolProperty(AiProps.FLAT_MC_ENABLED) || !getBoolProperty(AiProps.FLAT_MC_REACTIVE)) {
             return null;
         }
+        return reactiveWindow();
+    }
+
+    private FlatMonteCarloPicker.Mode reactiveWindow() {
         final PhaseHandler ph = game.getPhaseHandler();
         if (!game.getStack().isEmpty()) {
             boolean onlySpells = true;
@@ -2570,6 +2603,7 @@ public class AiController {
                                           final AiPriorityObservation.Invocation source) {
         final FlatMonteCarloPicker.Config cfg = flatMonteCarloConfig();
         if (cfg == null || !cfg.reactive) {
+            benchmarkBypass(cfg == null ? "REACTIVE_BUDGET" : "REACTIVE_DISABLED");
             if (source != null) { source.fallback(cfg == null ? AiPriorityStages.Fallback.NO_BUDGET : AiPriorityStages.Fallback.NO_CONFIG); }
             if (heuristicCounter != null) { return heuristicCounter; }
             final var evaluation = source == null ? null : source.beginEvaluation(AiPriorityEvaluation.Role.REACTIVE_FALLBACK);
@@ -2669,6 +2703,7 @@ public class AiController {
         final List<SpellAbility> shown = FlatMonteCarloPicker.diversify(approved, cfg.maxCandidates);
         FlatMonteCarloStats.noteReactivePoint(mode, shown.size() + extras.size());
         if (shown.isEmpty() && extras.isEmpty()) {
+            benchmarkBypass("EMPTY");
             if (source != null) { source.emptyPoolPass(evaluation, heuristicCounter != null, counterExtraSupplied, counterExtraError, discover); }
             return null; // nothing to do with this priority: pass, at no cost
         }
@@ -2701,6 +2736,17 @@ public class AiController {
                 || !getBoolProperty(AiProps.FLAT_MC_ENABLED)) {
             return false; // off, forced responses, or one of the simulation modes which do their own lookahead
         }
+        return mainWindow();
+    }
+
+    // A pause can suppress candidate construction. Inspect only the timing window,
+    // never rerun the heuristic or assume two legal options existed.
+    private boolean isSearchPaused() {
+        return (flatMcOverride != null ? flatMcOverride : game.getAIFlatMonteCarlo()) && !flatMcTripped
+                && flatMcOff() && simMode == null && getBoolProperty(AiProps.FLAT_MC_ENABLED);
+    }
+
+    private boolean mainWindow() {
         final PhaseHandler ph = game.getPhaseHandler();
         // Only sorcery-timing decisions on the AI's own turn: that is where the lines to compare are, and the
         // rollout ends at the second main phase. Everything reactive stays with the heuristics (and is cheap).
@@ -2758,6 +2804,7 @@ public class AiController {
             final FlatMonteCarloPicker.Config cfg, final FlatMonteCarloPicker.Mode mode,
             final AiPriorityObservation.Invocation source) {
         if (approvedIn.isEmpty() && extras.isEmpty()) {
+            benchmarkBypass("EMPTY");
             return null;
         }
         // What the heuristics aimed each approved play at, noted before the rollouts: asking the heuristics again
@@ -2795,10 +2842,12 @@ public class AiController {
             }
         }
         if (approved.isEmpty() && extras.isEmpty()) {
+            benchmarkBypass("GUARD");
             if (source != null) { source.fallback(AiPriorityStages.Fallback.GUARD_REFUSED); source.cause(AiPriorityStages.Cause.FALLBACK_NO_PLAY); }
             return null;
         }
         if (cfg == null) { // out of budget
+            benchmarkBypass("MAIN_BUDGET");
             if (source != null) {
                 source.fallback(AiPriorityStages.Fallback.NO_BUDGET);
                 if (approved.isEmpty()) { source.cause(AiPriorityStages.Cause.FALLBACK_NO_PLAY); }
@@ -2807,6 +2856,7 @@ public class AiController {
         }
         if (mode == FlatMonteCarloPicker.Mode.MAIN && extras.isEmpty() && approved.size() < 2
                 && !FlatMonteCarloPicker.isHoldPossible(player)) {
+            benchmarkBypass("MAIN_SINGLE");
             return approved.get(0); // nothing to compare
         }
         // The heuristics are asked again before a line is rolled out, and that can aim the play somewhere else (at the
@@ -2817,7 +2867,7 @@ public class AiController {
                 sa -> playDecisionStable(sa) == AiPlayDecision.WillPlay && guardProblem(sa, null, saveCantrips) == null, mode, timing);
         if (source != null) { source.searchResult(result); }
         lastFlatMcResult = result;
-        recordSearchResult(result, timing);
+        recordSearchResult(result, timing, mode.name());
         flatMcTurnSpentNanos += result.elapsedNanos;
         noteFlatMcOutcome(result.reason);
         if (result.hold) {
@@ -2953,12 +3003,25 @@ public class AiController {
         }
 
         public void enableTiming(boolean stages, boolean evidence) {
+            availability = null;
             profileStages = stages;
             recordEvidence = evidence;
             timings = new ArrayList<>();
         }
 
+        private BenchmarkSearchAvailability availability;
+
+        public void enableAvailability() {
+            enableTiming(true, true);
+            availability = new BenchmarkSearchAvailability();
+        }
+
+        public Map<String, Object> drainAvailability() {
+            return availability.drain();
+        }
+
         public void disableTiming() {
+            availability = null;
             timings = null;
         }
 
@@ -2993,19 +3056,36 @@ public class AiController {
         return benchmarkActivity;
     }
 
+    private BenchmarkSearchAvailability availability() {
+        return benchmarkActivity == null ? null : benchmarkActivity.availability;
+    }
+
+    BenchmarkSearchAvailability.Return benchmarkExecution(SpellAbility sa) {
+        final var observer = availability();
+        return observer == null ? null : observer.execution(sa);
+    }
+
+    private void benchmarkBypass(String reason) {
+        final var observer = availability();
+        if (observer != null) { observer.skip(reason); }
+    }
+
     private PickerTiming beginBenchmarkSearch() {
         if (benchmarkActivity == null) { return null; }
         benchmarkActivity.started++;
         return benchmarkActivity.timings == null ? null : new PickerTiming(benchmarkActivity.profileStages, benchmarkActivity.recordEvidence);
     }
 
-    private void recordSearchResult(final FlatMonteCarloPicker.Result result, final PickerTiming timing) {
+    private void recordSearchResult(final FlatMonteCarloPicker.Result result, final PickerTiming timing, final String route) {
         FlatMonteCarloStats.record(result);
         if (benchmarkActivity != null) {
             benchmarkActivity.returned++;
             if (timing != null && benchmarkActivity.timings != null) {
                 timing.finish(result);
                 benchmarkActivity.timings.add(timing);
+                if (benchmarkActivity.availability != null) {
+                    benchmarkActivity.availability.returned(route, result);
+                }
             }
             benchmarkActivity.rollouts += result.rollouts;
             if (result.decidedByRollouts) {

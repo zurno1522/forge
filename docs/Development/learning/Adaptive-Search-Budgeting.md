@@ -204,3 +204,20 @@ Preserve the measured picker policy. **ST4d** tracks a separate proposed
 engine correction with a native reproduction and policy comparison
 before changing baseline behavior. No evidence of this exception was
 found in the ST3 replay.
+
+### ST4b · Native observations complete
+
+Opt-in V5 progress keeps a disposition alongside each returned picker
+call, including heuristic fallbacks. The main and reactive pause
+checks reuse timing predicates without generating candidates. LAND
+distinguishes single, unavailable and exhausted routes. A budget
+refusal can include a zero profile allowance. Empty or guard-rejected
+pools return before the main budget gate. Attack counts refer to
+refinement entries. The benchmark disables attack refinement.
+
+Eleven Java tests passed. Native land tests exercise the turn boundary
+between a pause and an exhausted budget, a successful play, a failed
+play despite a true public return, and a superseded selection. The
+first test revision assumed a turn number before setting the phase.
+It now uses the observed turn. Snapshot draining retires references.
+ST4c will check ordered pairing, skip totals and missing callbacks.

@@ -1302,6 +1302,7 @@ public class PlayerControllerAi extends PlayerController {
 
     @Override
     public boolean playChosenSpellAbility(SpellAbility sa) {
+        final var benchmark = brains.benchmarkExecution(sa);
         final AiActionTracker tracker = brains.actionTracker();
         final AiActionTracker.Attempt attempt = tracker == null ? null : tracker.begin(sa);
         try {
@@ -1315,8 +1316,10 @@ public class PlayerControllerAi extends PlayerController {
             } else {
                 played = playWithRollback(sa, getDeferredTargetingPlayerAction(sa));
             }
+            if (benchmark != null) { benchmark.played(played); }
             if (tracker != null) { tracker.played(attempt, sa, played); }
         } catch (RuntimeException | Error error) {
+            if (benchmark != null) { benchmark.error(); }
             if (tracker != null) { tracker.finish(attempt, "ERROR", "EXECUTION_EXCEPTION"); }
             throw error;
         }

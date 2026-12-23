@@ -18,9 +18,10 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
     private final String slot;
     private final Map<Integer, AiController.BenchmarkSearchActivity> activity;
     enum Detail {
-        OFF, TURN, SEARCH, STAGES, EVIDENCE;
+        OFF, TURN, SEARCH, STAGES, EVIDENCE, AVAILABILITY;
 
         static Detail configured() {
+            if (Boolean.getBoolean("forge.benchmark.searchAvailability")) { return AVAILABILITY; }
             if (Boolean.getBoolean("forge.benchmark.searchEvidence")) { return EVIDENCE; }
             if (Boolean.getBoolean("forge.benchmark.rolloutStages")) { return STAGES; }
             if (Boolean.getBoolean("forge.benchmark.searchTiming")) { return SEARCH; }
@@ -42,14 +43,16 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
     CommanderBenchmarkProgress(Path output, String planDigest, String slot,
                                Map<Integer, AiController.BenchmarkSearchActivity> activity, Detail detail) {
         this.detail = detail;
-        timed = detail == Detail.SEARCH || detail == Detail.STAGES || detail == Detail.EVIDENCE;
+        timed = detail != Detail.OFF && detail != Detail.TURN;
         this.planDigest = planDigest;
         this.slot = slot;
         this.activity = activity;
         if (detail != Detail.OFF) {
             try {
                 out = Files.newBufferedWriter(output.resolveSibling("progress.jsonl"), StandardOpenOption.CREATE_NEW);
-                if (timed) {
+                if (detail == Detail.AVAILABILITY) {
+                    activity.values().forEach(AiController.BenchmarkSearchActivity::enableAvailability);
+                } else if (timed) {
                     activity.values().forEach(counter -> counter.enableTiming(detail != Detail.SEARCH, detail == Detail.EVIDENCE));
                 }
             } catch (IOException | RuntimeException error) {
@@ -90,9 +93,11 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
             row.put("priorityCalls", counter.priorityCalls());
             row.put("search", counter.snapshot());
             if (timed) { row.put("pickerCalls", counter.drainTimings()); }
+            if (detail == Detail.AVAILABILITY) { row.put("availability", counter.drainAvailability()); }
             rows.add(row);
         });
         final String version = switch (detail) {
+            case AVAILABILITY -> "COMMANDER_PROGRESS_V5";
             case EVIDENCE -> "COMMANDER_PROGRESS_V4";
             case STAGES -> "COMMANDER_PROGRESS_V3";
             case SEARCH -> "COMMANDER_PROGRESS_V2";

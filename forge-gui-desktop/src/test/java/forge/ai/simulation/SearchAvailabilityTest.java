@@ -1,0 +1,78 @@
+package forge.ai.simulation;
+
+import forge.ai.AiController;
+import forge.game.phase.PhaseType;
+import forge.game.spellability.SpellAbility;
+import forge.game.zone.ZoneType;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import java.util.List;
+import java.util.Map;
+
+public class SearchAvailabilityTest extends FlatMcTestBase {
+    private AiController.BenchmarkSearchActivity landChoice() {
+        setUpGame();
+        at(PhaseType.MAIN1, ai);
+        brain().setFlatMonteCarloOverride(true);
+        put("Forest", ai, ZoneType.Hand);
+        put("Island", ai, ZoneType.Hand);
+        final var activity = brain().observeBenchmarkSearch();
+        activity.enableAvailability();
+        return activity;
+    }
+
+    private void setCounter(String name, Object value) throws ReflectiveOperationException {
+        final var field = AiController.class.getDeclaredField(name);
+        field.setAccessible(true);
+        field.set(brain(), value);
+    }
+
+    @Test
+    public void pausedAndExhaustedLandWindowsDoNotCountAsPickerReturns() throws Exception {
+        final var activity = landChoice();
+        final int turn = game.getPhaseHandler().getTurn();
+        setCounter("flatMcPausedUntilTurn", turn + 1);
+        Assert.assertTrue(brain().chooseSpellAbilityToPlay().get(0).isLandAbility());
+        setCounter("flatMcPausedUntilTurn", turn);
+        setCounter("flatMcTurn", turn);
+        setCounter("flatMcTurnSpentNanos", Long.MAX_VALUE);
+        Assert.assertTrue(brain().chooseSpellAbilityToPlay().get(0).isLandAbility());
+        Assert.assertEquals(activity.priorityCalls(), 2L);
+        Assert.assertEquals(activity.drainAvailability().get("prioritySkips"),
+                Map.of("LAND_PAUSED", 1L, "LAND_BUDGET", 1L));
+        Assert.assertTrue(activity.drainTimings().isEmpty());
+    }
+
+    private Map<String, String> landReturn(String play) {
+        return Map.of("route", "LAND", "selection", "SAME_ABILITY", "play", play);
+    }
+
+    @Test
+    public void actualLandPlayAndRefusalBothContinueThePriorityLoop() {
+        final var activity = landChoice();
+        final SpellAbility chosen = brain().chooseSpellAbilityToPlay().get(0);
+        Assert.assertTrue(ai.getController().playChosenSpellAbility(chosen));
+        Assert.assertEquals(ai.getLandsPlayedThisTurn(), 1);
+        Assert.assertEquals(activity.drainAvailability().get("returns"), List.of(landReturn("SUCCEEDED")));
+
+        final var refused = landChoice();
+        final SpellAbility blocked = brain().chooseSpellAbilityToPlay().get(0);
+        ai.setLandsPlayedThisTurn(1);
+        Assert.assertTrue(ai.getController().playChosenSpellAbility(blocked));
+        Assert.assertEquals(ai.getLandsPlayedThisTurn(), 1);
+        Assert.assertEquals(refused.drainAvailability().get("returns"), List.of(landReturn("FAILED")));
+    }
+
+    @Test
+    public void aSupersededSelectionCannotReceiveCreditForTheNextPlay() {
+        final var activity = landChoice();
+        brain().chooseSpellAbilityToPlay();
+        final var next = brain().chooseSpellAbilityToPlay().get(0);
+        ai.getController().playChosenSpellAbility(next);
+        Assert.assertEquals(activity.drainAvailability().get("returns"),
+                List.of(landReturn("UNOBSERVED"), landReturn("SUCCEEDED")));
+        Assert.assertEquals(activity.drainTimings().size(), 2);
+        Assert.assertEquals(activity.drainAvailability().get("returns"), List.of());
+    }
+}
