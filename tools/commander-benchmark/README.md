@@ -695,9 +695,13 @@ a zero-based candidate index and round, duration in nanoseconds and
 whether a score was produced. Index zero is the picker baseline. Indices
 reset per call. No actions or raw evaluations are exposed.
 
-- PAIRED counts rounds shared with the baseline, or the best sampled
+- PAIRED counts rounds shared with the baseline, or the most sampled
   surviving challenger when the baseline was selected. A line that
   later failed or was pruned is excluded from this conservative count.
+- PRUNED_PAIR applies when the selected line survived and the relevant
+  competitor was eliminated after scoring. pairedRounds counts shared
+  scored rounds before elimination. It does not identify the leader
+  responsible for pruning in a race with more than two lines.
 - NO_LIVE_PAIR and UNSCORED_SELECTION flag insufficient comparison
   evidence even if decided is true. A pruned line can have had scores.
 - IMMEDIATE_WIN denotes a shortcut in a simulation. FALLBACK and
@@ -708,4 +712,6 @@ reset per call. No actions or raw evaluations are exposed.
 Older versions have no comparisons field. Check finalSearchVerified
 before aggregating and keep partial observations separate. A verified
 final counter does not authenticate the individual diagnostic rows or
-identify an execution. See the [design](../../docs/Development/learning/Adaptive-Search-Budgeting.md).
+identify an execution. Historical reports that call a returned decision
+informed still use the native decided flag. See the
+[design](../../docs/Development/learning/Adaptive-Search-Budgeting.md).

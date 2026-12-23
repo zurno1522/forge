@@ -51,6 +51,8 @@ def classify(call):
                 or type(a["scored"]) is not bool or (r, c) <= previous
                 or (r == 0 and c != previous[1] + 1) or c in failed or scores[c] != r):
             raise ValueError("invalid attempt order or cost")
+        if r > previous[0] and r and len(scores.keys() - failed) < 2:
+            raise ValueError("new round without two remaining candidates")
         previous = r, c
         if a["scored"]:
             scores[c] += 1
@@ -75,19 +77,35 @@ def classify(call):
         return "NO_COMPARISON", None
     if selected is None:
         return "FALLBACK", None
+    if selected not in scores and selected not in failed:
+        raise ValueError("selected candidate was never attempted")
+    # pruneBehind requires at least two complete rounds and a surviving leader.
+    # The leader may itself fail or be eliminated in a later round.
+    pruned = set(pruned)
+    for i in pruned:
+        if (i in failed or scores[i] < 2
+                or not any(n > scores[i] or (n == scores[i] and j not in pruned)
+                           for j, n in scores.items())):
+            raise ValueError("pruned line lacks a scored comparison")
     if reason == "wins":
         if attempts[-1]["candidate"] != selected or not attempts[-1]["scored"]:
             raise ValueError("win disagrees with final attempt")
         return "IMMEDIATE_WIN", None
     if not scores[selected]:
         return "UNSCORED_SELECTION", 0
-    if any(i in failed or not scores[i] for i in pruned):
-        raise ValueError("pruned line lacks usable scores")
     # No line re-enters after failing or being pruned. Scores therefore start in round zero.
     live = {i: n for i, n in scores.items() if i not in failed and i not in pruned}
     opponent = live.get(0, 0) if selected else max((n for i, n in live.items() if i), default=0)
     pairs = min(live.get(selected, 0), opponent)
-    return ("PAIRED" if pairs else "NO_LIVE_PAIR"), pairs
+    if pairs:
+        return "PAIRED", pairs
+    if selected in live:
+        # Eliminating a competitor after comparing scores differs from failing to score it.
+        opponents = pruned & {0} if selected else pruned
+        opponent = max((scores[i] for i in opponents), default=0)
+        if opponent:
+            return "PRUNED_PAIR", min(live[selected], opponent)
+    return "NO_LIVE_PAIR", 0
 
 
 def summarize(calls):

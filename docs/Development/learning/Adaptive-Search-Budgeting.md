@@ -32,6 +32,7 @@ state. Distinguish these cases in offline review.
 | Single candidate | No comparison was possible. |
 | Simulated immediate win | Early exit. A simulated win is separate from the actual result. |
 | Selected line and a competing line survived scoring in a common round | Paired evidence. Record how many rounds they share. |
+| Selected line survived and the relevant competitor was pruned after scoring | Record their shared rounds separately. Pruning used comparative evidence. |
 | Picker decided with no surviving scored competitor or an unscored selection | Insufficient evidence to claim a preference. |
 | Missing or truncated diagnostics | Unknown. Never infer a decision from silence. |
 
@@ -104,3 +105,21 @@ evidence, and reject out-of-order or impossible observations.
 stream alone. It records only returned picker calls. ST4 must also
 address unobserved opportunities and post-search changes. ST5 retains
 actual depth and cost calibration. Decision timers remain unchanged.
+
+### ST2 follow-up from ST3 · Separate pruning from failed scoring
+
+The first replay exposed two decisions where both lines scored twice
+before one was eliminated. Treating them like a failed challenger
+understates the evidence. The reader now reports PRUNED_PAIR for a
+surviving choice with only a pruned comparison against the baseline
+or, for a baseline choice, against a pruned challenger. Prefer live
+pairs when available. Never count a failed or eliminated selection
+as a surviving choice. Three or more lines can share rounds without
+the selected line having caused a specific elimination.
+
+Tests cover pruning in both directions, a surviving third candidate,
+impossible elimination histories and selecting a never-attempted line.
+The latter is corrupt input. An attempted line with no score remains
+observable as UNSCORED_SELECTION. Review found that the loyalty
+exception can consider a zero-pair total of zero neutral. ST4 should
+check that path before interpreting a returned override as evidence.

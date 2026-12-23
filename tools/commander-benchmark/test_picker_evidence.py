@@ -35,13 +35,26 @@ class PickerEvidenceTest(unittest.TestCase):
         other = read(search(calls, 2, "target-override"))
         self.assertEqual((other["comparison"], other["pairedRounds"]), ("PAIRED", 1))
 
-    def test_counts_common_rounds_and_excludes_failed_or_pruned_lines(self):
+    def test_counts_common_rounds_and_excludes_later_failures(self):
         calls = [sample(r, c) for r in range(3) for c in range(2)]
         calls.append(sample(3, 0))
         self.assertEqual(read(search(calls, 1, "override"))["pairedRounds"], 3)
-        self.assertEqual(read(search(calls, pruned=[1]))["comparison"], "NO_LIVE_PAIR")
         calls.append(sample(3, 1, False))
         self.assertEqual(read(search(calls))["comparison"], "NO_LIVE_PAIR")
+
+    def test_pruning_after_scoring_is_distinct_from_a_failed_challenger(self):
+        calls = [sample(r, c) for r in range(2) for c in range(2)]
+        for picked, reason in ((0, "hold"), (1, "target-override")):
+            result = read(search(calls, picked, reason, pruned=[1 - picked]))
+            self.assertEqual((result["comparison"], result["pairedRounds"]), ("PRUNED_PAIR", 2))
+        three = [sample(r, c) for r in range(2) for c in range(3)]
+        self.assertEqual(read(search(three, pruned=[2]))["comparison"], "PAIRED")
+        self.assertEqual(read(search(three, 2, "override", pruned=[2]))["comparison"], "NO_LIVE_PAIR")
+        for invalid in (search(calls, 2, "override"), search(calls[:2], pruned=[1]),
+                        search(calls, pruned=[0, 1]), search(calls, pruned=[2]),
+                        search([sample(0, 0), sample(0, 1, False), sample(1, 0)])):
+            with self.subTest(call=invalid), self.assertRaises(ValueError):
+                read(invalid)
 
     def test_no_preference_from_a_win_shortcut_or_interrupted_search(self):
         win = search([sample(0, 0)], reason="wins")
