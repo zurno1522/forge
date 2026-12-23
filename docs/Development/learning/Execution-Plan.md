@@ -189,8 +189,12 @@ reconciled skipped searches, controller selections and internal play
 results. Leave the ST4d loyalty policy proposal separate.
 [ST5a](Adaptive-Search-Budgeting.md#st5a--first-simulated-follow-ups)
 measured admitted first-attempt follow-ups. [ST5b](Adaptive-Search-Budgeting.md#st5b--matched-replay-results)
-completed four matched development runs. Select ST5c trial design.
-Preserve fixed budgets and the original campaign.
+completed four matched development runs.
+[ST5c](Adaptive-Search-Budgeting.md#st5c--proposed-bounded-comparison-trial)
+proposes a one-choice horizon with carryover in two-line MAIN searches.
+The current fixed-budget measurement scope is complete. Review the
+shorter horizon before ST5d changes the opt-in policy. ST5e depends
+on the ST5d fixtures. Preserve defaults and the original campaign.
 F4-E4-T1-ST72 retains combat attribution. F4-E3-T1-ST6 remains open before confirmation.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The

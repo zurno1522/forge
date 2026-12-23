@@ -268,7 +268,7 @@ identity remain with F1/F2. No new training eligibility.
    shared counter. Compare instrumentation overhead on repeated matched
    assignments before selecting limits. Distinguish play submissions
    from resolutions, combat and triggered work.
-3. **ST5c planned.** Specify a bounded baseline-versus-challenger trial,
+3. **ST5c complete for design.** Specify a bounded baseline-versus-challenger trial,
    reserve a share for the challenger and allow unused time to carry
    over. Require comparable scored horizons and track elapsed overruns
    separately from refused starts. Freeze the development comparison
@@ -392,3 +392,86 @@ pauses. Treat selection survival and resolution identity separately.
 
 The final focused build passed eleven Java tests. The benchmark suite
 passed 132 tests with two live service checks skipped.
+
+### ST5c · Proposed bounded comparison trial
+
+**Decision to test.** Can an initial comparison at a common, shorter
+horizon produce more usable decisions within today's limits? Start
+with the focal seat's MAIN spell and ability searches, including a
+baseline pass when offered. Leave land, attack and reactive routes
+on the existing picker. Preserve eligibility, heuristic ordering,
+hidden-information sampling, scoring, immediate wins, legality checks,
+pause rules and all outer timeouts. Keep the existing picker as the
+default and the reference arm.
+
+**Budget and horizon.** Start the clock at the same picker entry as
+today. Compute a single absolute cutoff using the earliest applicable
+decision, remaining turn, AI session and enclosing game limit. Use
+only limits actually available in the child. The supervisor still
+owns process containment. Charge candidate construction and initial
+setup before splitting the remaining time. For the first pair, reserve
+half of what remains for the challenger. The first attempt can finish
+early. The challenger then has the entire remaining interval. Never
+grant an independent full allowance to simulated choices.
+
+For the experimental arm, sample candidate zero and the first
+challenger under the same round seed with at most one explicit
+follow-up selection each across all their loops. Preserve any lower
+existing cap. A pass consumes a choice. Keep phase advancement,
+normal rules processing and the same evaluator boundary on both
+lines. Do not flatten a game into a score midway through resolving
+an action. A deadline or unusable score invalidates that comparison.
+A completed pair is the only basis for a comparative recommendation.
+Preserve the separate immediate-win shortcut. For the first experiment,
+leave decisions with more than two constructed lines on the original
+policy to avoid silently dropping other options. Report their counts.
+Only four of the 33 V6 returns were two-line MAIN spell or ability
+calls. Two fell back and two had no surviving pair. The proposed
+trial can therefore expose a safety problem but may yield very few
+eligible comparisons. Report insufficient evidence if that happens.
+
+**Safety review.** Check before and after each expensive safe boundary
+including copying, initial application, simulated priority work, phase
+advancement and scoring. Always run cleanup and restore prior clocks
+and randomness on return or exception. Preserve the ordinary engine
+fallback and explicitly record the limiting boundary. Keep the picker
+single-threaded. An in-flight engine operation can still overrun.
+Before allowing deeper rounds, define how to retain the last complete
+pair when a later round fails and how to keep an incomplete target
+change from leaking into the committed play. Do not pool scores across
+horizons. A later multi-round experiment must also address wider calls.
+
+**Evidence and limits.** For a 900 ms allowance, the recorded 179 ms
+baseline and 654 ms challenger could fit with carryover if setup and
+other work used at most 67 ms. The V6 turn 42 failure finished at
+1,260 ms after only one admitted challenger choice. Limiting depth
+alone would not have stopped that overrun. The proposed one-choice
+limit is a test hypothesis. The recordings cannot predict the score
+of a shortened or skipped line.
+
+**Comparison plan.** First use deterministic clocks and real copied
+game fixtures for exact-fit admission, carryover, turn/session clipping,
+failed copies, late scores, pass lines with no follow-ups, refusal
+after an attempted play and cleanup on expiry. Verify ordinary play
+and the unselected routes are unchanged. Then run one complete
+development rotation of the existing ST68 seed block 0, with each of
+its four Monte Carlo seat assignments using both policies in separate
+runs. Alternate which policy goes first by rotation, use identical
+V6 detail plus policy and cutoff diagnostics, and verify both manifests
+before launch. Retain all eight scheduled outcomes, including missing
+or interrupted work. No held-out seeds and no substitutions.
+
+Report absolute counts and rates of scored pairs for eligible calls,
+post-search changes, plays and passes, missed windows, games completed,
+pause frequency, deadline excess and latency tails by policy. Also
+report per-game counts so a policy cannot improve its rate simply by
+reaching fewer decisions. A single rotation checks feasibility. It
+cannot establish stronger play or justify changing defaults.
+
+**Gap review and next decisions.** This is a proposed change to how the
+AI evaluates actual plays. It could favor a short-term tactic over a
+longer setup, or refuse a first line that could otherwise complete.
+ST5d owns the opt-in implementation and fixtures if this tradeoff is
+accepted. ST5e owns the matched trial after ST5d verification. The
+loyalty exception correction stays independent. Combining it with the
+trial would obscure the effect of the new budget.

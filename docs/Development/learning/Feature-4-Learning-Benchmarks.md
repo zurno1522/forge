@@ -2457,5 +2457,8 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
 5. **[ST5a complete](Adaptive-Search-Budgeting.md#st5a--first-simulated-follow-ups).**
    Reused ST68 stage clocks. [ST5b complete for the four development
    replays](Adaptive-Search-Budgeting.md#st5b--matched-replay-results).
-   Confirmed a scored pair through a successful play. ST5c trial
-   design is next. The sample cannot establish a new budget.
+   Confirmed a scored pair through a successful play. The sample
+   cannot establish a new budget. [ST5c complete for design](Adaptive-Search-Budgeting.md#st5c--proposed-bounded-comparison-trial).
+   ST5d proposes an opt-in shorter horizon for two-line MAIN searches.
+   ST5e proposes a matched rotation after implementation and tests.
+   Both await the horizon decision.
