@@ -2004,6 +2004,59 @@ use a smaller fixed question or measure another configuration before
 promising the original scale. The [ST64 statistical review](Commander-Outcome-Analysis.md#four-block-feasibility-review)
 addresses the precision a smaller study can support.
 
+### Fixed reliability campaign
+
+**F4-E4-T1-ST68.** The local serial controller exhausted the
+[29-block schedule](../assessments/F4-E4-T1/clash-reliability-plan.json)
+on the [ST58 setup](../assessments/F4-E4-T1/clash-development-host.json).
+All [232 parent receipts](../assessments/F4-E4-T1/clash-reliability-receipts.json)
+passed campaign verification against the original run tree. The terminal
+analysis matched the [recomputed report](../assessments/F4-E4-T1/clash-reliability-results.json).
+All processes reported the same host limits, including a two-CPU quota
+and 8 GiB memory. Those limits cannot establish constant available CPU.
+
+Every child received the full 180-second game window. The slowest
+launch to release was 42.33 seconds, within the 60 seconds available
+before process time would cut into play. All eight failures hit the
+game deadline. Extending the 240-second process limit alone would
+recover none of them. Keep the eight seconds of cleanup separate.
+
+| Observed cost | Heuristic | Monte Carlo |
+| --- | ---: | ---: |
+| Child wall seconds, all 116 attempts | 12,112 | 13,653 |
+| Child CPU seconds, all 116 attempts | 22,811 | 25,652 |
+| Median launch to release, seconds | 19.14 | 18.99 |
+| Finished native match seconds, median | 77.91 | 90.45 |
+| Finished native match seconds, p95 | 136.80 | 139.61 |
+| Finished native match seconds, maximum | 165.61 | 174.93 |
+| Peak child RSS, KiB | 992,136 | 1,003,400 |
+
+Recreate each arm's resource summary by calling `resource_report.measurement`
+with each receipt's process and result status, then `observed_costs` on
+those rows. Timeouts incur resource costs and have no native finish time.
+
+The session start and terminal report writes were about 27,558 seconds
+apart (7 h 39 min). Including setup between children gives 118.78 seconds
+per assignment, or 30.31 attempts and 29.26 finishes per hour. Use this
+larger campaign for planning on this setup. ST63 timed separate commands
+on four other seeds. Median startup also increased from about 14 to
+19 seconds in both arms. The difference cannot be attributed solely
+to the pilot, controller or host.
+
+| Hours/day for 14 days | Whole blocks scheduled | Attempts | Approximate finishes |
+| ---: | ---: | ---: | ---: |
+| 8 | 424 | 3,392 | 3,275 |
+| 12 | 636 | 5,088 | 4,913 |
+| 16 | 848 | 6,784 | 6,550 |
+| 24 | 1,272 | 10,176 | 9,825 |
+
+Divide available seconds by the mean block time, round down and apply
+224/232 to the resulting attempts. At this pace 13,000 finishes would
+need about 444 worker hours. A single worker has 336 hours over two
+weeks even without interruptions. These projections concern this host
+and configuration only. The [block assessment](Commander-Outcome-Analysis.md#fixed-reliability-results)
+addresses the separate question of how often every comparison finishes.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

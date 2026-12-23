@@ -2239,7 +2239,7 @@ user manager.
 
 ## F4-E4-T1-ST68 · Fixed development reliability check
 
-**Selected.** The [29-block plan](../assessments/F4-E4-T1/clash-reliability-plan.json)
+**Complete.** The [29-block plan](../assessments/F4-E4-T1/clash-reliability-plan.json)
 keeps the verified ST58 configuration and the ST59 sampling procedure.
 Reserved 29 fresh seeds after checking 80 prior game seeds, the synthetic
 interval seed, 53 local plan files including copies, 93 headers and four
@@ -2251,3 +2251,22 @@ eight-game blocks following the [fixed criterion](Commander-Outcome-Analysis.md#
 Preserve receipts across sessions. A verified prefix can resume under
 the same plan. An active marker after a controller loss needs inspection
 before any further admission. Keep the four exploratory blocks separate.
+
+### ST68 review
+
+The controller reached SCHEDULE_EXHAUSTED. The [reliability criterion](Commander-Outcome-Analysis.md#fixed-reliability-results)
+failed with 22 complete blocks out of 29. All 232 parent records agree
+with the schedule and terminal report. Six candidate games and two
+controls reached the [game deadline](Commander-Runner-Qualification.md#fixed-reliability-campaign).
+The cause remains open. The new schedule brings known development
+game seeds to 109. Do not reuse these seeds for held-out evaluation.
+
+## F4-E4-T1-ST69 · Review the eight interrupted games
+
+**Selected for existing evidence only.** Align ST68 progress snapshots,
+picker timing and printed worker samples with each receipt. Compare
+completed and interrupted games by arm, identify recurrent combat
+prediction paths by block and reassess ST67. Reconcile verified search
+totals with individual calls and report partial observations separately.
+Preserve the limitations of truncated evidence. No new games, changes
+to limits or attribution of a timeout to a sampled method.

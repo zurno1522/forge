@@ -155,12 +155,14 @@ balanced-pod qualification and held-out results.
 9. ST64 complete. [Feasibility review](Commander-Outcome-Analysis.md#four-block-feasibility-review)
    compares 7–14 day schedules. Four effective seeds leave broad uncertainty.
 
-**F4-E4-T1-ST68 selected.** Run the [fixed reliability check](Commander-Outcome-Analysis.md#proposed-next-reliability-check)
-on 29 fresh development blocks at the ST58 settings, serially, with no
-retries. All eight assignments must complete normally for block success.
-Assess a 90% block floor at one-sided 95% confidence. Keep partial
-evidence if interrupted. No held-out play, policy or limit changes.
-F4-E3-T1-ST5 remains proposed.
+**F4-E4-T1-ST68 complete.** The [fixed check](Commander-Outcome-Analysis.md#fixed-reliability-results)
+missed the 90% block floor. All 232 receipts verified, 224 games finished
+and 22 of 29 blocks completed. The [capacity estimate](Commander-Runner-Qualification.md#fixed-reliability-campaign)
+includes the eight game timeouts.
+
+**F4-E4-T1-ST69 selected.** Review existing timing, progress and worker
+samples before deciding whether ST67 warrants investigation. Keep
+F4-E3-T1-ST5 proposed. No new games, policy or limit changes.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

@@ -1,0 +1,559 @@
+{
+  "planDigest": "3bd78aa766c32d16f168eceae3e1ee068007b81d45ca1512ecf2b6bd5b55cc20",
+  "scope": "ST68 development only. Wall time estimated from session start and final campaign log writes.",
+  "sessionStartUtc": "2026-12-22T17:32:04Z",
+  "lastReportUtc": "2026-12-23T01:11:22Z",
+  "approximateElapsedSeconds": 27557.898262286,
+  "reliability": {
+    "success": "Eight NORMAL results in one block",
+    "blocks": 29,
+    "successfulBlocks": 22,
+    "observed": 0.7586206896551724,
+    "method": "One-sided exact binomial lower bound assuming independent blocks with common completion probability",
+    "alpha": 0.05,
+    "lower": 0.594034023175336,
+    "floor": 0.9,
+    "passed": false,
+    "incompleteSlots": [
+      "9/3/candidate",
+      "10/0/candidate",
+      "16/1/candidate",
+      "20/2/candidate",
+      "21/3/control",
+      "25/2/candidate",
+      "28/2/candidate",
+      "28/2/control"
+    ]
+  },
+  "deadlines": {
+    "version": "COMMANDER_DEADLINE_REPORT_V1",
+    "planDigest": "3bd78aa766c32d16f168eceae3e1ee068007b81d45ca1512ecf2b6bd5b55cc20",
+    "partition": "development",
+    "condition": "H/M",
+    "wallSeconds": 240,
+    "gameSeconds": 180,
+    "arms": {
+      "control": {
+        "statuses": {
+          "NORMAL": 114,
+          "TIMEOUT": 2
+        },
+        "observedReleases": 116,
+        "shortenedWindows": 0,
+        "timeoutsByDeadline": {
+          "GAME": 2
+        }
+      },
+      "candidate": {
+        "statuses": {
+          "NORMAL": 110,
+          "TIMEOUT": 6
+        },
+        "observedReleases": 116,
+        "shortenedWindows": 0,
+        "timeoutsByDeadline": {
+          "GAME": 6
+        }
+      }
+    },
+    "completion": {
+      "assignedPairs": 116,
+      "both": 109,
+      "controlOnly": 5,
+      "candidateOnly": 1,
+      "neither": 1
+    }
+  },
+  "decks": {
+    "A": {
+      "deckSha256": "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+      "commanders": [
+        "The Thirteenth Doctor",
+        "Yasmin Khan"
+      ]
+    },
+    "B": {
+      "deckSha256": "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+      "commanders": [
+        "Atarka, World Render"
+      ]
+    },
+    "C": {
+      "deckSha256": "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5",
+      "commanders": [
+        "Emmara, Soul of the Accord"
+      ]
+    },
+    "D": {
+      "deckSha256": "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0",
+      "commanders": [
+        "Y'shtola, Night's Blessed"
+      ]
+    }
+  },
+  "byDeck": {
+    "control": {
+      "A": {
+        "starts": 29,
+        "wins": 10,
+        "winsWhenStarting": 5,
+        "unknownWhenStarting": 0
+      },
+      "B": {
+        "starts": 29,
+        "wins": 29,
+        "winsWhenStarting": 6,
+        "unknownWhenStarting": 2
+      },
+      "C": {
+        "starts": 29,
+        "wins": 13,
+        "winsWhenStarting": 2,
+        "unknownWhenStarting": 0
+      },
+      "D": {
+        "starts": 29,
+        "wins": 62,
+        "winsWhenStarting": 16,
+        "unknownWhenStarting": 0
+      }
+    },
+    "candidate": {
+      "A": {
+        "starts": 29,
+        "wins": 7,
+        "winsWhenStarting": 3,
+        "unknownWhenStarting": 2
+      },
+      "B": {
+        "starts": 29,
+        "wins": 31,
+        "winsWhenStarting": 8,
+        "unknownWhenStarting": 1
+      },
+      "C": {
+        "starts": 29,
+        "wins": 11,
+        "winsWhenStarting": 5,
+        "unknownWhenStarting": 1
+      },
+      "D": {
+        "starts": 29,
+        "wins": 61,
+        "winsWhenStarting": 12,
+        "unknownWhenStarting": 2
+      }
+    }
+  },
+  "bothFinishedFocalWins": {
+    "both": 2,
+    "controlOnly": 8,
+    "candidateOnly": 5,
+    "neither": 94
+  },
+  "pairedReview": {
+    "version": "COMMANDER_PAIRED_REVIEW_V1",
+    "baseline": {
+      "version": "COMMANDER_ANALYSIS_V1",
+      "planDigest": "3bd78aa766c32d16f168eceae3e1ee068007b81d45ca1512ecf2b6bd5b55cc20",
+      "partition": "development",
+      "condition": "H/M",
+      "blocks": 29,
+      "arms": {
+        "control": {
+          "assigned": 116,
+          "verifiedGames": 114,
+          "wins": 10,
+          "losses": 104,
+          "draws": 0,
+          "unknown": 2,
+          "completionRate": 0.9827586206896551,
+          "conditionalWinRate": 0.08771929824561403,
+          "statuses": {
+            "NORMAL": 114,
+            "TIMEOUT": 2
+          },
+          "startsBySeatAndDeck": {
+            "4/4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b": 6,
+            "4/e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0": 6,
+            "4/96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5": 6,
+            "4/fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3": 6,
+            "3/4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b": 10,
+            "3/96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5": 10,
+            "3/fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3": 10,
+            "3/e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0": 10,
+            "1/fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3": 5,
+            "1/96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5": 5,
+            "1/4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b": 5,
+            "1/e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0": 5,
+            "2/96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5": 8,
+            "2/fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3": 8,
+            "2/4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b": 8,
+            "2/e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0": 8
+          },
+          "unknownStarts": 0
+        },
+        "candidate": {
+          "assigned": 116,
+          "verifiedGames": 110,
+          "wins": 7,
+          "losses": 103,
+          "draws": 0,
+          "unknown": 6,
+          "completionRate": 0.9482758620689655,
+          "conditionalWinRate": 0.06363636363636363,
+          "statuses": {
+            "NORMAL": 110,
+            "TIMEOUT": 6
+          },
+          "startsBySeatAndDeck": {
+            "4/4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b": 6,
+            "4/e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0": 6,
+            "4/96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5": 6,
+            "4/fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3": 6,
+            "3/4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b": 10,
+            "3/96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5": 10,
+            "3/fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3": 10,
+            "3/e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0": 10,
+            "1/fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3": 5,
+            "1/96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5": 5,
+            "1/4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b": 5,
+            "1/e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0": 5,
+            "2/96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5": 8,
+            "2/fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3": 8,
+            "2/4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b": 8,
+            "2/e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0": 8
+          },
+          "unknownStarts": 0
+        }
+      },
+      "pairedStarts": {
+        "agree": 116
+      },
+      "assignedWinDifference": [
+        -0.04310344827586207,
+        0.02586206896551724
+      ],
+      "alpha": 0.05,
+      "independentBlockInterval": [
+        -0.5474896887643043,
+        0.5302483094539594
+      ]
+    },
+    "completeBlocks": 22,
+    "endpointSampleSD": [
+      0.24154419069626432,
+      0.234756975271074
+    ],
+    "mixtureInterval": [
+      -0.26773837693227065,
+      0.215763037971242
+    ],
+    "blockEndpoints": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.25,
+        0.25
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        -0.25,
+        -0.25
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.25
+      ],
+      [
+        0.0,
+        0.25
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        -0.25,
+        -0.25
+      ],
+      [
+        -0.25,
+        -0.25
+      ],
+      [
+        -0.25,
+        -0.25
+      ],
+      [
+        0.25,
+        0.25
+      ],
+      [
+        0.0,
+        0.25
+      ],
+      [
+        0.25,
+        0.25
+      ],
+      [
+        -0.25,
+        -0.25
+      ],
+      [
+        0.25,
+        0.25
+      ],
+      [
+        0.0,
+        0.25
+      ],
+      [
+        -1.0,
+        -0.75
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.25,
+        0.25
+      ],
+      [
+        0.0,
+        0.25
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        -0.25,
+        0.25
+      ]
+    ]
+  },
+  "resources": {
+    "version": "COMMANDER_RESOURCE_REPORT_V1",
+    "planDigest": "3bd78aa766c32d16f168eceae3e1ee068007b81d45ca1512ecf2b6bd5b55cc20",
+    "partition": "development",
+    "condition": "H/M",
+    "arms": {
+      "control": {
+        "assigned": 116,
+        "completed": 114,
+        "completionRate": 0.9827586206896551,
+        "statuses": {
+          "NORMAL": 114,
+          "TIMEOUT": 2
+        },
+        "withoutProcessEvidence": 0,
+        "byHostView": [
+          {
+            "host": {
+              "os": "Linux",
+              "kernel": "6.18.64",
+              "architecture": "x86_64",
+              "affinityCpuCount": 3,
+              "cgroupV2Limits": [
+                {
+                  "cpu.max": "200000 100000",
+                  "memory.max": "8589934592"
+                }
+              ]
+            },
+            "observedProcesses": 116,
+            "statuses": {
+              "NORMAL": 114,
+              "TIMEOUT": 2
+            },
+            "timeoutClocks": {
+              "game": 2
+            },
+            "totalLaunchToReapSeconds": 12112.232683263195,
+            "totalChildCpuSeconds": 22810.642316,
+            "launchToReapSeconds": {
+              "observed": 116,
+              "median": 97.54024748498341,
+              "p95": 166.58314359700307,
+              "maximum": 204.82338912901469
+            },
+            "normalLaunchToReapSeconds": {
+              "observed": 114,
+              "median": 97.42275012101163,
+              "p95": 163.7934563239687,
+              "maximum": 181.4669286480057
+            },
+            "normalReleaseToReapSeconds": {
+              "observed": 114,
+              "median": 78.04342939896742,
+              "p95": 136.92969224700937,
+              "maximum": 165.71310492203338
+            },
+            "slotPreparationSeconds": {
+              "observed": 116,
+              "median": 3.66510758001823,
+              "p95": 5.242171007965226,
+              "maximum": 8.55539370601764
+            },
+            "nativeMatchSeconds": {
+              "observed": 114,
+              "median": 77.9121372175,
+              "p95": 136.803218703,
+              "maximum": 165.606119908
+            },
+            "supervisorCleanupSeconds": {
+              "observed": 116,
+              "median": 0.00017852699966169894,
+              "p95": 0.0005453769699670374,
+              "maximum": 0.11807672696886584
+            },
+            "launchToGameSeconds": {
+              "observed": 116,
+              "median": 19.13688912600628,
+              "p95": 25.123793106002267,
+              "maximum": 29.653451349993702
+            },
+            "childCpuSeconds": {
+              "observed": 116,
+              "median": 190.5501165,
+              "p95": 298.47343,
+              "maximum": 330.886745
+            },
+            "largestChildMaxRssKiB": {
+              "observed": 116,
+              "median": 825292.0,
+              "p95": 954448,
+              "maximum": 992136
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "assigned": 116,
+        "completed": 110,
+        "completionRate": 0.9482758620689655,
+        "statuses": {
+          "NORMAL": 110,
+          "TIMEOUT": 6
+        },
+        "withoutProcessEvidence": 0,
+        "byHostView": [
+          {
+            "host": {
+              "os": "Linux",
+              "kernel": "6.18.64",
+              "architecture": "x86_64",
+              "affinityCpuCount": 3,
+              "cgroupV2Limits": [
+                {
+                  "cpu.max": "200000 100000",
+                  "memory.max": "8589934592"
+                }
+              ]
+            },
+            "observedProcesses": 116,
+            "statuses": {
+              "NORMAL": 110,
+              "TIMEOUT": 6
+            },
+            "timeoutClocks": {
+              "game": 6
+            },
+            "totalLaunchToReapSeconds": 13652.75835625315,
+            "totalChildCpuSeconds": 25652.303275,
+            "launchToReapSeconds": {
+              "observed": 116,
+              "median": 112.57573818351375,
+              "p95": 195.78373842098517,
+              "maximum": 206.29136637499323
+            },
+            "normalLaunchToReapSeconds": {
+              "observed": 110,
+              "median": 110.45349627549876,
+              "p95": 160.27773518598406,
+              "maximum": 193.92903811199358
+            },
+            "normalReleaseToReapSeconds": {
+              "observed": 110,
+              "median": 90.64037613899563,
+              "p95": 139.69416841201019,
+              "maximum": 175.17228811001405
+            },
+            "slotPreparationSeconds": {
+              "observed": 116,
+              "median": 3.687312878522789,
+              "p95": 5.083818951970898,
+              "maximum": 8.810165136994328
+            },
+            "nativeMatchSeconds": {
+              "observed": 110,
+              "median": 90.44675329500001,
+              "p95": 139.606224829,
+              "maximum": 174.9288851
+            },
+            "supervisorCleanupSeconds": {
+              "observed": 116,
+              "median": 0.00019898350001312792,
+              "p95": 0.06438692699884996,
+              "maximum": 0.16882565303239971
+            },
+            "launchToGameSeconds": {
+              "observed": 116,
+              "median": 18.99149170849705,
+              "p95": 26.324869634001516,
+              "maximum": 42.32550182699924
+            },
+            "childCpuSeconds": {
+              "observed": 116,
+              "median": 217.76953,
+              "p95": 329.060954,
+              "maximum": 368.767036
+            },
+            "largestChildMaxRssKiB": {
+              "observed": 116,
+              "median": 852630.0,
+              "p95": 948700,
+              "maximum": 1003400
+            }
+          }
+        ]
+      }
+    }
+  }
+}

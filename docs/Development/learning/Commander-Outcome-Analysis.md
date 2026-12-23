@@ -330,7 +330,7 @@ for the observed low-win matchup. Keep V1 and the fixed stopping rule.
 
 ### Proposed next reliability check
 
-**F4-E4-T1-ST68, pending selection.** Before spending a week on a
+**F4-E4-T1-ST68, original proposal.** See the [completed assessment](#fixed-reliability-results). Before spending a week on a
 strength comparison, consider testing a narrower question on fresh
 development data. How often does a complete eight-game block finish
 on this setup? Define success as all eight parent-verified normal
@@ -352,3 +352,56 @@ blocks separate. Check host stability, costs and imbalance even if
 the completion criterion passes. Do not keep adding blocks until
 the criterion passes. A study of win rates still needs its own
 threshold, method, reliability and split review.
+
+### Fixed reliability results
+
+**F4-E4-T1-ST68.** The [frozen plan](../assessments/F4-E4-T1/clash-reliability-plan.json)
+ended with 232 verified attempts and no retries. The
+[results](../assessments/F4-E4-T1/clash-reliability-results.json) exclude the
+four exploratory blocks. Each fresh seed contributed four rotations
+under both policies. The 116 pairs agreed on the starting seat and each
+deck started 29 games per arm. Only Doctor/Yasmin changed policy.
+
+**The 90% block criterion failed.** Seven distinct seeds lost at least
+one game. The observed proportion was 22/29 (75.86%). For independent
+blocks with common success probability p, solve P(X ≥ 22) = 0.05 for
+X distributed as Binomial(29, p). The one-sided 95% exact lower bound
+is 59.40%. As a check, 29/29 would give 90.19%. Shared load can
+correlate blocks. Keep the original stopping rule and all 29 seeds
+in development.
+
+Individual games finished 224/232 times (96.55%). For intuition, if
+each game independently finished at that rate, all eight would finish
+about 75.52% of the time. The corresponding per-game rate for 90%
+complete blocks would be 98.69%. Games within a block share a seed
+and opponents, so these conversions are illustrative only.
+
+| Outcome | Heuristic | Monte Carlo |
+| --- | ---: | ---: |
+| Doctor/Yasmin wins | 10 | 7 |
+| Atarka wins | 29 | 31 |
+| Emmara wins | 13 | 11 |
+| Y'shtola wins | 62 | 61 |
+| Unknown | 2 | 6 |
+
+Doctor/Yasmin won 8.77% of 114 heuristic finishes and 6.36% of 110
+Monte Carlo finishes. Among 109 pairs with both games complete, the
+Doctor won both twice, only the heuristic game eight times, only the
+Monte Carlo game five times and neither game 94 times. Five more pairs
+finished only the heuristic game, one only the Monte Carlo game and
+one neither. Y'shtola won 123 of 224 finishes in this challenge pod.
+
+Across all 116 assignments per arm, unresolved outcomes alone put the
+Monte Carlo minus heuristic win difference between (7 − 12)/116 and
+(13 − 10)/116, or **−4.31 to +2.59 percentage points**. Sampling
+uncertainty widens the 95% V1 interval to −54.75 to +53.02 points.
+The exploratory paired mixture gives −26.77 to +21.58. Neither supports
+choosing the stronger pilot. Preserve V1 and keep low-win, unequal
+missingness scenarios in F4-E3-T1-ST5.
+
+To reproduce the paired review offline, use the
+[archived receipts](../assessments/F4-E4-T1/clash-reliability-receipts.json)
+in schedule order. Pass the plan and a COMMANDER_DISPOSITIONS_V1 object
+with the archived planDigest and each receipt's result in attempts to
+`paired_report.compare` at alpha 0.05. See [costs and deadlines](Commander-Runner-Qualification.md#fixed-reliability-campaign)
+for the capacity implications.
