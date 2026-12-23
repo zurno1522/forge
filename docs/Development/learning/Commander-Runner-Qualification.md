@@ -2147,6 +2147,47 @@ marker keep the consecutive printed frames counted by the log reader
 and compare the visible Forge methods. The archive preserves only
 those method names and aggregate diagnostics, omitting raw play logs.
 
+### Combat prediction in spell evaluations
+
+**F4-E4-T1-ST67.** The [replay records](../assessments/F4-E4-T1/clash-combat-timing.json)
+retain the original ST68 assignments and limits under separate config
+digests. The only classpath change was the AI JAR. Each direct attempt
+passed the single-slot checker. Group the [worker log](../../../tools/commander-benchmark/README.md#measure-predicted-combat-in-spell-evaluations)
+by original game versus simulation copy. Count outer calls to
+ComputerUtil.predictNextCombat, including the no-attacker shortcut.
+A slow worker took at least 100 ms. The two ordinary and slow groups
+require a normal worker return and a successful wait.
+
+| Worker group | Workers | Used prediction | Calls | Prediction seconds | Worker seconds | Share |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Main, ordinary | 9,707 | 1,439 | 3,997 | 30.31 | 73.53 | 41.2% |
+| Main, slow | 706 | 698 | 5,007 | 222.27 | 284.61 | 78.1% |
+| Copy, ordinary | 159 | 39 | 146 | 0.62 | 3.42 | 18.2% |
+| Copy, slow | 24 | 24 | 146 | 4.79 | 6.92 | 69.2% |
+| Copy, interrupted | 1 | 1 | 40 | 1.63 | 2.00 | 81.6% |
+
+In 28/2 the heuristic game timed out again, after reaching turn 36.
+Observed prediction time totaled 103.04 seconds over 2,983 calls.
+Of those, 94.62 seconds accrued in the slow group. No worker wait
+expired. The Monte Carlo game finished in 159.34 seconds with 72.03
+seconds of measured prediction. The three candidates from blocks 9,
+10 and 25 finished. The only interrupted worker observed was a copy
+in 25/2. The timing includes calls made while predicting blocks and
+costs. Counts alone cannot establish duplicate work. This makes
+ST71 a candidate for design before any optimization.
+
+**Perturbation check.** In 0/0 candidate the disabled run took 92.87
+seconds and 42 turns. The enabled run took 103.05 seconds and 43 turns.
+They had different winners and the enabled run shared some CPU with a
+verification pass. The difference cannot estimate instrumentation cost.
+In a separate Java 21 loop writing to a local file, time creation, begin,
+0, 8 or 128 empty prediction intervals, finish and one printed row.
+After two warm-up batches the median per worker across eleven batches
+of 1,000 was 7.32, 6.41 and 21.50 microseconds respectively. The maximum
+observed calls per worker was 66. This checks scale only. Scheduling,
+JIT behavior and play under a deadline can still change. The interrupted
+game's missing tail remains unknown. Keep the original ST68 outcomes.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

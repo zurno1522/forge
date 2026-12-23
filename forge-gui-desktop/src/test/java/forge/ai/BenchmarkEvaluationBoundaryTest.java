@@ -32,6 +32,7 @@ public class BenchmarkEvaluationBoundaryTest {
         final List<String> command = new ArrayList<>();
         command.add(Path.of(System.getProperty("java.home"), "bin", "java").toString());
         command.add("-Xmx768m");
+        command.add("-Dforge.benchmark.combatTiming=true");
         command.add("-Duser.home=" + System.getProperty("user.home"));
         for (String argument : ManagementFactory.getRuntimeMXBean().getInputArguments()) {
             if (argument.startsWith("--add-opens=")) {
@@ -44,6 +45,12 @@ public class BenchmarkEvaluationBoundaryTest {
         try {
             Assert.assertTrue(child.waitFor(120, TimeUnit.SECONDS), "native boundary child hung");
             Assert.assertEquals(child.exitValue(), BenchmarkEvaluationBoundary.ABANDONED_EXIT, Files.readString(log));
+            final List<String> observations = Files.readAllLines(log).stream()
+                    .filter(line -> line.startsWith("COMBAT_WORKER_V1 MAIN ")).toList();
+            Assert.assertTrue(observations.stream().anyMatch(line -> line.contains(" RETURNED EXPIRED ")),
+                    "A completed wait can still carry a worker expiry: " + observations);
+            Assert.assertTrue(observations.stream().anyMatch(line -> line.contains(" TIMED_OUT ")),
+                    "The cooperative interruption must survive the worker join: " + observations);
             Assert.assertTrue(Files.isRegularFile(marker), "child aborted before the cooperative controls completed");
         } finally {
             child.destroyForcibly().waitFor();

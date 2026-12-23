@@ -3354,9 +3354,15 @@ public class AiController {
         Boolean joinInterrupted = null, aliveAtCheck = null, stopAttempted = null, stopUnsupported = null;
         List<SpellAbility> chosen;
         try {
+            final AtomicBoolean completed = BenchmarkEvaluationBoundary.completionWitness();
+            final BenchmarkCombatTiming timing = completed != null && BenchmarkCombatTiming.ENABLED
+                    ? new BenchmarkCombatTiming(System::nanoTime) : null;
+            final boolean copy = timing != null && game.isSimulationCopy();
+            final int turn = timing == null ? 0 : game.getPhaseHandler().getTurn();
             Callable<List<SpellAbility>> evaluate = () -> {
                 int workerOutcome = 3;
                 if (sink != null) { sink.enterWorker(); }
+                if (timing != null) { timing.begin(); }
                 try {
                     final boolean previousPlanning = AiPlanningSuppression.enter(suppressPlanning);
                     try {
@@ -3505,12 +3511,12 @@ public class AiController {
                 } catch (RuntimeException | Error nativeFailure) {
                     workerOutcome = 3; throw nativeFailure;
                 } finally {
+                    if (timing != null) { timing.finish(workerOutcome); }
                     if (sink != null) {
                         switch (workerOutcome) { case 1 -> sink.returned(); case 2 -> sink.expired(); default -> sink.threw(); }
                     }
                 }
             };
-            final AtomicBoolean completed = BenchmarkEvaluationBoundary.completionWitness();
             FutureTask<List<SpellAbility>> future = new FutureTask<>(completed == null ? evaluate : () -> {
                 try {
                     return evaluate.call();
@@ -3585,6 +3591,9 @@ public class AiController {
                 chosen = Collections.emptyList();
             } finally {
                 AITimeoutTracker.end(aiId);
+                if (timing != null && completed.get()) {
+                    System.out.println(timing.line(copy, turn, getOutcome));
+                }
             }
         } catch (RuntimeException | Error nativeFailure) {
             if (source != null) {

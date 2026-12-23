@@ -1,0 +1,1101 @@
+{
+  "scope": "ST67 diagnostic replays of ST68 only. Local worker log observations are incomplete on termination. Original outcomes remain authoritative.",
+  "basePlanDigest": "3bd78aa766c32d16f168eceae3e1ee068007b81d45ca1512ecf2b6bd5b55cc20",
+  "aiJar": "6c2ddd068ad4b80e4147ed8fdbf63137f3217931fdd9091a447762ff21c1884a",
+  "replays": {
+    "off": {
+      "planDigest": "9532bf72aacf52b9b9e5ca8eeff56efa7f49d4a7b7182ecbd5528177592b9fbf",
+      "configDigest": "7b20bc4fff3c5e3a5607af4c2733b42f250793c53face52e8faea90b58d941a6",
+      "games": [
+        {
+          "receipt": {
+            "version": "COMMANDER_ATTEMPT_V1",
+            "planDigest": "9532bf72aacf52b9b9e5ca8eeff56efa7f49d4a7b7182ecbd5528177592b9fbf",
+            "result": {
+              "id": "0/0/candidate",
+              "status": "NORMAL",
+              "startingSeat": 4,
+              "winnerSeat": 3,
+              "outcome": "WIN"
+            },
+            "process": {
+              "version": "COMMANDER_PROCESS_V1",
+              "host": {
+                "os": "Linux",
+                "kernel": "6.18.64",
+                "architecture": "x86_64",
+                "affinityCpuCount": 3,
+                "cgroupV2Limits": [
+                  {
+                    "cpu.max": "200000 100000",
+                    "memory.max": "8589934592"
+                  }
+                ]
+              },
+              "userCpuSeconds": 202.854983,
+              "systemCpuSeconds": 12.128299,
+              "largestChildMaxRssKiB": 942956,
+              "exitCode": 0,
+              "wallTimeout": false,
+              "gameTimeout": false,
+              "launchToGameSeconds": 18.241076888050884,
+              "descendantsReaped": 0,
+              "launchToReapSeconds": 111.20352585200453,
+              "supervisorCleanupSeconds": 6.671197479590774e-05,
+              "slotPreparationSeconds": 3.108196015993599,
+              "nativeMatchNanos": 92874633497
+            },
+            "childSha256": "6f0eaf0193cfcd736d4337a2ac590e1e11b1c96675538ddda667aa2ba37e926a"
+          },
+          "turnsObserved": 42,
+          "progressSha256": "4571d74839f03277ea3f6400cb0788e7003373a97956f75b59c55fb5a2425edb",
+          "lastSnapshotNanos": 92874633497,
+          "waitSamples": {},
+          "printedFailures": 0,
+          "timing": {
+            "logSha256": "3d6f589bc809fe3a76a55adec3d38734526d35c3f4919a36fa442932b8246494",
+            "partialTail": false,
+            "slowNanos": 100000000,
+            "observed": 0,
+            "groups": {}
+          }
+        }
+      ]
+    },
+    "on": {
+      "planDigest": "ace4c2ba1c295eb6fc5ebf9558da5ae894f8c5e12b50460fd9adc873261befea",
+      "configDigest": "4709305b1bfca2a7ad5604ecbe907770ce8efa8ca962fe9bef85597039d1fef0",
+      "games": [
+        {
+          "receipt": {
+            "version": "COMMANDER_ATTEMPT_V1",
+            "planDigest": "ace4c2ba1c295eb6fc5ebf9558da5ae894f8c5e12b50460fd9adc873261befea",
+            "result": {
+              "id": "0/0/candidate",
+              "status": "NORMAL",
+              "startingSeat": 4,
+              "winnerSeat": 1,
+              "outcome": "WIN"
+            },
+            "process": {
+              "version": "COMMANDER_PROCESS_V1",
+              "host": {
+                "os": "Linux",
+                "kernel": "6.18.64",
+                "architecture": "x86_64",
+                "affinityCpuCount": 3,
+                "cgroupV2Limits": [
+                  {
+                    "cpu.max": "200000 100000",
+                    "memory.max": "8589934592"
+                  }
+                ]
+              },
+              "userCpuSeconds": 210.388975,
+              "systemCpuSeconds": 11.525852,
+              "largestChildMaxRssKiB": 939880,
+              "exitCode": 0,
+              "wallTimeout": false,
+              "gameTimeout": false,
+              "launchToGameSeconds": 17.280788250965998,
+              "descendantsReaped": 0,
+              "launchToReapSeconds": 120.44792322797002,
+              "supervisorCleanupSeconds": 0.00016663497081026435,
+              "slotPreparationSeconds": 3.255668576050084,
+              "nativeMatchNanos": 103045331752
+            },
+            "childSha256": "690c7f607bfd4a0699134b18481afcec4f4c7f625c8a5a6ed37c69b1034e16ad"
+          },
+          "turnsObserved": 43,
+          "progressSha256": "599efcaaaef6338fc01401d1abf8500e36bcf759a83d0a94d6e1b92a6739ab88",
+          "lastSnapshotNanos": 103045331752,
+          "waitSamples": {},
+          "printedFailures": 0,
+          "timing": {
+            "logSha256": "b50287f550f087884eaec0be1c8641357d97b13c53e37d4b731870daf4dfa0d0",
+            "partialTail": false,
+            "slowNanos": 100000000,
+            "observed": 1679,
+            "groups": {
+              "COPY/ordinary": {
+                "workers": 21,
+                "withPrediction": 11,
+                "waits": {
+                  "RETURNED": 21
+                },
+                "outcomes": {
+                  "RETURNED": 21
+                },
+                "workerNanos": 668001564,
+                "predictionCalls": 47,
+                "noAttackers": 30,
+                "aborted": 0,
+                "predictionNanos": 114342683,
+                "longestPredictionTotal": {
+                  "game": "COPY",
+                  "turn": 18,
+                  "wait": "RETURNED",
+                  "outcome": "RETURNED",
+                  "duration": 45021138,
+                  "calls": 3,
+                  "empty": 0,
+                  "aborted": 0,
+                  "elapsed": 33135708
+                },
+                "perWorkerPredictionNanos": {
+                  "observed": 11,
+                  "median": 12990985,
+                  "p95": 33135708,
+                  "maximum": 33135708
+                }
+              },
+              "COPY/slow": {
+                "workers": 6,
+                "withPrediction": 6,
+                "waits": {
+                  "RETURNED": 6
+                },
+                "outcomes": {
+                  "RETURNED": 6
+                },
+                "workerNanos": 2036183800,
+                "predictionCalls": 33,
+                "noAttackers": 6,
+                "aborted": 0,
+                "predictionNanos": 974389788,
+                "longestPredictionTotal": {
+                  "game": "COPY",
+                  "turn": 26,
+                  "wait": "RETURNED",
+                  "outcome": "RETURNED",
+                  "duration": 997941773,
+                  "calls": 9,
+                  "empty": 0,
+                  "aborted": 0,
+                  "elapsed": 307715804
+                },
+                "perWorkerPredictionNanos": {
+                  "observed": 6,
+                  "median": 173651282.5,
+                  "p95": 307715804,
+                  "maximum": 307715804
+                }
+              },
+              "MAIN/ordinary": {
+                "workers": 1558,
+                "withPrediction": 266,
+                "waits": {
+                  "RETURNED": 1558
+                },
+                "outcomes": {
+                  "RETURNED": 1558
+                },
+                "workerNanos": 12019034134,
+                "predictionCalls": 784,
+                "noAttackers": 263,
+                "aborted": 0,
+                "predictionNanos": 5360212124,
+                "longestPredictionTotal": {
+                  "game": "MAIN",
+                  "turn": 33,
+                  "wait": "RETURNED",
+                  "outcome": "RETURNED",
+                  "duration": 93838104,
+                  "calls": 2,
+                  "empty": 0,
+                  "aborted": 0,
+                  "elapsed": 89392782
+                },
+                "perWorkerPredictionNanos": {
+                  "observed": 266,
+                  "median": 12863510.5,
+                  "p95": 57333792,
+                  "maximum": 89392782
+                }
+              },
+              "MAIN/slow": {
+                "workers": 94,
+                "withPrediction": 93,
+                "waits": {
+                  "RETURNED": 94
+                },
+                "outcomes": {
+                  "RETURNED": 94
+                },
+                "workerNanos": 28728546000,
+                "predictionCalls": 661,
+                "noAttackers": 23,
+                "aborted": 0,
+                "predictionNanos": 19806232678,
+                "longestPredictionTotal": {
+                  "game": "MAIN",
+                  "turn": 25,
+                  "wait": "RETURNED",
+                  "outcome": "RETURNED",
+                  "duration": 1495704394,
+                  "calls": 23,
+                  "empty": 0,
+                  "aborted": 0,
+                  "elapsed": 1320679256
+                },
+                "perWorkerPredictionNanos": {
+                  "observed": 93,
+                  "median": 157536929,
+                  "p95": 665240396,
+                  "maximum": 1320679256
+                }
+              }
+            }
+          }
+        },
+        {
+          "receipt": {
+            "version": "COMMANDER_ATTEMPT_V1",
+            "planDigest": "ace4c2ba1c295eb6fc5ebf9558da5ae894f8c5e12b50460fd9adc873261befea",
+            "result": {
+              "id": "9/3/candidate",
+              "status": "NORMAL",
+              "startingSeat": 1,
+              "winnerSeat": 4,
+              "outcome": "WIN"
+            },
+            "process": {
+              "version": "COMMANDER_PROCESS_V1",
+              "host": {
+                "os": "Linux",
+                "kernel": "6.18.64",
+                "architecture": "x86_64",
+                "affinityCpuCount": 3,
+                "cgroupV2Limits": [
+                  {
+                    "cpu.max": "200000 100000",
+                    "memory.max": "8589934592"
+                  }
+                ]
+              },
+              "userCpuSeconds": 195.398072,
+              "systemCpuSeconds": 10.468065,
+              "largestChildMaxRssKiB": 804796,
+              "exitCode": 0,
+              "wallTimeout": false,
+              "gameTimeout": false,
+              "launchToGameSeconds": 20.789394984021783,
+              "descendantsReaped": 0,
+              "launchToReapSeconds": 105.24343931302428,
+              "supervisorCleanupSeconds": 0.0001913520391099155,
+              "slotPreparationSeconds": 3.1760017479537055,
+              "nativeMatchNanos": 84282635788
+            },
+            "childSha256": "95c6203b6f132563070d559fc753a40dac4dbe8d763d0a0c831e6af8b4c95d5b"
+          },
+          "turnsObserved": 50,
+          "progressSha256": "714386a9484b40e1c6c30cade2f727e26415fa22e7e7f4f1bf91059e9f064aec",
+          "lastSnapshotNanos": 84282635788,
+          "waitSamples": {},
+          "printedFailures": 0,
+          "timing": {
+            "logSha256": "0f52b7d663cc20f669bd37c53825ee49952620896ffc160c8d4a93b8dd1f2828",
+            "partialTail": false,
+            "slowNanos": 100000000,
+            "observed": 2009,
+            "groups": {
+              "COPY/ordinary": {
+                "workers": 73,
+                "withPrediction": 8,
+                "waits": {
+                  "RETURNED": 73
+                },
+                "outcomes": {
+                  "RETURNED": 73
+                },
+                "workerNanos": 1028004456,
+                "predictionCalls": 21,
+                "noAttackers": 11,
+                "aborted": 0,
+                "predictionNanos": 120481859,
+                "longestPredictionTotal": {
+                  "game": "COPY",
+                  "turn": 12,
+                  "wait": "RETURNED",
+                  "outcome": "RETURNED",
+                  "duration": 65661308,
+                  "calls": 3,
+                  "empty": 2,
+                  "aborted": 0,
+                  "elapsed": 53615575
+                },
+                "perWorkerPredictionNanos": {
+                  "observed": 8,
+                  "median": 10359905.5,
+                  "p95": 53615575,
+                  "maximum": 53615575
+                }
+              },
+              "MAIN/ordinary": {
+                "workers": 1926,
+                "withPrediction": 233,
+                "waits": {
+                  "RETURNED": 1926
+                },
+                "outcomes": {
+                  "RETURNED": 1926
+                },
+                "workerNanos": 10660831965,
+                "predictionCalls": 539,
+                "noAttackers": 57,
+                "aborted": 0,
+                "predictionNanos": 4238296821,
+                "longestPredictionTotal": {
+                  "game": "MAIN",
+                  "turn": 31,
+                  "wait": "RETURNED",
+                  "outcome": "RETURNED",
+                  "duration": 78345179,
+                  "calls": 3,
+                  "empty": 0,
+                  "aborted": 0,
+                  "elapsed": 67313169
+                },
+                "perWorkerPredictionNanos": {
+                  "observed": 233,
+                  "median": 10263055,
+                  "p95": 56524058,
+                  "maximum": 67313169
+                }
+              },
+              "MAIN/slow": {
+                "workers": 10,
+                "withPrediction": 9,
+                "waits": {
+                  "RETURNED": 10
+                },
+                "outcomes": {
+                  "RETURNED": 10
+                },
+                "workerNanos": 1454046633,
+                "predictionCalls": 32,
+                "noAttackers": 0,
+                "aborted": 0,
+                "predictionNanos": 813682448,
+                "longestPredictionTotal": {
+                  "game": "MAIN",
+                  "turn": 30,
+                  "wait": "RETURNED",
+                  "outcome": "RETURNED",
+                  "duration": 286276159,
+                  "calls": 12,
+                  "empty": 0,
+                  "aborted": 0,
+                  "elapsed": 162597384
+                },
+                "perWorkerPredictionNanos": {
+                  "observed": 9,
+                  "median": 100981496,
+                  "p95": 162597384,
+                  "maximum": 162597384
+                }
+              }
+            }
+          }
+        },
+        {
+          "receipt": {
+            "version": "COMMANDER_ATTEMPT_V1",
+            "planDigest": "ace4c2ba1c295eb6fc5ebf9558da5ae894f8c5e12b50460fd9adc873261befea",
+            "result": {
+              "id": "10/0/candidate",
+              "status": "NORMAL",
+              "startingSeat": 2,
+              "winnerSeat": 4,
+              "outcome": "WIN"
+            },
+            "process": {
+              "version": "COMMANDER_PROCESS_V1",
+              "host": {
+                "os": "Linux",
+                "kernel": "6.18.64",
+                "architecture": "x86_64",
+                "affinityCpuCount": 3,
+                "cgroupV2Limits": [
+                  {
+                    "cpu.max": "200000 100000",
+                    "memory.max": "8589934592"
+                  }
+                ]
+              },
+              "userCpuSeconds": 238.302754,
+              "systemCpuSeconds": 11.290431,
+              "largestChildMaxRssKiB": 1007640,
+              "exitCode": 0,
+              "wallTimeout": false,
+              "gameTimeout": false,
+              "launchToGameSeconds": 16.17948852700647,
+              "descendantsReaped": 0,
+              "launchToReapSeconds": 133.02537462196779,
+              "supervisorCleanupSeconds": 0.00013495696475729346,
+              "slotPreparationSeconds": 3.315639704989735,
+              "nativeMatchNanos": 116668803525
+            },
+            "childSha256": "c27008a037344f2f68315f255efc729d7fe5759a43566f7e4ca9915053590fbd"
+          },
+          "turnsObserved": 46,
+          "progressSha256": "5fa778a0a963c7c861e46fe369710165230654df570a82a402f1a14d047f6db3",
+          "lastSnapshotNanos": 116668803525,
+          "waitSamples": {},
+          "printedFailures": 0,
+          "timing": {
+            "logSha256": "8ed1497730ade6177a8983a87eb9a27f3b5ab09e662d83f3065e697882c8daa3",
+            "partialTail": false,
+            "slowNanos": 100000000,
+            "observed": 1923,
+            "groups": {
+              "COPY/ordinary": {
+                "workers": 33,
+                "withPrediction": 3,
+                "waits": {
+                  "RETURNED": 33
+                },
+                "outcomes": {
+                  "RETURNED": 33
+                },
+                "workerNanos": 549454101,
+                "predictionCalls": 6,
+                "noAttackers": 0,
+                "aborted": 0,
+                "predictionNanos": 38727789,
+                "longestPredictionTotal": {
+                  "game": "COPY",
+                  "turn": 36,
+                  "wait": "RETURNED",
+                  "outcome": "RETURNED",
+                  "duration": 36465404,
+                  "calls": 2,
+                  "empty": 0,
+                  "aborted": 0,
+                  "elapsed": 24619419
+                },
+                "perWorkerPredictionNanos": {
+                  "observed": 3,
+                  "median": 10870406,
+                  "p95": 24619419,
+                  "maximum": 24619419
+                }
+              },
+              "COPY/slow": {
+                "workers": 4,
+                "withPrediction": 4,
+                "waits": {
+                  "RETURNED": 4
+                },
+                "outcomes": {
+                  "RETURNED": 4
+                },
+                "workerNanos": 918212722,
+                "predictionCalls": 8,
+                "noAttackers": 0,
+                "aborted": 0,
+                "predictionNanos": 864576347,
+                "longestPredictionTotal": {
+                  "game": "COPY",
+                  "turn": 42,
+                  "wait": "RETURNED",
+                  "outcome": "RETURNED",
+                  "duration": 343501235,
+                  "calls": 2,
+                  "empty": 0,
+                  "aborted": 0,
+                  "elapsed": 328140839
+                },
+                "perWorkerPredictionNanos": {
+                  "observed": 4,
+                  "median": 205534060.0,
+                  "p95": 328140839,
+                  "maximum": 328140839
+                }
+              },
+              "MAIN/ordinary": {
+                "workers": 1798,
+                "withPrediction": 238,
+                "waits": {
+                  "RETURNED": 1798
+                },
+                "outcomes": {
+                  "RETURNED": 1798
+                },
+                "workerNanos": 12634335280,
+                "predictionCalls": 688,
+                "noAttackers": 157,
+                "aborted": 0,
+                "predictionNanos": 4259419564,
+                "longestPredictionTotal": {
+                  "game": "MAIN",
+                  "turn": 38,
+                  "wait": "RETURNED",
+                  "outcome": "RETURNED",
+                  "duration": 98836195,
+                  "calls": 2,
+                  "empty": 0,
+                  "aborted": 0,
+                  "elapsed": 88034517
+                },
+                "perWorkerPredictionNanos": {
+                  "observed": 238,
+                  "median": 9927265.5,
+                  "p95": 68567156,
+                  "maximum": 88034517
+                }
+              },
+              "MAIN/slow": {
+                "workers": 88,
+                "withPrediction": 86,
+                "waits": {
+                  "RETURNED": 88
+                },
+                "outcomes": {
+                  "RETURNED": 88
+                },
+                "workerNanos": 33855684803,
+                "predictionCalls": 188,
+                "noAttackers": 1,
+                "aborted": 0,
+                "predictionNanos": 30740664408,
+                "longestPredictionTotal": {
+                  "game": "MAIN",
+                  "turn": 43,
+                  "wait": "RETURNED",
+                  "outcome": "RETURNED",
+                  "duration": 3124623585,
+                  "calls": 14,
+                  "empty": 0,
+                  "aborted": 0,
+                  "elapsed": 2972892532
+                },
+                "perWorkerPredictionNanos": {
+                  "observed": 86,
+                  "median": 248994481.0,
+                  "p95": 964365633,
+                  "maximum": 2972892532
+                }
+              }
+            }
+          }
+        },
+        {
+          "receipt": {
+            "version": "COMMANDER_ATTEMPT_V1",
+            "planDigest": "ace4c2ba1c295eb6fc5ebf9558da5ae894f8c5e12b50460fd9adc873261befea",
+            "result": {
+              "id": "25/2/candidate",
+              "status": "NORMAL",
+              "startingSeat": 3,
+              "winnerSeat": 4,
+              "outcome": "WIN"
+            },
+            "process": {
+              "version": "COMMANDER_PROCESS_V1",
+              "host": {
+                "os": "Linux",
+                "kernel": "6.18.64",
+                "architecture": "x86_64",
+                "affinityCpuCount": 3,
+                "cgroupV2Limits": [
+                  {
+                    "cpu.max": "200000 100000",
+                    "memory.max": "8589934592"
+                  }
+                ]
+              },
+              "userCpuSeconds": 218.95502,
+              "systemCpuSeconds": 10.890311,
+              "largestChildMaxRssKiB": 752580,
+              "exitCode": 0,
+              "wallTimeout": false,
+              "gameTimeout": false,
+              "launchToGameSeconds": 15.478944706032053,
+              "descendantsReaped": 0,
+              "launchToReapSeconds": 122.37340134003898,
+              "supervisorCleanupSeconds": 0.0001587140141054988,
+              "slotPreparationSeconds": 3.0495104049914517,
+              "nativeMatchNanos": 106792564411
+            },
+            "childSha256": "b82f538973249549a5f2674a867b62c64b454debe3f0c06d4f13fec3a313c250"
+          },
+          "turnsObserved": 43,
+          "progressSha256": "b6ef3a30d062f5f69a6b6c62331e5835e93fb6faf926694324e0ff50bee8f00b",
+          "lastSnapshotNanos": 106792564411,
+          "waitSamples": {
+            "ROLLOUT": 1
+          },
+          "printedFailures": 0,
+          "timing": {
+            "logSha256": "406a4e9cf4f68dcd541229d45dfe4e773ecbb817f78023b21630de2fc1a31681",
+            "partialTail": false,
+            "slowNanos": 100000000,
+            "observed": 1926,
+            "groups": {
+              "COPY/interrupted": {
+                "workers": 1,
+                "withPrediction": 1,
+                "waits": {
+                  "TIMED_OUT": 1
+                },
+                "outcomes": {
+                  "EXPIRED": 1
+                },
+                "workerNanos": 1995222052,
+                "predictionCalls": 40,
+                "noAttackers": 13,
+                "aborted": 1,
+                "predictionNanos": 1627611111,
+                "longestPredictionTotal": {
+                  "game": "COPY",
+                  "turn": 37,
+                  "wait": "TIMED_OUT",
+                  "outcome": "EXPIRED",
+                  "duration": 1995222052,
+                  "calls": 40,
+                  "empty": 13,
+                  "aborted": 1,
+                  "elapsed": 1627611111
+                },
+                "perWorkerPredictionNanos": {
+                  "observed": 1,
+                  "median": 1627611111,
+                  "p95": 1627611111,
+                  "maximum": 1627611111
+                }
+              },
+              "COPY/ordinary": {
+                "workers": 19,
+                "withPrediction": 11,
+                "waits": {
+                  "RETURNED": 19
+                },
+                "outcomes": {
+                  "RETURNED": 19
+                },
+                "workerNanos": 776156273,
+                "predictionCalls": 53,
+                "noAttackers": 26,
+                "aborted": 0,
+                "predictionNanos": 263625824,
+                "longestPredictionTotal": {
+                  "game": "COPY",
+                  "turn": 25,
+                  "wait": "RETURNED",
+                  "outcome": "RETURNED",
+                  "duration": 71582856,
+                  "calls": 2,
+                  "empty": 0,
+                  "aborted": 0,
+                  "elapsed": 50129536
+                },
+                "perWorkerPredictionNanos": {
+                  "observed": 11,
+                  "median": 23729899,
+                  "p95": 50129536,
+                  "maximum": 50129536
+                }
+              },
+              "COPY/slow": {
+                "workers": 8,
+                "withPrediction": 8,
+                "waits": {
+                  "RETURNED": 8
+                },
+                "outcomes": {
+                  "RETURNED": 8
+                },
+                "workerNanos": 1958460348,
+                "predictionCalls": 71,
+                "noAttackers": 11,
+                "aborted": 0,
+                "predictionNanos": 1360905164,
+                "longestPredictionTotal": {
+                  "game": "COPY",
+                  "turn": 33,
+                  "wait": "RETURNED",
+                  "outcome": "RETURNED",
+                  "duration": 595148197,
+                  "calls": 9,
+                  "empty": 0,
+                  "aborted": 0,
+                  "elapsed": 439461982
+                },
+                "perWorkerPredictionNanos": {
+                  "observed": 8,
+                  "median": 151468181.5,
+                  "p95": 439461982,
+                  "maximum": 439461982
+                }
+              },
+              "MAIN/ordinary": {
+                "workers": 1853,
+                "withPrediction": 108,
+                "waits": {
+                  "RETURNED": 1853
+                },
+                "outcomes": {
+                  "RETURNED": 1853
+                },
+                "workerNanos": 8753532898,
+                "predictionCalls": 323,
+                "noAttackers": 101,
+                "aborted": 0,
+                "predictionNanos": 2612755161,
+                "longestPredictionTotal": {
+                  "game": "MAIN",
+                  "turn": 24,
+                  "wait": "RETURNED",
+                  "outcome": "RETURNED",
+                  "duration": 99880151,
+                  "calls": 3,
+                  "empty": 0,
+                  "aborted": 0,
+                  "elapsed": 84394986
+                },
+                "perWorkerPredictionNanos": {
+                  "observed": 108,
+                  "median": 14215092.5,
+                  "p95": 72787373,
+                  "maximum": 84394986
+                }
+              },
+              "MAIN/slow": {
+                "workers": 45,
+                "withPrediction": 43,
+                "waits": {
+                  "RETURNED": 45
+                },
+                "outcomes": {
+                  "RETURNED": 45
+                },
+                "workerNanos": 16798811342,
+                "predictionCalls": 528,
+                "noAttackers": 118,
+                "aborted": 0,
+                "predictionNanos": 11361966593,
+                "longestPredictionTotal": {
+                  "game": "MAIN",
+                  "turn": 37,
+                  "wait": "RETURNED",
+                  "outcome": "RETURNED",
+                  "duration": 2256885462,
+                  "calls": 39,
+                  "empty": 13,
+                  "aborted": 0,
+                  "elapsed": 1924113249
+                },
+                "perWorkerPredictionNanos": {
+                  "observed": 43,
+                  "median": 146190913,
+                  "p95": 1010201513,
+                  "maximum": 1924113249
+                }
+              }
+            }
+          }
+        },
+        {
+          "receipt": {
+            "version": "COMMANDER_ATTEMPT_V1",
+            "planDigest": "ace4c2ba1c295eb6fc5ebf9558da5ae894f8c5e12b50460fd9adc873261befea",
+            "result": {
+              "id": "28/2/candidate",
+              "status": "NORMAL",
+              "startingSeat": 2,
+              "winnerSeat": 2,
+              "outcome": "WIN"
+            },
+            "process": {
+              "version": "COMMANDER_PROCESS_V1",
+              "host": {
+                "os": "Linux",
+                "kernel": "6.18.64",
+                "architecture": "x86_64",
+                "affinityCpuCount": 3,
+                "cgroupV2Limits": [
+                  {
+                    "cpu.max": "200000 100000",
+                    "memory.max": "8589934592"
+                  }
+                ]
+              },
+              "userCpuSeconds": 267.574464,
+              "systemCpuSeconds": 10.398327,
+              "largestChildMaxRssKiB": 931912,
+              "exitCode": 0,
+              "wallTimeout": false,
+              "gameTimeout": false,
+              "launchToGameSeconds": 16.067773245973513,
+              "descendantsReaped": 0,
+              "launchToReapSeconds": 175.6062866409775,
+              "supervisorCleanupSeconds": 0.00045191700337454677,
+              "slotPreparationSeconds": 3.3359060889924876,
+              "nativeMatchNanos": 159341274213
+            },
+            "childSha256": "8a63a7af7a083e70900d1475f2f9fe79b1e5fc90f92a52bb43ea97c33cb1f41f"
+          },
+          "turnsObserved": 38,
+          "progressSha256": "ddb4b9cf91ef2358cb327e160fdd540f2a84b45d3dfdce6b3caeda8969958970",
+          "lastSnapshotNanos": 159341274213,
+          "waitSamples": {},
+          "printedFailures": 0,
+          "timing": {
+            "logSha256": "af0e4dd17d45e6e041b5aa621e0f90662e0403f5e93ce7e68ef52b5ad3417adf",
+            "partialTail": false,
+            "slowNanos": 100000000,
+            "observed": 1586,
+            "groups": {
+              "COPY/ordinary": {
+                "workers": 13,
+                "withPrediction": 6,
+                "waits": {
+                  "RETURNED": 13
+                },
+                "outcomes": {
+                  "RETURNED": 13
+                },
+                "workerNanos": 400622651,
+                "predictionCalls": 19,
+                "noAttackers": 9,
+                "aborted": 0,
+                "predictionNanos": 87007958,
+                "longestPredictionTotal": {
+                  "game": "COPY",
+                  "turn": 37,
+                  "wait": "RETURNED",
+                  "outcome": "RETURNED",
+                  "duration": 85583496,
+                  "calls": 4,
+                  "empty": 0,
+                  "aborted": 0,
+                  "elapsed": 47171933
+                },
+                "perWorkerPredictionNanos": {
+                  "observed": 6,
+                  "median": 8385263.0,
+                  "p95": 47171933,
+                  "maximum": 47171933
+                }
+              },
+              "COPY/slow": {
+                "workers": 6,
+                "withPrediction": 6,
+                "waits": {
+                  "RETURNED": 6
+                },
+                "outcomes": {
+                  "RETURNED": 6
+                },
+                "workerNanos": 2002556950,
+                "predictionCalls": 34,
+                "noAttackers": 0,
+                "aborted": 0,
+                "predictionNanos": 1588696784,
+                "longestPredictionTotal": {
+                  "game": "COPY",
+                  "turn": 22,
+                  "wait": "RETURNED",
+                  "outcome": "RETURNED",
+                  "duration": 1143844311,
+                  "calls": 21,
+                  "empty": 0,
+                  "aborted": 0,
+                  "elapsed": 922309695
+                },
+                "perWorkerPredictionNanos": {
+                  "observed": 6,
+                  "median": 143552252.0,
+                  "p95": 922309695,
+                  "maximum": 922309695
+                }
+              },
+              "MAIN/ordinary": {
+                "workers": 1377,
+                "withPrediction": 274,
+                "waits": {
+                  "RETURNED": 1377
+                },
+                "outcomes": {
+                  "RETURNED": 1377
+                },
+                "workerNanos": 12835377479,
+                "predictionCalls": 748,
+                "noAttackers": 196,
+                "aborted": 0,
+                "predictionNanos": 5416809191,
+                "longestPredictionTotal": {
+                  "game": "MAIN",
+                  "turn": 21,
+                  "wait": "RETURNED",
+                  "outcome": "RETURNED",
+                  "duration": 98371490,
+                  "calls": 3,
+                  "empty": 0,
+                  "aborted": 0,
+                  "elapsed": 94023804
+                },
+                "perWorkerPredictionNanos": {
+                  "observed": 274,
+                  "median": 14866425.5,
+                  "p95": 54063634,
+                  "maximum": 94023804
+                }
+              },
+              "MAIN/slow": {
+                "workers": 190,
+                "withPrediction": 189,
+                "waits": {
+                  "RETURNED": 190
+                },
+                "outcomes": {
+                  "RETURNED": 190
+                },
+                "workerNanos": 82752869270,
+                "predictionCalls": 1530,
+                "noAttackers": 60,
+                "aborted": 0,
+                "predictionNanos": 64934247449,
+                "longestPredictionTotal": {
+                  "game": "MAIN",
+                  "turn": 29,
+                  "wait": "RETURNED",
+                  "outcome": "RETURNED",
+                  "duration": 4855084789,
+                  "calls": 57,
+                  "empty": 0,
+                  "aborted": 0,
+                  "elapsed": 4066830174
+                },
+                "perWorkerPredictionNanos": {
+                  "observed": 189,
+                  "median": 175462792,
+                  "p95": 1450258463,
+                  "maximum": 4066830174
+                }
+              }
+            }
+          }
+        },
+        {
+          "receipt": {
+            "version": "COMMANDER_ATTEMPT_V1",
+            "planDigest": "ace4c2ba1c295eb6fc5ebf9558da5ae894f8c5e12b50460fd9adc873261befea",
+            "result": {
+              "id": "28/2/control",
+              "status": "TIMEOUT",
+              "outcome": null,
+              "winnerSeat": null,
+              "startingSeat": 2
+            },
+            "process": {
+              "version": "COMMANDER_PROCESS_V1",
+              "host": {
+                "os": "Linux",
+                "kernel": "6.18.64",
+                "architecture": "x86_64",
+                "affinityCpuCount": 3,
+                "cgroupV2Limits": [
+                  {
+                    "cpu.max": "200000 100000",
+                    "memory.max": "8589934592"
+                  }
+                ]
+              },
+              "userCpuSeconds": 344.347133,
+              "systemCpuSeconds": 11.032122,
+              "largestChildMaxRssKiB": 697076,
+              "exitCode": -9,
+              "wallTimeout": false,
+              "gameTimeout": true,
+              "launchToGameSeconds": 19.596489642979577,
+              "descendantsReaped": 0,
+              "launchToReapSeconds": 199.66176543099573,
+              "supervisorCleanupSeconds": 0.0648378410260193,
+              "slotPreparationSeconds": 3.3883379580220208
+            },
+            "childSha256": "b8b8d6fa0f37775736397abdad7ec2eaaf67fb8962cbab4161b46c5f118722ed"
+          },
+          "turnsObserved": 36,
+          "progressSha256": "a7a4da1142b35ce65477235dbd660ae7f6fbb0fbf41bebf65a487b9a4d4fccc9",
+          "lastSnapshotNanos": 178156559965,
+          "waitSamples": {},
+          "printedFailures": 0,
+          "timing": {
+            "logSha256": "21569eb2de179c0f4a04272ff7cd9ed987859569cdee747999a4b53fd10245dd",
+            "partialTail": false,
+            "slowNanos": 100000000,
+            "observed": 1474,
+            "groups": {
+              "MAIN/ordinary": {
+                "workers": 1195,
+                "withPrediction": 320,
+                "waits": {
+                  "RETURNED": 1195
+                },
+                "outcomes": {
+                  "RETURNED": 1195
+                },
+                "workerNanos": 16627002212,
+                "predictionCalls": 915,
+                "noAttackers": 141,
+                "aborted": 0,
+                "predictionNanos": 8421843875,
+                "longestPredictionTotal": {
+                  "game": "MAIN",
+                  "turn": 19,
+                  "wait": "RETURNED",
+                  "outcome": "RETURNED",
+                  "duration": 99550381,
+                  "calls": 3,
+                  "empty": 1,
+                  "aborted": 0,
+                  "elapsed": 93012763
+                },
+                "perWorkerPredictionNanos": {
+                  "observed": 320,
+                  "median": 17495451.0,
+                  "p95": 76479971,
+                  "maximum": 93012763
+                }
+              },
+              "MAIN/slow": {
+                "workers": 279,
+                "withPrediction": 278,
+                "waits": {
+                  "RETURNED": 279
+                },
+                "outcomes": {
+                  "RETURNED": 279
+                },
+                "workerNanos": 121020572095,
+                "predictionCalls": 2068,
+                "noAttackers": 91,
+                "aborted": 0,
+                "predictionNanos": 94616939280,
+                "longestPredictionTotal": {
+                  "game": "MAIN",
+                  "turn": 26,
+                  "wait": "RETURNED",
+                  "outcome": "RETURNED",
+                  "duration": 4307845611,
+                  "calls": 24,
+                  "empty": 0,
+                  "aborted": 0,
+                  "elapsed": 3513213830
+                },
+                "perWorkerPredictionNanos": {
+                  "observed": 278,
+                  "median": 197666784.0,
+                  "p95": 1124988263,
+                  "maximum": 3513213830
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

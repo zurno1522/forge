@@ -3309,6 +3309,22 @@ public class ComputerUtil {
      * the opponent has nothing that can attack.
      */
     private static Combat predictNextCombat(Player ai, Player opp, final CardCollection excludedBlockers) {
+        final BenchmarkCombatTiming timing = BenchmarkCombatTiming.ENABLED ? BenchmarkCombatTiming.enterPrediction() : null;
+        if (timing == null) {
+            return buildPredictedCombat(ai, opp, excludedBlockers);
+        }
+        Combat result = null;
+        boolean returned = false;
+        try {
+            result = buildPredictedCombat(ai, opp, excludedBlockers);
+            returned = true;
+            return result;
+        } finally {
+            timing.leavePrediction(returned, result == null);
+        }
+    }
+
+    private static Combat buildPredictedCombat(Player ai, Player opp, final CardCollection excludedBlockers) {
         Combat combat = new Combat(opp);
         boolean containsAttacker = false;
         boolean thisCombat = ai.getGame().getPhaseHandler().isPlayerTurn(opp) && ai.getGame().getPhaseHandler().getPhase().isBefore(PhaseType.COMBAT_BEGIN);

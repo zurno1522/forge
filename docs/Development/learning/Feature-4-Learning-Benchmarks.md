@@ -2190,7 +2190,7 @@ session. Proceed with ST63.
 
 ## F4-E4-T1-ST67 · Conditional combat prediction investigation
 
-**Proposed next after ST69.** [Repeated worker samples](Commander-Runner-Qualification.md#interrupted-games-and-search-decisions)
+**Selected after ST69.** [Repeated worker samples](Commander-Runner-Qualification.md#interrupted-games-and-search-decisions)
 show combat prediction in interrupted games on three fresh seeds.
 First identify how to time predicted combat within individual decisions,
 including ordinary calls that return before a worker deadline. Compare
@@ -2202,6 +2202,43 @@ nested calls. Check measurement overhead before interpreting timings.
 Compare timed ordinary decisions with the slow cases before proposing
 a change. Keep copied and main-game work separate and verify legal
 attackers, blockers and payment decisions if a trial is warranted.
+
+### ST67 measurement plan
+
+**Selected.** For each supervised spell-list worker, time the worker
+body and the union of outermost predictNextCombat calls with a monotonic
+clock. Count no-attacker returns and exceptional exits separately.
+Classify the game as original or simulation copy at worker creation.
+Split coordinator wait failures and worker expirations from ordinary
+returns. Compare those returns below and at or above 100 ms as a
+descriptive threshold only. Read the diagnostic lines independently
+of verified game status. A killed process can leave a partial log.
+Use 0/0 candidate with timing off then on to screen for perturbation.
+Record the limitations of that comparison before interpreting remaining
+development replays. No threshold is used to change play.
+
+### ST67 review
+
+**Complete for diagnostics.** [Seven direct replays](Commander-Runner-Qualification.md#combat-prediction-in-spell-evaluations)
+include an off/on cost check. Rechecked each direct attempt and verified
+the final snapshots of six finishes. All 10,597 observed worker rows
+from the six enabled games reconcile by game and wait status. Two
+TestNG cases exercised nested measurement and the native dedicated
+worker boundary. Two reader tests distinguish outcomes and reject
+inconsistent counters. The parent game dispositions remain unchanged.
+
+**Gap.** A high aggregate time does not identify which predictions
+could be avoided. Keep ST70 and F4-E3-T1-ST5 ahead of a new experiment
+because they use existing data or synthetic trials.
+
+## F4-E4-T1-ST71 · Attribute repeated combat predictions
+
+**Proposed.** Start with a caller and state lifetime inventory. Identify
+how opponent, excluded blockers, board state, payment checks and random
+choices can differ between calls. Distinguish repeated work from distinct
+predictions before proposing reuse. Any measured trial must preserve
+legal assignments, random consumption and isolation across copies. Keep
+new play, caching and changes to the AI policy outside this design.
 
 ## F4-E4-T1-ST63 · Propose development operating limits
 
@@ -2288,7 +2325,7 @@ The common search fallback warrants its own analysis under ST70.
 
 ## F4-E4-T1-ST70 · Explain search time stops
 
-**Proposed after ST67.** Compare the cost of first attempts on time
+**Selected after ST67.** Compare the cost of first attempts on time
 stops and informed returns by decision type, game and turn window.
 Separate projected overruns from elapsed overruns and inspect copying,
 application, follow-up and scoring costs. Use existing ST62 and ST69

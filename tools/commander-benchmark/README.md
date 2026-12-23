@@ -602,3 +602,35 @@ and overlong traces (more than 128 frames) yield `UNKNOWN`. Missing logs
 still yield null. Each arm sums labels in `evaluationTimeoutMarkersByCaller`.
 These unverified messages identify neither the player nor the reason for
 a slow evaluation. The parent receipt remains authoritative for outcomes.
+
+### Measure predicted combat in spell evaluations
+
+For a separate development replay, add
+`-Dforge.benchmark.combatTiming=true` to the dedicated child's JVM
+options before freezing the execution config. Use a separate run root.
+Read one child log at a time with
+
+```bash
+python3 -B tools/commander-benchmark/combat_timing.py path/to/child.log
+```
+
+A `COMBAT_WORKER_V1` line gives the game type (MAIN or simulation COPY),
+turn in that game, coordinator wait result, worker result, worker body
+nanoseconds, outer prediction calls, no-attacker returns, exceptional
+exits and total prediction nanoseconds. Recursive predictions count
+once within the outer interval. The worker result may be EXPIRED even
+if the caller received an answer. The log is emitted by the coordinator
+after observing completion. It excludes unobserved workers, predictions
+outside this spell-list evaluation and any tail lost on process exit.
+An empty report provides no timing evidence. A copied turn need not
+equal the enclosing game's turn.
+
+Ordinary and slow groups require both statuses to be RETURNED. Slow
+means a worker duration of at least 100 ms. Interrupted groups include
+both wait failures and abnormal worker exits. Per-worker prediction
+distributions cover workers that called prediction, including calls
+that found no attackers. The longest total is for one worker across
+all its outer calls. Divide predictionNanos by workerNanos to estimate
+the share of measured worker time. Do not add these timings to match
+duration. Logging and measurement can affect decisions under a clock.
+The log is diagnostic and never determines game status.

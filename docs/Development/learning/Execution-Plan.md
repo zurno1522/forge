@@ -164,15 +164,21 @@ includes the eight game timeouts.
 found recurring predicted combat in three interrupted blocks and
 1,247 time stops across 2,003 searches in finished games.
 
-**Proposed order after review.** No further games, policy changes,
-instrumentation or limit changes are selected.
+**Selected development follow-up.** Proceed in order and review each
+result. ST67 uses opt-in supervised worker timing. Replay 0/0 candidate
+with timing off and on for a cost check, then 9/3, 10/0 and 25/2 candidate
+and both 28/2 arms with timing. Keep the existing limits, separate run
+roots and original outcomes. Use existing snapshots for ST70 and
+synthetic scenarios for ST5. No new seeds for play or policy changes.
 
-1. F4-E4-T1-ST67. Compare combat prediction in ordinary decisions
-   and slow cases. Separate main-game work from rollouts.
-2. F4-E4-T1-ST70. Explain when first attempts leave insufficient
+1. F4-E4-T1-ST67 complete. [Timed worker observations](Commander-Runner-Qualification.md#combat-prediction-in-spell-evaluations)
+   show substantial prediction costs even when worker waits succeed.
+2. F4-E4-T1-ST70 selected. Explain when first attempts leave insufficient
    time for a comparison and how much each stage contributes.
 3. F4-E3-T1-ST5. Evaluate low win rates and unequal missingness
    before selecting an interval for a strength comparison.
+4. F4-E4-T1-ST71 proposed. Identify why combat predictions repeat
+   before attempting reuse. No gameplay changes selected.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)
