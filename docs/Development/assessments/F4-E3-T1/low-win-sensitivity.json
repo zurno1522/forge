@@ -1,0 +1,1127 @@
+{
+  "seed": 732629,
+  "trialsPerRow": 1000,
+  "alpha": 0.05,
+  "reviews": [
+    {
+      "blocks": 636,
+      "trueGain": 0,
+      "settings": {
+        "control": 0.05,
+        "overlap": 0.0025000000000000005,
+        "shared": 0,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.215409
+        },
+        "mixture": {
+          "covers": 999,
+          "aboveZero": 1,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.038637
+        }
+      },
+      "scenario": "independent",
+      "workerHours": 167.88144918404112
+    },
+    {
+      "blocks": 636,
+      "trueGain": 0,
+      "settings": {
+        "control": 0.05,
+        "overlap": 0.025,
+        "shared": 0,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.215409
+        },
+        "mixture": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.029052
+        }
+      },
+      "scenario": "overlap",
+      "workerHours": 167.88144918404112
+    },
+    {
+      "blocks": 636,
+      "trueGain": 0,
+      "settings": {
+        "control": 0.05,
+        "overlap": 0.025,
+        "shared": 0.5,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.215409
+        },
+        "mixture": {
+          "covers": 999,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.049804
+        }
+      },
+      "scenario": "partial",
+      "workerHours": 167.88144918404112
+    },
+    {
+      "blocks": 636,
+      "trueGain": 0,
+      "settings": {
+        "control": 0.05,
+        "overlap": 0.025,
+        "shared": 0.5,
+        "missing_control": 0.02,
+        "missing_candidate": 0.05,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.285299
+        },
+        "mixture": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.123342
+        }
+      },
+      "scenario": "unequal",
+      "workerHours": 167.88144918404112
+    },
+    {
+      "blocks": 636,
+      "trueGain": 0,
+      "settings": {
+        "control": 0.05,
+        "overlap": 0.025,
+        "shared": 0.5,
+        "missing_control": 0.02,
+        "missing_candidate": 0.05,
+        "hide_wins": 0.1
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.290113
+        },
+        "mixture": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.128073
+        }
+      },
+      "scenario": "hiddenWins",
+      "workerHours": 167.88144918404112
+    },
+    {
+      "blocks": 636,
+      "trueGain": 0.05,
+      "settings": {
+        "control": 0.05,
+        "overlap": 0.005000000000000001,
+        "shared": 0,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.215409
+        },
+        "mixture": {
+          "covers": 998,
+          "aboveZero": 1000,
+          "aboveFivePoints": 1,
+          "meanWidth": 0.046921
+        }
+      },
+      "scenario": "independent",
+      "workerHours": 167.88144918404112
+    },
+    {
+      "blocks": 636,
+      "trueGain": 0.05,
+      "settings": {
+        "control": 0.05,
+        "overlap": 0.025,
+        "shared": 0,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.215409
+        },
+        "mixture": {
+          "covers": 998,
+          "aboveZero": 1000,
+          "aboveFivePoints": 2,
+          "meanWidth": 0.03918
+        }
+      },
+      "scenario": "overlap",
+      "workerHours": 167.88144918404112
+    },
+    {
+      "blocks": 636,
+      "trueGain": 0.05,
+      "settings": {
+        "control": 0.05,
+        "overlap": 0.025,
+        "shared": 0.5,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.215409
+        },
+        "mixture": {
+          "covers": 999,
+          "aboveZero": 963,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.0673
+        }
+      },
+      "scenario": "partial",
+      "workerHours": 167.88144918404112
+    },
+    {
+      "blocks": 636,
+      "trueGain": 0.05,
+      "settings": {
+        "control": 0.05,
+        "overlap": 0.025,
+        "shared": 0.5,
+        "missing_control": 0.02,
+        "missing_candidate": 0.05,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.285419
+        },
+        "mixture": {
+          "covers": 1000,
+          "aboveZero": 249,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.138959
+        }
+      },
+      "scenario": "unequal",
+      "workerHours": 167.88144918404112
+    },
+    {
+      "blocks": 636,
+      "trueGain": 0.05,
+      "settings": {
+        "control": 0.05,
+        "overlap": 0.025,
+        "shared": 0.5,
+        "missing_control": 0.02,
+        "missing_candidate": 0.05,
+        "hide_wins": 0.1
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.294921
+        },
+        "mixture": {
+          "covers": 1000,
+          "aboveZero": 82,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.147613
+        }
+      },
+      "scenario": "hiddenWins",
+      "workerHours": 167.88144918404112
+    },
+    {
+      "blocks": 636,
+      "trueGain": 0,
+      "settings": {
+        "control": 0.1,
+        "overlap": 0.010000000000000002,
+        "shared": 0,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.215409
+        },
+        "mixture": {
+          "covers": 999,
+          "aboveZero": 1,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.054288
+        }
+      },
+      "scenario": "independent",
+      "workerHours": 167.88144918404112
+    },
+    {
+      "blocks": 636,
+      "trueGain": 0,
+      "settings": {
+        "control": 0.1,
+        "overlap": 0.05,
+        "shared": 0,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.215409
+        },
+        "mixture": {
+          "covers": 999,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.039613
+        }
+      },
+      "scenario": "overlap",
+      "workerHours": 167.88144918404112
+    },
+    {
+      "blocks": 636,
+      "trueGain": 0,
+      "settings": {
+        "control": 0.1,
+        "overlap": 0.05,
+        "shared": 0.5,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.215409
+        },
+        "mixture": {
+          "covers": 999,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.068404
+        }
+      },
+      "scenario": "partial",
+      "workerHours": 167.88144918404112
+    },
+    {
+      "blocks": 636,
+      "trueGain": 0,
+      "settings": {
+        "control": 0.1,
+        "overlap": 0.05,
+        "shared": 0.5,
+        "missing_control": 0.02,
+        "missing_candidate": 0.05,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.285371
+        },
+        "mixture": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.140292
+        }
+      },
+      "scenario": "unequal",
+      "workerHours": 167.88144918404112
+    },
+    {
+      "blocks": 636,
+      "trueGain": 0,
+      "settings": {
+        "control": 0.1,
+        "overlap": 0.05,
+        "shared": 0.5,
+        "missing_control": 0.02,
+        "missing_candidate": 0.05,
+        "hide_wins": 0.1
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.29474
+        },
+        "mixture": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.14963
+        }
+      },
+      "scenario": "hiddenWins",
+      "workerHours": 167.88144918404112
+    },
+    {
+      "blocks": 636,
+      "trueGain": 0.05,
+      "settings": {
+        "control": 0.1,
+        "overlap": 0.015000000000000003,
+        "shared": 0,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.215409
+        },
+        "mixture": {
+          "covers": 1000,
+          "aboveZero": 984,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.060246
+        }
+      },
+      "scenario": "independent",
+      "workerHours": 167.88144918404112
+    },
+    {
+      "blocks": 636,
+      "trueGain": 0.05,
+      "settings": {
+        "control": 0.1,
+        "overlap": 0.05,
+        "shared": 0,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.215409
+        },
+        "mixture": {
+          "covers": 999,
+          "aboveZero": 1000,
+          "aboveFivePoints": 1,
+          "meanWidth": 0.048714
+        }
+      },
+      "scenario": "overlap",
+      "workerHours": 167.88144918404112
+    },
+    {
+      "blocks": 636,
+      "trueGain": 0.05,
+      "settings": {
+        "control": 0.1,
+        "overlap": 0.05,
+        "shared": 0.5,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.215409
+        },
+        "mixture": {
+          "covers": 1000,
+          "aboveZero": 767,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.083201
+        }
+      },
+      "scenario": "partial",
+      "workerHours": 167.88144918404112
+    },
+    {
+      "blocks": 636,
+      "trueGain": 0.05,
+      "settings": {
+        "control": 0.1,
+        "overlap": 0.05,
+        "shared": 0.5,
+        "missing_control": 0.02,
+        "missing_candidate": 0.05,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.285277
+        },
+        "mixture": {
+          "covers": 1000,
+          "aboveZero": 116,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.153468
+        }
+      },
+      "scenario": "unequal",
+      "workerHours": 167.88144918404112
+    },
+    {
+      "blocks": 636,
+      "trueGain": 0.05,
+      "settings": {
+        "control": 0.1,
+        "overlap": 0.05,
+        "shared": 0.5,
+        "missing_control": 0.02,
+        "missing_candidate": 0.05,
+        "hide_wins": 0.1
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.299574
+        },
+        "mixture": {
+          "covers": 1000,
+          "aboveZero": 6,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.166566
+        }
+      },
+      "scenario": "hiddenWins",
+      "workerHours": 167.88144918404112
+    },
+    {
+      "blocks": 1272,
+      "trueGain": 0,
+      "settings": {
+        "control": 0.05,
+        "overlap": 0.0025000000000000005,
+        "shared": 0,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.152317
+        },
+        "mixture": {
+          "covers": 998,
+          "aboveZero": 2,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.027972
+        }
+      },
+      "scenario": "independent",
+      "workerHours": 335.76289836808223
+    },
+    {
+      "blocks": 1272,
+      "trueGain": 0,
+      "settings": {
+        "control": 0.05,
+        "overlap": 0.025,
+        "shared": 0,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.152317
+        },
+        "mixture": {
+          "covers": 998,
+          "aboveZero": 1,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.019788
+        }
+      },
+      "scenario": "overlap",
+      "workerHours": 335.76289836808223
+    },
+    {
+      "blocks": 1272,
+      "trueGain": 0,
+      "settings": {
+        "control": 0.05,
+        "overlap": 0.025,
+        "shared": 0.5,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.152317
+        },
+        "mixture": {
+          "covers": 999,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.034345
+        }
+      },
+      "scenario": "partial",
+      "workerHours": 335.76289836808223
+    },
+    {
+      "blocks": 1272,
+      "trueGain": 0,
+      "settings": {
+        "control": 0.05,
+        "overlap": 0.025,
+        "shared": 0.5,
+        "missing_control": 0.02,
+        "missing_candidate": 0.05,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.222225
+        },
+        "mixture": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.107392
+        }
+      },
+      "scenario": "unequal",
+      "workerHours": 335.76289836808223
+    },
+    {
+      "blocks": 1272,
+      "trueGain": 0,
+      "settings": {
+        "control": 0.05,
+        "overlap": 0.025,
+        "shared": 0.5,
+        "missing_control": 0.02,
+        "missing_candidate": 0.05,
+        "hide_wins": 0.1
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.227235
+        },
+        "mixture": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.112213
+        }
+      },
+      "scenario": "hiddenWins",
+      "workerHours": 335.76289836808223
+    },
+    {
+      "blocks": 1272,
+      "trueGain": 0.05,
+      "settings": {
+        "control": 0.05,
+        "overlap": 0.005000000000000001,
+        "shared": 0,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.152317
+        },
+        "mixture": {
+          "covers": 998,
+          "aboveZero": 1000,
+          "aboveFivePoints": 1,
+          "meanWidth": 0.0341
+        }
+      },
+      "scenario": "independent",
+      "workerHours": 335.76289836808223
+    },
+    {
+      "blocks": 1272,
+      "trueGain": 0.05,
+      "settings": {
+        "control": 0.05,
+        "overlap": 0.025,
+        "shared": 0,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.152317
+        },
+        "mixture": {
+          "covers": 997,
+          "aboveZero": 1000,
+          "aboveFivePoints": 1,
+          "meanWidth": 0.028288
+        }
+      },
+      "scenario": "overlap",
+      "workerHours": 335.76289836808223
+    },
+    {
+      "blocks": 1272,
+      "trueGain": 0.05,
+      "settings": {
+        "control": 0.05,
+        "overlap": 0.025,
+        "shared": 0.5,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.152317
+        },
+        "mixture": {
+          "covers": 998,
+          "aboveZero": 999,
+          "aboveFivePoints": 1,
+          "meanWidth": 0.047635
+        }
+      },
+      "scenario": "partial",
+      "workerHours": 335.76289836808223
+    },
+    {
+      "blocks": 1272,
+      "trueGain": 0.05,
+      "settings": {
+        "control": 0.05,
+        "overlap": 0.025,
+        "shared": 0.5,
+        "missing_control": 0.02,
+        "missing_candidate": 0.05,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.222409
+        },
+        "mixture": {
+          "covers": 1000,
+          "aboveZero": 657,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.118652
+        }
+      },
+      "scenario": "unequal",
+      "workerHours": 335.76289836808223
+    },
+    {
+      "blocks": 1272,
+      "trueGain": 0.05,
+      "settings": {
+        "control": 0.05,
+        "overlap": 0.025,
+        "shared": 0.5,
+        "missing_control": 0.02,
+        "missing_candidate": 0.05,
+        "hide_wins": 0.1
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.231844
+        },
+        "mixture": {
+          "covers": 1000,
+          "aboveZero": 207,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.127315
+        }
+      },
+      "scenario": "hiddenWins",
+      "workerHours": 335.76289836808223
+    },
+    {
+      "blocks": 1272,
+      "trueGain": 0,
+      "settings": {
+        "control": 0.1,
+        "overlap": 0.010000000000000002,
+        "shared": 0,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.152317
+        },
+        "mixture": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.039444
+        }
+      },
+      "scenario": "independent",
+      "workerHours": 335.76289836808223
+    },
+    {
+      "blocks": 1272,
+      "trueGain": 0,
+      "settings": {
+        "control": 0.1,
+        "overlap": 0.05,
+        "shared": 0,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.152317
+        },
+        "mixture": {
+          "covers": 997,
+          "aboveZero": 3,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.028697
+        }
+      },
+      "scenario": "overlap",
+      "workerHours": 335.76289836808223
+    },
+    {
+      "blocks": 1272,
+      "trueGain": 0,
+      "settings": {
+        "control": 0.1,
+        "overlap": 0.05,
+        "shared": 0.5,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.152317
+        },
+        "mixture": {
+          "covers": 999,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.04882
+        }
+      },
+      "scenario": "partial",
+      "workerHours": 335.76289836808223
+    },
+    {
+      "blocks": 1272,
+      "trueGain": 0,
+      "settings": {
+        "control": 0.1,
+        "overlap": 0.05,
+        "shared": 0.5,
+        "missing_control": 0.02,
+        "missing_candidate": 0.05,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.222194
+        },
+        "mixture": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.119896
+        }
+      },
+      "scenario": "unequal",
+      "workerHours": 335.76289836808223
+    },
+    {
+      "blocks": 1272,
+      "trueGain": 0,
+      "settings": {
+        "control": 0.1,
+        "overlap": 0.05,
+        "shared": 0.5,
+        "missing_control": 0.02,
+        "missing_candidate": 0.05,
+        "hide_wins": 0.1
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.231681
+        },
+        "mixture": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.12908
+        }
+      },
+      "scenario": "hiddenWins",
+      "workerHours": 335.76289836808223
+    },
+    {
+      "blocks": 1272,
+      "trueGain": 0.05,
+      "settings": {
+        "control": 0.1,
+        "overlap": 0.015000000000000003,
+        "shared": 0,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.152317
+        },
+        "mixture": {
+          "covers": 1000,
+          "aboveZero": 1000,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.043755
+        }
+      },
+      "scenario": "independent",
+      "workerHours": 335.76289836808223
+    },
+    {
+      "blocks": 1272,
+      "trueGain": 0.05,
+      "settings": {
+        "control": 0.1,
+        "overlap": 0.05,
+        "shared": 0,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.152317
+        },
+        "mixture": {
+          "covers": 999,
+          "aboveZero": 1000,
+          "aboveFivePoints": 1,
+          "meanWidth": 0.035409
+        }
+      },
+      "scenario": "overlap",
+      "workerHours": 335.76289836808223
+    },
+    {
+      "blocks": 1272,
+      "trueGain": 0.05,
+      "settings": {
+        "control": 0.1,
+        "overlap": 0.05,
+        "shared": 0.5,
+        "missing_control": 0,
+        "missing_candidate": 0,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 2,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.152317
+        },
+        "mixture": {
+          "covers": 998,
+          "aboveZero": 993,
+          "aboveFivePoints": 1,
+          "meanWidth": 0.057765
+        }
+      },
+      "scenario": "partial",
+      "workerHours": 335.76289836808223
+    },
+    {
+      "blocks": 1272,
+      "trueGain": 0.05,
+      "settings": {
+        "control": 0.1,
+        "overlap": 0.05,
+        "shared": 0.5,
+        "missing_control": 0.02,
+        "missing_candidate": 0.05,
+        "hide_wins": 0
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.222371
+        },
+        "mixture": {
+          "covers": 1000,
+          "aboveZero": 316,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.128106
+        }
+      },
+      "scenario": "unequal",
+      "workerHours": 335.76289836808223
+    },
+    {
+      "blocks": 1272,
+      "trueGain": 0.05,
+      "settings": {
+        "control": 0.1,
+        "overlap": 0.05,
+        "shared": 0.5,
+        "missing_control": 0.02,
+        "missing_candidate": 0.05,
+        "hide_wins": 0.1
+      },
+      "methods": {
+        "hoeffding": {
+          "covers": 1000,
+          "aboveZero": 0,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.236532
+        },
+        "mixture": {
+          "covers": 1000,
+          "aboveZero": 25,
+          "aboveFivePoints": 0,
+          "meanWidth": 0.141453
+        }
+      },
+      "scenario": "hiddenWins",
+      "workerHours": 335.76289836808223
+    }
+  ]
+}

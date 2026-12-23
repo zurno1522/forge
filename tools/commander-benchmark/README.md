@@ -207,6 +207,17 @@ follows plan order. The second command simulates known effects without
 starting Forge. See the [method and limitations](../../docs/Development/learning/Commander-Outcome-Analysis.md#paired-block-interval-review).
 Neither command selects a winner or authorizes stopping an evaluation early.
 
+Run the separate [low-win sensitivity study](../../docs/Development/learning/Commander-Outcome-Analysis.md#low-win-sensitivity)
+with the same interval implementations and its own fixed simulation grid.
+
+```bash
+python3 -B tools/commander-benchmark/study_low_wins.py > low-win-sensitivity.json
+```
+
+Each row reports counts out of trialsPerRow. Mean widths are proportions.
+Only the synthetic outcomes are sampled. Worker hours use the ST68
+observed cost per block.
+
 ## Pause and resume a development schedule
 
 After preparing the plan and config, run this command from the repository

@@ -405,3 +405,55 @@ in schedule order. Pass the plan and a COMMANDER_DISPOSITIONS_V1 object
 with the archived planDigest and each receipt's result in attempts to
 `paired_report.compare` at alpha 0.05. See [costs and deadlines](Commander-Runner-Qualification.md#fixed-reliability-campaign)
 for the capacity implications.
+
+### Low-win sensitivity
+
+**F4-E3-T1-ST5.** The [40 synthetic scenarios](../assessments/F4-E3-T1/low-win-sensitivity.json)
+use two fixed schedules at the [ST68 pace](Commander-Runner-Qualification.md#fixed-reliability-campaign).
+636 blocks cost about 168 worker hours (5,088 attempts), 1,272 about
+336 hours (10,176 attempts). Each row represents 1,000 simulated
+studies. The [reproduction command](../../../tools/commander-benchmark/README.md#comparing-intervals-on-a-fixed-schedule)
+uses the existing mixture and V1 intervals at 95% confidence.
+
+**Question.** If Monte Carlo really raises the Doctor’s win probability
+by five percentage points, how often does the exploratory mixture
+interval establish a positive difference? Cells count lower endpoints
+strictly above zero, out of 1,000.
+
+| Blocks | Control | Independent | Overlap | Partial sharing | Unequal missing | Hidden wins |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 636 | 5% | 1,000 | 1,000 | 963 | 249 | 82 |
+| 636 | 10% | 984 | 1,000 | 767 | 116 | 6 |
+| 1,272 | 5% | 1,000 | 1,000 | 999 | 657 | 207 |
+| 1,272 | 10% | 1,000 | 1,000 | 993 | 316 | 25 |
+
+Read the columns cumulatively. Start with independent arms and
+rotations. Overlap sets the joint win probability to half of the
+control rate. Partial sharing repeats a single true pair on all four
+rotations with probability 0.5 per block. Unequal missing independently
+hides 2% of control and 5% of candidate outcomes. Hidden wins also
+hides 10% of the remaining candidate wins. These are sensitivity
+assumptions. The actual correlation and unobserved wins are unknown.
+
+The simulator enumerates all four paired outcomes, then both masking
+possibilities for each arm. For independent rotations it mixes outcomes
+before convolving the four pairs. For a shared block it reverses that
+order so masking stays independent across games. It samples independent
+blocks from the resulting joint distribution of lower and upper
+endpoints. Every missing outcome stays in the assigned denominator.
+
+**Review.** At zero true gain the mixture gave 0–3 positive results
+per 1,000 and V1 gave zero. Across all scenarios empirical coverage
+was 99.7–100% for the mixture and 100% for V1. At five points of gain
+V1 gave 0–2 positive results per 1,000. The mixture lower bound exceeded
+five points at most twice per 1,000. The maximum Monte Carlo standard
+error for an individual proportion is 1.59 percentage points. These
+scenarios cannot establish a general coverage guarantee.
+
+At a 10% control rate with a five-point gain, unequal masking lowers
+the expected worst-case endpoint to 0.15 × 0.95 − (0.10 × 0.98 + 0.02)
+= 2.45 points before sampling uncertainty. Hiding additional wins
+lowers it to 1.025 points. Doubling the schedule leaves this ambiguity.
+Improving completion is therefore a priority before spending two weeks
+on pilot strength. Keep V1 as the reporting baseline and the mixture
+exploratory pending a prospective method and reliability decision.

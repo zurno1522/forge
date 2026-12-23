@@ -2346,3 +2346,51 @@ telemetry, zero returns and separation of interrupted games. Frequent
 stops persist at the same limit and across games. ST71 should distinguish
 prediction during simulated follow-up from main-game costs before
 proposing changes. No evidence here supports changing the budget.
+
+## F4-E3-T1-ST5 · Low-win fixed-schedule interval study
+
+**Selected synthetic design.** Before generating outcomes, freeze the
+following sensitivity grid. Keep the ST68 development schedules at
+636 and 1,272 blocks (14 days at 12 or 24 hours/day). Price each
+block at 27,557.898262286 / 29 seconds. Use 1,000 trials per row,
+the existing synthetic RNG seed 732629 in a fresh stream, and alpha
+0.05 for both V1 and the exploratory paired mixture.
+
+Cross control win rates of 5% and 10% with gains of zero and five
+percentage points. Use these ordered scenarios for each combination.
+
+1. Independent arms and rotations with complete outcomes.
+2. Set both-win probability to half the control rate. Keep rotations
+   independent and complete.
+3. Same overlap. With probability 0.5 per block repeat one pair of
+   true results through all rotations, otherwise draw four pairs.
+4. As in 3, independently mask 2% of controls and 5% of candidates.
+5. As in 4, additionally hide 10% of remaining candidate wins.
+
+The overlap and loss rates span plausible examples. They are not
+estimates of an individual pilot. Mask each game separately, even
+for shared outcomes. Keep every assignment. Measure interval coverage,
+mean width, and the fraction whose lower endpoint exceeds zero or
+five points. At zero gain, exclusion above zero is a false positive.
+At five points, it is power for a positive difference. Requiring the
+lower endpoint to exceed five points tests a different claim. Keep
+V1 and all existing gameplay limits. No new Forge seeds or play.
+
+### F4-E3-T1-ST5 review
+
+**Complete.** The [fixed study](Commander-Outcome-Analysis.md#low-win-sensitivity)
+covers 40,000 synthetic trials. Tests confirmed the specified variance,
+independent masking of shared outcomes and endpoint means with hidden
+wins. All 40 rows reconciled by schedule, true gain, control probability
+and scenario. The benchmark suite ran 124 tests, 122 passed and two
+live service cases skipped. The missingness sensitivity motivates a
+separate design decision before any confirmatory schedule.
+
+## F4-E3-T1-ST6 · Prospective study requirements
+
+**Proposed before confirmation.** Compare feasible missingness rates
+by arm, reliability targets and sensitivity to the desired true gain.
+Select the required probability of detecting a gain and the primary
+interval with the owner before allocating fresh blocks. Retain shared
+seed accounting and distinguish positive gain from exceeding a
+minimum useful effect. No scoring change is selected.

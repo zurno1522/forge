@@ -34,12 +34,12 @@ def experiment(rng, blocks, gain, *, shared=False, missing=0, hide_losses=0, hid
     return lower, upper
 
 
-def study(rng, blocks, gain, **settings):
+def study(rng, blocks, gain, *, sampler=experiment, **settings):
     radius = math.sqrt(2 * math.log(2 / ALPHA) / blocks)
     methods = {name: dict(covers=0, aboveZero=0, aboveFivePoints=0, meanWidth=0)
                for name in ("hoeffding", "mixture")}
     for _ in range(TRIALS):
-        lower, upper = experiment(rng, blocks, gain, **settings)
+        lower, upper = sampler(rng, blocks, gain, **settings)
         original = max(-1, sum(lower) / blocks - radius), min(1, sum(upper) / blocks + radius)
         for name, (a, b) in (("hoeffding", original), ("mixture", paired_interval(lower, upper, ALPHA))):
             result = methods[name]
