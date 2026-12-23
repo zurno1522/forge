@@ -123,3 +123,46 @@ The latter is corrupt input. An attempted line with no score remains
 observable as UNSCORED_SELECTION. Review found that the loyalty
 exception can consider a zero-pair total of zero neutral. ST4 should
 check that path before interpreting a returned override as evidence.
+
+## F4-E4-T5-ST3 · Development replay review
+
+Replayed the Doctor/Yasmin candidate in slot 0/0 of the
+[ST68 plan](../assessments/F4-E4-T1/clash-reliability-plan.json)
+once in a separate run directory. Only the rebuilt AI and desktop jars
+and the opt-in evidence flag changed in the execution configuration.
+The [diagnostic record](../assessments/F4-E4-T5/decision-evidence.json)
+includes the parent receipt, hashes, per-call evidence and final counters.
+The revision identifies the recording code. Analysis includes the ST2
+pruning correction. The original campaign and all its outcomes stand.
+
+The game finished normally. Across 35 observed turns all 18 returned
+calls came from main-phase search for the focal seat.
+
+| Result | Calls | Interpretation |
+| --- | ---: | --- |
+| Live comparison | 6 | Five shared one scored round and one shared two. |
+| Comparison followed by pruning | 2 | The picker held on turn 32 and recommended changing a target on turn 34. Both lines scored twice in each call. |
+| Time fallback | 9 | Four first attempts scored but the projected cost blocked a challenger. Five hit the rollout limit before scoring. |
+| Heuristic line failed | 1 | Two other lines scored twice each. Neither could be compared to the baseline. |
+
+On turn 22 a baseline took 179 ms and its challenger took 654 ms.
+The picker recommended the challenger. Giving each exactly half of
+900 ms could lose that comparison. On turn 26 the first attempt took
+3,210 ms against the same 900 ms limit and produced no score. The
+deadline is checked cooperatively. A smaller timer alone cannot
+interrupt an expensive operation already in progress.
+
+**Verification.** Checked runtime inputs and the attempt against the
+scheduled slot, reconciled all 18 calls, 40 attempts, eight decisions
+and returned reasons with the completed child's counters, and recomputed
+shared rounds from raw attempts. The previous ST69 cost report over
+the 232-slot campaign reproduced exactly. Eight Java tests passed.
+The benchmark suite passed 127 tests and skipped two live service checks.
+
+**Gap review.** Fixed the pruning classification before closing ST3.
+One replay tests the reporting path. It cannot establish how many
+decisions bypassed the picker, which recommendations were executed,
+how expensive recording is or whether play improved. ST4 owns skipped
+opportunities, the loyalty exception review and the boundary with
+execution. ST5 must measure deadline overruns, actual follow-up depth
+and recording overhead before testing a bounded adaptive policy.

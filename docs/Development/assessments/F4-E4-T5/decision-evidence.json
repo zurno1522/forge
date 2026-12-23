@@ -1,0 +1,760 @@
+{
+  "scope": "ST3 diagnostic replay only. Local index zero is the picker baseline. No execution, target identity, hidden information or training label.",
+  "revision": "53027fdd288",
+  "originalPlanDigest": "3bd78aa766c32d16f168eceae3e1ee068007b81d45ca1512ecf2b6bd5b55cc20",
+  "configDigest": "47d372d8f40382425abc2dbca4a20174283f9a90006265d55037a6d6fdd118d0",
+  "changedJars": {
+    "forge-gui-desktop.jar": "041d699c8b6b3128451fd139be7fac1e99cafac1680137b979eb37d54f5e8200",
+    "forge-ai.jar": "7529177bca4e26dc4aef8d7d4bbfc417e1887b393064023bb8e0e7d1ef0a2184"
+  },
+  "receipt": {
+    "version": "COMMANDER_ATTEMPT_V1",
+    "planDigest": "a903fcb87a965466bcd46a974d14770fe3b7f556a4b06ce95411a02af21832ba",
+    "result": {
+      "id": "0/0/candidate",
+      "status": "NORMAL",
+      "startingSeat": 4,
+      "winnerSeat": 3,
+      "outcome": "WIN"
+    },
+    "process": {
+      "version": "COMMANDER_PROCESS_V1",
+      "host": {
+        "os": "Linux",
+        "kernel": "6.18.64",
+        "architecture": "x86_64",
+        "affinityCpuCount": 3,
+        "cgroupV2Limits": [
+          {
+            "cpu.max": "200000 100000",
+            "memory.max": "8589934592"
+          }
+        ]
+      },
+      "userCpuSeconds": 212.031843,
+      "systemCpuSeconds": 12.496253,
+      "largestChildMaxRssKiB": 830300,
+      "exitCode": 0,
+      "wallTimeout": false,
+      "gameTimeout": false,
+      "launchToGameSeconds": 25.17437413299922,
+      "descendantsReaped": 0,
+      "launchToReapSeconds": 115.06547528505325,
+      "supervisorCleanupSeconds": 0.00048091006465256214,
+      "slotPreparationSeconds": 3.3152716980548576,
+      "nativeMatchNanos": 89680715014
+    },
+    "childSha256": "168535da8a3c3a2aca2598e6ac9210123ba86d391594a75f7bfc80e9188c2c17"
+  },
+  "progressSha256": "d4c11138ee5a0c85f0d3990512874e09c58a43f298534d03984598d586c91b3c",
+  "turnsObserved": 35,
+  "finalSearchVerified": true,
+  "summary": {
+    "counts": {
+      "FALLBACK": 10,
+      "PAIRED": 6,
+      "PRUNED_PAIR": 2
+    },
+    "byMode": {
+      "MAIN": {
+        "FALLBACK": 10,
+        "PAIRED": 6,
+        "PRUNED_PAIR": 2
+      }
+    }
+  },
+  "calls": [
+    {
+      "turn": 2,
+      "seat": 1,
+      "mode": "MAIN",
+      "budgetNanos": 450000000,
+      "limitNanos": 900000000,
+      "gate": "TIME",
+      "checkNanos": 1043596447,
+      "reason": "too-slow",
+      "decided": false,
+      "rollouts": 1,
+      "firstStatus": "ROLLOUT_LIMIT",
+      "evidence": {
+        "candidates": 2,
+        "playCap": 8,
+        "selected": null,
+        "pruned": [],
+        "truncated": false,
+        "attempts": [
+          {
+            "nanos": 1006638387,
+            "round": 0,
+            "candidate": 0,
+            "scored": false
+          }
+        ]
+      },
+      "comparison": "FALLBACK",
+      "pairedRounds": null
+    },
+    {
+      "turn": 6,
+      "seat": 1,
+      "mode": "MAIN",
+      "budgetNanos": 450000000,
+      "limitNanos": 900000000,
+      "gate": "TIME",
+      "checkNanos": 469937411,
+      "reason": "too-slow",
+      "decided": false,
+      "rollouts": 1,
+      "firstStatus": "SCORED",
+      "evidence": {
+        "candidates": 2,
+        "playCap": 7,
+        "selected": null,
+        "pruned": [],
+        "truncated": false,
+        "attempts": [
+          {
+            "nanos": 469848431,
+            "round": 0,
+            "candidate": 0,
+            "scored": true
+          }
+        ]
+      },
+      "comparison": "FALLBACK",
+      "pairedRounds": null
+    },
+    {
+      "turn": 6,
+      "seat": 1,
+      "mode": "MAIN",
+      "budgetNanos": 450000000,
+      "limitNanos": 900000000,
+      "gate": "ALLOWED",
+      "checkNanos": 373220923,
+      "reason": "kept-heuristic",
+      "decided": true,
+      "rollouts": 2,
+      "firstStatus": "SCORED",
+      "evidence": {
+        "candidates": 4,
+        "playCap": 7,
+        "selected": 0,
+        "pruned": [],
+        "truncated": false,
+        "attempts": [
+          {
+            "nanos": 328852063,
+            "round": 0,
+            "candidate": 0,
+            "scored": true
+          },
+          {
+            "nanos": 189984226,
+            "round": 0,
+            "candidate": 1,
+            "scored": true
+          }
+        ]
+      },
+      "comparison": "PAIRED",
+      "pairedRounds": 1
+    },
+    {
+      "turn": 10,
+      "seat": 1,
+      "mode": "MAIN",
+      "budgetNanos": 450000000,
+      "limitNanos": 900000000,
+      "gate": "TIME",
+      "checkNanos": 712822661,
+      "reason": "too-slow",
+      "decided": false,
+      "rollouts": 1,
+      "firstStatus": "SCORED",
+      "evidence": {
+        "candidates": 6,
+        "playCap": 8,
+        "selected": null,
+        "pruned": [],
+        "truncated": false,
+        "attempts": [
+          {
+            "nanos": 642419611,
+            "round": 0,
+            "candidate": 0,
+            "scored": true
+          }
+        ]
+      },
+      "comparison": "FALLBACK",
+      "pairedRounds": null
+    },
+    {
+      "turn": 14,
+      "seat": 1,
+      "mode": "MAIN",
+      "budgetNanos": 450000000,
+      "limitNanos": 900000000,
+      "gate": "TIME",
+      "checkNanos": 1083086574,
+      "reason": "too-slow",
+      "decided": false,
+      "rollouts": 1,
+      "firstStatus": "SCORED",
+      "evidence": {
+        "candidates": 6,
+        "playCap": 8,
+        "selected": null,
+        "pruned": [],
+        "truncated": false,
+        "attempts": [
+          {
+            "nanos": 1051190104,
+            "round": 0,
+            "candidate": 0,
+            "scored": true
+          }
+        ]
+      },
+      "comparison": "FALLBACK",
+      "pairedRounds": null
+    },
+    {
+      "turn": 18,
+      "seat": 1,
+      "mode": "MAIN",
+      "budgetNanos": 450000000,
+      "limitNanos": 900000000,
+      "gate": "TIME",
+      "checkNanos": 1090860365,
+      "reason": "too-slow",
+      "decided": false,
+      "rollouts": 1,
+      "firstStatus": "ROLLOUT_LIMIT",
+      "evidence": {
+        "candidates": 2,
+        "playCap": 9,
+        "selected": null,
+        "pruned": [],
+        "truncated": false,
+        "attempts": [
+          {
+            "nanos": 1071769244,
+            "round": 0,
+            "candidate": 0,
+            "scored": false
+          }
+        ]
+      },
+      "comparison": "FALLBACK",
+      "pairedRounds": null
+    },
+    {
+      "turn": 22,
+      "seat": 1,
+      "mode": "MAIN",
+      "budgetNanos": 450000000,
+      "limitNanos": 900000000,
+      "gate": "ALLOWED",
+      "checkNanos": 179182302,
+      "reason": "override",
+      "decided": true,
+      "rollouts": 2,
+      "firstStatus": "SCORED",
+      "evidence": {
+        "candidates": 2,
+        "playCap": 10,
+        "selected": 1,
+        "pruned": [],
+        "truncated": false,
+        "attempts": [
+          {
+            "nanos": 179070491,
+            "round": 0,
+            "candidate": 0,
+            "scored": true
+          },
+          {
+            "nanos": 653949310,
+            "round": 0,
+            "candidate": 1,
+            "scored": true
+          }
+        ]
+      },
+      "comparison": "PAIRED",
+      "pairedRounds": 1
+    },
+    {
+      "turn": 22,
+      "seat": 1,
+      "mode": "MAIN",
+      "budgetNanos": 450000000,
+      "limitNanos": 900000000,
+      "gate": "TIME",
+      "checkNanos": 476548889,
+      "reason": "too-slow",
+      "decided": false,
+      "rollouts": 1,
+      "firstStatus": "SCORED",
+      "evidence": {
+        "candidates": 4,
+        "playCap": 9,
+        "selected": null,
+        "pruned": [],
+        "truncated": false,
+        "attempts": [
+          {
+            "nanos": 461169766,
+            "round": 0,
+            "candidate": 0,
+            "scored": true
+          }
+        ]
+      },
+      "comparison": "FALLBACK",
+      "pairedRounds": null
+    },
+    {
+      "turn": 26,
+      "seat": 1,
+      "mode": "MAIN",
+      "budgetNanos": 450000000,
+      "limitNanos": 900000000,
+      "gate": "TIME",
+      "checkNanos": 3210247275,
+      "reason": "too-slow",
+      "decided": false,
+      "rollouts": 1,
+      "firstStatus": "ROLLOUT_LIMIT",
+      "evidence": {
+        "candidates": 2,
+        "playCap": 8,
+        "selected": null,
+        "pruned": [],
+        "truncated": false,
+        "attempts": [
+          {
+            "nanos": 3210140754,
+            "round": 0,
+            "candidate": 0,
+            "scored": false
+          }
+        ]
+      },
+      "comparison": "FALLBACK",
+      "pairedRounds": null
+    },
+    {
+      "turn": 29,
+      "seat": 1,
+      "mode": "MAIN",
+      "budgetNanos": 450000000,
+      "limitNanos": 900000000,
+      "gate": "TIME",
+      "checkNanos": 1129420606,
+      "reason": "too-slow",
+      "decided": false,
+      "rollouts": 1,
+      "firstStatus": "ROLLOUT_LIMIT",
+      "evidence": {
+        "candidates": 7,
+        "playCap": 9,
+        "selected": null,
+        "pruned": [],
+        "truncated": false,
+        "attempts": [
+          {
+            "nanos": 1122983425,
+            "round": 0,
+            "candidate": 0,
+            "scored": false
+          }
+        ]
+      },
+      "comparison": "FALLBACK",
+      "pairedRounds": null
+    },
+    {
+      "turn": 29,
+      "seat": 1,
+      "mode": "MAIN",
+      "budgetNanos": 450000000,
+      "limitNanos": 900000000,
+      "gate": "TIME",
+      "checkNanos": 929406800,
+      "reason": "too-slow",
+      "decided": false,
+      "rollouts": 1,
+      "firstStatus": "ROLLOUT_LIMIT",
+      "evidence": {
+        "candidates": 4,
+        "playCap": 8,
+        "selected": null,
+        "pruned": [],
+        "truncated": false,
+        "attempts": [
+          {
+            "nanos": 924164027,
+            "round": 0,
+            "candidate": 0,
+            "scored": false
+          }
+        ]
+      },
+      "comparison": "FALLBACK",
+      "pairedRounds": null
+    },
+    {
+      "turn": 32,
+      "seat": 1,
+      "mode": "MAIN",
+      "budgetNanos": 450000000,
+      "limitNanos": 900000000,
+      "gate": "ALLOWED",
+      "checkNanos": 345200382,
+      "reason": "kept-heuristic",
+      "decided": true,
+      "rollouts": 2,
+      "firstStatus": "SCORED",
+      "evidence": {
+        "candidates": 6,
+        "playCap": 7,
+        "selected": 0,
+        "pruned": [],
+        "truncated": false,
+        "attempts": [
+          {
+            "nanos": 336225301,
+            "round": 0,
+            "candidate": 0,
+            "scored": true
+          },
+          {
+            "nanos": 107590143,
+            "round": 0,
+            "candidate": 1,
+            "scored": true
+          }
+        ]
+      },
+      "comparison": "PAIRED",
+      "pairedRounds": 1
+    },
+    {
+      "turn": 32,
+      "seat": 1,
+      "mode": "MAIN",
+      "budgetNanos": 450000000,
+      "limitNanos": 900000000,
+      "gate": "ALLOWED",
+      "checkNanos": 50416390,
+      "reason": "heuristic-unsimulatable",
+      "decided": false,
+      "rollouts": 5,
+      "firstStatus": "NO_SCORE",
+      "evidence": {
+        "candidates": 3,
+        "playCap": 6,
+        "selected": null,
+        "pruned": [],
+        "truncated": false,
+        "attempts": [
+          {
+            "nanos": 46039506,
+            "round": 0,
+            "candidate": 0,
+            "scored": false
+          },
+          {
+            "nanos": 71879839,
+            "round": 0,
+            "candidate": 1,
+            "scored": true
+          },
+          {
+            "nanos": 232468167,
+            "round": 0,
+            "candidate": 2,
+            "scored": true
+          },
+          {
+            "nanos": 75299805,
+            "round": 1,
+            "candidate": 1,
+            "scored": true
+          },
+          {
+            "nanos": 229058126,
+            "round": 1,
+            "candidate": 2,
+            "scored": true
+          }
+        ]
+      },
+      "comparison": "FALLBACK",
+      "pairedRounds": null
+    },
+    {
+      "turn": 32,
+      "seat": 1,
+      "mode": "MAIN",
+      "budgetNanos": 450000000,
+      "limitNanos": 900000000,
+      "gate": "ALLOWED",
+      "checkNanos": 43847997,
+      "reason": "hold",
+      "decided": true,
+      "rollouts": 4,
+      "firstStatus": "SCORED",
+      "evidence": {
+        "candidates": 2,
+        "playCap": 6,
+        "selected": 0,
+        "pruned": [
+          1
+        ],
+        "truncated": false,
+        "attempts": [
+          {
+            "nanos": 43687602,
+            "round": 0,
+            "candidate": 0,
+            "scored": true
+          },
+          {
+            "nanos": 83259677,
+            "round": 0,
+            "candidate": 1,
+            "scored": true
+          },
+          {
+            "nanos": 45339385,
+            "round": 1,
+            "candidate": 0,
+            "scored": true
+          },
+          {
+            "nanos": 150708603,
+            "round": 1,
+            "candidate": 1,
+            "scored": true
+          }
+        ]
+      },
+      "comparison": "PRUNED_PAIR",
+      "pairedRounds": 2
+    },
+    {
+      "turn": 32,
+      "seat": 1,
+      "mode": "MAIN",
+      "budgetNanos": 450000000,
+      "limitNanos": 900000000,
+      "gate": "ALLOWED",
+      "checkNanos": 68155978,
+      "reason": "kept-heuristic",
+      "decided": true,
+      "rollouts": 6,
+      "firstStatus": "SCORED",
+      "evidence": {
+        "candidates": 3,
+        "playCap": 6,
+        "selected": 0,
+        "pruned": [
+          2
+        ],
+        "truncated": false,
+        "attempts": [
+          {
+            "nanos": 65352801,
+            "round": 0,
+            "candidate": 0,
+            "scored": true
+          },
+          {
+            "nanos": 35430028,
+            "round": 0,
+            "candidate": 1,
+            "scored": true
+          },
+          {
+            "nanos": 81066188,
+            "round": 0,
+            "candidate": 2,
+            "scored": true
+          },
+          {
+            "nanos": 59238677,
+            "round": 1,
+            "candidate": 0,
+            "scored": true
+          },
+          {
+            "nanos": 28790302,
+            "round": 1,
+            "candidate": 1,
+            "scored": true
+          },
+          {
+            "nanos": 46954737,
+            "round": 1,
+            "candidate": 2,
+            "scored": true
+          }
+        ]
+      },
+      "comparison": "PAIRED",
+      "pairedRounds": 2
+    },
+    {
+      "turn": 34,
+      "seat": 1,
+      "mode": "MAIN",
+      "budgetNanos": 450000000,
+      "limitNanos": 900000000,
+      "gate": "ALLOWED",
+      "checkNanos": 236802000,
+      "reason": "kept-heuristic",
+      "decided": true,
+      "rollouts": 2,
+      "firstStatus": "SCORED",
+      "evidence": {
+        "candidates": 4,
+        "playCap": 7,
+        "selected": 0,
+        "pruned": [],
+        "truncated": false,
+        "attempts": [
+          {
+            "nanos": 233532934,
+            "round": 0,
+            "candidate": 0,
+            "scored": true
+          },
+          {
+            "nanos": 52824656,
+            "round": 0,
+            "candidate": 1,
+            "scored": true
+          }
+        ]
+      },
+      "comparison": "PAIRED",
+      "pairedRounds": 1
+    },
+    {
+      "turn": 34,
+      "seat": 1,
+      "mode": "MAIN",
+      "budgetNanos": 450000000,
+      "limitNanos": 900000000,
+      "gate": "ALLOWED",
+      "checkNanos": 45362564,
+      "reason": "target-override",
+      "decided": true,
+      "rollouts": 4,
+      "firstStatus": "SCORED",
+      "evidence": {
+        "candidates": 2,
+        "playCap": 6,
+        "selected": 1,
+        "pruned": [
+          0
+        ],
+        "truncated": false,
+        "attempts": [
+          {
+            "nanos": 44843592,
+            "round": 0,
+            "candidate": 0,
+            "scored": true
+          },
+          {
+            "nanos": 155183980,
+            "round": 0,
+            "candidate": 1,
+            "scored": true
+          },
+          {
+            "nanos": 56484321,
+            "round": 1,
+            "candidate": 0,
+            "scored": true
+          },
+          {
+            "nanos": 133414128,
+            "round": 1,
+            "candidate": 1,
+            "scored": true
+          }
+        ]
+      },
+      "comparison": "PRUNED_PAIR",
+      "pairedRounds": 2
+    },
+    {
+      "turn": 34,
+      "seat": 1,
+      "mode": "MAIN",
+      "budgetNanos": 450000000,
+      "limitNanos": 900000000,
+      "gate": "ALLOWED",
+      "checkNanos": 105293146,
+      "reason": "kept-heuristic",
+      "decided": true,
+      "rollouts": 4,
+      "firstStatus": "SCORED",
+      "evidence": {
+        "candidates": 4,
+        "playCap": 6,
+        "selected": 0,
+        "pruned": [],
+        "truncated": false,
+        "attempts": [
+          {
+            "nanos": 97872325,
+            "round": 0,
+            "candidate": 0,
+            "scored": true
+          },
+          {
+            "nanos": 57851520,
+            "round": 0,
+            "candidate": 1,
+            "scored": true
+          },
+          {
+            "nanos": 104617221,
+            "round": 0,
+            "candidate": 2,
+            "scored": true
+          },
+          {
+            "nanos": 158904582,
+            "round": 0,
+            "candidate": 3,
+            "scored": true
+          }
+        ]
+      },
+      "comparison": "PAIRED",
+      "pairedRounds": 1
+    }
+  ],
+  "verifiedSearch": {
+    "started": 18,
+    "returned": 18,
+    "rollouts": 40,
+    "decidedByRollouts": 8,
+    "returnedReasons": {
+      "override": 1,
+      "heuristic-unsimulatable": 1,
+      "too-slow": 9,
+      "target-override": 1,
+      "kept-heuristic": 5,
+      "hold": 1
+    }
+  }
+}

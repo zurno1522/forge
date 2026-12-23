@@ -2446,13 +2446,15 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    benchmark and a strict reader. Reconcile with existing counters,
    test real paired and unscored alternatives and keep older progress
    versions readable. No changes to normal games or training exports.
-3. **ST3 selected.** Review one ST68 development replay (0/0 candidate)
-   at existing limits. Verify its receipt and reconcile the report
-   with the emitted records. Preserve the historical outcome.
-4. **ST4 proposed.** Count actual opportunities bypassed during pauses
+3. **ST3 complete for one [development replay](Adaptive-Search-Budgeting.md#f4-e4-t5-st3--development-replay-review).**
+   All 18 returns and 40 attempts reconciled. Closed the ST2 gap
+   distinguishing two comparisons followed by pruning from failures.
+4. **ST4 next.** Count actual opportunities bypassed during pauses
    or exhausted turn budgets. Separate ineligible, forced and empty
-   decisions. Coordinate post-search fallback and execution evidence
+   decisions. Check the zero-pair loyalty exception and separate
+   post-search fallback from selection. Coordinate execution evidence
    with F1 and F2 before drawing conclusions about actions taken.
 5. **ST5 proposed.** Calibrate a bounded comparison and deepening
    trial after coverage review. Compare against fixed limits on
-   matched assignments. Include realized depth and measurement cost.
+   matched assignments. Include realized depth, time past cooperative
+   deadlines and measurement cost.
