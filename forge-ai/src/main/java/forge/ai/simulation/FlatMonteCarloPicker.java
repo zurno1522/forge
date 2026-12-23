@@ -555,6 +555,8 @@ public final class FlatMonteCarloPicker {
         final int bonus0 = approved.isEmpty() && prebuilt == null ? cfg.heuristicBonus / 4 : cfg.heuristicBonus;
         final List<Candidate> cands = prebuilt != null ? prebuilt : buildCandidates(player, approved, extras, cfg, revalidate, mode);
         final long buildNanos = System.nanoTime() - start;
+        final SearchEvidence evidence = timing == null ? null : timing.evidence;
+        if (evidence != null) { evidence.candidates = cands.size(); }
         if (timing != null) { timing.buildNanos = buildNanos; }
         if (cands.size() < 2) {
             return Result.keepHeuristic(heuristicChoice, "single-candidate");
@@ -575,6 +577,7 @@ public final class FlatMonteCarloPicker {
         final long baseSeed = MyRandom.getRandom().nextLong();
 
         final int playoutPlays = playoutLength(player, cfg);
+        if (evidence != null) { evidence.playCap = playoutPlays; }
         final int n = cands.size();
         // One setting for every line of this decision, so that the lines are compared like with like.
         final Config rcfg = cfg.forDecision(n);
@@ -641,6 +644,7 @@ public final class FlatMonteCarloPicker {
                 final Long value = !aimed ? null : rollout(player, cand, seed, rcfg, playoutPlays, mode, first);
                 final long end = System.nanoTime();
                 if (stages != null) { stages.transition(null, end); }
+                if (evidence != null) { evidence.record(r, c, end - t0, value != null); }
                 maxRolloutNanos = Math.max(maxRolloutNanos, end - t0);
                 rollouts++;
                 if (rollouts == 1 && timing != null) {
@@ -665,6 +669,7 @@ public final class FlatMonteCarloPicker {
                         // This line wins the game outright: nothing needs comparing, and waiting only wastes time.
                         final Result winning = new Result(cand.sa, false, true, Math.max(evaluated, c + 1), rollouts,
                                 System.nanoTime() - start, "wins", prunedCount, cand.target);
+                        if (evidence != null) { evidence.select(c, pruned); }
                         winning.attackers = cand.attackers;
                         return winning;
                     }
@@ -772,6 +777,7 @@ public final class FlatMonteCarloPicker {
                     + player.getGame().getPhaseHandler().getTurn() + " " + player.getGame().getPhaseHandler().getPhase() + ")");
         }
         final Result decided = new Result(chosen.sa, chosen.isHold(), true, evaluated, rollouts, elapsed, reason, prunedCount, chosen.target);
+        if (evidence != null) { evidence.select(best, pruned); }
         decided.attackers = chosen.attackers;
         return decided;
     }
@@ -1797,7 +1803,10 @@ public final class FlatMonteCarloPicker {
         try {
             final List<Candidate> cands = buildAttackCandidates(player, combat);
             if (cands.size() < 2) {
-                if (timing != null) { timing.buildNanos = System.nanoTime() - start; }
+                if (timing != null) {
+                    timing.buildNanos = System.nanoTime() - start;
+                    if (timing.evidence != null) { timing.evidence.candidates = cands.size(); }
+                }
                 return Result.keepHeuristic(null, "single-candidate");
             }
             return chooseImpl(player, new ArrayList<>(), new ArrayList<>(), cfg, null, start, Mode.ATTACK, cands, timing);

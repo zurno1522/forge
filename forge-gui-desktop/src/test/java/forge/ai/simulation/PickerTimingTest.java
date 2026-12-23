@@ -9,6 +9,7 @@ import org.testng.annotations.Test;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
@@ -116,12 +117,22 @@ public class PickerTimingTest extends FlatMcTestBase {
         Assert.assertSame(result.choice, bears);
 
         // Reverse the order so the first-attempt diagnostic covers the affordable play.
-        final PickerTiming reversed = new PickerTiming(true);
+        final PickerTiming reversed = new PickerTiming(true, true);
         final var control = FlatMonteCarloPicker.choose(ai, List.of(elves, bears), List.of(),
                 cfg, sa -> true, FlatMonteCarloPicker.Mode.MAIN, reversed);
         reversed.finish(control);
         Assert.assertEquals(reversed.firstStatus, "SCORED");
         Assert.assertSame(control.choice, elves);
+        // Two attempts, only one usable score. The native flag alone cannot establish a comparison.
+        Assert.assertTrue(control.decidedByRollouts);
+        Assert.assertFalse(timing.snapshot().containsKey("evidence"));
+        final var evidence = (Map<?, ?>) reversed.snapshot().get("evidence");
+        Assert.assertEquals(evidence.get("candidates"), 2);
+        Assert.assertEquals(evidence.get("selected"), 0);
+        final var attempts = (List<?>) evidence.get("attempts");
+        Assert.assertEquals(attempts.size(), 2);
+        Assert.assertEquals(((Map<?, ?>) attempts.get(0)).get("scored"), true);
+        Assert.assertEquals(((Map<?, ?>) attempts.get(1)).get("scored"), false);
         Assert.assertFalse(forest.isTapped());
         Assert.assertTrue(bears.getHostCard().isInZone(ZoneType.Hand));
         Assert.assertTrue(elves.getHostCard().isInZone(ZoneType.Hand));

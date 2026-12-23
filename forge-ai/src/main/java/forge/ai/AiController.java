@@ -2942,14 +2942,19 @@ public class AiController {
         private final Map<String, Long> reasons = new TreeMap<>();
 
         private List<PickerTiming> timings;
-        private boolean profileStages;
+        private boolean profileStages, recordEvidence;
 
         public void enableTiming() {
             enableTiming(false);
         }
 
         public void enableTiming(boolean stages) {
+            enableTiming(stages, false);
+        }
+
+        public void enableTiming(boolean stages, boolean evidence) {
             profileStages = stages;
+            recordEvidence = evidence;
             timings = new ArrayList<>();
         }
 
@@ -2991,7 +2996,7 @@ public class AiController {
     private PickerTiming beginBenchmarkSearch() {
         if (benchmarkActivity == null) { return null; }
         benchmarkActivity.started++;
-        return benchmarkActivity.timings == null ? null : new PickerTiming(benchmarkActivity.profileStages);
+        return benchmarkActivity.timings == null ? null : new PickerTiming(benchmarkActivity.profileStages, benchmarkActivity.recordEvidence);
     }
 
     private void recordSearchResult(final FlatMonteCarloPicker.Result result, final PickerTiming timing) {

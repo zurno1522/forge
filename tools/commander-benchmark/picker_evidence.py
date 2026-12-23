@@ -1,0 +1,99 @@
+"""Validate V4 picker observations and classify the evidence behind a recommendation."""
+from collections import Counter, defaultdict
+
+FIELDS = {"candidates", "playCap", "selected", "pruned", "attempts", "truncated"}
+ATTEMPT = {"round", "candidate", "nanos", "scored"}
+DECISIONS = {"hold", "kept-heuristic", "override", "target-override", "wins"}
+FALLBACKS = {"single-candidate", "too-slow", "no-time", "low-memory", "heuristic-unsimulatable",
+             "deadline", "error"}
+MAX_ATTEMPTS = 256
+
+
+def count(value):
+    return type(value) is int and 0 <= value < 2**31
+
+
+def classify(call):
+    """Use completed common rounds. A selection here does not establish execution."""
+    data = call["evidence"]
+    if not isinstance(data, dict) or data.keys() != FIELDS:
+        raise ValueError("unexpected picker evidence fields")
+    width, cap, selected = data["candidates"], data["playCap"], data["selected"]
+    attempts, pruned, truncated = data["attempts"], data["pruned"], data["truncated"]
+    reason = call["reason"]
+    interrupted = reason in ("error", "deadline")
+    if (reason not in DECISIONS | FALLBACKS or call["decided"] != (reason in DECISIONS)
+            or (selected is not None) != call["decided"]
+            or (width is None and not interrupted) or (width is not None and not count(width))
+            or (cap is not None and not count(cap))
+            or not isinstance(attempts, list) or type(truncated) is not bool
+            or len(attempts) > MAX_ATTEMPTS or (truncated and len(attempts) != MAX_ATTEMPTS)
+            or not isinstance(pruned, list) or (pruned and (selected is None or truncated))):
+        raise ValueError("invalid picker evidence")
+    if (any(not count(i) or i >= (width or 0) for i in pruned)
+            or len(pruned) != len(set(pruned))
+            or (selected is not None and (not count(selected) or selected >= width))
+            or (reason == "kept-heuristic" and selected != 0)
+            or (reason in ("override", "target-override") and selected == 0)
+            or (not interrupted and (width < 2) != (reason == "single-candidate"))
+            or (attempts and ((width or 0) < 2 or cap is None))
+            or (not interrupted and (len(attempts) != min(call["rollouts"], MAX_ATTEMPTS)
+                                     or truncated != (call["rollouts"] > MAX_ATTEMPTS)))):
+        raise ValueError("inconsistent picker evidence")
+    scores = Counter()
+    failed = set()
+    previous = (-1, -1)
+    for a in attempts:
+        if not isinstance(a, dict) or a.keys() != ATTEMPT:
+            raise ValueError("unexpected attempt fields")
+        r, c, nanos = a["round"], a["candidate"], a["nanos"]
+        if (not count(r) or not count(c) or c >= width or type(nanos) is not int or not 0 <= nanos < 2**63
+                or type(a["scored"]) is not bool or (r, c) <= previous
+                or (r == 0 and c != previous[1] + 1) or c in failed or scores[c] != r):
+            raise ValueError("invalid attempt order or cost")
+        previous = r, c
+        if a["scored"]:
+            scores[c] += 1
+        else:
+            failed.add(c)
+    if (not interrupted and (bool(attempts) != (call["firstNanos"] is not None)
+            or (len(attempts) >= 2) != (call["gate"] == "ALLOWED")
+            or (reason == "heuristic-unsimulatable" and 0 not in failed and not truncated)
+            or (reason in DECISIONS - {"wins"} and len(attempts) < 2))):
+        raise ValueError("attempts disagree with picker outcome")
+    if attempts and (attempts[0]["nanos"] != call["firstNanos"]
+                     or attempts[0]["scored"] != (call["firstStatus"] == "SCORED")):
+        raise ValueError("first attempt disagrees with evidence")
+    if len(attempts) >= 2 and call["gate"] != "ALLOWED":
+        raise ValueError("second attempt without admission")
+    if truncated:
+        return "TRUNCATED", None
+    if interrupted:
+        # The picker discards returned counters on a propagated exception.
+        return "INTERRUPTED", None
+    if reason == "single-candidate":
+        return "NO_COMPARISON", None
+    if selected is None:
+        return "FALLBACK", None
+    if reason == "wins":
+        if attempts[-1]["candidate"] != selected or not attempts[-1]["scored"]:
+            raise ValueError("win disagrees with final attempt")
+        return "IMMEDIATE_WIN", None
+    if not scores[selected]:
+        return "UNSCORED_SELECTION", 0
+    if any(i in failed or not scores[i] for i in pruned):
+        raise ValueError("pruned line lacks usable scores")
+    # No line re-enters after failing or being pruned. Scores therefore start in round zero.
+    live = {i: n for i, n in scores.items() if i not in failed and i not in pruned}
+    opponent = live.get(0, 0) if selected else max((n for i, n in live.items() if i), default=0)
+    pairs = min(live.get(selected, 0), opponent)
+    return ("PAIRED" if pairs else "NO_LIVE_PAIR"), pairs
+
+
+def summarize(calls):
+    counts = Counter()
+    modes = defaultdict(Counter)
+    for call in calls:
+        counts[call["comparison"]] += 1
+        modes[call["mode"]][call["comparison"]] += 1
+    return {"counts": dict(counts), "byMode": {mode: dict(rows) for mode, rows in modes.items()}}

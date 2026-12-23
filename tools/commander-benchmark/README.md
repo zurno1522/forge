@@ -673,3 +673,39 @@ on first attempts that led to time stops. `atCommonLimit` restricts
 the comparison to the most frequent non-null limit in that group.
 Check that limits match before comparing groups. No timing is imputed
 for hypothetical second attempts.
+
+### Inspect the evidence behind a picker recommendation
+
+In a separate development configuration, add
+`-Dforge.benchmark.searchEvidence=true` to javaCommand before freezing
+the plan. This selects COMMANDER_PROGRESS_V4 and includes the V3 stage
+timings. Use a new run root and the existing reader.
+
+```bash
+python3 -B tools/commander-benchmark/progress_report.py plan.json runs > progress.json
+```
+
+Under each game's progress.pickerTiming, comparisons groups the calls
+by evidence and mode. Each call carries its original reason, decided
+flag, derived comparison and pairedRounds. The evidence object contains
+the number of constructed candidates, playCap per simulated follow-up
+loop, selected index for rollout decisions, pruned indices at selection
+and up to 256 completed attempts in round order. Each attempt records
+a zero-based candidate index and round, duration in nanoseconds and
+whether a score was produced. Index zero is the picker baseline. Indices
+reset per call. No actions or raw evaluations are exposed.
+
+- PAIRED counts rounds shared with the baseline, or the best sampled
+  surviving challenger when the baseline was selected. A line that
+  later failed or was pruned is excluded from this conservative count.
+- NO_LIVE_PAIR and UNSCORED_SELECTION flag insufficient comparison
+  evidence even if decided is true. A pruned line can have had scores.
+- IMMEDIATE_WIN denotes a shortcut in a simulation. FALLBACK and
+  NO_COMPARISON preserve the original reason. INTERRUPTED can retain
+  finished attempts even when the native picker reset its result counts.
+  TRUNCATED marks the capture bound. Neither establishes a preference.
+
+Older versions have no comparisons field. Check finalSearchVerified
+before aggregating and keep partial observations separate. A verified
+final counter does not authenticate the individual diagnostic rows or
+identify an execution. See the [design](../../docs/Development/learning/Adaptive-Search-Budgeting.md).

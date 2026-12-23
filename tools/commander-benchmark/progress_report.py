@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
+import picker_evidence
 import rollout_stages
 from picker_cost import interval, summarize_calls
 from report import parent_attempts, valid_seat
@@ -21,7 +22,7 @@ def count(value):
     return value
 
 
-def check_counters(rows, slot, previous, calls, turn, elapsed, staged):
+def check_counters(rows, slot, previous, calls, turn, elapsed, staged, evidence=False):
     check_activity(rows, slot)
     current = {}
     fields = {"seat", "priorityCalls", "search"}
@@ -39,7 +40,7 @@ def check_counters(rows, slot, previous, calls, turn, elapsed, staged):
         if any(totals.get(k, 0) < n for k, n in previous.get(seat, {}).items()):
             raise ValueError("progress counters decreased")
         if calls is not None:
-            calls.extend(interval(row, previous.get(seat, {}), totals, turn, elapsed, staged=staged))
+            calls.extend(interval(row, previous.get(seat, {}), totals, turn, elapsed, staged=staged, evidence=evidence))
         current[seat] = totals
     return current
 
@@ -62,7 +63,7 @@ def read_progress(path, plan_id, slot, start, terminal=None):
                 break
             row = json.loads(line, object_pairs_hook=unique_fields)
             if (not isinstance(row, dict) or row.keys() != FIELDS
-                    or row["version"] not in ("COMMANDER_PROGRESS_V1", "COMMANDER_PROGRESS_V2", "COMMANDER_PROGRESS_V3")
+                    or row["version"] not in ("COMMANDER_PROGRESS_V1", "COMMANDER_PROGRESS_V2", "COMMANDER_PROGRESS_V3", "COMMANDER_PROGRESS_V4")
                     or (last and last["version"] != row["version"])
                     or row["planDigest"] != plan_id or row["id"] != slot["id"]):
                 raise ValueError("unexpected or foreign progress snapshot")
@@ -72,7 +73,8 @@ def read_progress(path, plan_id, slot, start, terminal=None):
             if last is None and row["version"] != "COMMANDER_PROGRESS_V1":
                 calls = []
             previous = check_counters(row["activity"], slot, previous, calls, turns, now - elapsed,
-                                      row["version"] == "COMMANDER_PROGRESS_V3")
+                                      row["version"] in ("COMMANDER_PROGRESS_V3", "COMMANDER_PROGRESS_V4"),
+                                      row["version"] == "COMMANDER_PROGRESS_V4")
             elapsed, cost = now, written
             turn, seat = count(row["turn"]), count(row["seat"])
             if row["kind"] == "TURN_BEGAN":
@@ -95,7 +97,9 @@ def read_progress(path, plan_id, slot, start, terminal=None):
               "finalSearchVerified": finished and terminal is not None, "lastSnapshot": last}
     if calls is not None:
         result["pickerTiming"] = summarize_calls(calls)
-        if last["version"] == "COMMANDER_PROGRESS_V3":
+        if last["version"] == "COMMANDER_PROGRESS_V4":
+            result["pickerTiming"]["comparisons"] = picker_evidence.summarize(calls)
+        if last["version"] in ("COMMANDER_PROGRESS_V3", "COMMANDER_PROGRESS_V4"):
             result["pickerTiming"]["stagesByStatus"] = rollout_stages.summarize(calls)
     return result
 

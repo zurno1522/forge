@@ -1,6 +1,7 @@
 """Account for per-call picker observations between original-game progress snapshots."""
 from collections import Counter
 
+import picker_evidence
 import rollout_stages
 from resource_report import distribution
 
@@ -9,9 +10,11 @@ FIELDS = {"mode", "requestedNanos", "budgetNanos", "limitNanos", "buildNanos", "
 FIRST = {"SCORED", "REVALIDATION_FAILED", "TARGET_FAILED", "NO_SCORE", "ROLLOUT_LIMIT", "ERROR"}
 
 
-def measure(call, *, staged=False):
+def measure(call, *, staged=False, evidence=False):
     """Reconstruct the second-candidate projection from the picker's actual clock readings."""
     fields = FIELDS | {"stages"} if staged else FIELDS
+    if evidence:
+        fields = fields | {"evidence"}
     first_statuses = FIRST | {"AI_DEADLINE"} if staged else FIRST
     if (not isinstance(call, dict) or call.keys() != fields
             or call["mode"] not in {"MAIN", "ATTACK", "RESPOND", "END_STEP", "BLOCKED"}
@@ -51,15 +54,17 @@ def measure(call, *, staged=False):
         result.update(projectedNanos=projected, remainingNanos=limit - check, marginNanos=limit - projected)
     if staged:
         rollout_stages.validate(call)
+    if evidence:
+        result["comparison"], result["pairedRounds"] = picker_evidence.classify(call)
     return result
 
 
-def interval(row, previous, totals, turn, elapsed, *, staged=False):
+def interval(row, previous, totals, turn, elapsed, *, staged=False, evidence=False):
     """The cumulative seat counters must equal the previous counters plus exactly these returns."""
     calls = row["pickerCalls"]
     if not isinstance(calls, list):
         raise ValueError("missing picker observations")
-    observed = [dict(measure(call, staged=staged), seat=row["seat"], turn=turn) for call in calls]
+    observed = [dict(measure(call, staged=staged, evidence=evidence), seat=row["seat"], turn=turn) for call in calls]
     # The check includes build and first attempt. The projected second attempt need never run.
     minimum = 0
     for call in observed:
@@ -68,6 +73,8 @@ def interval(row, previous, totals, turn, elapsed, *, staged=False):
         else:
             start = call["stages"]["startOffsetNanos"] if call.get("stages") else call["buildNanos"]
             minimum += (start or 0) + (call["firstNanos"] or 0)
+        if evidence:
+            minimum += sum(a["nanos"] for a in call["evidence"]["attempts"][1:])
     if minimum > elapsed:
         raise ValueError("picker observations exceed turn interval")
     reasons = Counter(call["reason"] for call in observed)

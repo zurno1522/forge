@@ -47,7 +47,7 @@ public class RolloutTimingTest extends FlatMcTestBase {
         final var cfg = new FlatMonteCarloPicker.Config();
         cfg.targetVariants = 0;
         cfg.considerHolding = false;
-        final var timing = new PickerTiming(true);
+        final var timing = new PickerTiming(true, true);
         final var result = FlatMonteCarloPicker.choose(ai, plays, List.of(), cfg, sa -> {
             final Object token = AITimeoutTracker.arm(System.nanoTime(), false);
             try {
@@ -59,6 +59,8 @@ public class RolloutTimingTest extends FlatMcTestBase {
         }, FlatMonteCarloPicker.Mode.MAIN, timing);
         timing.finish(result);
         Assert.assertSame(result.choice, plays.get(0));
+        Assert.assertEquals(timing.evidence.snapshot().get("attempts"), List.of());
+        Assert.assertNull(timing.evidence.snapshot().get("selected"));
         Assert.assertEquals(result.reason, "deadline");
         Assert.assertEquals(result.rollouts, 0);
         Assert.assertEquals(timing.firstStatus, "AI_DEADLINE");
@@ -87,11 +89,23 @@ public class RolloutTimingTest extends FlatMcTestBase {
         cfg.rolloutsPerCandidate = 1;
         cfg.pruning = false;
         cfg.budgetNanos = TimeUnit.SECONDS.toNanos(30);
-        final var timing = new PickerTiming(true);
+        final var timing = new PickerTiming(true, true);
         final var result = FlatMonteCarloPicker.choose(ai, plays, List.of(), cfg, null,
                 FlatMonteCarloPicker.Mode.MAIN, timing);
         timing.finish(result);
         Assert.assertEquals(result.rollouts, 2);
+        final var evidence = timing.evidence.snapshot();
+        final var attempts = (List<?>) evidence.get("attempts");
+        Assert.assertEquals(attempts.size(), 2);
+        for (int i = 0; i < attempts.size(); i++) {
+            final var attempt = (Map<?, ?>) attempts.get(i);
+            Assert.assertEquals(attempt.get("round"), 0);
+            Assert.assertEquals(attempt.get("candidate"), i);
+            Assert.assertEquals(attempt.get("scored"), true);
+            Assert.assertTrue((long) attempt.get("nanos") > 0);
+        }
+        Assert.assertEquals(((Map<?, ?>) attempts.get(0)).get("nanos"), timing.firstNanos);
+        Assert.assertSame(plays.get((int) evidence.get("selected")), result.choice);
         Assert.assertEquals(timing.firstStatus, "SCORED");
         Assert.assertEquals(ai.getCardsIn(ZoneType.Hand).size(), 2);
         final var times = (Map<?, ?>) timing.stages.snapshot().get("nanos");

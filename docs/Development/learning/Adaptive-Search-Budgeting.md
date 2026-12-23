@@ -82,3 +82,25 @@ actions were offered. Missing invocations during pauses, matching
 recommendations to committed plays and measuring actual simulated
 depth require additional evidence before treating the report as
 decision coverage for a learner.
+
+## F4-E4-T5-ST2 · Picker evidence review
+
+[Optional V4 progress](../../../tools/commander-benchmark/README.md#inspect-the-evidence-behind-a-picker-recommendation)
+uses the existing attempt clocks. No extra game queries, random draws
+or deadlines. Candidate and round indices expire at the picker return.
+The reader checks order, score availability, cumulative counts and
+the minimum duration covered by the containing snapshot. Historical
+decidedByRollouts totals retain their original meaning.
+
+A native test with one Forest and two creatures confirmed that Llanowar
+Elves scored and Grizzly Bears could not be paid for. In that order
+the picker returned decidedByRollouts with one usable line. The reverse
+order yielded heuristic-unsimulatable. Two playable Bears scored under
+the same seed in a separate test. All eight focused Java cases passed.
+Reader tests distinguish later invalidation, interrupted and partial
+evidence, and reject out-of-order or impossible observations.
+
+**Gap review.** No action should receive a preference label from this
+stream alone. It records only returned picker calls. ST4 must also
+address unobserved opportunities and post-search changes. ST5 retains
+actual depth and cost calibration. Decision timers remain unchanged.

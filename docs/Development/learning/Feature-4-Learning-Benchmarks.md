@@ -2442,7 +2442,7 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
 1. **ST1 complete for design.** Source review found that attempted
    candidates and decidedByRollouts cannot establish a scored pair.
    A failed challenger can leave the first line alone in the race.
-2. **ST2 selected.** Add opt-in per-call evidence to the dedicated
+2. **ST2 complete.** Added opt-in per-call evidence to the dedicated
    benchmark and a strict reader. Reconcile with existing counters,
    test real paired and unscored alternatives and keep older progress
    versions readable. No changes to normal games or training exports.

@@ -182,7 +182,7 @@ existing snapshots. ST5 and ST6 used synthetic trials.
    and acceptable missingness with the owner before confirmation.
 
 **F4-E4-T5 selected first.** [Adaptive search budgeting](Adaptive-Search-Budgeting.md)
-starts with the ST1 evidence contract, ST2 picker measurement and
+has the ST1 contract and [ST2 picker measurement](Adaptive-Search-Budgeting.md#f4-e4-t5-st2--picker-evidence-review). Continue with
 ST3 review of ST68 slot 0/0 candidate in a separate development run.
 Keep fixed budgets and the original campaign. Prioritize ST4 search
 availability before ST5 adaptive trials. F4-E4-T1-ST72 retains combat

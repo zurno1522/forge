@@ -6,6 +6,7 @@ import java.util.Map;
 /** Optional diagnostics for a single original-controller search. No game objects or labels retained. */
 public final class PickerTiming {
     final RolloutTiming stages;
+    final SearchEvidence evidence;
     private FlatMonteCarloPicker.Mode mode;
     private long requestedNanos;
     Long buildNanos, budgetNanos, limitNanos, firstNanos, checkNanos;
@@ -20,7 +21,12 @@ public final class PickerTiming {
     }
 
     public PickerTiming(boolean profileStages) {
-        stages = profileStages ? new RolloutTiming() : null;
+        this(profileStages, false);
+    }
+
+    public PickerTiming(boolean profileStages, boolean recordEvidence) {
+        stages = profileStages || recordEvidence ? new RolloutTiming() : null;
+        evidence = recordEvidence ? new SearchEvidence() : null;
     }
 
     void begin(FlatMonteCarloPicker.Mode mode, long requestedNanos) {
@@ -51,6 +57,7 @@ public final class PickerTiming {
         row.put("firstStatus", firstStatus);
         row.put("checkNanos", checkNanos);
         if (stages != null) { row.put("stages", firstNanos == null ? null : stages.snapshot()); }
+        if (evidence != null) { row.put("evidence", evidence.snapshot()); }
         row.put("gate", gate);
         row.put("reason", reason);
         row.put("rollouts", rollouts);

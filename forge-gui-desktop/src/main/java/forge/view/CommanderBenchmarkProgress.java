@@ -18,9 +18,10 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
     private final String slot;
     private final Map<Integer, AiController.BenchmarkSearchActivity> activity;
     enum Detail {
-        OFF, TURN, SEARCH, STAGES;
+        OFF, TURN, SEARCH, STAGES, EVIDENCE;
 
         static Detail configured() {
+            if (Boolean.getBoolean("forge.benchmark.searchEvidence")) { return EVIDENCE; }
             if (Boolean.getBoolean("forge.benchmark.rolloutStages")) { return STAGES; }
             if (Boolean.getBoolean("forge.benchmark.searchTiming")) { return SEARCH; }
             return Boolean.getBoolean("forge.benchmark.progress") ? TURN : OFF;
@@ -41,14 +42,16 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
     CommanderBenchmarkProgress(Path output, String planDigest, String slot,
                                Map<Integer, AiController.BenchmarkSearchActivity> activity, Detail detail) {
         this.detail = detail;
-        timed = detail == Detail.SEARCH || detail == Detail.STAGES;
+        timed = detail == Detail.SEARCH || detail == Detail.STAGES || detail == Detail.EVIDENCE;
         this.planDigest = planDigest;
         this.slot = slot;
         this.activity = activity;
         if (detail != Detail.OFF) {
             try {
                 out = Files.newBufferedWriter(output.resolveSibling("progress.jsonl"), StandardOpenOption.CREATE_NEW);
-                if (timed) { activity.values().forEach(counter -> counter.enableTiming(detail == Detail.STAGES)); }
+                if (timed) {
+                    activity.values().forEach(counter -> counter.enableTiming(detail != Detail.SEARCH, detail == Detail.EVIDENCE));
+                }
             } catch (IOException | RuntimeException error) {
                 disable(error);
             }
@@ -89,8 +92,12 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
             if (timed) { row.put("pickerCalls", counter.drainTimings()); }
             rows.add(row);
         });
-        final String version = detail == Detail.STAGES ? "COMMANDER_PROGRESS_V3"
-                : timed ? "COMMANDER_PROGRESS_V2" : "COMMANDER_PROGRESS_V1";
+        final String version = switch (detail) {
+            case EVIDENCE -> "COMMANDER_PROGRESS_V4";
+            case STAGES -> "COMMANDER_PROGRESS_V3";
+            case SEARCH -> "COMMANDER_PROGRESS_V2";
+            default -> "COMMANDER_PROGRESS_V1";
+        };
         SimulationTraceWriter.appendJson(out, Map.of(
                 "version", version, "planDigest", planDigest, "id", slot,
                 "kind", kind, "turn", turn, "seat", seat, "elapsedNanos", elapsed,
