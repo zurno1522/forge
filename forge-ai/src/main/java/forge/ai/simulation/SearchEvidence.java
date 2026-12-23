@@ -9,9 +9,26 @@ import java.util.Map;
 final class SearchEvidence {
     private static final int MAX_ATTEMPTS = 256;
 
-    private record Attempt(int round, int candidate, long nanos, boolean scored) {
+    /** Counts only explicit follow-ups in playOut and playOutResponding, including opponent loops. */
+    static final class Work {
+        final long startOffsetNanos;
+        int loops, choices, passes, submissions;
+
+        Work(long startOffsetNanos) { this.startOffsetNanos = startOffsetNanos; }
+
         Map<String, Object> snapshot() {
-            return Map.of("round", round, "candidate", candidate, "nanos", nanos, "scored", scored);
+            return Map.of("startOffsetNanos", startOffsetNanos, "loops", loops,
+                    "choices", choices, "passes", passes, "submissions", submissions);
+        }
+    }
+
+    private record Attempt(int round, int candidate, long nanos, boolean scored, Work work) {
+        Map<String, Object> snapshot() {
+            final Map<String, Object> row = Map.of("round", round, "candidate", candidate, "nanos", nanos, "scored", scored);
+            if (work == null) { return row; }
+            final var result = new LinkedHashMap<>(row);
+            result.put("work", work.snapshot());
+            return result;
         }
     }
 
@@ -21,12 +38,20 @@ final class SearchEvidence {
     private final List<Integer> pruned = new ArrayList<>();
     private boolean truncated;
 
-    void record(int round, int candidate, long nanos, boolean scored) {
+    private final boolean measureWork;
+
+    SearchEvidence(boolean measureWork) { this.measureWork = measureWork; }
+
+    Work begin(long offset) {
+        return measureWork && attempts.size() < MAX_ATTEMPTS ? new Work(offset) : null;
+    }
+
+    void record(int round, int candidate, long nanos, boolean scored, Work work) {
         if (attempts.size() == MAX_ATTEMPTS) {
             truncated = true;
             return;
         }
-        attempts.add(new Attempt(round, candidate, nanos, scored));
+        attempts.add(new Attempt(round, candidate, nanos, scored, work));
     }
 
     void select(int index, boolean[] eliminated) {

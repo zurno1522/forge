@@ -2992,7 +2992,7 @@ public class AiController {
         private final Map<String, Long> reasons = new TreeMap<>();
 
         private List<PickerTiming> timings;
-        private boolean profileStages, recordEvidence;
+        private boolean profileStages, recordEvidence, measureWork;
 
         public void enableTiming() {
             enableTiming(false);
@@ -3004,6 +3004,7 @@ public class AiController {
 
         public void enableTiming(boolean stages, boolean evidence) {
             availability = null;
+            measureWork = false;
             profileStages = stages;
             recordEvidence = evidence;
             timings = new ArrayList<>();
@@ -3011,8 +3012,9 @@ public class AiController {
 
         private BenchmarkSearchAvailability availability;
 
-        public void enableAvailability() {
+        public void enableAvailability(boolean work) {
             enableTiming(true, true);
+            measureWork = work;
             availability = new BenchmarkSearchAvailability();
         }
 
@@ -3073,7 +3075,8 @@ public class AiController {
     private PickerTiming beginBenchmarkSearch() {
         if (benchmarkActivity == null) { return null; }
         benchmarkActivity.started++;
-        return benchmarkActivity.timings == null ? null : new PickerTiming(benchmarkActivity.profileStages, benchmarkActivity.recordEvidence);
+        return benchmarkActivity.timings == null ? null : new PickerTiming(
+                benchmarkActivity.profileStages, benchmarkActivity.recordEvidence, benchmarkActivity.measureWork);
     }
 
     private void recordSearchResult(final FlatMonteCarloPicker.Result result, final PickerTiming timing, final String route) {

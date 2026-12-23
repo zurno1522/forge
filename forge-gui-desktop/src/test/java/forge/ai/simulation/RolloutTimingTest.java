@@ -89,7 +89,7 @@ public class RolloutTimingTest extends FlatMcTestBase {
         cfg.rolloutsPerCandidate = 1;
         cfg.pruning = false;
         cfg.budgetNanos = TimeUnit.SECONDS.toNanos(30);
-        final var timing = new PickerTiming(true, true);
+        final var timing = new PickerTiming(true, true, true);
         final var result = FlatMonteCarloPicker.choose(ai, plays, List.of(), cfg, null,
                 FlatMonteCarloPicker.Mode.MAIN, timing);
         timing.finish(result);
@@ -103,6 +103,17 @@ public class RolloutTimingTest extends FlatMcTestBase {
             Assert.assertEquals(attempt.get("candidate"), i);
             Assert.assertEquals(attempt.get("scored"), true);
             Assert.assertTrue((long) attempt.get("nanos") > 0);
+            // Each Bear uses all the mana in its own copy. Both main phases pass.
+            final var work = (Map<?, ?>) attempt.get("work");
+            Assert.assertEquals(work.get("loops"), 2);
+            Assert.assertEquals(work.get("choices"), 2);
+            Assert.assertEquals(work.get("passes"), 2);
+            Assert.assertEquals(work.get("submissions"), 0);
+            if (i == 0) {
+                Assert.assertEquals(work.get("startOffsetNanos"), timing.stages.snapshot().get("startOffsetNanos"));
+            } else {
+                Assert.assertTrue((long) work.get("startOffsetNanos") >= timing.checkNanos);
+            }
         }
         Assert.assertEquals(((Map<?, ?>) attempts.get(0)).get("nanos"), timing.firstNanos);
         Assert.assertSame(plays.get((int) evidence.get("selected")), result.choice);
@@ -114,5 +125,20 @@ public class RolloutTimingTest extends FlatMcTestBase {
             Assert.assertTrue((long) times.get(key) > 0, key);
         }
         Assert.assertTrue(timing.firstNanos <= timing.checkNanos);
+
+        // With two more Forests the other Bear can now be played after either candidate.
+        put("Forest", 2, ai, ZoneType.Battlefield);
+        final var affordable = new PickerTiming(true, true, true);
+        final var second = FlatMonteCarloPicker.choose(ai, plays, List.of(), cfg, null,
+                FlatMonteCarloPicker.Mode.MAIN, affordable);
+        affordable.finish(second);
+        Assert.assertEquals(second.rollouts, 2);
+        for (Object attempt : (List<?>) affordable.evidence.snapshot().get("attempts")) {
+            final var work = (Map<?, ?>) ((Map<?, ?>) attempt).get("work");
+            Assert.assertEquals(work.get("submissions"), 1);
+            Assert.assertEquals(work.get("passes"), 2);
+            Assert.assertEquals(work.get("choices"), 3);
+        }
+        Assert.assertEquals(ai.getCardsIn(ZoneType.Hand).size(), 2);
     }
 }

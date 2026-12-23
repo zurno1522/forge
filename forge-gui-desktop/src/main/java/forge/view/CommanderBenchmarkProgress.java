@@ -18,9 +18,12 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
     private final String slot;
     private final Map<Integer, AiController.BenchmarkSearchActivity> activity;
     enum Detail {
-        OFF, TURN, SEARCH, STAGES, EVIDENCE, AVAILABILITY;
+        OFF, TURN, SEARCH, STAGES, EVIDENCE, AVAILABILITY, WORK;
+
+        boolean availability() { return this == AVAILABILITY || this == WORK; }
 
         static Detail configured() {
+            if (Boolean.getBoolean("forge.benchmark.searchWork")) { return WORK; }
             if (Boolean.getBoolean("forge.benchmark.searchAvailability")) { return AVAILABILITY; }
             if (Boolean.getBoolean("forge.benchmark.searchEvidence")) { return EVIDENCE; }
             if (Boolean.getBoolean("forge.benchmark.rolloutStages")) { return STAGES; }
@@ -50,8 +53,8 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
         if (detail != Detail.OFF) {
             try {
                 out = Files.newBufferedWriter(output.resolveSibling("progress.jsonl"), StandardOpenOption.CREATE_NEW);
-                if (detail == Detail.AVAILABILITY) {
-                    activity.values().forEach(AiController.BenchmarkSearchActivity::enableAvailability);
+                if (detail.availability()) {
+                    activity.values().forEach(counter -> counter.enableAvailability(detail == Detail.WORK));
                 } else if (timed) {
                     activity.values().forEach(counter -> counter.enableTiming(detail != Detail.SEARCH, detail == Detail.EVIDENCE));
                 }
@@ -93,10 +96,11 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
             row.put("priorityCalls", counter.priorityCalls());
             row.put("search", counter.snapshot());
             if (timed) { row.put("pickerCalls", counter.drainTimings()); }
-            if (detail == Detail.AVAILABILITY) { row.put("availability", counter.drainAvailability()); }
+            if (detail.availability()) { row.put("availability", counter.drainAvailability()); }
             rows.add(row);
         });
         final String version = switch (detail) {
+            case WORK -> "COMMANDER_PROGRESS_V6";
             case AVAILABILITY -> "COMMANDER_PROGRESS_V5";
             case EVIDENCE -> "COMMANDER_PROGRESS_V4";
             case STAGES -> "COMMANDER_PROGRESS_V3";

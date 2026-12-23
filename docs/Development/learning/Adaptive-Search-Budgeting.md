@@ -314,3 +314,18 @@ refusals tell us how many searches stopped while time remained. Their
 unattempted challenger costs are unknown. Observed challengers form
 a selected sample. Use matched trials before claiming recoverable
 comparisons. Do not use realized effort as a pre-decision feature.
+
+### ST5b · Work measurement protocol
+
+Before observing V6 results, select one bounded development check of
+the ST68 Doctor/Yasmin slot 0/0 candidate. Use four fresh sequential
+processes in V3, V6, V6, V3 order, all from the same jars. Keep original
+limits, policies and deck hashes. Use a clean home and output root for
+each. V3 retains the earlier stage clocks. V6 adds the per-attempt
+evidence, availability observations and follow-up counters. Retain
+timeouts, partial output and failures. Do not replace slow games.
+Compare process and match time, observed progress write time, file
+size, turn counts and search activity. This measures a small matched
+workload, with possible timing-driven divergence. It cannot isolate
+CPU cost or validate a performance threshold. Inspect scored pairs
+and play callbacks on V6 only. No change to actual search budgets.

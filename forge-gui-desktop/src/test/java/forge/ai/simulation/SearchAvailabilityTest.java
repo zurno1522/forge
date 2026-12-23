@@ -18,7 +18,7 @@ public class SearchAvailabilityTest extends FlatMcTestBase {
         put("Forest", ai, ZoneType.Hand);
         put("Island", ai, ZoneType.Hand);
         final var activity = brain().observeBenchmarkSearch();
-        activity.enableAvailability();
+        activity.enableAvailability(false);
         return activity;
     }
 
