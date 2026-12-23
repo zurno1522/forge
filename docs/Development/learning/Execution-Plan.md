@@ -188,10 +188,10 @@ and [ST3 replay review](Adaptive-Search-Budgeting.md#f4-e4-t5-st3--development-r
 reconciled skipped searches, controller selections and internal play
 results. Leave the ST4d loyalty policy proposal separate.
 [ST5a](Adaptive-Search-Budgeting.md#st5a--first-simulated-follow-ups)
-measured admitted first-attempt follow-ups. Next is ST5b challenger
-cost and depth measurement before ST5c trials. Preserve fixed budgets and the original campaign.
-F4-E4-T1-ST72 retains combat
-attribution. F4-E3-T1-ST6 remains open before confirmation.
+measured admitted first-attempt follow-ups. [ST5b](Adaptive-Search-Budgeting.md#st5b--matched-replay-results)
+completed four matched development runs. Select ST5c trial design.
+Preserve fixed budgets and the original campaign.
+F4-E4-T1-ST72 retains combat attribution. F4-E3-T1-ST6 remains open before confirmation.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

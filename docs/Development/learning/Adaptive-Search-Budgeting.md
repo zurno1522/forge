@@ -263,7 +263,7 @@ identity remain with F1/F2. No new training eligibility.
    and exclude the final refused check. Compare zero and positive counts
    with elapsed and projected time stops. Keep attempts missing stage
    clocks and partial games separate. Reuse the ST68 campaign.
-2. **ST5b next.** Capture work for challengers, separate simulated
+2. **ST5b complete for measurement.** Capture work for challengers, separate simulated
    passes from attempts to play, and include all follow-up loops in a
    shared counter. Compare instrumentation overhead on repeated matched
    assignments before selecting limits. Distinguish play submissions
@@ -350,3 +350,45 @@ between attempts. Later choices are bounded by the number of actual
 loops and the configured play cap. Candidate cost includes copying and
 cleanup. A pass can include a timeout inside the simulated chooser.
 The report does not claim that every simulated choice was voluntary.
+
+### ST5b · Matched replay results
+
+All four [development replays](../assessments/F4-E4-T5/work-replays.json)
+finished normally. Checked each assignment against the same original
+schedule, configuration differences, receipt, child counters and raw
+progress. Recomputed all V6 work totals independently.
+
+| Order | Version | Turns | Picker returns | Process seconds | Match seconds | Process CPU seconds | Progress bytes | Prior writes ms |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | V3 | 36 | 11 | 126.27 | 102.95 | 241.97 | 36,750 | 30.17 |
+| 2 | V6 | 43 | 22 | 143.24 | 125.10 | 274.62 | 72,885 | 90.14 |
+| 3 | V6 | 36 | 11 | 155.28 | 127.28 | 293.58 | 53,637 | 65.34 |
+| 4 | V3 | 39 | 16 | 133.68 | 114.22 | 255.71 | 42,857 | 51.90 |
+
+Prior writes include turn snapshots through the last observed turn and
+exclude the final write and in-picker bookkeeping. Detailed games used
+more CPU and elapsed time in both repetitions. Even the two games with
+36 turns and 11 picker returns differed by 29.01 process seconds while
+observed write time differed by 35 ms. Timing-sensitive choices, host
+load and different game paths remain confounders. Keep V6 opt-in.
+These four executions are repeats of one assignment.
+
+The two V6 games yielded 33 returns, 27 time fallbacks, and six
+challengers. The two scored pairs were a MAIN recommendation kept
+and played on turn 10 and a RESPOND pass on turn 43 of run 2.
+The remaining four challengers produced no score and finished 7–360 ms
+past the limit. Both lines used the same 900 ms decision deadline.
+On turn 22 of run 2, a 136 ms pass preceded an 834 ms challenger.
+A fast first line can therefore underestimate the cost of the second.
+Conversely, the turn 10 challenger needed 107 ms after a 309 ms first
+line. No observations exist for the 27 unattempted challengers.
+
+**Gap review.** The observed paired play closes the ST4c callback
+check. The number of comparable lines is too small to fit a timing
+model or establish an acceptable overhead. ST5c should test whether
+a bounded first pair is feasible before trying to predict cost or
+deepen search. Include the cost of setup and the effect of later
+pauses. Treat selection survival and resolution identity separately.
+
+The final focused build passed eleven Java tests. The benchmark suite
+passed 132 tests with two live service checks skipped.

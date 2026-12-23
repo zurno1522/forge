@@ -2455,5 +2455,7 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    scored challenger. ST4d proposes an isolated engine review of the
    loyalty exception before changing the baseline.
 5. **[ST5a complete](Adaptive-Search-Budgeting.md#st5a--first-simulated-follow-ups).**
-   Reused ST68 stage clocks. ST5b is next for challenger costs, recording
-   overhead and paired execution evidence. ST5c owns the matched trial.
+   Reused ST68 stage clocks. [ST5b complete for the four development
+   replays](Adaptive-Search-Budgeting.md#st5b--matched-replay-results).
+   Confirmed a scored pair through a successful play. ST5c trial
+   design is next. The sample cannot establish a new budget.
