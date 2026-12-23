@@ -2057,6 +2057,96 @@ weeks even without interruptions. These projections concern this host
 and configuration only. The [block assessment](Commander-Outcome-Analysis.md#fixed-reliability-results)
 addresses the separate question of how often every comparison finishes.
 
+### Interrupted games and search decisions
+
+**F4-E4-T1-ST69.** The [diagnostics](../assessments/F4-E4-T1/clash-reliability-diagnostics.json)
+join the 232 ST68 receipts to their progress and logs by schedule ID.
+Times below are elapsed seconds on the match clock at the opening of
+a global turn. The longest interval runs between consecutive snapshots.
+The last observed turn in an interrupted game has no closing snapshot.
+Its duration and any unflushed decisions are unknown.
+
+| Block/rotation | Doctor policy | Turn 25 | Last opening | Longest closed turn (number, duration) | Worker waits, main / rollout |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 9/3 | Monte Carlo | 32.80 | 48 at 165.14 | 46, 25.10 s | 1 / 0 |
+| 10/0 | Monte Carlo | 33.90 | 43 at 159.92 | 42, 36.31 s | 2 / 1 |
+| 16/1 | Monte Carlo | 41.40 | 39 at 177.74 | 25, 22.43 s | 1 / 0 |
+| 20/2 | Monte Carlo | 57.32 | 37 at 178.82 | 31, 15.26 s | 0 / 0 |
+| 21/3 | Heuristic | 98.99 | 30 at 157.19 | 23, 20.53 s | 0 / 0 |
+| 25/2 | Monte Carlo | 34.82 | 43 at 164.31 | 37, 23.54 s | 3 / 0 |
+| 28/2 | Monte Carlo | 78.55 | 33 at 171.96 | 26, 17.79 s | 0 / 0 |
+| 28/2 | Heuristic | 72.50 | 36 at 165.49 | 35, 17.94 s | 0 / 0 |
+
+Both arms of 28/2 were already slow at turn 25. The respective
+95th percentiles among finishes reaching that turn were 62.04 seconds
+for Monte Carlo and 58.94 for heuristic. By contrast the four interrupted
+games with worker waits reached turn 25 within 42 seconds. Each later
+had a closed turn lasting over 22 seconds. The median longest turn
+among candidate finishes was 7.54 seconds and the maximum was 40.38.
+Game length alone is a poor diagnostic here. There were 99 finishes
+with at least 40 turns, while five interruptions occurred before turn 40.
+
+**Worker evidence.** The 232 logs contained 23 evaluation wait markers
+(19 main loop, four rollout). Four interrupted games and eight finishes
+had markers. Nine markers had no worker frames and the other 14 reached
+the 30-frame cap. Nine stacks showed both `ComputerUtil.predictNextCombat`
+and `AiBlockController.assignBlockersForCombat`. Four of these came from
+interrupted candidate games in blocks 9, 10 and 25, including one rollout
+in block 10. Five came from completed controls in blocks 5, 10 and 15.
+The capped sample in 16/1 showed blocker toughness prediction, with
+the outer caller unclear. The other four interruptions had no markers.
+
+The AI may consider how opponents could attack when choosing a spell
+or estimating life in danger. A predicted combat can therefore appear
+outside the combat phase. These samples identify neither the acting
+player nor the turn of the wait. They cannot assign an entire slow
+turn or game timeout to combat prediction. ST67 now has repeated cases
+to compare against ordinary decisions.
+
+**Search evidence.** All 110 verified candidate finishes reconciled
+with their final counters. Only the Doctor used Monte Carlo. Every one
+of 2,003 searches returned. The picker reported 2,858 rollouts.
+
+| Global turns | Returns | Informed by rollouts | Time stops | Already past limit |
+| --- | ---: | ---: | ---: | ---: |
+| Before 25 | 1,125 | 345 | 768 | 234 |
+| From 25 | 878 | 380 | 479 | 234 |
+| Total | 2,003 | 725 | 1,247 | 468 |
+
+Rollouts informed 36.2% of returns, compared with 56.2% in ST62 on
+four other seeds. This measures how often the picker used search.
+It includes keeping the heuristic 270 times, holding 323 times,
+105 overrides, 16 target overrides and 11 picker `wins` labels.
+The latter describe picker decisions only. The remaining returns
+included 23 unsimulatable heuristic choices, five single candidates
+and three deadlines in addition to the 1,247 time stops.
+
+At 779 time stops the picker still had time left or was exactly at
+the limit, but projecting another attempt at the first one's cost
+exceeded the limit. At 468 it had already passed the limit. All 1,247
+returned the heuristic after one attempt. There were no recorded
+memory stops. First attempts on those calls consumed 960.05 of the
+1,180.65 seconds spent on all first attempts. Across all first attempts,
+follow-up play took 581.13 seconds and copying 346.41. Both already
+count toward gameplay. These measurements exclude later attempts and
+cannot predict the savings from changing how search works.
+
+The six interrupted candidate games separately recorded 119 returns
+through the last flush, with 35 informed by rollouts, 77 time stops
+and four deadline returns. These are partial counts. A picker deadline,
+a worker wait and a parent game timeout measure three different events.
+
+**Reproduction.** On the original run root use `progress_report`,
+`search_windows` with global turn 25 and `search_report` with
+`--evaluation-callers`. Group picker calls by parent status before
+applying `search_windows.counts` and `rollout_stages.summarize`.
+Split TIME gates by the sign of remainingNanos. For durations,
+difference successive elapsedNanos from the first TURN_BEGAN through
+the last snapshot, including MATCH_END when present. For each worker
+marker keep the consecutive printed frames counted by the log reader
+and compare the visible Forge methods. The archive preserves only
+those method names and aggregate diagnostics, omitting raw play logs.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

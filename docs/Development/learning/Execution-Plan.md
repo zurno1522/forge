@@ -160,9 +160,19 @@ missed the 90% block floor. All 232 receipts verified, 224 games finished
 and 22 of 29 blocks completed. The [capacity estimate](Commander-Runner-Qualification.md#fixed-reliability-campaign)
 includes the eight game timeouts.
 
-**F4-E4-T1-ST69 selected.** Review existing timing, progress and worker
-samples before deciding whether ST67 warrants investigation. Keep
-F4-E3-T1-ST5 proposed. No new games, policy or limit changes.
+**F4-E4-T1-ST69 complete.** The [interruption review](Commander-Runner-Qualification.md#interrupted-games-and-search-decisions)
+found recurring predicted combat in three interrupted blocks and
+1,247 time stops across 2,003 searches in finished games.
+
+**Proposed order after review.** No further games, policy changes,
+instrumentation or limit changes are selected.
+
+1. F4-E4-T1-ST67. Compare combat prediction in ordinary decisions
+   and slow cases. Separate main-game work from rollouts.
+2. F4-E4-T1-ST70. Explain when first attempts leave insufficient
+   time for a comparison and how much each stage contributes.
+3. F4-E3-T1-ST5. Evaluate low win rates and unequal missingness
+   before selecting an interval for a strength comparison.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

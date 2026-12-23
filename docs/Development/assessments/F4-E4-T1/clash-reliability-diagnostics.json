@@ -1,0 +1,1312 @@
+{
+  "scope": "ST69 existing observations only. TIMEOUT search totals stop at the last observed turn opening. Worker stacks retain visible Forge method names in printed order.",
+  "planDigest": "3bd78aa766c32d16f168eceae3e1ee068007b81d45ca1512ecf2b6bd5b55cc20",
+  "logCaveat": "Picker messages are capped at five per JVM. Worker samples are separate, unverified and possibly incomplete. Neither measure determines game status or timeout cause. Caller labels describe adjacent wait stacks only and do not identify the player.",
+  "arms": {
+    "control": {
+      "statuses": {
+        "NORMAL": 114,
+        "TIMEOUT": 2
+      },
+      "completedWithSearchPolicy": 0,
+      "searchTotals": null,
+      "returnedReasons": null,
+      "logsObserved": 116,
+      "gamesWithPrintedFailures": 0,
+      "gamesWithEvaluationTimeoutsByStatus": {
+        "NORMAL": 6
+      },
+      "evaluationTimeoutMarkers": 9,
+      "evaluationTimeoutMarkersByCaller": {
+        "MAIN_LOOP": 9
+      }
+    },
+    "candidate": {
+      "statuses": {
+        "NORMAL": 110,
+        "TIMEOUT": 6
+      },
+      "completedWithSearchPolicy": 110,
+      "searchTotals": {
+        "started": 2003,
+        "returned": 2003,
+        "rollouts": 2858,
+        "decidedByRollouts": 725
+      },
+      "returnedReasons": {
+        "kept-heuristic": 270,
+        "override": 105,
+        "too-slow": 1247,
+        "hold": 323,
+        "heuristic-unsimulatable": 23,
+        "target-override": 16,
+        "single-candidate": 5,
+        "wins": 11,
+        "deadline": 3
+      },
+      "logsObserved": 116,
+      "gamesWithPrintedFailures": 0,
+      "gamesWithEvaluationTimeoutsByStatus": {
+        "TIMEOUT": 4,
+        "NORMAL": 2
+      },
+      "evaluationTimeoutMarkers": 14,
+      "evaluationTimeoutMarkersByCaller": {
+        "MAIN_LOOP": 10,
+        "ROLLOUT": 4
+      }
+    }
+  },
+  "groups": {
+    "control-NORMAL": {
+      "games": 114,
+      "medianTurnsObserved": 38.0,
+      "minTurnsObserved": 24,
+      "maxTurnsObserved": 63,
+      "atLeast40": 51,
+      "gamesWithWaits": 6,
+      "turn25Seconds": {
+        "observed": 112,
+        "median": 35.0668696985,
+        "p95": 58.940640597,
+        "maximum": 95.593667233
+      },
+      "longestObservedSeconds": {
+        "observed": 114,
+        "median": 7.053472884000001,
+        "p95": 26.57194708699999,
+        "maximum": 57.287495326
+      },
+      "throughTurn24MaxSeconds": {
+        "observed": 114,
+        "median": 3.396939043999998,
+        "p95": 9.706499449999995,
+        "maximum": 26.57194708699999
+      }
+    },
+    "candidate-NORMAL": {
+      "games": 110,
+      "medianTurnsObserved": 39.0,
+      "minTurnsObserved": 26,
+      "maxTurnsObserved": 62,
+      "atLeast40": 48,
+      "gamesWithWaits": 2,
+      "turn25Seconds": {
+        "observed": 110,
+        "median": 41.862569102500004,
+        "p95": 62.040813899,
+        "maximum": 95.264750432
+      },
+      "longestObservedSeconds": {
+        "observed": 110,
+        "median": 7.538952626499999,
+        "p95": 18.75536213699999,
+        "maximum": 40.378094482999984
+      },
+      "throughTurn24MaxSeconds": {
+        "observed": 110,
+        "median": 4.282560042500002,
+        "p95": 10.109513135,
+        "maximum": 25.495480108000002
+      }
+    },
+    "candidate-TIMEOUT": {
+      "games": 6,
+      "medianTurnsObserved": 41.0,
+      "minTurnsObserved": 33,
+      "maxTurnsObserved": 48,
+      "atLeast40": 3,
+      "gamesWithWaits": 4,
+      "turn25Seconds": {
+        "observed": 6,
+        "median": 38.1068830855,
+        "p95": 78.551395785,
+        "maximum": 78.551395785
+      },
+      "longestObservedSeconds": {
+        "observed": 6,
+        "median": 22.980899719500005,
+        "p95": 36.31316731700001,
+        "maximum": 36.31316731700001
+      },
+      "throughTurn24MaxSeconds": {
+        "observed": 6,
+        "median": 4.612557805500002,
+        "p95": 9.255252762000005,
+        "maximum": 9.255252762000005
+      }
+    },
+    "control-TIMEOUT": {
+      "games": 2,
+      "medianTurnsObserved": 33.0,
+      "minTurnsObserved": 30,
+      "maxTurnsObserved": 36,
+      "atLeast40": 0,
+      "gamesWithWaits": 0,
+      "turn25Seconds": {
+        "observed": 2,
+        "median": 85.74468894949999,
+        "p95": 98.986085014,
+        "maximum": 98.986085014
+      },
+      "longestObservedSeconds": {
+        "observed": 2,
+        "median": 19.23823857549999,
+        "p95": 20.532102339000005,
+        "maximum": 20.532102339000005
+      },
+      "throughTurn24MaxSeconds": {
+        "observed": 2,
+        "median": 14.327861135500001,
+        "p95": 20.532102339000005,
+        "maximum": 20.532102339000005
+      }
+    }
+  },
+  "candidatePicker": {
+    "NORMAL": {
+      "total": {
+        "returned": 2003,
+        "decidedByRollouts": 725,
+        "rollouts": 2858,
+        "reasons": {
+          "too-slow": 1247,
+          "hold": 323,
+          "kept-heuristic": 270,
+          "heuristic-unsimulatable": 23,
+          "override": 105,
+          "target-override": 16,
+          "single-candidate": 5,
+          "wins": 11,
+          "deadline": 3
+        },
+        "gates": {
+          "TIME": 1247,
+          "ALLOWED": 740,
+          "NOT_REACHED": 16
+        },
+        "timeStopsPastLimit": 468,
+        "firstStatuses": {
+          "ROLLOUT_LIMIT": 254,
+          "SCORED": 1716,
+          "NO_SCORE": 24,
+          "AI_DEADLINE": 3,
+          "REVALIDATION_FAILED": 1
+        },
+        "firstNanos": 1180652646578,
+        "copyNanos": 346407926899,
+        "followUpNanos": 581134048673
+      },
+      "before25": {
+        "returned": 1125,
+        "decidedByRollouts": 345,
+        "rollouts": 1504,
+        "reasons": {
+          "too-slow": 768,
+          "hold": 138,
+          "kept-heuristic": 160,
+          "override": 38,
+          "target-override": 9,
+          "heuristic-unsimulatable": 12
+        },
+        "gates": {
+          "TIME": 768,
+          "ALLOWED": 357
+        },
+        "timeStopsPastLimit": 234,
+        "firstStatuses": {
+          "ROLLOUT_LIMIT": 129,
+          "SCORED": 983,
+          "NO_SCORE": 12,
+          "REVALIDATION_FAILED": 1
+        },
+        "firstNanos": 675997163593,
+        "copyNanos": 254228111753,
+        "followUpNanos": 286596664628
+      },
+      "from25": {
+        "returned": 878,
+        "decidedByRollouts": 380,
+        "rollouts": 1354,
+        "reasons": {
+          "too-slow": 479,
+          "kept-heuristic": 110,
+          "hold": 185,
+          "heuristic-unsimulatable": 11,
+          "override": 67,
+          "target-override": 7,
+          "single-candidate": 5,
+          "wins": 11,
+          "deadline": 3
+        },
+        "gates": {
+          "TIME": 479,
+          "ALLOWED": 383,
+          "NOT_REACHED": 16
+        },
+        "timeStopsPastLimit": 234,
+        "firstStatuses": {
+          "ROLLOUT_LIMIT": 125,
+          "SCORED": 733,
+          "NO_SCORE": 12,
+          "AI_DEADLINE": 3
+        },
+        "firstNanos": 504655482985,
+        "copyNanos": 92179815146,
+        "followUpNanos": 294537384045
+      },
+      "firstStages": {
+        "ROLLOUT_LIMIT": {
+          "attempts": 254,
+          "firstNanos": 260270853491,
+          "nanos": {
+            "REVALIDATE": 5438666685,
+            "TARGET": 0,
+            "SETUP": 9935218,
+            "COPY": 58744275880,
+            "SHUFFLE": 1016260181,
+            "APPLY": 44319028553,
+            "FOLLOW_UP": 150737667209,
+            "SCORE": 0,
+            "CLEANUP": 5019765
+          }
+        },
+        "SCORED": {
+          "attempts": 1716,
+          "firstNanos": 913570107359,
+          "nanos": {
+            "REVALIDATE": 8956917030,
+            "TARGET": 0,
+            "SETUP": 54698343,
+            "COPY": 284044744373,
+            "SHUFFLE": 3284508441,
+            "APPLY": 100672671360,
+            "FOLLOW_UP": 428736635617,
+            "SCORE": 87804019826,
+            "CLEANUP": 15912369
+          }
+        },
+        "NO_SCORE": {
+          "attempts": 24,
+          "firstNanos": 3666906382,
+          "nanos": {
+            "REVALIDATE": 286553782,
+            "TARGET": 0,
+            "SETUP": 471908,
+            "COPY": 3156410158,
+            "SHUFFLE": 97213500,
+            "APPLY": 125756094,
+            "FOLLOW_UP": 0,
+            "SCORE": 0,
+            "CLEANUP": 500940
+          }
+        },
+        "AI_DEADLINE": {
+          "attempts": 3,
+          "firstNanos": 2487525042,
+          "nanos": {
+            "REVALIDATE": 28151642,
+            "TARGET": 0,
+            "SETUP": 46764,
+            "COPY": 462496488,
+            "SHUFFLE": 2699128,
+            "APPLY": 334385173,
+            "FOLLOW_UP": 1659745847,
+            "SCORE": 0,
+            "CLEANUP": 0
+          }
+        },
+        "REVALIDATION_FAILED": {
+          "attempts": 1,
+          "firstNanos": 657254304,
+          "nanos": {
+            "REVALIDATE": 657254304,
+            "TARGET": 0,
+            "SETUP": 0,
+            "COPY": 0,
+            "SHUFFLE": 0,
+            "APPLY": 0,
+            "FOLLOW_UP": 0,
+            "SCORE": 0,
+            "CLEANUP": 0
+          }
+        }
+      },
+      "pastLimit": {
+        "returned": 468,
+        "decidedByRollouts": 0,
+        "rollouts": 468,
+        "reasons": {
+          "too-slow": 468
+        },
+        "gates": {
+          "TIME": 468
+        },
+        "timeStopsPastLimit": 468,
+        "firstStatuses": {
+          "ROLLOUT_LIMIT": 254,
+          "SCORED": 213,
+          "REVALIDATION_FAILED": 1
+        },
+        "firstNanos": 479216354363,
+        "copyNanos": 99204840891,
+        "followUpNanos": 286825127009
+      },
+      "projectedOverrun": {
+        "returned": 779,
+        "decidedByRollouts": 0,
+        "rollouts": 779,
+        "reasons": {
+          "too-slow": 779
+        },
+        "gates": {
+          "TIME": 779
+        },
+        "timeStopsPastLimit": 0,
+        "firstStatuses": {
+          "SCORED": 778,
+          "NO_SCORE": 1
+        },
+        "firstNanos": 480831019649,
+        "copyNanos": 155719372791,
+        "followUpNanos": 215504398945
+      }
+    },
+    "TIMEOUT": {
+      "total": {
+        "returned": 119,
+        "decidedByRollouts": 35,
+        "rollouts": 155,
+        "reasons": {
+          "too-slow": 77,
+          "hold": 18,
+          "kept-heuristic": 13,
+          "deadline": 4,
+          "no-time": 2,
+          "override": 4,
+          "heuristic-unsimulatable": 1
+        },
+        "gates": {
+          "TIME": 77,
+          "ALLOWED": 36,
+          "NOT_REACHED": 6
+        },
+        "timeStopsPastLimit": 36,
+        "firstStatuses": {
+          "ROLLOUT_LIMIT": 26,
+          "SCORED": 87,
+          "AI_DEADLINE": 2,
+          "NO_SCORE": 1
+        },
+        "firstNanos": 85131344145,
+        "copyNanos": 19654491004,
+        "followUpNanos": 47396675671
+      },
+      "before25": {
+        "returned": 63,
+        "decidedByRollouts": 24,
+        "rollouts": 90,
+        "reasons": {
+          "too-slow": 38,
+          "hold": 9,
+          "kept-heuristic": 11,
+          "override": 4,
+          "heuristic-unsimulatable": 1
+        },
+        "gates": {
+          "TIME": 38,
+          "ALLOWED": 25
+        },
+        "timeStopsPastLimit": 14,
+        "firstStatuses": {
+          "ROLLOUT_LIMIT": 11,
+          "SCORED": 51,
+          "NO_SCORE": 1
+        },
+        "firstNanos": 35967712107,
+        "copyNanos": 13317210832,
+        "followUpNanos": 15871215122
+      },
+      "from25": {
+        "returned": 56,
+        "decidedByRollouts": 11,
+        "rollouts": 65,
+        "reasons": {
+          "hold": 9,
+          "too-slow": 39,
+          "kept-heuristic": 2,
+          "deadline": 4,
+          "no-time": 2
+        },
+        "gates": {
+          "ALLOWED": 11,
+          "TIME": 39,
+          "NOT_REACHED": 6
+        },
+        "timeStopsPastLimit": 22,
+        "firstStatuses": {
+          "SCORED": 36,
+          "ROLLOUT_LIMIT": 15,
+          "AI_DEADLINE": 2
+        },
+        "firstNanos": 49163632038,
+        "copyNanos": 6337280172,
+        "followUpNanos": 31525460549
+      },
+      "firstStages": {
+        "ROLLOUT_LIMIT": {
+          "attempts": 26,
+          "firstNanos": 30978111453,
+          "nanos": {
+            "REVALIDATE": 1504317694,
+            "TARGET": 0,
+            "SETUP": 3455785,
+            "COPY": 5520781035,
+            "SHUFFLE": 84294336,
+            "APPLY": 6389350638,
+            "FOLLOW_UP": 17475742841,
+            "SCORE": 0,
+            "CLEANUP": 169124
+          }
+        },
+        "SCORED": {
+          "attempts": 87,
+          "firstNanos": 50452755827,
+          "nanos": {
+            "REVALIDATE": 528975877,
+            "TARGET": 0,
+            "SETUP": 4813108,
+            "COPY": 13659950909,
+            "SHUFFLE": 152670945,
+            "APPLY": 3884849041,
+            "FOLLOW_UP": 26711656094,
+            "SCORE": 5509442911,
+            "CLEANUP": 396942
+          }
+        },
+        "AI_DEADLINE": {
+          "attempts": 2,
+          "firstNanos": 3589918478,
+          "nanos": {
+            "REVALIDATE": 6660,
+            "TARGET": 0,
+            "SETUP": 51264,
+            "COPY": 378321625,
+            "SHUFFLE": 2262193,
+            "APPLY": 0,
+            "FOLLOW_UP": 3209276736,
+            "SCORE": 0,
+            "CLEANUP": 0
+          }
+        },
+        "NO_SCORE": {
+          "attempts": 1,
+          "firstNanos": 110558387,
+          "nanos": {
+            "REVALIDATE": 9609749,
+            "TARGET": 0,
+            "SETUP": 14659,
+            "COPY": 95437435,
+            "SHUFFLE": 620173,
+            "APPLY": 4872570,
+            "FOLLOW_UP": 0,
+            "SCORE": 0,
+            "CLEANUP": 3801
+          }
+        }
+      }
+    }
+  },
+  "interrupted": [
+    {
+      "id": "9/3/candidate",
+      "status": "TIMEOUT",
+      "lastNanos": 165140379611,
+      "progressSha256": "11e44622953ef4afaace64f8c5a9bdf68d3243d806875d25cae09ee7af5cbb6a",
+      "observedSearch": {
+        "returnedReasons": {
+          "too-slow": 17,
+          "kept-heuristic": 1,
+          "hold": 9
+        },
+        "returned": 27,
+        "started": 27,
+        "decidedByRollouts": 10,
+        "rollouts": 41
+      },
+      "turn25Seconds": 32.799277771,
+      "longestObservedTurn": 46,
+      "longestObservedSeconds": 25.100984803000017,
+      "throughTurn24MaxSeconds": 3.764210536,
+      "deadlineReturnsAtTurns": [],
+      "turnsObserved": 48
+    },
+    {
+      "id": "10/0/candidate",
+      "status": "TIMEOUT",
+      "lastNanos": 159915642006,
+      "progressSha256": "d953bb01d91d05a4ae907ef770bed13c8660b59f0a05c5528a3f720a9a631e48",
+      "observedSearch": {
+        "returnedReasons": {
+          "hold": 1,
+          "kept-heuristic": 5,
+          "deadline": 2,
+          "no-time": 1,
+          "too-slow": 11
+        },
+        "returned": 20,
+        "started": 20,
+        "decidedByRollouts": 6,
+        "rollouts": 23
+      },
+      "turn25Seconds": 33.897815564,
+      "longestObservedTurn": 42,
+      "longestObservedSeconds": 36.31316731700001,
+      "throughTurn24MaxSeconds": 2.526334518999999,
+      "deadlineReturnsAtTurns": [
+        39,
+        42
+      ],
+      "turnsObserved": 43
+    },
+    {
+      "id": "16/1/candidate",
+      "status": "TIMEOUT",
+      "lastNanos": 177737279573,
+      "progressSha256": "f48e00242e0aef9cf067effa01a0692f8d03dc81ab7c20a3a97cdbe271f275a6",
+      "observedSearch": {
+        "rollouts": 23,
+        "decidedByRollouts": 5,
+        "started": 19,
+        "returned": 19,
+        "returnedReasons": {
+          "too-slow": 13,
+          "override": 1,
+          "deadline": 1,
+          "kept-heuristic": 1,
+          "hold": 3
+        }
+      },
+      "turn25Seconds": 41.395356135,
+      "longestObservedTurn": 25,
+      "longestObservedSeconds": 22.425828414,
+      "throughTurn24MaxSeconds": 4.754825993000001,
+      "deadlineReturnsAtTurns": [
+        26
+      ],
+      "turnsObserved": 39
+    },
+    {
+      "id": "20/2/candidate",
+      "status": "TIMEOUT",
+      "lastNanos": 178823524446,
+      "progressSha256": "cd473fe4489d963edfe1ee7f5e79cff9d463a2a86b8d0da97bad4b124a861d3d",
+      "observedSearch": {
+        "decidedByRollouts": 7,
+        "rollouts": 26,
+        "returnedReasons": {
+          "override": 1,
+          "kept-heuristic": 3,
+          "too-slow": 12,
+          "hold": 3
+        },
+        "returned": 19,
+        "started": 19
+      },
+      "turn25Seconds": 57.316790767,
+      "longestObservedTurn": 31,
+      "longestObservedSeconds": 15.263000384999998,
+      "throughTurn24MaxSeconds": 9.255252762000005,
+      "deadlineReturnsAtTurns": [],
+      "turnsObserved": 37
+    },
+    {
+      "id": "21/3/control",
+      "status": "TIMEOUT",
+      "lastNanos": 157189569711,
+      "progressSha256": "50b8af2f761777bc9ff535441f764c76142cbf6af8fb4402526db1c4f1fa67a6",
+      "turn25Seconds": 98.986085014,
+      "longestObservedTurn": 23,
+      "longestObservedSeconds": 20.532102339000005,
+      "throughTurn24MaxSeconds": 20.532102339000005,
+      "deadlineReturnsAtTurns": [],
+      "turnsObserved": 30
+    },
+    {
+      "id": "25/2/candidate",
+      "status": "TIMEOUT",
+      "lastNanos": 164307038572,
+      "progressSha256": "b3845d05b18749b99b65c001b2b4ea263f629d1c2308afada81272688defdb3a",
+      "observedSearch": {
+        "returnedReasons": {
+          "too-slow": 19,
+          "hold": 2,
+          "kept-heuristic": 1,
+          "no-time": 1,
+          "override": 2
+        },
+        "returned": 25,
+        "started": 25,
+        "decidedByRollouts": 5,
+        "rollouts": 31
+      },
+      "turn25Seconds": 34.818410036,
+      "longestObservedTurn": 37,
+      "longestObservedSeconds": 23.53597102500001,
+      "throughTurn24MaxSeconds": 4.4702896180000025,
+      "deadlineReturnsAtTurns": [],
+      "turnsObserved": 43
+    },
+    {
+      "id": "28/2/candidate",
+      "status": "TIMEOUT",
+      "lastNanos": 171958988199,
+      "progressSha256": "9a7368024f6db938cffc788fc15498c57a9f51106256cd55513681bf1562a2b3",
+      "observedSearch": {
+        "rollouts": 11,
+        "decidedByRollouts": 2,
+        "started": 9,
+        "returned": 9,
+        "returnedReasons": {
+          "heuristic-unsimulatable": 1,
+          "deadline": 1,
+          "too-slow": 5,
+          "kept-heuristic": 2
+        }
+      },
+      "turn25Seconds": 78.551395785,
+      "longestObservedTurn": 26,
+      "longestObservedSeconds": 17.788337392000003,
+      "throughTurn24MaxSeconds": 9.181153461999997,
+      "deadlineReturnsAtTurns": [
+        26
+      ],
+      "turnsObserved": 33
+    },
+    {
+      "id": "28/2/control",
+      "status": "TIMEOUT",
+      "lastNanos": 165493898786,
+      "progressSha256": "09ecd324b580dde6c2b4730155ae46504a8d2ccd0a53690a6d683a7f6740fb05",
+      "turn25Seconds": 72.503292885,
+      "longestObservedTurn": 35,
+      "longestObservedSeconds": 17.944374811999978,
+      "throughTurn24MaxSeconds": 8.123619931999997,
+      "deadlineReturnsAtTurns": [],
+      "turnsObserved": 36
+    }
+  ],
+  "sampledGames": [
+    {
+      "id": "0/3/control",
+      "status": "NORMAL",
+      "logSha256": "dbe273e137594f12bbf8a13da2fa36ab23847a0e0c9afd874bd5cadb8ce539eb",
+      "waits": [
+        {
+          "frames": 0,
+          "firstAbilityHandler": null,
+          "caller": "MAIN_LOOP",
+          "forgeMethods": []
+        }
+      ]
+    },
+    {
+      "id": "5/0/control",
+      "status": "NORMAL",
+      "logSha256": "d38274a6d7f14ed26ae81319b257229211e4e8e18ce6864e3490108b94f69a65",
+      "waits": [
+        {
+          "frames": 30,
+          "firstAbilityHandler": null,
+          "caller": "MAIN_LOOP",
+          "forgeMethods": [
+            "CardProperty.cardHasProperty",
+            "Card.hasProperty",
+            "Card.isValid",
+            "GameObject.isValid",
+            "CardPredicates.lambda$restriction$20",
+            "FCollection.addAll",
+            "FCollection.<init>",
+            "CardCollection.<init>",
+            "CardLists.filter",
+            "CardLists.getValidCards",
+            "CardTraitBase.meetsCommonRequirements",
+            "Trigger.requirementsCheck",
+            "ComputerUtilCombat.combatTriggerWillTrigger",
+            "ComputerUtilCombat.combatTriggerWillTrigger",
+            "ComputerUtilCombat.canDestroyAttackerBeforeFirstStrike",
+            "ComputerUtilCombat.canDestroyBlocker",
+            "AiBlockController.getSafeBlockers",
+            "AiBlockController.makeGoodBlocks",
+            "AiBlockController.assignBlockers",
+            "AiBlockController.assignBlockersForCombat",
+            "ComputerUtil.predictNextCombat",
+            "ComputerUtil.predictNextCombatsRemainingLife",
+            "ComputerUtil.predictNextCombatsRemainingLife"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9/3/candidate",
+      "status": "TIMEOUT",
+      "logSha256": "0e5e0b542dc8d909ec4390f9512dc9e367073a58009ac78c4fcc48655d57b830",
+      "waits": [
+        {
+          "frames": 30,
+          "firstAbilityHandler": "PumpAllAi",
+          "caller": "MAIN_LOOP",
+          "forgeMethods": [
+            "Cost.canPay",
+            "CostPayment.canPayAdditionalCosts",
+            "CostPayment.canPayAdditionalCosts",
+            "AbilityActivated.canPlay",
+            "ComputerUtilMana.getAvailableManaEstimate",
+            "ComputerUtilMana.getAvailableManaEstimate",
+            "AiBlockController.removeUnpayableBlocks",
+            "AiBlockController.assignBlockers",
+            "AiBlockController.assignBlockersForCombat",
+            "ComputerUtil.predictNextCombat",
+            "ComputerUtil.predictNextCombatsRemainingLife",
+            "ComputerUtil.predictNextCombatsRemainingLife",
+            "AiAttackController.notNeededAsBlockers",
+            "AiAttackController.declareAttackers",
+            "AiController.getPredictedCombat",
+            "ComputerUtilCard.doesCreatureAttackAI",
+            "ComputerUtilCard.shouldPumpCard",
+            "ComputerUtilCard.shouldPumpCard",
+            "PumpAllAi.lambda$checkApiLogic$2",
+            "FCollection.anyMatch",
+            "PumpAllAi.checkApiLogic",
+            "SpellAbilityAi.canPlayWithoutRestrict",
+            "SpellAbilityAi.canPlay",
+            "SpellAbilityAi.canPlayWithSubs",
+            "AiController.canPlaySa",
+            "AiController.canPlayAndPayForFace",
+            "AiController.canPlayAndPayFor",
+            "AiController.lambda$chooseSpellAbilitiesToPlayFromList$30",
+            "AiController.lambda$chooseSpellAbilitiesToPlayFromList$31"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10/0/candidate",
+      "status": "TIMEOUT",
+      "logSha256": "0c32667fc6004ad7fac4ef9715d9e17061c3b248ee2a120158851ad978d0a561",
+      "waits": [
+        {
+          "frames": 0,
+          "firstAbilityHandler": null,
+          "caller": "MAIN_LOOP",
+          "forgeMethods": []
+        },
+        {
+          "frames": 30,
+          "firstAbilityHandler": null,
+          "caller": "MAIN_LOOP",
+          "forgeMethods": [
+            "StaticAbilityTurnPhaseReversed.anyTurnPhaseReversed",
+            "StaticAbilityTurnPhaseReversed.isTurnReversed",
+            "Player.isTurnOrderReversed",
+            "Game.getTurnOrder",
+            "Game.getPlayersInTurnOrder",
+            "Game.getPlayersInTurnOrder",
+            "Player.getOpponents",
+            "ComputerUtilCard.isUselessCreature",
+            "ComputerUtil.countUsefulCreatures",
+            "AiBlockController.wouldLikeToRandomlyTrade",
+            "AiBlockController.lambda$makeGangBlocks$3",
+            "FCollection.addAll",
+            "FCollection.<init>",
+            "CardCollection.<init>",
+            "CardLists.filter",
+            "AiBlockController.makeGangBlocks",
+            "AiBlockController.assignBlockers",
+            "AiBlockController.assignBlockersForCombat",
+            "ComputerUtil.predictNextCombat",
+            "ComputerUtil.predictNextCombatsRemainingLife",
+            "ComputerUtil.predictNextCombatsRemainingLife",
+            "AiAttackController.notNeededAsBlockers",
+            "AiAttackController.declareAttackers"
+          ]
+        },
+        {
+          "frames": 30,
+          "firstAbilityHandler": null,
+          "caller": "ROLLOUT",
+          "forgeMethods": [
+            "Visitor.visitAll",
+            "Game.forEachCardInGame",
+            "ReplacementHandler.getReplacementList",
+            "ReplacementHandler.cantHappenCheck",
+            "Card.canTap",
+            "Card.canTap",
+            "CostTap.canPay",
+            "Cost.canPay",
+            "CostPayment.canPayAdditionalCosts",
+            "CostPayment.canPayAdditionalCosts",
+            "ComputerUtilMana.getAvailableManaSources",
+            "ComputerUtilMana.groupSourcesByManaColor",
+            "ComputerUtilMana.getSourcesForShards",
+            "ComputerUtilMana.payManaCostImpl",
+            "ComputerUtilMana.lambda$payManaCost$18",
+            "AiChoiceRecorder.planning",
+            "ComputerUtilMana.payManaCost",
+            "ComputerUtilMana.payManaCost",
+            "ComputerUtilMana.canPayManaCost",
+            "ComputerUtilCost.canPayCost",
+            "ComputerUtilCost.canPayCost",
+            "ComputerUtilCombat.predictPowerBonusOfBlocker",
+            "ComputerUtilCombat.canDestroyAttacker",
+            "AiBlockController.getKillingBlockers",
+            "AiBlockController.makeTradeBlocks",
+            "AiBlockController.assignBlockers",
+            "AiBlockController.assignBlockersForCombat",
+            "ComputerUtil.predictNextCombat",
+            "ComputerUtil.predictNextCombatsRemainingLife",
+            "ComputerUtil.evaluateBoardPositionChanged"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10/1/control",
+      "status": "NORMAL",
+      "logSha256": "352a0e7492edfa5be9cd7cb6c07ddd76e5d50c0f3e13914ddf26394706ced87f",
+      "waits": [
+        {
+          "frames": 30,
+          "firstAbilityHandler": null,
+          "caller": "MAIN_LOOP",
+          "forgeMethods": [
+            "AiCardMemory.rememberCard",
+            "ComputerUtilMana.payManaCostImpl",
+            "ComputerUtilMana.lambda$payManaCost$18",
+            "AiChoiceRecorder.planning",
+            "ComputerUtilMana.payManaCost",
+            "ComputerUtilMana.payManaCost",
+            "ComputerUtilMana.canPayManaCost",
+            "ComputerUtilCost.canPayCost",
+            "ComputerUtilCost.canPayCost",
+            "ComputerUtilCombat.predictToughnessBonusOfBlocker",
+            "ComputerUtilCombat.canDestroyBlockerBeforeFirstStrike",
+            "AiBlockController.makeGangBlocks",
+            "AiBlockController.assignBlockers",
+            "AiBlockController.assignBlockersForCombat",
+            "ComputerUtil.predictNextCombat",
+            "ComputerUtil.predictNextCombatsRemainingLife",
+            "ComputerUtil.predictNextCombatsRemainingLife",
+            "ComputerUtil.lambda$aiLifeInDanger$28",
+            "AiCache.getCached",
+            "ComputerUtil.aiLifeInDanger",
+            "AiController.checkETBEffectsPreparedCard",
+            "AiController.checkETBEffects",
+            "AiController.saSideEffects",
+            "AiController.canPlaySa",
+            "AiController.canPlayAndPayForFace",
+            "AiController.canPlayAndPayFor",
+            "AiController.lambda$chooseSpellAbilitiesToPlayFromList$30",
+            "AiController.lambda$chooseSpellAbilitiesToPlayFromList$31"
+          ]
+        },
+        {
+          "frames": 30,
+          "firstAbilityHandler": null,
+          "caller": "MAIN_LOOP",
+          "forgeMethods": [
+            "CardState.getReplacementEffects",
+            "Card.getReplacementEffects",
+            "ReplacementHandler.lambda$getReplacementList$0",
+            "Visitor.visitAll",
+            "Game.forEachCardInGame",
+            "ReplacementHandler.getReplacementList",
+            "ReplacementHandler.cantHappenCheck",
+            "Card.canUntap",
+            "SpellAbility.calculateScoreForManaAbility",
+            "ComputerUtilMana.scoreManaProducingCard",
+            "ComputerUtilMana.sortManaAbilities",
+            "ComputerUtilMana.getSourcesForShards",
+            "ComputerUtilMana.payManaCostImpl",
+            "ComputerUtilMana.lambda$payManaCost$18",
+            "AiChoiceRecorder.planning",
+            "ComputerUtilMana.payManaCost",
+            "ComputerUtilMana.payManaCost",
+            "ComputerUtilMana.canPayManaCost",
+            "ComputerUtilCost.canPayCost",
+            "ComputerUtilCost.canPayCost",
+            "ComputerUtilCombat.predictToughnessBonusOfBlocker",
+            "ComputerUtilCombat.canDestroyAttacker",
+            "AiBlockController.getKillingBlockers",
+            "AiBlockController.makeTradeBlocks",
+            "AiBlockController.assignBlockers",
+            "AiBlockController.assignBlockersForCombat",
+            "ComputerUtil.predictNextCombat",
+            "ComputerUtil.predictNextCombatsRemainingLife",
+            "ComputerUtil.predictNextCombatsRemainingLife",
+            "ComputerUtil.lambda$aiLifeInDanger$28"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "15/3/control",
+      "status": "NORMAL",
+      "logSha256": "c7ebfe724c0b2b6d3b7080e034be6ccbd255d56ae3927443447be5609e48d069",
+      "waits": [
+        {
+          "frames": 30,
+          "firstAbilityHandler": null,
+          "caller": "MAIN_LOOP",
+          "forgeMethods": [
+            "FCollection.addAllUnique",
+            "PlayerCollection.getCardsIn",
+            "Game.getCardsIn",
+            "CostAdjustment.adjust",
+            "CostPayment.canPayAdditionalCosts",
+            "CostPayment.canPayAdditionalCosts",
+            "ComputerUtilMana.getAvailableManaSources",
+            "ComputerUtilMana.groupSourcesByManaColor",
+            "ComputerUtilMana.getSourcesForShards",
+            "ComputerUtilMana.payManaCostImpl",
+            "ComputerUtilMana.lambda$payManaCost$18",
+            "AiChoiceRecorder.planning",
+            "ComputerUtilMana.payManaCost",
+            "ComputerUtilMana.payManaCost",
+            "ComputerUtilMana.canPayManaCost",
+            "ComputerUtilCost.canPayCost",
+            "ComputerUtilCost.canPayCost",
+            "ComputerUtilCombat.predictPowerBonusOfBlocker",
+            "ComputerUtilCombat.canDestroyAttacker",
+            "AiBlockController.getKillingBlockers",
+            "AiBlockController.makeGoodBlocks",
+            "AiBlockController.assignBlockers",
+            "AiBlockController.assignBlockersForCombat",
+            "ComputerUtil.predictNextCombat",
+            "ComputerUtil.predictNextCombatsRemainingLife",
+            "ComputerUtil.predictNextCombatsRemainingLife",
+            "AiAttackController.notNeededAsBlockers"
+          ]
+        },
+        {
+          "frames": 30,
+          "firstAbilityHandler": "PumpAllAi",
+          "caller": "MAIN_LOOP",
+          "forgeMethods": [
+            "ComputerUtil.chooseTapType",
+            "ComputerUtilCost.checkTapTypeCost",
+            "ComputerUtilMana.chooseManaAbility",
+            "ComputerUtilMana.payManaCostImpl",
+            "ComputerUtilMana.lambda$payManaCost$18",
+            "AiChoiceRecorder.planning",
+            "ComputerUtilMana.payManaCost",
+            "ComputerUtilMana.payManaCost",
+            "ComputerUtilMana.canPayManaCost",
+            "ComputerUtilCost.canPayCost",
+            "ComputerUtilCost.canPayCost",
+            "ComputerUtilCombat.predictPowerBonusOfBlocker",
+            "ComputerUtilCombat.canDestroyAttacker",
+            "AiBlockController.getKillingBlockers",
+            "AiBlockController.makeGoodBlocks",
+            "AiBlockController.assignBlockers",
+            "AiBlockController.assignBlockersForCombat",
+            "ComputerUtil.predictNextCombat",
+            "ComputerUtil.predictNextCombatsRemainingLife",
+            "ComputerUtil.predictNextCombatsRemainingLife",
+            "AiAttackController.notNeededAsBlockers",
+            "AiAttackController.declareAttackers",
+            "ComputerUtilCard.doesSpecifiedCreatureAttackAI",
+            "ComputerUtilCard.shouldPumpCard",
+            "ComputerUtilCard.shouldPumpCard",
+            "PumpAllAi.lambda$checkApiLogic$2",
+            "FCollection.anyMatch",
+            "PumpAllAi.checkApiLogic",
+            "SpellAbilityAi.canPlayWithoutRestrict",
+            "SpellAbilityAi.canPlay"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "16/1/candidate",
+      "status": "TIMEOUT",
+      "logSha256": "1188c649ff13fa00db41d678120165ee9b79d3ebf55c0294d810dcea02a7750c",
+      "waits": [
+        {
+          "frames": 30,
+          "firstAbilityHandler": null,
+          "caller": "MAIN_LOOP",
+          "forgeMethods": [
+            "StaticAbilityMustAttack.entitiesMustAttack",
+            "CreatureEvaluator.evaluateCreature",
+            "CreatureEvaluator.evaluateCreature",
+            "CreatureEvaluator.apply",
+            "CreatureEvaluator.apply",
+            "ComputerUtilCard.lambda$getCachedCreatureComparator$10",
+            "FCollection.sort",
+            "ComputerUtilCard.sortByEvaluateCreature",
+            "ComputerUtilMana.getAvailableManaSources",
+            "ComputerUtilMana.groupSourcesByManaColor",
+            "ComputerUtilMana.getSourcesForShards",
+            "ComputerUtilMana.payManaCostImpl",
+            "ComputerUtilMana.lambda$payManaCost$18",
+            "AiChoiceRecorder.planning",
+            "ComputerUtilMana.payManaCost",
+            "ComputerUtilMana.payManaCost",
+            "ComputerUtilMana.canPayManaCost",
+            "ComputerUtilCost.canPayCost",
+            "ComputerUtilCost.canPayCost",
+            "ComputerUtilCombat.predictToughnessBonusOfBlocker",
+            "ComputerUtilCombat.canDestroyBlockerBeforeFirstStrike",
+            "ComputerUtilCombat.canDestroyAttacker",
+            "AiBlockController.getKillingBlockers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "18/0/candidate",
+      "status": "NORMAL",
+      "logSha256": "eea579f0f9eb19eecacff110fb0f301834a5ee63a4b6bebc1481b27dabcd2278",
+      "waits": [
+        {
+          "frames": 0,
+          "firstAbilityHandler": null,
+          "caller": "ROLLOUT",
+          "forgeMethods": []
+        },
+        {
+          "frames": 30,
+          "firstAbilityHandler": null,
+          "caller": "ROLLOUT",
+          "forgeMethods": [
+            "CardType.isSaga",
+            "CardState.replacementFlags",
+            "CardState.getReplacementEffects",
+            "CardState.getReplacementEffects",
+            "Card.getReplacementEffects",
+            "ReplacementHandler.lambda$getReplacementList$0",
+            "Visitor.visitAll",
+            "Game.forEachCardInGame",
+            "ReplacementHandler.getReplacementList",
+            "ReplacementHandler.cantHappenCheck",
+            "Card.canTap",
+            "Card.canTap",
+            "CostTap.canPay",
+            "Cost.canPay",
+            "CostPayment.canPayAdditionalCosts",
+            "CostPayment.canPayAdditionalCosts",
+            "ComputerUtilMana.getAvailableManaSources",
+            "ComputerUtilMana.groupSourcesByManaColor",
+            "ComputerUtilMana.getSourcesForShards",
+            "ComputerUtilMana.payManaCostImpl",
+            "ComputerUtilMana.lambda$payManaCost$18",
+            "AiChoiceRecorder.planning",
+            "ComputerUtilMana.payManaCost",
+            "ComputerUtilMana.payManaCost",
+            "ComputerUtilMana.canPayManaCost",
+            "ComputerUtilCost.canPayCost",
+            "ComputerUtilCost.canPayCost",
+            "ComputerUtilCombat.predictPowerBonusOfBlocker",
+            "ComputerUtilCombat.canDestroyBlocker",
+            "AiBlockController.getSafeBlockers"
+          ]
+        },
+        {
+          "frames": 0,
+          "firstAbilityHandler": null,
+          "caller": "ROLLOUT",
+          "forgeMethods": []
+        },
+        {
+          "frames": 30,
+          "firstAbilityHandler": null,
+          "caller": "MAIN_LOOP",
+          "forgeMethods": [
+            "CardType.isSaga",
+            "CardState.replacementFlags",
+            "CardState.getReplacementEffects",
+            "CardState.getReplacementEffects",
+            "Card.getReplacementEffects",
+            "ReplacementHandler.lambda$getReplacementList$0",
+            "Visitor.visitAll",
+            "Game.forEachCardInGame",
+            "ReplacementHandler.getReplacementList",
+            "ReplacementHandler.cantHappenCheck",
+            "Card.canTap",
+            "Card.canTap",
+            "CostTap.canPay",
+            "Cost.canPay",
+            "CostPayment.canPayAdditionalCosts",
+            "CostPayment.canPayAdditionalCosts",
+            "AbilityActivated.canPlay",
+            "ComputerUtilMana.lambda$getAvailableManaSources$32",
+            "FCollection.addAll",
+            "FCollection.<init>",
+            "CardCollection.<init>",
+            "CardLists.filter",
+            "ComputerUtilMana.getAvailableManaSources"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "18/2/control",
+      "status": "NORMAL",
+      "logSha256": "0367209bad345844baa29ca34fc10e374ff68b96cb6ef694d4b3d4e2d0e14be0",
+      "waits": [
+        {
+          "frames": 0,
+          "firstAbilityHandler": null,
+          "caller": "MAIN_LOOP",
+          "forgeMethods": []
+        }
+      ]
+    },
+    {
+      "id": "23/1/control",
+      "status": "NORMAL",
+      "logSha256": "8872bab91057a5904c9e55bffc1158c0be08f3dc9cfa0876fe505ad6d1bc3941",
+      "waits": [
+        {
+          "frames": 30,
+          "firstAbilityHandler": "PumpAi",
+          "caller": "MAIN_LOOP",
+          "forgeMethods": [
+            "CardState.getReplacementEffects",
+            "CardState.getReplacementEffects",
+            "Card.getReplacementEffects",
+            "ReplacementHandler.lambda$getReplacementList$0",
+            "Visitor.visitAll",
+            "Game.forEachCardInGame",
+            "ReplacementHandler.getReplacementList",
+            "ReplacementHandler.cantHappenCheck",
+            "Card.canUntap",
+            "SpellAbility.calculateScoreForManaAbility",
+            "ComputerUtilMana.scoreManaProducingCard",
+            "ComputerUtilMana.sortManaAbilities",
+            "ComputerUtilMana.getSourcesForShards",
+            "ComputerUtilMana.payManaCostImpl",
+            "ComputerUtilMana.lambda$payManaCost$18",
+            "AiChoiceRecorder.planning",
+            "ComputerUtilMana.payManaCost",
+            "ComputerUtilMana.payManaCost",
+            "ComputerUtilMana.canPayManaCost",
+            "ComputerUtilMana.canPayManaCost",
+            "ComputerUtilMana.determineLeftoverMana",
+            "ComputerUtilCost.calculateMaxXValue",
+            "ComputerUtilCost.lambda$setMaxXValue$1",
+            "AiChoiceRecorder.observeAccounted",
+            "AiChoiceRecorder.observe",
+            "AiChoiceRecorder.observeParametersAt",
+            "AiNumberChoiceRecorder.calculateMaxX",
+            "ComputerUtilCost.setMaxXValue",
+            "PumpAi.checkApiLogic",
+            "SpellAbilityAi.canPlayWithoutRestrict"
+          ]
+        },
+        {
+          "frames": 30,
+          "firstAbilityHandler": null,
+          "caller": "MAIN_LOOP",
+          "forgeMethods": [
+            "CardState.getReplacementEffects",
+            "CardState.getReplacementEffects",
+            "Card.getReplacementEffects",
+            "ReplacementHandler.lambda$getReplacementList$0",
+            "Visitor.visitAll",
+            "Game.forEachCardInGame",
+            "ReplacementHandler.getReplacementList",
+            "ReplacementHandler.cantHappenCheck",
+            "Card.canUntap",
+            "SpellAbility.calculateScoreForManaAbility",
+            "SpellAbility.compareTo",
+            "ComputerUtilMana.lambda$sortManaAbilities$10",
+            "ComputerUtilMana.sortManaAbilities",
+            "ComputerUtilMana.getSourcesForShards",
+            "ComputerUtilMana.payManaCostImpl",
+            "ComputerUtilMana.lambda$payManaCost$18",
+            "AiChoiceRecorder.planning",
+            "ComputerUtilMana.payManaCost",
+            "ComputerUtilMana.payManaCost",
+            "ComputerUtilMana.canPayManaCost",
+            "ComputerUtilMana.canPayManaCost",
+            "ComputerUtilMana.determineLeftoverMana",
+            "ComputerUtilCost.calculateMaxXValue",
+            "ComputerUtilCost.lambda$setMaxXValue$1",
+            "AiChoiceRecorder.observeAccounted",
+            "AiChoiceRecorder.observe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "25/2/candidate",
+      "status": "TIMEOUT",
+      "logSha256": "1fda351b9b853352a046a14ad5723e7385026c97fdfabac66a9e9af2f7b3469a",
+      "waits": [
+        {
+          "frames": 0,
+          "firstAbilityHandler": null,
+          "caller": "MAIN_LOOP",
+          "forgeMethods": []
+        },
+        {
+          "frames": 30,
+          "firstAbilityHandler": null,
+          "caller": "MAIN_LOOP",
+          "forgeMethods": [
+            "FCollection.addAllUnique",
+            "Game.addCardsIn",
+            "Game.getCardsIn",
+            "StaticAbilityAssignCombatDamageAsUnblocked.assignCombatDamageAsUnblocked",
+            "StaticAbilityAssignCombatDamageAsUnblocked.assignCombatDamageAsUnblocked",
+            "CreatureEvaluator.evaluateCreature",
+            "ComputerUtilCard.evaluateCreature",
+            "AiBlockController.wouldLikeToRandomlyTrade",
+            "AiBlockController.lambda$makeGangBlocks$3",
+            "FCollection.addAll",
+            "FCollection.<init>",
+            "CardCollection.<init>",
+            "CardLists.filter",
+            "AiBlockController.makeGangBlocks",
+            "AiBlockController.assignBlockers",
+            "AiBlockController.assignBlockersForCombat",
+            "ComputerUtil.predictNextCombat",
+            "ComputerUtil.predictNextCombatsRemainingLife",
+            "ComputerUtil.predictNextCombatsRemainingLife",
+            "AiAttackController.notNeededAsBlockers",
+            "AiAttackController.declareAttackers",
+            "ComputerUtilCard.doesSpecifiedCreatureAttackAI",
+            "ComputerUtilCard.shouldPumpCard"
+          ]
+        },
+        {
+          "frames": 0,
+          "firstAbilityHandler": null,
+          "caller": "MAIN_LOOP",
+          "forgeMethods": []
+        }
+      ]
+    },
+    {
+      "id": "27/0/candidate",
+      "status": "NORMAL",
+      "logSha256": "21d04502a89f8b54bb889543e542ecc122c2a2ef32bdb85f9133ad8398a84cd2",
+      "waits": [
+        {
+          "frames": 0,
+          "firstAbilityHandler": null,
+          "caller": "MAIN_LOOP",
+          "forgeMethods": []
+        },
+        {
+          "frames": 0,
+          "firstAbilityHandler": null,
+          "caller": "MAIN_LOOP",
+          "forgeMethods": []
+        }
+      ]
+    }
+  ]
+}

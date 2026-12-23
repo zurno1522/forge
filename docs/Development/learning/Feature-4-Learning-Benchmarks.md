@@ -2190,9 +2190,15 @@ session. Proceed with ST63.
 
 ## F4-E4-T1-ST67 · Conditional combat prediction investigation
 
-**Deferred behind operating and study design.** Revisit only if
-additional independent blocks show recurring evaluation waits during
-combat prediction with material lost decisions or incomplete games.
+**Proposed next after ST69.** [Repeated worker samples](Commander-Runner-Qualification.md#interrupted-games-and-search-decisions)
+show combat prediction in interrupted games on three fresh seeds.
+First identify how to time predicted combat within individual decisions,
+including ordinary calls that return before a worker deadline. Compare
+blocks 9, 10 and 25 with completed games and the interrupted 28/2 pair
+without observed waits. Treat diagnostic replays as development data
+and preserve ST68 outcomes. Record calls, elapsed time, early exits
+and whether the surrounding decision finished. Avoid double counting
+nested calls. Check measurement overhead before interpreting timings.
 Compare timed ordinary decisions with the slow cases before proposing
 a change. Keep copied and main-game work separate and verify legal
 attackers, blockers and payment decisions if a trial is warranted.
@@ -2263,10 +2269,32 @@ game seeds to 109. Do not reuse these seeds for held-out evaluation.
 
 ## F4-E4-T1-ST69 · Review the eight interrupted games
 
-**Selected for existing evidence only.** Align ST68 progress snapshots,
+**Complete for existing evidence.** Align ST68 progress snapshots,
 picker timing and printed worker samples with each receipt. Compare
 completed and interrupted games by arm, identify recurrent combat
 prediction paths by block and reassess ST67. Reconcile verified search
 totals with individual calls and report partial observations separately.
 Preserve the limitations of truncated evidence. No new games, changes
 to limits or attribution of a timeout to a sampled method.
+
+### ST69 review
+
+[Progress and log review](Commander-Runner-Qualification.md#interrupted-games-and-search-decisions)
+reconciled 224 final snapshots and separated eight partial streams.
+All candidate finishes account for 2,003 picker returns. The logs
+justify prioritizing ST67, but four interrupted games had no printed
+wait. No change to game or AI limits follows from these samples.
+The common search fallback warrants its own analysis under ST70.
+
+## F4-E4-T1-ST70 · Explain search time stops
+
+**Proposed after ST67.** Compare the cost of first attempts on time
+stops and informed returns by decision type, game and turn window.
+Separate projected overruns from elapsed overruns and inspect copying,
+application, follow-up and scoring costs. Use existing ST62 and ST69
+timings where available, reporting sample sizes and the contribution
+of unusually expensive games. Keep partial games separate. Reconcile
+to the original counts and distinguish policy limits from host variation.
+First-attempt timing cannot show what an unplayed alternative would
+have cost or whether it would have changed the winner. No budget
+adjustment or replacement picker is part of this analysis.
