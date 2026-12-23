@@ -184,10 +184,12 @@ existing snapshots. ST5 and ST6 used synthetic trials.
 **F4-E4-T5 selected first.** [Adaptive search budgeting](Adaptive-Search-Budgeting.md)
 has the ST1 contract, [ST2 picker measurement](Adaptive-Search-Budgeting.md#f4-e4-t5-st2--picker-evidence-review)
 and [ST3 replay review](Adaptive-Search-Budgeting.md#f4-e4-t5-st3--development-replay-review).
-Next is ST4 search availability and recommendation review. Check the
-zero-pair loyalty path and distinguish skipped searches and later
-changes to recommendations before ST5 adaptive trials. Preserve fixed
-budgets and the original campaign. F4-E4-T1-ST72 retains combat
+[ST4a–c](Adaptive-Search-Budgeting.md#st4c--replay-and-gap-review)
+reconciled skipped searches, controller selections and internal play
+results. Leave the ST4d loyalty policy proposal separate. Start
+ST5a with existing first-attempt clocks before ST5b measurements
+and ST5c trials. Preserve fixed budgets and the original campaign.
+F4-E4-T1-ST72 retains combat
 attribution. F4-E3-T1-ST6 remains open before confirmation.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The

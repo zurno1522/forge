@@ -715,3 +715,37 @@ final counter does not authenticate the individual diagnostic rows or
 identify an execution. Historical reports that call a returned decision
 informed still use the native decided flag. See the
 [design](../../docs/Development/learning/Adaptive-Search-Budgeting.md).
+
+### Check where search was available and what the controller played
+
+For an isolated development replay, add
+`-Dforge.benchmark.searchAvailability=true` to the Java command **before**
+freezing the run config and plan. Use a new output root. Read it with
+`python3 -B tools/commander-benchmark/progress_report.py PLAN RUNS`.
+This enables V5 progress, including the V4 evidence. Keep the detailed
+report private if it contains local process or game information.
+
+For each game, check `progress.finalSearchVerified` and the parent
+status first. Under `progress.pickerTiming`, inspect the following.
+
+* `availabilityBySeat` counts priority skips, attack skips, returned
+  routes, selections and internal play results. For a seat, priority
+  entries equal priority skips plus non-attack picker returns. Exclude
+  ineligible, forced, empty and bypassed priority from claims about
+  competing alternatives. A paused timing window can occur with no
+  castable line. Budget refusal can include a zero configured budget.
+* `calls[].disposition` follows each returned call, including fallbacks.
+  Check `decided` and `comparison` before attributing a selection to
+  search. LAND runs in MAIN mode. Attack refinement has no priority
+  execution callback. Its selection and play remain UNOBSERVED.
+* SAME_ABILITY and OTHER_ABILITY compare references at controller
+  return. PASS keeps a pass, DROPPED replaces a proposed play with
+  a pass. AI_TIMEOUT and ERROR record interrupted selections.
+  SUCCEEDED and FAILED report the internal play result for the selected
+  ability. An observed exception is ERROR. Missing or mismatched
+  callbacks stay UNOBSERVED. The controller consumes a pending match
+  once and discards it at another selection or snapshot.
+
+Turn progress can end early. Final verification reconciles search totals
+with the child. It cannot authenticate individual dispositions, establish
+target identity or resolution, or supply preference labels for training.

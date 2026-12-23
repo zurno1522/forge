@@ -221,3 +221,55 @@ play despite a true public return, and a superseded selection. The
 first test revision assumed a turn number before setting the phase.
 It now uses the observed turn. Snapshot draining retires references.
 ST4c will check ordered pairing, skip totals and missing callbacks.
+
+### ST4c · Replay and gap review
+
+The [V5 reader](../../../tools/commander-benchmark/README.md#check-where-search-was-available-and-what-the-controller-played)
+checks each interval against the change in priority counts, the picker
+mode, return order and possible play outcomes. The completed child
+verifies the search counters. Matching order cannot detect swaps of
+otherwise identical rows. Treat the rows as diagnostics.
+
+The [isolated ST68 slot 0/0 replay](../assessments/F4-E4-T5/availability.json)
+finished normally in 36 turns with the same inputs except for the AI
+and desktop jars and the availability flag. Rechecked the parent,
+child, runtime inputs, four seats and all 12 attempts against progress.
+
+* Seat 1 entered priority 426 times. Of 415 skips, 314 were ineligible,
+  39 had an empty pool, 32 took other paths, four had one option, 14
+  occurred during paused reactive windows, ten during paused main
+  windows and two reached the main budget gate. The 24 paused windows
+  have unknown candidate counts. Attack refinement was disabled.
+* Nine MAIN and two LAND returns included ten time fallbacks. Six first
+  attempts scored, four hit the rollout limit. All ten controller
+  selections kept the returned ability and succeeded internally.
+* The remaining call on turn 22 scored a pass in 415 ms and failed to
+  score its challenger in 560 ms. It returned a rollout decision and
+  the controller passed. No pair survived in this replay.
+
+The earlier V4 report reproduced all 18 calls. Replaying the assignment
+did not reproduce its turn count or comparison coverage. Search depends
+on elapsed time. One run per configuration cannot separate observer
+cost from variation or establish a policy effect. ST5b owns repeated
+measurements and confirmation of a live comparison followed through
+to a play. ST4d remains a proposed policy change. Target and resolution
+identity remain with F1/F2. No new training eligibility.
+
+## F4-E4-T5-ST5 · Calibration before changing a timer
+
+1. **ST5a selected.** Use V3 and later first-attempt clocks to measure
+   how much scheduled work first attempts complete before the deadline.
+   Count admissions to simulated priority selection, including a pass,
+   and exclude the final refused check. Compare zero and positive counts
+   with elapsed and projected time stops. Keep attempts missing stage
+   clocks and partial games separate. Reuse the ST68 campaign.
+2. **ST5b planned.** Capture work for challengers, separate simulated
+   passes from attempts to play, and include all follow-up loops in a
+   shared counter. Compare instrumentation overhead on repeated matched
+   assignments before selecting limits. Distinguish play submissions
+   from resolutions, combat and triggered work.
+3. **ST5c planned.** Specify a bounded baseline-versus-challenger trial,
+   reserve a share for the challenger and allow unused time to carry
+   over. Require comparable scored horizons and track elapsed overruns
+   separately from refused starts. Freeze the development comparison
+   before running it. Preserve the unmodified reference policy.

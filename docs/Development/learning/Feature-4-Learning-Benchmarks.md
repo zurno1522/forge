@@ -2449,12 +2449,11 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
 3. **ST3 complete for one [development replay](Adaptive-Search-Budgeting.md#f4-e4-t5-st3--development-replay-review).**
    All 18 returns and 40 attempts reconciled. Closed the ST2 gap
    distinguishing two comparisons followed by pruning from failures.
-4. **ST4 next.** Count actual opportunities bypassed during pauses
-   or exhausted turn budgets. Separate ineligible, forced and empty
-   decisions. Check the zero-pair loyalty exception and separate
-   post-search fallback from selection. Coordinate execution evidence
-   with F1 and F2 before drawing conclusions about actions taken.
-5. **ST5 proposed.** Calibrate a bounded comparison and deepening
-   trial after coverage review. Compare against fixed limits on
-   matched assignments. Include realized depth, time past cooperative
-   deadlines and measurement cost.
+4. **ST4a–c complete for [native availability and execution diagnostics](Adaptive-Search-Budgeting.md#st4c--replay-and-gap-review).**
+   Reconciled 426 priority entries at the focal seat. Ten heuristic
+   fallbacks played successfully. The single rollout decision had no
+   scored challenger. ST4d proposes an isolated engine review of the
+   loyalty exception before changing the baseline.
+5. **ST5a selected.** Use existing stage clocks to measure first-attempt
+   follow-up work and overruns. ST5b owns challenger depth, recording
+   overhead and paired execution evidence. ST5c owns the matched trial.

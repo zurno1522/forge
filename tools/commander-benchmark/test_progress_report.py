@@ -156,3 +156,46 @@ class ProgressReportTest(SlotFixture):
         self.assertEqual(groups["ROLLOUT_LIMIT"]["nanos"]["SCORE"], 0)
         self.assertEqual(groups["ROLLOUT_LIMIT"]["firstNanos"], 34)
         self.assertEqual(progress["pickerTiming"]["calls"][1]["turn"], 1)
+
+    def test_availability_accounts_for_skips_and_failed_plays_on_the_correct_turn(self):
+        from test_picker_evidence import sample, search
+
+        self.play("v2-normal")
+        rows = list(map(json.loads, self.path.read_text().splitlines()))
+        for row in rows:
+            row["version"] = "COMMANDER_PROGRESS_V5"
+            for participant in row["activity"]:
+                participant["pickerCalls"] = []
+                participant["priorityCalls"] = 1 if row["turn"] == 1 else 2
+                skipped = {"INELIGIBLE": 1} if row["turn"] else {}
+                participant["availability"] = dict(prioritySkips=skipped, attackSkips={}, returns=[])
+        seat = rows[1]["activity"][0]
+        call = search([sample(0, 0)], None, "too-slow")
+        call.update(gate="TIME", budgetNanos=10, limitNanos=20)
+        seat["pickerCalls"] = [call]
+        disposition = dict(route="LAND", selection="SAME_ABILITY", play="FAILED")
+        seat["availability"].update(prioritySkips={}, returns=[disposition])
+        rows[0]["activity"][0]["availability"]["prioritySkips"] = {"MAIN_PAUSED": 1}
+
+        def review():
+            self.path.write_text("".join(json.dumps(row) + "\n" for row in rows))
+            return summarize(self.plan, self.runs)["games"][0]["progress"]["pickerTiming"]
+
+        timing = review()
+        self.assertEqual(timing["calls"][0]["disposition"], disposition)
+        self.assertEqual(timing["calls"][0]["comparison"], "FALLBACK")
+        self.assertEqual(timing["calls"][0]["turn"], 1)
+        totals = timing["availabilityBySeat"]
+        self.assertEqual(totals[1]["prioritySkips"], {"MAIN_PAUSED": 1})
+        self.assertEqual(totals[1]["plays"], {"FAILED": 1})
+        self.assertEqual(totals[2]["prioritySkips"], {"INELIGIBLE": 2})
+        for change in (dict(returns=[]), dict(prioritySkips={"MAIN_BUDGET": 1}),
+                       dict(returns=[dict(disposition, route="ATTACK")]),
+                       dict(returns=[dict(disposition, selection="PASS")])):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                original = seat["availability"]
+                seat["availability"] = dict(original, **change)
+                try:
+                    review()
+                finally:
+                    seat["availability"] = original
