@@ -166,3 +166,41 @@ how expensive recording is or whether play improved. ST4 owns skipped
 opportunities, the loyalty exception review and the boundary with
 execution. ST5 must measure deadline overruns, actual follow-up depth
 and recording overhead before testing a bounded adaptive policy.
+
+## F4-E4-T5-ST4 · Availability and recommendation review
+
+### ST4a · Boundary and loyalty review
+
+Use the original controller as the unit of observation. A call to
+flatMcOff can also be a strategy query. Counting those queries would
+inflate the denominator. The following increments are selected.
+
+1. **ST4b** Record one disposition per native priority entry and
+   separate attack refinement entries. Distinguish paused or disabled
+   search windows, budget refusal, empty, forced and ineligible routes.
+   A window can close before alternatives are built. Do not run
+   speculative heuristics to estimate lost alternatives.
+2. For each picker return, compare its ability with the actual controller
+   return by reference. Follow only that selection into the next
+   playChosenSpellAbility on the same controller. Use its internal
+   played boolean, since the public priority loop returns true on
+   ordinary failure too. Retire pending associations at the next
+   selection or snapshot. Keep a different ability, a pass, missing
+   evidence and an exception distinct. Attack refinement has no such
+   callback and remains separate. No target, resolution or F1 action
+   identity is established by this diagnostic.
+3. **ST4c** Reconcile interval and final totals in the reader, retain
+   V1–V4 compatibility, then check one isolated ST68 replay. Reject
+   inconsistent joins. Require behavior tests for a skipped search,
+   successful execution, refusal and stale identity before calibration.
+
+**Loyalty audit.** The normal best-line loop excludes invalid and
+pruned candidates. The subsequent MAIN exception for a discovered
+loyalty gain when the baseline passes iterates evaluated candidates
+again without those checks. Zero shared samples leave diff equal to
+zero and can qualify. A later failed or pruned line can also qualify.
+The existing reader excludes those choices from paired evidence.
+Preserve the measured picker policy. **ST4d** tracks a separate proposed
+engine correction with a native reproduction and policy comparison
+before changing baseline behavior. No evidence of this exception was
+found in the ST3 replay.
