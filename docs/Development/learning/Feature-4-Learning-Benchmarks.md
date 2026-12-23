@@ -2431,3 +2431,28 @@ design. Reconcile total worker counts and durations, quantify distinct
 opponent and exclusion trials separately and assess the cost of the
 new counters. Require a bounded diagnostic replay plan before further
 play. No cache or heuristic change selected.
+
+## F4-E4-T5 · Adaptive search budgeting and decision evidence
+
+**Selected ahead of ST72 and timeout changes.** Establish interpretable
+comparison costs and an evaluation protocol for future adaptive search.
+Keep the baseline, timers and candidate selection unchanged during
+measurement. [Budget design](Adaptive-Search-Budgeting.md).
+
+1. **ST1 complete for design.** Source review found that attempted
+   candidates and decidedByRollouts cannot establish a scored pair.
+   A failed challenger can leave the first line alone in the race.
+2. **ST2 selected.** Add opt-in per-call evidence to the dedicated
+   benchmark and a strict reader. Reconcile with existing counters,
+   test real paired and unscored alternatives and keep older progress
+   versions readable. No changes to normal games or training exports.
+3. **ST3 selected.** Review one ST68 development replay (0/0 candidate)
+   at existing limits. Verify its receipt and reconcile the report
+   with the emitted records. Preserve the historical outcome.
+4. **ST4 proposed.** Count actual opportunities bypassed during pauses
+   or exhausted turn budgets. Separate ineligible, forced and empty
+   decisions. Coordinate post-search fallback and execution evidence
+   with F1 and F2 before drawing conclusions about actions taken.
+5. **ST5 proposed.** Calibrate a bounded comparison and deepening
+   trial after coverage review. Compare against fixed limits on
+   matched assignments. Include realized depth and measurement cost.

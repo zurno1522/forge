@@ -1,0 +1,84 @@
+# Adaptive search budgeting for Commander
+
+## F4-E4-T5-ST1 · Decision evidence and budget contract
+
+**Goal.** Spend search time where the Doctor has a meaningful choice.
+Measure how often search scores competing actions at the same horizon,
+how often its recommendation survives execution checks, and how many
+verified games fit in the owner's time allowance. Keep pilot win rates
+and missing outcomes in the [outcome analysis](Commander-Outcome-Analysis.md).
+A change in search coverage alone cannot establish better play.
+
+### What counts as evidence
+
+A decision starts in the original game. A candidate is one line the
+picker constructed, including passing or another target when offered.
+A rollout is one attempt to score that line in a copied game. In each
+round the picker samples candidates with a common seed. Subsequent
+actions use the heuristic policy. This is flat Monte Carlo search.
+
+The [picker](../../../forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java)
+can return a rollout decision when only its first line scored. It can
+also stop immediately on a simulated win. Keep its existing reason
+and decided flag intact. For each invocation, record the constructed
+width, configured follow-up play cap, per-attempt candidate and round,
+duration, score availability and which candidate the picker returned.
+Use indices local to this call. Store no cards, scores, seeds or hidden
+state. Distinguish these cases in offline review.
+
+| Observation | Interpretation |
+| --- | --- |
+| Heuristic return, time, memory, error or deadline | Fallback. Keep the reason and any completed attempts. |
+| Single candidate | No comparison was possible. |
+| Simulated immediate win | Early exit. A simulated win is separate from the actual result. |
+| Selected line and a competing line survived scoring in a common round | Paired evidence. Record how many rounds they share. |
+| Picker decided with no surviving scored competitor or an unscored selection | Insufficient evidence to claim a preference. |
+| Missing or truncated diagnostics | Unknown. Never infer a decision from silence. |
+
+Use the original decision and execution IDs for a future authenticated
+join. A picker recommendation can still fail revalidation or be replaced
+by a guard. Never infer execution from the chosen picker index. Keep
+diagnostics out of model features and training labels. Timing, future
+outcomes and unobserved alternative scores cannot be inputs at choice
+time. This work gives no training permission.
+
+### Bounded policy for a later trial
+
+1. Each live decision gets a new start time. Inherit the earliest
+   enclosing player, turn and game limit. Reserve time for validation
+   and engine cleanup. Charge setup, copying, follow-up play, scoring,
+   interrupted work and cleanup. Never refresh a parent deadline.
+2. Estimate complexity from information available to the acting pilot
+   before play. Begin with mode, offered width and configured play cap.
+   Keep measured cost separate from strategic importance. A short
+   lethal line can matter more than a long token interaction. Calibrate
+   on development data before fixing any thresholds.
+3. Budget an initial comparison between the baseline and a challenger
+   at the same shallow horizon. Time each rollout separately, with its
+   deadline bounded by the remaining decision allowance and a reserve
+   for its partner. Simulated actions never get a new parent allowance.
+   The current configured follow-up play cap applies per playout loop.
+   A future global operation cap must also cover nested follow-up work.
+4. Deepen only in comparable rounds with the same hidden-information
+   sampling rules, horizon and scoring boundary. Keep the last completed
+   comparison if a deeper round runs out. Never compare a partial line
+   with a finished one. Preserve immediate-win handling and legal
+   heuristic fallback. Check time and action counts at safe boundaries.
+   Retain native loop handling and external process containment for
+   calls that cannot be interrupted safely.
+5. Compare fixed and adaptive settings on separately recorded replays
+   of the same development assignments. Track attempts, paired returns,
+   skipped opportunities, latency tails, timeouts by arm, completed
+   blocks and verified games/hour. Review slow and complex decks for
+   systematic exclusions. Freeze a policy before any held-out use.
+   Do not tune on winners or extend a sample until it passes.
+
+### Initial boundary
+
+The first delivery observes current picker invocations. No new limits,
+recursive search, scoring rules or decision authority. Progress can
+end between snapshots. A complete game does not guarantee all legal
+actions were offered. Missing invocations during pauses, matching
+recommendations to committed plays and measuring actual simulated
+depth require additional evidence before treating the report as
+decision coverage for a learner.

@@ -181,10 +181,12 @@ existing snapshots. ST5 and ST6 used synthetic trials.
    complete. Retain V1. Choose the primary interval, desired sensitivity
    and acceptable missingness with the owner before confirmation.
 
-**Next priorities after review.** Prioritize F4-E4-T1-ST72 to measure
-which combat predictions have different inputs. Keep the F4-E3-T1-ST6
-operating decision open before allocating fresh seeds. No cache,
-new diagnostic runs or change to the acceptance rule is selected.
+**F4-E4-T5 selected first.** [Adaptive search budgeting](Adaptive-Search-Budgeting.md)
+starts with the ST1 evidence contract, ST2 picker measurement and
+ST3 review of ST68 slot 0/0 candidate in a separate development run.
+Keep fixed budgets and the original campaign. Prioritize ST4 search
+availability before ST5 adaptive trials. F4-E4-T1-ST72 retains combat
+attribution. F4-E3-T1-ST6 remains open before confirmation.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)
