@@ -177,10 +177,12 @@ synthetic scenarios for ST5. No new seeds for play or policy changes.
    show time stops across all 110 finished candidate games.
 3. F4-E3-T1-ST5 complete. The [sensitivity study](Commander-Outcome-Analysis.md#low-win-sensitivity)
    shows substantial power loss with unequal missingness.
-4. F4-E4-T1-ST71 selected for the caller and state lifetime inventory.
-   Review existing source only. No gameplay changes selected.
-5. F4-E3-T1-ST6 proposed before confirmation. Set the primary interval,
-   desired detection probability and missingness assumptions prospectively.
+4. F4-E4-T1-ST71 complete for design. The [caller review](Commander-Runner-Qualification.md#combat-prediction-callers-and-state-lifetime)
+   found that identical collection references can represent different choices.
+5. F4-E3-T1-ST6 selected for synthetic sensitivity analysis only.
+   Retain V1 and leave the prospective decision to the owner.
+6. F4-E4-T1-ST72 proposed next for attribution before any performance
+   trial. Additional instrumentation and play are outside this review.
 
 **F4-E4-T1-ST16 complete for optional WSL instructions.** The
 [local run guide](../../../tools/commander-benchmark/Windows-Local-Runs.md)

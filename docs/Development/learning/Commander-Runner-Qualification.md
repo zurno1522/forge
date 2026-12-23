@@ -2389,3 +2389,49 @@ game timeout can be attributed to these handoffs from the log alone.
 Keep cancellation, cleanup grace, rollout checkpoints and game scoring
 unchanged. Concurrent games sharing a picker in one JVM remain outside
 the runner's one-game-per-process design.
+
+### Combat prediction callers and state lifetime
+
+**F4-E4-T1-ST71.** Reviewed the call paths at `855baf0440b`. One
+decision can ask about multiple opponents and several hypothetical
+sets of blockers. The 2,983 calls in the timed-out 28/2 replay span
+1,474 spell evaluations. ST67 measures time inside those evaluations.
+It does not establish how many inputs were equivalent.
+
+| Entry point | What changes within one decision |
+| --- | --- |
+| [ComputerUtil](../../../forge-ai/src/main/java/forge/ai/ComputerUtil.java) | aiLifeInDanger uses seriousness and life payment. Board evaluation asks about one opponent. Danger checks can stop on lethal damage, while a life comparison can inspect every opponent. |
+| [AiAttackController](../../../forge-ai/src/main/java/forge/ai/AiAttackController.java) | notNeededAsBlockers can establish a baseline and then try individual attackers in power order. It mutates and sometimes rolls back the same exclusion collection. A single pass with B trials and P opponents can ask up to (B + 1) × P questions before nested work. |
+| [EffectAi](../../../forge-ai/src/main/java/forge/ai/ability/EffectAi.java) and [CountersPutAi](../../../forge-ai/src/main/java/forge/ai/ability/CountersPutAi.java) | Candidate creatures or blockers needed for a tap payment can be unavailable for defense. Membership matters even when two lists have the same size. |
+| [FlatMonteCarloPicker](../../../forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java) and [LifeDrawGuard](../../../forge-ai/src/main/java/forge/ai/simulation/LifeDrawGuard.java) | Risk scoring considers both incoming danger and pressure on a specific opponent. The life-draw guard can short-circuit on life and power before checking danger. Direct scoring outside a spell worker falls outside ST67 timing. |
+
+**Lifetime and effects.** [AiController](../../../forge-ai/src/main/java/forge/ai/AiController.java)
+clears the process-wide [AiCache](../../../forge-ai/src/main/java/forge/ai/AiCache.java)
+and its two controller prediction fields on entry to
+chooseSpellAbilityToPlayImpl. The two fields describe the controller's
+own attacks. Cached life danger uses player identity, seriousness and
+payment. Cached board evaluation uses both player identities. The
+cache has no board revision. [GameCopier](../../../forge-ai/src/main/java/forge/ai/simulation/GameCopier.java)
+creates a separate game. Neither turn number nor player seat proves
+that an evaluation is still in the same game state.
+
+Building the predicted combat checks the phase and attack legality.
+[AiBlockController](../../../forge-ai/src/main/java/forge/ai/AiBlockController.java)
+filters available blockers, mutates the predicted combat and can draw
+from MyRandom in wouldLikeToRandomlyTrade when allowed by profile and
+simulation mode. [ComputerUtilCombat](../../../forge-ai/src/main/java/forge/ai/ComputerUtilCombat.java)
+can ask about affordable power and toughness changes. Reusing a combat
+could skip random draws or apply a stale payment assessment. No
+incorrect result from an existing cache was established.
+
+**Decision.** Keep the current behavior. The next measurement should
+separate time spent trying different exclusions from repeated requests
+with equivalent inputs. Start with counts by caller, opponent iteration,
+exclusion changes and early exit within one decision. Retain no card
+objects across evaluations. Separate original and copied games and
+exclude interrupted work from any proposed reuse. Before any trial,
+verify identical attacker and blocker choices, payments, downstream
+random draws and expiration cleanup on controlled fixtures. The
+[existing fidelity tests](../../../forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloFidelityTest.java)
+exercise danger estimates and copy behavior. They do not prove safe
+reuse across mutations or opponents.
