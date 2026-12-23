@@ -2335,3 +2335,14 @@ to the original counts and distinguish policy limits from host variation.
 First-attempt timing cannot show what an unplayed alternative would
 have cost or whether it would have changed the winner. No budget
 adjustment or replacement picker is part of this analysis.
+
+### ST70 review
+
+**Complete.** [Cost groups](Commander-Runner-Qualification.md#cost-of-search-time-stops)
+reconcile by game, mode and turn window with the 308 ST62 returns,
+2,003 verified ST69 returns and 119 partial returns. A boundary test
+checks the exact deadline, the first turn of the late window, missing
+telemetry, zero returns and separation of interrupted games. Frequent
+stops persist at the same limit and across games. ST71 should distinguish
+prediction during simulated follow-up from main-game costs before
+proposing changes. No evidence here supports changing the budget.

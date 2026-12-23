@@ -2188,6 +2188,49 @@ observed calls per worker was 66. This checks scale only. Scheduling,
 JIT behavior and play under a deadline can still change. The interrupted
 game's missing tail remains unknown. Keep the original ST68 outcomes.
 
+### Cost of search time stops
+
+**F4-E4-T1-ST70.** The [first-attempt comparison](../assessments/F4-E4-T1/clash-search-costs.json)
+uses [search_costs.py](../../../tools/commander-benchmark/README.md#compare-first-attempts-on-search-time-stops)
+on the ST62 and ST69 run trees with the global turn 25 boundary.
+The following rows cover the 110 finished ST69 candidate games.
+Every stage column sums seconds over first attempts only.
+
+| Result | Returns | Median ms | Copy | Apply | Follow-up | Score | All stages |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Projected overrun | 779 | 595 | 155.72 | 60.02 | 215.50 | 42.31 | 480.83 |
+| Already past limit | 468 | 975 | 99.20 | 60.55 | 286.83 | 23.77 | 479.22 |
+| Informed by rollouts | 725 | 295 | 88.09 | 24.42 | 77.14 | 21.73 | 214.71 |
+| Other | 31 | 144 | 3.39 | 0.46 | 1.66 | 0.00 | 5.90 |
+
+Five other returns had no first attempt and are excluded from the median.
+All stages includes setup, revalidation, targeting, shuffling and cleanup
+where measured. A time stop follows the first attempt when elapsed time
+plus that attempt's duration exceeds the comparison limit. Even with
+a 900 ms limit, a first attempt above 450 ms leaves insufficient time
+under this projection. Preparation can lower that cutoff further.
+
+Main-phase calls contributed 734 stops before turn 25 and 381 from
+turn 25, consuming 840.97 of the 960.05 stopped first-attempt seconds.
+Before turn 25 copying and follow-up play took 191.41 and 231.77
+seconds on these stops. Later they took 46.49 and 173.45 seconds.
+Responses contributed 102 stops, end steps 12 and blocked combat 18.
+Follow-up includes many operations. The separate ST67 replays cannot
+attribute these specific costs to prediction.
+
+All 110 games experienced a time stop. The most expensive five by
+stopped first-attempt time contributed 87.22 seconds (9.1%).
+In ST62 all 16 games had stops too, with 108.21 stopped seconds.
+At the same 900 ms comparison limit, time stops occurred on 109/282
+ST62 returns and 1,129/1,830 ST69 returns. Budget mix alone cannot
+explain the difference. Seeds, board states and available CPU varied
+or were uncontrolled. These samples cannot isolate hardware effects.
+
+The six interrupted ST69 games separately contributed 119 observed
+returns, including 41 projected and 36 elapsed stops. Their unflushed
+tails remain unknown. Neither time spent on a fallback nor a projected
+overrun estimates the value of a different action.
+
 ### Timing boundaries
 
 F4-E4-T1-ST10 adds optional monotonic durations. Earlier receipts keep

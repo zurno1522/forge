@@ -634,3 +634,31 @@ all its outer calls. Divide predictionNanos by workerNanos to estimate
 the share of measured worker time. Do not add these timings to match
 duration. Logging and measurement can affect decisions under a clock.
 The log is diagnostic and never determines game status.
+
+### Compare first attempts on search time stops
+
+For a plan with rollout stages enabled, run
+
+```bash
+python3 -B tools/commander-benchmark/search_costs.py plan.json runs --from-turn 25
+```
+
+This uses the same validated progress as search_windows.py. The
+`verified` and `partial` groups stay separate by arm. Games without
+stage telemetry appear in `withoutStageTiming`. A game with telemetry
+and no picker returns still contributes to the group game count.
+
+- `elapsed` means the second-candidate check was already past its limit.
+- `projected` means the check was at or before the limit, but the
+  estimated finish of the next attempt would exceed it.
+- `informed` counts returns decided by rollouts. All remaining returns
+  go to `other`, including calls without a first attempt.
+
+Each category reports the number of games contributing a return,
+return count, first-attempt cost distribution and stage totals. The
+observed count excludes calls without a first attempt. Window/mode
+rows overlap on games. `byGame` ranks all observed games by time spent
+on first attempts that led to time stops. `atCommonLimit` restricts
+the comparison to the most frequent non-null limit in that group.
+Check that limits match before comparing groups. No timing is imputed
+for hypothetical second attempts.

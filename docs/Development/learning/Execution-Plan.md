@@ -173,9 +173,9 @@ synthetic scenarios for ST5. No new seeds for play or policy changes.
 
 1. F4-E4-T1-ST67 complete. [Timed worker observations](Commander-Runner-Qualification.md#combat-prediction-in-spell-evaluations)
    show substantial prediction costs even when worker waits succeed.
-2. F4-E4-T1-ST70 selected. Explain when first attempts leave insufficient
-   time for a comparison and how much each stage contributes.
-3. F4-E3-T1-ST5. Evaluate low win rates and unequal missingness
+2. F4-E4-T1-ST70 complete. [First-attempt costs](Commander-Runner-Qualification.md#cost-of-search-time-stops)
+   show time stops across all 110 finished candidate games.
+3. F4-E3-T1-ST5 selected. Evaluate low win rates and unequal missingness
    before selecting an interval for a strength comparison.
 4. F4-E4-T1-ST71 proposed. Identify why combat predictions repeat
    before attempting reuse. No gameplay changes selected.

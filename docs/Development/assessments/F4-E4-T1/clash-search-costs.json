@@ -1,0 +1,2821 @@
+{
+  "ST62": {
+    "planDigest": "7b9e4f0808b265af46ff706b094a2fa2b5bcb7e2b3ce85ec130731087ff174fa",
+    "fromTurn": 25,
+    "withoutStageTiming": {},
+    "groups": {
+      "candidate/verified": {
+        "games": 16,
+        "returns": 308,
+        "mostCommonLimitNanos": 900000000,
+        "atCommonLimit": {
+          "elapsed": {
+            "games": 14,
+            "returns": 43,
+            "firstNanos": 50971125745,
+            "firstAttemptNanos": {
+              "observed": 43,
+              "median": 1063550273,
+              "p95": 2015532667,
+              "maximum": 2144418658
+            },
+            "stageNanos": {
+              "REVALIDATE": 1142261841,
+              "TARGET": 0,
+              "SETUP": 1306054,
+              "COPY": 7111990463,
+              "SHUFFLE": 114828684,
+              "APPLY": 5075429126,
+              "FOLLOW_UP": 33861291410,
+              "SCORE": 3663511269,
+              "CLEANUP": 506898
+            }
+          },
+          "informed": {
+            "games": 15,
+            "returns": 168,
+            "firstNanos": 42530455682,
+            "firstAttemptNanos": {
+              "observed": 168,
+              "median": 242850872.0,
+              "p95": 406681201,
+              "maximum": 854024975
+            },
+            "stageNanos": {
+              "REVALIDATE": 449795729,
+              "TARGET": 0,
+              "SETUP": 4447221,
+              "COPY": 15247972162,
+              "SHUFFLE": 245262171,
+              "APPLY": 5134232836,
+              "FOLLOW_UP": 17140273905,
+              "SCORE": 4306935232,
+              "CLEANUP": 1536426
+            }
+          },
+          "other": {
+            "games": 4,
+            "returns": 5,
+            "firstNanos": 2881421467,
+            "firstAttemptNanos": {
+              "observed": 5,
+              "median": 104878093,
+              "p95": 2518597785,
+              "maximum": 2518597785
+            },
+            "stageNanos": {
+              "REVALIDATE": 136791933,
+              "TARGET": 0,
+              "SETUP": 58478,
+              "COPY": 425055718,
+              "SHUFFLE": 3245897,
+              "APPLY": 328578366,
+              "FOLLOW_UP": 1987678727,
+              "SCORE": 0,
+              "CLEANUP": 12348
+            }
+          },
+          "projected": {
+            "games": 16,
+            "returns": 66,
+            "firstNanos": 39580479219,
+            "firstAttemptNanos": {
+              "observed": 66,
+              "median": 574580360.0,
+              "p95": 846148401,
+              "maximum": 891451982
+            },
+            "stageNanos": {
+              "REVALIDATE": 836890609,
+              "TARGET": 0,
+              "SETUP": 2680154,
+              "COPY": 11610943186,
+              "SHUFFLE": 111192718,
+              "APPLY": 3929156244,
+              "FOLLOW_UP": 19340110353,
+              "SCORE": 3749111094,
+              "CLEANUP": 394861
+            }
+          }
+        },
+        "totals": {
+          "elapsed": {
+            "games": 15,
+            "returns": 55,
+            "firstNanos": 62763561167,
+            "firstAttemptNanos": {
+              "observed": 55,
+              "median": 1024097862,
+              "p95": 2259886787,
+              "maximum": 3302760895
+            },
+            "stageNanos": {
+              "REVALIDATE": 1180458361,
+              "TARGET": 0,
+              "SETUP": 1795243,
+              "COPY": 8158501714,
+              "SHUFFLE": 126153566,
+              "APPLY": 6053211073,
+              "FOLLOW_UP": 42897395860,
+              "SCORE": 4345427774,
+              "CLEANUP": 617576
+            }
+          },
+          "informed": {
+            "games": 15,
+            "returns": 173,
+            "firstNanos": 44277112905,
+            "firstAttemptNanos": {
+              "observed": 173,
+              "median": 249961622,
+              "p95": 423392112,
+              "maximum": 854024975
+            },
+            "stageNanos": {
+              "REVALIDATE": 462539247,
+              "TARGET": 0,
+              "SETUP": 4508012,
+              "COPY": 15733394025,
+              "SHUFFLE": 248919519,
+              "APPLY": 5343264426,
+              "FOLLOW_UP": 17963807316,
+              "SCORE": 4519116835,
+              "CLEANUP": 1563525
+            }
+          },
+          "other": {
+            "games": 5,
+            "returns": 6,
+            "firstNanos": 2881421467,
+            "firstAttemptNanos": {
+              "observed": 5,
+              "median": 104878093,
+              "p95": 2518597785,
+              "maximum": 2518597785
+            },
+            "stageNanos": {
+              "REVALIDATE": 136791933,
+              "TARGET": 0,
+              "SETUP": 58478,
+              "COPY": 425055718,
+              "SHUFFLE": 3245897,
+              "APPLY": 328578366,
+              "FOLLOW_UP": 1987678727,
+              "SCORE": 0,
+              "CLEANUP": 12348
+            }
+          },
+          "projected": {
+            "games": 16,
+            "returns": 74,
+            "firstNanos": 45450767938,
+            "firstAttemptNanos": {
+              "observed": 74,
+              "median": 563213443.0,
+              "p95": 891451982,
+              "maximum": 1569485270
+            },
+            "stageNanos": {
+              "REVALIDATE": 862884314,
+              "TARGET": 0,
+              "SETUP": 2819813,
+              "COPY": 12591482085,
+              "SHUFFLE": 120811975,
+              "APPLY": 4330235119,
+              "FOLLOW_UP": 22823103841,
+              "SCORE": 4718999390,
+              "CLEANUP": 431401
+            }
+          }
+        },
+        "byWindowAndMode": {
+          "before/BLOCKED": {
+            "informed": {
+              "games": 1,
+              "returns": 2,
+              "firstNanos": 671935464,
+              "firstAttemptNanos": {
+                "observed": 2,
+                "median": 335967732.0,
+                "p95": 359123912,
+                "maximum": 359123912
+              },
+              "stageNanos": {
+                "REVALIDATE": 4364,
+                "TARGET": 0,
+                "SETUP": 19207,
+                "COPY": 168085629,
+                "SHUFFLE": 1790825,
+                "APPLY": 0,
+                "FOLLOW_UP": 399735032,
+                "SCORE": 102291979,
+                "CLEANUP": 8428
+              }
+            }
+          },
+          "before/END_STEP": {
+            "elapsed": {
+              "games": 1,
+              "returns": 1,
+              "firstNanos": 2748609153,
+              "firstAttemptNanos": {
+                "observed": 1,
+                "median": 2748609153,
+                "p95": 2748609153,
+                "maximum": 2748609153
+              },
+              "stageNanos": {
+                "REVALIDATE": 441441,
+                "TARGET": 0,
+                "SETUP": 12160,
+                "COPY": 71565785,
+                "SHUFFLE": 840862,
+                "APPLY": 35516048,
+                "FOLLOW_UP": 2640219380,
+                "SCORE": 0,
+                "CLEANUP": 13477
+              }
+            },
+            "informed": {
+              "games": 2,
+              "returns": 2,
+              "firstNanos": 894869642,
+              "firstAttemptNanos": {
+                "observed": 2,
+                "median": 447434821.0,
+                "p95": 599031432,
+                "maximum": 599031432
+              },
+              "stageNanos": {
+                "REVALIDATE": 4549263,
+                "TARGET": 0,
+                "SETUP": 22056,
+                "COPY": 196354340,
+                "SHUFFLE": 1638708,
+                "APPLY": 38648544,
+                "FOLLOW_UP": 615013669,
+                "SCORE": 38634022,
+                "CLEANUP": 9040
+              }
+            },
+            "projected": {
+              "games": 2,
+              "returns": 2,
+              "firstNanos": 2990382089,
+              "firstAttemptNanos": {
+                "observed": 2,
+                "median": 1495191044.5,
+                "p95": 1569485270,
+                "maximum": 1569485270
+              },
+              "stageNanos": {
+                "REVALIDATE": 2223260,
+                "TARGET": 0,
+                "SETUP": 28140,
+                "COPY": 229509491,
+                "SHUFFLE": 2472694,
+                "APPLY": 169183278,
+                "FOLLOW_UP": 2422775636,
+                "SCORE": 164180062,
+                "CLEANUP": 9528
+              }
+            }
+          },
+          "before/MAIN": {
+            "elapsed": {
+              "games": 9,
+              "returns": 16,
+              "firstNanos": 14725270605,
+              "firstAttemptNanos": {
+                "observed": 16,
+                "median": 995500123.0,
+                "p95": 1209466234,
+                "maximum": 1209466234
+              },
+              "stageNanos": {
+                "REVALIDATE": 327266454,
+                "TARGET": 0,
+                "SETUP": 373321,
+                "COPY": 3532954376,
+                "SHUFFLE": 77068250,
+                "APPLY": 1710134691,
+                "FOLLOW_UP": 8684697579,
+                "SCORE": 392625662,
+                "CLEANUP": 150272
+              }
+            },
+            "informed": {
+              "games": 14,
+              "returns": 72,
+              "firstNanos": 20267088576,
+              "firstAttemptNanos": {
+                "observed": 72,
+                "median": 300518269.0,
+                "p95": 406361590,
+                "maximum": 440372359
+              },
+              "stageNanos": {
+                "REVALIDATE": 270693886,
+                "TARGET": 0,
+                "SETUP": 1417661,
+                "COPY": 8372721847,
+                "SHUFFLE": 112205599,
+                "APPLY": 2955216400,
+                "FOLLOW_UP": 6852560561,
+                "SCORE": 1701187003,
+                "CLEANUP": 1085619
+              }
+            },
+            "other": {
+              "games": 2,
+              "returns": 2,
+              "firstNanos": 216213697,
+              "firstAttemptNanos": {
+                "observed": 2,
+                "median": 108106848.5,
+                "p95": 119163951,
+                "maximum": 119163951
+              },
+              "stageNanos": {
+                "REVALIDATE": 107868214,
+                "TARGET": 0,
+                "SETUP": 13143,
+                "COPY": 105273634,
+                "SHUFFLE": 918053,
+                "APPLY": 2136439,
+                "FOLLOW_UP": 0,
+                "SCORE": 0,
+                "CLEANUP": 4214
+              }
+            },
+            "projected": {
+              "games": 16,
+              "returns": 42,
+              "firstNanos": 24827963276,
+              "firstAttemptNanos": {
+                "observed": 42,
+                "median": 563213443.0,
+                "p95": 819712888,
+                "maximum": 891451982
+              },
+              "stageNanos": {
+                "REVALIDATE": 325695306,
+                "TARGET": 0,
+                "SETUP": 1505859,
+                "COPY": 9276492400,
+                "SHUFFLE": 82314768,
+                "APPLY": 2846292494,
+                "FOLLOW_UP": 9661130098,
+                "SCORE": 2634372865,
+                "CLEANUP": 159486
+              }
+            }
+          },
+          "before/RESPOND": {
+            "informed": {
+              "games": 3,
+              "returns": 12,
+              "firstNanos": 2096611400,
+              "firstAttemptNanos": {
+                "observed": 12,
+                "median": 161090998.5,
+                "p95": 385013632,
+                "maximum": 385013632
+              },
+              "stageNanos": {
+                "REVALIDATE": 35107,
+                "TARGET": 0,
+                "SETUP": 311800,
+                "COPY": 1278852338,
+                "SHUFFLE": 11924003,
+                "APPLY": 0,
+                "FOLLOW_UP": 735291814,
+                "SCORE": 70121868,
+                "CLEANUP": 74470
+              }
+            },
+            "projected": {
+              "games": 1,
+              "returns": 1,
+              "firstNanos": 669625856,
+              "firstAttemptNanos": {
+                "observed": 1,
+                "median": 669625856,
+                "p95": 669625856,
+                "maximum": 669625856
+              },
+              "stageNanos": {
+                "REVALIDATE": 2526,
+                "TARGET": 0,
+                "SETUP": 10430,
+                "COPY": 308185272,
+                "SHUFFLE": 807137,
+                "APPLY": 0,
+                "FOLLOW_UP": 346711650,
+                "SCORE": 13903546,
+                "CLEANUP": 5295
+              }
+            }
+          },
+          "fromTurn/BLOCKED": {
+            "informed": {
+              "games": 1,
+              "returns": 1,
+              "firstNanos": 423797780,
+              "firstAttemptNanos": {
+                "observed": 1,
+                "median": 423797780,
+                "p95": 423797780,
+                "maximum": 423797780
+              },
+              "stageNanos": {
+                "REVALIDATE": 2669,
+                "TARGET": 0,
+                "SETUP": 9905,
+                "COPY": 49742893,
+                "SHUFFLE": 1130109,
+                "APPLY": 0,
+                "FOLLOW_UP": 327787078,
+                "SCORE": 45120599,
+                "CLEANUP": 4527
+              }
+            },
+            "other": {
+              "games": 1,
+              "returns": 1,
+              "firstNanos": 0,
+              "firstAttemptNanos": {
+                "observed": 0,
+                "median": null,
+                "p95": null,
+                "maximum": null
+              },
+              "stageNanos": {}
+            }
+          },
+          "fromTurn/END_STEP": {
+            "elapsed": {
+              "games": 1,
+              "returns": 2,
+              "firstNanos": 5562647682,
+              "firstAttemptNanos": {
+                "observed": 2,
+                "median": 2781323841.0,
+                "p95": 3302760895,
+                "maximum": 3302760895
+              },
+              "stageNanos": {
+                "REVALIDATE": 1182055,
+                "TARGET": 0,
+                "SETUP": 45905,
+                "COPY": 121266568,
+                "SHUFFLE": 944835,
+                "APPLY": 51437235,
+                "FOLLOW_UP": 5387728697,
+                "SCORE": 0,
+                "CLEANUP": 42387
+              }
+            },
+            "projected": {
+              "games": 1,
+              "returns": 1,
+              "firstNanos": 1259094617,
+              "firstAttemptNanos": {
+                "observed": 1,
+                "median": 1259094617,
+                "p95": 1259094617,
+                "maximum": 1259094617
+              },
+              "stageNanos": {
+                "REVALIDATE": 2744632,
+                "TARGET": 0,
+                "SETUP": 46388,
+                "COPY": 192935065,
+                "SHUFFLE": 978604,
+                "APPLY": 89189061,
+                "FOLLOW_UP": 751374029,
+                "SCORE": 221821076,
+                "CLEANUP": 5762
+              }
+            }
+          },
+          "fromTurn/MAIN": {
+            "elapsed": {
+              "games": 13,
+              "returns": 31,
+              "firstNanos": 34205889297,
+              "firstAttemptNanos": {
+                "observed": 31,
+                "median": 1024097862,
+                "p95": 2122112175,
+                "maximum": 2144418658
+              },
+              "stageNanos": {
+                "REVALIDATE": 850835807,
+                "TARGET": 0,
+                "SETUP": 1230395,
+                "COPY": 3703225478,
+                "SHUFFLE": 37363253,
+                "APPLY": 4077342309,
+                "FOLLOW_UP": 21667650872,
+                "SCORE": 3867851306,
+                "CLEANUP": 389877
+              }
+            },
+            "informed": {
+              "games": 13,
+              "returns": 62,
+              "firstNanos": 15303903064,
+              "firstAttemptNanos": {
+                "observed": 62,
+                "median": 229976614.5,
+                "p95": 443470639,
+                "maximum": 854024975
+              },
+              "stageNanos": {
+                "REVALIDATE": 187199142,
+                "TARGET": 0,
+                "SETUP": 2438787,
+                "COPY": 4392103999,
+                "SHUFFLE": 104870461,
+                "APPLY": 2349399482,
+                "FOLLOW_UP": 5946475284,
+                "SCORE": 2321134247,
+                "CLEANUP": 281662
+              }
+            },
+            "other": {
+              "games": 2,
+              "returns": 3,
+              "firstNanos": 2665207770,
+              "firstAttemptNanos": {
+                "observed": 3,
+                "median": 104878093,
+                "p95": 2518597785,
+                "maximum": 2518597785
+              },
+              "stageNanos": {
+                "REVALIDATE": 28923719,
+                "TARGET": 0,
+                "SETUP": 45335,
+                "COPY": 319782084,
+                "SHUFFLE": 2327844,
+                "APPLY": 326441927,
+                "FOLLOW_UP": 1987678727,
+                "SCORE": 0,
+                "CLEANUP": 8134
+              }
+            },
+            "projected": {
+              "games": 10,
+              "returns": 21,
+              "firstNanos": 11935450049,
+              "firstAttemptNanos": {
+                "observed": 21,
+                "median": 524262021,
+                "p95": 846148401,
+                "maximum": 873520998
+              },
+              "stageNanos": {
+                "REVALIDATE": 532201211,
+                "TARGET": 0,
+                "SETUP": 877500,
+                "COPY": 1978065700,
+                "SHUFFLE": 21066893,
+                "APPLY": 1225570286,
+                "FOLLOW_UP": 6588280028,
+                "SCORE": 1589174875,
+                "CLEANUP": 213556
+              }
+            }
+          },
+          "fromTurn/RESPOND": {
+            "elapsed": {
+              "games": 3,
+              "returns": 5,
+              "firstNanos": 5521144430,
+              "firstAttemptNanos": {
+                "observed": 5,
+                "median": 1160616043,
+                "p95": 2015532667,
+                "maximum": 2015532667
+              },
+              "stageNanos": {
+                "REVALIDATE": 732604,
+                "TARGET": 0,
+                "SETUP": 133462,
+                "COPY": 729489507,
+                "SHUFFLE": 9936366,
+                "APPLY": 178780790,
+                "FOLLOW_UP": 4517099332,
+                "SCORE": 84950806,
+                "CLEANUP": 21563
+              }
+            },
+            "informed": {
+              "games": 7,
+              "returns": 22,
+              "firstNanos": 4618906979,
+              "firstAttemptNanos": {
+                "observed": 22,
+                "median": 189133097.0,
+                "p95": 353698217,
+                "maximum": 387008068
+              },
+              "stageNanos": {
+                "REVALIDATE": 54816,
+                "TARGET": 0,
+                "SETUP": 288596,
+                "COPY": 1275532979,
+                "SHUFFLE": 15359814,
+                "APPLY": 0,
+                "FOLLOW_UP": 3086943878,
+                "SCORE": 240627117,
+                "CLEANUP": 99779
+              }
+            },
+            "projected": {
+              "games": 5,
+              "returns": 7,
+              "firstNanos": 3768252051,
+              "firstAttemptNanos": {
+                "observed": 7,
+                "median": 528875598,
+                "p95": 663474362,
+                "maximum": 663474362
+              },
+              "stageNanos": {
+                "REVALIDATE": 17379,
+                "TARGET": 0,
+                "SETUP": 351496,
+                "COPY": 606294157,
+                "SHUFFLE": 13171879,
+                "APPLY": 0,
+                "FOLLOW_UP": 3052832400,
+                "SCORE": 95546966,
+                "CLEANUP": 37774
+              }
+            }
+          }
+        },
+        "byGame": [
+          {
+            "id": "2/0/candidate",
+            "returns": 33,
+            "stops": 16,
+            "stoppedFirstNanos": 20714613329
+          },
+          {
+            "id": "1/1/candidate",
+            "returns": 19,
+            "stops": 15,
+            "stoppedFirstNanos": 13530121745
+          },
+          {
+            "id": "0/1/candidate",
+            "returns": 43,
+            "stops": 17,
+            "stoppedFirstNanos": 11044403013
+          },
+          {
+            "id": "3/1/candidate",
+            "returns": 28,
+            "stops": 12,
+            "stoppedFirstNanos": 10288913461
+          },
+          {
+            "id": "0/3/candidate",
+            "returns": 13,
+            "stops": 8,
+            "stoppedFirstNanos": 7638123668
+          },
+          {
+            "id": "1/0/candidate",
+            "returns": 10,
+            "stops": 8,
+            "stoppedFirstNanos": 7049637177
+          },
+          {
+            "id": "1/2/candidate",
+            "returns": 6,
+            "stops": 6,
+            "stoppedFirstNanos": 6680496171
+          },
+          {
+            "id": "3/3/candidate",
+            "returns": 16,
+            "stops": 7,
+            "stoppedFirstNanos": 5777827910
+          },
+          {
+            "id": "0/2/candidate",
+            "returns": 20,
+            "stops": 7,
+            "stoppedFirstNanos": 5069911132
+          },
+          {
+            "id": "2/3/candidate",
+            "returns": 21,
+            "stops": 6,
+            "stoppedFirstNanos": 4314830988
+          },
+          {
+            "id": "2/1/candidate",
+            "returns": 15,
+            "stops": 6,
+            "stoppedFirstNanos": 4164368135
+          },
+          {
+            "id": "3/0/candidate",
+            "returns": 27,
+            "stops": 7,
+            "stoppedFirstNanos": 3474938547
+          },
+          {
+            "id": "0/0/candidate",
+            "returns": 5,
+            "stops": 4,
+            "stoppedFirstNanos": 3027572315
+          },
+          {
+            "id": "3/2/candidate",
+            "returns": 11,
+            "stops": 5,
+            "stoppedFirstNanos": 2691734499
+          },
+          {
+            "id": "1/3/candidate",
+            "returns": 24,
+            "stops": 3,
+            "stoppedFirstNanos": 1595697456
+          },
+          {
+            "id": "2/2/candidate",
+            "returns": 17,
+            "stops": 2,
+            "stoppedFirstNanos": 1151139559
+          }
+        ]
+      }
+    }
+  },
+  "ST69": {
+    "planDigest": "3bd78aa766c32d16f168eceae3e1ee068007b81d45ca1512ecf2b6bd5b55cc20",
+    "fromTurn": 25,
+    "withoutStageTiming": {},
+    "groups": {
+      "candidate/partial": {
+        "games": 6,
+        "returns": 119,
+        "mostCommonLimitNanos": 900000000,
+        "atCommonLimit": {
+          "elapsed": {
+            "games": 6,
+            "returns": 29,
+            "firstNanos": 37292243729,
+            "firstAttemptNanos": {
+              "observed": 29,
+              "median": 1078214814,
+              "p95": 2156845381,
+              "maximum": 3784842295
+            },
+            "stageNanos": {
+              "REVALIDATE": 1549415032,
+              "TARGET": 0,
+              "SETUP": 3559531,
+              "COPY": 6029569556,
+              "SHUFFLE": 92220169,
+              "APPLY": 6274982259,
+              "FOLLOW_UP": 21303206986,
+              "SCORE": 2039099761,
+              "CLEANUP": 190435
+            }
+          },
+          "informed": {
+            "games": 6,
+            "returns": 32,
+            "firstNanos": 9462830226,
+            "firstAttemptNanos": {
+              "observed": 32,
+              "median": 299264503.0,
+              "p95": 425518247,
+              "maximum": 441796281
+            },
+            "stageNanos": {
+              "REVALIDATE": 95319717,
+              "TARGET": 0,
+              "SETUP": 3851541,
+              "COPY": 4824420394,
+              "SHUFFLE": 54406425,
+              "APPLY": 969702886,
+              "FOLLOW_UP": 2768447201,
+              "SCORE": 746550687,
+              "CLEANUP": 131375
+            }
+          },
+          "other": {
+            "games": 3,
+            "returns": 3,
+            "firstNanos": 5417395281,
+            "firstAttemptNanos": {
+              "observed": 3,
+              "median": 2310796111,
+              "p95": 2996040783,
+              "maximum": 2996040783
+            },
+            "stageNanos": {
+              "REVALIDATE": 17925314,
+              "TARGET": 0,
+              "SETUP": 98207,
+              "COPY": 332567297,
+              "SHUFFLE": 4246786,
+              "APPLY": 77922290,
+              "FOLLOW_UP": 4843866235,
+              "SCORE": 140739196,
+              "CLEANUP": 29956
+            }
+          },
+          "projected": {
+            "games": 6,
+            "returns": 38,
+            "firstNanos": 23321185762,
+            "firstAttemptNanos": {
+              "observed": 38,
+              "median": 609980353.5,
+              "p95": 784480113,
+              "maximum": 789106671
+            },
+            "stageNanos": {
+              "REVALIDATE": 351330372,
+              "TARGET": 0,
+              "SETUP": 613599,
+              "COPY": 6941953080,
+              "SHUFFLE": 76358824,
+              "APPLY": 2110315238,
+              "FOLLOW_UP": 11582152862,
+              "SCORE": 2258296503,
+              "CLEANUP": 165284
+            }
+          }
+        },
+        "totals": {
+          "elapsed": {
+            "games": 6,
+            "returns": 36,
+            "firstNanos": 43786082464,
+            "firstAttemptNanos": {
+              "observed": 36,
+              "median": 1058706923.0,
+              "p95": 2992966406,
+              "maximum": 3784842295
+            },
+            "stageNanos": {
+              "REVALIDATE": 1563791502,
+              "TARGET": 0,
+              "SETUP": 3676299,
+              "COPY": 6738776835,
+              "SHUFFLE": 98677986,
+              "APPLY": 6855641141,
+              "FOLLOW_UP": 26377383923,
+              "SCORE": 2147914764,
+              "CLEANUP": 220014
+            }
+          },
+          "informed": {
+            "games": 6,
+            "returns": 35,
+            "firstNanos": 10594737760,
+            "firstAttemptNanos": {
+              "observed": 35,
+              "median": 302299326,
+              "p95": 441796281,
+              "maximum": 672608796
+            },
+            "stageNanos": {
+              "REVALIDATE": 101559062,
+              "TARGET": 0,
+              "SETUP": 3885915,
+              "COPY": 5190731248,
+              "SHUFFLE": 56719994,
+              "APPLY": 1073255266,
+              "FOLLOW_UP": 3351685368,
+              "SCORE": 816758919,
+              "CLEANUP": 141988
+            }
+          },
+          "other": {
+            "games": 4,
+            "returns": 7,
+            "firstNanos": 6011272976,
+            "firstAttemptNanos": {
+              "observed": 4,
+              "median": 1452336903.0,
+              "p95": 2996040783,
+              "maximum": 2996040783
+            },
+            "stageNanos": {
+              "REVALIDATE": 17928585,
+              "TARGET": 0,
+              "SETUP": 116963,
+              "COPY": 523915933,
+              "SHUFFLE": 5456139,
+              "APPLY": 77922290,
+              "FOLLOW_UP": 5245163914,
+              "SCORE": 140739196,
+              "CLEANUP": 29956
+            }
+          },
+          "projected": {
+            "games": 6,
+            "returns": 41,
+            "firstNanos": 24739250945,
+            "firstAttemptNanos": {
+              "observed": 41,
+              "median": 605932186,
+              "p95": 784480113,
+              "maximum": 945891312
+            },
+            "stageNanos": {
+              "REVALIDATE": 359630831,
+              "TARGET": 0,
+              "SETUP": 655639,
+              "COPY": 7201066988,
+              "SHUFFLE": 78993528,
+              "APPLY": 2272253552,
+              "FOLLOW_UP": 12422442466,
+              "SCORE": 2404030032,
+              "CLEANUP": 177909
+            }
+          }
+        },
+        "byWindowAndMode": {
+          "before/END_STEP": {
+            "informed": {
+              "games": 1,
+              "returns": 1,
+              "firstNanos": 672608796,
+              "firstAttemptNanos": {
+                "observed": 1,
+                "median": 672608796,
+                "p95": 672608796,
+                "maximum": 672608796
+              },
+              "stageNanos": {
+                "REVALIDATE": 2675,
+                "TARGET": 0,
+                "SETUP": 11528,
+                "COPY": 103416438,
+                "SHUFFLE": 658279,
+                "APPLY": 0,
+                "FOLLOW_UP": 555030663,
+                "SCORE": 13485549,
+                "CLEANUP": 3664
+              }
+            },
+            "projected": {
+              "games": 1,
+              "returns": 1,
+              "firstNanos": 945891312,
+              "firstAttemptNanos": {
+                "observed": 1,
+                "median": 945891312,
+                "p95": 945891312,
+                "maximum": 945891312
+              },
+              "stageNanos": {
+                "REVALIDATE": 759363,
+                "TARGET": 0,
+                "SETUP": 13637,
+                "COPY": 93305150,
+                "SHUFFLE": 1610183,
+                "APPLY": 40610924,
+                "FOLLOW_UP": 789030510,
+                "SCORE": 20558233,
+                "CLEANUP": 3312
+              }
+            }
+          },
+          "before/MAIN": {
+            "elapsed": {
+              "games": 5,
+              "returns": 14,
+              "firstNanos": 13336794565,
+              "firstAttemptNanos": {
+                "observed": 14,
+                "median": 937718122.0,
+                "p95": 2156845381,
+                "maximum": 2156845381
+              },
+              "stageNanos": {
+                "REVALIDATE": 246915986,
+                "TARGET": 0,
+                "SETUP": 2726658,
+                "COPY": 4580889807,
+                "SHUFFLE": 60861642,
+                "APPLY": 2096680282,
+                "FOLLOW_UP": 6226360054,
+                "SCORE": 122258232,
+                "CLEANUP": 101904
+              }
+            },
+            "informed": {
+              "games": 6,
+              "returns": 21,
+              "firstNanos": 6805063821,
+              "firstAttemptNanos": {
+                "observed": 21,
+                "median": 322357692,
+                "p95": 421733044,
+                "maximum": 441796281
+              },
+              "stageNanos": {
+                "REVALIDATE": 74885097,
+                "TARGET": 0,
+                "SETUP": 3638707,
+                "COPY": 3567251344,
+                "SHUFFLE": 36521829,
+                "APPLY": 808729910,
+                "FOLLOW_UP": 1751716017,
+                "SCORE": 562241646,
+                "CLEANUP": 79271
+              }
+            },
+            "other": {
+              "games": 1,
+              "returns": 1,
+              "firstNanos": 110558387,
+              "firstAttemptNanos": {
+                "observed": 1,
+                "median": 110558387,
+                "p95": 110558387,
+                "maximum": 110558387
+              },
+              "stageNanos": {
+                "REVALIDATE": 9609749,
+                "TARGET": 0,
+                "SETUP": 14659,
+                "COPY": 95437435,
+                "SHUFFLE": 620173,
+                "APPLY": 4872570,
+                "FOLLOW_UP": 0,
+                "SCORE": 0,
+                "CLEANUP": 3801
+              }
+            },
+            "projected": {
+              "games": 6,
+              "returns": 23,
+              "firstNanos": 13764883307,
+              "firstAttemptNanos": {
+                "observed": 23,
+                "median": 594119491,
+                "p95": 752891597,
+                "maximum": 784480113
+              },
+              "stageNanos": {
+                "REVALIDATE": 210580736,
+                "TARGET": 0,
+                "SETUP": 293569,
+                "COPY": 4673162263,
+                "SHUFFLE": 52356715,
+                "APPLY": 1265792818,
+                "FOLLOW_UP": 6439128786,
+                "SCORE": 1123477487,
+                "CLEANUP": 90933
+              }
+            }
+          },
+          "before/RESPOND": {
+            "informed": {
+              "games": 2,
+              "returns": 2,
+              "firstNanos": 331911919,
+              "firstAttemptNanos": {
+                "observed": 2,
+                "median": 165955959.5,
+                "p95": 182133593,
+                "maximum": 182133593
+              },
+              "stageNanos": {
+                "REVALIDATE": 5741,
+                "TARGET": 0,
+                "SETUP": 23267,
+                "COPY": 203748395,
+                "SHUFFLE": 5554674,
+                "APPLY": 0,
+                "FOLLOW_UP": 109949092,
+                "SCORE": 12623484,
+                "CLEANUP": 7266
+              }
+            }
+          },
+          "fromTurn/BLOCKED": {
+            "projected": {
+              "games": 1,
+              "returns": 1,
+              "firstNanos": 687195014,
+              "firstAttemptNanos": {
+                "observed": 1,
+                "median": 687195014,
+                "p95": 687195014,
+                "maximum": 687195014
+              },
+              "stageNanos": {
+                "REVALIDATE": 2724,
+                "TARGET": 0,
+                "SETUP": 12794,
+                "COPY": 150018802,
+                "SHUFFLE": 1390832,
+                "APPLY": 0,
+                "FOLLOW_UP": 484508482,
+                "SCORE": 51255830,
+                "CLEANUP": 5550
+              }
+            }
+          },
+          "fromTurn/END_STEP": {
+            "elapsed": {
+              "games": 2,
+              "returns": 2,
+              "firstNanos": 4545884051,
+              "firstAttemptNanos": {
+                "observed": 2,
+                "median": 2272942025.5,
+                "p95": 2992966406,
+                "maximum": 2992966406
+              },
+              "stageNanos": {
+                "REVALIDATE": 645204,
+                "TARGET": 0,
+                "SETUP": 23802,
+                "COPY": 118763366,
+                "SHUFFLE": 997323,
+                "APPLY": 118761972,
+                "FOLLOW_UP": 4306681148,
+                "SCORE": 0,
+                "CLEANUP": 11236
+              }
+            }
+          },
+          "fromTurn/MAIN": {
+            "elapsed": {
+              "games": 6,
+              "returns": 18,
+              "firstNanos": 23229070917,
+              "firstAttemptNanos": {
+                "observed": 18,
+                "median": 1139961248.5,
+                "p95": 3784842295,
+                "maximum": 3784842295
+              },
+              "stageNanos": {
+                "REVALIDATE": 1316226111,
+                "TARGET": 0,
+                "SETUP": 904897,
+                "COPY": 1756605711,
+                "SHUFFLE": 35443781,
+                "APPLY": 4640198887,
+                "FOLLOW_UP": 13487024557,
+                "SCORE": 1992570403,
+                "CLEANUP": 96570
+              }
+            },
+            "informed": {
+              "games": 3,
+              "returns": 3,
+              "firstNanos": 1025034236,
+              "firstAttemptNanos": {
+                "observed": 3,
+                "median": 395029157,
+                "p95": 425518247,
+                "maximum": 425518247
+              },
+              "stageNanos": {
+                "REVALIDATE": 26646249,
+                "TARGET": 0,
+                "SETUP": 107032,
+                "COPY": 344690255,
+                "SHUFFLE": 2811619,
+                "APPLY": 264525356,
+                "FOLLOW_UP": 245295388,
+                "SCORE": 140941200,
+                "CLEANUP": 17137
+              }
+            },
+            "other": {
+              "games": 4,
+              "returns": 6,
+              "firstNanos": 5900714589,
+              "firstAttemptNanos": {
+                "observed": 3,
+                "median": 2310796111,
+                "p95": 2996040783,
+                "maximum": 2996040783
+              },
+              "stageNanos": {
+                "REVALIDATE": 8318836,
+                "TARGET": 0,
+                "SETUP": 102304,
+                "COPY": 428478498,
+                "SHUFFLE": 4835966,
+                "APPLY": 73049720,
+                "FOLLOW_UP": 5245163914,
+                "SCORE": 140739196,
+                "CLEANUP": 26155
+              }
+            },
+            "projected": {
+              "games": 4,
+              "returns": 10,
+              "firstNanos": 6002592572,
+              "firstAttemptNanos": {
+                "observed": 10,
+                "median": 661015311.5,
+                "p95": 789106671,
+                "maximum": 789106671
+              },
+              "stageNanos": {
+                "REVALIDATE": 148272656,
+                "TARGET": 0,
+                "SETUP": 205907,
+                "COPY": 1183153566,
+                "SHUFFLE": 13191030,
+                "APPLY": 965849810,
+                "FOLLOW_UP": 2576117475,
+                "SCORE": 1115752308,
+                "CLEANUP": 49820
+              }
+            }
+          },
+          "fromTurn/RESPOND": {
+            "elapsed": {
+              "games": 1,
+              "returns": 2,
+              "firstNanos": 2674332931,
+              "firstAttemptNanos": {
+                "observed": 2,
+                "median": 1337166465.5,
+                "p95": 1563574509,
+                "maximum": 1563574509
+              },
+              "stageNanos": {
+                "REVALIDATE": 4201,
+                "TARGET": 0,
+                "SETUP": 20942,
+                "COPY": 282517951,
+                "SHUFFLE": 1375240,
+                "APPLY": 0,
+                "FOLLOW_UP": 2357318164,
+                "SCORE": 33086129,
+                "CLEANUP": 10304
+              }
+            },
+            "informed": {
+              "games": 3,
+              "returns": 8,
+              "firstNanos": 1760118988,
+              "firstAttemptNanos": {
+                "observed": 8,
+                "median": 196547233.5,
+                "p95": 346443435,
+                "maximum": 346443435
+              },
+              "stageNanos": {
+                "REVALIDATE": 19300,
+                "TARGET": 0,
+                "SETUP": 105381,
+                "COPY": 971624816,
+                "SHUFFLE": 11173593,
+                "APPLY": 0,
+                "FOLLOW_UP": 689694208,
+                "SCORE": 87467040,
+                "CLEANUP": 34650
+              }
+            },
+            "projected": {
+              "games": 2,
+              "returns": 6,
+              "firstNanos": 3338688740,
+              "firstAttemptNanos": {
+                "observed": 6,
+                "median": 531255974.0,
+                "p95": 709693336,
+                "maximum": 709693336
+              },
+              "stageNanos": {
+                "REVALIDATE": 15352,
+                "TARGET": 0,
+                "SETUP": 129732,
+                "COPY": 1101427207,
+                "SHUFFLE": 10444768,
+                "APPLY": 0,
+                "FOLLOW_UP": 2133657213,
+                "SCORE": 92986174,
+                "CLEANUP": 28294
+              }
+            }
+          }
+        },
+        "byGame": [
+          {
+            "id": "25/2/candidate",
+            "returns": 25,
+            "stops": 19,
+            "stoppedFirstNanos": 16850935497
+          },
+          {
+            "id": "16/1/candidate",
+            "returns": 19,
+            "stops": 13,
+            "stoppedFirstNanos": 15851231119
+          },
+          {
+            "id": "9/3/candidate",
+            "returns": 27,
+            "stops": 17,
+            "stoppedFirstNanos": 13220704695
+          },
+          {
+            "id": "20/2/candidate",
+            "returns": 19,
+            "stops": 12,
+            "stoppedFirstNanos": 9292668399
+          },
+          {
+            "id": "10/0/candidate",
+            "returns": 20,
+            "stops": 11,
+            "stoppedFirstNanos": 7859377933
+          },
+          {
+            "id": "28/2/candidate",
+            "returns": 9,
+            "stops": 5,
+            "stoppedFirstNanos": 5450415766
+          }
+        ]
+      },
+      "candidate/verified": {
+        "games": 110,
+        "returns": 2003,
+        "mostCommonLimitNanos": 900000000,
+        "atCommonLimit": {
+          "elapsed": {
+            "games": 102,
+            "returns": 403,
+            "firstNanos": 441261746825,
+            "firstAttemptNanos": {
+              "observed": 403,
+              "median": 992873114,
+              "p95": 1634676673,
+              "maximum": 3974015077
+            },
+            "stageNanos": {
+              "REVALIDATE": 6671888562,
+              "TARGET": 0,
+              "SETUP": 14324057,
+              "COPY": 90264518733,
+              "SHUFFLE": 1375385238,
+              "APPLY": 55562403057,
+              "FOLLOW_UP": 266498521584,
+              "SCORE": 20867681410,
+              "CLEANUP": 7024184
+            }
+          },
+          "informed": {
+            "games": 106,
+            "returns": 677,
+            "firstNanos": 197551702111,
+            "firstAttemptNanos": {
+              "observed": 677,
+              "median": 296235854,
+              "p95": 430269026,
+              "maximum": 907972953
+            },
+            "stageNanos": {
+              "REVALIDATE": 2047096175,
+              "TARGET": 0,
+              "SETUP": 15149961,
+              "COPY": 82840531593,
+              "SHUFFLE": 1047018081,
+              "APPLY": 22716413144,
+              "FOLLOW_UP": 68656536057,
+              "SCORE": 20223715249,
+              "CLEANUP": 5241851
+            }
+          },
+          "other": {
+            "games": 20,
+            "returns": 24,
+            "firstNanos": 4956373393,
+            "firstAttemptNanos": {
+              "observed": 24,
+              "median": 142727177.0,
+              "p95": 303487533,
+              "maximum": 1544458025
+            },
+            "stageNanos": {
+              "REVALIDATE": 265984919,
+              "TARGET": 0,
+              "SETUP": 459397,
+              "COPY": 3188348324,
+              "SHUFFLE": 95648800,
+              "APPLY": 225374965,
+              "FOLLOW_UP": 1180059919,
+              "SCORE": 0,
+              "CLEANUP": 497069
+            }
+          },
+          "projected": {
+            "games": 110,
+            "returns": 726,
+            "firstNanos": 453432874885,
+            "firstAttemptNanos": {
+              "observed": 726,
+              "median": 601553797.0,
+              "p95": 843569152,
+              "maximum": 898238821
+            },
+            "stageNanos": {
+              "REVALIDATE": 5245885837,
+              "TARGET": 0,
+              "SETUP": 31414569,
+              "COPY": 149072894335,
+              "SHUFFLE": 1630905971,
+              "APPLY": 57010081170,
+              "FOLLOW_UP": 201657213978,
+              "SCORE": 38778763784,
+              "CLEANUP": 5715241
+            }
+          }
+        },
+        "totals": {
+          "elapsed": {
+            "games": 104,
+            "returns": 468,
+            "firstNanos": 479216354363,
+            "firstAttemptNanos": {
+              "observed": 468,
+              "median": 975128671.5,
+              "p95": 1666877571,
+              "maximum": 3974015077
+            },
+            "stageNanos": {
+              "REVALIDATE": 7351317680,
+              "TARGET": 0,
+              "SETUP": 15741216,
+              "COPY": 99204840891,
+              "SHUFFLE": 1490732234,
+              "APPLY": 60550872337,
+              "FOLLOW_UP": 286825127009,
+              "SCORE": 23769659252,
+              "CLEANUP": 8063744
+            }
+          },
+          "informed": {
+            "games": 106,
+            "returns": 725,
+            "firstNanos": 214705832156,
+            "firstAttemptNanos": {
+              "observed": 725,
+              "median": 295490137,
+              "p95": 432512752,
+              "maximum": 1143364461
+            },
+            "stageNanos": {
+              "REVALIDATE": 2189899948,
+              "TARGET": 0,
+              "SETUP": 15866242,
+              "COPY": 88092980683,
+              "SHUFFLE": 1108202993,
+              "APPLY": 24419194229,
+              "FOLLOW_UP": 77144776872,
+              "SCORE": 21728385276,
+              "CLEANUP": 6525913
+            }
+          },
+          "other": {
+            "games": 22,
+            "returns": 31,
+            "firstNanos": 5899440410,
+            "firstAttemptNanos": {
+              "observed": 26,
+              "median": 144164348.5,
+              "p95": 799403115,
+              "maximum": 1544458025
+            },
+            "stageNanos": {
+              "REVALIDATE": 293498123,
+              "TARGET": 0,
+              "SETUP": 493473,
+              "COPY": 3390732534,
+              "SHUFFLE": 97666937,
+              "APPLY": 456806427,
+              "FOLLOW_UP": 1659745847,
+              "SCORE": 0,
+              "CLEANUP": 497069
+            }
+          },
+          "projected": {
+            "games": 110,
+            "returns": 779,
+            "firstNanos": 480831019649,
+            "firstAttemptNanos": {
+              "observed": 779,
+              "median": 594528546,
+              "p95": 849342471,
+              "maximum": 1654951314
+            },
+            "stageNanos": {
+              "REVALIDATE": 5532827692,
+              "TARGET": 0,
+              "SETUP": 33051302,
+              "COPY": 155719372791,
+              "SHUFFLE": 1704079086,
+              "APPLY": 60024968187,
+              "FOLLOW_UP": 215504398945,
+              "SCORE": 42305975298,
+              "CLEANUP": 6346348
+            }
+          }
+        },
+        "byWindowAndMode": {
+          "before/BLOCKED": {
+            "elapsed": {
+              "games": 1,
+              "returns": 1,
+              "firstNanos": 241717820,
+              "firstAttemptNanos": {
+                "observed": 1,
+                "median": 241717820,
+                "p95": 241717820,
+                "maximum": 241717820
+              },
+              "stageNanos": {
+                "REVALIDATE": 2270,
+                "TARGET": 0,
+                "SETUP": 33368,
+                "COPY": 186523212,
+                "SHUFFLE": 2838491,
+                "APPLY": 0,
+                "FOLLOW_UP": 52302608,
+                "SCORE": 0,
+                "CLEANUP": 17871
+              }
+            },
+            "informed": {
+              "games": 1,
+              "returns": 1,
+              "firstNanos": 426418750,
+              "firstAttemptNanos": {
+                "observed": 1,
+                "median": 426418750,
+                "p95": 426418750,
+                "maximum": 426418750
+              },
+              "stageNanos": {
+                "REVALIDATE": 2383,
+                "TARGET": 0,
+                "SETUP": 10329,
+                "COPY": 163127674,
+                "SHUFFLE": 2244686,
+                "APPLY": 0,
+                "FOLLOW_UP": 222197163,
+                "SCORE": 38832162,
+                "CLEANUP": 4353
+              }
+            },
+            "projected": {
+              "games": 5,
+              "returns": 5,
+              "firstNanos": 2800428073,
+              "firstAttemptNanos": {
+                "observed": 5,
+                "median": 517667551,
+                "p95": 671012484,
+                "maximum": 671012484
+              },
+              "stageNanos": {
+                "REVALIDATE": 14144,
+                "TARGET": 0,
+                "SETUP": 211031,
+                "COPY": 747666516,
+                "SHUFFLE": 6440598,
+                "APPLY": 0,
+                "FOLLOW_UP": 1837811162,
+                "SCORE": 208260867,
+                "CLEANUP": 23755
+              }
+            }
+          },
+          "before/END_STEP": {
+            "elapsed": {
+              "games": 1,
+              "returns": 1,
+              "firstNanos": 1911079189,
+              "firstAttemptNanos": {
+                "observed": 1,
+                "median": 1911079189,
+                "p95": 1911079189,
+                "maximum": 1911079189
+              },
+              "stageNanos": {
+                "REVALIDATE": 5186279,
+                "TARGET": 0,
+                "SETUP": 15331,
+                "COPY": 247536627,
+                "SHUFFLE": 2956515,
+                "APPLY": 91331415,
+                "FOLLOW_UP": 1338386233,
+                "SCORE": 225661356,
+                "CLEANUP": 5433
+              }
+            },
+            "informed": {
+              "games": 4,
+              "returns": 5,
+              "firstNanos": 3194180265,
+              "firstAttemptNanos": {
+                "observed": 5,
+                "median": 660347554,
+                "p95": 787091550,
+                "maximum": 787091550
+              },
+              "stageNanos": {
+                "REVALIDATE": 12809,
+                "TARGET": 0,
+                "SETUP": 51694,
+                "COPY": 757794153,
+                "SHUFFLE": 9142349,
+                "APPLY": 0,
+                "FOLLOW_UP": 2312580333,
+                "SCORE": 114551425,
+                "CLEANUP": 47502
+              }
+            },
+            "projected": {
+              "games": 2,
+              "returns": 2,
+              "firstNanos": 2541386018,
+              "firstAttemptNanos": {
+                "observed": 2,
+                "median": 1270693009.0,
+                "p95": 1285024929,
+                "maximum": 1285024929
+              },
+              "stageNanos": {
+                "REVALIDATE": 6161280,
+                "TARGET": 0,
+                "SETUP": 34288,
+                "COPY": 198777461,
+                "SHUFFLE": 4332062,
+                "APPLY": 69125009,
+                "FOLLOW_UP": 2087561192,
+                "SCORE": 175385735,
+                "CLEANUP": 8991
+              }
+            }
+          },
+          "before/MAIN": {
+            "elapsed": {
+              "games": 87,
+              "returns": 221,
+              "firstNanos": 213540936739,
+              "firstAttemptNanos": {
+                "observed": 221,
+                "median": 960836125,
+                "p95": 1316238328,
+                "maximum": 3974015077
+              },
+              "stageNanos": {
+                "REVALIDATE": 3439155929,
+                "TARGET": 0,
+                "SETUP": 6717048,
+                "COPY": 67451061821,
+                "SHUFFLE": 1004978112,
+                "APPLY": 26718796546,
+                "FOLLOW_UP": 105893364191,
+                "SCORE": 9022890904,
+                "CLEANUP": 3972188
+              }
+            },
+            "informed": {
+              "games": 93,
+              "returns": 312,
+              "firstNanos": 99395456923,
+              "firstAttemptNanos": {
+                "observed": 312,
+                "median": 324409512.5,
+                "p95": 427641394,
+                "maximum": 449396884
+              },
+              "stageNanos": {
+                "REVALIDATE": 1147032809,
+                "TARGET": 0,
+                "SETUP": 6953667,
+                "COPY": 49953084070,
+                "SHUFFLE": 644111306,
+                "APPLY": 12282775884,
+                "FOLLOW_UP": 25989268658,
+                "SCORE": 9370693411,
+                "CLEANUP": 1537118
+              }
+            },
+            "other": {
+              "games": 12,
+              "returns": 12,
+              "firstNanos": 2225423290,
+              "firstAttemptNanos": {
+                "observed": 12,
+                "median": 179093561.0,
+                "p95": 303487533,
+                "maximum": 303487533
+              },
+              "stageNanos": {
+                "REVALIDATE": 155272646,
+                "TARGET": 0,
+                "SETUP": 156641,
+                "COPY": 1971687884,
+                "SHUFFLE": 24444105,
+                "APPLY": 73802406,
+                "FOLLOW_UP": 0,
+                "SCORE": 0,
+                "CLEANUP": 59608
+              }
+            },
+            "projected": {
+              "games": 108,
+              "returns": 513,
+              "firstNanos": 319253585625,
+              "firstAttemptNanos": {
+                "observed": 513,
+                "median": 606200137,
+                "p95": 848948011,
+                "maximum": 898238821
+              },
+              "stageNanos": {
+                "REVALIDATE": 3572632382,
+                "TARGET": 0,
+                "SETUP": 24418057,
+                "COPY": 123963415643,
+                "SHUFFLE": 1302177644,
+                "APPLY": 41210320101,
+                "FOLLOW_UP": 125879327568,
+                "SCORE": 23296591937,
+                "CLEANUP": 4702293
+              }
+            }
+          },
+          "before/RESPOND": {
+            "elapsed": {
+              "games": 9,
+              "returns": 11,
+              "firstNanos": 14542686201,
+              "firstAttemptNanos": {
+                "observed": 11,
+                "median": 1098798053,
+                "p95": 2164386215,
+                "maximum": 2164386215
+              },
+              "stageNanos": {
+                "REVALIDATE": 29116,
+                "TARGET": 0,
+                "SETUP": 164921,
+                "COPY": 2014045362,
+                "SHUFFLE": 22155508,
+                "APPLY": 0,
+                "FOLLOW_UP": 12225497781,
+                "SCORE": 280740130,
+                "CLEANUP": 53383
+              }
+            },
+            "informed": {
+              "games": 14,
+              "returns": 27,
+              "firstNanos": 7475240299,
+              "firstAttemptNanos": {
+                "observed": 27,
+                "median": 268208885,
+                "p95": 410566977,
+                "maximum": 440947567
+              },
+              "stageNanos": {
+                "REVALIDATE": 85054,
+                "TARGET": 0,
+                "SETUP": 379937,
+                "COPY": 4212936334,
+                "SHUFFLE": 42317574,
+                "APPLY": 0,
+                "FOLLOW_UP": 2869430953,
+                "SCORE": 349980105,
+                "CLEANUP": 110342
+              }
+            },
+            "projected": {
+              "games": 10,
+              "returns": 14,
+              "firstNanos": 8448624401,
+              "firstAttemptNanos": {
+                "observed": 14,
+                "median": 578338650.5,
+                "p95": 804794341,
+                "maximum": 804794341
+              },
+              "stageNanos": {
+                "REVALIDATE": 36153,
+                "TARGET": 0,
+                "SETUP": 184430,
+                "COPY": 2360454996,
+                "SHUFFLE": 24053405,
+                "APPLY": 0,
+                "FOLLOW_UP": 5888936786,
+                "SCORE": 174899499,
+                "CLEANUP": 59132
+              }
+            }
+          },
+          "fromTurn/BLOCKED": {
+            "elapsed": {
+              "games": 6,
+              "returns": 6,
+              "firstNanos": 6149712700,
+              "firstAttemptNanos": {
+                "observed": 6,
+                "median": 1055279392.0,
+                "p95": 1816034428,
+                "maximum": 1816034428
+              },
+              "stageNanos": {
+                "REVALIDATE": 19491,
+                "TARGET": 0,
+                "SETUP": 69664,
+                "COPY": 685825557,
+                "SHUFFLE": 9154009,
+                "APPLY": 0,
+                "FOLLOW_UP": 5283266379,
+                "SCORE": 170680897,
+                "CLEANUP": 696703
+              }
+            },
+            "informed": {
+              "games": 7,
+              "returns": 8,
+              "firstNanos": 2091362773,
+              "firstAttemptNanos": {
+                "observed": 8,
+                "median": 273452575.5,
+                "p95": 426208530,
+                "maximum": 426208530
+              },
+              "stageNanos": {
+                "REVALIDATE": 2865992,
+                "TARGET": 0,
+                "SETUP": 86135,
+                "COPY": 542673097,
+                "SHUFFLE": 5268103,
+                "APPLY": 44149691,
+                "FOLLOW_UP": 1216690769,
+                "SCORE": 279589857,
+                "CLEANUP": 39129
+              }
+            },
+            "other": {
+              "games": 2,
+              "returns": 4,
+              "firstNanos": 0,
+              "firstAttemptNanos": {
+                "observed": 0,
+                "median": null,
+                "p95": null,
+                "maximum": null
+              },
+              "stageNanos": {}
+            },
+            "projected": {
+              "games": 6,
+              "returns": 6,
+              "firstNanos": 3759268850,
+              "firstAttemptNanos": {
+                "observed": 6,
+                "median": 577729815.5,
+                "p95": 786740864,
+                "maximum": 786740864
+              },
+              "stageNanos": {
+                "REVALIDATE": 16813490,
+                "TARGET": 0,
+                "SETUP": 86395,
+                "COPY": 722484753,
+                "SHUFFLE": 8529736,
+                "APPLY": 197220392,
+                "FOLLOW_UP": 2454884562,
+                "SCORE": 359212451,
+                "CLEANUP": 37071
+              }
+            }
+          },
+          "fromTurn/END_STEP": {
+            "elapsed": {
+              "games": 4,
+              "returns": 4,
+              "firstNanos": 7996510799,
+              "firstAttemptNanos": {
+                "observed": 4,
+                "median": 2038710604.5,
+                "p95": 2316872149,
+                "maximum": 2316872149
+              },
+              "stageNanos": {
+                "REVALIDATE": 11696074,
+                "TARGET": 0,
+                "SETUP": 52073,
+                "COPY": 424447594,
+                "SHUFFLE": 4684579,
+                "APPLY": 333071405,
+                "FOLLOW_UP": 6900228221,
+                "SCORE": 322309840,
+                "CLEANUP": 21013
+              }
+            },
+            "informed": {
+              "games": 8,
+              "returns": 8,
+              "firstNanos": 5616668220,
+              "firstAttemptNanos": {
+                "observed": 8,
+                "median": 629515595.0,
+                "p95": 1143364461,
+                "maximum": 1143364461
+              },
+              "stageNanos": {
+                "REVALIDATE": 3497410,
+                "TARGET": 0,
+                "SETUP": 165716,
+                "COPY": 485685510,
+                "SHUFFLE": 8538644,
+                "APPLY": 279029133,
+                "FOLLOW_UP": 4566850181,
+                "SCORE": 272863193,
+                "CLEANUP": 38433
+              }
+            },
+            "projected": {
+              "games": 5,
+              "returns": 5,
+              "firstNanos": 6057003525,
+              "firstAttemptNanos": {
+                "observed": 5,
+                "median": 1172445678,
+                "p95": 1654951314,
+                "maximum": 1654951314
+              },
+              "stageNanos": {
+                "REVALIDATE": 13939134,
+                "TARGET": 0,
+                "SETUP": 63648,
+                "COPY": 563629332,
+                "SHUFFLE": 10736209,
+                "APPLY": 254614117,
+                "FOLLOW_UP": 4706272581,
+                "SCORE": 507720330,
+                "CLEANUP": 28174
+              }
+            }
+          },
+          "fromTurn/MAIN": {
+            "elapsed": {
+              "games": 78,
+              "returns": 192,
+              "firstNanos": 195451433987,
+              "firstAttemptNanos": {
+                "observed": 192,
+                "median": 973613294.5,
+                "p95": 1605584997,
+                "maximum": 3356322961
+              },
+              "stageNanos": {
+                "REVALIDATE": 3895143771,
+                "TARGET": 0,
+                "SETUP": 8075927,
+                "COPY": 24217312850,
+                "SHUFFLE": 400355245,
+                "APPLY": 33407672971,
+                "FOLLOW_UP": 120431427092,
+                "SCORE": 13088409467,
+                "CLEANUP": 3036664
+              }
+            },
+            "informed": {
+              "games": 71,
+              "returns": 244,
+              "firstNanos": 69312371224,
+              "firstAttemptNanos": {
+                "observed": 244,
+                "median": 286281596.0,
+                "p95": 431673782,
+                "maximum": 907972953
+              },
+              "stageNanos": {
+                "REVALIDATE": 1011712257,
+                "TARGET": 0,
+                "SETUP": 6242155,
+                "COPY": 21127139104,
+                "SHUFFLE": 269630560,
+                "APPLY": 11786472496,
+                "FOLLOW_UP": 25109864020,
+                "SCORE": 9997891097,
+                "CLEANUP": 3419535
+              }
+            },
+            "other": {
+              "games": 11,
+              "returns": 14,
+              "firstNanos": 3674017120,
+              "firstAttemptNanos": {
+                "observed": 14,
+                "median": 110620228.0,
+                "p95": 1544458025,
+                "maximum": 1544458025
+              },
+              "stageNanos": {
+                "REVALIDATE": 138225477,
+                "TARGET": 0,
+                "SETUP": 336832,
+                "COPY": 1419044650,
+                "SHUFFLE": 73222832,
+                "APPLY": 383004021,
+                "FOLLOW_UP": 1659745847,
+                "SCORE": 0,
+                "CLEANUP": 437461
+              }
+            },
+            "projected": {
+              "games": 80,
+              "returns": 189,
+              "firstNanos": 112720876868,
+              "firstAttemptNanos": {
+                "observed": 189,
+                "median": 558665963,
+                "p95": 831582582,
+                "maximum": 869876339
+              },
+              "stageNanos": {
+                "REVALIDATE": 1922650847,
+                "TARGET": 0,
+                "SETUP": 6699697,
+                "COPY": 22270803731,
+                "SHUFFLE": 297417855,
+                "APPLY": 18220802088,
+                "FOLLOW_UP": 53019684741,
+                "SCORE": 16981515608,
+                "CLEANUP": 1302301
+              }
+            }
+          },
+          "fromTurn/RESPOND": {
+            "elapsed": {
+              "games": 24,
+              "returns": 32,
+              "firstNanos": 39382276928,
+              "firstAttemptNanos": {
+                "observed": 32,
+                "median": 1073109547.5,
+                "p95": 2124730130,
+                "maximum": 3952433832
+              },
+              "stageNanos": {
+                "REVALIDATE": 84750,
+                "TARGET": 0,
+                "SETUP": 612884,
+                "COPY": 3978087868,
+                "SHUFFLE": 43609775,
+                "APPLY": 0,
+                "FOLLOW_UP": 34700654504,
+                "SCORE": 658966658,
+                "CLEANUP": 260489
+              }
+            },
+            "informed": {
+              "games": 37,
+              "returns": 120,
+              "firstNanos": 27194133702,
+              "firstAttemptNanos": {
+                "observed": 120,
+                "median": 215824810.5,
+                "p95": 404129841,
+                "maximum": 442412572
+              },
+              "stageNanos": {
+                "REVALIDATE": 24691234,
+                "TARGET": 0,
+                "SETUP": 1976609,
+                "COPY": 10850540741,
+                "SHUFFLE": 126949771,
+                "APPLY": 26767025,
+                "FOLLOW_UP": 14857894795,
+                "SCORE": 1303984026,
+                "CLEANUP": 1329501
+              }
+            },
+            "other": {
+              "games": 1,
+              "returns": 1,
+              "firstNanos": 0,
+              "firstAttemptNanos": {
+                "observed": 0,
+                "median": null,
+                "p95": null,
+                "maximum": null
+              },
+              "stageNanos": {}
+            },
+            "projected": {
+              "games": 32,
+              "returns": 45,
+              "firstNanos": 25249846289,
+              "firstAttemptNanos": {
+                "observed": 45,
+                "median": 567811970,
+                "p95": 811693842,
+                "maximum": 830284010
+              },
+              "stageNanos": {
+                "REVALIDATE": 580262,
+                "TARGET": 0,
+                "SETUP": 1353756,
+                "COPY": 4892140359,
+                "SHUFFLE": 50391577,
+                "APPLY": 72886480,
+                "FOLLOW_UP": 19629920353,
+                "SCORE": 602388871,
+                "CLEANUP": 184631
+              }
+            }
+          }
+        },
+        "byGame": [
+          {
+            "id": "18/0/candidate",
+            "returns": 23,
+            "stops": 16,
+            "stoppedFirstNanos": 23526595503
+          },
+          {
+            "id": "3/1/candidate",
+            "returns": 30,
+            "stops": 18,
+            "stoppedFirstNanos": 16654062767
+          },
+          {
+            "id": "21/1/candidate",
+            "returns": 28,
+            "stops": 20,
+            "stoppedFirstNanos": 16277043068
+          },
+          {
+            "id": "1/2/candidate",
+            "returns": 32,
+            "stops": 20,
+            "stoppedFirstNanos": 15617043444
+          },
+          {
+            "id": "4/3/candidate",
+            "returns": 22,
+            "stops": 16,
+            "stoppedFirstNanos": 15143206671
+          },
+          {
+            "id": "8/2/candidate",
+            "returns": 23,
+            "stops": 15,
+            "stoppedFirstNanos": 13886044854
+          },
+          {
+            "id": "20/3/candidate",
+            "returns": 38,
+            "stops": 22,
+            "stoppedFirstNanos": 13848487210
+          },
+          {
+            "id": "22/1/candidate",
+            "returns": 30,
+            "stops": 15,
+            "stoppedFirstNanos": 13705622486
+          },
+          {
+            "id": "1/0/candidate",
+            "returns": 29,
+            "stops": 17,
+            "stoppedFirstNanos": 13526136520
+          },
+          {
+            "id": "12/1/candidate",
+            "returns": 18,
+            "stops": 12,
+            "stoppedFirstNanos": 13455299350
+          },
+          {
+            "id": "24/1/candidate",
+            "returns": 23,
+            "stops": 15,
+            "stoppedFirstNanos": 13446941854
+          },
+          {
+            "id": "21/3/candidate",
+            "returns": 26,
+            "stops": 16,
+            "stoppedFirstNanos": 13338089701
+          },
+          {
+            "id": "18/1/candidate",
+            "returns": 25,
+            "stops": 18,
+            "stoppedFirstNanos": 13250466752
+          },
+          {
+            "id": "11/3/candidate",
+            "returns": 28,
+            "stops": 18,
+            "stoppedFirstNanos": 12845664440
+          },
+          {
+            "id": "0/1/candidate",
+            "returns": 19,
+            "stops": 17,
+            "stoppedFirstNanos": 12806215764
+          },
+          {
+            "id": "22/2/candidate",
+            "returns": 15,
+            "stops": 13,
+            "stoppedFirstNanos": 12694785531
+          },
+          {
+            "id": "6/3/candidate",
+            "returns": 16,
+            "stops": 15,
+            "stoppedFirstNanos": 12375719512
+          },
+          {
+            "id": "0/3/candidate",
+            "returns": 15,
+            "stops": 14,
+            "stoppedFirstNanos": 12355242087
+          },
+          {
+            "id": "10/1/candidate",
+            "returns": 18,
+            "stops": 13,
+            "stoppedFirstNanos": 12341172522
+          },
+          {
+            "id": "16/2/candidate",
+            "returns": 29,
+            "stops": 16,
+            "stoppedFirstNanos": 12020480681
+          },
+          {
+            "id": "2/1/candidate",
+            "returns": 21,
+            "stops": 16,
+            "stoppedFirstNanos": 11952706912
+          },
+          {
+            "id": "26/0/candidate",
+            "returns": 22,
+            "stops": 16,
+            "stoppedFirstNanos": 11891227905
+          },
+          {
+            "id": "15/1/candidate",
+            "returns": 24,
+            "stops": 15,
+            "stoppedFirstNanos": 11846645726
+          },
+          {
+            "id": "28/1/candidate",
+            "returns": 22,
+            "stops": 16,
+            "stoppedFirstNanos": 11652572146
+          },
+          {
+            "id": "25/0/candidate",
+            "returns": 19,
+            "stops": 16,
+            "stoppedFirstNanos": 11548633405
+          },
+          {
+            "id": "17/3/candidate",
+            "returns": 19,
+            "stops": 15,
+            "stoppedFirstNanos": 11528574996
+          },
+          {
+            "id": "23/1/candidate",
+            "returns": 25,
+            "stops": 14,
+            "stoppedFirstNanos": 11314192504
+          },
+          {
+            "id": "0/2/candidate",
+            "returns": 15,
+            "stops": 13,
+            "stoppedFirstNanos": 11308652549
+          },
+          {
+            "id": "15/3/candidate",
+            "returns": 14,
+            "stops": 13,
+            "stoppedFirstNanos": 11248032371
+          },
+          {
+            "id": "3/2/candidate",
+            "returns": 36,
+            "stops": 17,
+            "stoppedFirstNanos": 11105246126
+          },
+          {
+            "id": "17/1/candidate",
+            "returns": 18,
+            "stops": 12,
+            "stoppedFirstNanos": 11006987642
+          },
+          {
+            "id": "19/3/candidate",
+            "returns": 21,
+            "stops": 16,
+            "stoppedFirstNanos": 10998905165
+          },
+          {
+            "id": "27/2/candidate",
+            "returns": 16,
+            "stops": 14,
+            "stoppedFirstNanos": 10783259403
+          },
+          {
+            "id": "8/0/candidate",
+            "returns": 25,
+            "stops": 15,
+            "stoppedFirstNanos": 10662503188
+          },
+          {
+            "id": "19/0/candidate",
+            "returns": 20,
+            "stops": 14,
+            "stoppedFirstNanos": 10591415158
+          },
+          {
+            "id": "6/0/candidate",
+            "returns": 15,
+            "stops": 13,
+            "stoppedFirstNanos": 10560123039
+          },
+          {
+            "id": "19/1/candidate",
+            "returns": 23,
+            "stops": 13,
+            "stoppedFirstNanos": 10461611912
+          },
+          {
+            "id": "8/1/candidate",
+            "returns": 15,
+            "stops": 13,
+            "stoppedFirstNanos": 10292488945
+          },
+          {
+            "id": "5/1/candidate",
+            "returns": 22,
+            "stops": 12,
+            "stoppedFirstNanos": 10235465172
+          },
+          {
+            "id": "0/0/candidate",
+            "returns": 32,
+            "stops": 13,
+            "stoppedFirstNanos": 10235062835
+          },
+          {
+            "id": "2/0/candidate",
+            "returns": 14,
+            "stops": 12,
+            "stoppedFirstNanos": 10213345641
+          },
+          {
+            "id": "13/3/candidate",
+            "returns": 18,
+            "stops": 14,
+            "stoppedFirstNanos": 9877381645
+          },
+          {
+            "id": "27/0/candidate",
+            "returns": 12,
+            "stops": 12,
+            "stoppedFirstNanos": 9796073894
+          },
+          {
+            "id": "7/3/candidate",
+            "returns": 25,
+            "stops": 14,
+            "stoppedFirstNanos": 9685122997
+          },
+          {
+            "id": "7/2/candidate",
+            "returns": 18,
+            "stops": 12,
+            "stoppedFirstNanos": 9522407035
+          },
+          {
+            "id": "2/3/candidate",
+            "returns": 19,
+            "stops": 11,
+            "stoppedFirstNanos": 9489127334
+          },
+          {
+            "id": "7/0/candidate",
+            "returns": 12,
+            "stops": 11,
+            "stoppedFirstNanos": 9466203749
+          },
+          {
+            "id": "4/2/candidate",
+            "returns": 25,
+            "stops": 12,
+            "stoppedFirstNanos": 9453023708
+          },
+          {
+            "id": "10/3/candidate",
+            "returns": 17,
+            "stops": 10,
+            "stoppedFirstNanos": 9095888768
+          },
+          {
+            "id": "26/2/candidate",
+            "returns": 22,
+            "stops": 13,
+            "stoppedFirstNanos": 9087598021
+          },
+          {
+            "id": "7/1/candidate",
+            "returns": 11,
+            "stops": 10,
+            "stoppedFirstNanos": 9031640470
+          },
+          {
+            "id": "14/0/candidate",
+            "returns": 23,
+            "stops": 12,
+            "stoppedFirstNanos": 8736663692
+          },
+          {
+            "id": "9/2/candidate",
+            "returns": 23,
+            "stops": 13,
+            "stoppedFirstNanos": 8691690586
+          },
+          {
+            "id": "26/3/candidate",
+            "returns": 17,
+            "stops": 9,
+            "stoppedFirstNanos": 8647197940
+          },
+          {
+            "id": "5/0/candidate",
+            "returns": 16,
+            "stops": 12,
+            "stoppedFirstNanos": 8584180795
+          },
+          {
+            "id": "2/2/candidate",
+            "returns": 15,
+            "stops": 10,
+            "stoppedFirstNanos": 8498250673
+          },
+          {
+            "id": "22/3/candidate",
+            "returns": 15,
+            "stops": 10,
+            "stoppedFirstNanos": 8240105072
+          },
+          {
+            "id": "27/3/candidate",
+            "returns": 19,
+            "stops": 13,
+            "stoppedFirstNanos": 8207096014
+          },
+          {
+            "id": "8/3/candidate",
+            "returns": 15,
+            "stops": 10,
+            "stoppedFirstNanos": 8046628773
+          },
+          {
+            "id": "17/2/candidate",
+            "returns": 28,
+            "stops": 9,
+            "stoppedFirstNanos": 7988930243
+          },
+          {
+            "id": "26/1/candidate",
+            "returns": 13,
+            "stops": 12,
+            "stoppedFirstNanos": 7792585602
+          },
+          {
+            "id": "11/2/candidate",
+            "returns": 15,
+            "stops": 11,
+            "stoppedFirstNanos": 7739021177
+          },
+          {
+            "id": "17/0/candidate",
+            "returns": 12,
+            "stops": 9,
+            "stoppedFirstNanos": 7609242167
+          },
+          {
+            "id": "13/2/candidate",
+            "returns": 10,
+            "stops": 10,
+            "stoppedFirstNanos": 7390805445
+          },
+          {
+            "id": "16/0/candidate",
+            "returns": 19,
+            "stops": 9,
+            "stoppedFirstNanos": 7272851089
+          },
+          {
+            "id": "6/1/candidate",
+            "returns": 24,
+            "stops": 11,
+            "stoppedFirstNanos": 7108705475
+          },
+          {
+            "id": "24/3/candidate",
+            "returns": 10,
+            "stops": 8,
+            "stoppedFirstNanos": 7047736501
+          },
+          {
+            "id": "12/0/candidate",
+            "returns": 13,
+            "stops": 10,
+            "stoppedFirstNanos": 6943298544
+          },
+          {
+            "id": "9/0/candidate",
+            "returns": 16,
+            "stops": 10,
+            "stoppedFirstNanos": 6907294890
+          },
+          {
+            "id": "20/0/candidate",
+            "returns": 18,
+            "stops": 10,
+            "stoppedFirstNanos": 6881070522
+          },
+          {
+            "id": "14/2/candidate",
+            "returns": 20,
+            "stops": 12,
+            "stoppedFirstNanos": 6828229327
+          },
+          {
+            "id": "24/2/candidate",
+            "returns": 16,
+            "stops": 10,
+            "stoppedFirstNanos": 6826848191
+          },
+          {
+            "id": "16/3/candidate",
+            "returns": 12,
+            "stops": 8,
+            "stoppedFirstNanos": 6682143741
+          },
+          {
+            "id": "15/0/candidate",
+            "returns": 28,
+            "stops": 11,
+            "stoppedFirstNanos": 6640428997
+          },
+          {
+            "id": "1/3/candidate",
+            "returns": 36,
+            "stops": 11,
+            "stoppedFirstNanos": 6636694105
+          },
+          {
+            "id": "19/2/candidate",
+            "returns": 20,
+            "stops": 9,
+            "stoppedFirstNanos": 6616587823
+          },
+          {
+            "id": "11/0/candidate",
+            "returns": 14,
+            "stops": 11,
+            "stoppedFirstNanos": 6500732222
+          },
+          {
+            "id": "3/0/candidate",
+            "returns": 14,
+            "stops": 9,
+            "stoppedFirstNanos": 6368882802
+          },
+          {
+            "id": "22/0/candidate",
+            "returns": 21,
+            "stops": 9,
+            "stoppedFirstNanos": 6246004864
+          },
+          {
+            "id": "10/2/candidate",
+            "returns": 26,
+            "stops": 11,
+            "stoppedFirstNanos": 6213403857
+          },
+          {
+            "id": "12/2/candidate",
+            "returns": 12,
+            "stops": 9,
+            "stoppedFirstNanos": 6209746001
+          },
+          {
+            "id": "1/1/candidate",
+            "returns": 11,
+            "stops": 8,
+            "stoppedFirstNanos": 6130895628
+          },
+          {
+            "id": "13/1/candidate",
+            "returns": 8,
+            "stops": 8,
+            "stoppedFirstNanos": 5947706950
+          },
+          {
+            "id": "3/3/candidate",
+            "returns": 11,
+            "stops": 8,
+            "stoppedFirstNanos": 5740233098
+          },
+          {
+            "id": "24/0/candidate",
+            "returns": 18,
+            "stops": 9,
+            "stoppedFirstNanos": 5704543481
+          },
+          {
+            "id": "21/0/candidate",
+            "returns": 12,
+            "stops": 5,
+            "stoppedFirstNanos": 5662109739
+          },
+          {
+            "id": "25/3/candidate",
+            "returns": 16,
+            "stops": 9,
+            "stoppedFirstNanos": 5651657298
+          },
+          {
+            "id": "14/3/candidate",
+            "returns": 15,
+            "stops": 9,
+            "stoppedFirstNanos": 5649032935
+          },
+          {
+            "id": "18/3/candidate",
+            "returns": 27,
+            "stops": 9,
+            "stoppedFirstNanos": 5573524441
+          },
+          {
+            "id": "12/3/candidate",
+            "returns": 14,
+            "stops": 8,
+            "stoppedFirstNanos": 5461750212
+          },
+          {
+            "id": "4/0/candidate",
+            "returns": 13,
+            "stops": 9,
+            "stoppedFirstNanos": 5365080757
+          },
+          {
+            "id": "14/1/candidate",
+            "returns": 9,
+            "stops": 7,
+            "stoppedFirstNanos": 5351266009
+          },
+          {
+            "id": "6/2/candidate",
+            "returns": 14,
+            "stops": 7,
+            "stoppedFirstNanos": 5229576735
+          },
+          {
+            "id": "28/0/candidate",
+            "returns": 11,
+            "stops": 7,
+            "stoppedFirstNanos": 5030254375
+          },
+          {
+            "id": "18/2/candidate",
+            "returns": 12,
+            "stops": 8,
+            "stoppedFirstNanos": 4848565805
+          },
+          {
+            "id": "13/0/candidate",
+            "returns": 13,
+            "stops": 7,
+            "stoppedFirstNanos": 4615616814
+          },
+          {
+            "id": "23/0/candidate",
+            "returns": 10,
+            "stops": 7,
+            "stoppedFirstNanos": 4595463741
+          },
+          {
+            "id": "11/1/candidate",
+            "returns": 14,
+            "stops": 7,
+            "stoppedFirstNanos": 4486861128
+          },
+          {
+            "id": "4/1/candidate",
+            "returns": 6,
+            "stops": 6,
+            "stoppedFirstNanos": 4401462024
+          },
+          {
+            "id": "23/2/candidate",
+            "returns": 12,
+            "stops": 7,
+            "stoppedFirstNanos": 4112380606
+          },
+          {
+            "id": "15/2/candidate",
+            "returns": 9,
+            "stops": 6,
+            "stoppedFirstNanos": 3891581217
+          },
+          {
+            "id": "27/1/candidate",
+            "returns": 15,
+            "stops": 6,
+            "stoppedFirstNanos": 3866988408
+          },
+          {
+            "id": "5/3/candidate",
+            "returns": 13,
+            "stops": 7,
+            "stoppedFirstNanos": 3856651498
+          },
+          {
+            "id": "20/1/candidate",
+            "returns": 12,
+            "stops": 6,
+            "stoppedFirstNanos": 3412494332
+          },
+          {
+            "id": "23/3/candidate",
+            "returns": 8,
+            "stops": 5,
+            "stoppedFirstNanos": 3090924558
+          },
+          {
+            "id": "28/3/candidate",
+            "returns": 19,
+            "stops": 5,
+            "stoppedFirstNanos": 2944057283
+          },
+          {
+            "id": "5/2/candidate",
+            "returns": 9,
+            "stops": 4,
+            "stoppedFirstNanos": 2922862706
+          },
+          {
+            "id": "25/1/candidate",
+            "returns": 10,
+            "stops": 5,
+            "stoppedFirstNanos": 2783678479
+          },
+          {
+            "id": "9/1/candidate",
+            "returns": 5,
+            "stops": 4,
+            "stoppedFirstNanos": 2382238262
+          },
+          {
+            "id": "21/2/candidate",
+            "returns": 13,
+            "stops": 3,
+            "stoppedFirstNanos": 2178417285
+          }
+        ]
+      }
+    }
+  }
+}
