@@ -8,18 +8,18 @@ FIELDS = {"turnBudgetNanos", "remainingNanos", "elapsedNanos", "chargedNanos"}
 
 def expected_limit(call, policy, budget):
     clock = call["turnClock"]
-    if (policy not in ("reference", "bounded") or not isinstance(clock, dict) or clock.keys() != FIELDS
+    if (policy not in ("reference", "bounded", "guarded") or not isinstance(clock, dict) or clock.keys() != FIELDS
             or any(type(n) is not int or not 0 <= n < 2**63 for n in clock.values())):
         raise ValueError("invalid turn clock")
     remaining = clock["remainingNanos"]
     elapsed, charged = clock["elapsedNanos"], clock["chargedNanos"]
     if not 0 < remaining <= clock["turnBudgetNanos"] or charged > elapsed:
         raise ValueError("invalid turn balance or charge")
-    if policy == "bounded" and (charged != elapsed or (budget or 0) > remaining):
+    if policy in ("bounded", "guarded") and (charged != elapsed or (budget or 0) > remaining):
         raise ValueError("bounded clock exceeded balance or lost elapsed time")
     if not budget:
         return None
-    return min(2 * budget, remaining) if policy == "bounded" else 2 * budget
+    return min(2 * budget, remaining) if policy in ("bounded", "guarded") else 2 * budget
 
 
 def reconcile(calls, policy):
@@ -36,7 +36,7 @@ def reconcile(calls, policy):
         end = max(call["buildNanos"] or 0, call["checkNanos"] or 0)
         if call["stages"]:
             start = call["stages"]["startOffsetNanos"]
-            if policy == "bounded" and start >= call["limitNanos"]:
+            if policy in ("bounded", "guarded") and start >= call["limitNanos"]:
                 raise ValueError("first rollout started past bounded deadline")
             end = max(end, start + call["firstNanos"])
         attempts = call["evidence"]["attempts"]

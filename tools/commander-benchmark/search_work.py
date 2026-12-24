@@ -7,13 +7,42 @@ FIELDS = {"startOffsetNanos", "loops", "choices", "passes", "submissions"}
 MAX_LOOPS = {"MAIN": 4, "RESPOND": 1, "END_STEP": 2, "BLOCKED": 1, "ATTACK": 1}
 
 
-def validate(call):
+STOP_SITES = {"BEFORE_REVALIDATE", "AFTER_REVALIDATE", "AFTER_TARGET", "BEFORE_COPY", "AFTER_COPY",
+              "AFTER_SHUFFLE", "BEFORE_APPLY", "AFTER_APPLY", "BEFORE_RESOLVE", "AFTER_RESOLVE",
+              "BEFORE_ADVANCE", "AFTER_ADVANCE", "PRIORITY", "AFTER_CHOICE", "AFTER_PLAY",
+              "BEFORE_SCORE", "AFTER_SCORE", "CLEANUP"}
+
+
+def check_stop(call, attempt, index, end):
+    site = attempt["work"]["stopSite"]
+    if (site is not None) != (end > call["limitNanos"]):
+        raise ValueError("stop site disagrees with elapsed attempt")
+    if site is not None:
+        attempts = call["evidence"]["attempts"]
+        if (not isinstance(site, str) or site not in STOP_SITES or attempt["scored"] or index != len(attempts) - 1
+                or call["evidence"]["truncated"] or (index == 1 and call["decided"])):
+            raise ValueError("invalid stopped attempt")
+        work = attempt["work"]
+        if ((site == "AFTER_CHOICE" and not work["choices"])
+                or (site == "AFTER_PLAY" and not work["submissions"])
+                or (site == "PRIORITY" and not work["loops"])):
+            raise ValueError("stop site disagrees with follow-up work")
+    if index == 0:
+        status = call["firstStatus"]
+        if ((site is not None) != (call["gate"] == "BOUNDARY")
+                or (site == "PRIORITY") != (status == "ROLLOUT_LIMIT")
+                or (status == "BOUNDARY_LIMIT" and site is None)):
+            raise ValueError("first stop disagrees with picker gate")
+
+
+def validate(call, *, guarded=False):
     evidence = call["evidence"]
+    fields = FIELDS | {"stopSite"} if guarded else FIELDS
     previous_end = 0
     for i, attempt in enumerate(evidence["attempts"]):
         data = attempt["work"]
-        if (not isinstance(data, dict) or data.keys() != FIELDS
-                or any(type(n) is not int or not 0 <= n < 2**63 for n in data.values())):
+        if (not isinstance(data, dict) or data.keys() != fields
+                or any(type(data[key]) is not int or not 0 <= data[key] < 2**63 for key in FIELDS)):
             raise ValueError("invalid follow-up work")
         offset, loops, choices = data["startOffsetNanos"], data["loops"], data["choices"]
         passes, submitted = data["passes"], data["submissions"]
@@ -33,6 +62,8 @@ def validate(call):
         if offset < previous_end or (i == 1 and offset < call["checkNanos"]):
             raise ValueError("overlapping picker attempts")
         previous_end = offset + attempt["nanos"]
+        if guarded:
+            check_stop(call, attempt, i, previous_end)
 
 
 def summarize(calls):
@@ -65,4 +96,7 @@ def summarize(calls):
                            durationNanos=distribution(a["nanos"] for _, a in rows),
                            pastLimitNanos=distribution(past_limit), scoredPastLimit=late_scored,
                            unscoredPastLimit=len(past_limit) - late_scored)
+        if "stopSite" in rows[0][1]["work"]:
+            result[key]["stopSites"] = dict(Counter(a["work"]["stopSite"] for _, a in rows
+                                                    if a["work"]["stopSite"] is not None))
     return result

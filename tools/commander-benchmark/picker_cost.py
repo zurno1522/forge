@@ -24,6 +24,9 @@ def measure(call, *, staged=False, evidence=False, work=False, clock=None):
             raise ValueError("clock requires work observations")
         fields = fields | {"turnClock"}
     first_statuses = FIRST | {"AI_DEADLINE"} if staged else FIRST
+    guarded = clock == "guarded"
+    if guarded:
+        first_statuses = first_statuses | {"BOUNDARY_LIMIT"}
     if (not isinstance(call, dict) or call.keys() != fields
             or call["mode"] not in {"MAIN", "ATTACK", "RESPOND", "END_STEP", "BLOCKED"}
             or type(call["decided"]) is not bool or not isinstance(call["reason"], str)):
@@ -47,14 +50,17 @@ def measure(call, *, staged=False, evidence=False, work=False, clock=None):
             or (first is None and call["rollouts"])
             or (call["decided"] and not call["rollouts"])):
         raise ValueError("inconsistent picker budget or first attempt")
-    if ((gate in {"TIME", "MEMORY", "MEMORY_BEFORE_FIRST"}) != (call["reason"] == "too-slow")
+    if (gate == "BOUNDARY" and (not guarded or call["rollouts"] != 1
+                                 or call["firstStatus"] not in ("ROLLOUT_LIMIT", "BOUNDARY_LIMIT", "ERROR"))):
+        raise ValueError("invalid boundary stop")
+    if ((gate in {"TIME", "MEMORY", "MEMORY_BEFORE_FIRST", "BOUNDARY"}) != (call["reason"] == "too-slow")
             or (gate == "MEMORY_BEFORE_FIRST" and (first is not None or limit is None))
             or (gate in {"TIME", "MEMORY"} and call["rollouts"] != 1)
             or (call["reason"] == "too-slow" and call["decided"])):
         raise ValueError("inconsistent picker stop")
     result = dict(call, projectedNanos=None, remainingNanos=None, marginNanos=None)
     if check is None:
-        if gate not in {"NOT_REACHED", "MEMORY_BEFORE_FIRST"} or call["rollouts"] > 1:
+        if gate not in {"NOT_REACHED", "MEMORY_BEFORE_FIRST", "BOUNDARY"} or call["rollouts"] > 1:
             raise ValueError("missing second candidate check")
     else:
         if first is None or check < build + first or gate not in {"TIME", "MEMORY", "ALLOWED"}:
@@ -68,7 +74,7 @@ def measure(call, *, staged=False, evidence=False, work=False, clock=None):
     if evidence:
         result["comparison"], result["pairedRounds"] = picker_evidence.classify(call, work=work)
         if work:
-            search_work.validate(call)
+            search_work.validate(call, guarded=guarded)
     return result
 
 

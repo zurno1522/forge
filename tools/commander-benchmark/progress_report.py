@@ -15,8 +15,8 @@ from run_slot import check_activity, check_attempt
 from schedule import build_schedule, digest, load_json, unique_fields
 from search_report import COUNTERS
 
-CLOCK = "COMMANDER_PROGRESS_V7"
-WORK = {"COMMANDER_PROGRESS_V6", CLOCK}
+CLOCK_POLICIES = {"COMMANDER_PROGRESS_V7": ("reference", "bounded"), "COMMANDER_PROGRESS_V8": ("guarded",)}
+WORK = {"COMMANDER_PROGRESS_V6"} | CLOCK_POLICIES.keys()
 AVAILABILITY = {"COMMANDER_PROGRESS_V5"} | WORK
 EVIDENCE = {"COMMANDER_PROGRESS_V4"} | AVAILABILITY
 STAGED = {"COMMANDER_PROGRESS_V3"} | EVIDENCE
@@ -84,10 +84,10 @@ def read_progress(path, plan_id, slot, start, terminal=None):
                 tail = len(line)
                 break
             row = json.loads(line, object_pairs_hook=unique_fields)
-            timed = isinstance(row, dict) and row.get("version") == CLOCK
+            timed = isinstance(row, dict) and row.get("version") in CLOCK_POLICIES
             fields = FIELDS | {"clockPolicy"} if timed else FIELDS
             if (not isinstance(row, dict) or row.keys() != fields
-                    or (timed and row["clockPolicy"] not in ("bounded", "reference"))
+                    or (timed and row["clockPolicy"] not in CLOCK_POLICIES[row["version"]])
                     or (last and last.get("clockPolicy") != row.get("clockPolicy"))
                     or row["version"] not in VERSIONS
                     or (last and last["version"] != row["version"])
@@ -128,7 +128,7 @@ def read_progress(path, plan_id, slot, start, terminal=None):
         result["pickerTiming"] = summarize_calls(calls)
         if availability is not None:
             result["pickerTiming"]["availabilityBySeat"] = availability
-        if last["version"] == CLOCK:
+        if last["version"] in CLOCK_POLICIES:
             result["pickerTiming"]["turnClock"] = turn_clock.summarize(calls, last["clockPolicy"])
         if last["version"] in WORK:
             result["pickerTiming"]["work"] = search_work.summarize(calls)

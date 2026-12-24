@@ -806,8 +806,8 @@ for alternatives skipped by the projection.
 
 For a fresh development run, add **one** of these JVM options to
 `javaCommand` before freezing its configuration and plan. Use separate
-run roots and identical assignments. Both options select V7 progress
-with all V6 observations. Omitting both keeps the original behavior.
+run roots and identical assignments. The first two options select V7 progress
+with all V6 observations. Omitting the option keeps the original behavior.
 
 * `-Dforge.benchmark.turnClock=reference` measures the full picker
   duration while preserving the original extensions and debits.
@@ -816,6 +816,11 @@ with all V6 observations. Omitting both keeps the original behavior.
   allowance across all its picker calls on a global turn. The existing
   AI deadline can shorten it further. A fresh turn restores the
   allowance even on an opponent's turn.
+* `-Dforge.benchmark.turnClock=guarded` selects V8. It keeps the bounded
+  allowance and adds checks between operations on a simulated game.
+  It does not shorten the play horizon or extend the parent timeout.
+  A running operation finishes before the picker discards an expired
+  sample. An on-time immediate win still takes the existing shortcut.
 
 Run `python3 -B tools/commander-benchmark/progress_report.py PLAN RUNS`.
 Under `pickerTiming.calls[].turnClock`, compare `remainingNanos` at entry
@@ -832,6 +837,22 @@ balance and hard extensions clipped below twice the soft budget.
 turn with calls, including early returns. These measures can overlap.
 An interrupted game only contributes through the last complete snapshot.
 The separate budget report below retains its historical subtotal.
+
+For V8, each completed sample includes `work.stopSite` under
+`calls[].evidence.attempts[]`. A null site means the sample finished
+within its limit. A site identifies where expiry was **observed**.
+For example, `AFTER_APPLY` includes any stack resolution within
+application. `AFTER_CHOICE` can leave a selected play unsubmitted.
+`CLEANUP` means the end timestamp was late without an earlier stop.
+The report groups `stopSites` separately for baseline, challenger
+and repeat attempts. Earlier versions cannot establish these sites.
+
+`BOUNDARY` means a baseline expired before the challenger projection.
+The first status is `BOUNDARY_LIMIT` at a new checkpoint or
+`ROLLOUT_LIMIT` at an existing simulated priority check. The
+`stages.checks` counter still measures only priority checks. A late
+challenger retains its original admission gate and contributes no
+score. The only surviving line cannot win a comparison by default.
 
 ### Audit per-deck priority calls and the Monte Carlo turn clock
 

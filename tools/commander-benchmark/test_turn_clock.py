@@ -37,13 +37,17 @@ def snapshots():
     return rows
 
 
+def timing_report(rows):
+    with tempfile.TemporaryDirectory() as temp:
+        path = Path(temp) / "progress.jsonl"
+        path.write_text("".join(json.dumps(row) + "\n" for row in rows))
+        slot = dict(id="slot", policies=["M", "M", "H", "H"])
+        return read_progress(path, "plan", slot, 1)["pickerTiming"]
+
+
 class TurnClockTest(unittest.TestCase):
     def read(self, rows):
-        with tempfile.TemporaryDirectory() as temp:
-            path = Path(temp) / "progress.jsonl"
-            path.write_text("".join(json.dumps(row) + "\n" for row in rows))
-            slot = dict(id="slot", policies=["M", "M", "H", "H"])
-            return read_progress(path, "plan", slot, 1)["pickerTiming"]["turnClock"]
+        return timing_report(rows)["turnClock"]
 
     def test_profile_applies_end_step_multiplier_only_after_turn_clipping(self):
         profile = dict(FLAT_MC_TURN_BUDGET_MS="2000", FLAT_MC_DECISION_BUDGET_MS="450")
@@ -107,3 +111,60 @@ class TurnClockTest(unittest.TestCase):
         rows[1]["clockPolicy"] = "reference"
         with self.assertRaisesRegex(ValueError, "unexpected or foreign"):
             self.read(rows)
+
+
+class GuardedProgressTest(unittest.TestCase):
+    def guarded_rows(self):
+        rows = snapshots()
+        for row in rows:
+            row.update(version="COMMANDER_PROGRESS_V8", clockPolicy="guarded")
+            for seat in row["activity"]:
+                for call in seat["pickerCalls"]:
+                    call["evidence"]["attempts"][0]["work"]["stopSite"] = None
+        return rows
+
+    def test_stopping_after_copy_preserves_zero_priority_checks_and_rejects_early_stop(self):
+        rows = self.guarded_rows()
+        call = rows[1]["activity"][0]["pickerCalls"][0]
+        call.update(firstStatus="BOUNDARY_LIMIT", budgetNanos=5, limitNanos=10,
+                    gate="BOUNDARY", checkNanos=None)
+        line = call["evidence"]["attempts"][0]
+        line["scored"] = False
+        line["work"]["stopSite"] = "AFTER_COPY"
+        timing = timing_report(rows)
+        self.assertEqual(timing["work"]["baseline"]["stopSites"], {"AFTER_COPY": 1})
+        self.assertEqual(timing["gates"]["BOUNDARY"], 1)
+        call.update(budgetNanos=6, limitNanos=12)
+        with self.assertRaisesRegex(ValueError, "stop site"):
+            timing_report(rows)
+
+    def test_a_late_challenger_cannot_claim_a_pair_even_when_the_first_line_scored(self):
+        rows = self.guarded_rows()
+        seat = rows[-1]["activity"][0]
+        call = seat["pickerCalls"][0]
+        call.update(gate="ALLOWED", reason="no-time", rollouts=2, budgetNanos=12, limitNanos=24)
+        call["turnClock"].update(elapsedNanos=28, chargedNanos=28)
+        seat["search"].update(rollouts=4, returnedReasons={"too-slow": 2, "no-time": 1})
+        challenger = sample(0, 1, False)
+        challenger["work"] = dict(startOffsetNanos=15, loops=1, choices=1, submissions=0, passes=0,
+                                  stopSite="AFTER_CHOICE")
+        call["evidence"]["attempts"].append(challenger)
+        timing = timing_report(rows)
+        self.assertEqual(timing["work"]["firstChallenger"]["stopSites"], {"AFTER_CHOICE": 1})
+        self.assertEqual(timing["calls"][-2]["comparison"], "FALLBACK")
+        for site in (None, "UNKNOWN"):
+            challenger["work"]["stopSite"] = site
+            with self.subTest(site=site), self.assertRaises(ValueError):
+                timing_report(rows)
+        challenger["work"]["stopSite"] = "AFTER_SCORE"
+        challenger["work"]["passes"] = 1
+        challenger["scored"] = True
+        with self.assertRaisesRegex(ValueError, "invalid stopped attempt"):
+            timing_report(rows)
+
+    def test_guarded_evidence_cannot_be_relabelled_as_bounded(self):
+        rows = self.guarded_rows()
+        for row in rows:
+            row.update(version="COMMANDER_PROGRESS_V7", clockPolicy="bounded")
+        with self.assertRaisesRegex(ValueError, "follow-up work"):
+            timing_report(rows)
