@@ -2461,5 +2461,10 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    cannot establish a new budget. [ST5c complete for design](Adaptive-Search-Budgeting.md#st5c--proposed-bounded-comparison-trial).
    The [equal-time audit](Adaptive-Search-Budgeting.md#st5c--equal-time-trial-decision)
    found that the extended deadline can exceed the remaining turn
-   balance. ST5d.1 tests a common clock before ST5d.2 changes depth
-   or allocation. ST5e owns matched trials and cross-deck validation.
+   balance.
+6. **[ST5d.1 complete for the opt-in clock](Adaptive-Search-Budgeting.md#st5d1--common-clock-diagnostic).**
+   Both development games finished. Clipping prevented oversized
+   grants, but in-flight operations could still finish late. ST5d.2a
+   covers safe stopping points before ST5d.2b tests carryover.
+   ST5d.2c covers wider and reactive calls. ST5d.2d covers depth and
+   position-based allocation. ST5e owns matched trials and cross-deck validation.

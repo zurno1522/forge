@@ -562,7 +562,7 @@ reduce comparisons. Evaluate the cost of that constraint separately.
 **Revised order.** This supersedes the earlier plan to test a shorter
 horizon and a changed clock in one step.
 
-1. **ST5d.1 next, common clock.** Implement an opt-in limit that clips
+1. **ST5d.1, common clock.** Implement an opt-in limit that clips
    the final extended deadline to the remaining turn and AI allowance
    after any mode adjustment. Apply it to each participating controller
    and route. Include setup, copying, interrupted calls and cleanup in
@@ -607,3 +607,81 @@ horizons and heuristic opponents. Retain failures and partial progress.
 Compare grants and actual debits for every observed call. A matched
 assignment can diverge in timing and game state, so this diagnostic
 cannot establish a win-rate change or even guarantee the same turn 38.
+
+**Complete for the opt-in clock.** The [V7 settings and report](../../../tools/commander-benchmark/README.md#compare-the-original-and-bounded-turn-clocks)
+keep the comparison separate from ordinary games. The bounded arm
+clips the mode-adjusted soft request and the final hard extension to
+the balance. Both arms retain the existing AI protection of half its
+remaining time for the soft request. The same hard deadline governs
+admission and the existing in-rollout checks. Construction can exhaust
+the budget before the first attempt starts. The controller debits
+elapsed picker time even for a single option, interrupted attempt or
+error. Disabling diagnostics cannot disable the selected clock.
+
+**Matched results.** Both processes finished normally in 49 turns,
+with seat 3 starting and seat 2 winning. The Doctor was in seat 4.
+The [receipts and call observations](../assessments/F4-E4-T5/turn-clock.json)
+use the same slot and runtime jars. No game or process deadline fired.
+
+| Measure | Reference | Bounded |
+| --- | ---: | ---: |
+| Native game seconds | 99.41 | 105.78 |
+| Picker calls across 11 turns with searches | 21 | 23 |
+| Deadlines above the current balance | 3 | 0 |
+| Hard extensions shortened by the balance | 0 | 5 |
+| Calls finishing after their hard deadline | 5 | 7 |
+| Turns over 2,000 ms of measured picker time | 3 | 3 |
+| Largest turn excess in ms | 192.27 | 279.26 |
+| Fallbacks | 15 | 17 |
+| Recommendations backed by a scored pair | 5 | 4 |
+| Recommendations without a surviving pair | 1 | 2 |
+
+All 15,363,797,267 ns measured in the bounded picker were charged.
+The reference arm charged 1,480,934 ns less than it used. A shorter
+deadline can increase the count of late returns even for the same
+amount of work. The two games produced different search counts. The pair verifies
+accounting and provides no reliable estimate of a change in strength,
+fallback rate or speed.
+
+**Gap review.** In all three bounded turn excesses the first rollout
+stopped at a simulated priority check and the controller charged all
+elapsed time. Turn 22 had six MAIN candidates and turn 42 had three.
+On turn 42 the picker had 179.55 ms left. Copying took 111.18 ms
+and applying the play took 301.25 ms. Turn 34 crossed the limit in
+BLOCKED follow-up work. None of these calls qualifies for the
+two-line MAIN experiment. Of the six eligible calls, two had pairs,
+two fell back and two had no surviving pair. The earlier turn 38 case
+did not repeat exactly.
+
+**Verification.** The 17 focused Java tests include every picker mode,
+land searches, all deck plans, an exhausted turn, reset and an AI
+deadline during revalidation. The Python suite passed 140 tests with
+two live service tests skipped. Rechecked both frozen commands and
+profile settings, slot equality, parent dispositions, terminal counters
+and every observed per-seat balance against the underlying snapshots.
+
+### ST5d.2 · Implementation order after the clock trial
+
+1. **ST5d.2a next, safe stopping points.** Separate this from changing
+   the horizon. Inventory the existing clock checks around copy,
+   shuffle, application, automatic phase processing, priority and
+   scoring. Distinguish starting a step after expiry from crossing the
+   deadline inside that step. Check the former at safe boundaries
+   and record the stop site for both members of a pair. Test real
+   copies, pass lines, interruption, cleanup and restoration of RNG
+   and clocks. Preserve the V7 reference and bounded arms for comparison.
+   Never interrupt a rules operation midway through resolution.
+2. **ST5d.2b, first pair.** After setup, split the remaining interval
+   between two MAIN lines, transfer unused time to the challenger and
+   test the common one-choice horizon. Use the same outer clocks in
+   both arms. Require usable scores at the same boundary. Report the
+   other routes and widths separately.
+3. **ST5d.2c, wider and reactive calls.** Before generalizing the
+   stopping rules, measure which expensive operations started in
+   time but ended late. Include the turn 22, 34 and 42 cases above.
+   Evaluate the cost of declining to start another operation with
+   little time left, including lost comparisons. Use only facts
+   available before the operation. Keep the equal allowance.
+4. **ST5d.2d, depth and allocation.** Test retaining the last completed
+   pair during deepening, then position-based allocation independently.
+   ST5e still owns the matched rotation and cross-deck evaluation.
