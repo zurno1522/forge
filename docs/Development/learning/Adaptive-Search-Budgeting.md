@@ -1321,6 +1321,38 @@ matched, across 36 checks. Of three disagreements between pruned
 six and unpruned 100, two occurred without any pruning. They came
 from additional samples. No optimal play or win rate is established.
 
+#### Decision repeatability targets
+
+The owner accepts **at least 85% agreement for initial development** and
+would prefer **90% or more**. Apply these as study-level goals for how
+often two searches from the same position recommend the same action.
+Agreement alone cannot establish good play or confidence in a deck's
+win rate. Keep the same time allowances across deck strategies.
+
+For ST5d.2d.2, compare current, delayed and disabled pruning using
+the same positions and round limits. Within a position, compare two
+independent random streams under the same rule. Reuse those streams
+across rules to isolate pruning effects. Average agreement equally over
+positions within each declared workload. Report the denominator, results
+by scenario and the spread across positions. Count missing comparisons,
+timeouts and fallbacks separately. Never credit two fallbacks as agreement.
+Check against unpruned choices at the same limit so consistently dropping
+a promising option cannot count as an improvement on repeatability alone.
+
+The [constructed pilot](../assessments/F4-E4-T5/convergence-variance.json)
+illustrates why the distribution matters. At 20 samples per action, mean
+split agreement was 85.5%, with 9 of 12 runs reaching 85% and 8 reaching
+90%. At 50 samples it was 86.5%, with 10 runs reaching both targets.
+The five-hit case averaged just 46.0% at 50. These splits reuse rounds
+and the two halves at 50 are complementary. Check independent streams
+before generalizing. Keep the constructed cases separate from Commander.
+
+ST5e should report the cost of reaching each target on fresh Commander
+positions, including any shortfall within the safety limits. Use measured
+game throughput for the [calendar trade-off](Commander-Outcome-Analysis.md#planning-an-evaluation-for-a-weekly-pod).
+These goals specify neither a minimum rollout count per call nor a reason
+to extend a running search or campaign.
+
 **Priority after review.** Keep the live two-option allocation test
 separate. Insert ST5d.2d.2 before any change to pruning or the final
 budget. Compare the existing rule with delayed pruning and no pruning

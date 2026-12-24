@@ -23,7 +23,9 @@ and still-open opponent/resource choices. F5's family/objective remains separate
 
 The owner accepts development, qualification and confirmation levels. Aim
 for a useful evaluation in one or two weeks with time reserved for other PC
-use. For a full run of roughly 14,000 to 15,000 games the goal is at least
+use. The owner prioritizes [repeatable Monte Carlo decisions](Adaptive-Search-Budgeting.md#decision-repeatability-targets)
+over that calendar target when planning a run. For a full run of
+roughly 14,000 to 15,000 games the goal is at least
 13,000 verified results. The [worked examples](Commander-Outcome-Analysis.md#planning-an-evaluation-for-a-weekly-pod)
 separate this yield from statistical confidence. No specific improvement
 threshold, confidence level or fixed failure percentage has been chosen.

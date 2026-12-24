@@ -93,8 +93,16 @@ confidence, precision, reliability and resource gates.
 ## Planning an evaluation for a weekly pod
 
 **F4-E3-T1-ST3, feasibility review.** Aim to answer a practical deck or pilot
-question within 7 to 14 calendar days on a shared personal computer. The owner
-accepts wide uncertainty for exploration and wants at least 13,000 verified
+question within 7 to 14 calendar days on a shared personal computer.
+Treat that window as a planning goal. When a more repeatable search needs
+longer, compare the expected number of complete paired blocks within that
+window with the calendar time to retain the planned block count. Use
+measured end-to-end throughput and available hours per day. Prefer the
+longer plan when justified by [decision repeatability](Adaptive-Search-Budgeting.md#decision-repeatability-targets).
+Choose the schedule before evaluation. Fewer independent blocks can widen
+the win-rate interval even as individual decisions become more consistent.
+
+The owner accepts wide uncertainty for exploration and wants at least 13,000 verified
 games in a full run of roughly 14,000 to 15,000 assignments. This is a desired
 yield for that scale. Smaller development studies are useful. Always show the
 actual budget, outcomes and uncertainty. Do not extend a fixed evaluation until

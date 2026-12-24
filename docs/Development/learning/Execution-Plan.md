@@ -211,7 +211,9 @@ phase attribution with ST5d.2c. A
 [constructed stress case](Adaptive-Search-Budgeting.md#hidden-draw-sensitivity-and-pruning)
 reproduced a pruning reversal at equal sample limits. ST5d.2d.2
 should compare delayed pruning on fresh positions before any policy
-or final budget change. Keep copied-play
+or final budget change. Use the [decision repeatability targets](Adaptive-Search-Budgeting.md#decision-repeatability-targets)
+of at least 85% initially and 90% ideally. Prefer a longer planned
+evaluation when the extra time buys meaningful repeatability. Keep copied-play
 failures under ST4e and time outside search under ST73.
 [ST5d.2b.1 timing test complete](Adaptive-Search-Budgeting.md#st5d2b1--retrospective-timing-test).
 At 900 ms, projection and carryover each fit nine observed scored
@@ -254,7 +256,7 @@ they cover all eight assignments in 231.09 seconds, excluding Run C.
 
 ### Design decisions before further qualification
 
-F4-E3-T1-ST3 records the [one- to two-week budget and yield goals](Commander-Outcome-Analysis.md#planning-an-evaluation-for-a-weekly-pod).
+F4-E3-T1-ST3 records the [one- to two-week planning estimate and yield goals](Commander-Outcome-Analysis.md#planning-an-evaluation-for-a-weekly-pod).
 F4-E3-T1-ST4 delivered a [paired interval review](Commander-Outcome-Analysis.md#paired-block-interval-review)
 using 22 synthetic scenarios and two earlier development blocks. Correlation
 and loss of candidate wins materially reduced detection. Retain V1 and
