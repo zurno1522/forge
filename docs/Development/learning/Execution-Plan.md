@@ -232,8 +232,11 @@ of spells. [ST5d.2c.1 complete for wider coverage](Adaptive-Search-Budgeting.md#
 At 900 ms the eventual pick still lacked a score in 18 of 35 wider
 calls. A cumulative equal split raised this to 32. Keep broader
 allocation off. [ST5d.2c.2 complete for low turn balances](Adaptive-Search-Budgeting.md#st5d2c2--low-turn-balances).
-Six calls below 200 ms scored nothing. Review operation times in
-ST5d.2c.3 before any ST5d.2c.4 admission trial.
+Six calls below 200 ms scored nothing.
+[ST5d.2c.3 complete for guarded operations](Adaptive-Search-Budgeting.md#st5d2c3--operation-timing-and-copied-worker-waits).
+Fourteen attempts crossed a deadline in two normal games. No linked
+worker waits timed out. ST5d.2c.4 is next for low-balance admission.
+ST5d.2c.5 owns the residual cost of long advances and choices.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.

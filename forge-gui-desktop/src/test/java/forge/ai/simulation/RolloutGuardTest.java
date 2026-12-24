@@ -94,6 +94,7 @@ public class RolloutGuardTest extends FlatMcTestBase {
             timing.finish(result);
             Assert.assertEquals(seen.get(seen.size() - 1), stop);
             Assert.assertEquals(work(timing, 0).get("stopSite"), stop);
+            Assert.assertFalse(work(timing, 0).containsKey("checks"));
             Assert.assertEquals(timing.firstStatus, "BOUNDARY_LIMIT");
             Assert.assertEquals(timing.gate, "BOUNDARY");
             Assert.assertEquals(result.rollouts, 1);
@@ -304,5 +305,60 @@ public class RolloutGuardTest extends FlatMcTestBase {
         Assert.assertEquals(work(timing, 0).get("choices"), 0);
         Assert.assertEquals(work(timing, 1).get("choices"), 0);
         Assert.assertEquals(submitted.get(), 2);
+    }
+
+    @Test
+    public void operationChecksFollowBothRealCandidatesThroughCleanup() {
+        final var plays = bears();
+        final var timing = new PickerTiming(true, true, true, true);
+        final var result = FlatMonteCarloPicker.choose(ai, plays, List.of(), config(), null, Mode.MAIN, timing);
+        timing.finish(result);
+        Assert.assertEquals(result.rollouts, 2);
+        final List<?> attempts = (List<?>) timing.evidence.snapshot().get("attempts");
+        for (int i = 0; i < 2; i++) {
+            final var data = work(timing, i);
+            Assert.assertEquals(data.get("checksTruncated"), false);
+            final List<?> checks = (List<?>) data.get("checks");
+            long last = 0;
+            final List<Site> sites = new ArrayList<>();
+            for (Object item : checks) {
+                final Map<?, ?> check = (Map<?, ?>) item;
+                final long elapsed = (long) check.get("offsetNanos");
+                Assert.assertTrue(elapsed >= last);
+                last = elapsed;
+                sites.add((Site) check.get("site"));
+                Assert.assertEquals(check.get("workerTimeouts"), 0L);
+            }
+            Assert.assertEquals(sites.get(0), Site.BEFORE_REVALIDATE);
+            Assert.assertTrue(sites.contains(Site.AFTER_COPY));
+            Assert.assertTrue(sites.contains(Site.AFTER_CHOICE));
+            Assert.assertEquals(sites.stream().filter(site -> site == Site.PRIORITY).count(), (long) (int) data.get("choices"));
+            Assert.assertEquals(sites.get(sites.size() - 1), Site.CLEANUP);
+            Assert.assertEquals((Object) last, ((Map<?, ?>) attempts.get(i)).get("nanos"));
+        }
+    }
+
+    @Test
+    public void onlyTimeoutsDuringTheCurrentChoiceReachItsNextReading() {
+        final var work = new SearchEvidence(true, true).begin(10, 100);
+        final var guard = new RolloutGuard(130, site -> site == Site.AFTER_ADVANCE ? 131 : 130, work);
+        final AtomicInteger timeouts = new AtomicInteger(3);
+        guard.observeChoice(timeouts::get, () -> {
+            timeouts.incrementAndGet();
+            return List.of();
+        });
+        guard.check(Site.AFTER_CHOICE);
+        guard.observeChoice(timeouts::get, List::of);
+        guard.check(Site.AFTER_CHOICE);
+        guard.check(Site.BEFORE_ADVANCE);
+        Assert.expectThrows(RolloutGuard.Expired.class, () -> guard.check(Site.AFTER_ADVANCE));
+        Assert.assertTrue(guard.finish(150));
+        final List<?> checks = (List<?>) work.snapshot().get("checks");
+        Assert.assertEquals(checks.size(), 4);
+        Assert.assertEquals(((Map<?, ?>) checks.get(0)).get("workerTimeouts"), 1L);
+        Assert.assertEquals(((Map<?, ?>) checks.get(1)).get("workerTimeouts"), 0L);
+        Assert.assertEquals(((Map<?, ?>) checks.get(2)).get("offsetNanos"), 30L);
+        Assert.assertEquals(((Map<?, ?>) checks.get(3)).get("offsetNanos"), 31L);
+        Assert.assertEquals(work.stopSite, Site.AFTER_ADVANCE);
     }
 }

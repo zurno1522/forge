@@ -1745,3 +1745,88 @@ as a proposed matched admission trial after attribution. Test a
 assignments, reporting declined pairs, bypass reasons, pause behavior
 and remaining time on subsequent calls. Do not use a future cost or
 a deck identity to make admission decisions.
+
+### ST5d.2c.3 · Operation timing and copied worker waits
+
+**Selected scope.** Observe the existing guarded clock on development
+assignments `20/3/candidate` (prior low-balance examples) and
+`2/2/candidate` (prior copied worker waits). Keep V8 eligibility,
+sample counts, scoring, pauses and timeouts. Add opt-in V11 evidence
+of ordered attempt-local checks, including the last on-time reading
+and first late reading. Measure a copied controller's evaluation wait
+timeouts around each explicit rollout choice. Preserve the difference
+between worker timeout, picker stop and enclosing deadline. No new
+model inputs, action labels or authority to interrupt engine work.
+
+Verify ordered bounds, timing reconciliation, no scores after a stop,
+choice attribution, legacy isolation, incomplete records and reader
+rejection of inconsistent evidence. Check original assignment identity
+and parent receipts. A worker message without a linked choice stays
+unattributed. Keep the proposed 200 ms admission change separate.
+
+**[Observed intervals](../assessments/F4-E4-T5/operation-timing.json).**
+Both assignments finished normally with verified final counters.
+The two runs used the same build and profile with 180 s game and
+240 s process limits. They repeated existing development seeds.
+The first ran for 125.73 s of match time, the second for 56.14 s.
+Timing-dependent play can change the board, even on a repeated seed.
+The first receipt was checked during the second launch window, so
+these are observations of particular intervals, not speed comparisons.
+
+| Assignment | Searches | Paired | Fallback | Attempts | Explicit choices | Late stops |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 20/3 | 43 | 22 | 21 | 73 | 98 | 10 |
+| 2/2 | 15 | 7 | 8 | 25 | 43 | 4 |
+
+All 14 late attempts were discarded. The table counts each measured
+interval, including repeated operations in the same attempt. Excess
+runs from the picker limit to the first late check. It excludes the
+time taken to return after that check.
+
+| Operation | Intervals | Crossings | Total excess (ms) | Longest crossing interval (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Phase or turn advance | 79 | 3 | 573.73 | 659.18 |
+| Follow-up choice | 141 | 4 | 397.81 | 536.76 |
+| Copy | 97 | 2 | 140.17 | 154.93 |
+| Resolution | 96 | 3 | 115.85 | 124.62 |
+| Revalidation | 98 | 1 | 105.98 | 114.47 |
+| Follow-up play | 51 | 1 | 11.12 | 25.52 |
+
+Advance and choice together account for 72% of the 1,344.66 ms
+excess. On turn 31 of 2/2, one advance began with 374.2 ms left
+and ran for 659.2 ms. Across all 14 stops, the time from detection
+to attempt end totaled 0.70 ms. Nested work during an advance
+remains part of that interval.
+
+**Separate limits.** Five seat-turns exceeded their shared two seconds
+by 340.59 ms combined. Three calls entered below 200 ms. All three
+scored nothing and exceeded the remaining balance by 246.49 ms
+combined. Two crossed during a copy and one during revalidation.
+The smaller balance could only explain part of the problem. Eleven
+of the 14 late attempts came from calls starting with at least 200 ms.
+
+Neither run recorded a copied worker wait timeout or logged a
+`TimeoutException`. The two historical waits occurred with the
+unbounded local workload probe and cannot be assigned retroactively.
+The V11 diagnostic observes actual timed-out waits on the copied
+controller during explicit follow-up calls. It cannot see every
+nested worker or an attempt abandoned by an enclosing deadline.
+These games had no interrupted calls or truncated evidence.
+
+**Verification and gap review.** Rechecked assignment, lineup, profile,
+parent result, final counters, turn debits and each interval against
+the original readings. Native tests forced a real timed-out wait in
+copied and live controllers. Other tests covered successive choices,
+two real candidates, equality at the cutoff, delayed cleanup, counts,
+corrupt timing, truncated observations and V8 schema isolation.
+94 focused Java tests passed. The benchmark suite ran 157 tests
+with two environment-dependent skips and no failures.
+
+Keep the guarded policy opt-in. ST5d.2c.4 remains the next development
+comparison. Separate admission from changing heuristic candidate
+collection or recording a slow search. Add ST5d.2c.5 for the residual
+long advances and choices. Check which phase transitions and nested
+operations dominate before trying to interrupt any of them. Include
+worker attribution under the longer workload probe if the earlier waits
+recur. Keep ST5d.2d.4 responsible for close-decision evidence. No
+change to defaults, training inputs or the repeatability targets.

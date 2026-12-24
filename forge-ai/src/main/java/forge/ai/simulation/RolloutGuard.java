@@ -1,5 +1,11 @@
 package forge.ai.simulation;
 
+import forge.ai.PlayerControllerAi;
+import forge.game.spellability.SpellAbility;
+
+import java.util.List;
+import java.util.function.LongSupplier;
+import java.util.function.Supplier;
 import java.util.function.ToLongFunction;
 
 /** A single sample's cutoff. No nested picker can replace its caller's deadline. */
@@ -43,10 +49,29 @@ final class RolloutGuard {
         return true;
     }
 
+    List<SpellAbility> choose(PlayerControllerAi controller) {
+        if (work == null || work.boundaries == null) { return controller.chooseSpellAbilityToPlay(); }
+        return observeChoice(controller.getAi()::copiedWorkerTimeouts, controller::chooseSpellAbilityToPlay);
+    }
+
+    List<SpellAbility> observeChoice(LongSupplier timeouts, Supplier<List<SpellAbility>> choose) {
+        final long before = timeouts.getAsLong();
+        try {
+            return choose.get();
+        } finally {
+            work.boundaries.workerTimeouts = timeouts.getAsLong() - before;
+        }
+    }
+
+    private void observe(Site site, long now) {
+        if (work != null && work.boundaries != null) { work.boundaries.add(site, now); }
+    }
+
     // Keep this existing measurement separate from checks outside priority selection.
     void priority(RolloutTiming stages, String loop) {
         final long now = System.nanoTime();
         if (stages != null) { stages.check(loop, now, deadline); }
+        observe(Site.PRIORITY, now);
         if (now > deadline) {
             stop(Site.PRIORITY);
             throw new Expired();
@@ -54,7 +79,10 @@ final class RolloutGuard {
     }
 
     void check(Site site) {
-        if (clock != null && clock.applyAsLong(site) > deadline) {
+        if (clock == null) { return; }
+        final long now = clock.applyAsLong(site);
+        observe(site, now);
+        if (now > deadline) {
             stop(site);
             throw new Expired();
         }
@@ -69,7 +97,10 @@ final class RolloutGuard {
 
     boolean finish(long end) {
         if (clock == null) { return false; }
-        if (stop == null && end > deadline) { stop(Site.CLEANUP); }
+        if (stop == null) {
+            observe(Site.CLEANUP, end);
+            if (end > deadline) { stop(Site.CLEANUP); }
+        }
         return stop != null;
     }
 }

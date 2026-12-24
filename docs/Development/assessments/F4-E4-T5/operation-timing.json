@@ -1,0 +1,565 @@
+{
+  "scope": "Guarded Doctor development runs. Attempt-local readings, limited to completed attempts. Call and choice ordinals start at one, candidate and round at zero. Crossing and choice times relative to picker entry.",
+  "basePlanDigest": "3bd78aa766c32d16f168eceae3e1ee068007b81d45ca1512ecf2b6bd5b55cc20",
+  "inspectionDigest": "831898cd69d90136503b9c632d8be60341580ddea80ced44fdca48a59b82a53b",
+  "runs": [
+    {
+      "policy": "operations",
+      "planDigest": "ea895324c312860930bed7d9646a52d3d973498444d5832c8dbf4f4877280bb3",
+      "executionConfigDigest": "34823dada03629a92c2fb95a64a4e2ae5d6ee32ebab146036b76ab0d1a71ec91",
+      "attemptSha256": "c33763a91899075ba95e52a42a6178b50ee013925658045d0b638611092093fc",
+      "progressSha256": "716759b9dbceb27463ee80a3d311bf0125b5dd6ba6134b06ad52bd734fa7077f",
+      "result": {
+        "id": "20/3/candidate",
+        "status": "NORMAL",
+        "startingSeat": 3,
+        "winnerSeat": 2,
+        "outcome": "WIN"
+      },
+      "verifiedFinal": true,
+      "turns": 58,
+      "process": {
+        "userCpuSeconds": 233.230299,
+        "systemCpuSeconds": 9.961133,
+        "gameTimeout": false,
+        "wallTimeout": false,
+        "launchToReapSeconds": 141.95375086100103,
+        "nativeMatchNanos": 125734821452
+      },
+      "clock": {
+        "policy": "operations",
+        "turnBudgetNanos": 2000000000,
+        "seatTurns": 22,
+        "elapsedNanos": 27692523122,
+        "chargedNanos": 27692523122,
+        "limitsAboveBalance": 0,
+        "clippedExtensions": 9,
+        "pastHardLimitNanos": {
+          "observed": 10,
+          "median": 39374614.5,
+          "p95": 218768639,
+          "maximum": 218768639
+        },
+        "pastTurnBudgetNanos": {
+          "observed": 4,
+          "median": 69649608.5,
+          "p95": 106141146,
+          "maximum": 106141146
+        }
+      },
+      "comparisons": {
+        "FALLBACK": 21,
+        "PAIRED": 22
+      },
+      "reasons": {
+        "too-slow": 17,
+        "no-time": 4,
+        "kept-heuristic": 7,
+        "target-override": 1,
+        "hold": 13,
+        "override": 1
+      },
+      "workerTimeoutMessages": 0,
+      "slot": {
+        "id": "20/3/candidate",
+        "block": 20,
+        "rotation": 3,
+        "arm": "candidate",
+        "seed": 277502730243717,
+        "seats": [
+          "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5",
+          "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0",
+          "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+          "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3"
+        ],
+        "focalSeat": 4,
+        "policies": [
+          "H",
+          "H",
+          "H",
+          "M"
+        ]
+      },
+      "operations": {
+        "truncatedCalls": 0,
+        "excludedAttempts": 0,
+        "interruptedCalls": 0,
+        "durationNanos": {
+          "AFTER_REVALIDATE": {
+            "observed": 73,
+            "median": 4394,
+            "p95": 17068414,
+            "maximum": 114470574
+          },
+          "AFTER_COPY": {
+            "observed": 72,
+            "median": 59609410.0,
+            "p95": 209526543,
+            "maximum": 428071269
+          },
+          "AFTER_SHUFFLE": {
+            "observed": 71,
+            "median": 647763,
+            "p95": 3258935,
+            "maximum": 5308243
+          },
+          "AFTER_APPLY": {
+            "observed": 45,
+            "median": 40727650,
+            "p95": 187722326,
+            "maximum": 276412020
+          },
+          "AFTER_CHOICE": {
+            "observed": 98,
+            "median": 20414812.0,
+            "p95": 117350874,
+            "maximum": 301940733
+          },
+          "AFTER_ADVANCE": {
+            "observed": 61,
+            "median": 92536199,
+            "p95": 213167540,
+            "maximum": 544776758
+          },
+          "AFTER_SCORE": {
+            "observed": 94,
+            "median": 4450721.5,
+            "p95": 54106601,
+            "maximum": 76446860
+          },
+          "AFTER_PLAY": {
+            "observed": 38,
+            "median": 34355415.5,
+            "p95": 83141030,
+            "maximum": 97695777
+          },
+          "AFTER_RESOLVE": {
+            "observed": 83,
+            "median": 61639108,
+            "p95": 149539623,
+            "maximum": 241522385
+          },
+          "AFTER_TARGET": {
+            "observed": 1,
+            "median": 75930,
+            "p95": 75930,
+            "maximum": 75930
+          }
+        },
+        "crossings": [
+          {
+            "call": 2,
+            "turn": 6,
+            "seat": 4,
+            "mode": "MAIN",
+            "route": "LAND",
+            "round": 0,
+            "candidate": 1,
+            "previousSite": "PRIORITY",
+            "stopSite": "AFTER_CHOICE",
+            "startNanos": 887076978,
+            "endNanos": 913444711,
+            "limitNanos": 900000000,
+            "afterStopNanos": 113125
+          },
+          {
+            "call": 13,
+            "turn": 34,
+            "seat": 4,
+            "mode": "MAIN",
+            "route": "MAIN",
+            "round": 0,
+            "candidate": 1,
+            "previousSite": "PRIORITY",
+            "stopSite": "AFTER_CHOICE",
+            "startNanos": 868386416,
+            "endNanos": 912901522,
+            "limitNanos": 900000000,
+            "afterStopNanos": 46188
+          },
+          {
+            "call": 15,
+            "turn": 38,
+            "seat": 4,
+            "mode": "MAIN",
+            "route": "MAIN",
+            "round": 0,
+            "candidate": 1,
+            "previousSite": "BEFORE_RESOLVE",
+            "stopSite": "AFTER_RESOLVE",
+            "startNanos": 866065959,
+            "endNanos": 921982844,
+            "limitNanos": 900000000,
+            "afterStopNanos": 21615
+          },
+          {
+            "call": 17,
+            "turn": 38,
+            "seat": 4,
+            "mode": "MAIN",
+            "route": "MAIN",
+            "round": 0,
+            "candidate": 0,
+            "previousSite": "BEFORE_RESOLVE",
+            "stopSite": "AFTER_RESOLVE",
+            "startNanos": 446481060,
+            "endNanos": 506701904,
+            "limitNanos": 495350626,
+            "afterStopNanos": 40408
+          },
+          {
+            "call": 23,
+            "turn": 41,
+            "seat": 4,
+            "mode": "END_STEP",
+            "route": "END_STEP",
+            "round": 0,
+            "candidate": 0,
+            "previousSite": "BEFORE_RESOLVE",
+            "stopSite": "AFTER_RESOLVE",
+            "startNanos": 817780790,
+            "endNanos": 942396713,
+            "limitNanos": 859879730,
+            "afterStopNanos": 33406
+          },
+          {
+            "call": 26,
+            "turn": 43,
+            "seat": 4,
+            "mode": "RESPOND",
+            "route": "RESPOND",
+            "round": 0,
+            "candidate": 1,
+            "previousSite": "BEFORE_ADVANCE",
+            "stopSite": "AFTER_ADVANCE",
+            "startNanos": 817466449,
+            "endNanos": 1118691531,
+            "limitNanos": 900000000,
+            "afterStopNanos": 23948
+          },
+          {
+            "call": 34,
+            "turn": 46,
+            "seat": 4,
+            "mode": "BLOCKED",
+            "route": "BLOCKED",
+            "round": 0,
+            "candidate": 0,
+            "previousSite": "BEFORE_COPY",
+            "stopSite": "AFTER_COPY",
+            "startNanos": 148194,
+            "endNanos": 66874270,
+            "limitNanos": 10266558,
+            "afterStopNanos": 26863
+          },
+          {
+            "call": 41,
+            "turn": 50,
+            "seat": 4,
+            "mode": "MAIN",
+            "route": "LAND",
+            "round": 0,
+            "candidate": 0,
+            "previousSite": "BEFORE_ADVANCE",
+            "stopSite": "AFTER_ADVANCE",
+            "startNanos": 851983379,
+            "endNanos": 970043269,
+            "limitNanos": 900000000,
+            "afterStopNanos": 45503
+          },
+          {
+            "call": 42,
+            "turn": 50,
+            "seat": 4,
+            "mode": "MAIN",
+            "route": "MAIN",
+            "round": 0,
+            "candidate": 0,
+            "previousSite": "AFTER_CHOICE",
+            "stopSite": "AFTER_PLAY",
+            "startNanos": 885601027,
+            "endNanos": 911118298,
+            "limitNanos": 900000000,
+            "afterStopNanos": 20745
+          },
+          {
+            "call": 43,
+            "turn": 50,
+            "seat": 4,
+            "mode": "MAIN",
+            "route": "MAIN",
+            "round": 0,
+            "candidate": 0,
+            "previousSite": "BEFORE_REVALIDATE",
+            "stopSite": "AFTER_REVALIDATE",
+            "startNanos": 110115206,
+            "endNanos": 224585780,
+            "limitNanos": 118602352,
+            "afterStopNanos": 22828
+          }
+        ],
+        "workerTimeouts": []
+      },
+      "searches": 43,
+      "lowBalance": [
+        {
+          "call": 34,
+          "turn": 46,
+          "route": "BLOCKED",
+          "reason": "too-slow",
+          "remainingNanos": 10266558,
+          "elapsedNanos": 66964548,
+          "scores": 0
+        },
+        {
+          "call": 43,
+          "turn": 50,
+          "route": "MAIN",
+          "reason": "too-slow",
+          "remainingNanos": 118602352,
+          "elapsedNanos": 224743498,
+          "scores": 0
+        }
+      ],
+      "attempts": 73,
+      "choices": 98
+    },
+    {
+      "policy": "operations",
+      "planDigest": "c8c0a1388d4357f5ce8bc0308b7b8c24df65bdd5e5c7be56fd98fd83c32fbe56",
+      "executionConfigDigest": "b73b8ae71a5659d7b6270d4c51c9b088b52874af5de3a445077d03e868c78937",
+      "attemptSha256": "dc341e54246ac538a9763df39e6cfb2e1a2b906c3ed454f2286ddd5b2f09d914",
+      "progressSha256": "87bf0e1021c3205c89a4094c83d0a7f2f234e115e137588724190e78c7cac7bd",
+      "result": {
+        "id": "2/2/candidate",
+        "status": "NORMAL",
+        "startingSeat": 1,
+        "winnerSeat": 1,
+        "outcome": "WIN"
+      },
+      "verifiedFinal": true,
+      "turns": 34,
+      "process": {
+        "userCpuSeconds": 128.956591,
+        "systemCpuSeconds": 7.896082,
+        "gameTimeout": false,
+        "wallTimeout": false,
+        "launchToReapSeconds": 74.79901324799721,
+        "nativeMatchNanos": 56141956935
+      },
+      "clock": {
+        "policy": "operations",
+        "turnBudgetNanos": 2000000000,
+        "seatTurns": 9,
+        "elapsedNanos": 10086326872,
+        "chargedNanos": 10086326872,
+        "limitsAboveBalance": 0,
+        "clippedExtensions": 2,
+        "pastHardLimitNanos": {
+          "observed": 4,
+          "median": 186079008.0,
+          "p95": 286603982,
+          "maximum": 286603982
+        },
+        "pastTurnBudgetNanos": {
+          "observed": 1,
+          "median": 83653483,
+          "p95": 83653483,
+          "maximum": 83653483
+        }
+      },
+      "comparisons": {
+        "FALLBACK": 8,
+        "PAIRED": 7
+      },
+      "reasons": {
+        "too-slow": 6,
+        "no-time": 1,
+        "kept-heuristic": 4,
+        "override": 3,
+        "heuristic-unsimulatable": 1
+      },
+      "workerTimeoutMessages": 0,
+      "slot": {
+        "id": "2/2/candidate",
+        "block": 2,
+        "rotation": 2,
+        "arm": "candidate",
+        "seed": 32073513121712,
+        "seats": [
+          "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+          "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5",
+          "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+          "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0"
+        ],
+        "focalSeat": 3,
+        "policies": [
+          "H",
+          "H",
+          "M",
+          "H"
+        ]
+      },
+      "operations": {
+        "truncatedCalls": 0,
+        "excludedAttempts": 0,
+        "interruptedCalls": 0,
+        "durationNanos": {
+          "AFTER_REVALIDATE": {
+            "observed": 25,
+            "median": 6950,
+            "p95": 16336778,
+            "maximum": 43818314
+          },
+          "AFTER_COPY": {
+            "observed": 25,
+            "median": 71017592,
+            "p95": 274682269,
+            "maximum": 358634071
+          },
+          "AFTER_SHUFFLE": {
+            "observed": 24,
+            "median": 849265.0,
+            "p95": 3638106,
+            "maximum": 5511763
+          },
+          "AFTER_APPLY": {
+            "observed": 19,
+            "median": 65729587,
+            "p95": 273670504,
+            "maximum": 273670504
+          },
+          "AFTER_CHOICE": {
+            "observed": 43,
+            "median": 25886878,
+            "p95": 137987710,
+            "maximum": 536759340
+          },
+          "AFTER_ADVANCE": {
+            "observed": 18,
+            "median": 76985466.5,
+            "p95": 659176765,
+            "maximum": 659176765
+          },
+          "AFTER_SCORE": {
+            "observed": 20,
+            "median": 20931403.5,
+            "p95": 47672443,
+            "maximum": 50742143
+          },
+          "AFTER_PLAY": {
+            "observed": 13,
+            "median": 20606062,
+            "p95": 49975852,
+            "maximum": 49975852
+          },
+          "AFTER_RESOLVE": {
+            "observed": 13,
+            "median": 31320124,
+            "p95": 72718024,
+            "maximum": 72718024
+          },
+          "AFTER_TARGET": {
+            "observed": 1,
+            "median": 55837,
+            "p95": 55837,
+            "maximum": 55837
+          }
+        },
+        "crossings": [
+          {
+            "call": 3,
+            "turn": 11,
+            "seat": 3,
+            "mode": "MAIN",
+            "route": "MAIN",
+            "round": 0,
+            "candidate": 1,
+            "previousSite": "PRIORITY",
+            "stopSite": "AFTER_CHOICE",
+            "startNanos": 884422099,
+            "endNanos": 1048176577,
+            "limitNanos": 900000000,
+            "afterStopNanos": 122724
+          },
+          {
+            "call": 5,
+            "turn": 11,
+            "seat": 3,
+            "mode": "MAIN",
+            "route": "MAIN",
+            "round": 0,
+            "candidate": 0,
+            "previousSite": "BEFORE_COPY",
+            "stopSite": "AFTER_COPY",
+            "startNanos": 26844477,
+            "endNanos": 181775451,
+            "limitNanos": 98216771,
+            "afterStopNanos": 38514
+          },
+          {
+            "call": 6,
+            "turn": 15,
+            "seat": 3,
+            "mode": "MAIN",
+            "route": "MAIN",
+            "round": 0,
+            "candidate": 0,
+            "previousSite": "PRIORITY",
+            "stopSite": "AFTER_CHOICE",
+            "startNanos": 586526812,
+            "endNanos": 1123286152,
+            "limitNanos": 900000000,
+            "afterStopNanos": 28174
+          },
+          {
+            "call": 13,
+            "turn": 31,
+            "seat": 3,
+            "mode": "MAIN",
+            "route": "MAIN",
+            "round": 0,
+            "candidate": 0,
+            "previousSite": "BEFORE_ADVANCE",
+            "stopSite": "AFTER_ADVANCE",
+            "startNanos": 525820939,
+            "endNanos": 1184997704,
+            "limitNanos": 900000000,
+            "afterStopNanos": 117076
+          }
+        ],
+        "workerTimeouts": []
+      },
+      "searches": 15,
+      "lowBalance": [
+        {
+          "call": 5,
+          "turn": 11,
+          "route": "MAIN",
+          "reason": "too-slow",
+          "remainingNanos": 98216771,
+          "elapsedNanos": 181870254,
+          "scores": 0
+        }
+      ],
+      "attempts": 25,
+      "choices": 43
+    }
+  ],
+  "classPathDigest": "25e7bc32fc377a0543ba21d8af63b92e4ab09f35c32fda2ab44d8d545651cc8d",
+  "javaOptions": [
+    "-Xms256m",
+    "-Xmx1g",
+    "--add-opens=java.base/java.util=ALL-UNNAMED",
+    "--add-opens=java.base/java.lang=ALL-UNNAMED",
+    "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
+    "--add-opens=java.base/java.text=ALL-UNNAMED",
+    "--add-opens=java.base/java.time=ALL-UNNAMED",
+    "-Djava.awt.headless=true",
+    "-Dforge.benchmark.progress=true",
+    "-Dforge.benchmark.searchTiming=true",
+    "-Dforge.benchmark.rolloutStages=true"
+  ],
+  "gameSeconds": 180,
+  "wallSeconds": 240
+}

@@ -724,7 +724,7 @@ public final class FlatMonteCarloPicker {
                     if (timing != null) { timing.firstLimitNanos = firstLimit; }
                 }
                 if (stages != null) { stages.begin(t0, start); }
-                final SearchEvidence.Work work = evidence == null ? null : evidence.begin(t0 - start);
+                final SearchEvidence.Work work = evidence == null ? null : evidence.begin(t0 - start, t0);
                 final Candidate cand = cands.get(c);
                 final RolloutGuard guard = new RolloutGuard(cutoff, cfg.boundaryClock, work,
                         shortPair ? playoutPlays : Integer.MAX_VALUE);
@@ -2635,7 +2635,7 @@ public final class FlatMonteCarloPicker {
             AITimeoutTracker.check();
             guard.priority(stages, "RESPONSE");
             if (work != null) { work.choices++; }
-            final List<SpellAbility> next = pc.chooseSpellAbilityToPlay();
+            final List<SpellAbility> next = guard.choose(pc);
             if (next == null || next.isEmpty()) {
                 if (work != null) { work.passes++; }
                 guard.check(Site.AFTER_CHOICE);
@@ -2664,7 +2664,7 @@ public final class FlatMonteCarloPicker {
             if (!guard.takeChoice()) { return; }
             guard.priority(stages, "PLAY_OUT");
             if (work != null) { work.choices++; }
-            final List<SpellAbility> next = pc.chooseSpellAbilityToPlay();
+            final List<SpellAbility> next = guard.choose(pc);
             if (next == null || next.isEmpty()) {
                 if (work != null) { work.passes++; }
                 guard.check(Site.AFTER_CHOICE);

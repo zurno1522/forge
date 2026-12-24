@@ -32,8 +32,13 @@ public final class PickerTiming {
     }
 
     public PickerTiming(boolean profileStages, boolean recordEvidence, boolean measureWork) {
+        this(profileStages, recordEvidence, measureWork, false);
+    }
+
+    public PickerTiming(boolean profileStages, boolean recordEvidence, boolean measureWork, boolean operations) {
+        if (operations && !measureWork) { throw new IllegalArgumentException("Operation timing requires work evidence"); }
         stages = profileStages || recordEvidence || measureWork ? new RolloutTiming() : null;
-        evidence = recordEvidence || measureWork ? new SearchEvidence(measureWork) : null;
+        evidence = recordEvidence || measureWork ? new SearchEvidence(measureWork, operations) : null;
     }
 
     void begin(FlatMonteCarloPicker.Mode mode, long requestedNanos) {

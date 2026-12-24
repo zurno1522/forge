@@ -1,6 +1,7 @@
 """Measure work done in explicit simulated follow-up loops. No raw game objects or scores."""
 from collections import Counter, defaultdict
 
+import operation_timing
 from resource_report import distribution
 
 FIELDS = {"startOffsetNanos", "loops", "choices", "passes", "submissions"}
@@ -36,9 +37,11 @@ def check_stop(call, attempt, index, end):
             raise ValueError("first stop disagrees with picker gate")
 
 
-def validate(call, *, guarded=False):
+def validate(call, *, guarded=False, operations=False):
     evidence = call["evidence"]
     fields = FIELDS | {"stopSite"} if guarded else FIELDS
+    if operations:
+        fields |= {"checks", "checksTruncated"}
     previous_end = 0
     for i, attempt in enumerate(evidence["attempts"]):
         data = attempt["work"]
@@ -65,6 +68,8 @@ def validate(call, *, guarded=False):
         previous_end = offset + attempt["nanos"]
         if guarded:
             check_stop(call, attempt, i, previous_end)
+        if operations:
+            operation_timing.validate(call, attempt, i, STOP_SITES)
 
 
 def summarize(calls):

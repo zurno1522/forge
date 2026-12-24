@@ -7,6 +7,7 @@ from pathlib import Path
 import picker_evidence
 import rollout_stages
 import search_availability
+import operation_timing
 import search_work
 import turn_clock
 from picker_cost import interval, summarize_calls
@@ -16,7 +17,8 @@ from schedule import build_schedule, digest, load_json, unique_fields
 from search_report import COUNTERS
 
 CLOCK_POLICIES = {"COMMANDER_PROGRESS_V7": ("reference", "bounded"), "COMMANDER_PROGRESS_V8": ("guarded",),
-                  "COMMANDER_PROGRESS_V9": turn_clock.WORKLOAD, "COMMANDER_PROGRESS_V10": turn_clock.PAIR}
+                  "COMMANDER_PROGRESS_V9": turn_clock.WORKLOAD, "COMMANDER_PROGRESS_V10": turn_clock.PAIR,
+                  "COMMANDER_PROGRESS_V11": ("operations",)}
 WORK = {"COMMANDER_PROGRESS_V6"} | CLOCK_POLICIES.keys()
 AVAILABILITY = {"COMMANDER_PROGRESS_V5"} | WORK
 EVIDENCE = {"COMMANDER_PROGRESS_V4"} | AVAILABILITY
@@ -139,6 +141,8 @@ def read_progress(path, plan_id, slot, start, terminal=None):
             result["pickerTiming"]["turnClock"] = turn_clock.summarize(calls, last["clockPolicy"])
         if last["version"] in WORK:
             result["pickerTiming"]["work"] = search_work.summarize(calls)
+        if last["version"] == "COMMANDER_PROGRESS_V11":
+            result["pickerTiming"]["operations"] = operation_timing.summarize(calls)
         if last["version"] in EVIDENCE:
             result["pickerTiming"]["comparisons"] = picker_evidence.summarize(calls)
         if last["version"] in STAGED:

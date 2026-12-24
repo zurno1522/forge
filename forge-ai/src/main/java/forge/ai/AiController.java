@@ -3008,7 +3008,12 @@ public class AiController {
         private List<PickerTiming> timings;
         private boolean profileStages, recordEvidence, measureWork;
         private Boolean boundedClock;
-        private boolean guarded, workload, extendedSession;
+        private boolean guarded, workload, extendedSession, operations;
+
+        public void measureOperations() {
+            enableTurnClock(true, true);
+            operations = true;
+        }
         private FlatMonteCarloPicker.PairPolicy pairPolicy;
 
         public void enablePairTrial(FlatMonteCarloPicker.PairPolicy policy) {
@@ -3109,11 +3114,19 @@ public class AiController {
         if (observer != null) { observer.skip(reason); }
     }
 
+    // The caller of Future.get owns this count. A copied controller can serve several follow-ups.
+    private long copiedWorkerTimeouts;
+
+    public long copiedWorkerTimeouts() {
+        return copiedWorkerTimeouts;
+    }
+
     private PickerTiming beginBenchmarkSearch() {
         if (benchmarkActivity == null) { return null; }
         benchmarkActivity.started++;
         return benchmarkActivity.timings == null ? null : new PickerTiming(
-                benchmarkActivity.profileStages, benchmarkActivity.recordEvidence, benchmarkActivity.measureWork);
+                benchmarkActivity.profileStages, benchmarkActivity.recordEvidence, benchmarkActivity.measureWork,
+                benchmarkActivity.operations);
     }
 
     private void recordSearchResult(final FlatMonteCarloPicker.Result result, final PickerTiming timing, final String route) {
@@ -3666,6 +3679,7 @@ public class AiController {
                     }
                     e.printStackTrace();
                     if (e instanceof TimeoutException) {
+                        if (game.isSimulationCopy()) { copiedWorkerTimeouts++; }
                         // log where the eval thread currently is - each timeout doubles as a
                         // profiler sample for diagnosing remaining AI slowdowns from user logs
                         StringBuilder sb = new StringBuilder("AI eval thread at timeout:");

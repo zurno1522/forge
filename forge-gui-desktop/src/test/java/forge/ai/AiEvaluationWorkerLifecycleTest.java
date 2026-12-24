@@ -78,8 +78,18 @@ public class AiEvaluationWorkerLifecycleTest extends AITest {
         exerciseTimedNativeEvaluation(ignoresCancellation);
     }
 
+    @Test(groups = {"UnitTest", "fast"})
+    public void copiedControllerCountsAnActualTimedOutWait() throws Throwable {
+        exerciseTimedNativeEvaluation(false, true);
+    }
+
     void exerciseTimedNativeEvaluation(boolean ignoresCancellation) throws Throwable {
+        exerciseTimedNativeEvaluation(ignoresCancellation, false);
+    }
+
+    private void exerciseTimedNativeEvaluation(boolean ignoresCancellation, boolean simulationCopy) throws Throwable {
         final var game = initAndCreateGame();
+        if (simulationCopy) { game.markAsSimulationCopy(); }
         final var player = game.getPlayers().get(1);
         final var owner = (PlayerControllerAi) player.getController();
         owner.getAi().setFlatMonteCarloOverride(false);
@@ -119,6 +129,8 @@ public class AiEvaluationWorkerLifecycleTest extends AITest {
             try { returned = method.invoke(owner.getAi(), new ArrayList<>(List.of(ability)), false, 1); }
             catch (InvocationTargetException failure) { throw failure.getCause(); }
             Assert.assertEquals(returned, List.of(), "Timed get failure uses the native empty fallback");
+            Assert.assertEquals(owner.getAi().copiedWorkerTimeouts(), simulationCopy ? 1L : 0L,
+                    "Only a timeout on the copied controller belongs to rollout evidence");
             Assert.assertEquals(entered.getCount(), 0L, "Actual evaluator was entered");
             Assert.assertTrue(cancelled.await(5, TimeUnit.SECONDS), "Future.cancel requested interruption");
             Assert.assertNotSame(worker.get(), Thread.currentThread());

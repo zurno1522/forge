@@ -821,6 +821,9 @@ with all V6 observations. Omitting the option keeps the original behavior.
   It does not shorten the play horizon or extend the parent timeout.
   A running operation finishes before the picker discards an expired
   sample. An on-time immediate win still takes the existing shortcut.
+* `-Dforge.benchmark.turnClock=operations` selects V11. It observes the
+  same checks as guarded V8. Use this in a separate development run to
+  investigate overruns. Recording and serialization can affect timing.
 * `-Dforge.benchmark.turnClock=projected` and
   `-Dforge.benchmark.turnClock=carryover` select V10 for a first-pair
   development trial. They keep V8 behavior outside two-option MAIN
@@ -851,6 +854,26 @@ interval from picker entry through cleanup, including setup, copies
 and unsuccessful searches. This excludes surrounding heuristics and
 progress file writes. A running engine operation can finish late.
 The clock remains active if diagnostic output fails.
+
+V11 adds `pickerTiming.operations`. Use `crossings` to compare the
+previous check and first late check with the limit, all relative to
+picker entry. `afterStopNanos` is the remaining attempt time after the
+late reading. `durationNanos` summarizes intervals ending in paired
+`AFTER_*` checks, including late ones. Time between checks can include
+setup and nested engine work. A stop before an operation gives no
+duration for that operation.
+
+`workerTimeouts` lists copied evaluation waits that timed out during
+explicit follow-up choices. Call numbers index the report's list of
+calls, and choice numbers index the attempt's choices, both from one.
+Round and candidate indices start at zero. A timeout can occur even
+when the choice returns in time. If it throws, the end reading includes
+cleanup. Raw `work.checks[].offsetNanos` starts at attempt entry.
+The reader excludes attempts with truncated check lists (256 readings
+retained) from these measurements. Check `excludedAttempts`,
+`truncatedCalls` and `interruptedCalls` before interpreting totals.
+Unfinished attempts and waits inside automatic engine work can be
+absent. Use the parent receipt for game and process timeouts.
 
 The `pickerTiming.turnClock` summary counts deadlines above the remaining
 balance and hard extensions clipped below twice the soft budget.

@@ -123,6 +123,114 @@ class GuardedProgressTest(unittest.TestCase):
                     call["evidence"]["attempts"][0]["work"]["stopSite"] = None
         return rows
 
+    def operations_rows(self):
+        rows = self.guarded_rows()
+        for row in rows:
+            row.update(version="COMMANDER_PROGRESS_V11", clockPolicy="operations")
+            for seat in row["activity"]:
+                for call in seat["pickerCalls"]:
+                    line = call["evidence"]["attempts"][0]
+                    sites = [("BEFORE_REVALIDATE", 0), ("AFTER_REVALIDATE", 0), ("BEFORE_COPY", 0),
+                             ("AFTER_COPY", 10), ("AFTER_SHUFFLE", 10), ("CLEANUP", 10)]
+                    line["work"].update(checksTruncated=False, checks=[
+                        dict(site=site, offsetNanos=at, workerTimeouts=0) for site, at in sites])
+        return rows
+
+    def test_first_late_check_excludes_time_spent_returning_after_expiry(self):
+        rows = self.operations_rows()
+        call = rows[1]["activity"][0]["pickerCalls"][0]
+        call.update(firstStatus="BOUNDARY_LIMIT", budgetNanos=5, limitNanos=10,
+                    gate="BOUNDARY", checkNanos=None)
+        line = call["evidence"]["attempts"][0]
+        line["scored"] = False
+        work = line["work"]
+        work["stopSite"] = "AFTER_COPY"
+        checks = work["checks"]
+        del checks[4:]
+        checks[-1]["offsetNanos"] = 9
+        report = timing_report(rows)["operations"]
+        crossing, = report["crossings"]
+        self.assertEqual((crossing["previousSite"], crossing["stopSite"]), ("BEFORE_COPY", "AFTER_COPY"))
+        self.assertEqual((crossing["startNanos"], crossing["limitNanos"], crossing["endNanos"],
+                          crossing["afterStopNanos"]), (2, 10, 11, 1))
+        self.assertEqual(report["durationNanos"]["AFTER_COPY"]["observed"], 6)
+        for edit in (dict(offsetNanos=8), dict(offsetNanos=11), dict(workerTimeouts=1),
+                     dict(site="AFTER_ADVANCE")):
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                damaged = deepcopy(rows)
+                first = damaged[1]["activity"][0]["pickerCalls"][0]["evidence"]["attempts"][0]
+                first["work"]["checks"][-1].update(edit)
+                timing_report(damaged)
+
+    def test_worker_timeout_is_located_even_when_the_choice_finishes_on_time(self):
+        rows = self.operations_rows()
+        seat = rows[-1]["activity"][0]
+        call = seat["pickerCalls"][0]
+        call.update(gate="ALLOWED", reason="no-time", rollouts=2, budgetNanos=12, limitNanos=24)
+        call["turnClock"].update(elapsedNanos=28, chargedNanos=28)
+        seat["search"].update(rollouts=4, returnedReasons={"too-slow": 2, "no-time": 1})
+        challenger = sample(0, 1, False)
+        work = deepcopy(call["evidence"]["attempts"][0]["work"])
+        checks = work["checks"]
+        del checks[-1:]
+        for check in checks:
+            check["offsetNanos"] = 0
+        checks.extend([dict(site="PRIORITY", offsetNanos=1, workerTimeouts=0),
+                       dict(site="AFTER_CHOICE", offsetNanos=9, workerTimeouts=1),
+                       dict(site="BEFORE_ADVANCE", offsetNanos=9, workerTimeouts=0),
+                       dict(site="AFTER_ADVANCE", offsetNanos=10, workerTimeouts=0)])
+        work.update(startOffsetNanos=15, loops=1, choices=1, passes=1, stopSite="AFTER_ADVANCE")
+        challenger["work"] = work
+        call["evidence"]["attempts"].append(challenger)
+        report = timing_report(rows)["operations"]
+        wait, = report["workerTimeouts"]
+        self.assertEqual((wait["call"], wait["candidate"], wait["choice"], wait["count"]), (5, 1, 1, 1))
+        self.assertEqual((wait["startNanos"], wait["endNanos"]), (16, 24))
+        self.assertEqual(report["crossings"][0]["stopSite"], "AFTER_ADVANCE")
+        for change in (dict(workerTimeouts=True), dict(offsetNanos=10), dict(offsetNanos=0)):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                checks[-3] = dict(site="AFTER_CHOICE", offsetNanos=9, workerTimeouts=1) | change
+                timing_report(rows)
+
+    def test_priority_clock_must_match_the_first_rollout_even_for_a_pass(self):
+        rows = self.operations_rows()
+        call = rows[1]["activity"][0]["pickerCalls"][0]
+        work = call["evidence"]["attempts"][0]["work"]
+        work.update(loops=1, choices=1, passes=1)
+        checks = work["checks"]
+        checks[3]["offsetNanos"] = checks[4]["offsetNanos"] = 6
+        checks[-1:-1] = [dict(site="PRIORITY", offsetNanos=7, workerTimeouts=0),
+                         dict(site="AFTER_CHOICE", offsetNanos=9, workerTimeouts=0)]
+        stages = call["stages"]
+        stages["nanos"].update(COPY=6, FOLLOW_UP=4)
+        stages.update(checks=1, lastCheckNanos=7, lastCheckSite="PLAY_OUT", lateByNanos=0)
+        self.assertEqual(timing_report(rows)["operations"]["durationNanos"]["AFTER_CHOICE"]["median"], 2)
+        stages["lastCheckNanos"] = 8
+        with self.assertRaisesRegex(ValueError, "first rollout checks"):
+            timing_report(rows)
+        stages["lastCheckNanos"] = 7
+        del checks[-2]
+        with self.assertRaisesRegex(ValueError, "operation order"):
+            timing_report(rows)
+
+    def test_capped_checks_exclude_incomplete_operations_and_preserve_legacy_schema(self):
+        rows = self.operations_rows()
+        work = rows[1]["activity"][0]["pickerCalls"][0]["evidence"]["attempts"][0]["work"]
+        work["checksTruncated"] = True
+        with self.assertRaisesRegex(ValueError, "check count"):
+            timing_report(rows)
+        checks = work["checks"]
+        checks.pop()
+        checks.extend(dict(site=site, offsetNanos=10, workerTimeouts=0)
+                      for site in ["BEFORE_RESOLVE", "AFTER_RESOLVE"] * 125 + ["BEFORE_SCORE"])
+        report = timing_report(rows)["operations"]
+        self.assertEqual(report["excludedAttempts"], 1)
+        self.assertEqual(report["durationNanos"]["AFTER_COPY"]["observed"], 5)
+        for row in rows:
+            row.update(version="COMMANDER_PROGRESS_V8", clockPolicy="guarded")
+        with self.assertRaisesRegex(ValueError, "invalid follow-up work"):
+            timing_report(rows)
+
     def test_reservation_charges_setup_and_accepts_first_stop_inside_outer_clock(self):
         rows = self.guarded_rows()
         for row in rows:

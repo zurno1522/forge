@@ -9,11 +9,32 @@ import java.util.Map;
 final class SearchEvidence {
     private static final int MAX_ATTEMPTS = 256;
 
+    /** Clock readings relative to the attempt, retaining neither the controller nor the card. */
+    static final class Boundaries {
+        private static final int MAX_CHECKS = 256;
+        private final long start;
+        private final List<Map<String, Object>> checks = new ArrayList<>();
+        private boolean truncated;
+        long workerTimeouts;
+
+        Boundaries(long start) { this.start = start; }
+
+        void add(RolloutGuard.Site site, long now) {
+            if (checks.size() == MAX_CHECKS) {
+                truncated = true;
+                return;
+            }
+            checks.add(Map.of("site", site, "offsetNanos", now - start, "workerTimeouts", workerTimeouts));
+            workerTimeouts = 0;
+        }
+    }
+
     /** Counts only explicit follow-ups in playOut and playOutResponding, including opponent loops. */
     static final class Work {
         final long startOffsetNanos;
         int loops, choices, passes, submissions;
         boolean guarded;
+        Boundaries boundaries;
         RolloutGuard.Site stopSite;
 
         Work(long startOffsetNanos) { this.startOffsetNanos = startOffsetNanos; }
@@ -24,6 +45,10 @@ final class SearchEvidence {
             if (!guarded) { return row; }
             final var extended = new LinkedHashMap<>(row);
             extended.put("stopSite", stopSite);
+            if (boundaries != null) {
+                extended.put("checks", List.copyOf(boundaries.checks));
+                extended.put("checksTruncated", boundaries.truncated);
+            }
             return extended;
         }
     }
@@ -45,11 +70,18 @@ final class SearchEvidence {
     private boolean truncated;
 
     private final boolean measureWork;
+    private final boolean operations;
 
-    SearchEvidence(boolean measureWork) { this.measureWork = measureWork; }
+    SearchEvidence(boolean measureWork, boolean operations) {
+        this.measureWork = measureWork;
+        this.operations = operations;
+    }
 
-    Work begin(long offset) {
-        return measureWork && attempts.size() < MAX_ATTEMPTS ? new Work(offset) : null;
+    Work begin(long offset, long start) {
+        if (!measureWork || attempts.size() == MAX_ATTEMPTS) { return null; }
+        Work work = new Work(offset);
+        if (operations) { work.boundaries = new Boundaries(start); }
+        return work;
     }
 
     void record(int round, int candidate, long nanos, boolean scored, Work work) {
