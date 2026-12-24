@@ -76,6 +76,40 @@ public class RolloutGuardTest extends FlatMcTestBase {
     }
 
     @Test
+    public void aChosenFollowUpCanExpireBeforeSubmission() {
+        final var plays = bears();
+        put("Forest", 2, ai, ZoneType.Battlefield);
+        final Config cfg = config();
+        cfg.boundaryClock = site -> site == Site.AFTER_CHOICE ? Long.MAX_VALUE : System.nanoTime();
+        final var timing = new PickerTiming(true, true, true);
+        final var result = FlatMonteCarloPicker.choose(ai, plays, List.of(), cfg, null, Mode.MAIN, timing);
+        timing.finish(result);
+        final var counts = work(timing, 0);
+        Assert.assertEquals(counts.get("stopSite"), Site.AFTER_CHOICE);
+        Assert.assertEquals(counts.get("choices"), 1);
+        Assert.assertEquals(counts.get("passes"), 0);
+        Assert.assertEquals(counts.get("submissions"), 0);
+        Assert.assertFalse(result.decidedByRollouts);
+    }
+
+    @Test
+    public void attackDeclarationExpiresInTheCopyWithoutAdvancingLiveCombat() {
+        setUpGame();
+        at(PhaseType.COMBAT_DECLARE_ATTACKERS, ai);
+        put("Grizzly Bears", ai, ZoneType.Battlefield).setSickness(false);
+        final var combat = game.getPhaseHandler().getCombat();
+        final Config cfg = config();
+        cfg.boundaryClock = site -> site == Site.AFTER_APPLY ? Long.MAX_VALUE : System.nanoTime();
+        final var timing = new PickerTiming(true, true, true);
+        final var result = FlatMonteCarloPicker.chooseAttack(ai, combat, cfg, timing);
+        timing.finish(result);
+        Assert.assertEquals(work(timing, 0).get("stopSite"), Site.AFTER_APPLY);
+        Assert.assertFalse(result.decidedByRollouts);
+        Assert.assertTrue(combat.getAttackers().isEmpty());
+        Assert.assertTrue(game.getPhaseHandler().is(PhaseType.COMBAT_DECLARE_ATTACKERS));
+    }
+
+    @Test
     public void lateChallengerScoreCannotDecideTheComparison() {
         final var plays = bears();
         final Config cfg = config();
