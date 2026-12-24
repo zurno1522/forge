@@ -18,9 +18,9 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
     private final String slot;
     private final Map<Integer, AiController.BenchmarkSearchActivity> activity;
     enum Detail {
-        OFF, TURN, SEARCH, STAGES, EVIDENCE, AVAILABILITY, WORK, CLOCK_REFERENCE, CLOCK_BOUNDED;
+        OFF, TURN, SEARCH, STAGES, EVIDENCE, AVAILABILITY, WORK, CLOCK_REFERENCE, CLOCK_BOUNDED, CLOCK_GUARDED;
 
-        boolean clock() { return this == CLOCK_REFERENCE || this == CLOCK_BOUNDED; }
+        boolean clock() { return this == CLOCK_REFERENCE || this == CLOCK_BOUNDED || this == CLOCK_GUARDED; }
         boolean availability() { return this == AVAILABILITY || this == WORK || clock(); }
 
         static Detail configured() {
@@ -29,6 +29,7 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
                 return switch (policy) {
                     case "reference" -> CLOCK_REFERENCE;
                     case "bounded" -> CLOCK_BOUNDED;
+                    case "guarded" -> CLOCK_GUARDED;
                     default -> throw new IllegalArgumentException("Unknown benchmark turn clock " + policy);
                 };
             }
@@ -60,7 +61,8 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
         this.slot = slot;
         this.activity = activity;
         if (detail.clock()) {
-            activity.values().forEach(counter -> counter.enableTurnClock(detail == Detail.CLOCK_BOUNDED));
+            activity.values().forEach(counter -> counter.enableTurnClock(
+                    detail != Detail.CLOCK_REFERENCE, detail == Detail.CLOCK_GUARDED));
         }
         if (detail != Detail.OFF) {
             try {
@@ -112,6 +114,7 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
             rows.add(row);
         });
         final String version = switch (detail) {
+            case CLOCK_GUARDED -> "COMMANDER_PROGRESS_V8";
             case CLOCK_REFERENCE, CLOCK_BOUNDED -> "COMMANDER_PROGRESS_V7";
             case WORK -> "COMMANDER_PROGRESS_V6";
             case AVAILABILITY -> "COMMANDER_PROGRESS_V5";
@@ -124,7 +127,9 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
                 "version", version, "planDigest", planDigest, "id", slot,
                 "kind", kind, "turn", turn, "seat", seat, "elapsedNanos", elapsed,
                 "priorWriteNanos", writeNanos, "activity", rows));
-        if (detail.clock()) { event.put("clockPolicy", detail == Detail.CLOCK_BOUNDED ? "bounded" : "reference"); }
+        if (detail.clock()) {
+            event.put("clockPolicy", detail.name().substring("CLOCK_".length()).toLowerCase(java.util.Locale.ROOT));
+        }
         SimulationTraceWriter.appendJson(out, event);
         out.newLine();
         out.flush();

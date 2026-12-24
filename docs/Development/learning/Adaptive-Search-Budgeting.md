@@ -733,3 +733,14 @@ value on exit. Avoid sharing the experimental cutoff across nested
 calls. A confirmed immediate win and a comparative recommendation
 have distinct evidence requirements. Verify those paths, including
 late scores, on real copied positions before enabling carryover.
+
+### ST5d.2a · Guarded rollout diagnostic
+
+Run development slot `20/3/candidate` once with the V7 bounded clock
+and once with the V8 guarded clock, in that order and in separate
+processes on the same build. Preserve the ST5d.1 decks, assignments,
+horizon, profile, and game and process limits. Retain both outcomes.
+Check whether each late attempt in V8 records a stopping point,
+whether a late score enters a comparison, and whether measured work
+still reconciles with each controller's turn balance. Report actual
+excess and fallback counts separately. Do not pool earlier replays.

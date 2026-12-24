@@ -13,12 +13,18 @@ final class SearchEvidence {
     static final class Work {
         final long startOffsetNanos;
         int loops, choices, passes, submissions;
+        boolean guarded;
+        RolloutGuard.Site stopSite;
 
         Work(long startOffsetNanos) { this.startOffsetNanos = startOffsetNanos; }
 
         Map<String, Object> snapshot() {
-            return Map.of("startOffsetNanos", startOffsetNanos, "loops", loops,
+            final Map<String, Object> row = Map.of("startOffsetNanos", startOffsetNanos, "loops", loops,
                     "choices", choices, "passes", passes, "submissions", submissions);
+            if (!guarded) { return row; }
+            final var extended = new LinkedHashMap<>(row);
+            extended.put("stopSite", stopSite);
+            return extended;
         }
     }
 

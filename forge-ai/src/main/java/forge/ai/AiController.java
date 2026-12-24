@@ -2780,6 +2780,7 @@ public class AiController {
         cfg.budgetNanos = Math.min(cfg.budgetNanos, left);
         if (benchmarkActivity != null && benchmarkActivity.boundedClock != null) {
             cfg.turnClock = new FlatMonteCarloPicker.TurnClock(cfg.turnBudgetNanos, left, benchmarkActivity.boundedClock);
+            if (benchmarkActivity.guarded) { cfg.guardRollouts(); }
         }
         return cfg;
     }
@@ -2997,9 +2998,16 @@ public class AiController {
         private List<PickerTiming> timings;
         private boolean profileStages, recordEvidence, measureWork;
         private Boolean boundedClock;
+        private boolean guarded;
 
         public void enableTurnClock(boolean bounded) {
+            enableTurnClock(bounded, false);
+        }
+
+        public void enableTurnClock(boolean bounded, boolean guard) {
+            if (guard && !bounded) { throw new IllegalArgumentException("Guard requires bounded clock"); }
             boundedClock = bounded;
+            guarded = guard;
         }
 
         public void enableTiming() {

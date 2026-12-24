@@ -1,0 +1,143 @@
+package forge.ai.simulation;
+
+import forge.ai.simulation.FlatMonteCarloPicker.Config;
+import forge.ai.simulation.FlatMonteCarloPicker.Mode;
+import forge.ai.simulation.RolloutGuard.Site;
+import forge.game.phase.PhaseType;
+import forge.game.spellability.SpellAbility;
+import forge.game.zone.ZoneType;
+import forge.util.MyRandom;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
+
+public class RolloutGuardTest extends FlatMcTestBase {
+    private Config config() {
+        Config cfg = new Config();
+        cfg.budgetNanos = TimeUnit.SECONDS.toNanos(10);
+        cfg.rolloutsPerCandidate = 1;
+        cfg.pruning = false;
+        cfg.scaleToDevice = false;
+        cfg.opponentLookaheadPercent = 0;
+        cfg.targetVariants = 0;
+        cfg.considerHolding = false;
+        cfg.guardRollouts();
+        return cfg;
+    }
+
+    private SpellAbility spell(String name) {
+        final SpellAbility sa = put(name, ai, ZoneType.Hand).getFirstSpellAbility();
+        sa.setActivatingPlayer(ai);
+        return sa;
+    }
+
+    private List<SpellAbility> bears() {
+        setUpGame();
+        at(PhaseType.MAIN2, ai);
+        put("Forest", 2, ai, ZoneType.Battlefield);
+        return List.of(spell("Grizzly Bears"), spell("Runeclaw Bear"));
+    }
+
+    private Map<?, ?> work(PickerTiming timing, int index) {
+        final List<?> attempts = (List<?>) timing.evidence.snapshot().get("attempts");
+        return (Map<?, ?>) ((Map<?, ?>) attempts.get(index)).get("work");
+    }
+
+    @Test
+    public void expiredCopyOrPlayPreventsFurtherStepsAndRestoresLiveRandomness() {
+        final var plays = bears();
+        for (Site stop : List.of(Site.AFTER_COPY, Site.AFTER_SHUFFLE, Site.AFTER_APPLY, Site.AFTER_CHOICE)) {
+            final Config cfg = config();
+            final List<Site> seen = new ArrayList<>();
+            cfg.boundaryClock = site -> {
+                seen.add(site);
+                return site == stop ? Long.MAX_VALUE : System.nanoTime();
+            };
+            final var timing = new PickerTiming(true, true, true);
+            final var random = MyRandom.getRandom();
+            final var result = FlatMonteCarloPicker.choose(ai, plays, List.of(), cfg, null, Mode.MAIN, timing);
+            timing.finish(result);
+            Assert.assertEquals(seen.get(seen.size() - 1), stop);
+            Assert.assertEquals(work(timing, 0).get("stopSite"), stop);
+            Assert.assertEquals(timing.firstStatus, "BOUNDARY_LIMIT");
+            Assert.assertEquals(timing.gate, "BOUNDARY");
+            Assert.assertEquals(result.rollouts, 1);
+            Assert.assertFalse(result.decidedByRollouts);
+            Assert.assertSame(result.choice, plays.get(0));
+            Assert.assertSame(MyRandom.getRandom(), random);
+            Assert.assertEquals(ai.getCardsIn(ZoneType.Hand).size(), 2);
+            Assert.assertEquals(ai.getCreaturesInPlay().size(), 0);
+        }
+    }
+
+    @Test
+    public void lateChallengerScoreCannotDecideTheComparison() {
+        final var plays = bears();
+        final Config cfg = config();
+        final AtomicInteger scores = new AtomicInteger();
+        cfg.boundaryClock = site -> site == Site.AFTER_SCORE && scores.incrementAndGet() == 2
+                ? Long.MAX_VALUE : System.nanoTime();
+        final var timing = new PickerTiming(true, true, true);
+        final var result = FlatMonteCarloPicker.choose(ai, plays, List.of(), cfg, null, Mode.MAIN, timing);
+        timing.finish(result);
+        Assert.assertEquals(scores.get(), 2);
+        Assert.assertEquals(timing.firstStatus, "SCORED");
+        Assert.assertNull(work(timing, 0).get("stopSite"));
+        Assert.assertEquals(work(timing, 1).get("stopSite"), Site.AFTER_SCORE);
+        Assert.assertEquals(result.reason, "no-time");
+        Assert.assertFalse(result.decidedByRollouts);
+        Assert.assertSame(result.choice, plays.get(0));
+    }
+
+    @Test
+    public void passingInFirstMainCanExpireAtCombatWithoutMakingAChoice() {
+        setUpGame();
+        at(PhaseType.MAIN1, ai);
+        put("Forest", 2, ai, ZoneType.Battlefield);
+        final Config cfg = config();
+        cfg.extraCandidates = 1;
+        cfg.boundaryClock = site -> site == Site.AFTER_ADVANCE ? Long.MAX_VALUE : System.nanoTime();
+        final var timing = new PickerTiming(true, true, true);
+        final var result = FlatMonteCarloPicker.choose(ai, List.of(), List.of(spell("Grizzly Bears")),
+                cfg, null, Mode.MAIN, timing);
+        timing.finish(result);
+        Assert.assertTrue(result.hold);
+        Assert.assertFalse(result.decidedByRollouts);
+        Assert.assertEquals(work(timing, 0).get("stopSite"), Site.AFTER_ADVANCE);
+        Assert.assertEquals(work(timing, 0).get("choices"), 0);
+        Assert.assertTrue(game.getPhaseHandler().is(PhaseType.MAIN1));
+    }
+
+    @Test
+    public void expiryWithoutProfilingRestoresTargetsAndAnOnTimeLethalStillWins() {
+        setUpGame();
+        at(PhaseType.MAIN2, ai);
+        put("Mountain", ai, ZoneType.Battlefield);
+        opp.setLife(3, null);
+        final var bolt = spell("Lightning Bolt");
+        bolt.getTargets().add(ai);
+        final var plays = List.of(bolt, spell("Shock"));
+        final Config cfg = config();
+        cfg.boundaryClock = site -> site == Site.AFTER_REVALIDATE ? Long.MAX_VALUE : System.nanoTime();
+        final var stopped = FlatMonteCarloPicker.choose(ai, plays, cfg, sa -> {
+            sa.resetTargets();
+            return sa.getTargets().add(opp);
+        });
+        Assert.assertFalse(stopped.decidedByRollouts);
+        Assert.assertSame(bolt.getTargets().get(0), ai);
+        cfg.guardRollouts();
+        final var win = FlatMonteCarloPicker.choose(ai, plays, cfg, sa -> {
+            sa.resetTargets();
+            return sa.getTargets().add(opp);
+        });
+        Assert.assertEquals(win.reason, "wins");
+        Assert.assertEquals(win.rollouts, 1);
+        Assert.assertSame(bolt.getTargets().get(0), ai);
+        Assert.assertEquals(opp.getLife(), 3);
+    }
+}
