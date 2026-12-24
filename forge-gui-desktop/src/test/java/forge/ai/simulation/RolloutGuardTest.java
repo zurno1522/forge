@@ -6,6 +6,7 @@ import forge.ai.simulation.RolloutGuard.Site;
 import forge.game.phase.PhaseType;
 import forge.game.spellability.SpellAbility;
 import forge.game.zone.ZoneType;
+import forge.util.AITimeoutTracker;
 import forge.util.MyRandom;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -46,6 +47,35 @@ public class RolloutGuardTest extends FlatMcTestBase {
     private Map<?, ?> work(PickerTiming timing, int index) {
         final List<?> attempts = (List<?>) timing.evidence.snapshot().get("attempts");
         return (Map<?, ?>) ((Map<?, ?>) attempts.get(index)).get("work");
+    }
+
+    @Test
+    public void workloadFinishesTheScheduledRoundsButStillHonorsAnEnclosingDeadline() {
+        final var plays = bears();
+        final Config cfg = new Config();
+        cfg.pruning = false;
+        cfg.targetVariants = 0;
+        cfg.considerHolding = false;
+        cfg.rolloutsPerCandidate = 3;
+        cfg.budgetNanos = 1;
+        cfg.turnClock = FlatMonteCarloPicker.TurnClock.workload(1, 0);
+        final var timing = new PickerTiming(true, true, true);
+        final var result = FlatMonteCarloPicker.choose(ai, plays, List.of(), cfg, null, Mode.MAIN, timing);
+        timing.finish(result);
+        Assert.assertEquals(result.rollouts, 6);
+        Assert.assertEquals(timing.gate, "ALLOWED");
+        Assert.assertNull(timing.limitNanos);
+        Assert.assertTrue(cfg.chargeNanos(result) > 1L);
+
+        final Object token = AITimeoutTracker.arm(System.nanoTime(), false);
+        try {
+            final var interrupted = FlatMonteCarloPicker.choose(ai, plays, cfg, null);
+            Assert.assertEquals(interrupted.reason, "deadline");
+            Assert.assertFalse(interrupted.decidedByRollouts);
+            Assert.assertSame(interrupted.choice, plays.get(0));
+        } finally {
+            AITimeoutTracker.disarm(token);
+        }
     }
 
     @Test

@@ -51,8 +51,8 @@ import java.util.function.Predicate;
  * </ul>
  * The heuristic choice gets a bonus ({@link Config#heuristicBonus}), so rollouts only override it for a clear
  * gain, and every problem (time, errors, a line that cannot be simulated) falls back to the heuristic choice.
- * No threads are used and cost is bounded by {@link Config#budgetNanos}, which is what keeps this usable on slow
- * devices: the number of samples simply shrinks with the speed of the device.
+ * Normally {@link Config#budgetNanos} reduces the sample count on slower devices. The benchmark workload
+ * diagnostic disables local time limits to measure the cost of the configured samples.
  * <p>
  * This is deliberately not a tree search (see {@link SpellAbilityPicker} for that): it only chooses between
  * plays the heuristics already approve of, and only looks as far as the end of the AI's own turn.
@@ -151,9 +151,19 @@ public final class FlatMonteCarloPicker {
     public static final class TurnClock {
         final long allowance, remaining;
         final boolean bounded;
+        final boolean workload;
         long elapsed;
 
         public TurnClock(long allowance, long remaining, boolean bounded) {
+            this(allowance, remaining, bounded, false);
+        }
+
+        public static TurnClock workload(long allowance, long remaining) {
+            return new TurnClock(allowance, Math.max(0, remaining), false, true);
+        }
+
+        private TurnClock(long allowance, long remaining, boolean bounded, boolean workload) {
+            this.workload = workload;
             this.allowance = allowance;
             this.remaining = remaining;
             this.bounded = bounded;
@@ -164,7 +174,7 @@ public final class FlatMonteCarloPicker {
         }
 
         long charge(Result result) {
-            return bounded ? elapsed : result.elapsedNanos;
+            return bounded || workload ? elapsed : result.elapsedNanos;
         }
     }
 
@@ -601,14 +611,17 @@ public final class FlatMonteCarloPicker {
             return Result.keepHeuristic(heuristicChoice, "low-memory");
         }
 
-        final long budget = cfg.softBudget(AITimeoutTracker.remainingNanos());
-        if (timing != null) { timing.budgetNanos = Math.max(0, budget); }
-        if (budget <= 0) {
+        // Workload diagnostics retain finite sample counts and the enclosing AI deadline.
+        // Do not use a very large duration here. Adding it to start could overflow.
+        final boolean workload = cfg.turnClock != null && cfg.turnClock.workload;
+        final long budget = workload ? 0 : cfg.softBudget(AITimeoutTracker.remainingNanos());
+        if (!workload && timing != null) { timing.budgetNanos = Math.max(0, budget); }
+        if (!workload && budget <= 0) {
             return Result.keepHeuristic(heuristicChoice, "no-time");
         }
-        final long softDeadline = start + budget;
-        final long hardDeadline = start + cfg.hardLimit(budget);
-        if (timing != null) { timing.limitNanos = hardDeadline - start; }
+        final long softDeadline = workload ? Long.MAX_VALUE : start + budget;
+        final long hardDeadline = workload ? Long.MAX_VALUE : start + cfg.hardLimit(budget);
+        if (!workload && timing != null) { timing.limitNanos = hardDeadline - start; }
         final boolean bounded = cfg.turnClock != null && cfg.turnClock.bounded;
         if (bounded && buildNanos >= hardDeadline - start) {
             return Result.keepHeuristic(heuristicChoice, "no-time");
@@ -651,7 +664,7 @@ public final class FlatMonteCarloPicker {
                     break; // nothing left to compare
                 }
                 // Only start another round if all of it fits, so that every candidate gets the same samples.
-                if (System.nanoTime() + maxRolloutNanos * racing > (r == 1 ? hardDeadline : softDeadline)) {
+                if (!workload && System.nanoTime() + maxRolloutNanos * racing > (r == 1 ? hardDeadline : softDeadline)) {
                     break;
                 }
             }
@@ -715,7 +728,7 @@ public final class FlatMonteCarloPicker {
                                 : !aimed ? "TARGET_FAILED" : "NO_SCORE";
                     }
                 }
-                if (rollouts == 1 && value != null && cfg.scaleToDevice) {
+                if (!workload && rollouts == 1 && value != null && cfg.scaleToDevice) {
                     limitN = Math.min(limitN, affordableLines(softDeadline - System.nanoTime(), maxRolloutNanos,
                             cfg.rolloutsPerCandidate, n));
                 }
@@ -755,7 +768,7 @@ public final class FlatMonteCarloPicker {
         if (elapsed > SLOW_DECISION_NANOS) {
             FlatMonteCarloStats.noteSlow(mode + " " + (elapsed / 1_000_000) + "ms: candidates=" + n + " evaluated=" + evaluated
                     + " rollouts=" + rollouts + " build=" + (buildNanos / 1_000_000) + "ms longestRollout="
-                    + (maxRolloutNanos / 1_000_000) + "ms budget=" + (budget / 1_000_000) + "ms");
+                    + (maxRolloutNanos / 1_000_000) + "ms budget=" + (workload ? "none" : (budget / 1_000_000) + "ms"));
         }
         if (evaluated < 2) {
             return new Result(heuristicChoice, heuristicChoice == null, false, evaluated, rollouts, elapsed, tooSlow ? "too-slow" : "no-time", prunedCount);

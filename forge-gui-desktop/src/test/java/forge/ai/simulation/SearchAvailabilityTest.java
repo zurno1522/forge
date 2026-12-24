@@ -29,6 +29,24 @@ public class SearchAvailabilityTest extends FlatMcTestBase {
     }
 
     @Test
+    public void workloadMeasuresAnotherLandDecisionAfterTheNominalTurnIsSpent() throws Exception {
+        final var activity = landChoice();
+        activity.measureWorkload(false);
+        final var profile = FlatMonteCarloPicker.Config.fromProfile(brain(), ai);
+        setCounter("flatMcTurn", game.getPhaseHandler().getTurn());
+        setCounter("flatMcTurnSpentNanos", profile.turnBudgetNanos + 1);
+        brain().chooseSpellAbilityToPlay();
+        final var call = activity.drainTimings().get(0);
+        final var clock = (Map<?, ?>) call.get("turnClock");
+        Assert.assertEquals(clock.get("remainingNanos"), 0L);
+        Assert.assertEquals(call.get("requestedNanos"), profile.budgetNanos);
+        Assert.assertNull(call.get("budgetNanos"));
+        Assert.assertNull(call.get("limitNanos"));
+        Assert.assertNotNull(call.get("firstNanos"));
+        Assert.assertEquals(clock.get("chargedNanos"), clock.get("elapsedNanos"));
+    }
+
+    @Test
     public void landSetupCanExhaustTheTurnWithoutStartingARollout() throws Exception {
         final var activity = landChoice();
         activity.enableTurnClock(true);

@@ -18,9 +18,11 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
     private final String slot;
     private final Map<Integer, AiController.BenchmarkSearchActivity> activity;
     enum Detail {
-        OFF, TURN, SEARCH, STAGES, EVIDENCE, AVAILABILITY, WORK, CLOCK_REFERENCE, CLOCK_BOUNDED, CLOCK_GUARDED;
+        OFF, TURN, SEARCH, STAGES, EVIDENCE, AVAILABILITY, WORK, CLOCK_REFERENCE, CLOCK_BOUNDED, CLOCK_GUARDED,
+        CLOCK_WORKLOAD, CLOCK_WORKLOAD90;
 
-        boolean clock() { return this == CLOCK_REFERENCE || this == CLOCK_BOUNDED || this == CLOCK_GUARDED; }
+        boolean workload() { return this == CLOCK_WORKLOAD || this == CLOCK_WORKLOAD90; }
+        boolean clock() { return this == CLOCK_REFERENCE || this == CLOCK_BOUNDED || this == CLOCK_GUARDED || workload(); }
         boolean availability() { return this == AVAILABILITY || this == WORK || clock(); }
 
         static Detail configured() {
@@ -30,6 +32,8 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
                     case "reference" -> CLOCK_REFERENCE;
                     case "bounded" -> CLOCK_BOUNDED;
                     case "guarded" -> CLOCK_GUARDED;
+                    case "workload" -> CLOCK_WORKLOAD;
+                    case "workload90" -> CLOCK_WORKLOAD90;
                     default -> throw new IllegalArgumentException("Unknown benchmark turn clock " + policy);
                 };
             }
@@ -60,7 +64,9 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
         this.planDigest = planDigest;
         this.slot = slot;
         this.activity = activity;
-        if (detail.clock()) {
+        if (detail.workload()) {
+            activity.values().forEach(counter -> counter.measureWorkload(detail == Detail.CLOCK_WORKLOAD90));
+        } else if (detail.clock()) {
             activity.values().forEach(counter -> counter.enableTurnClock(
                     detail != Detail.CLOCK_REFERENCE, detail == Detail.CLOCK_GUARDED));
         }
@@ -114,6 +120,7 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
             rows.add(row);
         });
         final String version = switch (detail) {
+            case CLOCK_WORKLOAD, CLOCK_WORKLOAD90 -> "COMMANDER_PROGRESS_V9";
             case CLOCK_GUARDED -> "COMMANDER_PROGRESS_V8";
             case CLOCK_REFERENCE, CLOCK_BOUNDED -> "COMMANDER_PROGRESS_V7";
             case WORK -> "COMMANDER_PROGRESS_V6";

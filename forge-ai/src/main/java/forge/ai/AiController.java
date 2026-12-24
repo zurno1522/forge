@@ -1907,7 +1907,9 @@ public class AiController {
         final FlatMonteCarloPicker.Result previousSearch = lastFlatMcResult;
         decisionRecorder = decision;
         final AITimeoutTracker.SessionKey id = AITimeoutTracker.key(game.getId(), player.getId());
-        final long timeoutNanos = TimeUnit.SECONDS.toNanos(game.getAITimeout());
+        final boolean extendedProbe = benchmarkActivity != null && benchmarkActivity.extendedSession
+                && Boolean.TRUE.equals(flatMcOverride);
+        final long timeoutNanos = TimeUnit.SECONDS.toNanos(extendedProbe ? 90 : game.getAITimeout());
         AITimeoutTracker.begin(id, timeoutNanos);
         final Object limit = AITimeoutTracker.arm(AITimeoutTracker.deadlineNanos(id, timeoutNanos), false);
         try {
@@ -2774,6 +2776,10 @@ public class AiController {
             cfg.opponentLookaheadPercent = 0;
         }
         final long left = cfg.turnBudgetNanos - flatMcTurnSpentNanos;
+        if (benchmarkActivity != null && benchmarkActivity.workload) {
+            cfg.turnClock = FlatMonteCarloPicker.TurnClock.workload(cfg.turnBudgetNanos, left);
+            return cfg;
+        }
         if (left <= 0 || cfg.budgetNanos <= 0) {
             return null;
         }
@@ -2998,7 +3004,12 @@ public class AiController {
         private List<PickerTiming> timings;
         private boolean profileStages, recordEvidence, measureWork;
         private Boolean boundedClock;
-        private boolean guarded;
+        private boolean guarded, workload, extendedSession;
+
+        public void measureWorkload(boolean extendPrioritySession) {
+            workload = true;
+            extendedSession = extendPrioritySession;
+        }
 
         public void enableTurnClock(boolean bounded) {
             enableTurnClock(bounded, false);

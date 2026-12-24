@@ -815,3 +815,19 @@ Keep a separate count of projections refused, first lines stopped,
 and challengers started and scored. Require comparable results from
 both lines or retain the heuristic, except for a confirmed immediate
 win. Keep broader searches on the guarded policy for these trials.
+
+### ST5d.2a follow-up · Search cost without local time limits
+
+Before changing allocation, run only the Doctor Monte Carlo assignment
+`20/3/candidate` from the ST68 development schedule. Keep the three
+heuristic opponents and ordinary rollout counts, pruning, lookahead,
+memory checks and legality checks. Measure all picker calls including
+construction and cleanup. Remove the local decision, projection, rollout
+and turn time limits together. The ordinary five-second enclosing AI
+session remains in the first run. If it interrupts searches, run the
+same assignment separately with a 90-second outer priority session
+for the focal controller only. Preserve copied-game safety checks.
+Use independent 900-second game and 960-second process watchdogs.
+Retain interruptions and report them separately from observed completions.
+The earlier guarded run is context only. This diagnostic grants no
+permission to change the default clock or combine samples with the campaign.
