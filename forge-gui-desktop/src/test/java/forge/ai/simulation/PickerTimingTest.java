@@ -5,6 +5,7 @@ import forge.game.phase.PhaseType;
 import forge.game.player.Player;
 import forge.game.spellability.SpellAbility;
 import forge.game.zone.ZoneType;
+import forge.util.AITimeoutTracker;
 import forge.util.MyRandom;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -16,6 +17,36 @@ import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
 public class PickerTimingTest extends FlatMcTestBase {
+    @Test
+    public void interruptedRevalidationKeepsTheHeuristicAndDebitsTheUnfinishedAttempt() {
+        setUpGame();
+        at(PhaseType.MAIN1, ai);
+        final var plays = List.of(put("Grizzly Bears", ai, ZoneType.Hand).getFirstSpellAbility(),
+                put("Runeclaw Bear", ai, ZoneType.Hand).getFirstSpellAbility());
+        plays.forEach(sa -> sa.setActivatingPlayer(ai));
+        final var cfg = new FlatMonteCarloPicker.Config();
+        cfg.considerHolding = false;
+        cfg.targetVariants = 0;
+        cfg.turnClock = new FlatMonteCarloPicker.TurnClock(cfg.turnBudgetNanos, cfg.turnBudgetNanos, true);
+        final var timing = new PickerTiming(true, true, true);
+        final var result = FlatMonteCarloPicker.choose(ai, plays, List.of(), cfg, sa -> {
+            final Object token = AITimeoutTracker.arm(System.nanoTime(), false);
+            try {
+                AITimeoutTracker.check();
+                return true;
+            } finally {
+                AITimeoutTracker.disarm(token);
+            }
+        }, FlatMonteCarloPicker.Mode.MAIN, timing);
+        timing.finish(result);
+        Assert.assertSame(result.choice, plays.get(0));
+        Assert.assertEquals(result.reason, "deadline");
+        Assert.assertEquals(result.rollouts, 0);
+        Assert.assertEquals(timing.firstStatus, "AI_DEADLINE");
+        Assert.assertTrue(cfg.chargeNanos(result) >= timing.buildNanos + timing.firstNanos);
+        Assert.assertEquals(cfg.chargeNanos(result), cfg.turnClock.elapsed);
+    }
+
     @Test
     public void exhaustedSetupStopsEveryReactiveModeAndAttackBeforeCopying() {
         setUpGame();
