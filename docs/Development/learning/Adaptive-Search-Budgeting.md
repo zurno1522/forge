@@ -1200,3 +1200,48 @@ Sampling a quick assignment can miss expensive or uncertain decisions.
 Keep broader pod and seat testing under ST5e. Investigate sensitivity
 to hidden draws and control board size separately before selecting
 a stopping rule.
+
+#### Controlled battlefield cost
+
+**Controlled cost check.** Separate from Commander, use the stock
+picker on four-player constructed fixtures at second main. Fix two
+basic lands and two vanilla creature options for the pilot. Give each
+opponent 2, 8 or 16 permanents, either all basic lands or half lands
+and half vanilla creatures. Hold library size and sampling fixed.
+Run two warm-up blocks and six measured blocks with rotated order,
+eight rollouts per call. Check counts, target position and absence of
+live play before reporting per-call and first-copy costs. These fixtures
+isolate simple changes to size and composition, without estimating
+the cost of individual card text or Commander interactions.
+
+The [two timing runs](../assessments/F4-E4-T5/convergence-board.json)
+used the stock picker, Grizzly Bears and Runeclaw Bear with two
+Forests for the pilot, and four 30-card Forest libraries. Each
+opponent had either Forests only or an even mix of Forests and
+Grizzly Bears. No pruning or local timer. Warm-up costs kept
+declining during the first six measured blocks, so a fresh JVM
+repeated the experiment with 12 warm-up and 12 measured blocks.
+
+| Total permanents | Lands only | Mixed board | Creature count on mixed board | Blocks where mixed cost more |
+| ---: | ---: | ---: | ---: | ---: |
+| 8 | 14.0 ms | 18.1 ms | 3 | 10/12 |
+| 26 | 27.1 ms | 62.2 ms | 12 | 12/12 |
+| 50 | 34.7 ms | 122.2 ms | 24 | 12/12 |
+
+Each time is the median of the second run's 12 picker durations
+divided by eight attempts per call, including shared setup. At
+50 permanents the ratio of medians is 3.5. The median within-block
+ratio is 3.24. Both runs found the mixed board slower in every
+measured block at sizes 26 and 50. Absolute times remained sensitive
+to run order and warm-up. At 50 permanents first-copy medians were
+10.02 ms for lands and 9.17 ms for the mix, so the first copy alone
+cannot explain the observed cost difference.
+
+**Review.** The second run checked all 576 measured rollouts and
+576 warm-up rollouts for scoring, order and fixed candidate count.
+Hand and battlefield sizes remained unchanged after each search.
+The live game also shows limits to a simple count. Searches 8–10
+each had 37 permanents, 12 creatures and two options, yet median
+attempts took 209, 85 and 468 ms. These were different positions
+and routes. ST5d.2c should separate follow-up work, phase and
+trigger activity before using board counts to allocate time.

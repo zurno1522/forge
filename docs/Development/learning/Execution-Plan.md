@@ -204,8 +204,10 @@ produced 74 paired recommendations. In 12 of 35 wider paired
 searches the selected option came after the first two. The
 [ST5d.2d.1 Commander pilot](Adaptive-Search-Budgeting.md#commander-convergence-results)
 measured intermediate rankings and recommendations. All 20 choices
-in one game stayed fixed from round two onward. Test more variable
-positions and controlled board costs separately. Keep copied-play
+in one game stayed fixed from round two onward. The
+[controlled cost check](Adaptive-Search-Budgeting.md#controlled-battlefield-cost)
+found different costs for equal board sizes. Keep composition and
+phase attribution with ST5d.2c. Keep copied-play
 failures under ST4e and time outside search under ST73.
 [ST5d.2b.1 timing test complete](Adaptive-Search-Budgeting.md#st5d2b1--retrospective-timing-test).
 At 900 ms, projection and carryover each fit nine observed scored

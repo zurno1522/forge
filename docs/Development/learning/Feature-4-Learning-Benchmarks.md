@@ -2487,7 +2487,9 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    [ST4e](Adaptive-Search-Budgeting.md#gap-review-and-priority)
    retains copied-play failures. [ST5d.2d.1 Commander pilot](Adaptive-Search-Budgeting.md#commander-convergence-results)
    measured rankings, preferred actions and simulated pruning on
-   20 positions with 20 unpruned rounds apiece.
+   20 positions with 20 unpruned rounds apiece. The separate
+   [board experiment](Adaptive-Search-Budgeting.md#controlled-battlefield-cost)
+   varied permanent count and creature mix under fixed sampling.
    [ST5d.2b.1 complete for recorded durations](Adaptive-Search-Budgeting.md#st5d2b1--retrospective-timing-test).
    Fourteen of 21 eligible calls had spent their nominal turn allowance
    before entry. The live ST5d.2b trial tests carryover and a common
