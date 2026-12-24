@@ -797,3 +797,29 @@ captured, completed attempts. An interrupted or truncated record
 cannot establish the cost of missing work. The first-challenger sample
 is limited to searches that admitted a challenger. No timing exists
 for alternatives skipped by the projection.
+
+### Audit per-deck priority calls and the Monte Carlo turn clock
+
+Run `python3 -B tools/commander-benchmark/budget_report.py PLAN RUNS`
+on an H/M development run with progress enabled. Use V2 or later for
+picker timing. The reader checks scheduled assignments and final progress
+before calculating either measure. The two denominators are independent.
+
+* Control counts come from all-heuristic games in complete four-seat
+  control rotations. Match seats to deck digests before aggregating.
+  gamesAboveFocal compares entries in the same game. A priority call
+  includes passes and can have no legal alternative. Survival, triggers
+  and actions taken by other players affect these counts.
+* Search durations come from verified candidate games with timing.
+  Group the focal player's calls by game and global turn. For each call
+  count only elapsed time from picker entry through the check for a
+  second candidate. A missing check contributes zero. This understates
+  total work, especially on successful comparisons. Count a turn only
+  when this subtotal strictly exceeds the configured turn allowance.
+  turnsStillOverAfterClipping repeats the comparison with each observed
+  interval capped at its own deadline. This arithmetic cannot predict
+  how a different policy would play the turn.
+
+The report lists incomplete and excluded slots. It does not infer
+search demand from the number of priority calls or compare search cost
+across decks when only one received Monte Carlo.

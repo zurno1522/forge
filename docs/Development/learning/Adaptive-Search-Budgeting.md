@@ -475,3 +475,65 @@ ST5d owns the opt-in implementation and fixtures if this tradeoff is
 accepted. ST5e owns the matched trial after ST5d verification. The
 loyalty exception correction stays independent. Combining it with the
 trial would obscure the effect of the new budget.
+
+### ST5c follow-up · Equal time across decks
+
+**Selected before ST5d.** The owner wants equal time across deck
+strategies. Check the existing clock and search-depth rules against the
+ST68 development data. Reconcile the nominal budgets, summarize priority
+entries by scheduled deck in complete all-heuristic rotations, and
+look for evidence of overruns within a player's turn. Separate late
+operations from time granted by the current formula as far as recorded
+clocks allow. Keep the audit offline. Verify rotation, incomplete games,
+different seats and the exact turn boundary before using the result.
+
+**Clock review.** All 896 participant registrations in the 224
+completed ST68 games shared the same 450 ms decision setting, 2,000 ms
+turn setting and 6/14 follow-up settings. A native picker test varied
+all seven DeckPlan archetypes over the same two spells, mana and
+profile. Each used the same turn setting and decision deadlines.
+[Playout length](../../../forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java)
+can increase for combo plans, combo-like hands or larger hands. That
+changes how much the picker tries to do within the clock. A CONTROL
+classification alone does not request the combo limit.
+
+**Observed demand.** The [offline audit](../../../tools/commander-benchmark/README.md#audit-per-deck-priority-calls-and-the-monte-carlo-turn-clock)
+uses two distinct samples from the [232-slot campaign](../assessments/F4-E4-T5/budget-review.json).
+First, 27 complete all-heuristic rotations gave 108 games with all
+four decks at the same table. Six completed games from two incomplete
+control rotations were excluded along with the two timed-out controls.
+
+| Deck | Median priority entries per game | Games with more entries than Doctor/Yasmin |
+| --- | ---: | ---: |
+| Doctor/Yasmin | 431 | — |
+| Atarka | 447.5 | 62 |
+| Emmara | 403 | 43 |
+| Y'shtola | 467.5 | 70 |
+
+An attack-focused strategy can receive frequent priority. Survival,
+passes, triggers and other players' actions affect these counts.
+These data cannot establish decision difficulty or meaningful combat
+choices. Attack search was disabled and only Doctor/Yasmin played
+the Monte Carlo role in the candidate arm.
+
+**Turn accounting gap.** The [controller](../../../forge-ai/src/main/java/forge/ai/AiController.java)
+clips the soft budget to time left, then the picker doubles it for
+the extended deadline. END_STEP also doubles the request after the
+initial clip. For example, ST68 slot 20/3/candidate, turn 38 had
+406.46 ms left and received an 812.92 ms deadline. The check for a
+challenger occurred after 416.30 ms, already past the turn balance.
+
+Across 110 completed candidate games, 115 of 1,106 player-turns
+with picker returns exceeded 2,000 ms in recorded time through the
+second-candidate checks alone. These occurred in 64 games. Even after
+clipping each observed interval to its own deadline, 21 turn subtotals
+still exceeded 2,000 ms. This separates an allocation problem from
+cooperative checks that can fire late. It cannot attribute the rest
+of the excess or predict how many games a change would rescue. Count
+the six timed-out candidate slots separately.
+
+**Verification.** Recomputed per-deck totals, same-game comparisons,
+medians and both turn counts directly from raw snapshots and registered
+commanders. Reader tests exercise rotation, missing terminal evidence,
+different seats, exact fits and lateness. The analysis leaves gameplay
+and campaign receipts unchanged.

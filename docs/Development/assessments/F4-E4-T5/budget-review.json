@@ -1,0 +1,126 @@
+{
+  "version": "COMMANDER_BUDGET_REVIEW_V1",
+  "planDigest": "3bd78aa766c32d16f168eceae3e1ee068007b81d45ca1512ecf2b6bd5b55cc20",
+  "statuses": {
+    "control": {
+      "NORMAL": 114,
+      "TIMEOUT": 2
+    },
+    "candidate": {
+      "NORMAL": 110,
+      "TIMEOUT": 6
+    }
+  },
+  "excluded": {
+    "9/3/candidate": "TIMEOUT",
+    "10/0/candidate": "TIMEOUT",
+    "16/1/candidate": "TIMEOUT",
+    "20/2/candidate": "TIMEOUT",
+    "21/3/control": "TIMEOUT",
+    "25/2/candidate": "TIMEOUT",
+    "28/2/candidate": "TIMEOUT",
+    "28/2/control": "TIMEOUT",
+    "21/0/control": "INCOMPLETE_CONTROL_ROTATION",
+    "21/1/control": "INCOMPLETE_CONTROL_ROTATION",
+    "21/2/control": "INCOMPLETE_CONTROL_ROTATION",
+    "28/0/control": "INCOMPLETE_CONTROL_ROTATION",
+    "28/1/control": "INCOMPLETE_CONTROL_ROTATION",
+    "28/3/control": "INCOMPLETE_CONTROL_ROTATION"
+  },
+  "completeControlBlocks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+  ],
+  "controlGames": 108,
+  "priorityCallsByDeck": {
+    "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3": {
+      "total": 47468,
+      "median": 431.0,
+      "gamesAboveFocal": 0
+    },
+    "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b": {
+      "total": 49005,
+      "median": 447.5,
+      "gamesAboveFocal": 62
+    },
+    "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5": {
+      "total": 44533,
+      "median": 403.0,
+      "gamesAboveFocal": 43
+    },
+    "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0": {
+      "total": 50048,
+      "median": 467.5,
+      "gamesAboveFocal": 70
+    }
+  },
+  "turnBudgetMs": 2000,
+  "focalDeck": "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+  "monteCarlo": {
+    "games": 110,
+    "callsByMode": {
+      "MAIN": 1697,
+      "RESPOND": 250,
+      "END_STEP": 25,
+      "BLOCKED": 31
+    },
+    "turnsWithReturns": 1106,
+    "turnsOverBudget": 115,
+    "gamesOverBudget": 64,
+    "turnsStillOverAfterClipping": 21,
+    "maxObservedSubtotalNanos": 3974572398
+  },
+  "decisionBudgetMs": 450,
+  "decks": {
+    "A": {
+      "deckSha256": "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+      "commanders": [
+        "The Thirteenth Doctor",
+        "Yasmin Khan"
+      ]
+    },
+    "B": {
+      "deckSha256": "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+      "commanders": [
+        "Atarka, World Render"
+      ]
+    },
+    "C": {
+      "deckSha256": "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5",
+      "commanders": [
+        "Emmara, Soul of the Accord"
+      ]
+    },
+    "D": {
+      "deckSha256": "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0",
+      "commanders": [
+        "Y'shtola, Night's Blessed"
+      ]
+    }
+  }
+}

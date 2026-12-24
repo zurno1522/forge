@@ -1,6 +1,8 @@
 package forge.ai.simulation;
 
+import forge.ai.AiController;
 import forge.game.phase.PhaseType;
+import forge.game.player.Player;
 import forge.game.spellability.SpellAbility;
 import forge.game.zone.ZoneType;
 import forge.util.MyRandom;
@@ -14,6 +16,41 @@ import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
 public class PickerTimingTest extends FlatMcTestBase {
+    @Test
+    public void deckPlanAffectsPlayoutLengthButSharesTheSameClockForAnIdenticalChoice() {
+        setUpGame();
+        at(PhaseType.MAIN2, ai);
+        put("Forest", 2, ai, ZoneType.Battlefield);
+        final var plays = List.of(put("Grizzly Bears", ai, ZoneType.Hand).getFirstSpellAbility(),
+                put("Runeclaw Bear", ai, ZoneType.Hand).getFirstSpellAbility());
+        plays.forEach(sa -> sa.setActivatingPlayer(ai));
+        final var reference = FlatMonteCarloPicker.Config.fromProfile(brain(), ai);
+        for (var archetype : DeckPlan.Archetype.values()) {
+            final var controller = new AiController(ai, game) {
+                @Override
+                public DeckPlan deckPlan(Player player) {
+                    return DeckPlan.of(archetype);
+                }
+            };
+            final var cfg = FlatMonteCarloPicker.Config.fromProfile(controller, ai);
+            Assert.assertEquals(cfg.turnBudgetNanos, reference.turnBudgetNanos, archetype.name());
+            cfg.considerHolding = false;
+            cfg.rolloutsPerCandidate = 1;
+            cfg.pruning = false;
+            final var timing = new PickerTiming(true, true);
+            final var result = FlatMonteCarloPicker.choose(ai, plays, List.of(), cfg, null,
+                    FlatMonteCarloPicker.Mode.MAIN, timing);
+            timing.finish(result);
+            // Verify the deadlines actually used, independent of host speed and who won the comparison.
+            Assert.assertEquals(timing.budgetNanos, Long.valueOf(reference.budgetNanos), archetype.name());
+            Assert.assertEquals(timing.limitNanos, Long.valueOf(2 * reference.budgetNanos), archetype.name());
+            final int cap = archetype == DeckPlan.Archetype.COMBO
+                    ? Math.max(cfg.comboPlayoutPlays, cfg.maxPlayoutPlays) : cfg.maxPlayoutPlays;
+            Assert.assertEquals(timing.evidence.snapshot().get("playCap"), cap, archetype.name());
+        }
+        Assert.assertEquals(ai.getCardsIn(ZoneType.Hand).size(), 2);
+    }
+
     @Test
     public void secondCandidateChecksTimeBeforeMemoryAndAllowsExactFit() {
         final PickerTiming late = new PickerTiming();
