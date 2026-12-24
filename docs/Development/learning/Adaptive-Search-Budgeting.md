@@ -685,3 +685,51 @@ and every observed per-seat balance against the underlying snapshots.
 4. **ST5d.2d, depth and allocation.** Test retaining the last completed
    pair during deepening, then position-based allocation independently.
    ST5e still owns the matched rotation and cross-deck evaluation.
+
+### ST5d.2a · Rollout boundary inventory
+
+**Inventory and retrospective check complete.** Re-read both V7 streams
+using the [attempt report](../../../tools/commander-benchmark/README.md#measure-the-first-challenger-and-later-samples).
+A late attempt ends strictly after the hard limit, using its offset
+from picker entry plus its duration. This includes cleanup.
+
+| Attempt group | Attempts | Late with a score | Late without a score |
+| --- | ---: | ---: | ---: |
+| Reference baseline | 21 | 1 | 3 |
+| Reference first challenger | 7 | 0 | 1 |
+| Bounded baseline | 23 | 0 | 5 |
+| Bounded first challenger | 7 | 0 | 2 |
+
+The late reference score was from a four-line MAIN call on turn 30
+that fell back. The two late bounded challengers came from two-line
+MAIN calls on turns 22 and 42. Those calls are distinct from the
+wider calls that exhausted the turn balance on those same turns.
+Neither challenger returned a score. Their end times cannot tell us
+whether a deadline, a failed play or another condition prevented a
+score. Keep original comparison labels in retrospective reports.
+
+**Code review.** The [picker](../../../forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java)
+selects the deadline before entering the sampling loops. The
+[simulator](../../../forge-ai/src/main/java/forge/ai/simulation/GameSimulator.java)
+checks the enclosing AI deadline during resolution. That deadline can
+be much later than the picker's. The following checks belong outside
+the rules operations in the next experiment.
+
+| Boundary | What the current picker sees | Safe action on expiry |
+| --- | --- | --- |
+| Candidate admission and revalidation | First start or projected fit, then a live heuristic and possible targeting | Refuse the next step and preserve the committed targets |
+| Copy and shuffle | First-attempt stage durations | Check before copying and after each operation, discard the private copy on expiry |
+| Apply and resolve | MAIN application normally resolves the stack in one call | Wait for return, record the late boundary and skip subsequent work |
+| Priority | Checks before choosing in both follow-up loops | Check after choosing and after play and resolution. Account for a choice stopped before submission |
+| Advance and lookahead | Automatic combat or turn advancement can run even on a pass | Check on both sides of each advance, including the optional opponent turn |
+| Score and cleanup | A terminal or evaluated score can return after expiry | Check before scoring and when the result returns. Always clean up and restore the original RNG |
+
+**ST5d.2a implementation next.** Use one attempt-local cutoff and
+record a stop site for each line independently of first-attempt
+profiling. Keep the existing priority-check count separate because
+the V6/V7 reader uses it to reconcile choices. The rollout currently
+stores the deadline in a static field and resets it to an unlimited
+value on exit. Avoid sharing the experimental cutoff across nested
+calls. A confirmed immediate win and a comparative recommendation
+have distinct evidence requirements. Verify those paths, including
+late scores, on real copied positions before enabling carryover.

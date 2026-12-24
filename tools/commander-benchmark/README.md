@@ -792,7 +792,11 @@ of three. A loop can start and perform zero choices.
 
 pastLimitNanos is the positive difference between attempt end and the
 shared picker deadline, among attempts finishing late. Do not add it
-across attempts as independent time. Work summaries include only
+across attempts as independent time. `scoredPastLimit` and
+`unscoredPastLimit` split those late attempts by whether they returned
+a score. An attempt ending exactly at the limit is on time. A late end
+can include cleanup and cannot establish when a score was calculated
+or why a line failed. Work summaries include only
 captured, completed attempts. An interrupted or truncated record
 cannot establish the cost of missing work. The first-challenger sample
 is limited to searches that admitted a challenger. No timing exists

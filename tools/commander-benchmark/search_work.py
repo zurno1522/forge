@@ -52,6 +52,7 @@ def summarize(calls):
     for key, rows in groups.items():
         counts = Counter()
         past_limit = []
+        late_scored = 0
         for call, attempt in rows:
             work = attempt["work"]
             for field in ("loops", "choices", "passes", "submissions"):
@@ -59,7 +60,9 @@ def summarize(calls):
             excess = work["startOffsetNanos"] + attempt["nanos"] - call["limitNanos"]
             if excess > 0:
                 past_limit.append(excess)
+                late_scored += attempt["scored"]
         result[key] = dict(counts, attempts=len(rows), scored=sum(a["scored"] for _, a in rows),
                            durationNanos=distribution(a["nanos"] for _, a in rows),
-                           pastLimitNanos=distribution(past_limit))
+                           pastLimitNanos=distribution(past_limit), scoredPastLimit=late_scored,
+                           unscoredPastLimit=len(past_limit) - late_scored)
     return result

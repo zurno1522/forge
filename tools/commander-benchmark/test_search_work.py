@@ -38,6 +38,20 @@ class SearchWorkTest(unittest.TestCase):
         self.assertEqual(work["repeat"]["choices"], 4)
         self.assertEqual(work["repeat"]["pastLimitNanos"]["maximum"], 5)
 
+    def test_first_challenger_crossing_the_deadline_is_distinct_from_failure_or_exact_fit(self):
+        calls = []
+        for end, scored in ((100, True), (101, True), (103, False), (99, False)):
+            challenger = attempt(0, 1, 20, end - 20)
+            challenger["scored"] = scored
+            calls.append(read(staged([attempt(0, 0, 2, 10), challenger])))
+        summary = search_work.summarize(calls)["firstChallenger"]
+        self.assertEqual(summary["scored"], 2)
+        self.assertEqual(summary["scoredPastLimit"], 1)
+        self.assertEqual(summary["unscoredPastLimit"], 1)
+        self.assertEqual(summary["pastLimitNanos"]["observed"], 2)
+        self.assertEqual([call["comparison"] for call in calls],
+                         ["PAIRED", "PAIRED", "NO_LIVE_PAIR", "NO_LIVE_PAIR"])
+
     def test_rejects_overlapping_samples_and_impossible_follow_up_work(self):
         for index, change in ((0, dict(passes=0, choices=0)), (1, dict(startOffsetNanos=11)),
                               (1, dict(choices=2, passes=2)), (1, dict(submissions=True)),
