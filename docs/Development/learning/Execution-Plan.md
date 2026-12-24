@@ -213,8 +213,10 @@ reproduced a pruning reversal at equal sample limits.
 [ST5d.2d.2 complete on fresh streams](Adaptive-Search-Budgeting.md#results-on-fresh-streams).
 Delaying pruning until round four reduced reversals from five to
 two in 160 searches at a 20-round cap. Agreement reached 82.5% in
-that condition. Preserve defaults. ST5d.2d.3 is planned to check whether 50 rounds settle the
-most sensitive cases before selecting a stopping rule.
+that condition. [ST5d.2d.3 complete on two sensitive positions](Adaptive-Search-Budgeting.md#st5d2d3--sensitivity-at-20-and-50-rounds).
+Without pruning, 50 rounds produced 90% agreement at six hits and
+45% at five. Preserve defaults. ST5d.2d.4 will assess close decisions
+before choosing an adaptive stopping rule.
 Use the [decision repeatability targets](Adaptive-Search-Budgeting.md#decision-repeatability-targets)
 of at least 85% initially and 90% ideally. Prefer a longer planned
 evaluation when the extra time buys meaningful repeatability. Keep copied-play
@@ -226,7 +228,7 @@ Projection scored four of seven eligible pairs and carryover two
 of seven in different game paths.
 [ST5d.2b.3 complete for the short horizon](Adaptive-Search-Budgeting.md#st5d2b3--one-follow-up-per-option).
 All eligible live follow-ups were passes. ST5e needs actual sequences
-of spells. Keep ST5d.2d.3 next, then ST5d.2c for wider coverage,
+of spells. Select ST5d.2c next for wider coverage,
 phase advancement and admission under short balances. Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.

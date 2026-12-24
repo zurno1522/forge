@@ -17,14 +17,17 @@ public class DelayedPruningProbe extends FlatMcTestBase {
     @Test
     public void compareMatchedSearches() {
         Random saved = MyRandom.getRandom();
-        SplittableRandom seeds = new SplittableRandom(827191L);
+        boolean sensitive = Boolean.getBoolean("study.sensitive");
+        SplittableRandom seeds = new SplittableRandom(sensitive ? 1039417L : 827191L);
+        int[] positions = sensitive ? new int[]{5, 6} : new int[]{2, 5, 6, 10};
+        int[] horizons = sensitive ? new int[]{20, 50} : new int[]{6, 20};
         try {
             for (int stream = 0; stream < 40; stream++) {
-                for (int hits : new int[]{2, 5, 6, 10}) {
+                for (int hits : positions) {
                     long seed = seeds.nextLong();
                     for (int i = 0; i < 6; i++) {
                         int condition = (i + stream + hits) % 6;
-                        int rounds = condition < 3 ? 6 : 20;
+                        int rounds = horizons[condition / 3];
                         int first = new int[]{2, 4, 0}[condition % 3];
                         runPosition(hits, stream, seed, first, rounds);
                     }

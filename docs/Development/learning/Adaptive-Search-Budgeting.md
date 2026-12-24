@@ -1557,3 +1557,73 @@ sample. Keep the horizon opt-in and continue with ST5d.2d.3.
 
 Validation passed 87 focused Java tests and 151 benchmark tests.
 The two live service checks were skipped on this host.
+
+### ST5d.2d.3 · Sensitivity at 20 and 50 rounds
+
+**Selected scope.** Use the ST5d.2d.2 picker build and four-player
+fixture at five and six hits. Use 20 fresh seed pairs per position
+with a new seed generator root of 1039417. Run each search with a
+20- and a 50-round cap under the two-round, four-round and disabled
+pruning rules. Preserve process and search limits and verify that
+the random streams are disjoint from the earlier experiment. Compare
+within-position repeatability, switches across caps, reversals against
+no pruning in each direction, and rollout counts. Retain all outcomes
+and check the sensitivity to re-pairing. These are the two uncertain
+positions only. Keep them separate from the earlier four-position mean.
+
+**[Fresh observations](../assessments/F4-E4-T5/delayed-pruning/sensitive.csv).**
+All 480 searches completed, with 27,100 scored attempts, no timeouts
+and no fallbacks. Each cell below counts same-action recommendations
+in 20 disjoint pairs. Each row uses the same 80 streams across
+both positions. Reversals count choices differing from no pruning
+at the same horizon, split by the direction of the change.
+
+| Cap | First prune | Five hits | Six hits | To Baloth | To Company | Rollouts | Picker seconds |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 20 | 2 | 9/20 | 12/20 | 3 | 3 | 2,192 | 25.95 |
+| 20 | 4 | 10/20 | 12/20 | 0 | 1 | 2,648 | 30.40 |
+| 20 | Off | 11/20 | 12/20 | — | — | 3,200 | 37.31 |
+| 50 | 2 | 8/20 | 17/20 | 5 | 3 | 4,972 | 61.18 |
+| 50 | 4 | 9/20 | 18/20 | 1 | 1 | 6,088 | 74.01 |
+| 50 | Off | 9/20 | 18/20 | — | — | 8,000 | 98.54 |
+
+**Five hits.** Without pruning, 19 of 40 streams preferred Collected
+Company at each cap, yet 18 changed choice between caps. Nine went
+each way. The average agreement over possible pairings was 48.85%
+at both caps. The drop from 55% to 45% in the original pairs is
+sensitive to pairing. The data do not show that more samples harmed
+the decision.
+
+**Six hits.** Without pruning, 30 of 40 streams preferred Company
+at 20 rounds and 38 at 50. All eight switches went toward Company.
+Agreement rose from 60% to 90% in the original pairs. Averaging over
+possible pairings gives 61.54% and 90.26%. These pairings reuse the
+same observations. With only 20 original pairs, one match changes
+the observed percentage by five points.
+
+**Pruning and cost.** At 50 rounds, delaying pruning from two rounds
+to four reduced reversals from eight to two, using 1,116 additional
+rollouts. It saved 23.9% of the unpruned work. Both remaining
+reversals were at five hits. Across caps, 15 of 40 choices switched
+at five hits for either pruning rule. At six hits, seven switched
+with early pruning and eight with delayed pruning. All three rules
+fell short of 85% over these two positions together. This targeted
+test cannot determine the Commander-wide rate or win probability.
+
+**Review and priority.** Keep defaults. ST5d.2c proceeds first for
+wider searches and operations crossing deadlines. Add ST5d.2d.4
+before choosing an adaptive stopping rule. Distinguish a close
+evaluation from an unstable large advantage on development fixtures.
+Check if a measure available at the proposed stopping point predicts
+later switches, price additional work and preserve the uncertain
+category. Do not assume all disagreements have the same gameplay
+cost or relax the agreement target. Keep action assessment separate
+from game outcomes. No new score fields in live traces.
+
+**Verification.** The [checker](../assessments/F4-E4-T5/delayed-pruning/README.md)
+reconciled the two horizons, matched random streams and disjoint
+effective seeds across studies. It rejected missing and duplicate rows,
+a colliding Java seed and an altered early stop. Independent aggregation
+verified the counts and re-pairing results for both studies. The
+unmodified picker reproduced all 36 checked outcomes, elimination
+records and work counts, including every reversal and the controls.

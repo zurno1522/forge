@@ -3,7 +3,10 @@
 [ST5d.2d.2 protocol and interpretation](../../../learning/Adaptive-Search-Budgeting.md#st5d2d2--delayed-pruning-comparison)
 
 Run `python3 -B compare.py` in this directory to verify the matrix and
-print the study tables from [trials.csv](trials.csv). No Forge build
+print the study tables from [trials.csv](trials.csv). Use `python3 -B compare.py --sensitive` to check
+[the 20/50-round study](sensitive.csv) against the original streams.
+The [follow-up protocol](../../../learning/Adaptive-Search-Budgeting.md#st5d2d3--sensitivity-at-20-and-50-rounds)
+uses only five and six hits and 40 fresh streams per position. No Forge build
 is needed to check the saved observations. Treat the seed column as
 text when importing into a spreadsheet to preserve all digits.
 
@@ -53,6 +56,12 @@ timeout 960 java -Duser.home="$TMP/home" -Djava.awt.headless=true -Xmx1g \
     -testclass forge.ai.simulation.DelayedPruningProbe > "$TMP/run.log" 2>&1
 ```
 
+For ST5d.2d.3 use the same isolated build with the current fixture
+and add `-Dstudy.sensitive=true` before the main class. Save its rows
+in `sensitive.csv` next to the original `trials.csv`. The checker verifies
+that the studies have no common effective Java seed. The default mode
+retains the initial positions, random streams and limits.
+
 Check the TestNG result before extracting lines starting with `TRIAL `.
 Remove that prefix and prepend the CSV header from this directory.
 Run a copy of the checker beside the new CSV. Keep the original evidence
@@ -65,7 +74,7 @@ The primary analysis uses the original adjacent pairs. The last six
 lines from the checker are a supplementary check on that choice. If
 `k` of the 40 searches at one position chose Company, then
 `(C(k,2) + C(40-k,2)) / C(40,2)` is the expected agreement under a
-random pairing of those same streams. Average over the four positions.
+random pairing of those same streams. Average over the positions in that study.
 The check adds no new searches and gives no additional independent
 observations.
 
