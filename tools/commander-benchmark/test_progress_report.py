@@ -212,3 +212,9 @@ class ProgressReportTest(SlotFixture):
         self.assertEqual(measured["availabilityBySeat"], totals)
         self.assertEqual(measured["work"]["baseline"]["pastLimitNanos"]["observed"], 0)
         self.assertEqual(measured["work"]["baseline"]["scored"], 1)
+
+        for row in rows:
+            row.update(version="COMMANDER_PROGRESS_V7", clockPolicy="bounded")
+        call["turnClock"] = dict(turnBudgetNanos=30, remainingNanos=30, elapsedNanos=15, chargedNanos=15)
+        with self.assertRaisesRegex(ValueError, "frozen command"):
+            review()

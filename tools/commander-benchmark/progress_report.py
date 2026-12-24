@@ -8,14 +8,16 @@ import picker_evidence
 import rollout_stages
 import search_availability
 import search_work
+import turn_clock
 from picker_cost import interval, summarize_calls
 from report import parent_attempts, valid_seat
 from run_slot import check_activity, check_attempt
 from schedule import build_schedule, digest, load_json, unique_fields
 from search_report import COUNTERS
 
-WORK = "COMMANDER_PROGRESS_V6"
-AVAILABILITY = {"COMMANDER_PROGRESS_V5", WORK}
+CLOCK = "COMMANDER_PROGRESS_V7"
+WORK = {"COMMANDER_PROGRESS_V6", CLOCK}
+AVAILABILITY = {"COMMANDER_PROGRESS_V5"} | WORK
 EVIDENCE = {"COMMANDER_PROGRESS_V4"} | AVAILABILITY
 STAGED = {"COMMANDER_PROGRESS_V3"} | EVIDENCE
 VERSIONS = STAGED | {"COMMANDER_PROGRESS_V1", "COMMANDER_PROGRESS_V2"}
@@ -29,7 +31,8 @@ def count(value):
     return value
 
 
-def check_counters(rows, slot, previous, calls, turn, elapsed, staged, evidence=False, availability=None, work=False):
+def check_counters(rows, slot, previous, calls, turn, elapsed, staged, evidence=False,
+                   availability=None, work=False, clock=None):
     check_activity(rows, slot)
     current = {}
     fields = {"seat", "priorityCalls", "search"}
@@ -37,6 +40,7 @@ def check_counters(rows, slot, previous, calls, turn, elapsed, staged, evidence=
         fields.add("pickerCalls")
     if availability is not None:
         fields.add("availability")
+    first_call = len(calls) if clock else 0
     for row in rows:
         seat, search = row["seat"], row["search"]
         if (row.keys() != fields
@@ -50,7 +54,7 @@ def check_counters(rows, slot, previous, calls, turn, elapsed, staged, evidence=
             raise ValueError("progress counters decreased")
         if calls is not None:
             prior = previous.get(seat, {})
-            observed = interval(row, prior, totals, turn, elapsed, staged=staged, evidence=evidence, work=work)
+            observed = interval(row, prior, totals, turn, elapsed, staged=staged, evidence=evidence, work=work, clock=clock)
             if availability is not None:
                 if seat not in availability:
                     availability[seat] = search_availability.seat_totals()
@@ -58,6 +62,8 @@ def check_counters(rows, slot, previous, calls, turn, elapsed, staged, evidence=
                 search_availability.reconcile(row["availability"], observed, delta, availability[seat])
             calls.extend(observed)
         current[seat] = totals
+    if clock and sum(c["turnClock"]["elapsedNanos"] for c in calls[first_call:]) > elapsed:
+        raise ValueError("combined controller time exceeds turn interval")
     return current
 
 
@@ -78,7 +84,11 @@ def read_progress(path, plan_id, slot, start, terminal=None):
                 tail = len(line)
                 break
             row = json.loads(line, object_pairs_hook=unique_fields)
-            if (not isinstance(row, dict) or row.keys() != FIELDS
+            timed = isinstance(row, dict) and row.get("version") == CLOCK
+            fields = FIELDS | {"clockPolicy"} if timed else FIELDS
+            if (not isinstance(row, dict) or row.keys() != fields
+                    or (timed and row["clockPolicy"] not in ("bounded", "reference"))
+                    or (last and last.get("clockPolicy") != row.get("clockPolicy"))
                     or row["version"] not in VERSIONS
                     or (last and last["version"] != row["version"])
                     or row["planDigest"] != plan_id or row["id"] != slot["id"]):
@@ -92,7 +102,8 @@ def read_progress(path, plan_id, slot, start, terminal=None):
                     availability = {}
             previous = check_counters(row["activity"], slot, previous, calls, turns, now - elapsed,
                                       row["version"] in STAGED,
-                                      row["version"] in EVIDENCE, availability, row["version"] == WORK)
+                                      row["version"] in EVIDENCE, availability, row["version"] in WORK,
+                                      row.get("clockPolicy"))
             elapsed, cost = now, written
             turn, seat = count(row["turn"]), count(row["seat"])
             if row["kind"] == "TURN_BEGAN":
@@ -117,7 +128,9 @@ def read_progress(path, plan_id, slot, start, terminal=None):
         result["pickerTiming"] = summarize_calls(calls)
         if availability is not None:
             result["pickerTiming"]["availabilityBySeat"] = availability
-        if last["version"] == WORK:
+        if last["version"] == CLOCK:
+            result["pickerTiming"]["turnClock"] = turn_clock.summarize(calls, last["clockPolicy"])
+        if last["version"] in WORK:
             result["pickerTiming"]["work"] = search_work.summarize(calls)
         if last["version"] in EVIDENCE:
             result["pickerTiming"]["comparisons"] = picker_evidence.summarize(calls)
@@ -133,6 +146,8 @@ def summarize(plan, runs):
     config = load_json(base / "config.json")
     if digest(config) != plan["executionConfigDigest"]:
         raise ValueError("frozen configuration differs from plan")
+    option = "-Dforge.benchmark.turnClock="
+    policies = [arg[len(option):] for arg in config["javaCommand"] if arg.startswith(option)]
     attempts = parent_attempts(schedule, runs)
     games = []
     for slot in schedule["slots"]:
@@ -156,6 +171,15 @@ def summarize(plan, runs):
                                   object_pairs_hook=unique_fields)
         progress = read_progress(path, plan_id, slot, receipt["result"]["startingSeat"], terminal)
         last = progress["lastSnapshot"]
+        if last and policies != ([last["clockPolicy"]] if "clockPolicy" in last else []):
+            raise ValueError("progress clock disagrees with frozen command")
+        if last and policies and progress["pickerTiming"]["calls"]:
+            with (work / "child.jsonl").open("rb") as stream:
+                registration = json.loads(stream.readline(), object_pairs_hook=unique_fields)
+            properties = registration["participants"][0]["properties"]
+            if digest(properties) != config["propertiesDigest"]:
+                raise ValueError("unexpected clock profile")
+            turn_clock.check_profile(progress["pickerTiming"]["calls"], properties)
         window = process["launchToReapSeconds"] - process["launchToGameSeconds"]
         if last and last["elapsedNanos"] / 1e9 > window + 1e-6:
             raise ValueError("progress exceeds parent release window")

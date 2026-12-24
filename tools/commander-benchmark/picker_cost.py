@@ -4,6 +4,7 @@ from collections import Counter
 import picker_evidence
 import rollout_stages
 import search_work
+import turn_clock
 from resource_report import distribution
 
 FIELDS = {"mode", "requestedNanos", "budgetNanos", "limitNanos", "buildNanos", "firstNanos",
@@ -11,13 +12,17 @@ FIELDS = {"mode", "requestedNanos", "budgetNanos", "limitNanos", "buildNanos", "
 FIRST = {"SCORED", "REVALIDATION_FAILED", "TARGET_FAILED", "NO_SCORE", "ROLLOUT_LIMIT", "ERROR"}
 
 
-def measure(call, *, staged=False, evidence=False, work=False):
+def measure(call, *, staged=False, evidence=False, work=False, clock=None):
     """Reconstruct the second-candidate projection from the picker's actual clock readings."""
     fields = FIELDS | {"stages"} if staged else FIELDS
     if work and not (staged and evidence):
         raise ValueError("work requires stages and evidence")
     if evidence:
         fields = fields | {"evidence"}
+    if clock is not None:
+        if not work:
+            raise ValueError("clock requires work observations")
+        fields = fields | {"turnClock"}
     first_statuses = FIRST | {"AI_DEADLINE"} if staged else FIRST
     if (not isinstance(call, dict) or call.keys() != fields
             or call["mode"] not in {"MAIN", "ATTACK", "RESPOND", "END_STEP", "BLOCKED"}
@@ -32,8 +37,11 @@ def measure(call, *, staged=False, evidence=False, work=False):
     budget, limit = call["budgetNanos"], call["limitNanos"]
     build, first, check = call["buildNanos"], call["firstNanos"], call["checkNanos"]
     gate = call["gate"]
+    expected = 2 * budget if budget else None
+    if clock is not None:
+        expected = turn_clock.expected_limit(call, clock, budget)
     if (budget is not None and (build is None or budget > call["requestedNanos"])
-            or limit != (2 * budget if budget else None)
+            or limit != expected
             or (first is None and call["firstStatus"] is not None)
             or (first is not None and (limit is None or call["firstStatus"] not in first_statuses))
             or (first is None and call["rollouts"])
@@ -64,12 +72,7 @@ def measure(call, *, staged=False, evidence=False, work=False):
     return result
 
 
-def interval(row, previous, totals, turn, elapsed, *, staged=False, evidence=False, work=False):
-    """The cumulative seat counters must equal the previous counters plus exactly these returns."""
-    calls = row["pickerCalls"]
-    if not isinstance(calls, list):
-        raise ValueError("missing picker observations")
-    observed = [dict(measure(call, staged=staged, evidence=evidence, work=work), seat=row["seat"], turn=turn) for call in calls]
+def minimum_elapsed(observed, work, evidence):
     # The check includes build and first attempt. The projected second attempt need never run.
     minimum = 0
     for call in observed:
@@ -84,6 +87,17 @@ def interval(row, previous, totals, turn, elapsed, *, staged=False, evidence=Fal
             minimum += (start or 0) + (call["firstNanos"] or 0)
         if evidence:
             minimum += sum(a["nanos"] for a in call["evidence"]["attempts"][1:])
+    return minimum
+
+
+def interval(row, previous, totals, turn, elapsed, *, staged=False, evidence=False, work=False, clock=None):
+    """The cumulative seat counters must equal the previous counters plus exactly these returns."""
+    calls = row["pickerCalls"]
+    if not isinstance(calls, list):
+        raise ValueError("missing picker observations")
+    observed = [dict(measure(call, staged=staged, evidence=evidence, work=work, clock=clock),
+                     seat=row["seat"], turn=turn) for call in calls]
+    minimum = turn_clock.reconcile(observed, clock) if clock is not None else minimum_elapsed(observed, work, evidence)
     if minimum > elapsed:
         raise ValueError("picker observations exceed turn interval")
     reasons = Counter(call["reason"] for call in observed)

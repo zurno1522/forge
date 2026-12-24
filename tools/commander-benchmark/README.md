@@ -470,7 +470,7 @@ reading for that field. Divide by 1,000,000 for milliseconds.
 | Field | Meaning |
 | --- | --- |
 | `requestedNanos`, `budgetNanos` | Controller allowance on entry and effective soft budget after the AI session cap. Exhausted budgets report zero. |
-| `limitNanos` | Hard allowance for comparing a second candidate, twice the effective soft budget. |
+| `limitNanos` | Hard allowance for comparing a second candidate. Normally twice the soft budget, subject to V7 turn clipping below. |
 | `buildNanos` | Picker entry through candidate construction. Excludes earlier AI heuristics. |
 | `firstNanos`, `firstStatus` | Time for revalidation, targeting and any first rollout. Only `SCORED` produced a value. `ROLLOUT_LIMIT` means the playout hit its own deadline. |
 | `checkNanos` | Elapsed time since picker entry at the second-candidate check. Includes preparation and the first attempt. |
@@ -797,6 +797,37 @@ captured, completed attempts. An interrupted or truncated record
 cannot establish the cost of missing work. The first-challenger sample
 is limited to searches that admitted a challenger. No timing exists
 for alternatives skipped by the projection.
+
+### Compare the original and bounded turn clocks
+
+For a fresh development run, add **one** of these JVM options to
+`javaCommand` before freezing its configuration and plan. Use separate
+run roots and identical assignments. Both options select V7 progress
+with all V6 observations. Omitting both keeps the original behavior.
+
+* `-Dforge.benchmark.turnClock=reference` measures the full picker
+  duration while preserving the original extensions and debits.
+* `-Dforge.benchmark.turnClock=bounded` caps the soft and hard limits
+  after mode adjustments. Each controller shares its own remaining
+  allowance across all its picker calls on a global turn. The existing
+  AI deadline can shorten it further. A fresh turn restores the
+  allowance even on an opponent's turn.
+
+Run `python3 -B tools/commander-benchmark/progress_report.py PLAN RUNS`.
+Under `pickerTiming.calls[].turnClock`, compare `remainingNanos` at entry
+with `chargedNanos` and `elapsedNanos`. Bounded calls debit the full
+interval from picker entry through cleanup, including setup, copies
+and unsuccessful searches. This excludes surrounding heuristics and
+progress file writes. A running engine operation can finish late.
+The clock remains active if diagnostic output fails.
+
+The `pickerTiming.turnClock` summary counts deadlines above the remaining
+balance and hard extensions clipped below twice the soft budget.
+`pastHardLimitNanos` measures positive excess per call with a deadline.
+`pastTurnBudgetNanos` uses total actual picker time for each seat and
+turn with calls, including early returns. These measures can overlap.
+An interrupted game only contributes through the last complete snapshot.
+The separate budget report below retains its historical subtotal.
 
 ### Audit per-deck priority calls and the Monte Carlo turn clock
 
