@@ -823,3 +823,14 @@ before calculating either measure. The two denominators are independent.
 The report lists incomplete and excluded slots. It does not infer
 search demand from the number of priority calls or compare search cost
 across decks when only one received Monte Carlo.
+
+For each actual second-candidate admission, admittedChallengers
+retains the picker's original estimate (the first attempt's cost).
+Subtract only observed checks so far in that controller's current
+turn, including the current check, from the nominal allowance.
+alreadyPastTurnAllowance counts checks after that allowance.
+projectionExceedsTurnAllowance counts the remaining cases where the
+estimate would not fit even with that optimistic balance. Exact fits
+are allowed. Other admissions are undetermined because later work
+from prior calls is missing. This is a retrospective check of recorded
+timings. Changing the clock can change every subsequent choice.

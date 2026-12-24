@@ -2459,6 +2459,7 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    replays](Adaptive-Search-Budgeting.md#st5b--matched-replay-results).
    Confirmed a scored pair through a successful play. The sample
    cannot establish a new budget. [ST5c complete for design](Adaptive-Search-Budgeting.md#st5c--proposed-bounded-comparison-trial).
-   ST5d proposes an opt-in shorter horizon for two-line MAIN searches.
-   ST5e proposes a matched rotation after implementation and tests.
-   Both await the horizon decision.
+   The [equal-time audit](Adaptive-Search-Budgeting.md#st5c--equal-time-trial-decision)
+   found that the extended deadline can exceed the remaining turn
+   balance. ST5d.1 tests a common clock before ST5d.2 changes depth
+   or allocation. ST5e owns matched trials and cross-deck validation.

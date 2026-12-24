@@ -93,7 +93,13 @@
     "turnsOverBudget": 115,
     "gamesOverBudget": 64,
     "turnsStillOverAfterClipping": 21,
-    "maxObservedSubtotalNanos": 3974572398
+    "maxObservedSubtotalNanos": 3974572398,
+    "admittedChallengers": {
+      "total": 740,
+      "alreadyPastTurnAllowance": 2,
+      "projectionExceedsTurnAllowance": 21,
+      "undetermined": 717
+    }
   },
   "decisionBudgetMs": 450,
   "decks": {

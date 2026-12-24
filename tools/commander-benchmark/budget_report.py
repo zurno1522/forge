@@ -22,19 +22,35 @@ def turn_costs(games, turn_ms):
     exceeded = set()
     maximum = None
     clipped = 0
+    admitted = past = projected = 0
     for identity, calls in intervals.items():
-        checks = [(c["checkNanos"], c["limitNanos"]) for c in calls if c["checkNanos"] is not None]
-        observed = sum(elapsed for elapsed, _ in checks)
-        if checks:
+        observed = capped = 0
+        for call in calls:
+            check = call["checkNanos"]
+            if check is None:
+                continue
+            observed += check
+            capped += min(check, call["limitNanos"])
             maximum = max(maximum or 0, observed)
+            # Ignore all time after previous checks, giving the current call
+            # the most favorable possible balance. Keep the native estimate.
+            if call["gate"] == "ALLOWED":
+                admitted += 1
+                if observed > allowance:
+                    past += 1
+                elif observed + call["firstNanos"] > allowance:
+                    projected += 1
         if observed > allowance:
             exceeded.add(identity)
-            if sum(min(elapsed, limit) for elapsed, limit in checks) > allowance:
+            if capped > allowance:
                 clipped += 1
     return {"games": len(games), "callsByMode": dict(routes), "turnsWithReturns": len(intervals),
             "turnsOverBudget": len(exceeded), "gamesOverBudget": len({k[0] for k in exceeded}),
             "turnsStillOverAfterClipping": clipped,
-            "maxObservedSubtotalNanos": maximum}
+            "maxObservedSubtotalNanos": maximum,
+            "admittedChallengers": {"total": admitted, "alreadyPastTurnAllowance": past,
+                                   "projectionExceedsTurnAllowance": projected,
+                                   "undetermined": admitted - past - projected}}
 
 
 def compare(plan, report, turn_ms):

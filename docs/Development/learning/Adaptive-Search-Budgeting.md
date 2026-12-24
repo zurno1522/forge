@@ -50,7 +50,7 @@ time. This work gives no training permission.
    and engine cleanup. Charge setup, copying, follow-up play, scoring,
    interrupted work and cleanup. Never refresh a parent deadline.
 2. Estimate complexity from information available to the acting pilot
-   before play. Begin with mode, offered width and configured play cap.
+   before play. Begin with mode and offered width. Record the configured play cap separately.
    Keep measured cost separate from strategic importance. A short
    lethal line can matter more than a long token interaction. Calibrate
    on development data before fixing any thresholds.
@@ -478,7 +478,7 @@ trial would obscure the effect of the new budget.
 
 ### ST5c follow-up · Equal time across decks
 
-**Selected before ST5d.** The owner wants equal time across deck
+**Complete for the offline review.** The owner wants equal time across deck
 strategies. Check the existing clock and search-depth rules against the
 ST68 development data. Reconcile the nominal budgets, summarize priority
 entries by scheduled deck in complete all-heuristic rotations, and
@@ -537,3 +537,61 @@ medians and both turn counts directly from raw snapshots and registered
 commanders. Reader tests exercise rotation, missing terminal evidence,
 different seats, exact fits and lateness. The analysis leaves gameplay
 and campaign receipts unchanged.
+
+### ST5c · Equal-time trial decision
+
+The same turn allowance applies to every Monte Carlo controller. Its
+balance resets on each new global turn, including an opponent's turn,
+and is shared across that controller's decisions on that turn. This
+does not promise identical CPU use, numbers of decisions or total
+time per game. Preserve the 2,000 ms profile setting and the existing
+outer AI and game limits. Do not award extra milliseconds for deck
+identity, commander, archetype, inferred combo potential, card prices,
+bracket or configured playout length. The last value can itself depend
+on the deck. Treat it as a diagnostic, never a proxy for entitlement.
+
+**Retrospective check.** Of 740 admitted challengers in the 110
+verified Monte Carlo games, two admission checks were already past the
+turn allowance based on the observed subtotal. Another 21 projections
+would have exceeded the balance even ignoring all time after prior
+checks. The other 717 remain uncertain. This uses the same first-line
+estimate as the original picker. It does not measure how long those
+challengers actually needed. Enforcing a turn balance alone can
+reduce comparisons. Evaluate the cost of that constraint separately.
+
+**Revised order.** This supersedes the earlier plan to test a shorter
+horizon and a changed clock in one step.
+
+1. **ST5d.1 next, common clock.** Implement an opt-in limit that clips
+   the final extended deadline to the remaining turn and AI allowance
+   after any mode adjustment. Apply it to each participating controller
+   and route. Include setup, copying, interrupted calls and cleanup in
+   elapsed search charges. Keep ongoing engine work safe and explicitly
+   report any excess. At 300 ms remaining a twofold extension or end
+   step can never authorize 600 ms. A new decision on that same turn
+   inherits the debited balance. Test equality, exhaustion, reset,
+   different controllers, modes, and identical positions under all
+   deck plans. Compare to the original clock with unchanged horizon.
+2. **ST5d.2, allocation and depth.** With the same outer limits in both
+   arms, test a first pair with carryover, then iterative deepening as
+   a separate increment. The one-choice horizon is a feasibility
+   probe. Retain the last complete pair for deeper rounds. Test
+   position-based allocation separately, using observable facts such
+   as offered choices, legal targets or attackers and defenders.
+   A forced decision should spend little even in a combo deck. A
+   consequential combat decision must have access to the same remaining
+   time as a spell decision. Do not use observed future costs for allocation.
+3. **ST5e, matched trials.** Keep the ST5c seat rotation and compare
+   one change at a time. Report timeouts, scored comparisons, number
+   of decisions, passes, bypassed searches and latency. The Doctor
+   role alone cannot establish fairness across strategies. Before
+   generalizing, schedule each deck in the Monte Carlo role with
+   the same policy, opponents, seed blocks and seat rotation. Review
+   attack refinement in a separately identified workload since the
+   existing benchmark disables it. Do not combine those results with
+   the original campaign.
+
+The reference picker, heuristic opponents, game timers and held-out
+assignments remain unchanged. The deck-specific 6/14 cap is a
+baseline behavior. The eventual depth experiment must use the same
+horizon rule across strategies and compare like-for-like horizons.

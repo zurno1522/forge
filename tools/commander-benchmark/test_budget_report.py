@@ -6,7 +6,8 @@ from test_schedule import pod_plan
 
 
 def search(turn, elapsed, limit, seat=1):
-    return dict(turn=turn, seat=seat, mode="MAIN", checkNanos=elapsed, limitNanos=limit)
+    return dict(turn=turn, seat=seat, mode="MAIN", checkNanos=elapsed, limitNanos=limit,
+                gate="NOT_REACHED" if elapsed is None else "TIME")
 
 
 class BudgetReportTest(unittest.TestCase):
@@ -24,6 +25,18 @@ class BudgetReportTest(unittest.TestCase):
         self.assertEqual(result["turnsStillOverAfterClipping"], 1)
         self.assertEqual(result["gamesOverBudget"], 1)
         self.assertEqual(result["maxObservedSubtotalNanos"], 2_100_000)
+
+    def test_same_projection_at_and_past_turn_balance_distinguishes_late_admission(self):
+        # A previous decision used at least 1.4 ms of a 2 ms allowance.
+        # The challenger costs are unknown. Only the admission projection can be tested.
+        calls = []
+        for turn, at, estimate in [(1, 350_000, 250_000), (2, 350_000, 250_001), (3, 600_001, 100_000)]:
+            calls.extend([search(turn, 1_400_000, 900_000),
+                          dict(search(turn, at, 900_000), gate="ALLOWED", firstNanos=estimate)])
+        result = turn_costs({"one": calls}, 2)
+        self.assertEqual(result["admittedChallengers"], {
+            "total": 3, "alreadyPastTurnAllowance": 1,
+            "projectionExceedsTurnAllowance": 1, "undetermined": 1})
 
     def test_entries_follow_deck_rotation_and_require_a_complete_control_block_only(self):
         plan = pod_plan()
