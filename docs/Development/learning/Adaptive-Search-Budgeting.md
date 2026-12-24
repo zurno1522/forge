@@ -1245,3 +1245,86 @@ each had 37 permanents, 12 creatures and two options, yet median
 attempts took 209, 85 and 468 ms. These were different positions
 and routes. ST5d.2c should separate follow-up work, phase and
 trigger activity before using board counts to allocate time.
+
+#### Hidden draw sensitivity and pruning
+
+**High-variance check.** The early live positions showed little
+variation. Add a separate constructed stress case, never pooled with
+Commander. Compare a fixed Rumbling Baloth with Collected Company in
+second main using four Forests, 30 cards left and 3, 5, 7 or 9
+Leatherback Baloths among Forests. Use three seed streams per
+composition and 100 unpruned rounds. Compare disjoint groups through
+50 and pruning through six. Treat the three repetitions as repeated
+samples of four test positions. Verify both plays score each round
+and the 100-round selection matches the picker. Neither score ordering
+nor agreement measures long-term play quality.
+
+The [stress-case data](../assessments/F4-E4-T5/convergence-variance.json)
+use the two options in that order. Collected Company can put up to
+two eligible creatures among the top six cards onto the battlefield.
+Rumbling Baloth is the fixed heuristic baseline. These are constructed
+four-player positions with four Forests per player, no other starting
+permanents and no opponent cards in hand. The other libraries contain
+30 Forests each. Each search samples new hidden worlds from one
+position. The cap of 100 was set directly in the isolated study,
+outside the normal profile range.
+
+**Convergence.** Over 12 runs of 100 rounds, every one of the 2,400
+attempts scored. Nine runs changed choice at least once, with 38
+changes over 1,188 successive round transitions. Seven changed
+ranking. Eight runs had settled on their eventual recommendation
+by round six, ten by round 20 and eleven by round 50. The last switch
+occurred at round 64. At round ten all 12 happened to match round
+100, yet four later switched away and back. A match at a single
+checkpoint can overstate stability.
+
+**Decision repeatability.** Each cell is the percentage of two
+disjoint groups from the same 100 rounds returning the same choice.
+Use 200 randomized splits per run and sample size, maintaining the
+pairing across options. Each column averages the three seed streams
+for that library. With 50 samples per group, the groups are exact
+complements. The splits share data and cannot be treated as hundreds
+of independent games. Even the 100-round recommendation differed
+across seeds in the five-hit case.
+
+| Samples per option per group | 3 hits | 5 hits | 7 hits | 9 hits | Overall |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 76.8% | 57.5% | 54.0% | 54.3% | 60.7% |
+| 2 | 63.8% | 52.5% | 57.8% | 73.0% | 61.8% |
+| 4 | 65.0% | 50.8% | 66.7% | 91.0% | 68.4% |
+| 6 | 72.0% | 52.5% | 72.3% | 96.0% | 73.2% |
+| 10 | 85.0% | 52.2% | 81.3% | 99.2% | 79.4% |
+| 20 | 92.7% | 53.7% | 95.7% | 100% | 85.5% |
+| 50 | 100% | 46.0% | 99.8% | 100% | 86.5% |
+
+**Pruning.** The default rule can begin after two samples. It
+compares the leader's mean advantage with a threshold using the
+estimated standard error of the paired differences. Two samples can
+give an unrepresentative estimate of variability. In six runs the
+rule removed an option. In one of those six it removed the option
+that won at the same six-round horizon with pruning disabled.
+
+Run 7 had seven hits in 30 cards. The rule dropped Collected Company
+after two rounds. Without pruning, that spell became preferred at
+round five, lost the lead at 13 and regained it at 17 through round
+100. The ordinary picker reproduced the result on a fresh fixture
+with the same random stream. Pruning produced four attempts and
+selected Rumbling Baloth. With pruning disabled, both 12 and 200
+attempts selected Collected Company.
+
+**Verification.** Rebuilt each position for all three stock-picker
+conditions, with the local time budget disabled in all three.
+The random generator immediately before search used seed
+`34000 + 100 × hits + trial`, trials one through three. Each replay
+matched its corresponding recommendation, and all pruning sets
+matched, across 36 checks. Of three disagreements between pruned
+six and unpruned 100, two occurred without any pruning. They came
+from additional samples. No optimal play or win rate is established.
+
+**Priority after review.** Keep the live two-option allocation test
+separate. Insert ST5d.2d.2 before any change to pruning or the final
+budget. Compare the existing rule with delayed pruning and no pruning
+at equal horizons on fresh development positions. Report same-horizon
+reversals, total work and interruptions separately. Include both
+uncertain draws and lower-variance alternatives. Preserve all parent
+deadlines. ST5e owns independent deck, seed and seat validation.

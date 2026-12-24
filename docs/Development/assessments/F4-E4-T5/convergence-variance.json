@@ -1,0 +1,105 @@
+{
+  "encoding": "Zero-based candidate indices. Each digit of selected is the preferred option after that complete round. Shadow uses the six-round pruning policy, repeating its final index if it stopped early. Rank changes are indexed by round starting at one. Each rank counts strictly higher adjusted means. droppedAt is the first pruning round per option or null. agreement gives matching pairs of disjoint samples out of 200 splits per sample size.",
+  "scope": "Constructed stress case. Rumbling Baloth index 0, Collected Company index 1. Three sample streams for each library composition. Stock picker replays bypass local time limits.",
+  "summary": {
+    "complete": 12,
+    "options": 24,
+    "dropped": 6,
+    "callsWithDrops": 6,
+    "flips": 38,
+    "lostSix": [
+      7
+    ],
+    "lostFinal": [
+      7
+    ],
+    "diffAtSix": [
+      7
+    ],
+    "diffAtEnd": [
+      4,
+      6,
+      7
+    ],
+    "checkpoints": {
+      "1": {
+        "sameChoice": 6,
+        "sameRankVector": 7,
+        "choiceStableToEnd": 3,
+        "ranksStableToEnd": 5
+      },
+      "2": {
+        "sameChoice": 8,
+        "sameRankVector": 9,
+        "choiceStableToEnd": 5,
+        "ranksStableToEnd": 5
+      },
+      "4": {
+        "sameChoice": 7,
+        "sameRankVector": 8,
+        "choiceStableToEnd": 5,
+        "ranksStableToEnd": 5
+      },
+      "6": {
+        "sameChoice": 10,
+        "sameRankVector": 10,
+        "choiceStableToEnd": 8,
+        "ranksStableToEnd": 8
+      },
+      "10": {
+        "sameChoice": 12,
+        "sameRankVector": 12,
+        "choiceStableToEnd": 8,
+        "ranksStableToEnd": 8
+      },
+      "20": {
+        "sameChoice": 10,
+        "sameRankVector": 10,
+        "choiceStableToEnd": 10,
+        "ranksStableToEnd": 10
+      },
+      "50": {
+        "sameChoice": 11,
+        "sameRankVector": 11,
+        "choiceStableToEnd": 11,
+        "ranksStableToEnd": 11
+      },
+      "100": {
+        "sameChoice": 12,
+        "sameRankVector": 12,
+        "choiceStableToEnd": 12,
+        "ranksStableToEnd": 12
+      }
+    },
+    "splitAgreement": {
+      "1": 0.6066666666666667,
+      "2": 0.6179166666666667,
+      "4": 0.68375,
+      "6": 0.7320833333333333,
+      "10": 0.7941666666666667,
+      "20": 0.855,
+      "50": 0.8645833333333334
+    }
+  },
+  "sourceHashes": {
+    "VarianceProbe.java": "5d2beb29490488098e1c32338efd021de2f74a9f7423084e94156ed94865f26f",
+    "PruningReplay.java": "dc0e9848ab87ce928f863cf7d79c0b05dc60e5471b9cd44795e750c85a30e617",
+    "variance.log": "ffd1f92cda3e87bf89ed65437936b4d905e9927bfb466f8e113adc93332c2a0b",
+    "replay.log": "b293be8e81eaf4265ea97c60bbf375affddb43a1477fcd68e813efcac9acdd26",
+    "varsrc/FlatMonteCarloPicker.java": "cab43b7d1cac165b76b8251695b07a0864d433313ff04d0db3da043e07f1675d"
+  },
+  "calls": [
+    {"id": 1, "turn": 1, "candidates": 2, "permanents": 16, "creatures": 0, "selected": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "shadowSelected": "000000", "droppedAt": [null, 2], "agreement": {"1": 170, "2": 130, "4": 140, "6": 164, "10": 179, "20": 196, "50": 200}, "hits": 3, "trial": 1, "elapsedNanos": 12587723655, "stockReplay": [{"prune": true, "roundLimit": 6, "chosen": 0, "rollouts": 4, "dropped": [1]}, {"prune": false, "roundLimit": 6, "chosen": 0, "rollouts": 12, "dropped": []}, {"prune": false, "roundLimit": 100, "chosen": 0, "rollouts": 200, "dropped": []}], "rankChanges": {"1": [0, 1]}},
+    {"id": 2, "turn": 1, "candidates": 2, "permanents": 16, "creatures": 0, "selected": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "shadowSelected": "000000", "droppedAt": [null, null], "agreement": {"1": 144, "2": 109, "4": 126, "6": 140, "10": 172, "20": 177, "50": 200}, "hits": 3, "trial": 2, "elapsedNanos": 4901936193, "stockReplay": [{"prune": true, "roundLimit": 6, "chosen": 0, "rollouts": 12, "dropped": []}, {"prune": false, "roundLimit": 6, "chosen": 0, "rollouts": 12, "dropped": []}, {"prune": false, "roundLimit": 100, "chosen": 0, "rollouts": 200, "dropped": []}], "rankChanges": {"1": [0, 1]}},
+    {"id": 3, "turn": 1, "candidates": 2, "permanents": 16, "creatures": 0, "selected": "1111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "shadowSelected": "111100", "droppedAt": [null, null], "agreement": {"1": 147, "2": 144, "4": 124, "6": 128, "10": 159, "20": 183, "50": 200}, "hits": 3, "trial": 3, "elapsedNanos": 3497777693, "stockReplay": [{"prune": true, "roundLimit": 6, "chosen": 0, "rollouts": 12, "dropped": []}, {"prune": false, "roundLimit": 6, "chosen": 0, "rollouts": 12, "dropped": []}, {"prune": false, "roundLimit": 100, "chosen": 0, "rollouts": 200, "dropped": []}], "rankChanges": {"1": [1, 0], "5": [0, 1]}},
+    {"id": 4, "turn": 1, "candidates": 2, "permanents": 16, "creatures": 0, "selected": "0000000011010000000000110000111011111100001100000011110111001001111111111111111111111111111111111111", "shadowSelected": "000000", "droppedAt": [null, null], "agreement": {"1": 114, "2": 113, "4": 101, "6": 97, "10": 107, "20": 84, "50": 78}, "hits": 5, "trial": 1, "elapsedNanos": 3571988037, "stockReplay": [{"prune": true, "roundLimit": 6, "chosen": 0, "rollouts": 12, "dropped": []}, {"prune": false, "roundLimit": 6, "chosen": 0, "rollouts": 12, "dropped": []}, {"prune": false, "roundLimit": 100, "chosen": 1, "rollouts": 200, "dropped": []}], "rankChanges": {"1": [0, 1], "9": [1, 0], "11": [0, 1], "12": [1, 0], "13": [0, 1], "23": [1, 0], "25": [0, 1], "29": [1, 0], "32": [0, 1], "33": [1, 0], "39": [0, 1], "43": [1, 0], "45": [0, 1], "51": [1, 0], "55": [0, 1], "56": [1, 0], "59": [0, 1], "61": [1, 0], "62": [0, 1], "64": [1, 0]}},
+    {"id": 5, "turn": 1, "candidates": 2, "permanents": 16, "creatures": 0, "selected": "1111111111000001100000111111111111111111111111111111111111111111111111111111111111111111111111111111", "shadowSelected": "111111", "droppedAt": [2, null], "agreement": {"1": 108, "2": 97, "4": 107, "6": 121, "10": 122, "20": 145, "50": 198}, "hits": 5, "trial": 2, "elapsedNanos": 3318561327, "stockReplay": [{"prune": true, "roundLimit": 6, "chosen": 1, "rollouts": 4, "dropped": [0]}, {"prune": false, "roundLimit": 6, "chosen": 1, "rollouts": 12, "dropped": []}, {"prune": false, "roundLimit": 100, "chosen": 1, "rollouts": 200, "dropped": []}], "rankChanges": {"1": [1, 0], "11": [0, 1], "16": [1, 0], "18": [0, 1], "23": [1, 0]}},
+    {"id": 6, "turn": 1, "candidates": 2, "permanents": 16, "creatures": 0, "selected": "0000011100000001101000000000000000000000000000000000000000000000000000000000000000000000000000000000", "shadowSelected": "000001", "droppedAt": [null, null], "agreement": {"1": 123, "2": 105, "4": 97, "6": 97, "10": 84, "20": 93, "50": 0}, "hits": 5, "trial": 3, "elapsedNanos": 3330723781, "stockReplay": [{"prune": true, "roundLimit": 6, "chosen": 1, "rollouts": 12, "dropped": []}, {"prune": false, "roundLimit": 6, "chosen": 1, "rollouts": 12, "dropped": []}, {"prune": false, "roundLimit": 100, "chosen": 0, "rollouts": 200, "dropped": []}], "rankChanges": {"1": [1, 0], "2": [0, 1], "6": [1, 0], "9": [0, 1], "16": [1, 0], "18": [0, 1], "19": [1, 0], "20": [0, 1]}},
+    {"id": 7, "turn": 1, "candidates": 2, "permanents": 16, "creatures": 0, "selected": "0000111111110000111111111111111111111111111111111111111111111111111111111111111111111111111111111111", "shadowSelected": "000000", "droppedAt": [null, 2], "agreement": {"1": 104, "2": 117, "4": 125, "6": 153, "10": 162, "20": 192, "50": 200}, "hits": 7, "trial": 1, "elapsedNanos": 3231041677, "stockReplay": [{"prune": true, "roundLimit": 6, "chosen": 0, "rollouts": 4, "dropped": [1]}, {"prune": false, "roundLimit": 6, "chosen": 1, "rollouts": 12, "dropped": []}, {"prune": false, "roundLimit": 100, "chosen": 1, "rollouts": 200, "dropped": []}], "rankChanges": {"1": [0, 1], "4": [1, 0], "13": [0, 1], "17": [1, 0]}},
+    {"id": 8, "turn": 1, "candidates": 2, "permanents": 16, "creatures": 0, "selected": "0111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111", "shadowSelected": "011111", "droppedAt": [6, null], "agreement": {"1": 104, "2": 122, "4": 151, "6": 144, "10": 172, "20": 197, "50": 200}, "hits": 7, "trial": 2, "elapsedNanos": 3181958607, "stockReplay": [{"prune": true, "roundLimit": 6, "chosen": 1, "rollouts": 12, "dropped": [0]}, {"prune": false, "roundLimit": 6, "chosen": 1, "rollouts": 12, "dropped": []}, {"prune": false, "roundLimit": 100, "chosen": 1, "rollouts": 200, "dropped": []}], "rankChanges": {"1": [1, 0]}},
+    {"id": 9, "turn": 1, "candidates": 2, "permanents": 16, "creatures": 0, "selected": "1110111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111", "shadowSelected": "111011", "droppedAt": [null, null], "agreement": {"1": 116, "2": 108, "4": 124, "6": 137, "10": 154, "20": 185, "50": 199}, "hits": 7, "trial": 3, "elapsedNanos": 4221249645, "stockReplay": [{"prune": true, "roundLimit": 6, "chosen": 1, "rollouts": 12, "dropped": []}, {"prune": false, "roundLimit": 6, "chosen": 1, "rollouts": 12, "dropped": []}, {"prune": false, "roundLimit": 100, "chosen": 1, "rollouts": 200, "dropped": []}], "rankChanges": {"1": [1, 0], "4": [0, 1], "5": [1, 0]}},
+    {"id": 10, "turn": 1, "candidates": 2, "permanents": 16, "creatures": 0, "selected": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111", "shadowSelected": "111111", "droppedAt": [2, null], "agreement": {"1": 106, "2": 143, "4": 186, "6": 195, "10": 199, "20": 200, "50": 200}, "hits": 9, "trial": 1, "elapsedNanos": 2755752313, "stockReplay": [{"prune": true, "roundLimit": 6, "chosen": 1, "rollouts": 4, "dropped": [0]}, {"prune": false, "roundLimit": 6, "chosen": 1, "rollouts": 12, "dropped": []}, {"prune": false, "roundLimit": 100, "chosen": 1, "rollouts": 200, "dropped": []}], "rankChanges": {"1": [1, 0]}},
+    {"id": 11, "turn": 1, "candidates": 2, "permanents": 16, "creatures": 0, "selected": "0111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111", "shadowSelected": "011111", "droppedAt": [3, null], "agreement": {"1": 112, "2": 145, "4": 186, "6": 194, "10": 198, "20": 200, "50": 200}, "hits": 9, "trial": 2, "elapsedNanos": 3088219882, "stockReplay": [{"prune": true, "roundLimit": 6, "chosen": 1, "rollouts": 6, "dropped": [0]}, {"prune": false, "roundLimit": 6, "chosen": 1, "rollouts": 12, "dropped": []}, {"prune": false, "roundLimit": 100, "chosen": 1, "rollouts": 200, "dropped": []}], "rankChanges": {"1": [1, 0]}},
+    {"id": 12, "turn": 1, "candidates": 2, "permanents": 16, "creatures": 0, "selected": "0000011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111", "shadowSelected": "000001", "droppedAt": [null, null], "agreement": {"1": 108, "2": 150, "4": 174, "6": 187, "10": 198, "20": 200, "50": 200}, "hits": 9, "trial": 3, "elapsedNanos": 3158274759, "stockReplay": [{"prune": true, "roundLimit": 6, "chosen": 1, "rollouts": 12, "dropped": []}, {"prune": false, "roundLimit": 6, "chosen": 1, "rollouts": 12, "dropped": []}, {"prune": false, "roundLimit": 100, "chosen": 1, "rollouts": 200, "dropped": []}], "rankChanges": {"1": [0, 1], "2": [1, 0], "3": [0, 1], "6": [1, 0]}}
+  ]
+}
