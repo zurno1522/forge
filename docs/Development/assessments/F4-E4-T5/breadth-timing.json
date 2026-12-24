@@ -1,0 +1,2134 @@
+{
+  "scope": "Observed first round only. Times in ns from entry. Chosen index starts at 1. Group summaries cover only paired recommendations. Per-call rows include other outcomes.",
+  "sourcePlan": "1a02dc94faaf25fdee89f52a59b11c6f507a27073ae780e28c6675928c7ac994",
+  "sourceSha256": "5c28da6fa375833024b091e8d99f6902765ab02f099d4f1816642a9bd43a04a5",
+  "groups": {
+    "END_STEP2": {
+      "count": 1,
+      "afterTwo": 0,
+      "medianPassNanos": 1679662086,
+      "fixedMs": {
+        "900": {
+          "pair": 0,
+          "attempted": 0,
+          "full": 0,
+          "reservedFull": 0,
+          "chosenMissing": 1,
+          "reservedChosenMissing": 1,
+          "laterMissing": 0,
+          "exhausted": 0
+        },
+        "1500": {
+          "pair": 0,
+          "attempted": 0,
+          "full": 0,
+          "reservedFull": 0,
+          "chosenMissing": 0,
+          "reservedChosenMissing": 1,
+          "laterMissing": 0,
+          "exhausted": 0
+        },
+        "2000": {
+          "pair": 1,
+          "attempted": 1,
+          "full": 1,
+          "reservedFull": 1,
+          "chosenMissing": 0,
+          "reservedChosenMissing": 0,
+          "laterMissing": 0,
+          "exhausted": 0
+        },
+        "5000": {
+          "pair": 1,
+          "attempted": 1,
+          "full": 1,
+          "reservedFull": 1,
+          "chosenMissing": 0,
+          "reservedChosenMissing": 0,
+          "laterMissing": 0,
+          "exhausted": 0
+        }
+      },
+      "turnClipped900": {
+        "pair": 0,
+        "attempted": 0,
+        "full": 0,
+        "reservedFull": 0,
+        "chosenMissing": 1,
+        "reservedChosenMissing": 1,
+        "laterMissing": 0,
+        "exhausted": 1
+      }
+    },
+    "LAND2": {
+      "count": 9,
+      "afterTwo": 0,
+      "medianPassNanos": 1299995695,
+      "fixedMs": {
+        "900": {
+          "pair": 2,
+          "attempted": 2,
+          "full": 2,
+          "reservedFull": 2,
+          "chosenMissing": 4,
+          "reservedChosenMissing": 7,
+          "laterMissing": 0,
+          "exhausted": 0
+        },
+        "1500": {
+          "pair": 5,
+          "attempted": 5,
+          "full": 5,
+          "reservedFull": 5,
+          "chosenMissing": 3,
+          "reservedChosenMissing": 4,
+          "laterMissing": 0,
+          "exhausted": 0
+        },
+        "2000": {
+          "pair": 6,
+          "attempted": 6,
+          "full": 6,
+          "reservedFull": 6,
+          "chosenMissing": 3,
+          "reservedChosenMissing": 3,
+          "laterMissing": 0,
+          "exhausted": 0
+        },
+        "5000": {
+          "pair": 8,
+          "attempted": 8,
+          "full": 8,
+          "reservedFull": 8,
+          "chosenMissing": 0,
+          "reservedChosenMissing": 1,
+          "laterMissing": 0,
+          "exhausted": 0
+        }
+      },
+      "turnClipped900": {
+        "pair": 1,
+        "attempted": 1,
+        "full": 1,
+        "reservedFull": 1,
+        "chosenMissing": 5,
+        "reservedChosenMissing": 8,
+        "laterMissing": 0,
+        "exhausted": 1
+      }
+    },
+    "LAND3+": {
+      "count": 8,
+      "afterTwo": 0,
+      "medianPassNanos": 2223665313.0,
+      "fixedMs": {
+        "900": {
+          "pair": 2,
+          "attempted": 0,
+          "full": 0,
+          "reservedFull": 0,
+          "chosenMissing": 2,
+          "reservedChosenMissing": 8,
+          "laterMissing": 0,
+          "exhausted": 0
+        },
+        "1500": {
+          "pair": 5,
+          "attempted": 2,
+          "full": 2,
+          "reservedFull": 2,
+          "chosenMissing": 0,
+          "reservedChosenMissing": 6,
+          "laterMissing": 0,
+          "exhausted": 0
+        },
+        "2000": {
+          "pair": 6,
+          "attempted": 3,
+          "full": 3,
+          "reservedFull": 2,
+          "chosenMissing": 0,
+          "reservedChosenMissing": 6,
+          "laterMissing": 0,
+          "exhausted": 0
+        },
+        "5000": {
+          "pair": 8,
+          "attempted": 8,
+          "full": 8,
+          "reservedFull": 8,
+          "chosenMissing": 0,
+          "reservedChosenMissing": 0,
+          "laterMissing": 0,
+          "exhausted": 0
+        }
+      },
+      "turnClipped900": {
+        "pair": 1,
+        "attempted": 0,
+        "full": 0,
+        "reservedFull": 0,
+        "chosenMissing": 3,
+        "reservedChosenMissing": 8,
+        "laterMissing": 0,
+        "exhausted": 0
+      }
+    },
+    "MAIN2": {
+      "count": 20,
+      "afterTwo": 0,
+      "medianPassNanos": 923418757.5,
+      "fixedMs": {
+        "900": {
+          "pair": 10,
+          "attempted": 10,
+          "full": 10,
+          "reservedFull": 9,
+          "chosenMissing": 5,
+          "reservedChosenMissing": 9,
+          "laterMissing": 0,
+          "exhausted": 0
+        },
+        "1500": {
+          "pair": 17,
+          "attempted": 17,
+          "full": 17,
+          "reservedFull": 17,
+          "chosenMissing": 0,
+          "reservedChosenMissing": 2,
+          "laterMissing": 0,
+          "exhausted": 0
+        },
+        "2000": {
+          "pair": 18,
+          "attempted": 18,
+          "full": 18,
+          "reservedFull": 18,
+          "chosenMissing": 0,
+          "reservedChosenMissing": 1,
+          "laterMissing": 0,
+          "exhausted": 0
+        },
+        "5000": {
+          "pair": 20,
+          "attempted": 20,
+          "full": 20,
+          "reservedFull": 20,
+          "chosenMissing": 0,
+          "reservedChosenMissing": 0,
+          "laterMissing": 0,
+          "exhausted": 0
+        }
+      },
+      "turnClipped900": {
+        "pair": 3,
+        "attempted": 3,
+        "full": 3,
+        "reservedFull": 3,
+        "chosenMissing": 16,
+        "reservedChosenMissing": 17,
+        "laterMissing": 0,
+        "exhausted": 13
+      }
+    },
+    "MAIN3+": {
+      "count": 27,
+      "afterTwo": 12,
+      "medianPassNanos": 2016386106,
+      "fixedMs": {
+        "900": {
+          "pair": 16,
+          "attempted": 3,
+          "full": 3,
+          "reservedFull": 3,
+          "chosenMissing": 16,
+          "reservedChosenMissing": 24,
+          "laterMissing": 11,
+          "exhausted": 0
+        },
+        "1500": {
+          "pair": 20,
+          "attempted": 6,
+          "full": 6,
+          "reservedFull": 6,
+          "chosenMissing": 11,
+          "reservedChosenMissing": 19,
+          "laterMissing": 8,
+          "exhausted": 0
+        },
+        "2000": {
+          "pair": 21,
+          "attempted": 13,
+          "full": 12,
+          "reservedFull": 9,
+          "chosenMissing": 6,
+          "reservedChosenMissing": 16,
+          "laterMissing": 5,
+          "exhausted": 0
+        },
+        "5000": {
+          "pair": 27,
+          "attempted": 20,
+          "full": 19,
+          "reservedFull": 19,
+          "chosenMissing": 2,
+          "reservedChosenMissing": 7,
+          "laterMissing": 2,
+          "exhausted": 0
+        }
+      },
+      "turnClipped900": {
+        "pair": 4,
+        "attempted": 0,
+        "full": 0,
+        "reservedFull": 0,
+        "chosenMissing": 25,
+        "reservedChosenMissing": 27,
+        "laterMissing": 12,
+        "exhausted": 15
+      }
+    },
+    "RESPOND2": {
+      "count": 9,
+      "afterTwo": 0,
+      "medianPassNanos": 879397349,
+      "fixedMs": {
+        "900": {
+          "pair": 5,
+          "attempted": 5,
+          "full": 5,
+          "reservedFull": 5,
+          "chosenMissing": 2,
+          "reservedChosenMissing": 4,
+          "laterMissing": 0,
+          "exhausted": 0
+        },
+        "1500": {
+          "pair": 6,
+          "attempted": 6,
+          "full": 6,
+          "reservedFull": 5,
+          "chosenMissing": 1,
+          "reservedChosenMissing": 3,
+          "laterMissing": 0,
+          "exhausted": 0
+        },
+        "2000": {
+          "pair": 8,
+          "attempted": 8,
+          "full": 8,
+          "reservedFull": 7,
+          "chosenMissing": 0,
+          "reservedChosenMissing": 2,
+          "laterMissing": 0,
+          "exhausted": 0
+        },
+        "5000": {
+          "pair": 9,
+          "attempted": 9,
+          "full": 9,
+          "reservedFull": 9,
+          "chosenMissing": 0,
+          "reservedChosenMissing": 0,
+          "laterMissing": 0,
+          "exhausted": 0
+        }
+      },
+      "turnClipped900": {
+        "pair": 3,
+        "attempted": 3,
+        "full": 3,
+        "reservedFull": 3,
+        "chosenMissing": 5,
+        "reservedChosenMissing": 6,
+        "laterMissing": 0,
+        "exhausted": 4
+      }
+    },
+    "allWide": {
+      "count": 35,
+      "afterTwo": 12,
+      "medianPassNanos": 2211738403,
+      "fixedMs": {
+        "900": {
+          "pair": 18,
+          "attempted": 3,
+          "full": 3,
+          "reservedFull": 3,
+          "chosenMissing": 18,
+          "reservedChosenMissing": 32,
+          "laterMissing": 11,
+          "exhausted": 0
+        },
+        "1500": {
+          "pair": 25,
+          "attempted": 8,
+          "full": 8,
+          "reservedFull": 8,
+          "chosenMissing": 11,
+          "reservedChosenMissing": 25,
+          "laterMissing": 8,
+          "exhausted": 0
+        },
+        "2000": {
+          "pair": 27,
+          "attempted": 16,
+          "full": 15,
+          "reservedFull": 11,
+          "chosenMissing": 6,
+          "reservedChosenMissing": 22,
+          "laterMissing": 5,
+          "exhausted": 0
+        },
+        "5000": {
+          "pair": 35,
+          "attempted": 28,
+          "full": 27,
+          "reservedFull": 27,
+          "chosenMissing": 2,
+          "reservedChosenMissing": 7,
+          "laterMissing": 2,
+          "exhausted": 0
+        }
+      },
+      "turnClipped900": {
+        "pair": 5,
+        "attempted": 0,
+        "full": 0,
+        "reservedFull": 0,
+        "chosenMissing": 28,
+        "reservedChosenMissing": 35,
+        "laterMissing": 12,
+        "exhausted": 15
+      }
+    }
+  },
+  "calls": [
+    {
+      "slot": "0/0/candidate",
+      "call": 1,
+      "turn": 2,
+      "route": "LAND",
+      "width": 2,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 1099826,
+      "ends": [
+        980819801,
+        1636952613
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "0/0/candidate",
+      "call": 2,
+      "turn": 6,
+      "route": "LAND",
+      "width": 2,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 75506,
+      "ends": [
+        582756385,
+        1299995695
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "0/0/candidate",
+      "call": 3,
+      "turn": 6,
+      "route": "MAIN",
+      "width": 4,
+      "comparison": "PAIRED",
+      "chosen": 1,
+      "start": 48026507,
+      "ends": [
+        392964510,
+        555966476,
+        922922749,
+        1272796063
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "0/0/candidate",
+      "call": 4,
+      "turn": 10,
+      "route": "MAIN",
+      "width": 6,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 4,
+      "start": 59602024,
+      "ends": [
+        463398556,
+        635104866,
+        1042825737,
+        1509228691,
+        1937585676,
+        2258626870
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "0/0/candidate",
+      "call": 5,
+      "turn": 10,
+      "route": "MAIN",
+      "width": 3,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 15994917,
+      "ends": [
+        271443719,
+        411053009,
+        641310650
+      ],
+      "scored": [
+        true,
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "0/0/candidate",
+      "call": 6,
+      "turn": 14,
+      "route": "LAND",
+      "width": 2,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 2,
+      "start": 67083,
+      "ends": [
+        1302552792,
+        2239343674
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "0/0/candidate",
+      "call": 7,
+      "turn": 14,
+      "route": "MAIN",
+      "width": 2,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 1653783,
+      "ends": [
+        387454965,
+        2017942408
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "0/0/candidate",
+      "call": 8,
+      "turn": 14,
+      "route": "MAIN",
+      "width": 7,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 4,
+      "start": 35752853,
+      "ends": [
+        420789425,
+        576102187,
+        1066443834,
+        1629448508,
+        2248643180,
+        2605716829,
+        2875338636
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "0/0/candidate",
+      "call": 9,
+      "turn": 14,
+      "route": "MAIN",
+      "width": 4,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 49070682,
+      "ends": [
+        397787001,
+        832540251,
+        1709657494,
+        2300851922
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "0/0/candidate",
+      "call": 10,
+      "turn": 18,
+      "route": "MAIN",
+      "width": 4,
+      "comparison": "PAIRED",
+      "chosen": 3,
+      "start": 171507641,
+      "ends": [
+        1090478704,
+        2486929722,
+        6338943661,
+        7127250709
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "0/0/candidate",
+      "call": 11,
+      "turn": 18,
+      "route": "MAIN",
+      "width": 3,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 2,
+      "start": 671728,
+      "ends": [
+        149055527,
+        407990560,
+        653160389
+      ],
+      "scored": [
+        true,
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "0/0/candidate",
+      "call": 12,
+      "turn": 22,
+      "route": "MAIN",
+      "width": 4,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 3,
+      "start": 826872,
+      "ends": [
+        231790551,
+        725858346,
+        1206610676,
+        1562329092
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "0/0/candidate",
+      "call": 13,
+      "turn": 22,
+      "route": "MAIN",
+      "width": 2,
+      "comparison": "PAIRED",
+      "chosen": 2,
+      "start": 1039851,
+      "ends": [
+        234314848,
+        635951451
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "0/0/candidate",
+      "call": 14,
+      "turn": 22,
+      "route": "MAIN",
+      "width": 5,
+      "comparison": "PAIRED",
+      "chosen": 4,
+      "start": 78224976,
+      "ends": [
+        385577716,
+        666705010,
+        1002707866,
+        1227702235,
+        1664171529
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "0/0/candidate",
+      "call": 15,
+      "turn": 25,
+      "route": "LAND",
+      "width": 3,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 104674,
+      "ends": [
+        887020269,
+        2171639320,
+        2822149717
+      ],
+      "scored": [
+        true,
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "0/0/candidate",
+      "call": 16,
+      "turn": 25,
+      "route": "MAIN",
+      "width": 6,
+      "comparison": "PAIRED",
+      "chosen": 5,
+      "start": 18280149,
+      "ends": [
+        356258956,
+        395966635,
+        427330815,
+        708208299,
+        1088935337,
+        1692828149
+      ],
+      "scored": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "0/0/candidate",
+      "call": 17,
+      "turn": 28,
+      "route": "LAND",
+      "width": 2,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 92455,
+      "ends": [
+        2020471808,
+        3738827431
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "0/0/candidate",
+      "call": 18,
+      "turn": 28,
+      "route": "MAIN",
+      "width": 2,
+      "comparison": "FALLBACK",
+      "chosen": null,
+      "start": 7171778,
+      "ends": [
+        70789788,
+        439333894
+      ],
+      "scored": [
+        false,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "1/1/candidate",
+      "call": 1,
+      "turn": 4,
+      "route": "LAND",
+      "width": 2,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 1209147,
+      "ends": [
+        504277967,
+        902921750
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "1/1/candidate",
+      "call": 2,
+      "turn": 8,
+      "route": "LAND",
+      "width": 2,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 163161,
+      "ends": [
+        590195771,
+        947830667
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "1/1/candidate",
+      "call": 3,
+      "turn": 8,
+      "route": "MAIN",
+      "width": 4,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 4,
+      "start": 23635093,
+      "ends": [
+        241969209,
+        359285761,
+        578787193,
+        821265974
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 388680210
+    },
+    {
+      "slot": "1/1/candidate",
+      "call": 4,
+      "turn": 12,
+      "route": "MAIN",
+      "width": 5,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 2,
+      "start": 51889218,
+      "ends": [
+        289258593,
+        518402621,
+        781837124,
+        1067240164,
+        1435321508
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "1/1/candidate",
+      "call": 5,
+      "turn": 16,
+      "route": "MAIN",
+      "width": 2,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 2,
+      "start": 401699,
+      "ends": [
+        296620815,
+        840170292
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "1/1/candidate",
+      "call": 6,
+      "turn": 16,
+      "route": "MAIN",
+      "width": 5,
+      "comparison": "PAIRED",
+      "chosen": 2,
+      "start": 70255031,
+      "ends": [
+        376517647,
+        674773874,
+        1024930274,
+        1251227738,
+        1586033220
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "1/1/candidate",
+      "call": 7,
+      "turn": 20,
+      "route": "MAIN",
+      "width": 2,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 6983973,
+      "ends": [
+        565636636,
+        1232953507
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "1/1/candidate",
+      "call": 8,
+      "turn": 20,
+      "route": "MAIN",
+      "width": 2,
+      "comparison": "PAIRED",
+      "chosen": 1,
+      "start": 240288,
+      "ends": [
+        251975205,
+        612245684
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "1/1/candidate",
+      "call": 9,
+      "turn": 20,
+      "route": "MAIN",
+      "width": 2,
+      "comparison": "PAIRED",
+      "chosen": 1,
+      "start": 184812,
+      "ends": [
+        87166682,
+        198592653
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "1/1/candidate",
+      "call": 10,
+      "turn": 21,
+      "route": "RESPOND",
+      "width": 2,
+      "comparison": "PAIRED",
+      "chosen": 1,
+      "start": 64709,
+      "ends": [
+        414146057,
+        879397349
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "1/1/candidate",
+      "call": 11,
+      "turn": 21,
+      "route": "RESPOND",
+      "width": 2,
+      "comparison": "PAIRED",
+      "chosen": 1,
+      "start": 74143,
+      "ends": [
+        88540355,
+        171974497
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "1/1/candidate",
+      "call": 12,
+      "turn": 21,
+      "route": "RESPOND",
+      "width": 2,
+      "comparison": "PAIRED",
+      "chosen": 1,
+      "start": 66427,
+      "ends": [
+        68031001,
+        234065252
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "1/1/candidate",
+      "call": 13,
+      "turn": 22,
+      "route": "RESPOND",
+      "width": 2,
+      "comparison": "PAIRED",
+      "chosen": 1,
+      "start": 93391,
+      "ends": [
+        144215635,
+        297810978
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "1/1/candidate",
+      "call": 14,
+      "turn": 23,
+      "route": "RESPOND",
+      "width": 2,
+      "comparison": "PAIRED",
+      "chosen": 1,
+      "start": 61982,
+      "ends": [
+        293356957,
+        563841967
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 1,
+      "turn": 3,
+      "route": "LAND",
+      "width": 3,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 692543,
+      "ends": [
+        438476786,
+        784622540,
+        1107463256
+      ],
+      "scored": [
+        true,
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 2,
+      "turn": 7,
+      "route": "LAND",
+      "width": 3,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 1927824,
+      "ends": [
+        849568875,
+        1373973232,
+        2211738403
+      ],
+      "scored": [
+        true,
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 3,
+      "turn": 11,
+      "route": "MAIN",
+      "width": 2,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 2,
+      "start": 5964162,
+      "ends": [
+        164192609,
+        884541618
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 4,
+      "turn": 11,
+      "route": "LAND",
+      "width": 3,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 81489,
+      "ends": [
+        420776627,
+        734885405,
+        1003406603
+      ],
+      "scored": [
+        true,
+        true,
+        true
+      ],
+      "remaining": 119087691
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 5,
+      "turn": 15,
+      "route": "LAND",
+      "width": 2,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 62020,
+      "ends": [
+        376740903,
+        787963297
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 6,
+      "turn": 15,
+      "route": "MAIN",
+      "width": 5,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 4,
+      "start": 79969247,
+      "ends": [
+        470804011,
+        812173056,
+        1210219355,
+        1617659551,
+        1977672411
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 252695666
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 7,
+      "turn": 19,
+      "route": "LAND",
+      "width": 3,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 85422,
+      "ends": [
+        669648769,
+        1363711892,
+        1929760037
+      ],
+      "scored": [
+        true,
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 8,
+      "turn": 19,
+      "route": "MAIN",
+      "width": 3,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 2,
+      "start": 19507169,
+      "ends": [
+        780895627,
+        1299514817,
+        1843939438
+      ],
+      "scored": [
+        true,
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 9,
+      "turn": 19,
+      "route": "MAIN",
+      "width": 4,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 51013498,
+      "ends": [
+        343843785,
+        682808118,
+        946785580,
+        1182266198
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 10,
+      "turn": 23,
+      "route": "LAND",
+      "width": 2,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 80537,
+      "ends": [
+        4450428969,
+        8204768443
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 11,
+      "turn": 23,
+      "route": "MAIN",
+      "width": 8,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 54162055,
+      "ends": [
+        1962410882,
+        2484129412,
+        4361891670,
+        5942373259,
+        7701569083,
+        8755072691,
+        9549020518,
+        10740055116
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 12,
+      "turn": 23,
+      "route": "MAIN",
+      "width": 2,
+      "comparison": "PAIRED",
+      "chosen": 1,
+      "start": 2128920,
+      "ends": [
+        1337364519,
+        2404045270
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 13,
+      "turn": 27,
+      "route": "MAIN",
+      "width": 9,
+      "comparison": "INTERRUPTED",
+      "chosen": null,
+      "start": 61382513,
+      "ends": [
+        3216291687,
+        5413022759,
+        8021454074,
+        10332733984,
+        12954113583,
+        14162604832,
+        15754723284,
+        17441988408,
+        18661358192
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 14,
+      "turn": 27,
+      "route": "MAIN",
+      "width": 8,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 3,
+      "start": 44022048,
+      "ends": [
+        1219631872,
+        2341323938,
+        3402447401,
+        4330294098,
+        5512810629,
+        6258696081,
+        6891507550,
+        7366634008
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 15,
+      "turn": 27,
+      "route": "MAIN",
+      "width": 2,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 27022642,
+      "ends": [
+        369132387,
+        962295897
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 16,
+      "turn": 27,
+      "route": "MAIN",
+      "width": 2,
+      "comparison": "PAIRED",
+      "chosen": 1,
+      "start": 608744,
+      "ends": [
+        96143889,
+        245773035
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 17,
+      "turn": 28,
+      "route": "RESPOND",
+      "width": 2,
+      "comparison": "PAIRED",
+      "chosen": 1,
+      "start": 63951,
+      "ends": [
+        739989234,
+        1600180929
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 18,
+      "turn": 28,
+      "route": "RESPOND",
+      "width": 2,
+      "comparison": "PAIRED",
+      "chosen": 1,
+      "start": 75951,
+      "ends": [
+        755454508,
+        1499741140
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 19,
+      "turn": 28,
+      "route": "RESPOND",
+      "width": 2,
+      "comparison": "PAIRED",
+      "chosen": 1,
+      "start": 110699,
+      "ends": [
+        1077741145,
+        1961742679
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 20,
+      "turn": 29,
+      "route": "RESPOND",
+      "width": 2,
+      "comparison": "PAIRED",
+      "chosen": 1,
+      "start": 68562,
+      "ends": [
+        1879900855,
+        3538213880
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 21,
+      "turn": 29,
+      "route": "END_STEP",
+      "width": 2,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 1535390,
+      "ends": [
+        951859639,
+        1679662086
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 22,
+      "turn": 30,
+      "route": "MAIN",
+      "width": 7,
+      "comparison": "PAIRED",
+      "chosen": 1,
+      "start": 40041227,
+      "ends": [
+        944851585,
+        1755123229,
+        2273793361,
+        3130709678,
+        3715251646,
+        4439050923,
+        5931165432
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 23,
+      "turn": 30,
+      "route": "MAIN",
+      "width": 6,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 25941384,
+      "ends": [
+        801665784,
+        1244564194,
+        1706795636,
+        2513311799,
+        3259054571,
+        4392232083
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 24,
+      "turn": 30,
+      "route": "MAIN",
+      "width": 2,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 3075577,
+      "ends": [
+        589337671,
+        1239541886
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 25,
+      "turn": 30,
+      "route": "MAIN",
+      "width": 2,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 3613132,
+      "ends": [
+        480057058,
+        873018588
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 26,
+      "turn": 33,
+      "route": "MAIN",
+      "width": 6,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 5,
+      "start": 40449298,
+      "ends": [
+        1585300328,
+        4437325784,
+        6801862136,
+        8079618764,
+        9427794481,
+        10603871770
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 27,
+      "turn": 33,
+      "route": "MAIN",
+      "width": 5,
+      "comparison": "IMMEDIATE_WIN",
+      "chosen": 2,
+      "start": 42014518,
+      "ends": [
+        1752230604,
+        3222268919,
+        5942647062,
+        7542920713,
+        8978716462
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 28,
+      "turn": 35,
+      "route": "MAIN",
+      "width": 5,
+      "comparison": "IMMEDIATE_WIN",
+      "chosen": 1,
+      "start": 12585225,
+      "ends": [
+        1709113699
+      ],
+      "scored": [
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 29,
+      "turn": 35,
+      "route": "MAIN",
+      "width": 5,
+      "comparison": "IMMEDIATE_WIN",
+      "chosen": 1,
+      "start": 23776066,
+      "ends": [
+        1178081160
+      ],
+      "scored": [
+        true
+      ],
+      "remaining": 290873892
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 30,
+      "turn": 35,
+      "route": "MAIN",
+      "width": 4,
+      "comparison": "IMMEDIATE_WIN",
+      "chosen": 1,
+      "start": 13936491,
+      "ends": [
+        1323388135
+      ],
+      "scored": [
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 1,
+      "turn": 1,
+      "route": "LAND",
+      "width": 3,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 2157065,
+      "ends": [
+        1313524676,
+        2233612497,
+        2883192563
+      ],
+      "scored": [
+        true,
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 2,
+      "turn": 5,
+      "route": "LAND",
+      "width": 3,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 108597,
+      "ends": [
+        955138244,
+        1478690583,
+        2238476234
+      ],
+      "scored": [
+        true,
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 3,
+      "turn": 5,
+      "route": "MAIN",
+      "width": 2,
+      "comparison": "PAIRED",
+      "chosen": 1,
+      "start": 30059005,
+      "ends": [
+        528513105,
+        978182102
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 4,
+      "turn": 9,
+      "route": "LAND",
+      "width": 3,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 947077,
+      "ends": [
+        883123497,
+        1662728731,
+        2235592223
+      ],
+      "scored": [
+        true,
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 5,
+      "turn": 9,
+      "route": "MAIN",
+      "width": 2,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 20189202,
+      "ends": [
+        291223916,
+        575316868
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 6,
+      "turn": 13,
+      "route": "MAIN",
+      "width": 4,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 23389001,
+      "ends": [
+        772918793,
+        1169941505,
+        1530750436,
+        1874131259
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 7,
+      "turn": 13,
+      "route": "LAND",
+      "width": 2,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 2,
+      "start": 68570,
+      "ends": [
+        245992272,
+        619137231
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 8,
+      "turn": 17,
+      "route": "MAIN",
+      "width": 6,
+      "comparison": "PAIRED",
+      "chosen": 1,
+      "start": 608977728,
+      "ends": [
+        1935072325,
+        3381104326,
+        5615043306,
+        8370091029,
+        10168180006,
+        12664294837
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 9,
+      "turn": 17,
+      "route": "MAIN",
+      "width": 2,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 2,
+      "start": 641553,
+      "ends": [
+        434724584,
+        1077701958
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 10,
+      "turn": 21,
+      "route": "MAIN",
+      "width": 7,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 17031612,
+      "ends": [
+        2465415316,
+        4891527700,
+        7726814182,
+        9476469451,
+        11554717846,
+        13525795498,
+        14444027661
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 11,
+      "turn": 21,
+      "route": "MAIN",
+      "width": 7,
+      "comparison": "PAIRED",
+      "chosen": 1,
+      "start": 40233696,
+      "ends": [
+        211593064,
+        430400359,
+        612542868,
+        928581441,
+        1136089158,
+        1529936513,
+        2016386106
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 12,
+      "turn": 25,
+      "route": "MAIN",
+      "width": 2,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 2,
+      "start": 9962880,
+      "ends": [
+        163691653,
+        1490391023
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 13,
+      "turn": 25,
+      "route": "MAIN",
+      "width": 6,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 5,
+      "start": 87437874,
+      "ends": [
+        576308435,
+        786935051,
+        1291729557,
+        1878989448,
+        2382803633,
+        2902028514
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 0
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 14,
+      "turn": 29,
+      "route": "MAIN",
+      "width": 2,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 13702743,
+      "ends": [
+        290584152,
+        542254348
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 15,
+      "turn": 29,
+      "route": "MAIN",
+      "width": 2,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 2,
+      "start": 29148028,
+      "ends": [
+        642940100,
+        1012907264
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 923530595
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 16,
+      "turn": 33,
+      "route": "MAIN",
+      "width": 2,
+      "comparison": "PAIRED",
+      "chosen": 1,
+      "start": 57159191,
+      "ends": [
+        926661149,
+        1800369163
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 17,
+      "turn": 37,
+      "route": "MAIN",
+      "width": 5,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 3,
+      "start": 48439198,
+      "ends": [
+        703106143,
+        1391918848,
+        2039650152,
+        3148631810,
+        4051966091
+      ],
+      "scored": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "remaining": 2000000000
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 18,
+      "turn": 37,
+      "route": "MAIN",
+      "width": 2,
+      "comparison": "PRUNED_PAIR",
+      "chosen": 1,
+      "start": 9809630,
+      "ends": [
+        335864139,
+        567883280
+      ],
+      "scored": [
+        true,
+        true
+      ],
+      "remaining": 0
+    }
+  ]
+}

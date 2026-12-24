@@ -228,8 +228,11 @@ Projection scored four of seven eligible pairs and carryover two
 of seven in different game paths.
 [ST5d.2b.3 complete for the short horizon](Adaptive-Search-Budgeting.md#st5d2b3--one-follow-up-per-option).
 All eligible live follow-ups were passes. ST5e needs actual sequences
-of spells. Select ST5d.2c next for wider coverage,
-phase advancement and admission under short balances. Keep the allowance identical across
+of spells. [ST5d.2c.1 complete for wider coverage](Adaptive-Search-Budgeting.md#st5d2c1--breadth-before-depth).
+At 900 ms the eventual pick still lacked a score in 18 of 35 wider
+calls. A cumulative equal split raised this to 32. Keep broader
+allocation off. ST5d.2c.2 reviews admission under short balances next.
+Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.
 F4-E4-T1-ST72 retains combat attribution. F4-E3-T1-ST6 remains open before confirmation.

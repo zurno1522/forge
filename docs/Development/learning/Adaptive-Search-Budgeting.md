@@ -1627,3 +1627,67 @@ a colliding Java seed and an altered early stop. Independent aggregation
 verified the counts and re-pairing results for both studies. The
 unmodified picker reproduced all 36 checked outcomes, elimination
 records and work counts, including every reversal and the controls.
+
+### ST5d.2c.1 · Breadth before depth
+
+**Selected retrospective.** Reconcile all four V9 development games.
+Separate two-option responses, end steps, lands and wider MAIN calls.
+Compare scored coverage through the first two options, through every
+initial option and through the first score of the eventual pick.
+At 900, 1,500, 2,000 and 5,000 ms from entry, compare a shared cutoff
+with equal reservations carrying unused time forward. Test 900 ms
+clipped to recorded turn balances separately. Keep failed scores,
+unpaired wins and interrupted searches visible. Use only recorded
+durations for this feasibility check. Do not change a runtime policy.
+
+**[Measured breadth](../assessments/F4-E4-T5/breadth-timing.json).**
+All 80 calls matched the four verified progress streams. The table
+covers 35 paired recommendations with more than two candidates.
+Their first pass through the list took a median 2.21 seconds. Of
+27 wider MAIN decisions, 12 selected option three or later. None of
+the eight wider land decisions did.
+
+For a fresh cutoff D measured from picker entry, count the attempts
+that finished by D, including cleanup. The reservation comparison
+stops at the first attempt that would exceed its cumulative share.
+With first start S and N options, the deadline for option i is
+`S + floor((D − S) × i / N)`, using one-based indices. This transfers
+unused time forward. A failure within time still costs its duration.
+It prevents full score coverage but need not prevent later attempts.
+These are retrospective limits on recorded work. They cannot predict
+the selected play or the cost of a different game path.
+
+| Cutoff | First two scored | All attempted | All scored | Eventual pick lacked a score | Of those, pick after two | All scored with reservations | Pick lacked score with reservations |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 900 ms | 18 | 3 | 3 | 18 | 11 | 3 | 32 |
+| 1,500 ms | 25 | 8 | 8 | 11 | 8 | 8 | 25 |
+| 2,000 ms | 27 | 16 | 15 | 6 | 5 | 11 | 22 |
+| 5,000 ms | 35 | 28 | 27 | 2 | 2 | 27 | 7 |
+| 900 ms clipped to observed balance | 5 | 0 | 0 | 28 | 12 | 0 | 35 |
+
+Fifteen of 35 calls entered with no nominal turn time left in the
+unbounded workload. Do not interpret the clipped row as a live failure
+forecast. At 900 ms in the shared-cutoff row, the eventual choice was
+missing in 16 of 27 wider MAIN calls and two of eight wider land calls.
+Both choices still missing at five seconds were MAIN plays. Their
+first scores arrived at 6.34 seconds for option three and 9.43 seconds
+for option five. Scoring the first two options left both uncovered.
+
+**Other routes.** At 900 ms, first pairs fit in five of nine RESPOND
+calls, zero of one END_STEP, two of nine two-option LAND and ten of
+20 paired two-option MAIN calls. At two seconds the counts were
+eight, one, six and 18. These 39 and the 35 wider calls cover all
+74 paired recommendations. The evidence also retains four immediate
+wins, the two-option failed baseline and the nine-option deadline
+without a recommendation. Do not label those six as paired outcomes.
+
+**Review.** Reconciled every timing group against the earlier
+[workload milestones](../assessments/F4-E4-T5/workload-seats.json).
+Independently checked all 35 cutoff rows by computing the smallest
+total budget each recorded prefix required. On turn 25 in seat one,
+option three failed but option five scored and was selected. ST4e
+should include this alongside the turn 28 failure. A strict split
+would have excluded the eventual pick in 32 of 35 calls at 900 ms.
+Keep broader allocation off. ST5d.2c.2 next checks low remaining
+balances against the live guarded traces. ST5d.2c.3 owns missing
+operation-level start times and attribution of copied worker timeouts.
