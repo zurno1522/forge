@@ -53,7 +53,8 @@ def validate(call):
     before = sum(times[name] for name in ("REVALIDATE", "TARGET", "SETUP", "COPY", "SHUFFLE", "APPLY"))
     if at - (gap or 0) < before or at > first - times["CLEANUP"]:
         raise ValueError("rollout checkpoint outside follow-up")
-    expected_late = 0 if call["limitNanos"] is None else max(0, start + at - call["limitNanos"])
+    cutoff = call.get("firstLimitNanos", call["limitNanos"])
+    expected_late = 0 if cutoff is None else max(0, start + at - cutoff)
     if (count(late) != expected_late
             or bool(late) != (status == "ROLLOUT_LIMIT")
             or (gap is not None and gap < late)):

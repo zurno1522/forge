@@ -213,8 +213,7 @@ reproduced a pruning reversal at equal sample limits.
 [ST5d.2d.2 complete on fresh streams](Adaptive-Search-Budgeting.md#results-on-fresh-streams).
 Delaying pruning until round four reduced reversals from five to
 two in 160 searches at a 20-round cap. Agreement reached 82.5% in
-that condition. Preserve defaults and keep the live timing trial
-next. ST5d.2d.3 is planned to check whether 50 rounds settle the
+that condition. Preserve defaults. ST5d.2d.3 is planned to check whether 50 rounds settle the
 most sensitive cases before selecting a stopping rule.
 Use the [decision repeatability targets](Adaptive-Search-Budgeting.md#decision-repeatability-targets)
 of at least 85% initially and 90% ideally. Prefer a longer planned
@@ -222,9 +221,10 @@ evaluation when the extra time buys meaningful repeatability. Keep copied-play
 failures under ST4e and time outside search under ST73.
 [ST5d.2b.1 timing test complete](Adaptive-Search-Budgeting.md#st5d2b1--retrospective-timing-test).
 At 900 ms, projection and carryover each fit nine observed scored
-pairs. The next [live ST5d.2b trial](Adaptive-Search-Budgeting.md#st5d2b--first-pair-feasibility-next)
-tests reservation and carryover for two-line MAIN calls before
-a shared one-choice horizon. Keep the allowance identical across
+pairs. [ST5d.2b.2 complete for live allocation](Adaptive-Search-Budgeting.md#st5d2b2--live-first-pair-allocation).
+Projection scored four of seven eligible pairs and carryover two
+of seven in different game paths. ST5d.2b.3 tests the shared one-choice
+horizon next. ST5d.2c retains admission under short balances. Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.
 F4-E4-T1-ST72 retains combat attribution. F4-E3-T1-ST6 remains open before confirmation.

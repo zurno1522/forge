@@ -821,6 +821,22 @@ with all V6 observations. Omitting the option keeps the original behavior.
   It does not shorten the play horizon or extend the parent timeout.
   A running operation finishes before the picker discards an expired
   sample. An on-time immediate win still takes the existing shortcut.
+* `-Dforge.benchmark.turnClock=projected` and
+  `-Dforge.benchmark.turnClock=carryover` select V10 for a first-pair
+  development trial. They keep V8 behavior outside two-option MAIN
+  spell and ability calls, including on the separate LAND route.
+  Inside the trial both arms run at most one round and require two
+  scored options or a confirmed immediate win. Projected uses the first
+  duration to decide if the challenger fits. Carryover gives the first
+  attempt half the post-setup interval and permits the challenger to
+  use all remaining time. A stopped first attempt ends the comparison.
+
+V10 records `firstLimitNanos` from picker entry on eligible calls that
+start a first attempt. `limitNanos` remains the hard cutoff for the
+whole call. A negative `marginNanos` describes the original projection
+even when carryover admits the challenger. For stopped attempts check
+`work.stopSite` against that attempt's cutoff. A failed challenger
+cannot supply a comparison and can return `challenger-unsimulatable`.
 
 Run `python3 -B tools/commander-benchmark/progress_report.py PLAN RUNS`.
 Under `pickerTiming.calls[].turnClock`, compare `remainingNanos` at entry

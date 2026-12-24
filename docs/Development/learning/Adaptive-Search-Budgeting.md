@@ -1447,3 +1447,62 @@ Plan ST5d.2d.3 before selecting an adaptive stopping rule. Compare
 six-hit boundary with the same controls. Measure whether extra samples
 settle those choices and retain both directions of reversal. ST5e
 owns representative workload weighting, deck and seat validation.
+
+### ST5d.2b.2 · Live first-pair allocation
+
+**Selected development scope.** Isolate the time split before changing
+follow-up depth. Use the ST5d.2a assignment and outer limits. Compare
+one projected pair with one reserved pair in separate JVMs, in that
+order. Restrict both to exactly two constructed MAIN spell or ability
+options. Leave land, wider and other routes on the guarded clock.
+Preserve the normal follow-up horizon and immediate-win shortcut.
+Charge setup before dividing the remaining time, including cleanup
+in each attempt. Require two usable scores for comparative results.
+
+Test exact fit, exhausted setup, failed lines and boundary stops on
+copied positions, then reconcile the receipts, turn debits, limits,
+admissions and scored pairs against the progress records. Keep the
+shorter horizon separate for ST5d.2b.3. No profile or campaign change.
+
+**[Live results](../assessments/F4-E4-T5/live-first-pair.json).** Both
+games finished normally with verified terminal counters, identical
+assignments and classpaths, a 180-second game clock and 240-second
+watchdog. Each arm spent its own measured time on each turn. The two
+games diverged, so matching turn numbers do not imply matching states.
+
+| Measure | Projected | Carryover |
+| --- | ---: | ---: |
+| Global turns | 59 | 55 |
+| Native match seconds | 99.77 | 167.03 |
+| All picker calls | 22 | 27 |
+| MAIN wider or ineligible / LAND / RESPOND | 11 / 4 / 0 | 6 / 7 / 7 |
+| Two-option MAIN calls | 7 | 7 |
+| First attempts stopped at a boundary | 1 | 4 |
+| Challenger refusals for time | 2 | 0 |
+| Challengers started / scored | 4 / 4 | 3 / 2 |
+| Eligible calls with a scored pair | 4 | 2 |
+| Eligible picker seconds | 3.35 | 2.72 |
+| All routes with a scored pair | 8 | 8 |
+| Turns above balance / largest excess ms | 1 / 4.03 | 3 / 89.48 |
+
+The projected arm declined its second option at projected totals
+of 1,026 and 903 ms against 900 ms. The reserved arm stopped four
+first attempts, including two on turn 46 with only 78 and 38 ms
+left at entry. Its one challenger that used more than a fixed half
+finished 10.48 ms late after phase advancement. It contributed no
+score. Neither arm granted more than the turn balance. Elapsed time
+can still exceed a grant inside one operation.
+
+**Review.** The two-line scope excluded the separate land route even
+though its picker mode is MAIN. The V10 reader checks this against
+the controller disposition. It verifies the split from the actual
+first start, flags late attempts against the correct cutoff and
+rejects a comparison when a challenger fails. Reconciled all observed
+charges against the original per-seat, per-turn balance and receipts.
+This small diagnostic gives no reason to adopt carryover. Keep
+ST5d.2b.3 next to isolate follow-up depth. Prioritize the two short
+turn 46 starts under ST5d.2c when assessing admission with little
+time left. Keep the existing pause and fallback policy.
+
+Validation passed 85 focused Java tests and 150 benchmark tests.
+The two live service checks were skipped on this host.

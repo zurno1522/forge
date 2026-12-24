@@ -25,7 +25,10 @@ def measure(call, *, staged=False, evidence=False, work=False, clock=None):
         fields = fields | {"turnClock"}
     first_statuses = FIRST | {"AI_DEADLINE"} if staged else FIRST
     workload = clock in turn_clock.WORKLOAD
-    guarded = clock == "guarded"
+    pair = clock in turn_clock.PAIR and isinstance(call, dict) and "firstLimitNanos" in call
+    if pair:
+        fields = fields | {"firstLimitNanos"}
+    guarded = clock == "guarded" or clock in turn_clock.PAIR
     if guarded:
         first_statuses = first_statuses | {"BOUNDARY_LIMIT"}
     if (not isinstance(call, dict) or call.keys() != fields
@@ -67,15 +70,25 @@ def measure(call, *, staged=False, evidence=False, work=False, clock=None):
         if first is None or check < build + first or gate not in {"TIME", "MEMORY", "ALLOWED"}:
             raise ValueError("inconsistent second candidate check")
         projected = check + first
-        if limit is not None and (projected > limit) != (gate == "TIME"):
+        refused = limit is not None and projected > limit
+        if pair and clock == "carryover" and limit is not None:
+            refused = check >= limit
+        if refused != (gate == "TIME"):
             raise ValueError("second candidate projection contradicts stop")
         result["projectedNanos"] = projected
         if limit is not None:
             result.update(remainingNanos=limit - check, marginNanos=limit - projected)
+    if pair and (first is None or limit is None or type(call["firstLimitNanos"]) is not int):
+        raise ValueError("missing first-pair timing")
     if staged:
         rollout_stages.validate(call)
     if evidence:
-        result["comparison"], result["pairedRounds"] = picker_evidence.classify(call, work=work)
+        result["comparison"], result["pairedRounds"] = picker_evidence.classify(call, work=work, pair=pair)
+        if pair:
+            offset = call["stages"]["startOffsetNanos"]
+            cutoff = limit if clock == "projected" else offset + (limit - offset) // 2
+            if cutoff <= offset or cutoff != call["firstLimitNanos"]:
+                raise ValueError("incorrect first-pair deadline")
         if work:
             search_work.validate(call, guarded=guarded)
     return result

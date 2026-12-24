@@ -2872,6 +2872,10 @@ public class AiController {
         // The heuristics are asked again before a line is rolled out, and that can aim the play somewhere else (at the
         // legend that is already in play): such a line is not simulated, and never played either (see below).
         if (source != null) { source.offered(approved, extras); }
+        // Land selection also uses Mode.MAIN but takes a separate controller route.
+        if (mode == FlatMonteCarloPicker.Mode.MAIN && benchmarkActivity != null && benchmarkActivity.pairPolicy != null) {
+            cfg.compareFirstPair(benchmarkActivity.pairPolicy);
+        }
         final PickerTiming timing = beginBenchmarkSearch();
         final FlatMonteCarloPicker.Result result = FlatMonteCarloPicker.choose(player, approved, extras, cfg,
                 sa -> playDecisionStable(sa) == AiPlayDecision.WillPlay && guardProblem(sa, null, saveCantrips) == null, mode, timing);
@@ -3005,6 +3009,12 @@ public class AiController {
         private boolean profileStages, recordEvidence, measureWork;
         private Boolean boundedClock;
         private boolean guarded, workload, extendedSession;
+        private FlatMonteCarloPicker.PairPolicy pairPolicy;
+
+        public void enablePairTrial(FlatMonteCarloPicker.PairPolicy policy) {
+            enableTurnClock(true, true);
+            pairPolicy = policy;
+        }
 
         public void measureWorkload(boolean extendPrioritySession) {
             workload = true;

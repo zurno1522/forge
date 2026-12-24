@@ -12,6 +12,7 @@ public final class PickerTiming {
     FlatMonteCarloPicker.TurnClock turnClock;
     private long chargedNanos;
     Long buildNanos, budgetNanos, limitNanos, firstNanos, checkNanos;
+    Long firstLimitNanos;
     String firstStatus;
     String gate = "NOT_REACHED";
     private String reason;
@@ -65,6 +66,7 @@ public final class PickerTiming {
         row.put("budgetNanos", budgetNanos);
         row.put("limitNanos", limitNanos);
         row.put("firstNanos", firstNanos);
+        if (firstLimitNanos != null) { row.put("firstLimitNanos", firstLimitNanos); }
         row.put("firstStatus", firstStatus);
         row.put("checkNanos", checkNanos);
         if (stages != null) { row.put("stages", firstNanos == null ? null : stages.snapshot()); }

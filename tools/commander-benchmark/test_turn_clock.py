@@ -123,6 +123,55 @@ class GuardedProgressTest(unittest.TestCase):
                     call["evidence"]["attempts"][0]["work"]["stopSite"] = None
         return rows
 
+    def test_reservation_charges_setup_and_accepts_first_stop_inside_outer_clock(self):
+        rows = self.guarded_rows()
+        for row in rows:
+            row.update(version="COMMANDER_PROGRESS_V10", clockPolicy="carryover")
+        seat = rows[-1]["activity"][0]
+        seat["availability"]["returns"][0]["route"] = "MAIN"
+        call = seat["pickerCalls"][0]
+        call.update(firstStatus="BOUNDARY_LIMIT", gate="BOUNDARY", checkNanos=None, firstLimitNanos=11)
+        call["evidence"]["candidates"] = 2
+        first = call["evidence"]["attempts"][0]
+        first["scored"] = False
+        first["work"]["stopSite"] = "AFTER_COPY"
+        # Setup costs 2, leaving 18 until the hard deadline. Finishing at 12 is one late.
+        self.assertEqual(timing_report(rows)["work"]["baseline"]["unscoredPastLimit"], 1)
+        call["firstLimitNanos"] = 10
+        with self.assertRaisesRegex(ValueError, "first-pair deadline"):
+            timing_report(rows)
+        call["firstLimitNanos"] = 11
+        seat["availability"]["returns"][0]["route"] = "LAND"
+        with self.assertRaisesRegex(ValueError, "controller route"):
+            timing_report(rows)
+
+    def test_carryover_admits_challenger_when_projection_would_refuse_but_requires_two_scores(self):
+        rows = self.guarded_rows()
+        for row in rows:
+            row.update(version="COMMANDER_PROGRESS_V10", clockPolicy="carryover")
+        seat = rows[-1]["activity"][0]
+        seat["availability"]["returns"][0]["route"] = "MAIN"
+        call = seat["pickerCalls"][0]
+        call.update(gate="ALLOWED", reason="kept-heuristic", decided=True, rollouts=2, checkNanos=15,
+                    budgetNanos=12, limitNanos=24, firstLimitNanos=13)
+        call["turnClock"].update(elapsedNanos=24, chargedNanos=24)
+        seat["search"].update(rollouts=4, decidedByRollouts=1, returnedReasons={"too-slow": 2, "kept-heuristic": 1})
+        challenger = sample(0, 1, nanos=9)
+        challenger["work"] = dict(startOffsetNanos=15, loops=0, choices=0, submissions=0, passes=0, stopSite=None)
+        call["evidence"].update(candidates=2, selected=0)
+        call["evidence"]["attempts"].append(challenger)
+        observed = timing_report(rows)["calls"][-2]
+        self.assertEqual((observed["comparison"], observed["marginNanos"]), ("PAIRED", -1))
+        challenger["scored"] = False
+        with self.assertRaisesRegex(ValueError, "first-pair evidence"):
+            timing_report(rows)
+        challenger["scored"] = True
+        for row in rows:
+            row["clockPolicy"] = "projected"
+        call["firstLimitNanos"] = 24
+        with self.assertRaisesRegex(ValueError, "projection contradicts"):
+            timing_report(rows)
+
     def test_stopping_after_copy_preserves_zero_priority_checks_and_rejects_early_stop(self):
         rows = self.guarded_rows()
         call = rows[1]["activity"][0]["pickerCalls"][0]

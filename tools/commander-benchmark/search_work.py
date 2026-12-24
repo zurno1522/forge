@@ -15,7 +15,8 @@ STOP_SITES = {"BEFORE_REVALIDATE", "AFTER_REVALIDATE", "AFTER_TARGET", "BEFORE_C
 
 def check_stop(call, attempt, index, end):
     site = attempt["work"]["stopSite"]
-    if (site is not None) != (end > call["limitNanos"]):
+    cutoff = call.get("firstLimitNanos", call["limitNanos"]) if index == 0 else call["limitNanos"]
+    if (site is not None) != (end > cutoff):
         raise ValueError("stop site disagrees with elapsed attempt")
     if site is not None:
         attempts = call["evidence"]["attempts"]
@@ -90,7 +91,8 @@ def summarize(calls):
                 counts[field] += work[field]
             if call["limitNanos"] is None:
                 continue
-            excess = work["startOffsetNanos"] + attempt["nanos"] - call["limitNanos"]
+            cutoff = call.get("firstLimitNanos", call["limitNanos"]) if key == "baseline" else call["limitNanos"]
+            excess = work["startOffsetNanos"] + attempt["nanos"] - cutoff
             if excess > 0:
                 past_limit.append(excess)
                 late_scored += attempt["scored"]

@@ -204,4 +204,61 @@ public class RolloutGuardTest extends FlatMcTestBase {
         Assert.assertSame(bolt.getTargets().get(0), ai);
         Assert.assertEquals(opp.getLife(), 3);
     }
+
+    private Config trial(FlatMonteCarloPicker.PairPolicy policy) {
+        Config cfg = config();
+        cfg.rolloutsPerCandidate = 3;
+        cfg.turnClock = new FlatMonteCarloPicker.TurnClock(20_000_000_000L, 20_000_000_000L, true);
+        cfg.compareFirstPair(policy);
+        return cfg;
+    }
+
+    @Test
+    public void reservationUsesOnlyPostSetupTimeAndPreservesExactFit() {
+        var policy = FlatMonteCarloPicker.PairPolicy.CARRYOVER;
+        Assert.assertEquals(policy.firstLimit(3, 14), 8L);
+        Assert.assertEquals(policy.firstLimit(13, 14), 13L);
+        Assert.assertEquals(policy.firstLimit(14, 14), 14L);
+        var guard = new RolloutGuard(policy.firstLimit(3, 14), site -> 8L, null);
+        guard.check(Site.AFTER_SCORE);
+        Assert.assertFalse(guard.finish(8));
+        Assert.assertTrue(guard.finish(9));
+    }
+
+    @Test
+    public void bothTrialArmsStopAtOnePairAndNeverRecommendAgainstAFailedChallenger() {
+        var plays = bears();
+        for (var policy : FlatMonteCarloPicker.PairPolicy.values()) {
+            var cfg = trial(policy);
+            var timing = new PickerTiming(true, true, true);
+            var result = FlatMonteCarloPicker.choose(ai, plays, List.of(), cfg, null, Mode.MAIN, timing);
+            timing.finish(result);
+            Assert.assertEquals(result.rollouts, 2);
+            Assert.assertTrue(result.decidedByRollouts);
+            long setup = (long) work(timing, 0).get("startOffsetNanos");
+            long expected = policy == FlatMonteCarloPicker.PairPolicy.PROJECTED
+                    ? timing.limitNanos : setup + (timing.limitNanos - setup) / 2;
+            Assert.assertEquals(timing.firstLimitNanos.longValue(), expected);
+            var failed = FlatMonteCarloPicker.choose(ai, plays, cfg, sa -> sa == plays.get(0));
+            Assert.assertEquals(failed.reason, "challenger-unsimulatable");
+            Assert.assertFalse(failed.decidedByRollouts);
+            Assert.assertSame(failed.choice, plays.get(0));
+        }
+    }
+
+    @Test
+    public void carryoverAppliesOnlyToTwoOptionsAndRejectsALateChallenger() {
+        var plays = bears();
+        var cfg = trial(FlatMonteCarloPicker.PairPolicy.CARRYOVER);
+        var wider = List.of(plays.get(0), plays.get(1), spell("Bear Cub"));
+        var wideResult = FlatMonteCarloPicker.choose(ai, wider, cfg, null);
+        Assert.assertEquals(wideResult.rollouts, 9);
+        final AtomicInteger scores = new AtomicInteger();
+        cfg.boundaryClock = site -> site == Site.AFTER_SCORE && scores.incrementAndGet() == 2
+                ? Long.MAX_VALUE : System.nanoTime();
+        var interrupted = FlatMonteCarloPicker.choose(ai, plays, cfg, null);
+        Assert.assertEquals(interrupted.reason, "no-time");
+        Assert.assertFalse(interrupted.decidedByRollouts);
+        Assert.assertSame(interrupted.choice, plays.get(0));
+    }
 }

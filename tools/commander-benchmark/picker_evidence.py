@@ -13,7 +13,7 @@ def count(value):
     return type(value) is int and 0 <= value < 2**31
 
 
-def classify(call, *, work=False):
+def classify(call, *, work=False, pair=False):
     """Use completed common rounds. A selection here does not establish execution."""
     data = call["evidence"]
     if not isinstance(data, dict) or data.keys() != FIELDS:
@@ -22,7 +22,10 @@ def classify(call, *, work=False):
     attempts, pruned, truncated = data["attempts"], data["pruned"], data["truncated"]
     reason = call["reason"]
     interrupted = reason in ("error", "deadline")
-    if (reason not in DECISIONS | FALLBACKS or call["decided"] != (reason in DECISIONS)
+    reasons = DECISIONS | FALLBACKS
+    if pair:
+        reasons = reasons | {"challenger-unsimulatable"}
+    if (reason not in reasons or call["decided"] != (reason in DECISIONS)
             or (selected is not None) != call["decided"]
             or (width is None and not interrupted) or (width is not None and not count(width))
             or (cap is not None and not count(cap))
@@ -69,6 +72,11 @@ def classify(call, *, work=False):
         raise ValueError("first attempt disagrees with evidence")
     if len(attempts) >= 2 and call["gate"] != "ALLOWED":
         raise ValueError("second attempt without admission")
+    if pair:
+        if (width != 2 or call["mode"] != "MAIN" or len(attempts) > 2 or pruned
+                or (reason in DECISIONS - {"wins"} and failed)
+                or (reason == "challenger-unsimulatable" and failed != {1})):
+            raise ValueError("invalid first-pair evidence")
     if truncated:
         return "TRUNCATED", None
     if interrupted:

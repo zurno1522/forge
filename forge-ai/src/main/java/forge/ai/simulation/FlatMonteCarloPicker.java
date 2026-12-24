@@ -178,6 +178,17 @@ public final class FlatMonteCarloPicker {
         }
     }
 
+    /** Development-only comparison on exactly two MAIN spell or ability lines. */
+    public enum PairPolicy {
+        PROJECTED, CARRYOVER;
+
+        long firstLimit(long offset, long limit) {
+            // Preserve a positive interval for both options. The challenger gets the odd nanosecond.
+            if (offset >= limit) { return offset; }
+            return this == PROJECTED ? limit : offset + (limit - offset) / 2;
+        }
+    }
+
     /** Tunable parameters, normally read from the AI profile with {@link #fromProfile}. */
     public static final class Config implements Cloneable {
         /** How many of the heuristic-approved plays are compared (the hold option comes on top). */
@@ -193,6 +204,13 @@ public final class FlatMonteCarloPicker {
         /** Optional benchmark clock for this call only. */
         public TurnClock turnClock;
         java.util.function.ToLongFunction<Site> boundaryClock;
+
+        private PairPolicy pairPolicy;
+
+        public void compareFirstPair(PairPolicy policy) {
+            pairPolicy = policy;
+            guardRollouts();
+        }
 
         public void guardRollouts() {
             boundaryClock = site -> System.nanoTime();
@@ -635,7 +653,8 @@ public final class FlatMonteCarloPicker {
         final Config rcfg = cfg.forDecision(n);
         // With pruning, lines that are clearly behind stop costing time, and the lines still in the race may take
         // some extra rounds beyond the base number. Without it this is exactly the original round-robin.
-        final int maxRounds = cfg.rolloutsPerCandidate + (cfg.pruning ? Math.max(0, cfg.extraRounds) : 0);
+        final PairPolicy pair = mode == Mode.MAIN && n == 2 && bounded ? cfg.pairPolicy : null;
+        final int maxRounds = pair != null ? 1 : cfg.rolloutsPerCandidate + (cfg.pruning ? Math.max(0, cfg.extraRounds) : 0);
         final long[] sum = new long[n];
         final int[] count = new int[n];
         final boolean[] invalid = new boolean[n];
@@ -676,7 +695,9 @@ public final class FlatMonteCarloPicker {
                 if (rollouts > 0) {
                     // The second candidate is what makes a comparison possible at all, so it may use the hard limit.
                     final long limit = r == 0 && c == 1 || r == 1 ? hardDeadline : softDeadline;
-                    if (!canStartNext(System.nanoTime(), maxRolloutNanos, limit, FlatMonteCarloPicker::lowMemory,
+                    // A reserved challenger can use all remaining time, including unused baseline time.
+                    final long estimate = pair == PairPolicy.CARRYOVER ? 1L : maxRolloutNanos;
+                    if (!canStartNext(System.nanoTime(), estimate, limit, FlatMonteCarloPicker::lowMemory,
                             start, r == 0 && c == 1 ? timing : null)) {
                         tooSlow = r == 0 && c < 2;
                         break rounds;
@@ -692,10 +713,18 @@ public final class FlatMonteCarloPicker {
                 if (bounded && rollouts == 0 && t0 - start >= hardDeadline - start) {
                     return Result.keepHeuristic(heuristicChoice, "no-time");
                 }
+                long cutoff = hardDeadline;
+                if (pair != null && c == 0) {
+                    final long offset = t0 - start;
+                    final long firstLimit = pair.firstLimit(offset, hardDeadline - start);
+                    if (firstLimit <= offset) { return Result.keepHeuristic(heuristicChoice, "no-time"); }
+                    cutoff = start + firstLimit;
+                    if (timing != null) { timing.firstLimitNanos = firstLimit; }
+                }
                 if (stages != null) { stages.begin(t0, start); }
                 final SearchEvidence.Work work = evidence == null ? null : evidence.begin(t0 - start);
                 final Candidate cand = cands.get(c);
-                final RolloutGuard guard = new RolloutGuard(hardDeadline, cfg.boundaryClock, work);
+                final RolloutGuard guard = new RolloutGuard(cutoff, cfg.boundaryClock, work);
                 boolean stillWanted = true;
                 boolean aimed = true;
                 Long value = null;
@@ -782,6 +811,10 @@ public final class FlatMonteCarloPicker {
             if (live < 2) {
                 return new Result(heuristicChoice, heuristicChoice == null, false, evaluated, rollouts, elapsed, "no-time", prunedCount);
             }
+        }
+        if (pair != null && invalid[1] && !invalid[0]) {
+            return new Result(heuristicChoice, heuristicChoice == null, false, evaluated, rollouts, elapsed,
+                    "challenger-unsimulatable", prunedCount);
         }
         if (invalid[0] || count[0] == 0) {
             // We cannot even simulate what the heuristics want to do, so there is nothing to compare against.

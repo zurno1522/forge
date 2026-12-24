@@ -1,0 +1,688 @@
+{
+  "scope": "Single developmental Doctor assignment. Independent games with timing-dependent play. One guarded pair on two-option MAIN only. Unchanged profile and parent deadlines.",
+  "basePlanDigest": "3bd78aa766c32d16f168eceae3e1ee068007b81d45ca1512ecf2b6bd5b55cc20",
+  "inspectionDigest": "831898cd69d90136503b9c632d8be60341580ddea80ced44fdca48a59b82a53b",
+  "slot": {
+    "id": "20/3/candidate",
+    "block": 20,
+    "rotation": 3,
+    "arm": "candidate",
+    "seed": 277502730243717,
+    "seats": [
+      "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5",
+      "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0",
+      "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+      "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3"
+    ],
+    "focalSeat": 4,
+    "policies": [
+      "H",
+      "H",
+      "H",
+      "M"
+    ]
+  },
+  "runs": [
+    {
+      "policy": "projected",
+      "planDigest": "9a4ecee33bf18a1c2bf083f89a1eb88081defa9656cef090f04a3b7df8e8d17c",
+      "executionConfigDigest": "d3ef13e630c6c98f2a37ae94970724f4236a8c6197b28e5f9b6c64a41377e7a5",
+      "attemptSha256": "94af620dba70c8f811837d0772301c5c98a7d0dd54dedd041af66c39ccd151c5",
+      "progressSha256": "2ad0712bae767cdcbe68b3f744cefdef4f741011c34c44ecf21de1f4b4a4e603",
+      "result": {
+        "id": "20/3/candidate",
+        "status": "NORMAL",
+        "startingSeat": 3,
+        "winnerSeat": 2,
+        "outcome": "WIN"
+      },
+      "verifiedFinal": true,
+      "turns": 59,
+      "process": {
+        "userCpuSeconds": 209.0182,
+        "systemCpuSeconds": 11.94488,
+        "gameTimeout": false,
+        "wallTimeout": false,
+        "launchToReapSeconds": 117.65176503000112,
+        "nativeMatchNanos": 99767960869
+      },
+      "clock": {
+        "policy": "projected",
+        "turnBudgetNanos": 2000000000,
+        "seatTurns": 12,
+        "elapsedNanos": 13723311632,
+        "chargedNanos": 13723311632,
+        "limitsAboveBalance": 0,
+        "clippedExtensions": 3,
+        "pastHardLimitNanos": {
+          "observed": 5,
+          "median": 71384750,
+          "p95": 119998882,
+          "maximum": 119998882
+        },
+        "pastTurnBudgetNanos": {
+          "observed": 1,
+          "median": 4032545,
+          "p95": 4032545,
+          "maximum": 4032545
+        }
+      },
+      "comparisons": {
+        "FALLBACK": 14,
+        "PAIRED": 8
+      },
+      "reasons": {
+        "too-slow": 13,
+        "kept-heuristic": 5,
+        "override": 3,
+        "no-time": 1
+      },
+      "availability": {
+        "prioritySkips": {
+          "EMPTY": 78,
+          "INELIGIBLE": 419,
+          "BYPASS": 56,
+          "MAIN_PAUSED": 10,
+          "REACTIVE_PAUSED": 18,
+          "LAND_SINGLE": 4,
+          "MAIN_SINGLE": 2
+        },
+        "attackSkips": {
+          "DISABLED": 7
+        },
+        "routes": {
+          "LAND": 4,
+          "MAIN": 18
+        },
+        "selections": {
+          "SAME_ABILITY": 21,
+          "PASS": 1
+        },
+        "plays": {
+          "SUCCEEDED": 21
+        }
+      },
+      "calls": [
+        {
+          "turn": 10,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "comparison": "FALLBACK",
+          "elapsedNanos": 522367892,
+          "limitNanos": 900000000,
+          "firstLimitNanos": 900000000,
+          "checkNanos": 522356545,
+          "playCap": 7,
+          "attempts": [
+            {
+              "candidate": 0,
+              "scored": true,
+              "nanos": 503421983,
+              "round": 0,
+              "work": {
+                "submissions": 0,
+                "startOffsetNanos": 17252224,
+                "passes": 2,
+                "choices": 2,
+                "loops": 2,
+                "stopSite": null
+              }
+            }
+          ]
+        },
+        {
+          "turn": 14,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "comparison": "FALLBACK",
+          "elapsedNanos": 461728933,
+          "limitNanos": 900000000,
+          "firstLimitNanos": 900000000,
+          "checkNanos": 461718175,
+          "playCap": 7,
+          "attempts": [
+            {
+              "candidate": 0,
+              "scored": true,
+              "nanos": 441316538,
+              "round": 0,
+              "work": {
+                "submissions": 0,
+                "startOffsetNanos": 20388108,
+                "passes": 2,
+                "choices": 2,
+                "loops": 2,
+                "stopSite": null
+              }
+            }
+          ]
+        },
+        {
+          "turn": 30,
+          "gate": "ALLOWED",
+          "reason": "kept-heuristic",
+          "comparison": "PAIRED",
+          "elapsedNanos": 710637165,
+          "limitNanos": 900000000,
+          "firstLimitNanos": 900000000,
+          "checkNanos": 366909752,
+          "playCap": 6,
+          "attempts": [
+            {
+              "candidate": 0,
+              "scored": true,
+              "nanos": 347161864,
+              "round": 0,
+              "work": {
+                "submissions": 0,
+                "startOffsetNanos": 19734343,
+                "passes": 1,
+                "choices": 1,
+                "loops": 1,
+                "stopSite": null
+              }
+            },
+            {
+              "candidate": 1,
+              "scored": true,
+              "nanos": 343579458,
+              "round": 0,
+              "work": {
+                "submissions": 0,
+                "startOffsetNanos": 366990671,
+                "passes": 1,
+                "choices": 1,
+                "loops": 1,
+                "stopSite": null
+              }
+            }
+          ]
+        },
+        {
+          "turn": 34,
+          "gate": "ALLOWED",
+          "reason": "override",
+          "comparison": "PAIRED",
+          "elapsedNanos": 599263606,
+          "limitNanos": 900000000,
+          "firstLimitNanos": 900000000,
+          "checkNanos": 227152871,
+          "playCap": 6,
+          "attempts": [
+            {
+              "candidate": 0,
+              "scored": true,
+              "nanos": 226675177,
+              "round": 0,
+              "work": {
+                "submissions": 0,
+                "startOffsetNanos": 465712,
+                "passes": 0,
+                "choices": 0,
+                "loops": 0,
+                "stopSite": null
+              }
+            },
+            {
+              "candidate": 1,
+              "scored": true,
+              "nanos": 372067525,
+              "round": 0,
+              "work": {
+                "submissions": 1,
+                "startOffsetNanos": 227160678,
+                "passes": 2,
+                "choices": 3,
+                "loops": 2,
+                "stopSite": null
+              }
+            }
+          ]
+        },
+        {
+          "turn": 38,
+          "gate": "ALLOWED",
+          "reason": "override",
+          "comparison": "PAIRED",
+          "elapsedNanos": 434087549,
+          "limitNanos": 900000000,
+          "firstLimitNanos": 900000000,
+          "checkNanos": 125911415,
+          "playCap": 6,
+          "attempts": [
+            {
+              "candidate": 0,
+              "scored": true,
+              "nanos": 125361427,
+              "round": 0,
+              "work": {
+                "submissions": 0,
+                "startOffsetNanos": 537741,
+                "passes": 0,
+                "choices": 0,
+                "loops": 0,
+                "stopSite": null
+              }
+            },
+            {
+              "candidate": 1,
+              "scored": true,
+              "nanos": 308143387,
+              "round": 0,
+              "work": {
+                "submissions": 2,
+                "startOffsetNanos": 125919985,
+                "passes": 2,
+                "choices": 4,
+                "loops": 2,
+                "stopSite": null
+              }
+            }
+          ]
+        },
+        {
+          "turn": 46,
+          "gate": "ALLOWED",
+          "reason": "override",
+          "comparison": "PAIRED",
+          "elapsedNanos": 497393912,
+          "limitNanos": 900000000,
+          "firstLimitNanos": 900000000,
+          "checkNanos": 207422722,
+          "playCap": 7,
+          "attempts": [
+            {
+              "candidate": 0,
+              "scored": true,
+              "nanos": 206138131,
+              "round": 0,
+              "work": {
+                "submissions": 0,
+                "startOffsetNanos": 1268966,
+                "passes": 0,
+                "choices": 0,
+                "loops": 0,
+                "stopSite": null
+              }
+            },
+            {
+              "candidate": 1,
+              "scored": true,
+              "nanos": 289935263,
+              "round": 0,
+              "work": {
+                "submissions": 1,
+                "startOffsetNanos": 207431802,
+                "passes": 2,
+                "choices": 3,
+                "loops": 2,
+                "stopSite": null
+              }
+            }
+          ]
+        },
+        {
+          "turn": 50,
+          "gate": "BOUNDARY",
+          "reason": "too-slow",
+          "comparison": "FALLBACK",
+          "elapsedNanos": 122683189,
+          "limitNanos": 118650644,
+          "firstLimitNanos": 118650644,
+          "checkNanos": null,
+          "playCap": 6,
+          "attempts": [
+            {
+              "candidate": 0,
+              "scored": false,
+              "nanos": 109668214,
+              "round": 0,
+              "work": {
+                "submissions": 0,
+                "startOffsetNanos": 12965574,
+                "passes": 0,
+                "choices": 0,
+                "loops": 0,
+                "stopSite": "AFTER_COPY"
+              }
+            }
+          ]
+        }
+      ],
+      "workerTimeoutMessages": 0
+    },
+    {
+      "policy": "carryover",
+      "planDigest": "7ed92ea0d7af1445023590dc294c36a153befa3156ea0b0104abac600b8cc838",
+      "executionConfigDigest": "1a1cee4f20aa4bcf6d154e321fdb657f964d6f9bfebeabdb4c92ebbe39cb7908",
+      "attemptSha256": "7ff2b7ee8e658017150ede857779c7842bc9fdbdeed24790fa2e107d3f1d58cc",
+      "progressSha256": "2fcce95dac2648471ca29777802f51052c5dec61541550a362825851132ff721",
+      "result": {
+        "id": "20/3/candidate",
+        "status": "NORMAL",
+        "startingSeat": 3,
+        "winnerSeat": 2,
+        "outcome": "WIN"
+      },
+      "verifiedFinal": true,
+      "turns": 55,
+      "process": {
+        "userCpuSeconds": 295.715703,
+        "systemCpuSeconds": 10.638697,
+        "gameTimeout": false,
+        "wallTimeout": false,
+        "launchToReapSeconds": 184.88348337799835,
+        "nativeMatchNanos": 167029293517
+      },
+      "clock": {
+        "policy": "carryover",
+        "turnBudgetNanos": 2000000000,
+        "seatTurns": 13,
+        "elapsedNanos": 18055839570,
+        "chargedNanos": 18055839570,
+        "limitsAboveBalance": 0,
+        "clippedExtensions": 4,
+        "pastHardLimitNanos": {
+          "observed": 13,
+          "median": 64211247,
+          "p95": 638645797,
+          "maximum": 638645797
+        },
+        "pastTurnBudgetNanos": {
+          "observed": 3,
+          "median": 64211247,
+          "p95": 89479039,
+          "maximum": 89479039
+        }
+      },
+      "comparisons": {
+        "FALLBACK": 19,
+        "PAIRED": 8
+      },
+      "reasons": {
+        "too-slow": 16,
+        "kept-heuristic": 2,
+        "override": 2,
+        "hold": 4,
+        "no-time": 3
+      },
+      "availability": {
+        "prioritySkips": {
+          "EMPTY": 41,
+          "INELIGIBLE": 491,
+          "BYPASS": 36,
+          "MAIN_PAUSED": 25,
+          "REACTIVE_PAUSED": 47,
+          "LAND_SINGLE": 1,
+          "REACTIVE_BUDGET": 1,
+          "LAND_PAUSED": 3
+        },
+        "attackSkips": {
+          "DISABLED": 9
+        },
+        "routes": {
+          "LAND": 7,
+          "MAIN": 13,
+          "RESPOND": 7
+        },
+        "selections": {
+          "SAME_ABILITY": 20,
+          "PASS": 7
+        },
+        "plays": {
+          "SUCCEEDED": 20
+        }
+      },
+      "calls": [
+        {
+          "turn": 10,
+          "gate": "BOUNDARY",
+          "reason": "too-slow",
+          "comparison": "FALLBACK",
+          "elapsedNanos": 526780841,
+          "limitNanos": 900000000,
+          "firstLimitNanos": 460239837,
+          "checkNanos": null,
+          "playCap": 7,
+          "attempts": [
+            {
+              "scored": false,
+              "candidate": 0,
+              "round": 0,
+              "nanos": 506208991,
+              "work": {
+                "startOffsetNanos": 20479674,
+                "submissions": 0,
+                "loops": 0,
+                "choices": 0,
+                "passes": 0,
+                "stopSite": "AFTER_APPLY"
+              }
+            }
+          ]
+        },
+        {
+          "turn": 14,
+          "gate": "ALLOWED",
+          "reason": "kept-heuristic",
+          "comparison": "PAIRED",
+          "elapsedNanos": 380075986,
+          "limitNanos": 900000000,
+          "firstLimitNanos": 455917009,
+          "checkNanos": 291550119,
+          "playCap": 6,
+          "attempts": [
+            {
+              "scored": true,
+              "candidate": 0,
+              "round": 0,
+              "nanos": 279705144,
+              "work": {
+                "startOffsetNanos": 11834018,
+                "submissions": 0,
+                "loops": 2,
+                "choices": 2,
+                "passes": 2,
+                "stopSite": null
+              }
+            },
+            {
+              "scored": true,
+              "candidate": 1,
+              "round": 0,
+              "nanos": 88502226,
+              "work": {
+                "startOffsetNanos": 291557359,
+                "submissions": 0,
+                "loops": 0,
+                "choices": 0,
+                "passes": 0,
+                "stopSite": null
+              }
+            }
+          ]
+        },
+        {
+          "turn": 18,
+          "gate": "BOUNDARY",
+          "reason": "too-slow",
+          "comparison": "FALLBACK",
+          "elapsedNanos": 467774419,
+          "limitNanos": 900000000,
+          "firstLimitNanos": 464140185,
+          "checkNanos": null,
+          "playCap": 6,
+          "attempts": [
+            {
+              "scored": false,
+              "candidate": 0,
+              "round": 0,
+              "nanos": 439431126,
+              "work": {
+                "startOffsetNanos": 28280370,
+                "submissions": 1,
+                "loops": 2,
+                "choices": 2,
+                "passes": 1,
+                "stopSite": "AFTER_PLAY"
+              }
+            }
+          ]
+        },
+        {
+          "turn": 18,
+          "gate": "ALLOWED",
+          "reason": "override",
+          "comparison": "PAIRED",
+          "elapsedNanos": 342037990,
+          "limitNanos": 900000000,
+          "firstLimitNanos": 452069927,
+          "checkNanos": 100053123,
+          "playCap": 6,
+          "attempts": [
+            {
+              "scored": true,
+              "candidate": 0,
+              "round": 0,
+              "nanos": 95902194,
+              "work": {
+                "startOffsetNanos": 4139854,
+                "submissions": 0,
+                "loops": 1,
+                "choices": 1,
+                "passes": 1,
+                "stopSite": null
+              }
+            },
+            {
+              "scored": true,
+              "candidate": 1,
+              "round": 0,
+              "nanos": 241942631,
+              "work": {
+                "startOffsetNanos": 100060955,
+                "submissions": 0,
+                "loops": 1,
+                "choices": 1,
+                "passes": 1,
+                "stopSite": null
+              }
+            }
+          ]
+        },
+        {
+          "turn": 46,
+          "gate": "ALLOWED",
+          "reason": "no-time",
+          "comparison": "FALLBACK",
+          "elapsedNanos": 910554136,
+          "limitNanos": 900000000,
+          "firstLimitNanos": 454090819,
+          "checkNanos": 435387245,
+          "playCap": 6,
+          "attempts": [
+            {
+              "scored": true,
+              "candidate": 0,
+              "round": 0,
+              "nanos": 427192306,
+              "work": {
+                "startOffsetNanos": 8181639,
+                "submissions": 1,
+                "loops": 2,
+                "choices": 3,
+                "passes": 2,
+                "stopSite": null
+              }
+            },
+            {
+              "scored": false,
+              "candidate": 1,
+              "round": 0,
+              "nanos": 475056920,
+              "work": {
+                "startOffsetNanos": 435420462,
+                "submissions": 3,
+                "loops": 1,
+                "choices": 4,
+                "passes": 1,
+                "stopSite": "AFTER_ADVANCE"
+              }
+            }
+          ]
+        },
+        {
+          "turn": 46,
+          "gate": "BOUNDARY",
+          "reason": "too-slow",
+          "comparison": "FALLBACK",
+          "elapsedNanos": 39981667,
+          "limitNanos": 78926032,
+          "firstLimitNanos": 39822763,
+          "checkNanos": null,
+          "playCap": 6,
+          "attempts": [
+            {
+              "scored": false,
+              "candidate": 0,
+              "round": 0,
+              "nanos": 39226716,
+              "work": {
+                "startOffsetNanos": 719495,
+                "submissions": 0,
+                "loops": 0,
+                "choices": 0,
+                "passes": 0,
+                "stopSite": "BEFORE_ADVANCE"
+              }
+            }
+          ]
+        },
+        {
+          "turn": 46,
+          "gate": "BOUNDARY",
+          "reason": "too-slow",
+          "comparison": "FALLBACK",
+          "elapsedNanos": 53046201,
+          "limitNanos": 38944365,
+          "firstLimitNanos": 22677664,
+          "checkNanos": null,
+          "playCap": 6,
+          "attempts": [
+            {
+              "scored": false,
+              "candidate": 0,
+              "round": 0,
+              "nanos": 46599287,
+              "work": {
+                "startOffsetNanos": 6410963,
+                "submissions": 0,
+                "loops": 0,
+                "choices": 0,
+                "passes": 0,
+                "stopSite": "AFTER_COPY"
+              }
+            }
+          ]
+        }
+      ],
+      "workerTimeoutMessages": 0
+    }
+  ],
+  "classPathDigest": "ae2bd384347264971007cbbfde65988c1c30d7923fdb5bceffe2a91d4cdb8c23",
+  "javaOptions": [
+    "-Xms256m",
+    "-Xmx1g",
+    "--add-opens=java.base/java.util=ALL-UNNAMED",
+    "--add-opens=java.base/java.lang=ALL-UNNAMED",
+    "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
+    "--add-opens=java.base/java.text=ALL-UNNAMED",
+    "--add-opens=java.base/java.time=ALL-UNNAMED",
+    "-Djava.awt.headless=true",
+    "-Dforge.benchmark.progress=true",
+    "-Dforge.benchmark.searchTiming=true",
+    "-Dforge.benchmark.rolloutStages=true"
+  ],
+  "gameSeconds": 180,
+  "wallSeconds": 240
+}

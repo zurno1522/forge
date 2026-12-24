@@ -16,7 +16,7 @@ from schedule import build_schedule, digest, load_json, unique_fields
 from search_report import COUNTERS
 
 CLOCK_POLICIES = {"COMMANDER_PROGRESS_V7": ("reference", "bounded"), "COMMANDER_PROGRESS_V8": ("guarded",),
-                  "COMMANDER_PROGRESS_V9": turn_clock.WORKLOAD}
+                  "COMMANDER_PROGRESS_V9": turn_clock.WORKLOAD, "COMMANDER_PROGRESS_V10": turn_clock.PAIR}
 WORK = {"COMMANDER_PROGRESS_V6"} | CLOCK_POLICIES.keys()
 AVAILABILITY = {"COMMANDER_PROGRESS_V5"} | WORK
 EVIDENCE = {"COMMANDER_PROGRESS_V4"} | AVAILABILITY
@@ -61,6 +61,12 @@ def check_counters(rows, slot, previous, calls, turn, elapsed, staged, evidence=
                     availability[seat] = search_availability.seat_totals()
                 delta = totals["priorityCalls"] - prior.get("priorityCalls", 0)
                 search_availability.reconcile(row["availability"], observed, delta, availability[seat])
+            if clock in turn_clock.PAIR:
+                for call in observed:
+                    eligible = (call["disposition"]["route"] == "MAIN" and call["evidence"]["candidates"] == 2
+                                and call["firstNanos"] is not None)
+                    if eligible != ("firstLimitNanos" in call):
+                        raise ValueError("pair deadline disagrees with controller route")
             calls.extend(observed)
         current[seat] = totals
     if clock and sum(c["turnClock"]["elapsedNanos"] for c in calls[first_call:]) > elapsed:
