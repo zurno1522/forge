@@ -2487,6 +2487,9 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    [ST4e and ST5d.2d.1](Adaptive-Search-Budgeting.md#gap-review-and-priority)
    propose investigating copied-play failures and measuring how
    often another round changes the recommendation.
-   ST5d.2b tests carryover and a common short horizon separately.
+   [ST5d.2b.1 complete for recorded durations](Adaptive-Search-Budgeting.md#st5d2b1--retrospective-timing-test).
+   Fourteen of 21 eligible calls had spent their nominal turn allowance
+   before entry. The live ST5d.2b trial tests carryover and a common
+   short horizon separately.
    ST5d.2c covers wider and reactive calls. ST5d.2d covers depth and
    position-based allocation. ST5e owns matched trials and cross-deck validation.

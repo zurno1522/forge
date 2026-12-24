@@ -1,0 +1,425 @@
+{
+  "scope": "Timing feasibility on unchanged workload90 search positions. No live allocation change or prediction of later decisions. Nanoseconds unless labeled. Missing count categories are zero.",
+  "sourcePlan": "1a02dc94faaf25fdee89f52a59b11c6f507a27073ae780e28c6675928c7ac994",
+  "workloadSeatsSha256": "5c28da6fa375833024b091e8d99f6902765ab02f099d4f1816642a9bd43a04a5",
+  "processTotals": {
+    "launchToGameSeconds": 66.30876086100079,
+    "launchToReapSeconds": 909.5798048030015,
+    "nativeMatchNanos": 842855816360,
+    "slotPreparationSeconds": 13.260938395000721,
+    "supervisorCleanupSeconds": 0.0011193039999852772,
+    "pickerNanos": 589020995864
+  },
+  "firstAttemptCount": 80,
+  "firstAttemptStageNanos": {
+    "REVALIDATE": 916841742,
+    "TARGET": 0,
+    "SETUP": 5541175,
+    "COPY": 9091340135,
+    "SHUFFLE": 125439654,
+    "APPLY": 6307320931,
+    "FOLLOW_UP": 37924919776,
+    "SCORE": 4877376138,
+    "CLEANUP": 526132
+  },
+  "eligible": [
+    {
+      "slot": "0/0/candidate",
+      "call": 7,
+      "turn": 14,
+      "remaining": 0,
+      "setup": 1653783,
+      "firstEnd": 387454965,
+      "check": 387465447,
+      "projected": 773266629,
+      "secondEnd": 2017942408,
+      "firstScored": true,
+      "secondScored": true
+    },
+    {
+      "slot": "0/0/candidate",
+      "call": 13,
+      "turn": 22,
+      "remaining": 0,
+      "setup": 1039851,
+      "firstEnd": 234314848,
+      "check": 234324559,
+      "projected": 467599556,
+      "secondEnd": 635951451,
+      "firstScored": true,
+      "secondScored": true
+    },
+    {
+      "slot": "0/0/candidate",
+      "call": 18,
+      "turn": 28,
+      "remaining": 0,
+      "setup": 7171778,
+      "firstEnd": 70789788,
+      "check": 70831882,
+      "projected": 134449892,
+      "secondEnd": 439333894,
+      "firstScored": false,
+      "secondScored": true
+    },
+    {
+      "slot": "1/1/candidate",
+      "call": 5,
+      "turn": 16,
+      "remaining": 2000000000,
+      "setup": 401699,
+      "firstEnd": 296620815,
+      "check": 296630845,
+      "projected": 592849961,
+      "secondEnd": 840170292,
+      "firstScored": true,
+      "secondScored": true
+    },
+    {
+      "slot": "1/1/candidate",
+      "call": 7,
+      "turn": 20,
+      "remaining": 2000000000,
+      "setup": 6983973,
+      "firstEnd": 565636636,
+      "check": 565645375,
+      "projected": 1124298038,
+      "secondEnd": 1232953507,
+      "firstScored": true,
+      "secondScored": true
+    },
+    {
+      "slot": "1/1/candidate",
+      "call": 8,
+      "turn": 20,
+      "remaining": 0,
+      "setup": 240288,
+      "firstEnd": 251975205,
+      "check": 251984123,
+      "projected": 503719040,
+      "secondEnd": 612245684,
+      "firstScored": true,
+      "secondScored": true
+    },
+    {
+      "slot": "1/1/candidate",
+      "call": 9,
+      "turn": 20,
+      "remaining": 0,
+      "setup": 184812,
+      "firstEnd": 87166682,
+      "check": 87178164,
+      "projected": 174160034,
+      "secondEnd": 198592653,
+      "firstScored": true,
+      "secondScored": true
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 3,
+      "turn": 11,
+      "remaining": 2000000000,
+      "setup": 5964162,
+      "firstEnd": 164192609,
+      "check": 164203307,
+      "projected": 322431754,
+      "secondEnd": 884541618,
+      "firstScored": true,
+      "secondScored": true
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 12,
+      "turn": 23,
+      "remaining": 0,
+      "setup": 2128920,
+      "firstEnd": 1337364519,
+      "check": 1337396634,
+      "projected": 2672632233,
+      "secondEnd": 2404045270,
+      "firstScored": true,
+      "secondScored": true
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 15,
+      "turn": 27,
+      "remaining": 0,
+      "setup": 27022642,
+      "firstEnd": 369132387,
+      "check": 369142907,
+      "projected": 711252652,
+      "secondEnd": 962295897,
+      "firstScored": true,
+      "secondScored": true
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 16,
+      "turn": 27,
+      "remaining": 0,
+      "setup": 608744,
+      "firstEnd": 96143889,
+      "check": 96156952,
+      "projected": 191692097,
+      "secondEnd": 245773035,
+      "firstScored": true,
+      "secondScored": true
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 24,
+      "turn": 30,
+      "remaining": 0,
+      "setup": 3075577,
+      "firstEnd": 589337671,
+      "check": 589460005,
+      "projected": 1175722099,
+      "secondEnd": 1239541886,
+      "firstScored": true,
+      "secondScored": true
+    },
+    {
+      "slot": "2/2/candidate",
+      "call": 25,
+      "turn": 30,
+      "remaining": 0,
+      "setup": 3613132,
+      "firstEnd": 480057058,
+      "check": 480068673,
+      "projected": 956512599,
+      "secondEnd": 873018588,
+      "firstScored": true,
+      "secondScored": true
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 3,
+      "turn": 5,
+      "remaining": 0,
+      "setup": 30059005,
+      "firstEnd": 528513105,
+      "check": 528522890,
+      "projected": 1026976990,
+      "secondEnd": 978182102,
+      "firstScored": true,
+      "secondScored": true
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 5,
+      "turn": 9,
+      "remaining": 0,
+      "setup": 20189202,
+      "firstEnd": 291223916,
+      "check": 291232569,
+      "projected": 562267283,
+      "secondEnd": 575316868,
+      "firstScored": true,
+      "secondScored": true
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 9,
+      "turn": 17,
+      "remaining": 0,
+      "setup": 641553,
+      "firstEnd": 434724584,
+      "check": 434733985,
+      "projected": 868817016,
+      "secondEnd": 1077701958,
+      "firstScored": true,
+      "secondScored": true
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 12,
+      "turn": 25,
+      "remaining": 2000000000,
+      "setup": 9962880,
+      "firstEnd": 163691653,
+      "check": 163700950,
+      "projected": 317429723,
+      "secondEnd": 1490391023,
+      "firstScored": true,
+      "secondScored": true
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 14,
+      "turn": 29,
+      "remaining": 2000000000,
+      "setup": 13702743,
+      "firstEnd": 290584152,
+      "check": 290595173,
+      "projected": 567476582,
+      "secondEnd": 542254348,
+      "firstScored": true,
+      "secondScored": true
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 15,
+      "turn": 29,
+      "remaining": 923530595,
+      "setup": 29148028,
+      "firstEnd": 642940100,
+      "check": 642962654,
+      "projected": 1256754726,
+      "secondEnd": 1012907264,
+      "firstScored": true,
+      "secondScored": true
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 16,
+      "turn": 33,
+      "remaining": 2000000000,
+      "setup": 57159191,
+      "firstEnd": 926661149,
+      "check": 926671029,
+      "projected": 1796172987,
+      "secondEnd": 1800369163,
+      "firstScored": true,
+      "secondScored": true
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 18,
+      "turn": 37,
+      "remaining": 0,
+      "setup": 9809630,
+      "firstEnd": 335864139,
+      "check": 335874382,
+      "projected": 661928891,
+      "secondEnd": 567883280,
+      "firstScored": true,
+      "secondScored": true
+    }
+  ],
+  "tests": [
+    {
+      "limitNanos": 450000000,
+      "clipToObservedTurn": false,
+      "counts": {
+        "scored": 20,
+        "unscored": 1,
+        "projectionAdmits": 4,
+        "reservationAdmits": 4,
+        "commonCutoff": 2,
+        "projectionFits": 2,
+        "carryoverFits": 2,
+        "fixedSplitFits": 2,
+        "projectedButLate": 2
+      }
+    },
+    {
+      "limitNanos": 900000000,
+      "clipToObservedTurn": false,
+      "counts": {
+        "scored": 20,
+        "projectionAdmits": 13,
+        "reservationAdmits": 13,
+        "projectedButLate": 4,
+        "commonCutoff": 10,
+        "projectionFits": 9,
+        "carryoverFits": 9,
+        "fixedSplitFits": 7,
+        "unscored": 1,
+        "firstOverHalfButPairFits": 1
+      }
+    },
+    {
+      "limitNanos": 1500000000,
+      "clipToObservedTurn": false,
+      "counts": {
+        "scored": 20,
+        "projectionAdmits": 18,
+        "reservationAdmits": 18,
+        "projectedButLate": 1,
+        "commonCutoff": 17,
+        "projectionFits": 17,
+        "carryoverFits": 17,
+        "fixedSplitFits": 16,
+        "unscored": 1
+      }
+    },
+    {
+      "limitNanos": 2000000000,
+      "clipToObservedTurn": false,
+      "counts": {
+        "scored": 20,
+        "projectionAdmits": 19,
+        "reservationAdmits": 19,
+        "projectedButLate": 1,
+        "commonCutoff": 18,
+        "projectionFits": 18,
+        "carryoverFits": 18,
+        "fixedSplitFits": 17,
+        "unscored": 1
+      }
+    },
+    {
+      "limitNanos": 450000000,
+      "clipToObservedTurn": true,
+      "counts": {
+        "zeroBalance": 14,
+        "noTimeAfterSetup": 14,
+        "scored": 20,
+        "unscored": 1,
+        "projectionAdmits": 2,
+        "reservationAdmits": 2,
+        "projectedButLate": 2
+      }
+    },
+    {
+      "limitNanos": 900000000,
+      "clipToObservedTurn": true,
+      "counts": {
+        "zeroBalance": 14,
+        "noTimeAfterSetup": 14,
+        "scored": 20,
+        "unscored": 1,
+        "projectionAdmits": 4,
+        "reservationAdmits": 4,
+        "commonCutoff": 3,
+        "projectionFits": 3,
+        "carryoverFits": 3,
+        "projectedButLate": 1,
+        "fixedSplitFits": 1
+      }
+    },
+    {
+      "limitNanos": 1500000000,
+      "clipToObservedTurn": true,
+      "counts": {
+        "zeroBalance": 14,
+        "noTimeAfterSetup": 14,
+        "scored": 20,
+        "unscored": 1,
+        "projectionAdmits": 5,
+        "reservationAdmits": 5,
+        "commonCutoff": 5,
+        "projectionFits": 5,
+        "carryoverFits": 5,
+        "fixedSplitFits": 4
+      }
+    },
+    {
+      "limitNanos": 2000000000,
+      "clipToObservedTurn": true,
+      "counts": {
+        "zeroBalance": 14,
+        "noTimeAfterSetup": 14,
+        "scored": 20,
+        "unscored": 1,
+        "projectionAdmits": 6,
+        "reservationAdmits": 6,
+        "commonCutoff": 6,
+        "projectionFits": 6,
+        "carryoverFits": 6,
+        "fixedSplitFits": 5
+      }
+    }
+  ]
+}

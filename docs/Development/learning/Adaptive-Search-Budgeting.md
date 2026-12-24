@@ -1033,3 +1033,81 @@ share a pod and remain development evidence only.
   result and revalidation separately before attributing this to a
   timer or an engine defect. The observation does not certify matching
   targets or resolution.
+
+### ST5d.2b.1 · Retrospective timing test
+
+Before running a new policy, use the four existing V9 streams to
+test the timing assumptions for the first two-option MAIN round.
+Keep all 21 eligible calls including unscored attempts. Compare the
+existing projection with reserving half the post-setup interval for
+the second option and transferring unused first-option time. Check a
+fixed split without transfer and a common deadline as controls.
+Measure 900 ms with a fresh allowance and separately with the
+observed nominal turn balance. Report the sensitivity to the deadline.
+Use the recorded sample endpoints, including cleanup. Keep the
+original workloads separate from any later live policy test.
+
+**[Timing results](../assessments/F4-E4-T5/first-pair-timing.json).**
+All 21 observations came from the four workload90 games. Twenty had
+scores for both options. The unscored baseline in seat one remains
+in the evidence and cannot contribute to any successful pair count.
+Only the first round is tested. No new games or changed timeouts.
+
+Use picker entry as time zero. Let S be time to the start of the
+first attempt, A the end of that attempt, B the end of the second
+and D the hypothetical hard cutoff. Charge all gaps between attempts
+to the second interval. The table counts scored pairs that fit.
+
+| Fresh D | Projection | Fixed halves | Half with carryover | Shared cutoff |
+| --- | ---: | ---: | ---: | ---: |
+| 450 ms | 2 | 2 | 2 | 2 |
+| 900 ms | 9 | 7 | 9 | 10 |
+| 1,500 ms | 17 | 16 | 17 | 17 |
+| 2,000 ms | 18 | 17 | 18 | 18 |
+
+* Projection requires the second admission check plus the duration
+  of attempt one to fit by D, and the observed B to fit by D.
+* Fixed halves requires A − S to fit in the first half of D − S
+  and B − A to fit in the second. An odd nanosecond goes to the
+  second option.
+* Carryover keeps the first half constraint and permits B through D.
+* Shared cutoff only requires B through D. This retrospective upper
+  bound uses the observed costs of both samples, which are unknown
+  at admission. It cannot guarantee safe stopping within an operation.
+
+At 900 ms the projection admitted 13 of the 20 scored cases. Four
+finished late. One rejected pair would have fit. On turn 30 in
+seat three, the first attempt finished at 480 ms and both finished
+by 873 ms. The 957 ms projection and the half reservation both
+exclude it. On turn 11 in the same seat the first ended at 164 ms
+and both ended by 885 ms. Carryover covers the slower second
+option here. A fixed split misses it.
+
+**Turn balance.** Fourteen calls entered with zero nominal time
+remaining because the diagnostic had allowed earlier work to continue.
+Clipping D to the observed balance leaves three scored pairs for
+projection, three for carryover, one for fixed halves and three for
+the shared cutoff at 900 ms. A live bounded run could take different
+actions and leave different balances. These counts measure sensitivity
+to earlier spending. They do not forecast an actual fallback rate.
+
+**Where time went.** The four child JVMs spent 842.86 s in matches
+out of 909.58 s from launch to process exit. The separate 13.26 s
+of slot preparation precedes launch. Within matches, the picker
+used 589.02 s. Stage timings cover the first attempt of each of
+80 searches, totaling 59.25 s. Simulated follow-up used 37.92 s
+and copying used 9.09 s. These figures do not measure the stage
+mix of later rollouts. The Python supervisor starts Java, monitors
+the child and checks files. The Java picker owns the search clock.
+Startup and preparation are separate from picker time.
+
+**Review.** Verified raw V9 progress, parent receipts, sample endpoints
+and stage totals against the earlier evidence. All 82 selected Java
+tests passed. Matching the projection on these cases gives no evidence
+that half reservation alone improves coverage. Keep the live ST5d.2b
+trial separate. Check both a slow first option and a slow second
+option, exact equality, actual turn clipping and cleanup. Measure
+operations saved on failed pairs as well as returned comparisons.
+ST5d.2c retains wider-call coverage. ST5d.2d.1 retains the intermediate
+recommendation question. No production budget change follows from this
+small, single-pod timing test.
