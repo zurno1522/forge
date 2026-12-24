@@ -2432,6 +2432,15 @@ opponent and exclusion trials separately and assess the cost of the
 new counters. Require a bounded diagnostic replay plan before further
 play. No cache or heuristic change selected.
 
+## F4-E4-T1-ST73 · Attribute long turns outside search
+
+**Proposed after ST72.** Four turns with no picker calls in the
+ST5d.2a workload probe consumed 66.89 seconds. Reconcile phase
+intervals with native turn durations and separate priority sessions,
+combat and residual time. Check existing diagnostics first and
+measure any instrumentation overhead. Require a separate bounded
+replay plan before further games. No new timer or optimization selected.
+
 ## F4-E4-T5 · Adaptive search budgeting and decision evidence
 
 **Selected ahead of ST72 and timeout changes.** Establish interpretable
@@ -2468,6 +2477,10 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
 7. **[ST5d.2a complete for guarded rollouts](Adaptive-Search-Budgeting.md#st5d2a--guarded-rollout-diagnostic).**
    All six expired attempts recorded their stopping point. Both
    arms had scored pairs in two of six eligible MAIN searches.
+   The [workload follow-up](Adaptive-Search-Budgeting.md#st5d2a-follow-up--search-cost-without-local-time-limits)
+   completed both games. The longer session returned 18 scored
+   comparisons in 83.94 seconds of picker time. Track copied-game
+   worker timeout attribution in ST5d.2c and outside time in ST73.
    ST5d.2b tests carryover and a common short horizon separately.
    ST5d.2c covers wider and reactive calls. ST5d.2d covers depth and
    position-based allocation. ST5e owns matched trials and cross-deck validation.

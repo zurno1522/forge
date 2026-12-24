@@ -831,3 +831,61 @@ Use independent 900-second game and 960-second process watchdogs.
 Retain interruptions and report them separately from observed completions.
 The earlier guarded run is context only. This diagnostic grants no
 permission to change the default clock or combine samples with the campaign.
+
+**[Measured durations](../assessments/F4-E4-T5/workload.json).** Both
+games finished normally on the same assignment with fresh JVMs and
+matching deck inspection, profile, classpath and seed. The V9
+[workload options](../../../tools/commander-benchmark/README.md#measure-search-duration-without-a-local-clock)
+only affect opt-in runs. The longer session also covers the Doctor's
+heuristics inside priority. Copied-game checks and all three heuristic
+opponents retain their own settings. Attack refinement stayed disabled.
+
+| Doctor priority session | Turns | Native game | Picker total | Outside picker | Scored comparisons returned | Interrupted |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 s | 44 | 131.86 s | 74.40 s | 57.46 s | 10 | 10 |
+| 90 s | 47 | 241.80 s | 83.94 s | 157.86 s | 18 | 0 |
+
+In the five-second run, the ten interrupted calls consumed 49.71 s.
+Every one had already scored the first two candidates. Each returned
+an AI timeout at selection. An interrupted duration is a lower bound
+on the cost of finishing the search. The other ten returned eight
+plays and two passes.
+
+With the longer session all 146 recorded attempts scored. Seventeen
+searches compared a line that was later pruned and one retained a
+live pair. Eleven kept the heuristic, seven changed it and all 18
+selected plays succeeded. The median search took 3.44 s and the
+longest took 13.39 s for 20 attempts across five candidates. Turn 45
+spent 18.00 s on three searches. Thirteen searches exceeded two
+seconds and seven exceeded five seconds. Eleven of twelve turns with
+searches exceeded the usual two-second allowance in **each** game.
+
+**First pair versus full search.** Measure from picker entry through
+the end of the second successful sample in round zero. This includes
+setup and copying. In the longer run the median was 1.04 s. Eight of
+18 reached that point by 900 ms and 17 by two seconds. All four
+two-candidate MAIN calls (excluding land) reached it in 481–679 ms.
+Three of those started with less than 1 ms left on the nominal turn
+clock. These are retrospective costs on the observed positions.
+Earlier cutoffs can change later positions, admission and turn balances.
+A first pair can inform allocation even when later sampling is expensive.
+It cannot establish that the final recommendation was already known.
+
+**Gap review.** Both receipts, assignment lists, progress digests,
+terminal counters, turn balances and individual durations reconciled.
+Neither search log truncated evidence. All 82 selected Java tests
+passed with a writable temporary profile. The benchmark suite passed
+148 tests and skipped two live service checks. The five-second log contains
+two worker timeout traces in copied-game follow-up choices. The longer
+run contains none. ST5d.2c should distinguish a worker's own timeout
+from inherited expiry and identify the affected sample before using
+these logs to judge validity. ST5d.2b stays next for first-pair feasibility.
+ST5d.2d owns retaining a completed round if deeper sampling stops.
+Keep the enclosing AI deadline authoritative.
+
+The games diverged. Of the 109.94 s difference in match duration,
+100.39 s fell outside the picker. Turns 31–33 and 35 alone took
+66.89 s without a picker call in the longer game. Assign that
+unexplained time to F4-E4-T1-ST73 to identify the phases involved.
+These two runs do not establish
+a new default, an expected throughput change or a strength advantage.

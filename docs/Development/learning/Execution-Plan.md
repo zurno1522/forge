@@ -196,7 +196,11 @@ The [equal-time review](Adaptive-Search-Budgeting.md#st5c--equal-time-trial-deci
 led to the [ST5d.1 common clock trial](Adaptive-Search-Budgeting.md#st5d1--common-clock-diagnostic).
 No bounded deadline exceeded the balance, but three turns still ran
 over during engine work. [ST5d.2a complete](Adaptive-Search-Budgeting.md#st5d2a--guarded-rollout-diagnostic).
-All six late guarded attempts stopped without a score. [ST5d.2b next](Adaptive-Search-Budgeting.md#st5d2b--first-pair-feasibility-next)
+All six late guarded attempts stopped without a score. The
+[workload probe](Adaptive-Search-Budgeting.md#st5d2a-follow-up--search-cost-without-local-time-limits)
+found completed first pairs in all ten interrupted calls. Keep
+ST5d.2d for preserving completed rounds and ST73 for time outside
+search. [ST5d.2b next](Adaptive-Search-Budgeting.md#st5d2b--first-pair-feasibility-next)
 tests reservation and carryover for two-line MAIN calls before
 a shared one-choice horizon. Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
