@@ -1,0 +1,130 @@
+{
+  "scope": "One isolated development game with up to 20 unpruned rounds. Zero-based candidates. Ranks are the number of strictly higher adjusted means. Agreement counts out of 200 disjoint splits per size. No raw scores.",
+  "planDigest": "4e7acb131f3e3d0fd90371e8763c935739f6944477128bfd17ed9153997c2c70",
+  "configDigest": "4e52c784e3e51071c9e5cf876db6875b7cfa16b3f989aef5901bcabeb566e81a",
+  "patchSha256": "bf1b4159488abba88b1d28721b3309a2a51901e6ecc09114f48f06b1d12e3a29",
+  "attemptSha256": "056b88c6c7e422902ffc07d116b008c37a07784a6ddc10942e360819ac16cc1c",
+  "logSha256": "9bf816088e77d48465955d4a388505af99de19f8684420bc4c949b555461ccd3",
+  "progressSha256": "71fef65242bce63a38b17ff309ae6a013ba970a7d0206b6090e59c009fa056ff",
+  "verified": true,
+  "result": {
+    "id": "1/1/candidate",
+    "status": "NORMAL",
+    "startingSeat": 3,
+    "winnerSeat": 3,
+    "outcome": "WIN"
+  },
+  "turns": 38,
+  "matchNanos": 331570113986,
+  "pickerClock": {
+    "policy": "workload90",
+    "nominalTurnBudgetNanos": 2000000000,
+    "seatTurns": 10,
+    "elapsedNanos": 288191741908,
+    "chargedNanos": 288191741908,
+    "calls": {
+      "observed": 20,
+      "median": 14879310807.5,
+      "p95": 24462375533,
+      "maximum": 27425310090
+    },
+    "recommendations": {
+      "observed": 20,
+      "median": 14879310807.5,
+      "p95": 24462375533,
+      "maximum": 27425310090
+    },
+    "deadlines": 0,
+    "pastNominalTurnBudget": 10
+  },
+  "workerTimeoutMessages": 0,
+  "summary": {
+    "complete": 20,
+    "options": 56,
+    "dropped": 28,
+    "callsWithDrops": 13,
+    "flips": 2,
+    "lostSix": [],
+    "lostFinal": [],
+    "diffAtSix": [],
+    "diffAtEnd": [],
+    "checkpoints": {
+      "1": {
+        "sameChoice": 18,
+        "sameRankVector": 20,
+        "choiceStableToEnd": 18,
+        "ranksStableToEnd": 20
+      },
+      "2": {
+        "sameChoice": 20,
+        "sameRankVector": 20,
+        "choiceStableToEnd": 20,
+        "ranksStableToEnd": 20
+      },
+      "4": {
+        "sameChoice": 20,
+        "sameRankVector": 20,
+        "choiceStableToEnd": 20,
+        "ranksStableToEnd": 20
+      },
+      "6": {
+        "sameChoice": 20,
+        "sameRankVector": 20,
+        "choiceStableToEnd": 20,
+        "ranksStableToEnd": 20
+      },
+      "10": {
+        "sameChoice": 20,
+        "sameRankVector": 20,
+        "choiceStableToEnd": 20,
+        "ranksStableToEnd": 20
+      },
+      "20": {
+        "sameChoice": 20,
+        "sameRankVector": 20,
+        "choiceStableToEnd": 20,
+        "ranksStableToEnd": 20
+      }
+    },
+    "splitAgreement": {
+      "1": 0.995,
+      "2": 1.0,
+      "4": 1.0,
+      "6": 1.0,
+      "10": 1.0
+    }
+  },
+  "encoding": "Zero-based candidate indices. Each digit of selected is the preferred option after that complete round. Shadow uses the six-round pruning policy, repeating its final index if it stopped early. Rank changes are indexed by round starting at one. Each rank counts strictly higher adjusted means. droppedAt is the first pruning round per option or null. agreement gives matching pairs of disjoint samples out of 200 splits per sample size.",
+  "slot": "1/1/candidate",
+  "baseRevision": "6e236e85889",
+  "cumulativeRoundEndNanos": {
+    "1": 17002532928,
+    "2": 32951836096,
+    "4": 66384212485,
+    "6": 98033007670,
+    "10": 158120233564,
+    "20": 288090249373
+  },
+  "calls": [
+    {"id": 1, "turn": 4, "candidates": 2, "permanents": 3, "creatures": 0, "selected": "00000000000000000000", "shadowSelected": "000000", "droppedAt": [null, 2], "agreement": {"1": 200, "2": 200, "4": 200, "6": 200, "10": 200}, "route": "LAND", "reason": "kept-heuristic", "actualSelected": 0, "attempts": 40, "scored": 40, "elapsedNanos": 16457204118, "medianAttemptNanos": 395906750.5, "roundEndNanos": [1717214079, 2867366347, 3987065000, 4971790071, 5954214548, 6973780069, 7807072031, 8722441971, 9651402731, 10440373829, 11450849398, 12232241170, 12759264707, 13372844358, 14014428488, 14572337701, 15046226569, 15542624096, 15986196234, 16407041326], "rankChanges": {"1": [0, 1]}},
+    {"id": 2, "turn": 8, "candidates": 2, "permanents": 8, "creatures": 0, "selected": "00000000000000000000", "shadowSelected": "000000", "droppedAt": [null, 2], "agreement": {"1": 200, "2": 200, "4": 200, "6": 200, "10": 200}, "route": "LAND", "reason": "kept-heuristic", "actualSelected": 0, "attempts": 40, "scored": 40, "elapsedNanos": 11965803395, "medianAttemptNanos": 295538156.5, "roundEndNanos": [1008308774, 1648969898, 2312016570, 3037926875, 3614293503, 4190351118, 4820735392, 5518766763, 6162935191, 6778841297, 7431489047, 8098477514, 8806305060, 9328388411, 9665010348, 9997564284, 10293759726, 10747895800, 11382220047, 11955164799], "rankChanges": {"1": [0, 1]}},
+    {"id": 3, "turn": 8, "candidates": 4, "permanents": 9, "creatures": 0, "selected": "33333333333333333333", "shadowSelected": "333333", "droppedAt": [2, 2, 2, null], "agreement": {"1": 200, "2": 200, "4": 200, "6": 200, "10": 200}, "route": "MAIN", "reason": "override", "actualSelected": 3, "attempts": 80, "scored": 80, "elapsedNanos": 15801987181, "medianAttemptNanos": 211361971.0, "roundEndNanos": [958515014, 1901233023, 2786708258, 3707688521, 4490002136, 5363400537, 6180137040, 7039158163, 8025394887, 8780988726, 9634937942, 10400280684, 11181901842, 12011079615, 12974126833, 13588579743, 14153211455, 14732719157, 15242049405, 15797073228], "rankChanges": {"1": [1, 3, 2, 0]}},
+    {"id": 4, "turn": 12, "candidates": 5, "permanents": 19, "creatures": 3, "selected": "01111111111111111111", "shadowSelected": "011111", "droppedAt": [2, null, 2, 2, 2], "agreement": {"1": 200, "2": 200, "4": 200, "6": 200, "10": 200}, "route": "MAIN", "reason": "override", "actualSelected": 1, "attempts": 100, "scored": 100, "elapsedNanos": 19864603982, "medianAttemptNanos": 180380346.0, "roundEndNanos": [1200002084, 2324820049, 3409029468, 4523053842, 5595500818, 6663267187, 7682384826, 9156672985, 10146886230, 11098991718, 11989897377, 12973095021, 13853701394, 14803348652, 15647182957, 16538543876, 17444686194, 18316047479, 19191694465, 19858775156], "rankChanges": {"1": [2, 0, 4, 1, 3]}},
+    {"id": 5, "turn": 16, "candidates": 2, "permanents": 26, "creatures": 6, "selected": "11111111111111111111", "shadowSelected": "111111", "droppedAt": [2, null], "agreement": {"1": 200, "2": 200, "4": 200, "6": 200, "10": 200}, "route": "MAIN", "reason": "override", "actualSelected": 1, "attempts": 40, "scored": 40, "elapsedNanos": 7214478916, "medianAttemptNanos": 166240808.5, "roundEndNanos": [380779752, 709546442, 962917502, 1247147287, 1772348364, 2308922973, 2859541116, 3513209664, 4070985835, 4592522824, 5017616829, 5214069417, 5432248048, 5665167648, 5898575361, 6206458806, 6473666991, 6717343522, 6987531050, 7213532553], "rankChanges": {"1": [1, 0]}},
+    {"id": 6, "turn": 16, "candidates": 5, "permanents": 27, "creatures": 6, "selected": "01111111111111111111", "shadowSelected": "011111", "droppedAt": [null, null, 2, 2, 2], "agreement": {"1": 200, "2": 200, "4": 200, "6": 200, "10": 200}, "route": "MAIN", "reason": "override", "actualSelected": 1, "attempts": 100, "scored": 100, "elapsedNanos": 14709087402, "medianAttemptNanos": 139525452.0, "roundEndNanos": [603761133, 1195744334, 1709358604, 2251662521, 3139386912, 4073105129, 5198357375, 6124777025, 6987732169, 7788327459, 8381847747, 8983746490, 9620974840, 10442657196, 11044419179, 11711393468, 12397912879, 13053311994, 13816663628, 14705854877], "rankChanges": {"1": [1, 0, 2, 4, 3]}},
+    {"id": 7, "turn": 20, "candidates": 2, "permanents": 36, "creatures": 11, "selected": "00000000000000000000", "shadowSelected": "000000", "droppedAt": [null, 2], "agreement": {"1": 200, "2": 200, "4": 200, "6": 200, "10": 200}, "route": "MAIN", "reason": "kept-heuristic", "actualSelected": 0, "attempts": 40, "scored": 40, "elapsedNanos": 16453627621, "medianAttemptNanos": 421377829.5, "roundEndNanos": [1354502757, 2633975751, 3808329682, 5062619817, 6143945211, 7308362789, 8446291690, 9458335223, 10518215021, 11396706996, 12181781145, 12620088623, 13074095082, 13516569375, 13978679930, 14422354362, 14904739345, 15363569032, 15939962323, 16452715847], "rankChanges": {"1": [0, 1]}},
+    {"id": 8, "turn": 20, "candidates": 2, "permanents": 37, "creatures": 12, "selected": "00000000000000000000", "shadowSelected": "000000", "droppedAt": [null, null], "agreement": {"1": 200, "2": 200, "4": 200, "6": 200, "10": 200}, "route": "MAIN", "reason": "hold", "actualSelected": 0, "attempts": 40, "scored": 40, "elapsedNanos": 9531764512, "medianAttemptNanos": 209078227.0, "roundEndNanos": [445377227, 764305269, 1289144843, 1604991736, 1915735215, 2275142977, 2559124943, 2864438877, 3174164506, 3535752629, 4677862266, 5349205279, 5822151429, 6296248815, 6819423407, 7230148762, 8146054121, 8644554676, 9066026707, 9530064694], "rankChanges": {"1": [0, 1]}},
+    {"id": 9, "turn": 20, "candidates": 2, "permanents": 37, "creatures": 12, "selected": "00000000000000000000", "shadowSelected": "000000", "droppedAt": [null, null], "agreement": {"1": 200, "2": 200, "4": 200, "6": 200, "10": 200}, "route": "MAIN", "reason": "hold", "actualSelected": 0, "attempts": 40, "scored": 40, "elapsedNanos": 3753908530, "medianAttemptNanos": 84587174.5, "roundEndNanos": [331893335, 586284588, 863825265, 1054247152, 1220602581, 1379773888, 1533121815, 1728802497, 1876751433, 2017346181, 2156893766, 2403952730, 2647329758, 2934659622, 3168509485, 3283764214, 3389009564, 3493732705, 3646835542, 3753069162], "rankChanges": {"1": [0, 1]}},
+    {"id": 10, "turn": 21, "candidates": 2, "permanents": 37, "creatures": 12, "selected": "00000000000000000000", "shadowSelected": "000000", "droppedAt": [null, null], "agreement": {"1": 200, "2": 200, "4": 200, "6": 200, "10": 200}, "route": "RESPOND", "reason": "hold", "actualSelected": 0, "attempts": 40, "scored": 40, "elapsedNanos": 22306071192, "medianAttemptNanos": 467914642.0, "roundEndNanos": [1137561893, 2168672694, 3913839063, 4834978597, 5828242409, 7333866609, 8162501097, 9575909880, 10483262558, 11437467889, 12893167621, 13681009334, 14978023409, 16009249728, 16865182367, 18355443050, 19165982298, 20236705460, 21482409850, 22304749519], "rankChanges": {"1": [0, 1]}},
+    {"id": 11, "turn": 21, "candidates": 2, "permanents": 37, "creatures": 11, "selected": "00000000000000000000", "shadowSelected": "000000", "droppedAt": [null, null], "agreement": {"1": 200, "2": 200, "4": 200, "6": 200, "10": 200}, "route": "RESPOND", "reason": "hold", "actualSelected": 0, "attempts": 40, "scored": 40, "elapsedNanos": 4459518523, "medianAttemptNanos": 94155055.5, "roundEndNanos": [327222519, 513220885, 727296439, 909879205, 1066304925, 1209566224, 1351731534, 1533991433, 1717552933, 1877347928, 2048118103, 2199865768, 2564696161, 2918936506, 3327158780, 3517377488, 3681240284, 3849319132, 4192185692, 4456252853], "rankChanges": {"1": [0, 1]}},
+    {"id": 12, "turn": 21, "candidates": 2, "permanents": 40, "creatures": 13, "selected": "00000000000000000000", "shadowSelected": "000000", "droppedAt": [null, null], "agreement": {"1": 200, "2": 200, "4": 200, "6": 200, "10": 200}, "route": "RESPOND", "reason": "hold", "actualSelected": 0, "attempts": 40, "scored": 40, "elapsedNanos": 5370828883, "medianAttemptNanos": 128230521.0, "roundEndNanos": [249143416, 542543550, 947005179, 1284181069, 1754740018, 2074137614, 2426668094, 2638995272, 2864453367, 3170877686, 3393158869, 3601084111, 3872609324, 4134464370, 4322560723, 4558140856, 4750767752, 4971830510, 5177535011, 5370222173], "rankChanges": {"1": [0, 1]}},
+    {"id": 13, "turn": 22, "candidates": 2, "permanents": 42, "creatures": 13, "selected": "00000000000000000000", "shadowSelected": "000000", "droppedAt": [null, null], "agreement": {"1": 200, "2": 200, "4": 200, "6": 200, "10": 200}, "route": "RESPOND", "reason": "hold", "actualSelected": 0, "attempts": 40, "scored": 40, "elapsedNanos": 8391944966, "medianAttemptNanos": 197848925.0, "roundEndNanos": [267755041, 565739145, 977961307, 1541401289, 1987659249, 2400112256, 2850123161, 3245154888, 3643851927, 4253026733, 4647070878, 5001047936, 5397479660, 5757050664, 6406319733, 6828211459, 7217061720, 7596712504, 7952611173, 8388464350], "rankChanges": {"1": [0, 1]}},
+    {"id": 14, "turn": 23, "candidates": 2, "permanents": 42, "creatures": 13, "selected": "00000000000000000000", "shadowSelected": "000000", "droppedAt": [null, null], "agreement": {"1": 200, "2": 200, "4": 200, "6": 200, "10": 200}, "route": "RESPOND", "reason": "hold", "actualSelected": 0, "attempts": 40, "scored": 40, "elapsedNanos": 13460920017, "medianAttemptNanos": 308992071.0, "roundEndNanos": [409006007, 923240333, 1567031001, 2362256008, 2925178003, 3773890543, 4432685747, 5131942933, 6120908633, 6749218128, 7314245794, 7963788716, 8786859325, 9338399324, 9937211893, 10851213713, 11485441850, 12073788368, 12655399246, 13459971661], "rankChanges": {"1": [0, 1]}},
+    {"id": 15, "turn": 32, "candidates": 2, "permanents": 53, "creatures": 8, "selected": "00000000000000000000", "shadowSelected": "000000", "droppedAt": [null, 2], "agreement": {"1": 200, "2": 200, "4": 200, "6": 200, "10": 200}, "route": "MAIN", "reason": "kept-heuristic", "actualSelected": 0, "attempts": 40, "scored": 40, "elapsedNanos": 23991301897, "medianAttemptNanos": 544786706.0, "roundEndNanos": [1496758140, 3152169498, 4666687744, 6272460902, 7428196311, 8433527646, 10308490229, 11785677213, 12870001909, 14063047575, 15713262035, 16740078933, 17552483517, 18408209074, 19630475547, 20571541125, 21648920312, 22470402067, 23326628102, 23990625184], "rankChanges": {"1": [0, 1]}},
+    {"id": 16, "turn": 32, "candidates": 4, "permanents": 55, "creatures": 8, "selected": "00000000000000000000", "shadowSelected": "000000", "droppedAt": [null, 2, 2, 2], "agreement": {"1": 200, "2": 200, "4": 200, "6": 200, "10": 200}, "route": "MAIN", "reason": "kept-heuristic", "actualSelected": 0, "attempts": 80, "scored": 80, "elapsedNanos": 15049534213, "medianAttemptNanos": 198090220.5, "roundEndNanos": [697236047, 1534097218, 2645757222, 3782879588, 4806950548, 5529545825, 6161728325, 6893406568, 7595693188, 8265106398, 8937161272, 9614170336, 10306079452, 10946544292, 11567421901, 12236111592, 12914690434, 13591145508, 14346266726, 15048600329], "rankChanges": {"1": [0, 1, 3, 1]}},
+    {"id": 17, "turn": 35, "candidates": 3, "permanents": 43, "creatures": 8, "selected": "11111111111111111111", "shadowSelected": "111111", "droppedAt": [2, null, 2], "agreement": {"1": 180, "2": 200, "4": 200, "6": 200, "10": 200}, "route": "MAIN", "reason": "override", "actualSelected": 1, "attempts": 60, "scored": 60, "elapsedNanos": 27425310090, "medianAttemptNanos": 429064263.0, "roundEndNanos": [1490100867, 2935036531, 4298726475, 5915956962, 7136325973, 8716469133, 10371107951, 11524387139, 12769752375, 14033971321, 15529346904, 16622107163, 17784525925, 18949056837, 20228602643, 21443135882, 22832097869, 23865651771, 26109888238, 27418902446], "rankChanges": {"1": [2, 0, 1]}},
+    {"id": 18, "turn": 35, "candidates": 2, "permanents": 43, "creatures": 8, "selected": "11111111111111111111", "shadowSelected": "111111", "droppedAt": [3, null], "agreement": {"1": 200, "2": 200, "4": 200, "6": 200, "10": 200}, "route": "MAIN", "reason": "override", "actualSelected": 1, "attempts": 40, "scored": 40, "elapsedNanos": 17039632722, "medianAttemptNanos": 359624669.5, "roundEndNanos": [897716096, 2128053395, 2743555906, 3258207706, 3802613438, 5415551017, 6045502930, 6973383373, 7961364417, 8740092938, 9904118300, 11117816813, 11816109935, 12715586521, 13212790646, 13754110597, 15249820796, 15943969248, 16453850136, 17037898960], "rankChanges": {"1": [1, 0]}},
+    {"id": 19, "turn": 35, "candidates": 5, "permanents": 44, "creatures": 8, "selected": "00000000000000000000", "shadowSelected": "000000", "droppedAt": [null, 2, 2, 2, 2], "agreement": {"1": 200, "2": 200, "4": 200, "6": 200, "10": 200}, "route": "MAIN", "reason": "kept-heuristic", "actualSelected": 0, "attempts": 100, "scored": 100, "elapsedNanos": 24462375533, "medianAttemptNanos": 218856659.5, "roundEndNanos": [1351565362, 2610517549, 4710481421, 6257741991, 7560392061, 8824098838, 9819665461, 10937861516, 12088131388, 13118827117, 14176886621, 15546242431, 16577646397, 17576218169, 18575652353, 19649640510, 20750284454, 22072636173, 23280583142, 24460621741], "rankChanges": {"1": [0, 1, 3, 2, 4]}},
+    {"id": 20, "turn": 35, "candidates": 4, "permanents": 45, "creatures": 9, "selected": "00000000000000000000", "shadowSelected": "000000", "droppedAt": [null, 2, 2, 2], "agreement": {"1": 200, "2": 200, "4": 200, "6": 200, "10": 200}, "route": "MAIN", "reason": "kept-heuristic", "actualSelected": 0, "attempts": 80, "scored": 80, "elapsedNanos": 10481838215, "medianAttemptNanos": 124644713.0, "roundEndNanos": [678113385, 1246299597, 1900258144, 2503141346, 3088390905, 3786135298, 4401527453, 4976497229, 5543773687, 5981398192, 6410417007, 6861214919, 7292273155, 7713661412, 8146669982, 8579892455, 9011650241, 9528943273, 10031177882, 10480648515], "rankChanges": {"1": [0, 2, 1, 3]}}
+  ]
+}

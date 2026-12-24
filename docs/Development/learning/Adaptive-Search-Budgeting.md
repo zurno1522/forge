@@ -1111,3 +1111,92 @@ operations saved on failed pairs as well as returned comparisons.
 ST5d.2c retains wider-call coverage. ST5d.2d.1 retains the intermediate
 recommendation question. No production budget change follows from this
 small, single-pod timing test.
+
+### ST5d.2d.1 · Convergence pilot
+
+Selected for analysis before the live timing trial. First reconcile
+the four V9 games. Their final choice and attempt flags cannot give
+intermediate rankings or outcomes for options after removal.
+
+Use an isolated development build on ST68 Doctor slot `1/1/candidate`
+(the quickest of the four prior games). Keep the existing workload90
+safeties and 900/960 s watchdogs. Attempt 20 paired rounds without
+pruning, preserving early wins and failed attempts. Use only complete,
+fully scored matrices for the 20-round comparison. Report exclusions
+and deadline costs. No pooling with campaigns or setting changes.
+
+1. Reuse the native selector after every full round. Record the chosen
+   index separately from the ordering of heuristic-adjusted means,
+   including ties. Check terminal recommendations against V9 results.
+2. Replay the native pruning rule on the same prefixes through six
+   rounds, freezing sample counts for eliminated options. Compare with
+   the unpruned recommendation at six and 20 rounds.
+3. Check agreement on disjoint samples of 1, 2, 4, 6 and 10 rounds
+   per option from the same position. Treat this as repeatability,
+   without inferring confidence in a game win or an optimal move.
+4. Count battlefield permanents and creatures at entry. Compare per
+   rollout duration as well as whole search cost and candidate count.
+   Treat these as descriptive measures. No hidden cards, numeric
+   scores or model features should be exported.
+
+#### Commander convergence results
+
+The [ordered study data](../assessments/F4-E4-T5/convergence-commander.json)
+are from one deliberately short prior assignment. The new game ran
+331.57 seconds, including 288.19 seconds in search. The same seed and
+lineup do not imply the same later positions. The game produced 20
+searches, 56 candidate options across those searches and 1,120 scored
+rollouts. Each search completed 20 rounds. No logs were truncated and
+no worker timeout was logged.
+
+In the four earlier games, 24 of 74 paired recommendations used a
+different index from the heuristic. That counts final overrides. This
+experiment measures changes **within** a decision. It compares each
+prefix of completed rounds with the last one from the same position.
+
+| Complete rounds per option | Same recommendation as round 20 | Same full ranking as round 20 | Cumulative time across searches |
+| ---: | ---: | ---: | ---: |
+| 1 | 18/20 | 20/20 | 17.00 s |
+| 2 | 20/20 | 20/20 | 32.95 s |
+| 4 | 20/20 | 20/20 | 66.38 s |
+| 6 | 20/20 | 20/20 | 98.03 s |
+| 10 | 20/20 | 20/20 | 158.12 s |
+| 20 | 20/20 | 20/20 | 288.09 s |
+
+Time runs through the final sample in each prefix. It includes work
+on earlier rounds and instrumentation, and excludes final selection
+and cleanup after the last sample. It cannot predict the duration of
+a game that stopped at that prefix.
+
+The ranking counts how many options have a strictly higher running
+mean after the heuristic bonus. Ties share a rank. The actual selector
+also uses a stricter single-sample override threshold, paired wins and
+other policy rules. Calls 4 and 6 kept the heuristic after one sample
+despite a higher-ranked alternative. Both switched to the second
+option after two rounds and stayed there. No full ranking changed.
+
+**Pruning check.** On the same samples, the ordinary rule would have
+dropped 28 options in 13 searches. Freeze an option's samples at
+elimination, stop pruning when only one remains or after six rounds,
+and use the same native selector. All 20 resulting choices agreed
+with the unpruned choices at six and 20 rounds. These positions alone
+cannot establish how the rule handles closely matched plays.
+
+**Repeatability check.** For each sample size and position, shuffle
+whole rounds 200 times with a separate deterministic generator.
+Select independently from each of two disjoint groups in each split.
+Keep the same sampled world across options within a round. Average
+agreement equally over positions. Agreement was 99.5% at one sample
+per option and 100% at two, four, six and ten. Repeated splits reuse
+the same data. Even perfect agreement cannot validate the evaluator.
+
+**Verification and gap review.** The isolated Java study build reused
+the picker selection code for every prefix and the terminal result.
+The V9 reader verified the plan, receipts, final counters and sample
+order. All 20 terminal choices matched the final index recorded by
+the picker. Those checks establish consistency, not optimal play.
+The slot had two land, thirteen MAIN and five response searches.
+Sampling a quick assignment can miss expensive or uncertain decisions.
+Keep broader pod and seat testing under ST5e. Investigate sensitivity
+to hidden draws and control board size separately before selecting
+a stopping rule.

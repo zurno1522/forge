@@ -201,9 +201,12 @@ All six late guarded attempts stopped without a score. The
 found completed first pairs in all ten interrupted calls.
 [Four further games](Adaptive-Search-Budgeting.md#four-game-results)
 produced 74 paired recommendations. In 12 of 35 wider paired
-searches the selected option came after the first two. Track
-intermediate preferences under ST5d.2d.1, copied-play failures
-under ST4e and time outside search under ST73.
+searches the selected option came after the first two. The
+[ST5d.2d.1 Commander pilot](Adaptive-Search-Budgeting.md#commander-convergence-results)
+measured intermediate rankings and recommendations. All 20 choices
+in one game stayed fixed from round two onward. Test more variable
+positions and controlled board costs separately. Keep copied-play
+failures under ST4e and time outside search under ST73.
 [ST5d.2b.1 timing test complete](Adaptive-Search-Budgeting.md#st5d2b1--retrospective-timing-test).
 At 900 ms, projection and carryover each fit nine observed scored
 pairs. The next [live ST5d.2b trial](Adaptive-Search-Budgeting.md#st5d2b--first-pair-feasibility-next)

@@ -2484,9 +2484,10 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    The [four-game extension](Adaptive-Search-Budgeting.md#four-game-results)
    verified 80 searches under the same workload90 settings. Keep
    the first-pair experiment scoped to two-option MAIN choices.
-   [ST4e and ST5d.2d.1](Adaptive-Search-Budgeting.md#gap-review-and-priority)
-   propose investigating copied-play failures and measuring how
-   often another round changes the recommendation.
+   [ST4e](Adaptive-Search-Budgeting.md#gap-review-and-priority)
+   retains copied-play failures. [ST5d.2d.1 Commander pilot](Adaptive-Search-Budgeting.md#commander-convergence-results)
+   measured rankings, preferred actions and simulated pruning on
+   20 positions with 20 unpruned rounds apiece.
    [ST5d.2b.1 complete for recorded durations](Adaptive-Search-Budgeting.md#st5d2b1--retrospective-timing-test).
    Fourteen of 21 eligible calls had spent their nominal turn allowance
    before entry. The live ST5d.2b trial tests carryover and a common
