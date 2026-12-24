@@ -3,7 +3,7 @@ from collections import defaultdict
 
 from resource_report import distribution
 
-PAIR = ("projected", "carryover")
+PAIR = ("projected", "carryover", "shortpair")
 BOUNDED = ("bounded", "guarded", *PAIR)
 WORKLOAD = ("workload", "workload90")
 FIELDS = {"turnBudgetNanos", "remainingNanos", "elapsedNanos", "chargedNanos"}

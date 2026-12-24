@@ -2499,6 +2499,7 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    [ST5d.2b.1 complete for recorded durations](Adaptive-Search-Budgeting.md#st5d2b1--retrospective-timing-test).
    Fourteen of 21 eligible calls had spent their nominal turn allowance
    before entry. [ST5d.2b.2 complete for the live time split](Adaptive-Search-Budgeting.md#st5d2b2--live-first-pair-allocation).
-   ST5d.2b.3 tests one follow-up choice per option across loops.
+   [ST5d.2b.3 complete for a shared one-choice cap](Adaptive-Search-Budgeting.md#st5d2b3--one-follow-up-per-option).
+   ST5e needs positions with actual follow-up submissions.
    ST5d.2c covers wider and reactive calls. ST5d.2d covers depth and
    position-based allocation. ST5e owns matched trials and cross-deck validation.

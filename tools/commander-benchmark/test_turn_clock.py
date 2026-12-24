@@ -172,6 +172,26 @@ class GuardedProgressTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "projection contradicts"):
             timing_report(rows)
 
+    def test_short_pair_rejects_a_second_choice_even_in_another_loop(self):
+        rows = self.guarded_rows()
+        for row in rows:
+            row.update(version="COMMANDER_PROGRESS_V10", clockPolicy="shortpair")
+        seat = rows[-1]["activity"][0]
+        seat["availability"]["returns"][0]["route"] = "MAIN"
+        call = seat["pickerCalls"][0]
+        call.update(gate="ALLOWED", reason="no-time", rollouts=2, budgetNanos=12, limitNanos=24, firstLimitNanos=13)
+        call["turnClock"].update(elapsedNanos=28, chargedNanos=28)
+        seat["search"].update(rollouts=4, returnedReasons={"too-slow": 2, "no-time": 1})
+        challenger = sample(0, 1, False)
+        challenger["work"] = dict(startOffsetNanos=15, loops=2, choices=1, submissions=0, passes=1,
+                                  stopSite="AFTER_ADVANCE")
+        call["evidence"].update(candidates=2, playCap=1)
+        call["evidence"]["attempts"].append(challenger)
+        self.assertEqual(timing_report(rows)["calls"][-2]["comparison"], "FALLBACK")
+        challenger["work"].update(choices=2, passes=2)
+        with self.assertRaisesRegex(ValueError, "shared follow-up cap"):
+            timing_report(rows)
+
     def test_stopping_after_copy_preserves_zero_priority_checks_and_rejects_early_stop(self):
         rows = self.guarded_rows()
         call = rows[1]["activity"][0]["pickerCalls"][0]

@@ -180,7 +180,7 @@ public final class FlatMonteCarloPicker {
 
     /** Development-only comparison on exactly two MAIN spell or ability lines. */
     public enum PairPolicy {
-        PROJECTED, CARRYOVER;
+        PROJECTED, CARRYOVER, SHORTPAIR;
 
         long firstLimit(long offset, long limit) {
             // Preserve a positive interval for both options. The challenger gets the odd nanosecond.
@@ -646,14 +646,16 @@ public final class FlatMonteCarloPicker {
         }
         final long baseSeed = MyRandom.getRandom().nextLong();
 
-        final int playoutPlays = playoutLength(player, cfg);
+        final PairPolicy pair = mode == Mode.MAIN && cands.size() == 2 && bounded ? cfg.pairPolicy : null;
+        final boolean shortPair = pair == PairPolicy.SHORTPAIR;
+        final int playCap = playoutLength(player, cfg);
+        final int playoutPlays = shortPair ? Math.min(1, playCap) : playCap;
         if (evidence != null) { evidence.playCap = playoutPlays; }
         final int n = cands.size();
         // One setting for every line of this decision, so that the lines are compared like with like.
         final Config rcfg = cfg.forDecision(n);
         // With pruning, lines that are clearly behind stop costing time, and the lines still in the race may take
         // some extra rounds beyond the base number. Without it this is exactly the original round-robin.
-        final PairPolicy pair = mode == Mode.MAIN && n == 2 && bounded ? cfg.pairPolicy : null;
         final int maxRounds = pair != null ? 1 : cfg.rolloutsPerCandidate + (cfg.pruning ? Math.max(0, cfg.extraRounds) : 0);
         final long[] sum = new long[n];
         final int[] count = new int[n];
@@ -696,7 +698,7 @@ public final class FlatMonteCarloPicker {
                     // The second candidate is what makes a comparison possible at all, so it may use the hard limit.
                     final long limit = r == 0 && c == 1 || r == 1 ? hardDeadline : softDeadline;
                     // A reserved challenger can use all remaining time, including unused baseline time.
-                    final long estimate = pair == PairPolicy.CARRYOVER ? 1L : maxRolloutNanos;
+                    final long estimate = pair != null && pair != PairPolicy.PROJECTED ? 1L : maxRolloutNanos;
                     if (!canStartNext(System.nanoTime(), estimate, limit, FlatMonteCarloPicker::lowMemory,
                             start, r == 0 && c == 1 ? timing : null)) {
                         tooSlow = r == 0 && c < 2;
@@ -724,7 +726,8 @@ public final class FlatMonteCarloPicker {
                 if (stages != null) { stages.begin(t0, start); }
                 final SearchEvidence.Work work = evidence == null ? null : evidence.begin(t0 - start);
                 final Candidate cand = cands.get(c);
-                final RolloutGuard guard = new RolloutGuard(cutoff, cfg.boundaryClock, work);
+                final RolloutGuard guard = new RolloutGuard(cutoff, cfg.boundaryClock, work,
+                        shortPair ? playoutPlays : Integer.MAX_VALUE);
                 boolean stillWanted = true;
                 boolean aimed = true;
                 Long value = null;
@@ -2658,6 +2661,7 @@ public final class FlatMonteCarloPicker {
         if (work != null) { work.loops++; }
         for (int i = 0; i < maxPlays && !simGame.isGameOver(); i++) {
             AITimeoutTracker.check();
+            if (!guard.takeChoice()) { return; }
             guard.priority(stages, "PLAY_OUT");
             if (work != null) { work.choices++; }
             final List<SpellAbility> next = pc.chooseSpellAbilityToPlay();

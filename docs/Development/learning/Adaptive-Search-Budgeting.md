@@ -1506,3 +1506,54 @@ time left. Keep the existing pause and fallback policy.
 
 Validation passed 85 focused Java tests and 150 benchmark tests.
 The two live service checks were skipped on this host.
+
+### ST5d.2b.3 · One follow-up per option
+
+Use the same development assignment, carryover and outer clocks as
+ST5d.2b.2. Compare the normal horizon against one explicit follow-up
+per attempt across phase and opponent loops, in separate processes
+on one build. A pass consumes that choice. Preserve lower caps, both
+options, phase progression, resolution, evaluation and the guarded
+fallback. Account for choices even without progress output. Verify
+both receipts, score coverage, pauses and per-attempt caps. This
+diagnostic cannot establish whether the shorter evaluation is stronger.
+
+**[Live results](../assessments/F4-E4-T5/live-short-pair.json).** Both
+receipts were normal and the final snapshots reconciled. The new
+control and short trial used the same build, profile, pod and assignment.
+Keep this control distinct from the previous carryover game. Timing
+can change the game path even on identical assignments.
+
+| Measure | Normal carryover | One choice |
+| --- | ---: | ---: |
+| Turns | 46 | 49 |
+| Native match seconds | 102.95 | 96.18 |
+| All picker calls | 13 | 19 |
+| Other MAIN / LAND / BLOCKED / RESPOND | 3 / 3 / 0 / 0 | 8 / 4 / 2 / 1 |
+| Eligible first pairs | 7 | 4 |
+| First attempts stopped | 5 | 2 |
+| Challenger starts / scores | 2 / 2 | 2 / 1 |
+| Eligible paired recommendations | 2 | 1 |
+| Follow-up choices / passes / submissions | 8 / 8 / 0 | 3 / 3 / 0 |
+| Skips during MAIN or reactive pauses | 4 | 22 |
+| All routes with a scored pair | 4 | 3 |
+| Largest excess above turn balance in ms | 345.39 | 130.31 |
+
+**Review.** All four eligible short searches recorded a cap of one.
+No expired sample supplied a score and no deadline exceeded the
+available balance. Even with no explicit follow-up, a first attempt
+on turn 42 stopped after phase advancement in each game. A challenger
+on turn 22 of the short game also stopped there. Inspect these under
+ST5d.2c alongside the earlier low-balance starts. Time spent inside
+a rules operation can carry a sample beyond a deadline.
+
+The copied-position tests cover passes across phases, a fresh choice
+for the second option, actual play without diagnostics and a lower
+zero cap. All live follow-up choices in the eligible subset were passes.
+**ST5e gap** — include positions with multiple available follow-up
+spells when checking which recommendations a short horizon changes.
+Neither timing nor comparative quality can be generalized from this
+sample. Keep the horizon opt-in and continue with ST5d.2d.3.
+
+Validation passed 87 focused Java tests and 151 benchmark tests.
+The two live service checks were skipped on this host.

@@ -71,7 +71,7 @@ def measure(call, *, staged=False, evidence=False, work=False, clock=None):
             raise ValueError("inconsistent second candidate check")
         projected = check + first
         refused = limit is not None and projected > limit
-        if pair and clock == "carryover" and limit is not None:
+        if pair and clock != "projected" and limit is not None:
             refused = check >= limit
         if refused != (gate == "TIME"):
             raise ValueError("second candidate projection contradicts stop")
@@ -91,6 +91,11 @@ def measure(call, *, staged=False, evidence=False, work=False, clock=None):
                 raise ValueError("incorrect first-pair deadline")
         if work:
             search_work.validate(call, guarded=guarded)
+            if pair and clock == "shortpair":
+                data = call["evidence"]
+                cap = data["playCap"]
+                if cap not in (0, 1) or any(a["work"]["choices"] > cap for a in data["attempts"]):
+                    raise ValueError("short pair exceeded shared follow-up cap")
     return result
 
 

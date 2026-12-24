@@ -223,8 +223,11 @@ failures under ST4e and time outside search under ST73.
 At 900 ms, projection and carryover each fit nine observed scored
 pairs. [ST5d.2b.2 complete for live allocation](Adaptive-Search-Budgeting.md#st5d2b2--live-first-pair-allocation).
 Projection scored four of seven eligible pairs and carryover two
-of seven in different game paths. ST5d.2b.3 tests the shared one-choice
-horizon next. ST5d.2c retains admission under short balances. Keep the allowance identical across
+of seven in different game paths.
+[ST5d.2b.3 complete for the short horizon](Adaptive-Search-Budgeting.md#st5d2b3--one-follow-up-per-option).
+All eligible live follow-ups were passes. ST5e needs actual sequences
+of spells. Keep ST5d.2d.3 next, then ST5d.2c for wider coverage,
+phase advancement and admission under short balances. Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.
 F4-E4-T1-ST72 retains combat attribution. F4-E3-T1-ST6 remains open before confirmation.

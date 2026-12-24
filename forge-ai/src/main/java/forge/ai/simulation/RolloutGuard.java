@@ -22,12 +22,25 @@ final class RolloutGuard {
     private final ToLongFunction<Site> clock;
     final SearchEvidence.Work work;
     private Site stop;
+    private int choicesLeft;
 
     RolloutGuard(long deadline, ToLongFunction<Site> clock, SearchEvidence.Work work) {
+        this(deadline, clock, work, Integer.MAX_VALUE);
+    }
+
+    RolloutGuard(long deadline, ToLongFunction<Site> clock, SearchEvidence.Work work, int choicesLeft) {
+        this.choicesLeft = choicesLeft;
         this.deadline = deadline;
         this.clock = clock;
         this.work = work;
         if (work != null) { work.guarded = clock != null; }
+    }
+
+    // Per attempt, across every visit to playOut. A pass consumes a choice too.
+    boolean takeChoice() {
+        if (choicesLeft <= 0) { return false; }
+        choicesLeft--;
+        return true;
     }
 
     // Keep this existing measurement separate from checks outside priority selection.

@@ -261,4 +261,48 @@ public class RolloutGuardTest extends FlatMcTestBase {
         Assert.assertFalse(interrupted.decidedByRollouts);
         Assert.assertSame(interrupted.choice, plays.get(0));
     }
+
+    @Test
+    public void shortPairSharesOneChoiceAcrossBothMainPhasesAndResetsForEachOption() {
+        var plays = bears();
+        at(PhaseType.MAIN1, ai);
+        for (var policy : List.of(FlatMonteCarloPicker.PairPolicy.CARRYOVER,
+                FlatMonteCarloPicker.PairPolicy.SHORTPAIR)) {
+            var cfg = trial(policy);
+            var timing = new PickerTiming(true, true, true);
+            var result = FlatMonteCarloPicker.choose(ai, plays, List.of(), cfg, null, Mode.MAIN, timing);
+            Assert.assertTrue(result.decidedByRollouts);
+            for (int i = 0; i < 2; i++) {
+                var attempt = work(timing, i);
+                // Both spells spend the two Forests. Passing before combat consumes the short horizon.
+                Assert.assertEquals(attempt.get("loops"), 2);
+                int expected = policy == FlatMonteCarloPicker.PairPolicy.SHORTPAIR ? 1 : 2;
+                Assert.assertEquals(attempt.get("choices"), expected);
+                Assert.assertEquals(attempt.get("passes"), expected);
+            }
+            Assert.assertTrue(game.getPhaseHandler().is(PhaseType.MAIN1));
+        }
+    }
+
+    @Test
+    public void shortPairPreservesZeroDepthAndLimitsActualSubmissionsWithoutDiagnostics() {
+        var plays = bears();
+        put("Forest", 2, ai, ZoneType.Battlefield);
+        var cfg = trial(FlatMonteCarloPicker.PairPolicy.SHORTPAIR);
+        final AtomicInteger submitted = new AtomicInteger();
+        cfg.boundaryClock = site -> {
+            if (site == Site.AFTER_PLAY) { submitted.incrementAndGet(); }
+            return System.nanoTime();
+        };
+        var result = FlatMonteCarloPicker.choose(ai, plays, cfg, null);
+        Assert.assertTrue(result.decidedByRollouts);
+        Assert.assertEquals(submitted.get(), 2);
+        cfg.maxPlayoutPlays = cfg.comboPlayoutPlays = 0;
+        var timing = new PickerTiming(true, true, true);
+        result = FlatMonteCarloPicker.choose(ai, plays, List.of(), cfg, null, Mode.MAIN, timing);
+        Assert.assertTrue(result.decidedByRollouts);
+        Assert.assertEquals(work(timing, 0).get("choices"), 0);
+        Assert.assertEquals(work(timing, 1).get("choices"), 0);
+        Assert.assertEquals(submitted.get(), 2);
+    }
 }

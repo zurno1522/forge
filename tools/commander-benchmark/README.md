@@ -830,6 +830,12 @@ with all V6 observations. Omitting the option keeps the original behavior.
   duration to decide if the challenger fits. Carryover gives the first
   attempt half the post-setup interval and permits the challenger to
   use all remaining time. A stopped first attempt ends the comparison.
+* `-Dforge.benchmark.turnClock=shortpair` uses V10 carryover with
+  at most one explicit follow-up choice per option across both main
+  phases and any opponent lookahead. A pass counts. Each new option
+  gets its own choice allowance. Existing zero caps stay at zero.
+  This limits only explicit choices in the rollout loops. Automatic
+  resolution, phase advances and scoring retain their guarded behavior.
 
 V10 records `firstLimitNanos` from picker entry on eligible calls that
 start a first attempt. `limitNanos` remains the hard cutoff for the

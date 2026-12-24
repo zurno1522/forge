@@ -20,10 +20,10 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
     private final Map<Integer, AiController.BenchmarkSearchActivity> activity;
     enum Detail {
         OFF, TURN, SEARCH, STAGES, EVIDENCE, AVAILABILITY, WORK, CLOCK_REFERENCE, CLOCK_BOUNDED, CLOCK_GUARDED,
-        CLOCK_WORKLOAD, CLOCK_WORKLOAD90, CLOCK_PROJECTED, CLOCK_CARRYOVER;
+        CLOCK_WORKLOAD, CLOCK_WORKLOAD90, CLOCK_PROJECTED, CLOCK_CARRYOVER, CLOCK_SHORTPAIR;
 
         boolean workload() { return this == CLOCK_WORKLOAD || this == CLOCK_WORKLOAD90; }
-        boolean pair() { return this == CLOCK_PROJECTED || this == CLOCK_CARRYOVER; }
+        boolean pair() { return this == CLOCK_PROJECTED || this == CLOCK_CARRYOVER || this == CLOCK_SHORTPAIR; }
         boolean clock() { return pair() || this == CLOCK_REFERENCE || this == CLOCK_BOUNDED || this == CLOCK_GUARDED || workload(); }
         boolean availability() { return this == AVAILABILITY || this == WORK || clock(); }
 
@@ -36,6 +36,7 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
                     case "guarded" -> CLOCK_GUARDED;
                     case "projected" -> CLOCK_PROJECTED;
                     case "carryover" -> CLOCK_CARRYOVER;
+                    case "shortpair" -> CLOCK_SHORTPAIR;
                     case "workload" -> CLOCK_WORKLOAD;
                     case "workload90" -> CLOCK_WORKLOAD90;
                     default -> throw new IllegalArgumentException("Unknown benchmark turn clock " + policy);
@@ -71,8 +72,8 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
         if (detail.workload()) {
             activity.values().forEach(counter -> counter.measureWorkload(detail == Detail.CLOCK_WORKLOAD90));
         } else if (detail.pair()) {
-            activity.values().forEach(counter -> counter.enablePairTrial(
-                    detail == Detail.CLOCK_PROJECTED ? PairPolicy.PROJECTED : PairPolicy.CARRYOVER));
+            final PairPolicy policy = PairPolicy.valueOf(detail.name().substring("CLOCK_".length()));
+            activity.values().forEach(counter -> counter.enablePairTrial(policy));
         } else if (detail.clock()) {
             activity.values().forEach(counter -> counter.enableTurnClock(
                     detail != Detail.CLOCK_REFERENCE, detail == Detail.CLOCK_GUARDED));
@@ -127,7 +128,7 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
             rows.add(row);
         });
         final String version = switch (detail) {
-            case CLOCK_PROJECTED, CLOCK_CARRYOVER -> "COMMANDER_PROGRESS_V10";
+            case CLOCK_PROJECTED, CLOCK_CARRYOVER, CLOCK_SHORTPAIR -> "COMMANDER_PROGRESS_V10";
             case CLOCK_WORKLOAD, CLOCK_WORKLOAD90 -> "COMMANDER_PROGRESS_V9";
             case CLOCK_GUARDED -> "COMMANDER_PROGRESS_V8";
             case CLOCK_REFERENCE, CLOCK_BOUNDED -> "COMMANDER_PROGRESS_V7";
