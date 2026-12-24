@@ -15,7 +15,8 @@ from run_slot import check_activity, check_attempt
 from schedule import build_schedule, digest, load_json, unique_fields
 from search_report import COUNTERS
 
-CLOCK_POLICIES = {"COMMANDER_PROGRESS_V7": ("reference", "bounded"), "COMMANDER_PROGRESS_V8": ("guarded",)}
+CLOCK_POLICIES = {"COMMANDER_PROGRESS_V7": ("reference", "bounded"), "COMMANDER_PROGRESS_V8": ("guarded",),
+                  "COMMANDER_PROGRESS_V9": turn_clock.WORKLOAD}
 WORK = {"COMMANDER_PROGRESS_V6"} | CLOCK_POLICIES.keys()
 AVAILABILITY = {"COMMANDER_PROGRESS_V5"} | WORK
 EVIDENCE = {"COMMANDER_PROGRESS_V4"} | AVAILABILITY
@@ -179,7 +180,7 @@ def summarize(plan, runs):
             properties = registration["participants"][0]["properties"]
             if digest(properties) != config["propertiesDigest"]:
                 raise ValueError("unexpected clock profile")
-            turn_clock.check_profile(progress["pickerTiming"]["calls"], properties)
+            turn_clock.check_profile(progress["pickerTiming"]["calls"], properties, last["clockPolicy"])
         window = process["launchToReapSeconds"] - process["launchToGameSeconds"]
         if last and last["elapsedNanos"] / 1e9 > window + 1e-6:
             raise ValueError("progress exceeds parent release window")

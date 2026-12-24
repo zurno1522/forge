@@ -24,6 +24,7 @@ def measure(call, *, staged=False, evidence=False, work=False, clock=None):
             raise ValueError("clock requires work observations")
         fields = fields | {"turnClock"}
     first_statuses = FIRST | {"AI_DEADLINE"} if staged else FIRST
+    workload = clock in turn_clock.WORKLOAD
     guarded = clock == "guarded"
     if guarded:
         first_statuses = first_statuses | {"BOUNDARY_LIMIT"}
@@ -46,7 +47,7 @@ def measure(call, *, staged=False, evidence=False, work=False, clock=None):
     if (budget is not None and (build is None or budget > call["requestedNanos"])
             or limit != expected
             or (first is None and call["firstStatus"] is not None)
-            or (first is not None and (limit is None or call["firstStatus"] not in first_statuses))
+            or (first is not None and (build is None or (limit is None and not workload) or call["firstStatus"] not in first_statuses))
             or (first is None and call["rollouts"])
             or (call["decided"] and not call["rollouts"])):
         raise ValueError("inconsistent picker budget or first attempt")
@@ -54,7 +55,7 @@ def measure(call, *, staged=False, evidence=False, work=False, clock=None):
                                  or call["firstStatus"] not in ("ROLLOUT_LIMIT", "BOUNDARY_LIMIT", "ERROR"))):
         raise ValueError("invalid boundary stop")
     if ((gate in {"TIME", "MEMORY", "MEMORY_BEFORE_FIRST", "BOUNDARY"}) != (call["reason"] == "too-slow")
-            or (gate == "MEMORY_BEFORE_FIRST" and (first is not None or limit is None))
+            or (gate == "MEMORY_BEFORE_FIRST" and (first is not None or (limit is None and not workload)))
             or (gate in {"TIME", "MEMORY"} and call["rollouts"] != 1)
             or (call["reason"] == "too-slow" and call["decided"])):
         raise ValueError("inconsistent picker stop")
@@ -66,9 +67,11 @@ def measure(call, *, staged=False, evidence=False, work=False, clock=None):
         if first is None or check < build + first or gate not in {"TIME", "MEMORY", "ALLOWED"}:
             raise ValueError("inconsistent second candidate check")
         projected = check + first
-        if (projected > limit) != (gate == "TIME"):
+        if limit is not None and (projected > limit) != (gate == "TIME"):
             raise ValueError("second candidate projection contradicts stop")
-        result.update(projectedNanos=projected, remainingNanos=limit - check, marginNanos=limit - projected)
+        result["projectedNanos"] = projected
+        if limit is not None:
+            result.update(remainingNanos=limit - check, marginNanos=limit - projected)
     if staged:
         rollout_stages.validate(call)
     if evidence:

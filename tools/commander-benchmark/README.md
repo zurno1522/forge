@@ -854,6 +854,37 @@ The first status is `BOUNDARY_LIMIT` at a new checkpoint or
 challenger retains its original admission gate and contributes no
 score. The only surviving line cannot win a comparison by default.
 
+### Measure search duration without a local clock
+
+Use a separate development plan and run root for each V9 diagnostic.
+For the Doctor probe, select only `20/3/candidate` from the ST68
+schedule. Keep the game and process watchdogs at 900 and 960 seconds.
+Add one option to `javaCommand` before freezing the inputs.
+
+* `-Dforge.benchmark.turnClock=workload` leaves the ordinary five-second
+  priority session in place.
+* `-Dforge.benchmark.turnClock=workload90` allows 90 seconds for each
+  **whole priority session** of a controller explicitly assigned Monte
+  Carlo. This includes heuristic work outside the picker. Opponent
+  heuristics and copied games keep their own safety checks.
+
+Both remove local decision and turn cutoffs, rollout deadlines and
+time-based reductions in candidate count and rounds. Candidate, sample
+and play counts, pruning, immediate wins and memory checks still apply.
+Keep these games separate from evaluation results. Even the same seed
+can produce different decisions and subsequent board states.
+
+Run `python3 -B tools/commander-benchmark/progress_report.py PLAN RUNS`.
+Use `pickerTiming.turnClock.elapsedNanos` for total search time, including
+setup, copies, cleanup and interrupted work. Compare with the receipt's
+`process.nativeMatchNanos` for the whole game. The `calls` distribution
+includes all returns. The `recommendations` distribution excludes
+interruptions and fallbacks. Check `comparisons` for scored pairs and
+`deadlines` for interruptions. A deadline gives only a lower bound on
+the time needed. The profile request and remaining turn balance are
+nominal. The balance stays at zero after exhaustion and both
+`budgetNanos` and `limitNanos` are null.
+
 ### Audit per-deck priority calls and the Monte Carlo turn clock
 
 Run `python3 -B tools/commander-benchmark/budget_report.py PLAN RUNS`

@@ -53,8 +53,8 @@ def validate(call):
     before = sum(times[name] for name in ("REVALIDATE", "TARGET", "SETUP", "COPY", "SHUFFLE", "APPLY"))
     if at - (gap or 0) < before or at > first - times["CLEANUP"]:
         raise ValueError("rollout checkpoint outside follow-up")
-    # V3 uses the same twice-budget limit for playout and second-candidate admission.
-    if (count(late) != max(0, start + at - call["limitNanos"])
+    expected_late = 0 if call["limitNanos"] is None else max(0, start + at - call["limitNanos"])
+    if (count(late) != expected_late
             or bool(late) != (status == "ROLLOUT_LIMIT")
             or (gap is not None and gap < late)):
         raise ValueError("rollout deadline disagrees with measured check")

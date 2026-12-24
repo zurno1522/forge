@@ -30,7 +30,7 @@ def turn_costs(games, turn_ms):
             if check is None:
                 continue
             observed += check
-            capped += min(check, call["limitNanos"])
+            capped += check if call["limitNanos"] is None else min(check, call["limitNanos"])
             maximum = max(maximum or 0, observed)
             # Ignore all time after previous checks, giving the current call
             # the most favorable possible balance. Keep the native estimate.

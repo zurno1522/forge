@@ -24,7 +24,7 @@ def summarize(calls):
         if late and not depth:
             refused += 1
         elapsed = data["startOffsetNanos"] + call["firstNanos"]
-        if elapsed > call["limitNanos"]:
+        if call["limitNanos"] is not None and elapsed > call["limitNanos"]:
             overrun.append(elapsed - call["limitNanos"])
     return {"returns": len(calls), "withoutFirstAttempt": len(calls) - sum(statuses.values()),
             "firstStatuses": dict(statuses), "refusedAtFirstCheck": refused,

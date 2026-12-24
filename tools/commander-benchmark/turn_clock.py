@@ -3,16 +3,22 @@ from collections import defaultdict
 
 from resource_report import distribution
 
+WORKLOAD = ("workload", "workload90")
 FIELDS = {"turnBudgetNanos", "remainingNanos", "elapsedNanos", "chargedNanos"}
 
 
 def expected_limit(call, policy, budget):
     clock = call["turnClock"]
-    if (policy not in ("reference", "bounded", "guarded") or not isinstance(clock, dict) or clock.keys() != FIELDS
+    if (policy not in ("reference", "bounded", "guarded", *WORKLOAD) or not isinstance(clock, dict) or clock.keys() != FIELDS
             or any(type(n) is not int or not 0 <= n < 2**63 for n in clock.values())):
         raise ValueError("invalid turn clock")
     remaining = clock["remainingNanos"]
     elapsed, charged = clock["elapsedNanos"], clock["chargedNanos"]
+    if policy in WORKLOAD:
+        if (budget is not None or charged != elapsed or not clock["turnBudgetNanos"]
+                or call["gate"] == "TIME" or call["firstStatus"] == "ROLLOUT_LIMIT"):
+            raise ValueError("unexpected local time limit or incomplete workload measurement")
+        return None
     if not 0 < remaining <= clock["turnBudgetNanos"] or charged > elapsed:
         raise ValueError("invalid turn balance or charge")
     if policy in ("bounded", "guarded") and (charged != elapsed or (budget or 0) > remaining):
@@ -30,7 +36,7 @@ def reconcile(calls, policy):
     spent = 0
     for call in calls:
         clock = call["turnClock"]
-        if clock["turnBudgetNanos"] != allowance or clock["remainingNanos"] != allowance - spent:
+        if clock["turnBudgetNanos"] != allowance or clock["remainingNanos"] != max(0, allowance - spent):
             raise ValueError("turn balance disagrees with earlier charges")
         spent += clock["chargedNanos"]
         end = max(call["buildNanos"] or 0, call["checkNanos"] or 0)
@@ -48,13 +54,13 @@ def reconcile(calls, policy):
     return sum(c["turnClock"]["elapsedNanos"] for c in calls)
 
 
-def check_profile(calls, properties):
+def check_profile(calls, properties, policy=None):
     """The benchmark uses one registered Default profile, without max or mobile overrides."""
     turn = int(properties["FLAT_MC_TURN_BUDGET_MS"]) * 1_000_000
     decision = int(properties["FLAT_MC_DECISION_BUDGET_MS"]) * 1_000_000
     for call in calls:
         clock = call["turnClock"]
-        request = min(decision, clock["remainingNanos"])
+        request = decision if policy in WORKLOAD else min(decision, clock["remainingNanos"])
         if call["mode"] == "END_STEP":
             request *= 2
         if clock["turnBudgetNanos"] != turn or call["requestedNanos"] != request:
@@ -81,6 +87,14 @@ def summarize(calls, policy):
     if len(allowances) > 1:
         raise ValueError("unequal controller turn allowances")
     allowance = next(iter(allowances), None)
+    if policy in WORKLOAD:
+        # Interrupted and failed returns are observed cost, not completed search durations.
+        return dict(policy=policy, nominalTurnBudgetNanos=allowance, seatTurns=len(turns),
+                    elapsedNanos=sum(turns.values()), chargedNanos=charged,
+                    calls=distribution(c["turnClock"]["elapsedNanos"] for c in calls),
+                    recommendations=distribution(c["turnClock"]["elapsedNanos"] for c in calls if c["decided"]),
+                    deadlines=sum(c["reason"] == "deadline" for c in calls),
+                    pastNominalTurnBudget=sum(n > allowance for n in turns.values()))
     return dict(policy=policy, turnBudgetNanos=allowance, seatTurns=len(turns),
                 elapsedNanos=sum(turns.values()), chargedNanos=charged,
                 limitsAboveBalance=above_balance, clippedExtensions=clipped,

@@ -88,6 +88,8 @@ def summarize(calls):
             work = attempt["work"]
             for field in ("loops", "choices", "passes", "submissions"):
                 counts[field] += work[field]
+            if call["limitNanos"] is None:
+                continue
             excess = work["startOffsetNanos"] + attempt["nanos"] - call["limitNanos"]
             if excess > 0:
                 past_limit.append(excess)

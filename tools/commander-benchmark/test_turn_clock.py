@@ -168,3 +168,66 @@ class GuardedProgressTest(unittest.TestCase):
             row.update(version="COMMANDER_PROGRESS_V7", clockPolicy="bounded")
         with self.assertRaisesRegex(ValueError, "follow-up work"):
             timing_report(rows)
+
+
+class WorkloadProgressTest(unittest.TestCase):
+    def workload_rows(self):
+        rows = snapshots()
+        for row in rows:
+            row.update(version="COMMANDER_PROGRESS_V9", clockPolicy="workload")
+            for seat in row["activity"]:
+                n = seat["search"]["returned"]
+                seat["search"].update(rollouts=2 * n, decidedByRollouts=n,
+                                      returnedReasons={"kept-heuristic": n} if n else {})
+                spent = 0
+                for call in seat["pickerCalls"]:
+                    attempts = [sample(0, 0), sample(0, 1)]
+                    for offset, line in zip((2, 12), attempts):
+                        line["work"] = dict(startOffsetNanos=offset, loops=0, choices=0, passes=0, submissions=0)
+                    call.update(search(attempts), budgetNanos=None, limitNanos=None)
+                    call["turnClock"].update(turnBudgetNanos=20, remainingNanos=max(0, 20 - spent),
+                                             chargedNanos=24, elapsedNanos=24)
+                    spent += 24
+        return rows
+
+    def test_workload_keeps_searching_with_zero_nominal_balance(self):
+        rows = self.workload_rows()
+        timing = timing_report(rows)
+        self.assertEqual(timing["comparisons"]["counts"], {"PAIRED": 6})
+        self.assertEqual(timing["turnClock"]["pastNominalTurnBudget"], 4)
+        self.assertEqual(timing["turnClock"]["elapsedNanos"], 144)
+        self.assertIsNone(timing["calls"][1]["marginNanos"])
+        self.assertEqual(timing["calls"][1]["turnClock"]["remainingNanos"], 0)
+
+    def test_outer_deadline_is_cost_but_not_a_completed_recommendation(self):
+        rows = self.workload_rows()
+        seat = rows[-1]["activity"][0]
+        call = seat["pickerCalls"][0]
+        call.update(decided=False, rollouts=0, reason="deadline")
+        call["evidence"]["selected"] = None
+        seat["search"].update(rollouts=4, decidedByRollouts=2, returnedReasons={"kept-heuristic": 2, "deadline": 1})
+        timing = timing_report(rows)
+        self.assertEqual(timing["turnClock"]["deadlines"], 1)
+        self.assertEqual(timing["turnClock"]["calls"]["observed"], 6)
+        self.assertEqual(timing["turnClock"]["recommendations"]["observed"], 5)
+        self.assertEqual(timing["comparisons"]["counts"]["INTERRUPTED"], 1)
+
+    def test_workload_rejects_local_deadlines_and_relabelled_data(self):
+        for update in (dict(budgetNanos=50, limitNanos=100), dict(gate="TIME"), dict(limitNanos=80)):
+            rows = self.workload_rows()
+            rows[1]["activity"][0]["pickerCalls"][0].update(update)
+            with self.subTest(update=update), self.assertRaises(ValueError):
+                timing_report(rows)
+        rows = self.workload_rows()
+        for row in rows:
+            row["clockPolicy"] = "bounded"
+        with self.assertRaisesRegex(ValueError, "unexpected or foreign"):
+            timing_report(rows)
+
+    def test_workload_reports_the_full_profile_request_even_after_exhaustion(self):
+        profile = dict(FLAT_MC_TURN_BUDGET_MS="2000", FLAT_MC_DECISION_BUDGET_MS="450")
+        call = dict(mode="END_STEP", requestedNanos=900_000_000,
+                    turnClock=dict(turnBudgetNanos=2_000_000_000, remainingNanos=0))
+        check_profile([call], profile, "workload90")
+        with self.assertRaisesRegex(ValueError, "registered profile"):
+            check_profile([dict(call, requestedNanos=0)], profile, "workload90")
