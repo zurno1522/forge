@@ -1766,7 +1766,7 @@ public class AiController {
         final FlatMonteCarloPicker.Result result = FlatMonteCarloPicker.chooseAttack(player, combat, cfg, timing);
         lastFlatMcResult = result;
         recordSearchResult(result, timing, "ATTACK");
-        flatMcTurnSpentNanos += result.elapsedNanos;
+        flatMcTurnSpentNanos += cfg.chargeNanos(result);
         noteFlatMcOutcome(result.reason);
         final boolean changed = result.decidedByRollouts && result.attackers != null && !result.attackers.equals(before);
         FlatMonteCarloStats.noteAttackResult(result, changed);
@@ -2003,7 +2003,7 @@ public class AiController {
             lastFlatMcResult = result;
             recordSearchResult(result, timing, "LAND");
             FlatMonteCarloStats.noteLandChoice(result.decidedByRollouts, result.choice != candidates.get(0));
-            flatMcTurnSpentNanos += result.elapsedNanos;
+            flatMcTurnSpentNanos += cfg.chargeNanos(result);
             noteFlatMcOutcome(result.reason);
             if (result.choice != null && result.choice != candidates.get(0)) {
                 final List<SpellAbility> chosen = new ArrayList<>();
@@ -2778,6 +2778,9 @@ public class AiController {
             return null;
         }
         cfg.budgetNanos = Math.min(cfg.budgetNanos, left);
+        if (benchmarkActivity != null && benchmarkActivity.boundedClock != null) {
+            cfg.turnClock = new FlatMonteCarloPicker.TurnClock(cfg.turnBudgetNanos, left, benchmarkActivity.boundedClock);
+        }
         return cfg;
     }
 
@@ -2868,7 +2871,7 @@ public class AiController {
         if (source != null) { source.searchResult(result); }
         lastFlatMcResult = result;
         recordSearchResult(result, timing, mode.name());
-        flatMcTurnSpentNanos += result.elapsedNanos;
+        flatMcTurnSpentNanos += cfg.chargeNanos(result);
         noteFlatMcOutcome(result.reason);
         if (result.hold) {
             if (source != null) { source.cause(AiPriorityStages.Cause.SEARCH_HOLD); }
@@ -2993,6 +2996,11 @@ public class AiController {
 
         private List<PickerTiming> timings;
         private boolean profileStages, recordEvidence, measureWork;
+        private Boolean boundedClock;
+
+        public void enableTurnClock(boolean bounded) {
+            boundedClock = bounded;
+        }
 
         public void enableTiming() {
             enableTiming(false);

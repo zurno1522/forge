@@ -595,3 +595,15 @@ The reference picker, heuristic opponents, game timers and held-out
 assignments remain unchanged. The deck-specific 6/14 cap is a
 baseline behavior. The eventual depth experiment must use the same
 horizon rule across strategies and compare like-for-like horizons.
+
+### ST5d.1 · Common clock diagnostic
+
+Use the frozen ST68 development assignment `20/3/candidate` where the
+turn 38 over-allocation was first measured. Run once with
+`-Dforge.benchmark.turnClock=reference`, then once with
+`-Dforge.benchmark.turnClock=bounded` on the same build, with separate
+homes and receipts. Keep the original pod, seat, seed, timeouts, search
+horizons and heuristic opponents. Retain failures and partial progress.
+Compare grants and actual debits for every observed call. A matched
+assignment can diverge in timing and game state, so this diagnostic
+cannot establish a win-rate change or even guarantee the same turn 38.

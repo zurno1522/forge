@@ -9,6 +9,8 @@ public final class PickerTiming {
     final SearchEvidence evidence;
     private FlatMonteCarloPicker.Mode mode;
     private long requestedNanos;
+    FlatMonteCarloPicker.TurnClock turnClock;
+    private long chargedNanos;
     Long buildNanos, budgetNanos, limitNanos, firstNanos, checkNanos;
     String firstStatus;
     String gate = "NOT_REACHED";
@@ -40,6 +42,7 @@ public final class PickerTiming {
 
     public void finish(FlatMonteCarloPicker.Result result) {
         reason = result.reason;
+        if (turnClock != null) { chargedNanos = turnClock.charge(result); }
         // A propagated AI deadline or failure bypasses the normal end of the attempt.
         if (stages != null && stages.active()) {
             firstNanos = stages.interrupt(result.elapsedNanos);
@@ -52,6 +55,10 @@ public final class PickerTiming {
     /** A null duration means this checkpoint was never recorded, including early returns. */
     public Map<String, Object> snapshot() {
         final Map<String, Object> row = new LinkedHashMap<>();
+        if (turnClock != null) {
+            row.put("turnClock", Map.of("turnBudgetNanos", turnClock.allowance, "remainingNanos", turnClock.remaining,
+                    "elapsedNanos", turnClock.elapsed, "chargedNanos", chargedNanos));
+        }
         row.put("mode", mode);
         row.put("requestedNanos", requestedNanos);
         row.put("buildNanos", buildNanos);

@@ -109,12 +109,11 @@ public final class FlatMonteCarloPicker {
     /** Why the last rollout that returned null did so, for the statistics (only read right after such a rollout). */
     private static volatile String lastRolloutProblem = "?";
     /**
-     * When a playout must give up: twice the decision's budget, the same as the hard deadline. The soft and hard deadlines are only checked
+     * When a playout must give up: at the decision's hard deadline. The soft and hard deadlines are only checked
      * between rollouts, and a rollout is a series of heuristic decisions of its own, so one slow position could
      * otherwise take several times the budget (5 s were seen with the 2.5 s desktop budget).
      */
     private static volatile long rolloutDeadlineNanos = Long.MAX_VALUE;
-    private static final int ROLLOUT_DEADLINE_FACTOR = 2;
     /** Decisions slower than this are written down in the statistics, with where the time went. */
     private static final long SLOW_DECISION_NANOS = TimeUnit.MILLISECONDS.toNanos(2500);
 
@@ -170,6 +169,27 @@ public final class FlatMonteCarloPicker {
         return rt.totalMemory() - rt.freeMemory() > rt.maxMemory() * 0.85;
     }
 
+    /** One original-controller call. Independent of whether progress output is still writable. */
+    public static final class TurnClock {
+        final long allowance, remaining;
+        final boolean bounded;
+        long elapsed;
+
+        public TurnClock(long allowance, long remaining, boolean bounded) {
+            this.allowance = allowance;
+            this.remaining = remaining;
+            this.bounded = bounded;
+        }
+
+        long clip(long nanos) {
+            return bounded ? Math.min(nanos, remaining) : nanos;
+        }
+
+        long charge(Result result) {
+            return bounded ? elapsed : result.elapsedNanos;
+        }
+    }
+
     /** Tunable parameters, normally read from the AI profile with {@link #fromProfile}. */
     public static final class Config implements Cloneable {
         /** How many of the heuristic-approved plays are compared (the hold option comes on top). */
@@ -182,7 +202,31 @@ public final class FlatMonteCarloPicker {
         public int comboPlayoutPlays = 14;
         /** Soft limit on the time of one decision. */
         public long budgetNanos = TimeUnit.MILLISECONDS.toNanos(450);
-        /** Soft limit on the time of all decisions in one turn. */
+        /** Optional benchmark clock for this call only. */
+        public TurnClock turnClock;
+
+        public long chargeNanos(Result result) {
+            return turnClock == null ? result.elapsedNanos : turnClock.charge(result);
+        }
+
+        long softBudget(long aiRemaining) {
+            final long budget = Math.min(budgetNanos, aiRemaining / 2);
+            return turnClock == null ? budget : turnClock.clip(budget);
+        }
+
+        long hardLimit(long budget) {
+            final long limit = HARD_DEADLINE_FACTOR * budget;
+            return turnClock == null ? limit : turnClock.clip(limit);
+        }
+
+        private void finishClock(long start, PickerTiming timing) {
+            if (turnClock != null) {
+                turnClock.elapsed = System.nanoTime() - start;
+                if (timing != null) { timing.turnClock = turnClock; }
+            }
+        }
+
+        /** Shared allowance for all decisions in one turn. */
         public long turnBudgetNanos = TimeUnit.MILLISECONDS.toNanos(2000);
         /** Score added to the heuristic's first choice, i.e. how clearly rollouts must prefer another line. */
         public int heuristicBonus = 80;
@@ -531,6 +575,7 @@ public final class FlatMonteCarloPicker {
             return new Result(heuristicChoice, heuristicChoice == null, false, 0, 0, System.nanoTime() - start, "error");
         } finally {
             rolloutDeadlineNanos = Long.MAX_VALUE;
+            cfg.finishClock(start, timing);
         }
     }
 
@@ -565,15 +610,19 @@ public final class FlatMonteCarloPicker {
             return Result.keepHeuristic(heuristicChoice, "low-memory");
         }
 
-        final long budget = Math.min(cfg.budgetNanos, AITimeoutTracker.remainingNanos() / 2);
+        final long budget = cfg.softBudget(AITimeoutTracker.remainingNanos());
         if (timing != null) { timing.budgetNanos = Math.max(0, budget); }
         if (budget <= 0) {
             return Result.keepHeuristic(heuristicChoice, "no-time");
         }
         final long softDeadline = start + budget;
-        final long hardDeadline = start + HARD_DEADLINE_FACTOR * budget;
+        final long hardDeadline = start + cfg.hardLimit(budget);
         if (timing != null) { timing.limitNanos = hardDeadline - start; }
-        rolloutDeadlineNanos = start + ROLLOUT_DEADLINE_FACTOR * budget;
+        final boolean bounded = cfg.turnClock != null && cfg.turnClock.bounded;
+        if (bounded && buildNanos >= hardDeadline - start) {
+            return Result.keepHeuristic(heuristicChoice, "no-time");
+        }
+        rolloutDeadlineNanos = hardDeadline;
         final long baseSeed = MyRandom.getRandom().nextLong();
 
         final int playoutPlays = playoutLength(player, cfg);
@@ -636,6 +685,9 @@ public final class FlatMonteCarloPicker {
                 final PickerTiming first = rollouts == 0 ? timing : null;
                 final RolloutTiming stages = first == null ? null : first.stages;
                 final long t0 = System.nanoTime();
+                if (bounded && rollouts == 0 && t0 - start >= hardDeadline - start) {
+                    return Result.keepHeuristic(heuristicChoice, "no-time");
+                }
                 if (stages != null) { stages.begin(t0, start); }
                 final SearchEvidence.Work work = evidence == null ? null : evidence.begin(t0 - start);
                 final Candidate cand = cands.get(c);
@@ -1818,6 +1870,7 @@ public final class FlatMonteCarloPicker {
             return new Result(null, false, false, 0, 0, System.nanoTime() - start, "error");
         } finally {
             rolloutDeadlineNanos = Long.MAX_VALUE;
+            cfg.finishClock(start, timing);
         }
     }
 

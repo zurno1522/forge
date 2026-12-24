@@ -18,11 +18,20 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
     private final String slot;
     private final Map<Integer, AiController.BenchmarkSearchActivity> activity;
     enum Detail {
-        OFF, TURN, SEARCH, STAGES, EVIDENCE, AVAILABILITY, WORK;
+        OFF, TURN, SEARCH, STAGES, EVIDENCE, AVAILABILITY, WORK, CLOCK_REFERENCE, CLOCK_BOUNDED;
 
-        boolean availability() { return this == AVAILABILITY || this == WORK; }
+        boolean clock() { return this == CLOCK_REFERENCE || this == CLOCK_BOUNDED; }
+        boolean availability() { return this == AVAILABILITY || this == WORK || clock(); }
 
         static Detail configured() {
+            final String policy = System.getProperty("forge.benchmark.turnClock");
+            if (policy != null) {
+                return switch (policy) {
+                    case "reference" -> CLOCK_REFERENCE;
+                    case "bounded" -> CLOCK_BOUNDED;
+                    default -> throw new IllegalArgumentException("Unknown benchmark turn clock " + policy);
+                };
+            }
             if (Boolean.getBoolean("forge.benchmark.searchWork")) { return WORK; }
             if (Boolean.getBoolean("forge.benchmark.searchAvailability")) { return AVAILABILITY; }
             if (Boolean.getBoolean("forge.benchmark.searchEvidence")) { return EVIDENCE; }
@@ -50,11 +59,14 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
         this.planDigest = planDigest;
         this.slot = slot;
         this.activity = activity;
+        if (detail.clock()) {
+            activity.values().forEach(counter -> counter.enableTurnClock(detail == Detail.CLOCK_BOUNDED));
+        }
         if (detail != Detail.OFF) {
             try {
                 out = Files.newBufferedWriter(output.resolveSibling("progress.jsonl"), StandardOpenOption.CREATE_NEW);
                 if (detail.availability()) {
-                    activity.values().forEach(counter -> counter.enableAvailability(detail == Detail.WORK));
+                    activity.values().forEach(counter -> counter.enableAvailability(detail == Detail.WORK || detail.clock()));
                 } else if (timed) {
                     activity.values().forEach(counter -> counter.enableTiming(detail != Detail.SEARCH, detail == Detail.EVIDENCE));
                 }
@@ -100,6 +112,7 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
             rows.add(row);
         });
         final String version = switch (detail) {
+            case CLOCK_REFERENCE, CLOCK_BOUNDED -> "COMMANDER_PROGRESS_V7";
             case WORK -> "COMMANDER_PROGRESS_V6";
             case AVAILABILITY -> "COMMANDER_PROGRESS_V5";
             case EVIDENCE -> "COMMANDER_PROGRESS_V4";
@@ -107,10 +120,12 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
             case SEARCH -> "COMMANDER_PROGRESS_V2";
             default -> "COMMANDER_PROGRESS_V1";
         };
-        SimulationTraceWriter.appendJson(out, Map.of(
+        final Map<String, Object> event = new java.util.LinkedHashMap<>(Map.of(
                 "version", version, "planDigest", planDigest, "id", slot,
                 "kind", kind, "turn", turn, "seat", seat, "elapsedNanos", elapsed,
                 "priorWriteNanos", writeNanos, "activity", rows));
+        if (detail.clock()) { event.put("clockPolicy", detail == Detail.CLOCK_BOUNDED ? "bounded" : "reference"); }
+        SimulationTraceWriter.appendJson(out, event);
         out.newLine();
         out.flush();
     }

@@ -17,6 +17,63 @@ import java.util.concurrent.TimeUnit;
 
 public class PickerTimingTest extends FlatMcTestBase {
     @Test
+    public void exhaustedSetupStopsEveryReactiveModeAndAttackBeforeCopying() {
+        setUpGame();
+        final var instant = put("Lightning Bolt", ai, ZoneType.Hand).getFirstSpellAbility();
+        instant.setActivatingPlayer(ai);
+        put("Grizzly Bears", ai, ZoneType.Battlefield).setSickness(false);
+        for (var mode : List.of(FlatMonteCarloPicker.Mode.RESPOND, FlatMonteCarloPicker.Mode.END_STEP,
+                FlatMonteCarloPicker.Mode.BLOCKED, FlatMonteCarloPicker.Mode.ATTACK)) {
+            final var cfg = new FlatMonteCarloPicker.Config();
+            cfg.turnClock = new FlatMonteCarloPicker.TurnClock(cfg.turnBudgetNanos, 1, true);
+            final var timing = new PickerTiming(true, true);
+            final FlatMonteCarloPicker.Result result;
+            if (mode == FlatMonteCarloPicker.Mode.ATTACK) {
+                at(PhaseType.COMBAT_DECLARE_ATTACKERS, ai);
+                result = FlatMonteCarloPicker.chooseAttack(ai, game.getPhaseHandler().getCombat(), cfg, timing);
+            } else {
+                result = FlatMonteCarloPicker.choose(ai, List.of(instant), List.of(), cfg, null, mode, timing);
+            }
+            timing.finish(result);
+            Assert.assertEquals(result.reason, "no-time", mode.name());
+            Assert.assertEquals(timing.limitNanos, Long.valueOf(1L));
+            Assert.assertNull(timing.firstNanos);
+            Assert.assertTrue(cfg.chargeNanos(result) >= timing.buildNanos);
+        }
+    }
+
+    @Test
+    public void clipAfterEndStepAndHardExtensionsAndRespectShorterAiAllowance() {
+        final var cfg = new FlatMonteCarloPicker.Config();
+        cfg.budgetNanos = 600_000_000L;
+        cfg.turnClock = new FlatMonteCarloPicker.TurnClock(cfg.turnBudgetNanos, 300_000_000L, false);
+        Assert.assertEquals(cfg.hardLimit(cfg.softBudget(Long.MAX_VALUE)), 1_200_000_000L);
+        cfg.turnClock = new FlatMonteCarloPicker.TurnClock(cfg.turnBudgetNanos, 300_000_000L, true);
+        Assert.assertEquals(cfg.softBudget(Long.MAX_VALUE), 300_000_000L);
+        Assert.assertEquals(cfg.hardLimit(cfg.softBudget(Long.MAX_VALUE)), 300_000_000L);
+        Assert.assertEquals(cfg.hardLimit(cfg.softBudget(299_999_999L)), 299_999_998L);
+        cfg.budgetNanos = 150_000_000L;
+        Assert.assertEquals(cfg.hardLimit(cfg.softBudget(Long.MAX_VALUE)), 300_000_000L);
+    }
+
+    @Test
+    public void evenAnUncontestedAttackDebitsConstructionOnlyInTheBoundedArm() {
+        setUpGame();
+        at(PhaseType.COMBAT_DECLARE_ATTACKERS, ai);
+        for (boolean bounded : List.of(false, true)) {
+            final var cfg = new FlatMonteCarloPicker.Config();
+            cfg.turnClock = new FlatMonteCarloPicker.TurnClock(cfg.turnBudgetNanos, cfg.turnBudgetNanos, bounded);
+            final var timing = new PickerTiming();
+            final var result = FlatMonteCarloPicker.chooseAttack(ai, game.getPhaseHandler().getCombat(), cfg, timing);
+            timing.finish(result);
+            Assert.assertEquals(result.reason, "single-candidate");
+            Assert.assertTrue(cfg.turnClock.elapsed >= timing.buildNanos);
+            Assert.assertTrue(cfg.turnClock.elapsed > 0);
+            Assert.assertEquals(cfg.chargeNanos(result), bounded ? cfg.turnClock.elapsed : 0L);
+        }
+    }
+
+    @Test
     public void deckPlanAffectsPlayoutLengthButSharesTheSameClockForAnIdenticalChoice() {
         setUpGame();
         at(PhaseType.MAIN2, ai);
@@ -44,6 +101,12 @@ public class PickerTimingTest extends FlatMcTestBase {
             // Verify the deadlines actually used, independent of host speed and who won the comparison.
             Assert.assertEquals(timing.budgetNanos, Long.valueOf(reference.budgetNanos), archetype.name());
             Assert.assertEquals(timing.limitNanos, Long.valueOf(2 * reference.budgetNanos), archetype.name());
+            cfg.turnClock = new FlatMonteCarloPicker.TurnClock(cfg.turnBudgetNanos, 300_000_000L, true);
+            final var bounded = new PickerTiming(true, true);
+            bounded.finish(FlatMonteCarloPicker.choose(ai, plays, List.of(), cfg, null,
+                    FlatMonteCarloPicker.Mode.MAIN, bounded));
+            Assert.assertEquals(bounded.limitNanos, Long.valueOf(300_000_000L), archetype.name());
+            Assert.assertEquals(bounded.evidence.snapshot().get("playCap"), timing.evidence.snapshot().get("playCap"));
             final int cap = archetype == DeckPlan.Archetype.COMBO
                     ? Math.max(cfg.comboPlayoutPlays, cfg.maxPlayoutPlays) : cfg.maxPlayoutPlays;
             Assert.assertEquals(timing.evidence.snapshot().get("playCap"), cap, archetype.name());

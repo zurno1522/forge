@@ -29,6 +29,32 @@ public class SearchAvailabilityTest extends FlatMcTestBase {
     }
 
     @Test
+    public void landSetupCanExhaustTheTurnWithoutStartingARollout() throws Exception {
+        final var activity = landChoice();
+        activity.enableTurnClock(true);
+        final long allowance = FlatMonteCarloPicker.Config.fromProfile(brain(), ai).turnBudgetNanos;
+        final int turn = game.getPhaseHandler().getTurn();
+        setCounter("flatMcTurn", turn);
+        setCounter("flatMcTurnSpentNanos", allowance - 1);
+        Assert.assertTrue(brain().chooseSpellAbilityToPlay().get(0).isLandAbility());
+        final var call = activity.drainTimings().get(0);
+        final var clock = (Map<?, ?>) call.get("turnClock");
+        Assert.assertEquals(call.get("limitNanos"), 1L);
+        Assert.assertEquals(call.get("reason"), "no-time");
+        Assert.assertEquals(call.get("rollouts"), 0);
+        Assert.assertEquals(clock.get("chargedNanos"), clock.get("elapsedNanos"));
+        Assert.assertTrue((long) clock.get("chargedNanos") >= (long) call.get("buildNanos"));
+        brain().chooseSpellAbilityToPlay();
+        Assert.assertTrue(activity.drainTimings().isEmpty());
+        Assert.assertEquals(activity.drainAvailability().get("prioritySkips"), Map.of("LAND_BUDGET", 1L));
+
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai, turn + 1);
+        brain().chooseSpellAbilityToPlay();
+        final var next = (Map<?, ?>) activity.drainTimings().get(0).get("turnClock");
+        Assert.assertEquals(next.get("remainingNanos"), allowance);
+    }
+
+    @Test
     public void pausedAndExhaustedLandWindowsDoNotCountAsPickerReturns() throws Exception {
         final var activity = landChoice();
         final int turn = game.getPhaseHandler().getTurn();
