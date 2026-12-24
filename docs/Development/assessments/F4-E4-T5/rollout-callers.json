@@ -1,0 +1,487 @@
+{
+  "scope": "ST5d.2c.5. Inferred callers of complete intervals ending AFTER_ADVANCE or AFTER_CHOICE on six Doctor development games. Excess stops at the first late reading. Operations V11 and minimum200 V12 retained separately.",
+  "runs": [
+    {
+      "id": "20/2/candidate",
+      "totalTurnExcessNanos": 9455549,
+      "policy": "minimum200",
+      "progressSha256": "741b464da7359fa693cb46b54ee40f181c21a409db622cb7c12d6d528f8014f6",
+      "byCaller": {
+        "mainChoice": {
+          "durationNanos": {
+            "observed": 30,
+            "median": 28756761.5,
+            "p95": 218157729,
+            "maximum": 246965503
+          },
+          "elapsedNanos": 1808070707,
+          "lateChecks": 2,
+          "limitExcessNanos": 51646300,
+          "turnExcessNanos": 9351945
+        },
+        "mainToMain2": {
+          "durationNanos": {
+            "observed": 16,
+            "median": 80108533.5,
+            "p95": 476348782,
+            "maximum": 476348782
+          },
+          "elapsedNanos": 2113258010,
+          "lateChecks": 1,
+          "limitExcessNanos": 63531831,
+          "turnExcessNanos": 0
+        },
+        "responseToEnd": {
+          "durationNanos": {
+            "observed": 1,
+            "median": 467562612,
+            "p95": 467562612,
+            "maximum": 467562612
+          },
+          "elapsedNanos": 467562612,
+          "lateChecks": 0,
+          "limitExcessNanos": 0,
+          "turnExcessNanos": 0
+        }
+      }
+    },
+    {
+      "id": "20/2/candidate",
+      "totalTurnExcessNanos": 524002418,
+      "policy": "operations",
+      "progressSha256": "1bb133feeea8036f788191fea524c9a9f9445fb20180cac46b4e7c79232be40e",
+      "byCaller": {
+        "mainChoice": {
+          "durationNanos": {
+            "observed": 38,
+            "median": 41383351.5,
+            "p95": 838231245,
+            "maximum": 914747088
+          },
+          "elapsedNanos": 4022673953,
+          "lateChecks": 5,
+          "limitExcessNanos": 903356452,
+          "turnExcessNanos": 0
+        },
+        "mainToMain2": {
+          "durationNanos": {
+            "observed": 17,
+            "median": 96619598,
+            "p95": 724958433,
+            "maximum": 724958433
+          },
+          "elapsedNanos": 2729588384,
+          "lateChecks": 1,
+          "limitExcessNanos": 491109893,
+          "turnExcessNanos": 491109893
+        },
+        "responseToEnd": {
+          "durationNanos": {
+            "observed": 13,
+            "median": 128055347,
+            "p95": 513683156,
+            "maximum": 513683156
+          },
+          "elapsedNanos": 1997797118,
+          "lateChecks": 1,
+          "limitExcessNanos": 116246281,
+          "turnExcessNanos": 0
+        },
+        "responseChoice": {
+          "durationNanos": {
+            "observed": 5,
+            "median": 6862620,
+            "p95": 13281466,
+            "maximum": 13281466
+          },
+          "elapsedNanos": 41211951,
+          "lateChecks": 0,
+          "limitExcessNanos": 0,
+          "turnExcessNanos": 0
+        },
+        "endStepToMain1": {
+          "durationNanos": {
+            "observed": 1,
+            "median": 59709805,
+            "p95": 59709805,
+            "maximum": 59709805
+          },
+          "elapsedNanos": 59709805,
+          "lateChecks": 0,
+          "limitExcessNanos": 0,
+          "turnExcessNanos": 0
+        },
+        "nextTurnChoice": {
+          "durationNanos": {
+            "observed": 5,
+            "median": 43402285,
+            "p95": 164979298,
+            "maximum": 164979298
+          },
+          "elapsedNanos": 328859507,
+          "lateChecks": 0,
+          "limitExcessNanos": 0,
+          "turnExcessNanos": 0
+        },
+        "nextTurnToMain2": {
+          "durationNanos": {
+            "observed": 1,
+            "median": 245337349,
+            "p95": 245337349,
+            "maximum": 245337349
+          },
+          "elapsedNanos": 245337349,
+          "lateChecks": 0,
+          "limitExcessNanos": 0,
+          "turnExcessNanos": 0
+        }
+      }
+    },
+    {
+      "id": "2/3/candidate",
+      "totalTurnExcessNanos": 7437608,
+      "policy": "minimum200",
+      "progressSha256": "5b9ce48f778a4106969077642691646d7e532e74a891e677b1a599b089dcb538",
+      "byCaller": {
+        "mainChoice": {
+          "durationNanos": {
+            "observed": 46,
+            "median": 30811001.0,
+            "p95": 249007046,
+            "maximum": 452907884
+          },
+          "elapsedNanos": 3395813408,
+          "lateChecks": 1,
+          "limitExcessNanos": 82393670,
+          "turnExcessNanos": 0
+        },
+        "mainToMain2": {
+          "durationNanos": {
+            "observed": 15,
+            "median": 187595136,
+            "p95": 881618085,
+            "maximum": 881618085
+          },
+          "elapsedNanos": 3445167023,
+          "lateChecks": 3,
+          "limitExcessNanos": 233532720,
+          "turnExcessNanos": 0
+        },
+        "responseToEnd": {
+          "durationNanos": {
+            "observed": 4,
+            "median": 19169508.0,
+            "p95": 20498844,
+            "maximum": 20498844
+          },
+          "elapsedNanos": 75958589,
+          "lateChecks": 0,
+          "limitExcessNanos": 0,
+          "turnExcessNanos": 0
+        },
+        "responseChoice": {
+          "durationNanos": {
+            "observed": 2,
+            "median": 15342561.0,
+            "p95": 21666607,
+            "maximum": 21666607
+          },
+          "elapsedNanos": 30685122,
+          "lateChecks": 0,
+          "limitExcessNanos": 0,
+          "turnExcessNanos": 0
+        },
+        "endStepToMain1": {
+          "durationNanos": {
+            "observed": 1,
+            "median": 62817664,
+            "p95": 62817664,
+            "maximum": 62817664
+          },
+          "elapsedNanos": 62817664,
+          "lateChecks": 0,
+          "limitExcessNanos": 0,
+          "turnExcessNanos": 0
+        },
+        "nextTurnChoice": {
+          "durationNanos": {
+            "observed": 2,
+            "median": 160439722.0,
+            "p95": 164463683,
+            "maximum": 164463683
+          },
+          "elapsedNanos": 320879444,
+          "lateChecks": 1,
+          "limitExcessNanos": 7056599,
+          "turnExcessNanos": 7056599
+        }
+      }
+    },
+    {
+      "id": "2/3/candidate",
+      "totalTurnExcessNanos": 990962451,
+      "policy": "operations",
+      "progressSha256": "d551f24a5e20f6f60bee7d64904ed908bd630a601cf8e110eae5a6cae446a3c1",
+      "byCaller": {
+        "mainChoice": {
+          "durationNanos": {
+            "observed": 48,
+            "median": 31812246.0,
+            "p95": 185447263,
+            "maximum": 262484754
+          },
+          "elapsedNanos": 2410106351,
+          "lateChecks": 0,
+          "limitExcessNanos": 0,
+          "turnExcessNanos": 0
+        },
+        "mainToMain2": {
+          "durationNanos": {
+            "observed": 17,
+            "median": 113131993,
+            "p95": 592341795,
+            "maximum": 592341795
+          },
+          "elapsedNanos": 3267105221,
+          "lateChecks": 1,
+          "limitExcessNanos": 258932102,
+          "turnExcessNanos": 0
+        },
+        "responseToEnd": {
+          "durationNanos": {
+            "observed": 8,
+            "median": 21742045.0,
+            "p95": 1307884324,
+            "maximum": 1307884324
+          },
+          "elapsedNanos": 2364455329,
+          "lateChecks": 2,
+          "limitExcessNanos": 1314527806,
+          "turnExcessNanos": 792257916
+        },
+        "responseChoice": {
+          "durationNanos": {
+            "observed": 1,
+            "median": 7175874,
+            "p95": 7175874,
+            "maximum": 7175874
+          },
+          "elapsedNanos": 7175874,
+          "lateChecks": 0,
+          "limitExcessNanos": 0,
+          "turnExcessNanos": 0
+        }
+      }
+    },
+    {
+      "id": "20/3/candidate",
+      "totalTurnExcessNanos": 256935270,
+      "policy": "operations",
+      "progressSha256": "716759b9dbceb27463ee80a3d311bf0125b5dd6ba6134b06ad52bd734fa7077f",
+      "byCaller": {
+        "mainChoice": {
+          "durationNanos": {
+            "observed": 69,
+            "median": 26367733,
+            "p95": 121242846,
+            "maximum": 301940733
+          },
+          "elapsedNanos": 3005985440,
+          "lateChecks": 2,
+          "limitExcessNanos": 26346233,
+          "turnExcessNanos": 0
+        },
+        "mainToMain2": {
+          "durationNanos": {
+            "observed": 24,
+            "median": 103926568.0,
+            "p95": 178037229,
+            "maximum": 208270952
+          },
+          "elapsedNanos": 2377356524,
+          "lateChecks": 1,
+          "limitExcessNanos": 70043269,
+          "turnExcessNanos": 0
+        },
+        "responseToEnd": {
+          "durationNanos": {
+            "observed": 31,
+            "median": 22060246,
+            "p95": 301225082,
+            "maximum": 544776758
+          },
+          "elapsedNanos": 2559164881,
+          "lateChecks": 1,
+          "limitExcessNanos": 218691531,
+          "turnExcessNanos": 0
+        },
+        "responseChoice": {
+          "durationNanos": {
+            "observed": 15,
+            "median": 13272680,
+            "p95": 26685524,
+            "maximum": 26685524
+          },
+          "elapsedNanos": 201570467,
+          "lateChecks": 0,
+          "limitExcessNanos": 0,
+          "turnExcessNanos": 0
+        },
+        "endStepToMain1": {
+          "durationNanos": {
+            "observed": 3,
+            "median": 101439641,
+            "p95": 106327461,
+            "maximum": 106327461
+          },
+          "elapsedNanos": 305686425,
+          "lateChecks": 0,
+          "limitExcessNanos": 0,
+          "turnExcessNanos": 0
+        },
+        "nextTurnChoice": {
+          "durationNanos": {
+            "observed": 14,
+            "median": 15520555.5,
+            "p95": 71632282,
+            "maximum": 71632282
+          },
+          "elapsedNanos": 319425077,
+          "lateChecks": 0,
+          "limitExcessNanos": 0,
+          "turnExcessNanos": 0
+        },
+        "nextTurnToMain2": {
+          "durationNanos": {
+            "observed": 3,
+            "median": 192156872,
+            "p95": 213167540,
+            "maximum": 213167540
+          },
+          "elapsedNanos": 591014888,
+          "lateChecks": 0,
+          "limitExcessNanos": 0,
+          "turnExcessNanos": 0
+        }
+      }
+    },
+    {
+      "id": "2/2/candidate",
+      "totalTurnExcessNanos": 83653483,
+      "policy": "operations",
+      "progressSha256": "87bf0e1021c3205c89a4094c83d0a7f2f234e115e137588724190e78c7cac7bd",
+      "byCaller": {
+        "mainChoice": {
+          "durationNanos": {
+            "observed": 43,
+            "median": 25886878,
+            "p95": 137987710,
+            "maximum": 536759340
+          },
+          "elapsedNanos": 1940846749,
+          "lateChecks": 2,
+          "limitExcessNanos": 371462729,
+          "turnExcessNanos": 0
+        },
+        "mainToMain2": {
+          "durationNanos": {
+            "observed": 18,
+            "median": 76985466.5,
+            "p95": 659176765,
+            "maximum": 659176765
+          },
+          "elapsedNanos": 2082913973,
+          "lateChecks": 1,
+          "limitExcessNanos": 284997704,
+          "turnExcessNanos": 0
+        }
+      }
+    }
+  ],
+  "overall": {
+    "endStepToMain1": {
+      "durationNanos": {
+        "observed": 5,
+        "median": 97919323,
+        "p95": 106327461,
+        "maximum": 106327461
+      },
+      "elapsedNanos": 428213894,
+      "lateChecks": 0,
+      "limitExcessNanos": 0,
+      "turnExcessNanos": 0
+    },
+    "mainChoice": {
+      "durationNanos": {
+        "observed": 274,
+        "median": 30505604.5,
+        "p95": 242948752,
+        "maximum": 914747088
+      },
+      "elapsedNanos": 16583496608,
+      "lateChecks": 12,
+      "limitExcessNanos": 1435205384,
+      "turnExcessNanos": 9351945
+    },
+    "mainToMain2": {
+      "durationNanos": {
+        "observed": 107,
+        "median": 96619598,
+        "p95": 494505953,
+        "maximum": 881618085
+      },
+      "elapsedNanos": 16015389135,
+      "lateChecks": 8,
+      "limitExcessNanos": 1402147519,
+      "turnExcessNanos": 491109893
+    },
+    "nextTurnChoice": {
+      "durationNanos": {
+        "observed": 21,
+        "median": 33663728,
+        "p95": 164463683,
+        "maximum": 164979298
+      },
+      "elapsedNanos": 969164028,
+      "lateChecks": 1,
+      "limitExcessNanos": 7056599,
+      "turnExcessNanos": 7056599
+    },
+    "nextTurnToMain2": {
+      "durationNanos": {
+        "observed": 4,
+        "median": 202662206.0,
+        "p95": 245337349,
+        "maximum": 245337349
+      },
+      "elapsedNanos": 836352237,
+      "lateChecks": 0,
+      "limitExcessNanos": 0,
+      "turnExcessNanos": 0
+    },
+    "responseChoice": {
+      "durationNanos": {
+        "observed": 23,
+        "median": 12345391,
+        "p95": 21666607,
+        "maximum": 26685524
+      },
+      "elapsedNanos": 280643414,
+      "lateChecks": 0,
+      "limitExcessNanos": 0,
+      "turnExcessNanos": 0
+    },
+    "responseToEnd": {
+      "durationNanos": {
+        "observed": 57,
+        "median": 22060246,
+        "p95": 544776758,
+        "maximum": 1307884324
+      },
+      "elapsedNanos": 7464938529,
+      "lateChecks": 4,
+      "limitExcessNanos": 1649465618,
+      "turnExcessNanos": 792257916
+    }
+  }
+}

@@ -238,7 +238,10 @@ Fourteen attempts crossed a deadline in two normal games. No linked
 worker waits timed out.
 [ST5d.2c.4 complete for the minimum trial](Adaptive-Search-Budgeting.md#st5d2c4--minimum-remaining-turn-time).
 Only two searches were declined, both on one turn. Keep the rule
-opt-in. ST5d.2c.5 is next for residual advance and choice costs.
+opt-in. [ST5d.2c.5 complete for caller analysis](Adaptive-Search-Budgeting.md#st5d2c5--locate-residual-costs-by-rollout-caller).
+Two advances accounted for 68.5% of observed turn excess. ST5d.2d.4
+is next for close decisions. ST5d.2c.6 owns profiling within advances
+before any change to the simulated horizon.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.

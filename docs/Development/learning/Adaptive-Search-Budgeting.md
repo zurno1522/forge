@@ -1903,3 +1903,69 @@ these six games by their actual callers. ST5e retains any broader
 admission comparison if enough independent positions can exercise
 the boundary. A new trial would need matched positions or controlled
 time to quantify lost comparisons. Preserve the existing defaults.
+
+### ST5d.2c.5 · Locate residual costs by rollout caller
+
+**Selected retrospective.** Use the six checked V11/V12 games only.
+Group complete advance and choice intervals by the invoking rollout
+path. Identify the requested phase destination, including opponent
+lookahead after the first MAIN score. Separate time over the picker
+limit from time over the remaining seat-turn allowance. Verify
+against the Java call sites, earlier duration counts, stop totals
+and independent reconstruction from raw progress. Keep absent or
+ambiguous evidence distinct. A requested destination does not imply
+that the simulated game reached it. The records cannot partition
+combat, trigger processing or resolution nested inside one advance.
+No new clock, policy, game, JFR run or learning field.
+
+**[Caller review](../assessments/F4-E4-T5/rollout-callers.json).**
+The reporter follows the branches in `FlatMonteCarloPicker`.
+A MAIN search, including the land route, can advance to the second
+main phase before its first score. After that score, the next turn
+belongs to the lookahead path. A RESPOND search scores held mana
+before requesting the end step. END_STEP first requests the next
+turn's first main phase and can later request its second main phase.
+The table keeps only complete intervals between adjacent checks.
+Picker excess and turn excess overlap. Both stop at the first late
+reading and exclude the remaining cleanup.
+
+| Requested work | Intervals | Late | Median ms | Maximum ms | Picker excess ms | Turn excess ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Response to end step | 57 | 4 | 22.06 | 1,307.88 | 1,649.47 | 792.26 |
+| MAIN to second main | 107 | 8 | 96.62 | 881.62 | 1,402.15 | 491.11 |
+| End step to first main | 5 | 0 | 97.92 | 106.33 | 0 | 0 |
+| Next turn to second main | 4 | 0 | 202.66 | 245.34 | 0 | 0 |
+| MAIN follow-up choice | 274 | 12 | 30.51 | 914.75 | 1,435.21 | 9.35 |
+| Next-turn choice | 21 | 1 | 33.66 | 164.98 | 7.06 | 7.06 |
+| Response choice | 23 | 0 | 12.35 | 26.69 | 0 | 0 |
+
+Two advances in the V11 reference games account for 1,283.37 ms of
+the 1,872.45 ms of whole-call turn excess across six games (68.5%).
+The 20/2 MAIN advance took 498.02 ms and the 2/3 RESPOND advance
+took 937.93 ms. Neither was the longest interval for its caller.
+The result is sensitive to these two observations and to the balance
+at entry. Slow MAIN choices frequently crossed the local picker limit
+while still fitting the turn allowance. No classified interval came
+from opponent lookahead. Reducing that horizon would not have removed
+the measured overruns on these paths.
+
+**Verification.** Re-read all six original progress streams, verifying
+their digests, receipts, final counters and counts against ST5d.2c.3
+and ST5d.2c.4. Independently classified each interval from the mode
+and event prefix, matched both duration distributions and every
+reported late total, and reconciled turn excess per seat-turn and per
+charge. There were no unknown callers, interruptions or truncations.
+Tests exercised actual report aggregation for own and opponent turns,
+held mana before response advancement, separate turn transitions and combat
+phases, unrecognized paths, and the two different limits. The
+benchmark suite ran 162 tests with two environment-dependent skips
+and no failures.
+
+**Review and priority.** ST5d.2d.4 takes priority for close decisions
+and the 85% repeatability goal. Keep ST5d.2c.6 for targeted diagnosis
+before changing phase advancement. First check whether existing
+profiling evidence can separate combat decisions, stack resolution
+and triggers within the two paths above. If it cannot, specify a
+bounded observation trial with overhead checks before adding probes.
+These intervals alone cannot justify cancellation inside a phase,
+shortening the simulated horizon, or a general timeout increase.

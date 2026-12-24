@@ -881,6 +881,15 @@ retained) from these measurements. Check `excludedAttempts`,
 Unfinished attempts and waits inside automatic engine work can be
 absent. Use the parent receipt for game and process timeouts.
 
+For V11 and V12, `pickerTiming.operations.byCaller` groups complete
+advances and explicit choices by the inferred rollout path. For example,
+`responseToEnd` requests the end step after a response. The destination
+can be cut short by game end. Unknown paths remain separate.
+`limitExcessNanos` measures time past the picker cutoff at the late
+check, and `turnExcessNanos` measures time past the remaining turn
+balance at that check. They overlap. Use whole-call charges to account
+for all turn excess including cleanup.
+
 For V12, check `pickerTiming.availabilityBySeat`. A seat with declines
 has `minimumByTurn` rows showing its remaining nanoseconds and counts
 by route. They also appear as priority skips ending in `_MINIMUM` and

@@ -2503,7 +2503,7 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    [repeatability target](Adaptive-Search-Budgeting.md#decision-repeatability-targets).
    [ST5d.2d.3 complete for independent 20/50-round trials](Adaptive-Search-Budgeting.md#st5d2d3--sensitivity-at-20-and-50-rounds).
    ST5d.2d.4 is planned to assess close decisions before selecting
-   a stopping rule. ST5d.2c takes priority.
+   a stopping rule. It follows ST5d.2c.5.
    [ST5d.2b.1 complete for recorded durations](Adaptive-Search-Budgeting.md#st5d2b1--retrospective-timing-test).
    Fourteen of 21 eligible calls had spent their nominal turn allowance
    before entry. [ST5d.2b.2 complete for the live time split](Adaptive-Search-Budgeting.md#st5d2b2--live-first-pair-allocation).
@@ -2513,6 +2513,6 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    [ST5d.2c.2 complete for short balances](Adaptive-Search-Budgeting.md#st5d2c2--low-turn-balances).
    [ST5d.2c.3 complete for guarded operations](Adaptive-Search-Budgeting.md#st5d2c3--operation-timing-and-copied-worker-waits).
    [ST5d.2c.4 complete for the matched low-balance trial](Adaptive-Search-Budgeting.md#st5d2c4--minimum-remaining-turn-time).
-   ST5d.2c.5 owns
-   residual phase advance and choice costs. ST5d.2d covers depth and
+   [ST5d.2c.5 complete for advance and choice callers](Adaptive-Search-Budgeting.md#st5d2c5--locate-residual-costs-by-rollout-caller).
+   ST5d.2c.6 owns profiling within advances. ST5d.2d covers depth and
    position-based allocation. ST5e owns matched trials and cross-deck validation.

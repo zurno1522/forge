@@ -67,8 +67,50 @@ def validate(call, attempt, index, sites):
             raise ValueError("operation timing disagrees with first rollout checks")
 
 
+def rollout_caller(mode, site, seen_score, advances):
+    """Infer the requesting path from FlatMonteCarloPicker, never the phase actually reached.
+
+    Count prior advances since the last score. MAIN enters withOpponentTurn only after
+    scoring its own position. RESPOND also scores before advancing, for held mana.
+    """
+    if site == "AFTER_CHOICE":
+        if mode == "MAIN":
+            if seen_score and advances in (1, 2):
+                return "opponentChoice"
+            if not seen_score and advances <= 1:
+                return "mainChoice"
+        if mode == "RESPOND" and not seen_score and not advances:
+            return "responseChoice"
+        if mode == "END_STEP" and not seen_score and advances in (1, 2):
+            return "nextTurnChoice"
+        if mode in ("ATTACK", "BLOCKED") and not seen_score and advances == 1:
+            return "combatChoice"
+        return "unknownChoice"
+    if mode == "MAIN":
+        if not seen_score and not advances:
+            return "mainToMain2"
+        if seen_score and advances in (0, 1):
+            return "lookaheadToMain1" if not advances else "opponentToMain2"
+    if mode == "RESPOND" and seen_score and not advances:
+        return "responseToEnd"
+    if mode == "END_STEP" and not seen_score and advances in (0, 1):
+        return "endStepToMain1" if not advances else "nextTurnToMain2"
+    if mode in ("ATTACK", "BLOCKED") and not seen_score and not advances:
+        return "combatToMain2"
+    return "unknownAdvance"
+
+
+def caller_summary(intervals):
+    return dict(durationNanos=distribution(duration for duration, _, _ in intervals),
+                elapsedNanos=sum(duration for duration, _, _ in intervals),
+                lateChecks=sum(late > 0 for _, late, _ in intervals),
+                limitExcessNanos=sum(late for _, late, _ in intervals),
+                turnExcessNanos=sum(excess for _, _, excess in intervals))
+
+
 def summarize(calls):
     durations = defaultdict(list)
+    callers = defaultdict(list)
     crossings, waits = [], []
     truncated = 0
     for number, call in enumerate(calls, 1):
@@ -81,7 +123,8 @@ def summarize(calls):
                             route=call["disposition"]["route"], round=attempt["round"],
                             candidate=attempt["candidate"])
             previous, start = None, work["startOffsetNanos"]
-            choice = 0
+            choice = advances = 0
+            seen_score = False
             for check in work["checks"]:
                 end = work["startOffsetNanos"] + check["offsetNanos"]
                 site = check["site"]
@@ -89,6 +132,14 @@ def summarize(calls):
                     choice += 1
                 if site in PAIRS:
                     durations[site].append(end - start)
+                if site == "AFTER_SCORE":
+                    seen_score, advances = True, 0
+                if site in ("AFTER_ADVANCE", "AFTER_CHOICE"):
+                    caller = rollout_caller(call["mode"], site, seen_score, advances)
+                    callers[caller].append((end - start, max(0, end - call["limitNanos"]),
+                                            max(0, end - call["turnClock"]["remainingNanos"])))
+                    if site == "AFTER_ADVANCE":
+                        advances += 1
                 if check["workerTimeouts"]:
                     waits.append(dict(location, choice=choice, count=check["workerTimeouts"],
                                       startNanos=start, endNanos=end, returned=site == "AFTER_CHOICE"))
@@ -100,4 +151,5 @@ def summarize(calls):
     return dict(truncatedCalls=sum(c["evidence"]["truncated"] for c in calls),
                 excludedAttempts=truncated, interruptedCalls=sum(c["reason"] in ("deadline", "error") for c in calls),
                 durationNanos={key: distribution(values) for key, values in durations.items()},
+                byCaller={name: caller_summary(rows) for name, rows in callers.items()},
                 crossings=crossings, workerTimeouts=waits)
