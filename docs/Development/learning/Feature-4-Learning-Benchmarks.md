@@ -2491,10 +2491,11 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    [board experiment](Adaptive-Search-Budgeting.md#controlled-battlefield-cost)
    varied permanent count and creature mix under fixed sampling.
    [ST5d.2d.1 complete for the constructed stress case](Adaptive-Search-Budgeting.md#hidden-draw-sensitivity-and-pruning).
-   ST5d.2d.2 is proposed for delayed pruning at fixed horizons.
-   Compare [decision repeatability](Adaptive-Search-Budgeting.md#decision-repeatability-targets)
-   alongside reversals, coverage and cost. ST5e checks whether the
-   development results transfer to representative Commander play.
+   [ST5d.2d.2 complete for matched pruning trials](Adaptive-Search-Budgeting.md#results-on-fresh-streams).
+   The four-round rule reduced reversals but missed the initial
+   [repeatability target](Adaptive-Search-Budgeting.md#decision-repeatability-targets).
+   ST5d.2d.3 is planned to compare fresh 20- and 50-round searches
+   on the sensitive cases before choosing a stopping rule.
    [ST5d.2b.1 complete for recorded durations](Adaptive-Search-Budgeting.md#st5d2b1--retrospective-timing-test).
    Fourteen of 21 eligible calls had spent their nominal turn allowance
    before entry. The live ST5d.2b trial tests carryover and a common

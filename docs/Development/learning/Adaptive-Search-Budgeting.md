@@ -1360,3 +1360,90 @@ at equal horizons on fresh development positions. Report same-horizon
 reversals, total work and interruptions separately. Include both
 uncertain draws and lower-variance alternatives. Preserve all parent
 deadlines. ST5e owns independent deck, seed and seat validation.
+
+### ST5d.2d.2 · Delayed pruning comparison
+
+**Development protocol.** Compare the two-round rule, first pruning
+after four rounds and disabled pruning. Run each at both six and 20
+rounds per option. Use a disposable picker build with only the first
+eligible round varied. Keep all other selection, rollout and safety
+behavior. Rotate execution order. No changes to profiles or live play.
+
+Rebuild the four-player stress fixture with a 32-card library and
+2, 5, 6 or 10 eligible creatures. The extremes provide less ambiguous
+alternatives. Use 20 disjoint seed pairs per position, sharing each
+stream across all six conditions. Verify scored samples, option order,
+live zone counts, prune counts and matched results when nothing
+was eliminated. Retain the per-search observations. Report agreement
+out of 80 pairs, changes from no pruning out of 160 searches, work,
+interruptions and scenario differences at each limit. Compare savings
+in rollouts rather than extrapolating game duration from these fixtures.
+
+#### Results on fresh streams
+
+The [fixture and checker](../assessments/F4-E4-T5/delayed-pruning/README.md)
+cover [960 searches](../assessments/F4-E4-T5/delayed-pruning/trials.csv).
+All 17,680 attempts scored. No timeouts, fallbacks or missing pairs.
+Workload mode removed local picker time limits. Each search retained
+a 90-second AI deadline, with 960 seconds for the test process.
+Use the rollout totals to compare work. The picker charges include
+JVM warm-up and cannot forecast campaign duration.
+
+Each row covers the same 160 streams grouped into 80 disjoint pairs.
+Agreement means the two searches in a pair returned the same action.
+A reversal means a different choice from disabling pruning on that
+stream at that cap. The unpruned choice is a comparison point only.
+
+| Cap per option | First pruning round | Agreement | Reversals | Rollouts | Work saved vs off | Picker seconds |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 6 | 2 | 61/80 (76.25%) | 1/160 | 1,328 | 30.8% | 18.26 |
+| 6 | 4 | 62/80 (77.50%) | 0/160 | 1,682 | 12.4% | 23.81 |
+| 6 | Off | 62/80 (77.50%) | — | 1,920 | — | 28.06 |
+| 20 | 2 | 65/80 (81.25%) | 5/160 | 2,774 | 56.7% | 40.63 |
+| 20 | 4 | 66/80 (82.50%) | 2/160 | 3,576 | 44.1% | 48.91 |
+| 20 | Off | 64/80 (80.00%) | — | 6,400 | — | 88.20 |
+
+**Agreement by position.** Each cell counts matches among 20 pairs.
+The hit count is the number of creatures Collected Company could
+find in the 32-card library.
+
+| Hits | 6, round 2 | 6, round 4 | 6, off | 20, round 2 | 20, round 4 | 20, off |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 20 | 20 | 20 | 20 | 20 | 20 |
+| 5 | 12 | 13 | 13 | 13 | 12 | 10 |
+| 6 | 10 | 10 | 10 | 13 | 14 | 14 |
+| 10 | 19 | 19 | 19 | 19 | 20 | 20 |
+
+With pruning off, raising the cap from six to 20 changed 22 of 160
+choices. The five-hit case accounted for 13 of them. At 20 rounds
+exactly 20 of its 40 streams chose each action. Delaying pruning also
+split those choices evenly, but swapped the answers on streams 19
+and 22. Both swaps increased paired agreement while disagreeing with
+the reference. This illustrates how agreement alone can mislead.
+
+**Sensitivity.** As a supplementary check, average over possible
+pairings within each position. At 20 rounds the expected agreement
+was 77.02% for the two-round rule and 78.97% for both other rules.
+The observed one-pair gain from delaying pruning is too small to
+establish superiority. These four deliberately balanced stress cases
+have a different mix and sampling method from ST5d.2d.1. Neither
+study estimates the frequency of such decisions in Commander.
+
+**Verification.** The unmodified picker reproduced the original and
+disabled conditions for all six stream and cap combinations with
+reversals and eight controls. All 28 replays matched on choice, work
+count and elimination. A separate aggregation verified the agreement,
+reversal and work totals. The checker also rejected missing, duplicate,
+unmatched and inconsistent trials.
+
+**Decision and gaps.** Delaying pruning used 802 additional rollouts
+at the 20-round cap and avoided three reversals. In the five-hit case,
+both rules still eliminated Collected Company on stream 19 at round
+seven, and both dropped Rumbling Baloth on stream 22 by round four.
+No condition reached the 85% initial target overall. Keep current
+defaults. Proceed with the separate ST5d.2b live timing trial.
+Plan ST5d.2d.3 before selecting an adaptive stopping rule. Compare
+20 and 50 rounds on fresh independent streams near the five- and
+six-hit boundary with the same controls. Measure whether extra samples
+settle those choices and retain both directions of reversal. ST5e
+owns representative workload weighting, deck and seat validation.

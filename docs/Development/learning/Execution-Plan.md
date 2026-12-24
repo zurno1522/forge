@@ -209,9 +209,14 @@ in one game stayed fixed from round two onward. The
 found different costs for equal board sizes. Keep composition and
 phase attribution with ST5d.2c. A
 [constructed stress case](Adaptive-Search-Budgeting.md#hidden-draw-sensitivity-and-pruning)
-reproduced a pruning reversal at equal sample limits. ST5d.2d.2
-should compare delayed pruning on fresh positions before any policy
-or final budget change. Use the [decision repeatability targets](Adaptive-Search-Budgeting.md#decision-repeatability-targets)
+reproduced a pruning reversal at equal sample limits.
+[ST5d.2d.2 complete on fresh streams](Adaptive-Search-Budgeting.md#results-on-fresh-streams).
+Delaying pruning until round four reduced reversals from five to
+two in 160 searches at a 20-round cap. Agreement reached 82.5% in
+that condition. Preserve defaults and keep the live timing trial
+next. ST5d.2d.3 is planned to check whether 50 rounds settle the
+most sensitive cases before selecting a stopping rule.
+Use the [decision repeatability targets](Adaptive-Search-Budgeting.md#decision-repeatability-targets)
 of at least 85% initially and 90% ideally. Prefer a longer planned
 evaluation when the extra time buys meaningful repeatability. Keep copied-play
 failures under ST4e and time outside search under ST73.
