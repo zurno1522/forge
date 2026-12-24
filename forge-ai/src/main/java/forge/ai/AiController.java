@@ -1758,6 +1758,10 @@ public class AiController {
             if (availability() != null) { availability().skipAttack("BUDGET"); }
             return;
         }
+        if (belowTrialMinimum(cfg)) {
+            if (availability() != null) { availability().skipAttack("MINIMUM"); }
+            return;
+        }
         final java.util.Map<Card, GameEntity> before = new java.util.LinkedHashMap<>();
         for (final Card c : combat.getAttackers()) {
             before.put(c, combat.getDefenderByAttacker(c));
@@ -1992,6 +1996,10 @@ public class AiController {
         if (candidates.size() < 2) {
             benchmarkBypass("LAND_NO_ALTERNATIVE");
             return heuristicAbilities; // all the same land
+        }
+        if (belowTrialMinimum(cfg)) {
+            benchmarkBypass("LAND_MINIMUM");
+            return heuristicAbilities;
         }
         cfg.holdForbidden = true;
         cfg.considerHolding = false;
@@ -2756,6 +2764,12 @@ public class AiController {
                 && (ph.is(PhaseType.MAIN1) || ph.is(PhaseType.MAIN2));
     }
 
+    // Check only at an otherwise eligible picker entry. Early refusal changes candidate collection.
+    private boolean belowTrialMinimum(FlatMonteCarloPicker.Config cfg) {
+        return benchmarkActivity != null && benchmarkActivity.minimum200
+                && cfg.turnBudgetNanos - flatMcTurnSpentNanos < TimeUnit.MILLISECONDS.toNanos(200);
+    }
+
     private FlatMonteCarloPicker.Config flatMonteCarloConfig() {
         final int turn = game.getPhaseHandler().getTurn();
         if (turn != flatMcTurn) {
@@ -2856,18 +2870,18 @@ public class AiController {
             if (source != null) { source.fallback(AiPriorityStages.Fallback.GUARD_REFUSED); source.cause(AiPriorityStages.Cause.FALLBACK_NO_PLAY); }
             return null;
         }
-        if (cfg == null) { // out of budget
-            benchmarkBypass("MAIN_BUDGET");
+        if (cfg != null && mode == FlatMonteCarloPicker.Mode.MAIN && extras.isEmpty() && approved.size() < 2
+                && !FlatMonteCarloPicker.isHoldPossible(player)) {
+            benchmarkBypass("MAIN_SINGLE");
+            return approved.get(0); // nothing to compare
+        }
+        if (cfg == null || belowTrialMinimum(cfg)) {
+            benchmarkBypass(cfg == null ? "MAIN_BUDGET" : mode.name() + "_MINIMUM");
             if (source != null) {
                 source.fallback(AiPriorityStages.Fallback.NO_BUDGET);
                 if (approved.isEmpty()) { source.cause(AiPriorityStages.Cause.FALLBACK_NO_PLAY); }
             }
             return approved.isEmpty() ? null : approved.get(0); // out of budget
-        }
-        if (mode == FlatMonteCarloPicker.Mode.MAIN && extras.isEmpty() && approved.size() < 2
-                && !FlatMonteCarloPicker.isHoldPossible(player)) {
-            benchmarkBypass("MAIN_SINGLE");
-            return approved.get(0); // nothing to compare
         }
         // The heuristics are asked again before a line is rolled out, and that can aim the play somewhere else (at the
         // legend that is already in play): such a line is not simulated, and never played either (see below).
@@ -3010,11 +3024,18 @@ public class AiController {
         private Boolean boundedClock;
         private boolean guarded, workload, extendedSession, operations;
 
+        private FlatMonteCarloPicker.PairPolicy pairPolicy;
+        private boolean minimum200;
+
+        public void trialMinimum200() {
+            measureOperations();
+            minimum200 = true;
+        }
+
         public void measureOperations() {
             enableTurnClock(true, true);
             operations = true;
         }
-        private FlatMonteCarloPicker.PairPolicy pairPolicy;
 
         public void enablePairTrial(FlatMonteCarloPicker.PairPolicy policy) {
             enableTurnClock(true, true);

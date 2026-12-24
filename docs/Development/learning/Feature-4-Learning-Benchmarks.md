@@ -2441,6 +2441,13 @@ combat and residual time. Check existing diagnostics first and
 measure any instrumentation overhead. Require a separate bounded
 replay plan before further games. No new timer or optimization selected.
 
+**ST5d.2c.4 follow-up.** The 20/2 reference run logged a live
+`FutureTask.get` timeout under `PhaseHandler.mainLoopStep`. The
+worker stack sampled mana ability sorting, `Card.canUntap` and
+replacement lookup. Check elapsed time in those callers during
+ST73. One stack sample cannot establish which work consumed the
+wait or identify the seat. Keep it separate from copied choices.
+
 ## F4-E4-T5 · Adaptive search budgeting and decision evidence
 
 **Selected ahead of ST72 and timeout changes.** Establish interpretable
@@ -2505,6 +2512,7 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    [ST5d.2c.1 complete for first-round breadth](Adaptive-Search-Budgeting.md#st5d2c1--breadth-before-depth).
    [ST5d.2c.2 complete for short balances](Adaptive-Search-Budgeting.md#st5d2c2--low-turn-balances).
    [ST5d.2c.3 complete for guarded operations](Adaptive-Search-Budgeting.md#st5d2c3--operation-timing-and-copied-worker-waits).
-   ST5d.2c.4 owns the matched low-balance trial. ST5d.2c.5 owns
+   [ST5d.2c.4 complete for the matched low-balance trial](Adaptive-Search-Budgeting.md#st5d2c4--minimum-remaining-turn-time).
+   ST5d.2c.5 owns
    residual phase advance and choice costs. ST5d.2d covers depth and
    position-based allocation. ST5e owns matched trials and cross-deck validation.

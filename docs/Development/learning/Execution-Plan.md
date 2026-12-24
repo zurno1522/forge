@@ -235,8 +235,10 @@ allocation off. [ST5d.2c.2 complete for low turn balances](Adaptive-Search-Budge
 Six calls below 200 ms scored nothing.
 [ST5d.2c.3 complete for guarded operations](Adaptive-Search-Budgeting.md#st5d2c3--operation-timing-and-copied-worker-waits).
 Fourteen attempts crossed a deadline in two normal games. No linked
-worker waits timed out. ST5d.2c.4 is next for low-balance admission.
-ST5d.2c.5 owns the residual cost of long advances and choices.
+worker waits timed out.
+[ST5d.2c.4 complete for the minimum trial](Adaptive-Search-Budgeting.md#st5d2c4--minimum-remaining-turn-time).
+Only two searches were declined, both on one turn. Keep the rule
+opt-in. ST5d.2c.5 is next for residual advance and choice costs.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.

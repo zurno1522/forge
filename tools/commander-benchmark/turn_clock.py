@@ -4,7 +4,9 @@ from collections import defaultdict
 from resource_report import distribution
 
 PAIR = ("projected", "carryover", "shortpair")
-BOUNDED = ("bounded", "guarded", "operations", *PAIR)
+OPERATIONS = ("operations", "minimum200")
+MINIMUM_NANOS = 200_000_000
+BOUNDED = ("bounded", "guarded", *OPERATIONS, *PAIR)
 WORKLOAD = ("workload", "workload90")
 FIELDS = {"turnBudgetNanos", "remainingNanos", "elapsedNanos", "chargedNanos"}
 
@@ -23,6 +25,8 @@ def expected_limit(call, policy, budget):
         return None
     if not 0 < remaining <= clock["turnBudgetNanos"] or charged > elapsed:
         raise ValueError("invalid turn balance or charge")
+    if policy == "minimum200" and remaining < MINIMUM_NANOS:
+        raise ValueError("picker entered below trial minimum")
     if policy in BOUNDED and (charged != elapsed or (budget or 0) > remaining):
         raise ValueError("bounded clock exceeded balance or lost elapsed time")
     if not budget:

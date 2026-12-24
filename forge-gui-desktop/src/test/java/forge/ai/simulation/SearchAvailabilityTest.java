@@ -29,6 +29,56 @@ public class SearchAvailabilityTest extends FlatMcTestBase {
     }
 
     @Test
+    public void minimumKeepsAPlayableMainChoiceWithoutStartingSearch() throws Exception {
+        setUpGame();
+        at(PhaseType.MAIN2, ai);
+        brain().setFlatMonteCarloOverride(true);
+        put("Forest", 4, ai, ZoneType.Battlefield);
+        put("Grizzly Bears", ai, ZoneType.Hand);
+        put("Runeclaw Bear", ai, ZoneType.Hand);
+        final var activity = brain().observeBenchmarkSearch();
+        activity.trialMinimum200();
+        activity.enableAvailability(true);
+        final long allowance = FlatMonteCarloPicker.Config.fromProfile(brain(), ai).turnBudgetNanos;
+        setCounter("flatMcTurn", game.getPhaseHandler().getTurn());
+        setCounter("flatMcTurnSpentNanos", allowance - 100_000_000L);
+        setCounter("flatMcSlowStreak", 3);
+        final var chosen = brain().chooseSpellAbilityToPlay().get(0);
+        Assert.assertTrue(chosen.canPlay());
+        Assert.assertTrue(ai.getController().playChosenSpellAbility(chosen));
+        Assert.assertEquals(activity.drainAvailability().get("prioritySkips"), Map.of("MAIN_MINIMUM", 1L));
+        Assert.assertEquals(activity.snapshot().get("started"), 0L);
+        Assert.assertTrue(activity.drainTimings().isEmpty());
+    }
+
+    @Test
+    public void trialDeclinesOnlyBelowMinimumAndPreservesTheNextTurn() throws Exception {
+        final var activity = landChoice();
+        activity.enableAvailability(true);
+        activity.trialMinimum200();
+        final long allowance = FlatMonteCarloPicker.Config.fromProfile(brain(), ai).turnBudgetNanos;
+        final int turn = game.getPhaseHandler().getTurn();
+        setCounter("flatMcTurn", turn);
+        setCounter("flatMcTurnSpentNanos", allowance - 199_999_999L);
+        setCounter("flatMcSlowStreak", 3);
+        for (int i = 0; i < 2; i++) {
+            Assert.assertTrue(brain().chooseSpellAbilityToPlay().get(0).isLandAbility());
+        }
+        Assert.assertTrue(activity.drainTimings().isEmpty());
+        Assert.assertEquals(activity.drainAvailability().get("prioritySkips"), Map.of("LAND_MINIMUM", 2L));
+        setCounter("flatMcSlowStreak", 0);
+        setCounter("flatMcTurnSpentNanos", allowance - 200_000_000L);
+        brain().chooseSpellAbilityToPlay();
+        final var clock = (Map<?, ?>) activity.drainTimings().get(0).get("turnClock");
+        Assert.assertEquals(clock.get("remainingNanos"), 200_000_000L);
+        setTurn(turn + 1);
+        setCounter("flatMcTurnSpentNanos", allowance - 1);
+        brain().chooseSpellAbilityToPlay();
+        final var fresh = (Map<?, ?>) activity.drainTimings().get(0).get("turnClock");
+        Assert.assertEquals(fresh.get("remainingNanos"), allowance);
+    }
+
+    @Test
     public void workloadMeasuresAnotherLandDecisionAfterTheNominalTurnIsSpent() throws Exception {
         final var activity = landChoice();
         activity.measureWorkload(false);

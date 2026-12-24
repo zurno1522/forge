@@ -1,12 +1,15 @@
 """Reconcile V5 controller dispositions without interpreting a play as a resolution."""
 from collections import Counter
 
+from turn_clock import MINIMUM_NANOS
+
 PRIORITY = {
     "BYPASS", "INELIGIBLE", "FORCED", "TRIPPED", "AI_TIMEOUT", "ERROR",
     "MAIN_PAUSED", "REACTIVE_PAUSED", "LAND_PAUSED", "LAND_INELIGIBLE",
     "MAIN_BUDGET", "REACTIVE_BUDGET", "LAND_BUDGET", "REACTIVE_DISABLED", "LAND_DISABLED",
     "EMPTY", "GUARD", "MAIN_SINGLE", "LAND_SINGLE", "LAND_NO_ALTERNATIVE",
 }
+MINIMUM_SKIPS = {route + "_MINIMUM" for route in ("LAND", "MAIN", "BLOCKED", "RESPOND", "END_STEP")}
 ATTACK = {"INELIGIBLE", "DISABLED", "PAUSE_GATE", "BUDGET"}
 PLAYS = {"SUCCEEDED", "FAILED", "ERROR", "UNOBSERVED"}
 SELECTED = {"SAME_ABILITY", "OTHER_ABILITY"}
@@ -19,11 +22,25 @@ def counts(values, reasons):
     return values
 
 
-def reconcile(data, calls, priority_delta, total):
+def reconcile(data, calls, priority_delta, total, *, minimum=False):
     if not isinstance(data, dict) or data.keys() != {"prioritySkips", "attackSkips", "returns"}:
         raise ValueError("unexpected availability fields")
-    priority = counts(data["prioritySkips"], PRIORITY)
-    attack = counts(data["attackSkips"], ATTACK)
+    priority = counts(data["prioritySkips"], PRIORITY | MINIMUM_SKIPS if minimum else PRIORITY)
+    attack = counts(data["attackSkips"], ATTACK | {"MINIMUM"} if minimum else ATTACK)
+    declined = {route.removesuffix("_MINIMUM"): n for route, n in priority.items() if route in MINIMUM_SKIPS}
+    if "MINIMUM" in attack:
+        declined["ATTACK"] = attack["MINIMUM"]
+    if declined:
+        # The registered benchmark starts every seat-turn above the floor.
+        # After falling below it, no further debit can occur until the reset.
+        if not calls:
+            raise ValueError("minimum bypass without a prior charge")
+        clock = calls[-1]["turnClock"]
+        remaining = clock["remainingNanos"] - clock["chargedNanos"]
+        if not 0 < remaining < MINIMUM_NANOS:
+            raise ValueError("minimum bypass disagrees with turn balance")
+        total.setdefault("minimumByTurn", []).append(
+            dict(turn=calls[-1]["turn"], remainingNanos=remaining, declined=declined))
     rows = data["returns"]
     if not isinstance(rows, list) or len(rows) != len(calls):
         raise ValueError("missing search dispositions")

@@ -18,7 +18,7 @@ from search_report import COUNTERS
 
 CLOCK_POLICIES = {"COMMANDER_PROGRESS_V7": ("reference", "bounded"), "COMMANDER_PROGRESS_V8": ("guarded",),
                   "COMMANDER_PROGRESS_V9": turn_clock.WORKLOAD, "COMMANDER_PROGRESS_V10": turn_clock.PAIR,
-                  "COMMANDER_PROGRESS_V11": ("operations",)}
+                  "COMMANDER_PROGRESS_V11": ("operations",), "COMMANDER_PROGRESS_V12": ("minimum200",)}
 WORK = {"COMMANDER_PROGRESS_V6"} | CLOCK_POLICIES.keys()
 AVAILABILITY = {"COMMANDER_PROGRESS_V5"} | WORK
 EVIDENCE = {"COMMANDER_PROGRESS_V4"} | AVAILABILITY
@@ -62,7 +62,8 @@ def check_counters(rows, slot, previous, calls, turn, elapsed, staged, evidence=
                 if seat not in availability:
                     availability[seat] = search_availability.seat_totals()
                 delta = totals["priorityCalls"] - prior.get("priorityCalls", 0)
-                search_availability.reconcile(row["availability"], observed, delta, availability[seat])
+                search_availability.reconcile(row["availability"], observed, delta, availability[seat],
+                                              minimum=clock == "minimum200")
             if clock in turn_clock.PAIR:
                 for call in observed:
                     eligible = (call["disposition"]["route"] == "MAIN" and call["evidence"]["candidates"] == 2
@@ -141,7 +142,7 @@ def read_progress(path, plan_id, slot, start, terminal=None):
             result["pickerTiming"]["turnClock"] = turn_clock.summarize(calls, last["clockPolicy"])
         if last["version"] in WORK:
             result["pickerTiming"]["work"] = search_work.summarize(calls)
-        if last["version"] == "COMMANDER_PROGRESS_V11":
+        if last.get("clockPolicy") in turn_clock.OPERATIONS:
             result["pickerTiming"]["operations"] = operation_timing.summarize(calls)
         if last["version"] in EVIDENCE:
             result["pickerTiming"]["comparisons"] = picker_evidence.summarize(calls)

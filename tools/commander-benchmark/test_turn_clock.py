@@ -136,6 +136,51 @@ class GuardedProgressTest(unittest.TestCase):
                         dict(site=site, offsetNanos=at, workerTimeouts=0) for site, at in sites])
         return rows
 
+    def minimum_rows(self):
+        rows = self.operations_rows()
+        for row in rows:
+            row.update(version="COMMANDER_PROGRESS_V12", clockPolicy="minimum200")
+            row["elapsedNanos"] *= 20_000_000
+            for seat in row["activity"]:
+                for call in seat["pickerCalls"]:
+                    clock = call["turnClock"]
+                    clock.update({key: nanos * 20_000_000 for key, nanos in clock.items()})
+                    call["limitNanos"] = 20
+        return rows
+
+    def test_minimum_bypasses_require_a_low_positive_balance_without_an_extra_search(self):
+        rows = self.minimum_rows()
+        seat = rows[-1]["activity"][0]
+        seat["priorityCalls"] += 2
+        seat["availability"].update(prioritySkips={"MAIN_MINIMUM": 2}, attackSkips={"MINIMUM": 1})
+        clock = seat["pickerCalls"][0]["turnClock"]
+        clock.update(chargedNanos=400_000_001, elapsedNanos=400_000_001)
+        report = timing_report(rows)
+        self.assertEqual(len(report["calls"]), 6)
+        self.assertEqual(report["availabilityBySeat"][1]["prioritySkips"], {"MAIN_MINIMUM": 2})
+        self.assertEqual(report["availabilityBySeat"][1]["attackSkips"], {"MINIMUM": 1})
+        self.assertEqual(report["availabilityBySeat"][1]["minimumByTurn"], [
+            dict(turn=2, remainingNanos=199_999_999, declined={"MAIN": 2, "ATTACK": 1})])
+        for spent in (400_000_000, 600_000_000):
+            clock.update(chargedNanos=spent, elapsedNanos=spent)
+            with self.subTest(spent=spent), self.assertRaisesRegex(ValueError, "minimum bypass"):
+                timing_report(rows)
+        for row in rows:
+            row.update(version="COMMANDER_PROGRESS_V11", clockPolicy="operations")
+        with self.assertRaisesRegex(ValueError, "invalid bypass counters"):
+            timing_report(rows)
+
+    def test_minimum_cannot_hide_an_admitted_search_below_the_floor(self):
+        rows = self.minimum_rows()
+        first, second = rows[1]["activity"][0]["pickerCalls"]
+        first["turnClock"].update(chargedNanos=400_000_000, elapsedNanos=400_000_000)
+        second["turnClock"]["remainingNanos"] = 200_000_000
+        self.assertEqual(timing_report(rows)["turnClock"]["policy"], "minimum200")
+        first["turnClock"].update(chargedNanos=400_000_001, elapsedNanos=400_000_001)
+        second["turnClock"]["remainingNanos"] -= 1
+        with self.assertRaisesRegex(ValueError, "entered below trial minimum"):
+            timing_report(rows)
+
     def test_first_late_check_excludes_time_spent_returning_after_expiry(self):
         rows = self.operations_rows()
         call = rows[1]["activity"][0]["pickerCalls"][0]

@@ -824,6 +824,12 @@ with all V6 observations. Omitting the option keeps the original behavior.
 * `-Dforge.benchmark.turnClock=operations` selects V11. It observes the
   same checks as guarded V8. Use this in a separate development run to
   investigate overruns. Recording and serialization can affect timing.
+* `-Dforge.benchmark.turnClock=minimum200` selects V12 for a matched
+  development trial against V11. When the remaining turn balance is
+  positive but below 200 ms, keep the heuristic choice and skip picker
+  entry. Existing eligibility and candidate collection still run.
+  Exactly 200 ms permits entry. Skips neither spend picker time nor
+  count as slow picker returns.
 * `-Dforge.benchmark.turnClock=projected` and
   `-Dforge.benchmark.turnClock=carryover` select V10 for a first-pair
   development trial. They keep V8 behavior outside two-option MAIN
@@ -855,7 +861,7 @@ and unsuccessful searches. This excludes surrounding heuristics and
 progress file writes. A running engine operation can finish late.
 The clock remains active if diagnostic output fails.
 
-V11 adds `pickerTiming.operations`. Use `crossings` to compare the
+V11 and V12 include `pickerTiming.operations`. Use `crossings` to compare the
 previous check and first late check with the limit, all relative to
 picker entry. `afterStopNanos` is the remaining attempt time after the
 late reading. `durationNanos` summarizes intervals ending in paired
@@ -874,6 +880,13 @@ retained) from these measurements. Check `excludedAttempts`,
 `truncatedCalls` and `interruptedCalls` before interpreting totals.
 Unfinished attempts and waits inside automatic engine work can be
 absent. Use the parent receipt for game and process timeouts.
+
+For V12, check `pickerTiming.availabilityBySeat`. A seat with declines
+has `minimumByTurn` rows showing its remaining nanoseconds and counts
+by route. They also appear as priority skips ending in `_MINIMUM` and
+attack skips called `MINIMUM`. Count them once. They can recur on the
+same balance, because a skipped search spends no picker time. A skip
+cannot supply evidence of a paired search, a score or a better action.
 
 The `pickerTiming.turnClock` summary counts deadlines above the remaining
 balance and hard extensions clipped below twice the soft budget.

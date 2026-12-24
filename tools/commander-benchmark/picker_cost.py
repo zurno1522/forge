@@ -28,7 +28,7 @@ def measure(call, *, staged=False, evidence=False, work=False, clock=None):
     pair = clock in turn_clock.PAIR and isinstance(call, dict) and "firstLimitNanos" in call
     if pair:
         fields = fields | {"firstLimitNanos"}
-    guarded = clock in ("guarded", "operations") or clock in turn_clock.PAIR
+    guarded = clock == "guarded" or clock in turn_clock.OPERATIONS or clock in turn_clock.PAIR
     if guarded:
         first_statuses = first_statuses | {"BOUNDARY_LIMIT"}
     if (not isinstance(call, dict) or call.keys() != fields
@@ -90,7 +90,7 @@ def measure(call, *, staged=False, evidence=False, work=False, clock=None):
             if cutoff <= offset or cutoff != call["firstLimitNanos"]:
                 raise ValueError("incorrect first-pair deadline")
         if work:
-            search_work.validate(call, guarded=guarded, operations=clock == "operations")
+            search_work.validate(call, guarded=guarded, operations=clock in turn_clock.OPERATIONS)
             if pair and clock == "shortpair":
                 data = call["evidence"]
                 cap = data["playCap"]

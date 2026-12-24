@@ -1830,3 +1830,76 @@ operations dominate before trying to interrupt any of them. Include
 worker attribution under the longer workload probe if the earlier waits
 recur. Keep ST5d.2d.4 responsible for close-decision evidence. No
 change to defaults, training inputs or the repeatability targets.
+
+### ST5d.2c.4 · Minimum remaining turn time
+
+**Selected trial.** Compare V11 operations with an opt-in V12
+`minimum200` on fresh runs of existing Doctor development assignments
+`20/2/candidate` and `2/3/candidate`. Alternate policy order. Keep
+the same diagnostic intervals, guarded timing, profile, engine build
+and parent limits. Avoid held-out games and campaign changes. Decline
+only a picker entry with positive remaining turn time strictly below
+200 ms. Collect candidates and apply existing eligibility checks first.
+Retain the heuristic choice, charge no search, and leave slow streaks
+alone. Treat exhausted time and pauses as separate bypasses.
+
+Check the boundary on real controller choices, reset on a new turn,
+bypass reasons and accounting, including malformed reports and
+unaffected older versions. Verify receipts. Compare paired searches,
+skipped opportunities, pauses, seat-turn excess and subsequent
+balances. Declined calls have unknown scores and unknown pairing.
+Check what the reference actually scored below the threshold. Divergent
+paths cannot establish what any particular declined call would have
+done. Keep this separate from choosing production limits.
+
+**[Matched admission results](../assessments/F4-E4-T5/minimum-admission.json).**
+All four games completed normally with verified final counters.
+Each pair shared a seed, starting seat, lineup and build. The rows
+follow execution order. A paired recommendation has a common scored
+round with a surviving alternative. The pruned column counts cases
+where the only scored comparison was against a pruned option. Pauses
+count turns with a recorded pause bypass. Excess sums the time above
+each two-second seat-turn allowance.
+
+| Assignment | Clock | Turns | Searches | Paired | Pruned | Fallback | Declined | Pauses | Excess ms |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 20/2 | Reference V11 | 48 | 27 | 8 | 0 | 19 | 0 | 15 | 524.00 |
+| 20/2 | Minimum V12 | 35 | 15 | 4 | 1 | 10 | 0 | 6 | 9.46 |
+| 2/3 | Minimum V12 | 42 | 22 | 6 | 1 | 15 | 2 | 3 | 7.44 |
+| 2/3 | Reference V11 | 41 | 25 | 7 | 0 | 18 | 0 | 3 | 990.96 |
+
+In the first minimum game the rule never fired. The difference in
+duration and search coverage illustrates how much paths can diverge.
+In the second, two MAIN entries on turn 38 were declined with the
+same 35.45 ms left. Their potential scores remain unknown. The next
+search came on turn 41 with the full two seconds. A fixed minimum
+prevents any further search on that seat-turn once the balance falls
+below it. The skipped work cannot fund another search under this rule.
+
+The reference calls below 200 ms both fell back with zero scores.
+One BLOCKED search spent 42.60 ms against 42.38 ms. One MAIN search
+spent 339.63 ms against 141.00 ms. Together these explain 198.85 ms
+of 1,514.96 ms of turn excess (13.1%). Two late phase advances alone
+accounted for 491.20 and 792.33 ms of turn excess. The large difference
+between the two policies' totals cannot be attributed to admission.
+
+**Review.** Keep the threshold experimental. The trial preserves
+the normal candidate collection, heuristic fallback and pause policy.
+Repeated declines remain visible even when no search starts. Verified
+the four frozen assignments, search and priority counts, remaining
+balances, turn resets and reported excess against raw charges. The
+reader rejects underfunded starts, false decline counts at exhausted
+or sufficient balances, and V12 reasons on older data. No copied
+choice wait timed out. The 20/2 reference logged a separate live
+worker wait during priority, assigned to F4-E4-T1-ST73.
+
+The 96 focused Java tests all passed, including a playable MAIN
+fallback, repeated land declines at a slow streak of three, equality
+at the minimum and the next turn's reset. The Python suite ran 159
+tests with two environment-dependent skips and no failures.
+
+**Priority.** ST5d.2c.5 should first classify the long intervals in
+these six games by their actual callers. ST5e retains any broader
+admission comparison if enough independent positions can exercise
+the boundary. A new trial would need matched positions or controlled
+time to quantify lost comparisons. Preserve the existing defaults.
