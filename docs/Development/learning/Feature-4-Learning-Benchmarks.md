@@ -2481,6 +2481,12 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    completed both games. The longer session returned 18 scored
    comparisons in 83.94 seconds of picker time. Track copied-game
    worker timeout attribution in ST5d.2c and outside time in ST73.
+   The [four-game extension](Adaptive-Search-Budgeting.md#four-game-results)
+   verified 80 searches under the same workload90 settings. Keep
+   the first-pair experiment scoped to two-option MAIN choices.
+   [ST4e and ST5d.2d.1](Adaptive-Search-Budgeting.md#gap-review-and-priority)
+   propose investigating copied-play failures and measuring how
+   often another round changes the recommendation.
    ST5d.2b tests carryover and a common short horizon separately.
    ST5d.2c covers wider and reactive calls. ST5d.2d covers depth and
    position-based allocation. ST5e owns matched trials and cross-deck validation.

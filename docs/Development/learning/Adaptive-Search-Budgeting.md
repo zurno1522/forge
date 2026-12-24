@@ -889,3 +889,147 @@ The games diverged. Of the 109.94 s difference in match duration,
 unexplained time to F4-E4-T1-ST73 to identify the phases involved.
 These two runs do not establish
 a new default, an expected throughput change or a strength advantage.
+
+### ST5d.2a extension · Four additional workload games
+
+Before ST5d.2b, check the first observation against four different
+development seeds with the Doctor in each seat once. Select ST68
+candidate slots `0/0`, `1/1`, `2/2` and `3/3` in order. Run one JVM
+at a time under the earlier workload90 conditions. Retain the 90 s
+priority safety ceiling and 900/960 s game and process watchdogs.
+Keep failed assignments and incomplete observations visible. No
+replacement seeds. Use the original `20/3` game as separate context.
+Verify the frozen inputs, receipts, progress, scoring and elapsed time.
+Distinguish the first two scored lines, a complete first round and
+the eventual search result. Report per-game and pooled costs without
+inferring strength or selecting a production clock.
+
+#### What a comparison measures
+
+A **candidate** is one option, such as a spell with a particular
+target or passing. Forge puts its heuristic choice first. The second
+option can be holding mana open. Its position in the list does not
+establish that it is the runner-up. A **rollout** plays one option
+on a copy of the game and tries to score the resulting position.
+
+Within a **round**, Forge uses a common random seed across options.
+The first pair has a score for each of the first two options. Forge
+continues through the other candidates. On a subsequent round it
+uses a new seed and samples surviving options again. The second pair
+in this assessment means a second score for each of those same two
+options. It need not coincide with the end of the second round.
+Repeated samples, pruning and the preference for the heuristic all
+influence the final recommendation. An immediate win can end a
+search early. See the [picker](../../../forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java).
+
+For example, the first MAIN search on turn 26 of the original
+`20/3` workload90 game produced these cumulative times from entry.
+Option numbers here start at one. The underlying events use zero.
+
+| Round | Option 1 | Option 2 | Option 3 | Option 4 | Option 5 | Option 6 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1.04 s | 1.88 s | 3.26 s | 3.95 s | 4.69 s | 5.57 s |
+| 2 | 6.29 s | 7.05 s | 8.16 s | 8.90 s | 9.51 s | 10.36 s |
+
+Forge selected option six after pruning the other five. Stopping
+at the first pair would have missed it entirely. In the separate
+five-second game all ten interrupted searches had scored **every**
+candidate once. Nine also scored the first two options a second
+time. The V9 evidence records which samples scored and the final
+selection. It lacks numerical scores and intermediate rankings,
+so we cannot reconstruct the winner at an earlier stopping point.
+
+#### Four-game results
+
+[Per-search timings and aggregate counts](../assessments/F4-E4-T5/workload-seats.json)
+cover the four additional games. The original two games are separate
+context. All four new assignments finished normally. The Doctor won
+in seat three. Each seat has a different seed and opponent order can
+vary, so the differences cannot establish a seat effect or playing strength.
+
+| Doctor seat | Turns | Game | Picker | Calls | Paired recommendations | Simulated wins | Other returns |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 1 | 34 | 182.07 s | 102.70 s | 18 | 17 | 0 | 1 unscored baseline |
+| 2 | 31 | 68.24 s | 34.80 s | 14 | 14 | 0 | 0 |
+| 3 | 35 | 381.47 s | 322.85 s | 30 | 25 | 4 | 1 priority timeout |
+| 4 | 45 | 211.08 s | 128.66 s | 18 | 18 | 0 | 0 |
+
+The picker used 589.02 s of 842.86 s in game. Of 796 recorded
+attempts, 794 scored. Of 74 paired recommendations, 50 involved
+a competitor later pruned and 24 retained a live pair. Four further
+searches ended on a simulated win, three after a single sample.
+These are four searches in one game. For all 78 recommendations,
+the median was 3.83 s and the maximum was 37.13 s.
+
+The table below follows the **74 paired recommendations** from entry.
+Each row counts calls where that milestone was observed. One call
+scored the first two options but failed to score a later alternative.
+Durations are cumulative and cannot be added together.
+
+| Milestone | Observed | Median | By 900 ms | By 2 s |
+| --- | ---: | ---: | ---: | ---: |
+| First two options scored once | 74 | 0.96 s | 35 | 60 |
+| All options attempted once | 74 | 1.57 s | 20 | 49 |
+| All options scored once | 73 | 1.56 s | 20 | 48 |
+| First two options scored twice | 74 | 2.40 s | 5 | 31 |
+| Final paired recommendation | 74 | 3.86 s | 0 | 18 |
+
+**Breadth matters.** In 12 of the 35 paired searches with more than
+two options, Forge selected the third or a later option. Each recorded
+a successful play. In nine of the 74 paired searches, the eventual
+recommendation had no score yet at two seconds. Cutting off after
+two options would hide viable actions. These observations cannot
+tell which play would have won the game.
+
+In the narrower two-option MAIN group, 20 of 21 calls returned a
+paired recommendation. The other could not score its first option.
+Ten of the 20 scored a pair by 900 ms and 18 by two seconds. These
+are durations from picker entry. A turn shared across several
+decisions can have less time remaining. Neither count predicts
+completion under a different policy.
+
+**Long tail.** On turn 27 in seat three the nine-option MAIN search
+had scores for all nine after 18.66 s. It finished five full rounds
+by 75.61 s and scored eight more options in round six. The enclosing
+90 s session expired after 89.51 s inside the picker, with 53 scores
+and no recommendation. This duration is a lower bound. The same
+game logged two worker timeouts inside simulated follow-up plays.
+Neither can be attributed to a specific decision from the log alone.
+
+Verified identical classpath and deck inspection against the original
+probe and checked the frozen plans, commands, assignments, parent
+receipts, terminal counters, progress digests and turn debits.
+Independently reconstructed milestones and selected indices from raw
+attempts. No evidence was truncated. The first game contributed
+18 searches and the third contributed 30. Pooled search timings
+give more weight to games with more decisions. These four games
+share a pod and remain development evidence only.
+
+#### Gap review and priority
+
+* **ST5d.2b stays next** for exactly two MAIN options. Here a first
+  pair covers the complete first round. Preserve the equal turn
+  allowance, reservation and carryover trial. A successful pair only
+  establishes that a comparison was possible.
+* **ST5d.2c** should measure time to sample all initial candidates
+  on wider searches. Record how often a proposed cutoff excludes the
+  eventual recommendation. Keep worker timeouts separate until they
+  can be attributed to a particular simulated action.
+* **ST5d.2d.1 proposed before changing depth.** Measure how often the
+  preferred option after a complete round agrees with the eventual
+  recommendation. Use a local index and completed round number in
+  development only. Preserve the production tie, bonus, pruning and
+  override rules. Exclude incomplete rounds and distinguish early
+  wins. Do not export scores or hidden state. This evidence is needed
+  to assess the cost of stopping early. Timing alone cannot predict
+  decision quality. Test retaining the last completed round inside
+  the local budget before position-based allocation. Always honor the
+  enclosing AI deadline.
+* **ST4e proposed for copied-play failures.** On turn 28 in seat one,
+  the first rollout entered application, recorded no follow-up or
+  scoring time and returned `NO_SCORE`. Its alternative scored.
+  The picker fell back in 439 ms and the live controller successfully
+  played the same ability. Investigate the copied action's application
+  result and revalidation separately before attributing this to a
+  timer or an engine defect. The observation does not certify matching
+  targets or resolution.

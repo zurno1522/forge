@@ -198,9 +198,13 @@ No bounded deadline exceeded the balance, but three turns still ran
 over during engine work. [ST5d.2a complete](Adaptive-Search-Budgeting.md#st5d2a--guarded-rollout-diagnostic).
 All six late guarded attempts stopped without a score. The
 [workload probe](Adaptive-Search-Budgeting.md#st5d2a-follow-up--search-cost-without-local-time-limits)
-found completed first pairs in all ten interrupted calls. Keep
-ST5d.2d for preserving completed rounds and ST73 for time outside
-search. [ST5d.2b next](Adaptive-Search-Budgeting.md#st5d2b--first-pair-feasibility-next)
+found completed first pairs in all ten interrupted calls.
+[Four further games](Adaptive-Search-Budgeting.md#four-game-results)
+produced 74 paired recommendations. In 12 of 35 wider paired
+searches the selected option came after the first two. Track
+intermediate preferences under ST5d.2d.1, copied-play failures
+under ST4e and time outside search under ST73.
+[ST5d.2b next](Adaptive-Search-Budgeting.md#st5d2b--first-pair-feasibility-next)
 tests reservation and carryover for two-line MAIN calls before
 a shared one-choice horizon. Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
