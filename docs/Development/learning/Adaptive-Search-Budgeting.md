@@ -1691,3 +1691,57 @@ would have excluded the eventual pick in 32 of 35 calls at 900 ms.
 Keep broader allocation off. ST5d.2c.2 next checks low remaining
 balances against the live guarded traces. ST5d.2c.3 owns missing
 operation-level start times and attribution of copied worker timeouts.
+
+### ST5d.2c.2 · Low turn balances
+
+**Selected retrospective.** On the four verified V10 games, model
+declining a call when the controller's remaining turn balance at
+entry is strictly below 50, 100, 200, 450 or 900 ms. Use known
+balance only. Record observed costs, comparisons, immediate wins,
+noncomparative results and actual stops in each affected subset.
+Keep the two carryover runs distinct. Recheck guarded V8 late
+examples separately. These are development observations with no
+replay of downstream actions or redistribution of unused time.
+
+**[Live balance review](../assessments/F4-E4-T5/low-balance.json).**
+All 81 V10 calls reconciled to their final snapshots and per-turn
+debits. The four games used the same assignment. The counts below
+describe the observed calls that each threshold would decline before
+search. Decisions, pause streaks and the next available balance can
+change after a refusal. The charged time is observed cost, not a
+prediction of net savings.
+
+| Minimum at entry | Declined | Scored attempts | Paired recommendations | Charged ms | Calls beyond balance | Excess ms |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 50 ms | 1 | 0 | 0 | 53 | 1 | 14 |
+| 100 ms | 2 | 0 | 0 | 93 | 1 | 14 |
+| 200 ms | 6 | 0 | 0 | 870 | 5 | 302 |
+| 450 ms | 6 | 0 | 0 | 870 | 5 | 302 |
+| 900 ms | 9 | 4 | 1 | 2,901 | 6 | 648 |
+
+There were no immediate wins in the four games. Of the six starts
+below 200 ms, one came from projection, four from the first carryover
+game, none from the second and one from the one-choice game. Three
+stopped after copying and one each after revalidation, before phase
+advance and after phase advance. Separately, the earlier V8 turn 49
+started with 70.56 ms and took 165.68 ms through a stop after copying.
+The archived late cases cannot establish V8 coverage at that threshold.
+
+**Review.** No starts occurred between 200 and 450 ms. This sample
+cannot distinguish those minima. Requiring 900 ms would have declined
+a three-option MAIN comparison on turn 46 that scored all three in
+360 ms with 573 ms remaining. Five low-balance overruns account for
+302 ms of 648 ms total excess. A single wider turn 42 MAIN attempt
+spent 1,162 ms against 817 ms and stopped after a choice. The exact
+excess reconciled both by summing charges per turn and by comparing
+each call to its remaining balance.
+
+**Priority.** Keep defaults and investigate operation duration first
+under ST5d.2c.3. Twelve of 34 recorded boundary stops followed phase
+advancement, but only one of those 12 had less than 200 ms at entry.
+A stop site alone cannot show when the operation began. Add ST5d.2c.4
+as a proposed matched admission trial after attribution. Test a
+200 ms minimum against the current clock on fresh development
+assignments, reporting declined pairs, bypass reasons, pause behavior
+and remaining time on subsequent calls. Do not use a future cost or
+a deck identity to make admission decisions.

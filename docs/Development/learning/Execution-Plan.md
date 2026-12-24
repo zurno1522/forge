@@ -231,7 +231,9 @@ All eligible live follow-ups were passes. ST5e needs actual sequences
 of spells. [ST5d.2c.1 complete for wider coverage](Adaptive-Search-Budgeting.md#st5d2c1--breadth-before-depth).
 At 900 ms the eventual pick still lacked a score in 18 of 35 wider
 calls. A cumulative equal split raised this to 32. Keep broader
-allocation off. ST5d.2c.2 reviews admission under short balances next.
+allocation off. [ST5d.2c.2 complete for low turn balances](Adaptive-Search-Budgeting.md#st5d2c2--low-turn-balances).
+Six calls below 200 ms scored nothing. Review operation times in
+ST5d.2c.3 before any ST5d.2c.4 admission trial.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.

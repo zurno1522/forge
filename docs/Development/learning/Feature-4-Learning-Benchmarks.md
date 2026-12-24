@@ -2503,6 +2503,7 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    [ST5d.2b.3 complete for a shared one-choice cap](Adaptive-Search-Budgeting.md#st5d2b3--one-follow-up-per-option).
    ST5e needs positions with actual follow-up submissions.
    [ST5d.2c.1 complete for first-round breadth](Adaptive-Search-Budgeting.md#st5d2c1--breadth-before-depth).
-   ST5d.2c.2 covers short balances. ST5d.2c.3 retains operation
-   timing and copied worker attribution. ST5d.2d covers depth and
+   [ST5d.2c.2 complete for short balances](Adaptive-Search-Budgeting.md#st5d2c2--low-turn-balances).
+   ST5d.2c.3 retains operation timing and copied worker attribution.
+   ST5d.2c.4 is proposed for a matched low-balance trial. ST5d.2d covers depth and
    position-based allocation. ST5e owns matched trials and cross-deck validation.
