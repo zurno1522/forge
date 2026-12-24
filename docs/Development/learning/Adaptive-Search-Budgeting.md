@@ -662,7 +662,7 @@ and every observed per-seat balance against the underlying snapshots.
 
 ### ST5d.2 · Implementation order after the clock trial
 
-1. **ST5d.2a next, safe stopping points.** Separate this from changing
+1. **ST5d.2a, safe stopping points.** Separate this from changing
    the horizon. Inventory the existing clock checks around copy,
    shuffle, application, automatic phase processing, priority and
    scoring. Distinguish starting a step after expiry from crossing the
@@ -724,7 +724,7 @@ the rules operations in the next experiment.
 | Advance and lookahead | Automatic combat or turn advancement can run even on a pass | Check on both sides of each advance, including the optional opponent turn |
 | Score and cleanup | A terminal or evaluated score can return after expiry | Check before scoring and when the result returns. Always clean up and restore the original RNG |
 
-**ST5d.2a implementation next.** Use one attempt-local cutoff and
+**ST5d.2a implementation requirements.** Use one attempt-local cutoff and
 record a stop site for each line independently of first-attempt
 profiling. Keep the existing priority-check count separate because
 the V6/V7 reader uses it to reconcile choices. The rollout currently
@@ -744,3 +744,74 @@ Check whether each late attempt in V8 records a stopping point,
 whether a late score enters a comparison, and whether measured work
 still reconciles with each controller's turn balance. Report actual
 excess and fallback counts separately. Do not pool earlier replays.
+
+**Complete for the guarded experiment.** The
+[benchmark option](../../../tools/commander-benchmark/README.md#compare-the-original-and-bounded-turn-clocks)
+is `-Dforge.benchmark.turnClock=guarded`. Each sample receives its
+own [deadline](../../../forge-ai/src/main/java/forge/ai/simulation/RolloutGuard.java)
+in place of the shared static clock. Only the guarded experiment
+checks the additional boundaries. It restores approved targets after
+search and restores the live RNG even on a stop. An expired attempt
+contributes no score. An on-time immediate win can still bypass the
+comparison. The original and bounded arms keep their prior admission,
+priority checks and scoring behavior.
+
+**[Development replay results](../assessments/F4-E4-T5/guarded-rollouts.json).**
+Both games completed normally with seat 3 starting, Doctor in seat 4,
+and a verified final snapshot. Atarka won the bounded game and Emmara
+won the guarded one. Both used the same rebuilt jars and pod. The
+differing paths prevent a decision-by-decision comparison.
+
+| Measure | Bounded V7 | Guarded V8 |
+| --- | ---: | ---: |
+| Global turns | 55 | 56 |
+| Native match seconds | 93.26 | 88.11 |
+| Doctor priority calls | 599 | 581 |
+| Picker calls | 19 | 24 |
+| Fallbacks | 15 | 17 |
+| Recommendations with a scored pair | 4 | 7 |
+| Two-line MAIN searches with a pair | 2 of 6 | 2 of 6 |
+| Completed attempts past the hard deadline | 6 | 6 |
+| Late attempts returning a score | 1 | 0 |
+| Turns above 2,000 ms of search | 1 | 2 |
+| Largest turn excess in ms | 486.64 | 95.12 |
+
+All six guarded late attempts recorded a stopping point. Five were
+baselines. On turn 22 the first stopped after choosing a follow-up
+without submitting it, and another stopped after revalidation before
+copying. Two stopped after resolution, including the third candidate
+on turn 46. One stopped after scoring and one after copying. The
+bounded late score occurred on a call that fell back. Neither arm
+granted more than the available turn balance. One pair of games
+cannot establish a change in speed, playing strength or fallback rate.
+
+**Verification and gaps.** Compared both plans against the original
+assignments and verified the frozen commands, receipts, counters,
+per-turn debits, attempt end times and V8 stop sites. There were no
+truncated searches. All 80 selected Java tests passed. The benchmark
+suite passed 144 tests and skipped two live service checks. Real
+copies exercised expiry during a pass, after attack declaration,
+before follow-up submission, and after scoring a challenger. The
+campaign disables attack refinement and these two games returned
+only land and MAIN searches. Keep reactive and attack evaluation in
+ST5d.2c and ST5e.
+
+### ST5d.2b · First-pair feasibility next
+
+Keep the guarded clock and two-line MAIN eligibility. Three of the
+four guarded fallbacks in that subset had an on-time first score.
+The second-candidate projections were 1,462, 1,106 and 1,176 ms
+against 900 ms. These are estimates, not measurements of the skipped
+line. The fourth call had only 70.56 ms left on turn 49. Copying
+alone took 164.98 ms. Changing follow-up depth cannot recover that
+call. ST5d.2c owns the question of when to decline such starts.
+
+Test the half-reservation and transfer of unused time to the second
+line before measuring a shared one-choice horizon. Distinguish the
+two effects and preserve the last completed comparison as a separate
+depth task. Check exact-fit and exhaustion after setup, zero-choice
+passes, failed application, interrupted copies and late scores.
+Keep a separate count of projections refused, first lines stopped,
+and challengers started and scored. Require comparable results from
+both lines or retain the heuristic, except for a confirmed immediate
+win. Keep broader searches on the guarded policy for these trials.

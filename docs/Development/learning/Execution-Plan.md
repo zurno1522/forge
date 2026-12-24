@@ -195,9 +195,10 @@ proposes a one-choice horizon with carryover in two-line MAIN searches.
 The [equal-time review](Adaptive-Search-Budgeting.md#st5c--equal-time-trial-decision)
 led to the [ST5d.1 common clock trial](Adaptive-Search-Budgeting.md#st5d1--common-clock-diagnostic).
 No bounded deadline exceeded the balance, but three turns still ran
-over during engine work. [ST5d.2a inventory complete](Adaptive-Search-Budgeting.md#st5d2a--rollout-boundary-inventory).
-Implement and verify safe stopping points next, before testing
-carryover, wider calls and deeper rounds. Keep the allowance identical across
+over during engine work. [ST5d.2a complete](Adaptive-Search-Budgeting.md#st5d2a--guarded-rollout-diagnostic).
+All six late guarded attempts stopped without a score. [ST5d.2b next](Adaptive-Search-Budgeting.md#st5d2b--first-pair-feasibility-next)
+tests reservation and carryover for two-line MAIN calls before
+a shared one-choice horizon. Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.
 F4-E4-T1-ST72 retains combat attribution. F4-E3-T1-ST6 remains open before confirmation.

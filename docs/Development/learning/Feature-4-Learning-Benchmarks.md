@@ -2464,7 +2464,10 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    balance.
 6. **[ST5d.1 complete for the opt-in clock](Adaptive-Search-Budgeting.md#st5d1--common-clock-diagnostic).**
    Both development games finished. Clipping prevented oversized
-   grants, but in-flight operations could still finish late. ST5d.2a
-   covers safe stopping points before ST5d.2b tests carryover.
+   grants, but in-flight operations could still finish late.
+7. **[ST5d.2a complete for guarded rollouts](Adaptive-Search-Budgeting.md#st5d2a--guarded-rollout-diagnostic).**
+   All six expired attempts recorded their stopping point. Both
+   arms had scored pairs in two of six eligible MAIN searches.
+   ST5d.2b tests carryover and a common short horizon separately.
    ST5d.2c covers wider and reactive calls. ST5d.2d covers depth and
    position-based allocation. ST5e owns matched trials and cross-deck validation.
