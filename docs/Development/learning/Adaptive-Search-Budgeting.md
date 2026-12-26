@@ -2314,3 +2314,37 @@ on the 23 existing samples across both fixtures and tests nested
 classification and sparse sampling. Keep ST5d.2c.7b.2 for turn,
 seat and worker correlation and the conditional live pairs. Keep
 live results diagnostic only and flag changes to work or deadlines.
+
+### ST5d.2c.7b.1 · Attribute fixed caller samples
+
+[Retained frames and procedure](../assessments/F4-E4-T5/advance-profile/README.md#caller-attribution).
+Re-exported eight recordings and verified identical clock and sample
+records before matching frames by recording, time and caller thread.
+Every sample had the expected phase advance and rollout caller.
+Count the innermost matching operation once per execution sample.
+
+| VM and mode | Advances sampled / marked | Attackers | Blockers | Damage | State checks |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First MAIN | 9/24 | 6 | 0 | 2 | 1 |
+| First RESPOND | 7/24 | 4 | 3 | 1 | 0 |
+| Repeat MAIN | 5/24 | 4 | 0 | 1 | 0 |
+| Repeat RESPOND | 1/24 | 0 | 0 | 1 | 0 |
+
+**Review.** All 23 caller samples were classified. One interval
+contained two samples. The other 74 unsampled intervals have unknown
+composition. No sample was classified as trigger processing, stack
+resolution or residual work. RESPOND can advance across combat.
+Resolving the initial stack outside that advance falls outside the
+measurement. Recorder wrappers can invoke native AI directly, so
+their presence alone does not establish capture overhead. These
+counts cannot estimate CPU shares or explain the earlier live stalls.
+Twelve tests passed including nested attribution, duplicate sample
+rejection, missing roots and multiple samples per advance.
+
+**Priority.** Split ST5d.2c.7b.2 before replay. First ST5d.2c.7b.2a
+checks whether the retained V11 progress can identify every attempt
+and worker wait. Test turn and attempt matching against existing
+progress, including incomplete or ambiguous intervals. Then
+ST5d.2c.7b.2b handles the disposable live probe and conditional
+pairs. Preserve the earlier limits and separate waits, GC and
+unmatched work from caller samples.

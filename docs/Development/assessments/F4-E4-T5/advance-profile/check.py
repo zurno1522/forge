@@ -18,7 +18,7 @@ class Marker(NamedTuple):
     thread: int
 
 
-def intervals(expected, markers, samples, loss):
+def matched_intervals(expected, markers, samples, loss):
     """Expected checks are in invocation order. JFR file order can differ across buffers."""
     if loss:
         raise ValueError("JFR data loss")
@@ -31,21 +31,26 @@ def intervals(expected, markers, samples, loss):
     if any(m.begin > m.end or m.offset < 0 for m in ordered) or any(
             b.begin < a.end for a, b in zip(ordered, ordered[1:])):
         raise ValueError("overlapping or reversed clock brackets")
-    durations = []
-    inside = 0
+    matched = []
     for a, b in zip(ordered[::2], ordered[1::2]):
         if a.direction != "open" or b.direction != "close" or a.thread != b.thread or b.offset < a.offset:
             raise ValueError("incomplete advance")
         duration = b.offset - a.offset
         if not b.begin - a.end <= duration <= b.end - a.begin:
             raise ValueError("advance duration outside JFR brackets")
-        durations.append(duration)
+        inside = []
         for time, thread, truncated in samples:
             if thread == a.thread and a.end < time < b.begin:
                 if truncated:
                     raise ValueError("truncated stack in advance")
-                inside += 1
-    return durations, inside
+                inside.append((time, thread))
+        matched.append((duration, inside))
+    return matched
+
+
+def intervals(expected, markers, samples, loss):
+    matches = matched_intervals(expected, markers, samples, loss)
+    return [duration for duration, _ in matches], sum(len(samples) for _, samples in matches)
 
 
 def read_events(path):

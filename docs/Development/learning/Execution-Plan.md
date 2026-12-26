@@ -247,8 +247,8 @@ No recorded profile identifies the cost inside either recent advance.
 Opposite policies can both produce 95% agreement. Preserve the
 default. [ST5d.2c.7a complete for offline joins](Adaptive-Search-Budgeting.md#st5d2c7a--offline-advance-marker-qualification).
 [ST5d.2c.7a.1 complete for the reversed repeat](Adaptive-Search-Budgeting.md#st5d2c7a1--reverse-the-recording-order).
-ST5d.2c.7b.1 checks caller attribution on retained samples before
-ST5d.2c.7b.2 turn and worker joins and conditional live diagnostics.
+[ST5d.2c.7b.1 complete for fixed caller samples](Adaptive-Search-Budgeting.md#st5d2c7b1--attribute-fixed-caller-samples).
+ST5d.2c.7b.2a checks turn and worker linkage before ST5d.2c.7b.2b live diagnostics.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.

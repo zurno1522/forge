@@ -2518,6 +2518,7 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    [ST5d.2c.6 complete for profiling inventory](Adaptive-Search-Budgeting.md#st5d2c6--existing-profiles-and-nested-phase-work).
    [ST5d.2c.7a complete for offline joins](Adaptive-Search-Budgeting.md#st5d2c7a--offline-advance-marker-qualification).
    [ST5d.2c.7a.1 complete for the reversed repeat](Adaptive-Search-Budgeting.md#st5d2c7a1--reverse-the-recording-order).
-   ST5d.2c.7b.1 checks caller attribution ahead of ST5d.2c.7b.2 live joins.
+   [ST5d.2c.7b.1 complete for fixed caller samples](Adaptive-Search-Budgeting.md#st5d2c7b1--attribute-fixed-caller-samples).
+   ST5d.2c.7b.2a checks existing linkage ahead of ST5d.2c.7b.2b live diagnostics.
    ST5d.2d covers depth and
    position-based allocation. ST5e owns matched trials and cross-deck validation.

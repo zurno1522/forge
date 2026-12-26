@@ -61,3 +61,28 @@ original observations as well as within the repeat. The combined
 comparison pairs JFR with markers against the adjacent block with
 both disabled. Recheck the retained repeat with
 `python3 -B check.py --mirror mirror`.
+
+## Caller attribution
+
+The [attribution check](attribute.py) uses Python 3.10 or later.
+Run `python3 -B attribute.py` and `python3 -B attribute.py --mirror mirror`
+here to reproduce ST5d.2c.7b.1. For fresh data, reuse the corresponding
+recordings and previously verified event and sample files. Add
+`--mirror` to the Python commands when processing the repeat.
+
+```bash
+java -Dstudy.frames=true "$STUDY/ReadBoundaries.java" "$TMP" > "$TMP/full.txt"
+grep -v '^FRAME ' "$TMP/full.txt" | cmp - "$TMP/events.txt"
+python3 -B "$STUDY/attribute.py" --extract "$TMP" < "$TMP/full.txt" > "$TMP/frames.txt"
+python3 -B "$STUDY/attribute.py" "$TMP"
+```
+
+Each retained FRAME contains block, JFR sample time, Java thread ID
+and named Forge methods from leaf to root. Generated hidden class
+addresses are excluded. Preserve only complete, unambiguous samples
+strictly inside matching advance brackets. Require the phase advance
+and the expected rollout caller in the stack. Select the first
+recognized operation under that advance. The rule counts trigger
+handler work including trigger maintenance. A prediction of possible
+combat damage during attacker selection remains in attacker selection.
+Keep unsampled advances separate from sampled residual work.
