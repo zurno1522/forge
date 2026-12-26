@@ -86,3 +86,49 @@ the original build. Include stream 0 for each position and horizon
 as controls. Use the same fixture without the assignment to
 `cfg.studyFirstRound` and without the temporary picker. Compare every
 column except elapsed time. The delayed rule needs the isolated build.
+
+## Early margin study
+
+[ST5d.2d.4](../../../learning/Adaptive-Search-Budgeting.md#st5d2d4--early-margin-and-later-switches)
+uses only the unpruned searches in the sensitive study. Run these
+commands here with Python 3.
+
+```bash
+python3 -B margins.py
+python3 -B -m unittest test_margins
+```
+
+[Scores](scores.csv) contains one row per replay. The final two
+columns are ordered, space-separated integer scores for each option.
+Read values at the same index together. The first 20 pairs must match
+in both runs, including their order. The checker reconstructs both
+recommendations and verifies them against the original trials.
+`toBaloth` and `toCompany` count changes from round 20 to 50 in the
+first table. The three later groups describe only those changes.
+In the second table, `toCompany` counts all Company recommendations.
+`agreements` counts matches in the original 20 independent pairs.
+`rePaired` is the expected rate under random pairing of those streams.
+The screen uses only the first 20 rounds to decide whether to continue.
+
+To reproduce with the desktop test classpath described above, use
+the **stock picker** from the earlier study and a temporary copy of
+the probe. The existing `flatmc.trace` flag is for isolated test games.
+Keep the full log outside the repository. It can contain hidden state.
+Set `STUDY` and `TMP` to absolute paths and run from `forge-gui-desktop`.
+
+```bash
+mkdir -p "$TMP/classes" "$TMP/home"
+sed -e 's/^        cfg.studyFirstRound = first;$/        Assert.assertEquals(cfg.heuristicBonus, 80);\n        Assert.assertEquals(cfg.overrideMajorityPercent, 50);/' \
+    -e '/int first = new int/a\                        if (first != 0) { continue; }' \
+    "$STUDY/DelayedPruningProbe.java" > "$TMP/DelayedPruningProbe.java"
+javac --release 17 -proc:none -cp "$CP" -d "$TMP/classes" "$TMP/DelayedPruningProbe.java"
+timeout 960 java -Dflatmc.trace=true -Dstudy.sensitive=true \
+    -Duser.home="$TMP/home" -Djava.awt.headless=true -Xmx1g \
+    -cp "$TMP/classes:$CP" org.testng.TestNG -d "$TMP/output" \
+    -testclass forge.ai.simulation.DelayedPruningProbe > "$TMP/probe.log" 2>&1
+python3 -B "$STUDY/margins.py" --trace "$TMP/probe.log"
+```
+
+The parser expects the English card labels and TestNG summary from
+this fixture. Only the final array per option is used. Timing with
+verbose tracing is unsuitable for estimating normal picker cost.

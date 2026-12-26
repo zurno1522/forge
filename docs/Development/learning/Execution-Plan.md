@@ -215,8 +215,7 @@ Delaying pruning until round four reduced reversals from five to
 two in 160 searches at a 20-round cap. Agreement reached 82.5% in
 that condition. [ST5d.2d.3 complete on two sensitive positions](Adaptive-Search-Budgeting.md#st5d2d3--sensitivity-at-20-and-50-rounds).
 Without pruning, 50 rounds produced 90% agreement at six hits and
-45% at five. Preserve defaults. ST5d.2d.4 will assess close decisions
-before choosing an adaptive stopping rule.
+45% at five. Preserve defaults. Keep the stopping rule offline.
 Use the [decision repeatability targets](Adaptive-Search-Budgeting.md#decision-repeatability-targets)
 of at least 85% initially and 90% ideally. Prefer a longer planned
 evaluation when the extra time buys meaningful repeatability. Keep copied-play
@@ -239,8 +238,9 @@ worker waits timed out.
 [ST5d.2c.4 complete for the minimum trial](Adaptive-Search-Budgeting.md#st5d2c4--minimum-remaining-turn-time).
 Only two searches were declined, both on one turn. Keep the rule
 opt-in. [ST5d.2c.5 complete for caller analysis](Adaptive-Search-Budgeting.md#st5d2c5--locate-residual-costs-by-rollout-caller).
-Two advances accounted for 68.5% of observed turn excess. ST5d.2d.4
-is next for close decisions. ST5d.2c.6 owns profiling within advances
+Two advances accounted for 68.5% of observed turn excess. [ST5d.2d.4 complete for early margins](Adaptive-Search-Budgeting.md#st5d2d4--early-margin-and-later-switches).
+Only six of 80 searches qualified for early stopping. ST5d.2d.5 is
+next for the draw distribution and expected repeatability. ST5d.2c.6 owns profiling within advances
 before any change to the simulated horizon.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal

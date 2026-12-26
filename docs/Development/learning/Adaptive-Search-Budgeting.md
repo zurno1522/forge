@@ -1969,3 +1969,70 @@ and triggers within the two paths above. If it cannot, specify a
 bounded observation trial with overhead checks before adding probes.
 These intervals alone cannot justify cancellation inside a phase,
 shortening the simulated horizon, or a general timeout increase.
+
+### ST5d.2d.4 · Early margin and later switches
+
+**Selected before replay.** Reuse the two sensitive fixtures, all 40
+streams each, pruning off, at 20 and 50 rounds. Read final paired
+values from the stock picker's existing development trace. Verify
+recommendations against ST5d.2d.3 and exact prefix agreement. Keep
+raw development logs local. No score fields in live progress or
+training data. No change to selection, pruning or clocks.
+
+Use Company minus Baloth in each round. Subtract Forge's 80-point
+heuristic bonus from the mean. At round 20 call an absolute adjusted
+gap of at most 25 points close. Call it separated only if its size
+minus 1.5 paired standard errors exceeds 25 and the adjusted leader
+is the recommendation. Otherwise retain uncertainty. The cutoffs
+come from the existing pruning rule. They have no calibrated confidence
+or game-value interpretation. Check the majority gate separately.
+
+Report switches in both directions and the later margin by early group,
+per position. Price a retrospective rule that spends the extra 30
+rounds only on close and uncertain cases. Recompute the original
+disjoint-pair agreement including every stream. Check for large late
+disagreements. Neither a 50-round choice nor the evaluator is ground
+truth. Retain the 85% and 90% targets and keep the trial separate from
+live gameplay.
+
+**[Replay evidence](../assessments/F4-E4-T5/delayed-pruning/README.md#early-margin-study).**
+All 160 searches (11,200 attempts) completed. All choices matched
+the previous unpruned trials. Both score arrays matched exactly
+through round 20 on every stream. There were no timeouts, fallbacks
+or majority vetoes. The holdings differ by one eligible creature
+in the focal player's 32-card library.
+
+| Hits | Round 20 group | Searches | Switched to Baloth | Switched to Company | Switched and close at 50 | Switched and uncertain at 50 |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 5 | Close | 18 | 4 | 4 | 6 | 2 |
+| 5 | Uncertain | 20 | 5 | 5 | 9 | 1 |
+| 5 | Separated | 2 | 0 | 0 | 0 | 0 |
+| 6 | Close | 9 | 0 | 5 | 3 | 2 |
+| 6 | Uncertain | 27 | 0 | 3 | 3 | 0 |
+| 6 | Separated | 4 | 0 | 0 | 0 | 0 |
+
+At five hits the early close group switched about as often as the
+uncertain group (8/18 and 10/20). At six hits the corresponding
+counts were 5/9 and 3/27. None of the 26 changes ended with a
+separated lead. Their largest absolute adjusted gap at round 50
+was 37.60 points. The observed changes do not demonstrate a large,
+well-established evaluator advantage being overturned.
+
+**Cost and review.** Only six of 80 searches qualified for stopping
+at 20. This would have saved 360 of 8,000 rollouts (4.5%) with the
+same final choices in this sample. Agreement in adjacent stream
+pairs would still be 9/20 at five hits and 18/20 at six hits,
+27/40 combined (67.5%). Six early stops provide little evidence of
+safety. Keep the rule offline. Independent integer arithmetic and
+enumeration of possible stream pairs reproduced the categories,
+changes and agreement. Tests cover nominal ties, the two boundaries,
+variance, majority veto and its exception, incomplete or inconsistent
+logs and changed round order with identical means.
+
+**New gap and priority.** Repeating the same seeds cannot determine
+whether full sampling would separate these options. Add ST5d.2d.5
+to verify the three observed Company scores against actual shuffled
+draws and calculate expected agreement under uniform independent
+sampling for these two positions. Do that before more live runs.
+ST5d.2c.6 retains profiling within advances and ST5e retains
+matched Commander positions. No change to thresholds or gameplay.

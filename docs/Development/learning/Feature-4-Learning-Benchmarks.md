@@ -2502,8 +2502,8 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    The four-round rule reduced reversals but missed the initial
    [repeatability target](Adaptive-Search-Budgeting.md#decision-repeatability-targets).
    [ST5d.2d.3 complete for independent 20/50-round trials](Adaptive-Search-Budgeting.md#st5d2d3--sensitivity-at-20-and-50-rounds).
-   ST5d.2d.4 is planned to assess close decisions before selecting
-   a stopping rule. It follows ST5d.2c.5.
+   [ST5d.2d.4 complete for early margins](Adaptive-Search-Budgeting.md#st5d2d4--early-margin-and-later-switches).
+   ST5d.2d.5 owns the draw distribution behind those margins.
    [ST5d.2b.1 complete for recorded durations](Adaptive-Search-Budgeting.md#st5d2b1--retrospective-timing-test).
    Fourteen of 21 eligible calls had spent their nominal turn allowance
    before entry. [ST5d.2b.2 complete for the live time split](Adaptive-Search-Budgeting.md#st5d2b2--live-first-pair-allocation).
