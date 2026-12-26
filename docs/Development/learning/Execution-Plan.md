@@ -245,7 +245,8 @@ The modeled five-hit position misses 85% agreement even at 1,000 rounds.
 No recorded profile identifies the cost inside either recent advance.
 [ST5d.2d.6 complete for bonus sensitivity](Adaptive-Search-Budgeting.md#st5d2d6--sensitivity-to-the-heuristic-bonus).
 Opposite policies can both produce 95% agreement. Preserve the
-default. ST5d.2c.7 is next for offline qualification before further
+default. [ST5d.2c.7a complete for offline joins](Adaptive-Search-Budgeting.md#st5d2c7a--offline-advance-marker-qualification).
+ST5d.2c.7a.1 repeats the timing control before further
 profiling games.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal

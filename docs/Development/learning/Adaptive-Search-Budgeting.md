@@ -2221,3 +2221,56 @@ goals, and assign the action-quality check to ST5e. Before comparing
 bonuses in live games, require matched positions with different
 heuristic favorites, action direction and held-out outcome evidence.
 Proceed with ST5d.2c.7 offline qualification.
+
+### ST5d.2c.7a · Offline advance marker qualification
+
+**Selected first stage of ST5d.2c.7.** Use disposable copies on the
+desktop test classpath and no changes to engine sources. Test a MAIN
+creature choice before combat and a RESPOND instant versus pass with
+a spell on the stack. Both use two candidates, one unpruned round,
+no opponent lookahead, and the existing guarded boundaries with a
+generous local limit to isolate overhead. Keep both candidate scores,
+choice, check sequence, work counts and seeds invariant. Use the
+original 450/900 ms limits as timing comparisons only.
+
+After warm-up, run eight blocks of three seeds per mode. Alternate
+marker order within blocks and use off/on/on/off twice for JFR.
+Compare elapsed picker charges and advance times. Require a one-to-one
+join on offset, direction and thread within fixed calls, reject lost
+or ambiguous data, inspect truncated samples, and report spread.
+If original cutoff classifications differ or fixed work changes,
+defer live profiling until reviewed. The fixture has a single
+controller and sequential calls. ST5d.2c.7b retains full turn and
+seat correlation, worker joins and conditional live diagnostics.
+
+**Results.** [Fixture, extracted observations and checker](../assessments/F4-E4-T5/advance-profile/README.md).
+After 24 warmup calls all 96 measured searches completed both rollouts.
+The MAIN scores were 1,157 and 1,169. RESPOND scored 144 and 217.
+Both kept candidate zero with the heuristic bonus. All work sequences
+matched. Each of 48 recorded advances matched uniquely, with both
+check offsets and durations consistent with JFR. The widest read
+bracket was 696 ns. Seventeen complete caller samples were strictly
+inside, with no reported loss.
+
+Each row gives the median paired picker change and full range over
+12 pairs. Marker pairs use the same block. JFR pairs use adjacent
+blocks with markers off. Percentages use the individual control.
+
+| Mode | Enabled | Change ms | Change % |
+| --- | --- | ---: | ---: |
+| MAIN | Markers without JFR | −8.8 [−147.8, 112.0] | −12.2 [−54.1, 44.8] |
+| MAIN | JFR alone | −130.2 [−330.1, 30.3] | −62.7 [−92.5, 68.3] |
+| MAIN | Markers with JFR | −6.3 [−46.9, 238.7] | −8.2 [−45.3, 255.5] |
+| RESPOND | Markers without JFR | −21.2 [−105.8, 25.1] | −17.6 [−66.6, 113.1] |
+| RESPOND | JFR alone | −85.6 [−431.0, 113.5] | −54.8 [−88.8, 165.4] |
+| RESPOND | Markers with JFR | +9.7 [−55.1, 45.9] | +12.0 [−55.8, 174.6] |
+
+**Review and priority.** No first rollout exceeded 450 ms and no
+search exceeded 900 ms. Both RESPOND calls at block 3 seed 0 exceeded
+450 ms (485.5 and 460.0 ms). Marker pairing preserved classifications.
+One JFR comparison crossed the nominal soft threshold in the faster
+direction. Timing drift is substantial and this cannot establish
+a recording speedup or a safe overhead bound. The TestNG run and
+six checker tests passed. Prioritize ST5d.2c.7a.1 ahead of live
+diagnostics. Repeat once in a fresh VM with eight warmup blocks,
+reverse the adjacent block order and retain the same work and gates.
