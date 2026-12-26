@@ -2515,5 +2515,7 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    [ST5d.2c.3 complete for guarded operations](Adaptive-Search-Budgeting.md#st5d2c3--operation-timing-and-copied-worker-waits).
    [ST5d.2c.4 complete for the matched low-balance trial](Adaptive-Search-Budgeting.md#st5d2c4--minimum-remaining-turn-time).
    [ST5d.2c.5 complete for advance and choice callers](Adaptive-Search-Budgeting.md#st5d2c5--locate-residual-costs-by-rollout-caller).
-   ST5d.2c.6 owns profiling within advances. ST5d.2d covers depth and
+   [ST5d.2c.6 complete for profiling inventory](Adaptive-Search-Budgeting.md#st5d2c6--existing-profiles-and-nested-phase-work).
+   ST5d.2c.7 owns marker qualification and conditional replay.
+   ST5d.2d covers depth and
    position-based allocation. ST5e owns matched trials and cross-deck validation.

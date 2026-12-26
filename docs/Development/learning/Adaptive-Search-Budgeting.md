@@ -2095,3 +2095,77 @@ before adding any timers. Assign ST5d.2d.6 to assess the contribution
 of the override bonus separately from draw variance in these fixtures
 before recommending a change to the scoring rule. Keep target checks
 and action quality separate in ST5e. Preserve normal budgets.
+
+### ST5d.2c.6 · Existing profiles and nested phase work
+
+**Selected review.** Inventory the retained development profiles,
+raw recordings and phase code against the V11/V12 advance intervals.
+Check if they can separate combat, triggers, resolution and worker
+waits inside the two dominant paths. If the clocks or identifiers
+cannot be joined, state the limitation and define a bounded follow-up
+with correlation and overhead checks. No new instrumentation or games
+in this review.
+
+**Inventory and review.** The six V11/V12 launches used no flight
+recording. Only the outer advance has timestamps. The workspace's
+remaining raw ST46 recording concerns a separate maximum-X fixture.
+None of the following evidence can identify an inner operation on
+the two long advances.
+
+| Evidence | What survives | Missing link |
+| --- | --- | --- |
+| [ST28](../assessments/F4-E4-T1/clash-jfr.json), 0/0 candidate | 101 and 81 execution samples in phase advances excluding the resolver, plus 22 and 28 inside it. Attacker declaration appeared in 57 and 23 non-resolver samples. | V3 stage data and aggregate stacks on different executions. No per-advance boundaries. |
+| [ST51](../assessments/F4-E4-T1/clash-turn-profiles.json), 0/2 candidate | Original turn brackets and copied-worker tags. 791 and 556 caller-thread rollout samples. | Turn boundaries do not separate attempts or individual advances. |
+| [ST67](../assessments/F4-E4-T1/clash-combat-timing.json) | Combat prediction in evaluation workers, including 4.79 s within 6.92 s across 24 slow copied workers with successful waits. | Predicting combat inside a spell evaluation differs from declaring attackers inside a phase advance. No assignment to a V11/V12 interval. |
+
+The response path alone contributed 28 + 6 and 26 + 5 ST28
+advance samples outside and inside the resolver respectively.
+Those counts overlap the advance totals. They cannot be added
+to the attacker counts or treated as fractions of elapsed time.
+Rechecked the ST28 totals, later profile scopes, and JVM flags for
+all six executions.
+
+[PhaseHandler.devAdvanceToPhase](../../../forge-game/src/main/java/forge/game/phase/PhaseHandler.java)
+checks state-based effects and processes triggers, runs the supplied
+resolver, ends the current phase and begins the next one. Beginning
+a phase can declare attackers or blockers and deal damage.
+[GameSimulator.resolveStack](../../../forge-ai/src/main/java/forge/ai/simulation/GameSimulator.java)
+checks state and adds triggers even with an initially empty stack.
+A resolver frame alone cannot establish how much time was spent
+resolving a spell. Advancing to the end step can also cross combat.
+
+**ST5d.2c.7 proposed diagnostic.** Before changing the horizon,
+validate correlation on a disposable build using the existing V11
+checks. Reuse the ST51 turn brackets. Add JFR markers immediately
+around the existing clock reads at BEFORE_ADVANCE and AFTER_ADVANCE.
+Include attempt-relative time, direction and caller thread. Match
+ordered pairs within a turn against V11 checks, requiring an
+unambiguous match to the same seat, call, round, candidate and
+advance ordinal. Test duplicate and missing markers, exceptions,
+ambiguous matches, truncated stacks, unclosed intervals and data
+loss. Leave unmatched intervals unknown. Do not infer a match from
+a seed, duration or chronological proximity alone.
+
+Measure overhead before any further live replays. Alternate marker
+off/on with JFR off/on on fixed MAIN and RESPOND fixtures using
+identical work, seeds and JVM settings. Check unchanged scores,
+choices and visit counts. Report absolute and relative elapsed
+differences, including the full range across repeats. Stop to review
+any behavioral change or evidence that recording itself changes
+which operations can finish within the limit.
+
+If qualified, limit live diagnostics to one pair each on existing
+20/2 and 2/3 candidate assignments, alternating reference and
+instrumented order. Keep V11, original budgets, deadlines, and
+receipts. Do not retry to obtain a particular slow path. Attribute
+only samples strictly inside the brackets on the same thread.
+Use exclusive categories for combat declarations, damage, trigger
+processing, state checks, stack resolution and residual work by
+innermost matching frame. Keep parks and GC intervals separate
+from running samples. Link workers only with a matching start and
+wait, otherwise leave their costs unassigned. These runs cannot
+recover the cause of historical events.
+
+**Priority.** ST5d.2d.6 proceeds first using existing score evidence.
+ST5d.2c.7 starts with the offline qualification. Keep the normal
+engine and progress formats unchanged.

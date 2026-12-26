@@ -241,8 +241,10 @@ opt-in. [ST5d.2c.5 complete for caller analysis](Adaptive-Search-Budgeting.md#st
 Two advances accounted for 68.5% of observed turn excess. [ST5d.2d.4 complete for early margins](Adaptive-Search-Budgeting.md#st5d2d4--early-margin-and-later-switches).
 Only six of 80 searches qualified for early stopping. [ST5d.2d.5 complete for the draw model](Adaptive-Search-Budgeting.md#st5d2d5--draw-distribution-and-expected-repeatability).
 The modeled five-hit position misses 85% agreement even at 1,000 rounds.
-ST5d.2c.6 is next for existing profiling evidence within advances.
-ST5d.2d.6 owns sensitivity to the heuristic bonus on the same fixtures.
+[ST5d.2c.6 complete for existing profiles](Adaptive-Search-Budgeting.md#st5d2c6--existing-profiles-and-nested-phase-work).
+No recorded profile identifies the cost inside either recent advance.
+ST5d.2d.6 is next for sensitivity to the heuristic bonus, followed by
+ST5d.2c.7 offline qualification before further profiling games.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.
