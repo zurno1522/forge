@@ -2517,6 +2517,7 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    [ST5d.2c.5 complete for advance and choice callers](Adaptive-Search-Budgeting.md#st5d2c5--locate-residual-costs-by-rollout-caller).
    [ST5d.2c.6 complete for profiling inventory](Adaptive-Search-Budgeting.md#st5d2c6--existing-profiles-and-nested-phase-work).
    [ST5d.2c.7a complete for offline joins](Adaptive-Search-Budgeting.md#st5d2c7a--offline-advance-marker-qualification).
-   ST5d.2c.7a.1 checks timing drift before conditional ST5d.2c.7b replay.
+   [ST5d.2c.7a.1 complete for the reversed repeat](Adaptive-Search-Budgeting.md#st5d2c7a1--reverse-the-recording-order).
+   ST5d.2c.7b.1 checks caller attribution ahead of ST5d.2c.7b.2 live joins.
    ST5d.2d covers depth and
    position-based allocation. ST5e owns matched trials and cross-deck validation.

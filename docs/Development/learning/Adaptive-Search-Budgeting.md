@@ -2274,3 +2274,43 @@ a recording speedup or a safe overhead bound. The TestNG run and
 six checker tests passed. Prioritize ST5d.2c.7a.1 ahead of live
 diagnostics. Repeat once in a fresh VM with eight warmup blocks,
 reverse the adjacent block order and retain the same work and gates.
+
+### ST5d.2c.7a.1 · Reverse the recording order
+
+A fresh JVM ran the [same probe](../assessments/F4-E4-T5/advance-profile/README.md#reversed-recording-order)
+with 96 warmup calls and 96 measured searches. Swapping adjacent
+blocks placed recording first, then off/off/on, repeated twice.
+All 192 candidate scores, work signatures and picks matched the
+first VM. The checker joined all 48 recorded advances. The widest
+bracket was 720 ns and six complete caller samples were strictly
+inside. The last block with JFR had none. No data loss was reported.
+
+The paired median and range use 12 comparisons per row as before.
+Combined compares both enabled against both disabled in adjacent
+blocks with the same seed and mode.
+
+| Mode | Enabled | Change ms | Change % |
+| --- | --- | ---: | ---: |
+| MAIN | Markers without JFR | −9.57 [−48.65, 59.63] | −20.0 [−48.8, 159.7] |
+| MAIN | JFR alone | +0.03 [−29.77, 38.82] | −0.2 [−56.0, 114.5] |
+| MAIN | Markers with JFR | +0.12 [−39.42, 28.88] | +1.1 [−54.2, 123.2] |
+| MAIN | Combined | +0.71 [−30.13, 21.04] | +1.7 [−30.2, 67.6] |
+| RESPOND | Markers without JFR | −0.94 [−15.41, 16.88] | −5.4 [−45.4, 99.5] |
+| RESPOND | JFR alone | +5.72 [−17.04, 27.12] | +28.2 [−44.6, 148.5] |
+| RESPOND | Markers with JFR | −1.24 [−17.85, 31.55] | −5.0 [−43.9, 69.5] |
+| RESPOND | Combined | −0.27 [−12.54, 58.66] | −1.5 [−32.8, 321.3] |
+
+**Review.** One TestNG run and eight checker tests passed. No
+classification changed in the repeat. Even the slowest call took
+only 99.65 ms. The combined comparison in the first JVM had one
+soft crossing in RESPOND, with a faster instrumented call. Changing
+both warmup length and order prevents isolating the cause. The new
+data support using markers for attribution, with insufficient
+evidence for deadline neutrality near the cutoff. A single
+instrumented response took 58.66 ms longer than its control.
+
+**Priority.** ST5d.2c.7b.1 first checks exclusive caller attribution
+on the 23 existing samples across both fixtures and tests nested
+classification and sparse sampling. Keep ST5d.2c.7b.2 for turn,
+seat and worker correlation and the conditional live pairs. Keep
+live results diagnostic only and flag changes to work or deadlines.

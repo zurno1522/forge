@@ -47,3 +47,24 @@ class AdvanceMatchingTest(unittest.TestCase):
                    for block, seed, marker, ms in [(0, 1, 0, 500), (1, 1, 0, 250), (2, 1, 0, 300),
                                                    (3, 1, 0, 200), (2, 1, 1, 460), (3, 0, 0, 100)]}
         self.assertEqual(compare(charges, "RESPOND", True, 0), ([-250, 100], [-50, 50], 1))
+
+    def test_combined_overhead_compares_against_both_disabled(self):
+        charges = {(block, 0, "MAIN", marker): ((ms * 1_000_000,), 0)
+                   for block, marker, ms in [(0, 0, 400), (0, 1, 600), (1, 0, 510), (1, 1, 500)]}
+        self.assertEqual(compare(charges, "MAIN", True, 1, combined=True), ([100], [25], 1))
+
+    def test_mirror_rejects_order_errors_and_drift_even_when_consistent_within_one_vm(self):
+        original = Path(__file__).with_name("samples.txt")
+        signatures = {}
+        read_calls(original, signatures=signatures)
+        with self.assertRaisesRegex(ValueError, "unmatched condition"):
+            read_calls(original, mirror=True)
+        lines = original.read_text().splitlines()
+        blocks = [lines[i:i + 24] for i in range(0, len(lines), 24)]
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "samples.txt"
+            rows = [line.replace(" 1157 ", " 1158 ") for i in range(8) for line in blocks[i ^ 1]]
+            path.write_text("\n".join(rows))
+            read_calls(path, mirror=True)
+            with self.assertRaisesRegex(ValueError, "score, choice or work"):
+                read_calls(path, mirror=True, signatures=signatures)

@@ -50,3 +50,14 @@ python3 -B "$STUDY/check.py" "$TMP"
   across adjacent blocks with markers off, holding mode and seed fixed.
   A nominal threshold crossing describes elapsed time only. Each
   run uses a 5 s soft and 10 s hard allowance for fixed work.
+
+## Reversed recording order
+
+ST5d.2c.7a.1 runs in a fresh JVM. Add `-Dstudy.mirror=true` to
+the Java TestNG command above and use `check.py --mirror "$TMP"`
+to analyze its output. Eight warmup blocks precede measured blocks
+1, 0, 3, 2, 5, 4, 7, 6. The checker verifies work against the
+original observations as well as within the repeat. The combined
+comparison pairs JFR with markers against the adjacent block with
+both disabled. Recheck the retained repeat with
+`python3 -B check.py --mirror mirror`.

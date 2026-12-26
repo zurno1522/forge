@@ -29,7 +29,9 @@ public class AdvanceProbe extends FlatMcTestBase {
     public void measure() throws Exception {
         Random saved = MyRandom.getRandom();
         try {
-            for (int block = -2; block < 8; block++) {
+            final boolean mirror = Boolean.getBoolean("study.mirror");
+            for (int step = mirror ? -8 : -2; step < 8; step++) {
+                final int block = mirror ? (step ^ 1) : step;
                 final boolean record = Math.floorMod(block, 4) == 1 || Math.floorMod(block, 4) == 2;
                 try (Recording recording = record ? new Recording(Configuration.getConfiguration("profile")) : null) {
                     if (record) {

@@ -67,13 +67,15 @@ def read_events(path):
     return markers, samples, loss
 
 
-def read_calls(path):
+def read_calls(path, mirror=False, signatures=None):
     expected = defaultdict(list)
     charges = {}
-    signatures = {}
+    if signatures is None:
+        signatures = {}
     rows = path.read_text().splitlines()
+    blocks = [step ^ int(mirror) for step in range(8)]
     order = [(b, s, m, (b + s + i) % 2, c) for b, s, m, i, c in product(
-        range(8), range(3), MODES, range(2), range(2))]
+        blocks, range(3), MODES, range(2), range(2))]
     if len(rows) != len(order):
         raise ValueError("incomplete fixed-work matrix")
     for line, key in zip(rows, order):
@@ -104,14 +106,14 @@ def read_calls(path):
     return charges, expected
 
 
-def compare(charges, mode, recording, enabled):
-    """Toggle one factor at a time. Adjacent blocks reverse JFR order."""
+def compare(charges, mode, recording, enabled, combined=False):
+    """Use adjacent blocks to compare with JFR off and the same block for markers alone."""
     differences, ratios = [], []
     changed = 0
     for (b, seed, m, e), ((total, *_), _) in charges.items():
         if m != mode or (b in RECORDED) != recording or e != enabled:
             continue
-        control = (b ^ 1, seed, m, e) if recording and not enabled else (b, seed, m, 0)
+        control = (b ^ 1, seed, m, 0) if recording and (combined or not enabled) else (b, seed, m, 0)
         original = charges[control][0][0]
         differences.append((total - original) / 1e6)
         ratios.append(100 * (total / original - 1))
@@ -135,6 +137,9 @@ def summary(charges):
                 print("paired", "marker" if enabled else "JFR", "change ms",
                       median(differences), min(differences), max(differences),
                       "percent", median(ratios), min(ratios), max(ratios), "cutoff changes", changed)
+        differences, ratios, changed = compare(charges, mode, True, 1, combined=True)
+        print("paired JFR plus markers change ms", median(differences), min(differences), max(differences),
+              "percent", median(ratios), min(ratios), max(ratios), "cutoff changes", changed)
         print("above nominal soft / hard, first above soft",
               [sum(c[0][i] > limit for k, c in charges.items() if k[2] == mode)
                for i, limit in [(0, 450_000_000), (0, 900_000_000), (1, 450_000_000)]])
@@ -143,8 +148,13 @@ def summary(charges):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, nargs="?", default=Path(__file__).parent)
-    base = parser.parse_args().directory
-    charges, expected = read_calls(base / "samples.txt")
+    parser.add_argument("--mirror", action="store_true", help="use reversed blocks and check original work")
+    args = parser.parse_args()
+    base = args.directory
+    signatures = {}
+    if args.mirror:
+        read_calls(Path(__file__).with_name("samples.txt"), signatures=signatures)
+    charges, expected = read_calls(base / "samples.txt", args.mirror, signatures)
     markers, stacks, loss = read_events(base / "events.txt")
     for block in RECORDED:
         pairs, count = intervals(expected[block], markers[block], stacks[block], block in loss)
