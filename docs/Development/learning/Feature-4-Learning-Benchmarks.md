@@ -2504,7 +2504,7 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    [ST5d.2d.3 complete for independent 20/50-round trials](Adaptive-Search-Budgeting.md#st5d2d3--sensitivity-at-20-and-50-rounds).
    [ST5d.2d.4 complete for early margins](Adaptive-Search-Budgeting.md#st5d2d4--early-margin-and-later-switches).
    [ST5d.2d.5 complete for the draw distribution](Adaptive-Search-Budgeting.md#st5d2d5--draw-distribution-and-expected-repeatability).
-   ST5d.2d.6 owns sensitivity to the heuristic bonus.
+   [ST5d.2d.6 complete for bonus sensitivity](Adaptive-Search-Budgeting.md#st5d2d6--sensitivity-to-the-heuristic-bonus).
    [ST5d.2b.1 complete for recorded durations](Adaptive-Search-Budgeting.md#st5d2b1--retrospective-timing-test).
    Fourteen of 21 eligible calls had spent their nominal turn allowance
    before entry. [ST5d.2b.2 complete for the live time split](Adaptive-Search-Budgeting.md#st5d2b2--live-first-pair-allocation).

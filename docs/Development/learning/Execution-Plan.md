@@ -243,8 +243,10 @@ Only six of 80 searches qualified for early stopping. [ST5d.2d.5 complete for th
 The modeled five-hit position misses 85% agreement even at 1,000 rounds.
 [ST5d.2c.6 complete for existing profiles](Adaptive-Search-Budgeting.md#st5d2c6--existing-profiles-and-nested-phase-work).
 No recorded profile identifies the cost inside either recent advance.
-ST5d.2d.6 is next for sensitivity to the heuristic bonus, followed by
-ST5d.2c.7 offline qualification before further profiling games.
+[ST5d.2d.6 complete for bonus sensitivity](Adaptive-Search-Budgeting.md#st5d2d6--sensitivity-to-the-heuristic-bonus).
+Opposite policies can both produce 95% agreement. Preserve the
+default. ST5d.2c.7 is next for offline qualification before further
+profiling games.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.

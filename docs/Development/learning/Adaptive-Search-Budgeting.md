@@ -2169,3 +2169,55 @@ recover the cause of historical events.
 **Priority.** ST5d.2d.6 proceeds first using existing score evidence.
 ST5d.2c.7 starts with the offline qualification. Keep the normal
 engine and progress formats unchanged.
+
+### ST5d.2d.6 · Sensitivity to the heuristic bonus
+
+**Selected comparison.** Hold the verified score pairs and unpruned
+20/50-round caps fixed. Compare the 80-point default to 0, 40 and
+120 points in an offline calculation. Keep the strict majority and
+a deadband of one quarter of each bonus as in Forge. These bonuses
+leave every individual win or loss unchanged for the three observed
+score differences. Record choice changes against the default by
+direction, majority vetoes, switches across caps, observed agreement
+and exact model expectations. Test the rule against independently
+enumerated short searches. The objective is to separate preference
+from stability. Do not tune the bonus against agreement or modify
+normal profiles.
+
+**[Offline sensitivity results](../assessments/F4-E4-T5/delayed-pruning/README.md#bonus-sensitivity).**
+Each row uses the same 40 streams at a position. The agreement columns
+count matching adjacent pairs out of 20. The model column uses independent
+uniform draws at 50 rounds. Switches compare the two horizons within a
+stream. No alternative bonus was used to play a game.
+
+| Hits | Bonus | Company at 20 | Company at 50 | Agreement at 20 | Agreement at 50 | Model at 50 | Switches |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 | 0 | 38 | 39 | 18 | 19 | 98.37% | 1 |
+| 5 | 40 | 33 | 38 | 13 | 18 | 86.43% | 5 |
+| 5 | 80 | 19 | 19 | 11 | 9 | 52.40% | 18 |
+| 5 | 120 | 4 | 1 | 16 | 19 | 95.49% | 5 |
+| 6 | 0 | 39 | 40 | 19 | 20 | 99.97% | 1 |
+| 6 | 40 | 37 | 40 | 17 | 20 | 99.62% | 3 |
+| 6 | 80 | 30 | 38 | 12 | 18 | 79.37% | 8 |
+| 6 | 120 | 13 | 13 | 11 | 11 | 57.45% | 12 |
+
+At five hits, zero and 120 both yielded 19/20 agreement at 50
+rounds. One selected Company 39 times, the other once. Compared
+to the default, removing the bonus changed 20 decisions toward
+Company, while 120 changed 18 toward Baloth. At six hits the
+corresponding changes were two toward Company and 25 toward Baloth.
+The majority veto fired only at zero, once with five hits at 50
+and once with six hits at 20. No individual win classification
+changed because the smallest winning gap was 95 and the largest
+deadband was 30.
+
+**Review and priority.** Independently reconstructed all 640 choices
+and 16 exact probabilities using score totals and multinomial counts.
+All 11 fixture tests passed, including ordered searches under each
+bonus. The original trace still agrees with the unmodified default.
+Changing the bonus shifts the unstable region. High agreement alone
+can reward opposite preferences. Retain 80, keep the 85% and 90%
+goals, and assign the action-quality check to ST5e. Before comparing
+bonuses in live games, require matched positions with different
+heuristic favorites, action direction and held-out outcome evidence.
+Proceed with ST5d.2c.7 offline qualification.

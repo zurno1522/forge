@@ -22,14 +22,14 @@ class Assessment(NamedTuple):
     veto: bool
 
 
-def assess(differences):
+def assess(differences, *, bonus=BONUS):
     """Two approved options only. Each difference is Company minus Baloth on one common draw."""
     n = len(differences)
     if n < 2:
         raise ValueError("Need paired rounds")
-    gap = mean(differences) - BONUS
-    wins = sum(d > BONUS // 4 for d in differences)
-    losses = sum(d < -BONUS // 4 for d in differences)
+    gap = mean(differences) - bonus
+    wins = sum(d > bonus // 4 for d in differences)
+    losses = sum(d < -bonus // 4 for d in differences)
     never_worse = n >= 3 and not losses and wins >= 1
     veto = gap > 0 and wins * 2 <= n and not never_worse
     if abs(gap) <= 25:
@@ -84,7 +84,7 @@ def trace_rows(lines, trials):
         raise ValueError("Incomplete probe")
 
 
-def reconcile(records, trials):
+def reconcile(records, trials, *, bonus=BONUS):
     scores = {}
     for hits, stream, seed, horizon, baloth, company in records:
         h, s, n = int(hits), int(stream), int(horizon)
@@ -100,10 +100,10 @@ def reconcile(records, trials):
     for (h, s, n), arrays in scores.items():
         if n == LONG and tuple(a[:SHORT] for a in arrays) != scores[h, s, SHORT]:
             raise ValueError(f"Different paired prefix at {(h, s)}")
-        assessment = assess([c - b for b, c in zip(*arrays)])
-        if assessment.choice != trials[h, s, n, 0].choice:
+        differences = [c - b for b, c in zip(*arrays)]
+        if assess(differences).choice != trials[h, s, n, 0].choice:
             raise ValueError(f"Choice disagrees with picker at {(h, s, n)}")
-        result[h, s, n] = assessment
+        result[h, s, n] = assess(differences, bonus=bonus)
     return result
 
 

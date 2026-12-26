@@ -164,3 +164,14 @@ For Company probability p the chance of agreement across two independent
 searches is p² + (1−p)². The calculation uses exact integers up to display.
 The tests independently enumerate all six-card draws, short ordered
 searches, and a longer cap with exact score ties.
+
+## Bonus sensitivity
+
+Run `python3 -B bonus_effect.py` for [ST5d.2d.6](../../../learning/Adaptive-Search-Budgeting.md#st5d2d6--sensitivity-to-the-heuristic-bonus).
+Each bonus reuses the unpruned score pairs. The recorded picks are
+always checked at 80 before computing alternatives. Each row gives
+Company selections out of 40, changes from the default in each
+direction, vetoes by the majority test, matching adjacent pairs out
+of 20, and switches from 20 to 50 rounds at that bonus. The last
+two columns are the independent-draw model. A change of bonus can
+change pruning or the subsequent game, neither of which is modeled.

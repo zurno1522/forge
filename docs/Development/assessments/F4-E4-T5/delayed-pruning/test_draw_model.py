@@ -3,7 +3,7 @@ from itertools import combinations, product
 from math import prod
 import unittest
 
-from draw_model import agreement, company_probability, draw_counts
+from draw_model import BONUSES, agreement, company_probability, draw_counts
 from margins import assess
 
 
@@ -30,6 +30,26 @@ class DrawModelTest(unittest.TestCase):
                 self.assertEqual(p, Fraction(totals[1], sum(totals)))
                 matches = sum(count ** 2 for count in totals)
                 self.assertEqual(agreement(p), Fraction(matches, sum(totals) ** 2))
+
+    def test_bonus_changes_the_mean_threshold_without_changing_the_draws(self):
+        for hits in (5, 6):
+            weights = draw_counts(hits)
+            for bonus in BONUSES:
+                favorable = 0
+                for sequence in product(range(3), repeat=5):
+                    values = [(-6, 220, 446)[i] for i in sequence]
+                    # Every hit beats the deadband for all four settings.
+                    choose = sum(values) > 5 * (125 + bonus) and sequence.count(0) < 3
+                    result = assess([value - 125 for value in values], bonus=bonus)
+                    self.assertEqual(result.choice, int(choose))
+                    if choose:
+                        favorable += prod(weights[i] for i in sequence)
+                self.assertEqual(company_probability(hits, 5, bonus=bonus),
+                                 Fraction(favorable, sum(weights) ** 5))
+
+    def test_model_rejects_bonuses_that_could_change_the_pairwise_wins(self):
+        with self.assertRaisesRegex(ValueError, "Outside"):
+            company_probability(6, 20, bonus=400)
 
     def test_exact_mean_tie_stays_with_the_heuristic(self):
         # At 226 rounds, 15 more misses than doubles exactly cancel 15 points per round.

@@ -9,6 +9,7 @@ BALOTH = 125
 MISS = -6
 PER_HIT = 226
 DRAW_COUNT = comb(32, 6)
+BONUSES = (0, 40, BONUS, 120)
 CAPS = (20, 50, 100, 200, 500, 1000)
 
 
@@ -19,20 +20,22 @@ def draw_counts(hits):
     return empty, single, DRAW_COUNT - empty - single
 
 
-def company_probability(hits, rounds):
+def company_probability(hits, rounds, *, bonus=BONUS):
     """Sum exact multinomial weights over all combinations that pass both picker gates."""
-    if hits not in SENSITIVE.positions or not 2 <= rounds <= max(CAPS):
+    if bonus not in BONUSES or hits not in SENSITIVE.positions or not 2 <= rounds <= max(CAPS):
         raise ValueError("Outside the two-option study")
     empty, single, double = draw_counts(hits)
     # A miss loses, every other draw wins outside the deadband. With no losses
     # all rounds win, so the never-worse exception cannot change this majority.
     favorable = 0
-    one_gap = MISS + PER_HIT - BALOTH - BONUS
+    one_gap = MISS + PER_HIT - BALOTH - bonus
     for misses in range((rounds - 1) // 2 + 1):
         wins = rounds - misses
         # The adjusted score sum must be strictly positive:
         # rounds * one_gap + PER_HIT * (doubles - misses) > 0.
         minimum = max(0, misses - (rounds * one_gap - 1) // PER_HIT)
+        if minimum > wins:
+            continue
         allowed = (single + double) ** wins
         # Subtract binomial terms below the threshold by recurrence. This keeps
         # even a thousand rounds in integer arithmetic until the final ratio.
