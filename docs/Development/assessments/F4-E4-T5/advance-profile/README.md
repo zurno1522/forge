@@ -105,3 +105,53 @@ turn windows and the original markers for that game. Preserve call
 order per seat. The reader assigns activity to the turn that just
 ended. A turn owner's seat may differ from the picker's seat.
 Rejected linkage leaves attribution unknown for that recording.
+
+## One live diagnostic pair
+
+Use the existing V11 `operations` candidate settings from
+[operation timing](../operation-timing.json) for both
+sides, including the original schedule, limits, JDK 21, 1 GiB heap
+and verified deck inputs. The reference uses the unchanged V11
+build. Prepare only the instrumented build as follows from the Forge
+root. Set `CP` to its original absolute classpath and `AI` and
+`DESKTOP` to its original AI and desktop jar paths.
+
+```bash
+set -eu
+STUDY="$PWD/docs/Development/assessments/F4-E4-T5/advance-profile"
+TMP=$(mktemp -d)
+python3 -B "$STUDY/prepare_live.py" "$TMP/src"
+cp "$AI" "$TMP/forge-ai.jar"
+cp "$DESKTOP" "$TMP/forge-gui-desktop.jar"
+javac --release 17 -proc:none -cp "$CP" -d "$TMP/classes" "$TMP/src/"*.java
+jar uf "$TMP/forge-ai.jar" -C "$TMP/classes" forge/ai
+jar uf "$TMP/forge-gui-desktop.jar" -C "$TMP/classes" forge/view
+```
+
+For the marked side only, substitute those jars and add
+`-XX:FlightRecorderOptions=stackdepth=128` and
+`-XX:StartFlightRecording=name=Commander,settings=profile,dumponexit=true,filename=$RUN/run.jfr`
+to the Java command with an absolute path. Use a fresh home and
+`RUN` directory on each side. Update classpath hashes and the plan's
+execution config digest, verify all runtime inputs and unchanged
+schedule slots, then run the assigned slot once per side through
+`run_slot.py`. Preserve plans, configs and receipts locally.
+
+```bash
+# On the marked side after the process exits
+java "$STUDY/ReadLive.java" "$RUN/run.jfr" > "$RUN/events.txt"
+# On each side with its own RUN containing plan.json, config.json and runs/
+python3 -B "$STUDY/live.py" "$RUN"
+```
+
+The reader requires complete parent-verified progress. All durations
+are nanoseconds. The interval identity lists turn, picker seat, call,
+round, candidate and advance ordinal. Only the named caller's
+execution samples feed the exclusive categories. Wait events on that
+caller require a matching JFR thread start under the relevant method,
+parent ID and time window. A single evaluation also requires its
+worker ID. The attack executor is created anew per invocation. Only
+worker samples inside the wait and after launch count. A normal
+return from invokeAll can include canceled tasks. Parks include only
+those captured by JFR. GC pauses, parks and waits may overlap and
+must never be added to caller sample counts or elapsed time.

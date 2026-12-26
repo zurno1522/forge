@@ -2384,3 +2384,71 @@ evidence in the disposable build. Use verified V11 progress and
 match start, turn and end clock brackets. Attribute only complete
 intervals and keep unidentified workers separate. The first pair
 is 20/2 with reference first. Review before 2/3 with order reversed.
+
+### ST5d.2c.7b.2b · Live advance profiles
+
+[Reproduction procedure](../assessments/F4-E4-T5/advance-profile/README.md#one-live-diagnostic-pair)
+and [paired results](../assessments/F4-E4-T5/advance-profile/live-results.json).
+One reference and one marked development game per existing Doctor
+candidate assignment. Reference first for 20/2. After that review,
+marked first for 2/3. Kept V11 operations, the original budgets and
+schedule, and a fresh home for each game. Only the disposable marked
+build recorded the clock, checks and AI waits. Gameplay times include
+runtime noise and divergent game paths. Input verification for the
+first pair overlapped part of the second marked game.
+
+All four receipts reported normal wins by seat one. The decisions column
+counts picker returns decided by rollouts over all returns.
+Excess measures lateness at AFTER_ADVANCE relative to the picker
+limit and remaining turn balance separately, in milliseconds.
+
+| Slot | Build | Turns | Game s | Decisions | Rollouts | Advances | Advance s | Late | Limit excess | Turn excess |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 20/2 | Reference | 40 | 77.47 | 4/18 | 26 | 23 | 3.650 | 4 | 537.0 | 55.1 |
+| 20/2 | Marked | 45 | 98.05 | 4/19 | 25 | 24 | 3.232 | 1 | 15.1 | 0 |
+| 2/3 | Marked | 48 | 88.51 | 8/22 | 31 | 21 | 2.347 | 2 | 96.3 | 0 |
+| 2/3 | Reference | 41 | 68.87 | 8/23 | 35 | 22 | 3.388 | 3 | 562.5 | 0 |
+
+**20/2 review.** All 24 intervals reconciled, with samples in
+23. The late check came on turn one, 129.4 ms in the advance
+and 15.1 ms beyond the picker limit. Three samples were in state
+checks and one in trigger handling. The longest advance (484.7 ms)
+completed inside its limit. The paths differed despite identical
+starting seats. Accepted for the planned reversed pair only.
+
+**2/3 review.** All 21 intervals reconciled with samples.
+Two late advances in MAIN on turns 24 and 47 lasted 345.4
+and 323.1 ms. The 64.0 and 32.3 ms excesses occurred with
+turn time remaining. Attacker selection accounted for 30 of
+those 38 samples. State checks accounted for seven and damage
+for one. Neither marked game reproduced a turn overrun at
+AFTER_ADVANCE. No replay was repeated to chase a stall.
+
+| Marked slot | Caller samples | Attackers | Blockers | Damage | State | Trigger | Resolution | Residual |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 20/2 | 160 | 51 | 4 | 3 | 62 | 24 | 3 | 13 |
+| 2/3 | 116 | 55 | 1 | 2 | 34 | 15 | 0 | 9 |
+
+Twenty attack pool waits matched 33 worker starts, spanning
+84.31 and 11.22 ms per game respectively. No execution sample
+landed on a linked worker during those waits. No single evaluation
+wait was observed inside an advance. Recorded caller parks overlapped
+46.09 ms in the first profile and none in the second. GC pauses
+overlapped 67.26 and 139.36 ms. These durations can overlap each
+other. They do not establish the cost of unobserved waits.
+
+**Acceptance and gaps.** Verified schedule slots, runtime hashes,
+terminal counters, advance durations and excesses against the
+operation reader and independently counted strictly interior
+samples. Re-exported both recordings with a completion count to
+reject partial extractions. All 21 tests passed. The marked games
+ran longer while showing less advance lateness, so these pairs
+cannot establish an overhead bound or a performance improvement.
+Across both builds there were 52 too-slow and six no-time returns.
+Deadline outcomes and repeatability are separate. Preserve defaults.
+
+**Next.** ST5d.2c.8 checks immediate Forge callees inside attacker
+selection and state checks, including both late 2/3 advances,
+using the same two profiles. Separate repeated combat predictions
+from static ability work before assigning follow-ups. No new
+profiling games selected.

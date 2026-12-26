@@ -1,0 +1,1275 @@
+[
+  {
+    "slot": "20/2/candidate",
+    "planDigest": "54662ba3f1aa6a5fe4fd3a5287b03e0aee2cdbede9b4834f53040cc54b19f973",
+    "progressSha256": "ace39995571fb35987d88a9a1ce779fa642aabdbb3a5eeabe8e25753530609ec",
+    "result": {
+      "id": "20/2/candidate",
+      "status": "NORMAL",
+      "startingSeat": 3,
+      "winnerSeat": 1,
+      "outcome": "WIN"
+    },
+    "childSha256": "2241dfcb2fec54faaeee727f742bc9f8190b5d9b7fa26814a73bbe05918ea137",
+    "turns": 40,
+    "matchNanos": 77468590556,
+    "calls": 18,
+    "decided": 4,
+    "rollouts": 26,
+    "advances": 23,
+    "stops": {
+      "too-slow": 12,
+      "no-time": 2,
+      "override": 2,
+      "hold": 2
+    },
+    "stoppedAt": {
+      "AFTER_CHOICE": 1,
+      "AFTER_RESOLVE": 4,
+      "AFTER_ADVANCE": 4
+    },
+    "advanceNanos": 3650141585,
+    "advanceLimitExcess": 537004903,
+    "advanceTurnExcess": 55057636
+  },
+  {
+    "slot": "20/2/candidate",
+    "planDigest": "d93a9be3299fd2da65c9a468bca3410964a6bbd49dc28e65ec67f5e5d8945193",
+    "progressSha256": "727b4f5bc0f352703a431705257d75a3ca7abed0f679638c19db61a8176b9bee",
+    "result": {
+      "id": "20/2/candidate",
+      "status": "NORMAL",
+      "startingSeat": 3,
+      "winnerSeat": 1,
+      "outcome": "WIN"
+    },
+    "childSha256": "ecdc5a8f838192ee9c9901b1eeb8e4bc8cc5b353736ceaa8c116ef89faf7fd56",
+    "turns": 45,
+    "matchNanos": 98047646134,
+    "calls": 19,
+    "decided": 4,
+    "rollouts": 25,
+    "advances": 24,
+    "stops": {
+      "too-slow": 13,
+      "no-time": 2,
+      "hold": 3,
+      "kept-heuristic": 1
+    },
+    "stoppedAt": {
+      "AFTER_ADVANCE": 1,
+      "AFTER_CHOICE": 2,
+      "AFTER_COPY": 1,
+      "AFTER_PLAY": 1
+    },
+    "advanceNanos": 3232431337,
+    "advanceLimitExcess": 15093208,
+    "advanceTurnExcess": 0,
+    "jfrSha256": "3bcd4be01eb214da5acc9fed63246ffab8e109c9def7046ebe529c26ed8dab77",
+    "intervals": [
+      {
+        "identity": [
+          1,
+          3,
+          1,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 129442354,
+        "caller": {
+          "state": 3,
+          "trigger": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 15093208,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          5,
+          3,
+          1,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 65098913,
+        "caller": {
+          "state": 2,
+          "residual": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          9,
+          3,
+          1,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 49704969,
+        "caller": {
+          "residual": 2
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          9,
+          3,
+          2,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 79153524,
+        "caller": {
+          "trigger": 2,
+          "state": 2
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          9,
+          3,
+          2,
+          0,
+          1,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 50128034,
+        "caller": {
+          "trigger": 2
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          13,
+          3,
+          1,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 148578991,
+        "caller": {
+          "trigger": 3
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "attackWaits": 1,
+          "attackWaitNanos": 1517858,
+          "attackStarts": 1,
+          "attackSamples": 0,
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          13,
+          3,
+          2,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 121595737,
+        "caller": {
+          "residual": 2,
+          "attackers": 3,
+          "state": 2
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "attackWaits": 1,
+          "attackWaitNanos": 2631632,
+          "attackStarts": 1,
+          "attackSamples": 0,
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          13,
+          3,
+          2,
+          0,
+          1,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 62347786,
+        "caller": {
+          "state": 2,
+          "trigger": 1,
+          "residual": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          15,
+          3,
+          1,
+          0,
+          0,
+          1
+        ],
+        "mode": "RESPOND",
+        "duration": 16993943,
+        "caller": {
+          "trigger": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          15,
+          3,
+          1,
+          0,
+          1,
+          1
+        ],
+        "mode": "RESPOND",
+        "duration": 34292071,
+        "caller": {
+          "trigger": 1
+        },
+        "parks": 0,
+        "gc": 21815982,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          16,
+          3,
+          1,
+          0,
+          0,
+          1
+        ],
+        "mode": "RESPOND",
+        "duration": 7652736,
+        "caller": {
+          "state": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          16,
+          3,
+          1,
+          0,
+          1,
+          1
+        ],
+        "mode": "RESPOND",
+        "duration": 4690706,
+        "caller": {},
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          16,
+          3,
+          2,
+          0,
+          0,
+          1
+        ],
+        "mode": "END_STEP",
+        "duration": 49869980,
+        "caller": {
+          "residual": 1,
+          "trigger": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          16,
+          3,
+          2,
+          0,
+          0,
+          2
+        ],
+        "mode": "END_STEP",
+        "duration": 293610771,
+        "caller": {
+          "attackers": 5,
+          "state": 3,
+          "blockers": 2,
+          "damage": 2,
+          "trigger": 1,
+          "residual": 1
+        },
+        "parks": 46091026,
+        "gc": 45444463,
+        "workers": {
+          "attackWaits": 1,
+          "attackWaitNanos": 47871878,
+          "attackStarts": 2,
+          "attackSamples": 0,
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          16,
+          3,
+          3,
+          0,
+          0,
+          1
+        ],
+        "mode": "END_STEP",
+        "duration": 74559412,
+        "caller": {
+          "residual": 2
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          17,
+          3,
+          1,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 220004493,
+        "caller": {
+          "attackers": 1,
+          "blockers": 1,
+          "state": 5,
+          "resolution": 2
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "attackWaits": 1,
+          "attackWaitNanos": 1400038,
+          "attackStarts": 2,
+          "attackSamples": 0,
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          17,
+          3,
+          2,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 139241937,
+        "caller": {
+          "trigger": 1,
+          "attackers": 3,
+          "blockers": 1,
+          "damage": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "attackWaits": 1,
+          "attackWaitNanos": 8922685,
+          "attackStarts": 2,
+          "attackSamples": 0,
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          17,
+          3,
+          2,
+          0,
+          1,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 65280048,
+        "caller": {
+          "attackers": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "attackWaits": 1,
+          "attackWaitNanos": 386423,
+          "attackStarts": 1,
+          "attackSamples": 0,
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          21,
+          3,
+          1,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 157340905,
+        "caller": {
+          "state": 2,
+          "attackers": 4,
+          "trigger": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "attackWaits": 1,
+          "attackWaitNanos": 11318165,
+          "attackStarts": 2,
+          "attackSamples": 0,
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          21,
+          3,
+          2,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 136266919,
+        "caller": {
+          "state": 3,
+          "attackers": 2,
+          "residual": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "attackWaits": 1,
+          "attackWaitNanos": 1447722,
+          "attackStarts": 2,
+          "attackSamples": 0,
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          21,
+          3,
+          2,
+          0,
+          1,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 119536476,
+        "caller": {
+          "state": 4,
+          "trigger": 3,
+          "attackers": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "attackWaits": 1,
+          "attackWaitNanos": 1411535,
+          "attackStarts": 2,
+          "attackSamples": 0,
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          21,
+          3,
+          3,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 308127674,
+        "caller": {
+          "trigger": 2,
+          "state": 8,
+          "attackers": 7,
+          "residual": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "attackWaits": 1,
+          "attackWaitNanos": 2641051,
+          "attackStarts": 2,
+          "attackSamples": 0,
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          25,
+          3,
+          1,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 414176493,
+        "caller": {
+          "state": 13,
+          "attackers": 10,
+          "trigger": 2
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "attackWaits": 1,
+          "attackWaitNanos": 4003801,
+          "attackStarts": 2,
+          "attackSamples": 0,
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          29,
+          3,
+          1,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 484736465,
+        "caller": {
+          "state": 12,
+          "trigger": 2,
+          "attackers": 14,
+          "resolution": 1,
+          "residual": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "attackWaits": 1,
+          "attackWaitNanos": 753288,
+          "attackStarts": 2,
+          "attackSamples": 0,
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      }
+    ]
+  },
+  {
+    "slot": "2/3/candidate",
+    "planDigest": "daf7c38fe2a97ac3d9caba936df4e12df6339fb9a0310e7e3d0768ee53cd6dc1",
+    "progressSha256": "8481f6b2e6e6cc614ce67f294a6ff54742d90b5e086b64c5c701a51d7cdec32d",
+    "result": {
+      "id": "2/3/candidate",
+      "status": "NORMAL",
+      "startingSeat": 1,
+      "winnerSeat": 1,
+      "outcome": "WIN"
+    },
+    "childSha256": "c56dc0cf3788da6e20a847fa100f48fc0cbac43841a44973986572364b3ed8d8",
+    "turns": 48,
+    "matchNanos": 88508312842,
+    "calls": 22,
+    "decided": 8,
+    "rollouts": 31,
+    "advances": 21,
+    "stops": {
+      "too-slow": 13,
+      "hold": 2,
+      "kept-heuristic": 4,
+      "override": 2,
+      "no-time": 1
+    },
+    "stoppedAt": {
+      "AFTER_CHOICE": 1,
+      "AFTER_RESOLVE": 1,
+      "AFTER_ADVANCE": 2,
+      "AFTER_SCORE": 1,
+      "AFTER_COPY": 1
+    },
+    "advanceNanos": 2347474080,
+    "advanceLimitExcess": 96323484,
+    "advanceTurnExcess": 0,
+    "jfrSha256": "469fcde0c7f112508ce490d53f7182c0ce54efc15c2d3dc47ed6479f8aed3c65",
+    "intervals": [
+      {
+        "identity": [
+          4,
+          4,
+          1,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 134259523,
+        "caller": {
+          "residual": 1
+        },
+        "parks": 0,
+        "gc": 71574306,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          8,
+          4,
+          1,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 62000388,
+        "caller": {
+          "trigger": 1,
+          "state": 1,
+          "residual": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          12,
+          4,
+          1,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 101503171,
+        "caller": {
+          "trigger": 3,
+          "attackers": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "attackWaits": 1,
+          "attackWaitNanos": 462508,
+          "attackStarts": 1,
+          "attackSamples": 0,
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          12,
+          4,
+          2,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 186034828,
+        "caller": {
+          "trigger": 3,
+          "attackers": 5,
+          "state": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "attackWaits": 1,
+          "attackWaitNanos": 2132498,
+          "attackStarts": 1,
+          "attackSamples": 0,
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          15,
+          4,
+          1,
+          0,
+          0,
+          1
+        ],
+        "mode": "RESPOND",
+        "duration": 21051065,
+        "caller": {
+          "state": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          15,
+          4,
+          1,
+          0,
+          1,
+          1
+        ],
+        "mode": "RESPOND",
+        "duration": 14822999,
+        "caller": {
+          "state": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          15,
+          4,
+          2,
+          0,
+          0,
+          1
+        ],
+        "mode": "RESPOND",
+        "duration": 18377263,
+        "caller": {
+          "state": 1,
+          "residual": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          15,
+          4,
+          2,
+          0,
+          1,
+          1
+        ],
+        "mode": "RESPOND",
+        "duration": 15157218,
+        "caller": {
+          "state": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          15,
+          4,
+          3,
+          0,
+          0,
+          1
+        ],
+        "mode": "END_STEP",
+        "duration": 126521745,
+        "caller": {
+          "state": 4,
+          "residual": 2,
+          "trigger": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          16,
+          4,
+          1,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 193079584,
+        "caller": {
+          "residual": 1,
+          "attackers": 3,
+          "trigger": 1,
+          "blockers": 1,
+          "state": 2
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "attackWaits": 1,
+          "attackWaitNanos": 1932019,
+          "attackStarts": 2,
+          "attackSamples": 0,
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          16,
+          4,
+          2,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 363478192,
+        "caller": {
+          "attackers": 10,
+          "state": 2,
+          "damage": 1
+        },
+        "parks": 0,
+        "gc": 25236477,
+        "workers": {
+          "attackWaits": 1,
+          "attackWaitNanos": 1268690,
+          "attackStarts": 2,
+          "attackSamples": 0,
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          24,
+          4,
+          1,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 345444693,
+        "caller": {
+          "state": 2,
+          "attackers": 18,
+          "damage": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "attackWaits": 1,
+          "attackWaitNanos": 3011086,
+          "attackStarts": 2,
+          "attackSamples": 0,
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 63975117,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          32,
+          4,
+          1,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 33477617,
+        "caller": {
+          "state": 2,
+          "trigger": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          32,
+          4,
+          1,
+          0,
+          1,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 28349644,
+        "caller": {
+          "state": 1,
+          "trigger": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          36,
+          4,
+          1,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 52823857,
+        "caller": {
+          "trigger": 1,
+          "residual": 1,
+          "state": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          40,
+          4,
+          1,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 53360982,
+        "caller": {
+          "state": 2,
+          "residual": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          40,
+          4,
+          1,
+          0,
+          1,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 66003356,
+        "caller": {
+          "state": 2,
+          "trigger": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          44,
+          4,
+          1,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 74864546,
+        "caller": {
+          "attackers": 3,
+          "state": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "attackWaits": 1,
+          "attackWaitNanos": 791618,
+          "attackStarts": 1,
+          "attackSamples": 0,
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          44,
+          4,
+          2,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 96279850,
+        "caller": {
+          "state": 3,
+          "attackers": 3,
+          "trigger": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "attackWaits": 1,
+          "attackWaitNanos": 772564,
+          "attackStarts": 1,
+          "attackSamples": 0,
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          44,
+          4,
+          2,
+          0,
+          1,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 37482611,
+        "caller": {
+          "state": 1,
+          "trigger": 1,
+          "residual": 1
+        },
+        "parks": 0,
+        "gc": 0,
+        "workers": {
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 0,
+        "turnExcess": 0
+      },
+      {
+        "identity": [
+          47,
+          4,
+          1,
+          0,
+          0,
+          1
+        ],
+        "mode": "MAIN",
+        "duration": 323100948,
+        "caller": {
+          "state": 5,
+          "attackers": 12
+        },
+        "parks": 0,
+        "gc": 42552958,
+        "workers": {
+          "attackWaits": 1,
+          "attackWaitNanos": 853210,
+          "attackStarts": 2,
+          "attackSamples": 0,
+          "otherThreadSamples": 0
+        },
+        "limitExcess": 32348367,
+        "turnExcess": 0
+      }
+    ]
+  },
+  {
+    "slot": "2/3/candidate",
+    "planDigest": "c6eaaf04e0adbff2a3813b564b3a8336342835141ed97749eff8d95ebb70e2e3",
+    "progressSha256": "344b6680781c3d8f4f4ca2a2cf987e5022b4fdf6ef12f2909fa9f84b5e4c2aa7",
+    "result": {
+      "id": "2/3/candidate",
+      "status": "NORMAL",
+      "startingSeat": 1,
+      "winnerSeat": 1,
+      "outcome": "WIN"
+    },
+    "childSha256": "9a2b1f86cb79750c2b0a90d6bc27687892c880c8e288944c48f043e796237364",
+    "turns": 41,
+    "matchNanos": 68872703132,
+    "calls": 23,
+    "decided": 8,
+    "rollouts": 35,
+    "advances": 22,
+    "stops": {
+      "too-slow": 14,
+      "kept-heuristic": 5,
+      "hold": 1,
+      "override": 2,
+      "no-time": 1
+    },
+    "stoppedAt": {
+      "AFTER_SCORE": 1,
+      "AFTER_ADVANCE": 3,
+      "AFTER_PLAY": 1
+    },
+    "advanceNanos": 3388429750,
+    "advanceLimitExcess": 562456218,
+    "advanceTurnExcess": 0
+  }
+]

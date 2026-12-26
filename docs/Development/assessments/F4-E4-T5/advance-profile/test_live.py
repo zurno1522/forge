@@ -1,0 +1,66 @@
+from collections import defaultdict
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from attribute import PHASE, PICKER
+from check import Marker
+from linkage import Turn
+from live import Event, analyze, read, turn_windows
+
+
+class LiveAttributionTest(unittest.TestCase):
+    bounds = Marker(100, 101, "open", 0, 8), Marker(200, 201, "close", 100, 8)
+
+    def test_turn_brackets_use_the_verified_elapsed_reading_and_exclude_clock_edges(self):
+        progress = [dict(kind="TURN_BEGAN", turn=1, elapsedNanos=50), dict(kind="MATCH_END", turn=0, elapsedNanos=100)]
+        clocks = [Event(10, 13, 8, ["-1", "12345"]), Event(60, 64, 8, ["1", "50"]),
+                  Event(110, 115, 8, ["0", "100"])]
+        self.assertEqual(turn_windows(progress, clocks[::-1]), [Turn(1, 64, 110)])
+        progress[1]["elapsedNanos"] += 1
+        with self.assertRaisesRegex(ValueError, "clock does not match"):
+            turn_windows(progress, clocks)
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            turn_windows(progress, clocks[:-1])
+
+    def test_combat_workers_require_matching_parent_stack_and_wait(self):
+        frame = "forge.ai.AiAttackController.declareAttackers"
+        data = defaultdict(list)
+        data["forge.EvaluationWait"] = [Event(120, 180, 8, ["-1", "true", "true"])]
+        data["jdk.ThreadStart"] = [Event(130, 130, 12, ["8", frame]), Event(135, 135, 13, ["8", frame]),
+                                   Event(140, 140, 14, ["7", frame]), Event(141, 141, 15, ["8", "other"])]
+        data["jdk.ExecutionSample"] = [Event(150, 150, tid, ["leaf"]) for tid in range(12, 16)]
+        data["jdk.ExecutionSample"].extend([
+            Event(181, 181, 12, ["late"]), Event(145, 145, 8, [
+                PHASE + "declareAttackersTurnBasedAction", PHASE + "devAdvanceToPhase", PICKER + "rolloutMain"])])
+        data["jdk.ThreadPark"] = [Event(99, 120, 8, []), Event(130, 140, 12, [])]
+        data["jdk.GCPhasePause"] = [Event(190, 210, 0, [])]
+        row = analyze((), self.bounds, "MAIN", data)
+        self.assertEqual(row["workers"], dict(attackWaits=1, attackWaitNanos=60, attackStarts=2,
+                                              attackSamples=2, otherThreadSamples=3))
+        self.assertEqual(row["caller"], {"attackers": 1})
+        self.assertEqual((row["parks"], row["gc"]), (19, 10))
+
+    def test_future_wait_uses_worker_id_and_excludes_other_simultaneous_workers(self):
+        data = defaultdict(list)
+        data["forge.EvaluationWait"] = [Event(120, 180, 8, ["12", "true", "false"])]
+        frame = "forge.ai.AiController.chooseSpellAbilitiesToPlayFromList"
+        data["jdk.ThreadStart"] = [Event(110, 110, tid, ["8", frame]) for tid in (12, 13)]
+        data["jdk.ExecutionSample"] = [Event(150, 150, tid, ["leaf"]) for tid in (12, 13)]
+        row = analyze((), self.bounds, "RESPOND", data)
+        self.assertEqual(row["workers"], dict(evalWaits=1, evalWaitNanos=60, evalStarts=1,
+                                              evalExceptions=1, evalSamples=1, otherThreadSamples=1))
+        data["jdk.ThreadStart"].pop(0)
+        self.assertEqual(analyze((), self.bounds, "RESPOND", data)["workers"],
+                         dict(unmatchedWaits=1, otherThreadSamples=2))
+
+    def test_failed_export_after_match_end_cannot_hide_missing_buffered_events(self):
+        row = "forge.Clock 10 11 8 0 100 INCOMPLETE\n"
+        with TemporaryDirectory() as root:
+            path = Path(root) / "events.txt"
+            for tail in ("", "END 2\n", "END 1\n" + row):
+                path.write_text(row + tail)
+                with self.assertRaises(ValueError):
+                    read(path)
+            path.write_text(row + "END 1\n")
+            self.assertEqual(read(path)["forge.Clock"], [Event(10, 11, 8, ["0", "100", "INCOMPLETE"])])
