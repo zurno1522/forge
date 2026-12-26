@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 from typing import NamedTuple
 
-from attribute import category, PICKER
+from attribute import category, CATEGORIES, PICKER
 from check import Marker
 from linkage import Turn, anchors, link
 
@@ -50,11 +50,38 @@ def overlap(event, start, end):
     return max(0, min(event.end, end) - max(event.begin, start))
 
 
+def subwork(group, frames):
+    """Follow the outer attack decision even when it simulates another combat."""
+    if group == "state":
+        index = next(i for i, frame in enumerate(frames) if CATEGORIES.get(frame) == group)
+        if index and frames[index - 1] == "forge.game.GameAction.checkStaticAbilities":
+            return "staticChecks"
+        return "otherState"
+    if group == "attackers":
+        outer = "forge.ai.AiController.declareAttackers"
+        attack = "forge.ai.AiAttackController."
+        boundary = next(i for i, frame in enumerate(frames) if CATEGORIES.get(frame) == group)
+        i = max((j for j in range(boundary) if frames[j] == outer), default=-1)
+        if i > 0:
+            if frames[i - 1] == attack + "<init>":
+                while i and frames[i - 1] == attack + "<init>":
+                    i -= 1
+                if i and frames[i - 1] == attack + "choosePreferredDefenderPlayer":
+                    return "chooseDefender"
+                return "otherAttack"
+            if i >= 2 and frames[i - 1] == attack + "declareAttackers" and frames[i - 2] == attack + "notNeededAsBlockers":
+                if "forge.ai.ComputerUtil.predictNextCombat" in frames[:i - 2]:
+                    return "reservePrediction"
+                return "otherReserve"
+        return "otherAttack"
+    return None
+
+
 def analyze(identity, bounds, mode, data):
     first, last = bounds
     start, end, thread = first.end, last.begin, first.thread
     samples = [e for e in data["jdk.ExecutionSample"] if start < e.begin < end]
-    counts = Counter()
+    counts, detail = Counter(), Counter()
     for sample in samples:
         if sample.thread == thread:
             if "INCOMPLETE" in sample.fields:
@@ -66,7 +93,11 @@ def analyze(identity, bounds, mode, data):
                 if PICKER + helper in sample.fields:
                     caller = helper
                     break
-            counts[category(sample.fields, caller)] += 1
+            group = category(sample.fields, caller)
+            counts[group] += 1
+            sub = subwork(group, sample.fields)
+            if sub:
+                detail[sub] += 1
     parks = sum(overlap(e, start, end) for e in data["jdk.ThreadPark"] if e.thread == thread)
     gc = sum(overlap(e, start, end) for e in data["jdk.GCPhasePause"])
     workers = Counter()
@@ -101,7 +132,7 @@ def analyze(identity, bounds, mode, data):
     workers["otherThreadSamples"] = sum(e.thread != thread for e in samples) - sum(
         workers[k + "Samples"] for k in ("eval", "attack"))
     return dict(identity=list(identity), mode=mode, duration=last.offset - first.offset,
-                caller=dict(counts), parks=parks, gc=gc, workers=dict(workers))
+                caller=dict(counts), detail=dict(detail), parks=parks, gc=gc, workers=dict(workers))
 
 
 def report(directory):

@@ -6,7 +6,7 @@ import unittest
 from attribute import PHASE, PICKER
 from check import Marker
 from linkage import Turn
-from live import Event, analyze, read, turn_windows
+from live import Event, analyze, read, subwork, turn_windows
 
 
 class LiveAttributionTest(unittest.TestCase):
@@ -64,3 +64,23 @@ class LiveAttributionTest(unittest.TestCase):
                     read(path)
             path.write_text(row + "END 1\n")
             self.assertEqual(read(path)["forge.Clock"], [Event(10, 11, 8, ["0", "100", "INCOMPLETE"])])
+
+    def test_blocker_prediction_stays_under_the_outer_decision(self):
+        outer = "forge.ai.AiController.declareAttackers"
+        attack = "forge.ai.AiAttackController."
+        predict = "forge.ai.ComputerUtil.predictNextCombat"
+        declare = PHASE + "declareAttackersTurnBasedAction"
+        setup = [attack + "choosePreferredDefenderPlayer", attack + "<init>", attack + "<init>", outer]
+        reserve = [attack + "notNeededAsBlockers", attack + "declareAttackers", outer, declare]
+        self.assertEqual(subwork("attackers", setup + [declare]), "chooseDefender")
+        self.assertEqual(subwork("attackers", setup + [predict] + reserve), "reservePrediction")
+        self.assertEqual(subwork("attackers", reserve), "otherReserve")
+        self.assertEqual(subwork("attackers", [predict, attack + "shouldAttack", attack + "declareAttackers",
+                                              outer, declare]), "otherAttack")
+
+    def test_static_checks_require_the_immediate_callee_of_the_innermost_state_operation(self):
+        static = "forge.game.GameAction.checkStaticAbilities"
+        state = "forge.game.GameAction.checkStateEffects"
+        self.assertEqual(subwork("state", [static, state]), "staticChecks")
+        self.assertEqual(subwork("state", [state, static, state]), "otherState")
+        self.assertEqual(subwork("state", [static, "forge.game.Game.fireEvent", state]), "otherState")

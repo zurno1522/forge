@@ -2452,3 +2452,49 @@ selection and state checks, including both late 2/3 advances,
 using the same two profiles. Separate repeated combat predictions
 from static ability work before assigning follow-ups. No new
 profiling games selected.
+
+### ST5d.2c.8 · Inside attacker selection and state checks
+
+Reprocessed both [verified profiles](../assessments/F4-E4-T5/advance-profile/live-results.json)
+with the [caller reader](../assessments/F4-E4-T5/advance-profile/live.py).
+Every interval retains the same top-level counts, durations, waits
+and identity. Subdivide only the 202 samples in attacker selection
+and state checks. Count each sample once in the table.
+
+| Operation | 20/2 | 2/3 | Of which late 20/2 | Of which late 2/3 |
+| --- | ---: | ---: | ---: | ---: |
+| Static ability checks | 52 | 26 | 3 | 6 |
+| Other state checks | 10 | 8 | 0 | 1 |
+| Predict next combat while reserving blockers | 20 | 21 | 0 | 15 |
+| Other work reserving blockers | 5 | 1 | 0 | 0 |
+| Choose a defender during attack setup | 15 | 22 | 0 | 11 |
+| Other attacker selection | 11 | 11 | 0 | 4 |
+
+For state checks require the immediate Forge callee of the innermost
+state operation to be `GameAction.checkStaticAbilities`. For attack
+declarations follow the outer `AiController.declareAttackers` branch
+under the declaration. The reserve branch requires a direct call
+to `notNeededAsBlockers` from `AiAttackController.declareAttackers`.
+Require a nested `ComputerUtil.predictNextCombat` for the prediction
+subset. The setup branch follows the constructors to their direct
+`choosePreferredDefenderPlayer` call. This keeps simulated attacks
+under the decision that requested them.
+
+**Review.** All 23 tests passed. The 78 static checks account for
+81% of the state samples. In the two late 2/3 advances, prediction
+and defender selection account for 26 of 30 attacker samples. The
+20/2 late advance had three static checks and a trigger sample,
+which belongs outside this table. Late columns cover the entire
+advance that finished late. These counts cannot establish repeated
+identical requests, safe reuse, CPU percentages or the amount of
+work after the cutoff.
+
+**Reprioritization.** Move F4-E4-T1-ST72 ahead of new timing trials.
+Start with ST72a, an offline inventory of opponent and blocker
+exclusion inputs to combat predictions in both selection and
+evaluation. Distinguish separate forecasts within a list from
+repeated calls across game states. Account for changes to the
+candidate list during iteration. Review defender selection as a
+separate path under ST5d.2c.9. ST5d.2c.10 owns an inventory of
+static recalculation callers and invalidation requirements. No
+cache, shortcut, additional live pair or new allowance selected.

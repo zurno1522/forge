@@ -2426,6 +2426,11 @@ and throughput limit useful sensitivity on a shared PC.
 
 ## F4-E4-T1-ST72 · Distinguish repeated inputs from different blocker trials
 
+**ST72a selected.** Inventory the inputs to each combat prediction
+in attacker selection and evaluation using existing code and
+profiles first. Distinguish mutable blocker lists, opponent changes
+and state changes before designing repeat counters.
+
 **Proposed before any optimization.** Follow the ST71 measurement
 design. Reconcile total worker counts and durations, quantify distinct
 opponent and exclusion trials separately and assess the cost of the
@@ -2521,6 +2526,7 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    [ST5d.2c.7b.1 complete for fixed caller samples](Adaptive-Search-Budgeting.md#st5d2c7b1--attribute-fixed-caller-samples).
    [ST5d.2c.7b.2a complete for progress linkage](Adaptive-Search-Budgeting.md#st5d2c7b2a--progress-and-turn-linkage).
    [ST5d.2c.7b.2b complete for live diagnostics](Adaptive-Search-Budgeting.md#st5d2c7b2b--live-advance-profiles).
-   ST5d.2c.8 checks the two largest caller categories on retained profiles.
+   [ST5d.2c.8 complete for nested work](Adaptive-Search-Budgeting.md#st5d2c8--inside-attacker-selection-and-state-checks).
+   ST5d.2c.9 and .10 retain defender choice and static recalculation after ST72a.
    ST5d.2d covers depth and
    position-based allocation. ST5e owns matched trials and cross-deck validation.

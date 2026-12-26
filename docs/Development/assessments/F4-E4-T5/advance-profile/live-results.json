@@ -82,6 +82,9 @@
           "state": 3,
           "trigger": 1
         },
+        "detail": {
+          "staticChecks": 3
+        },
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -105,6 +108,9 @@
           "state": 2,
           "residual": 1
         },
+        "detail": {
+          "staticChecks": 2
+        },
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -127,6 +133,7 @@
         "caller": {
           "residual": 2
         },
+        "detail": {},
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -150,6 +157,10 @@
           "trigger": 2,
           "state": 2
         },
+        "detail": {
+          "otherState": 1,
+          "staticChecks": 1
+        },
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -172,6 +183,7 @@
         "caller": {
           "trigger": 2
         },
+        "detail": {},
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -194,6 +206,7 @@
         "caller": {
           "trigger": 3
         },
+        "detail": {},
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -221,6 +234,13 @@
           "residual": 2,
           "attackers": 3,
           "state": 2
+        },
+        "detail": {
+          "chooseDefender": 1,
+          "reservePrediction": 1,
+          "otherAttack": 1,
+          "otherState": 1,
+          "staticChecks": 1
         },
         "parks": 0,
         "gc": 0,
@@ -250,6 +270,10 @@
           "trigger": 1,
           "residual": 1
         },
+        "detail": {
+          "otherState": 1,
+          "staticChecks": 1
+        },
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -272,6 +296,7 @@
         "caller": {
           "trigger": 1
         },
+        "detail": {},
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -294,6 +319,7 @@
         "caller": {
           "trigger": 1
         },
+        "detail": {},
         "parks": 0,
         "gc": 21815982,
         "workers": {
@@ -316,6 +342,9 @@
         "caller": {
           "state": 1
         },
+        "detail": {
+          "staticChecks": 1
+        },
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -336,6 +365,7 @@
         "mode": "RESPOND",
         "duration": 4690706,
         "caller": {},
+        "detail": {},
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -359,6 +389,7 @@
           "residual": 1,
           "trigger": 1
         },
+        "detail": {},
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -386,6 +417,13 @@
           "trigger": 1,
           "residual": 1
         },
+        "detail": {
+          "reservePrediction": 2,
+          "otherReserve": 1,
+          "otherAttack": 2,
+          "staticChecks": 2,
+          "otherState": 1
+        },
         "parks": 46091026,
         "gc": 45444463,
         "workers": {
@@ -412,6 +450,7 @@
         "caller": {
           "residual": 2
         },
+        "detail": {},
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -436,6 +475,11 @@
           "blockers": 1,
           "state": 5,
           "resolution": 2
+        },
+        "detail": {
+          "otherAttack": 1,
+          "staticChecks": 3,
+          "otherState": 2
         },
         "parks": 0,
         "gc": 0,
@@ -466,6 +510,11 @@
           "blockers": 1,
           "damage": 1
         },
+        "detail": {
+          "chooseDefender": 1,
+          "reservePrediction": 1,
+          "otherAttack": 1
+        },
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -491,6 +540,9 @@
         "duration": 65280048,
         "caller": {
           "attackers": 1
+        },
+        "detail": {
+          "otherAttack": 1
         },
         "parks": 0,
         "gc": 0,
@@ -520,6 +572,11 @@
           "attackers": 4,
           "trigger": 1
         },
+        "detail": {
+          "staticChecks": 2,
+          "otherAttack": 1,
+          "reservePrediction": 3
+        },
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -548,6 +605,11 @@
           "attackers": 2,
           "residual": 1
         },
+        "detail": {
+          "staticChecks": 3,
+          "reservePrediction": 1,
+          "otherAttack": 1
+        },
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -575,6 +637,10 @@
           "state": 4,
           "trigger": 3,
           "attackers": 1
+        },
+        "detail": {
+          "staticChecks": 4,
+          "reservePrediction": 1
         },
         "parks": 0,
         "gc": 0,
@@ -605,6 +671,14 @@
           "attackers": 7,
           "residual": 1
         },
+        "detail": {
+          "staticChecks": 6,
+          "chooseDefender": 3,
+          "reservePrediction": 2,
+          "otherReserve": 1,
+          "otherAttack": 1,
+          "otherState": 2
+        },
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -632,6 +706,14 @@
           "state": 13,
           "attackers": 10,
           "trigger": 2
+        },
+        "detail": {
+          "staticChecks": 11,
+          "chooseDefender": 5,
+          "otherReserve": 2,
+          "reservePrediction": 2,
+          "otherAttack": 1,
+          "otherState": 2
         },
         "parks": 0,
         "gc": 0,
@@ -662,6 +744,13 @@
           "attackers": 14,
           "resolution": 1,
           "residual": 1
+        },
+        "detail": {
+          "staticChecks": 12,
+          "chooseDefender": 5,
+          "otherAttack": 1,
+          "reservePrediction": 7,
+          "otherReserve": 1
         },
         "parks": 0,
         "gc": 0,
@@ -728,6 +817,7 @@
         "caller": {
           "residual": 1
         },
+        "detail": {},
         "parks": 0,
         "gc": 71574306,
         "workers": {
@@ -752,6 +842,9 @@
           "state": 1,
           "residual": 1
         },
+        "detail": {
+          "staticChecks": 1
+        },
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -774,6 +867,9 @@
         "caller": {
           "trigger": 3,
           "attackers": 1
+        },
+        "detail": {
+          "otherAttack": 1
         },
         "parks": 0,
         "gc": 0,
@@ -803,6 +899,11 @@
           "attackers": 5,
           "state": 1
         },
+        "detail": {
+          "chooseDefender": 4,
+          "otherAttack": 1,
+          "otherState": 1
+        },
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -829,6 +930,9 @@
         "caller": {
           "state": 1
         },
+        "detail": {
+          "staticChecks": 1
+        },
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -850,6 +954,9 @@
         "duration": 14822999,
         "caller": {
           "state": 1
+        },
+        "detail": {
+          "staticChecks": 1
         },
         "parks": 0,
         "gc": 0,
@@ -874,6 +981,9 @@
           "state": 1,
           "residual": 1
         },
+        "detail": {
+          "staticChecks": 1
+        },
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -895,6 +1005,9 @@
         "duration": 15157218,
         "caller": {
           "state": 1
+        },
+        "detail": {
+          "staticChecks": 1
         },
         "parks": 0,
         "gc": 0,
@@ -919,6 +1032,9 @@
           "state": 4,
           "residual": 2,
           "trigger": 1
+        },
+        "detail": {
+          "staticChecks": 4
         },
         "parks": 0,
         "gc": 0,
@@ -945,6 +1061,12 @@
           "trigger": 1,
           "blockers": 1,
           "state": 2
+        },
+        "detail": {
+          "otherReserve": 1,
+          "reservePrediction": 1,
+          "otherAttack": 1,
+          "staticChecks": 2
         },
         "parks": 0,
         "gc": 0,
@@ -974,6 +1096,13 @@
           "state": 2,
           "damage": 1
         },
+        "detail": {
+          "chooseDefender": 6,
+          "otherAttack": 3,
+          "reservePrediction": 1,
+          "staticChecks": 1,
+          "otherState": 1
+        },
         "parks": 0,
         "gc": 25236477,
         "workers": {
@@ -1002,6 +1131,13 @@
           "attackers": 18,
           "damage": 1
         },
+        "detail": {
+          "staticChecks": 1,
+          "chooseDefender": 3,
+          "otherAttack": 3,
+          "reservePrediction": 12,
+          "otherState": 1
+        },
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -1029,6 +1165,10 @@
           "state": 2,
           "trigger": 1
         },
+        "detail": {
+          "staticChecks": 1,
+          "otherState": 1
+        },
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -1051,6 +1191,9 @@
         "caller": {
           "state": 1,
           "trigger": 1
+        },
+        "detail": {
+          "otherState": 1
         },
         "parks": 0,
         "gc": 0,
@@ -1076,6 +1219,9 @@
           "residual": 1,
           "state": 1
         },
+        "detail": {
+          "otherState": 1
+        },
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -1098,6 +1244,9 @@
         "caller": {
           "state": 2,
           "residual": 1
+        },
+        "detail": {
+          "staticChecks": 2
         },
         "parks": 0,
         "gc": 0,
@@ -1122,6 +1271,10 @@
           "state": 2,
           "trigger": 1
         },
+        "detail": {
+          "staticChecks": 1,
+          "otherState": 1
+        },
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -1144,6 +1297,11 @@
         "caller": {
           "attackers": 3,
           "state": 1
+        },
+        "detail": {
+          "otherAttack": 1,
+          "reservePrediction": 2,
+          "otherState": 1
         },
         "parks": 0,
         "gc": 0,
@@ -1173,6 +1331,11 @@
           "attackers": 3,
           "trigger": 1
         },
+        "detail": {
+          "staticChecks": 3,
+          "chooseDefender": 1,
+          "reservePrediction": 2
+        },
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -1201,6 +1364,9 @@
           "trigger": 1,
           "residual": 1
         },
+        "detail": {
+          "staticChecks": 1
+        },
         "parks": 0,
         "gc": 0,
         "workers": {
@@ -1223,6 +1389,12 @@
         "caller": {
           "state": 5,
           "attackers": 12
+        },
+        "detail": {
+          "staticChecks": 5,
+          "chooseDefender": 8,
+          "otherAttack": 1,
+          "reservePrediction": 3
         },
         "parks": 0,
         "gc": 42552958,
