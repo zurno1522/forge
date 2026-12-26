@@ -86,3 +86,22 @@ recognized operation under that advance. The rule counts trigger
 handler work including trigger maintenance. A prediction of possible
 combat damage during attacker selection remains in attacker selection.
 Keep unsampled advances separate from sampled residual work.
+
+## Match progress to marker identities
+
+From the Forge root run
+`python3 -B docs/Development/assessments/F4-E4-T5/advance-profile/audit_progress.py`
+with the six original plan.json paths as arguments. Their parent
+directories must contain the original runs directories. This local
+audit requires the reviewed parent receipts and raw progress. It
+uses the benchmark reader to validate both before checking the
+retained hashes and uniqueness of advance boundaries. Columns give
+policy, slot, calls, attempts, complete advances and copied choice
+worker timeouts. See [the audit](../../../learning/Adaptive-Search-Budgeting.md#st5d2c7b2a--progress-and-turn-linkage).
+
+For a marked game pass validated calls to `linkage.anchors` and
+the resulting lookup to `linkage.link` with independently verified
+turn windows and the original markers for that game. Preserve call
+order per seat. The reader assigns activity to the turn that just
+ended. A turn owner's seat may differ from the picker's seat.
+Rejected linkage leaves attribution unknown for that recording.

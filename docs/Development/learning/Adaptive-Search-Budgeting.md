@@ -2348,3 +2348,39 @@ progress, including incomplete or ambiguous intervals. Then
 ST5d.2c.7b.2b handles the disposable live probe and conditional
 pairs. Preserve the earlier limits and separate waits, GC and
 unmatched work from caller samples.
+
+### ST5d.2c.7b.2a · Progress and turn linkage
+
+[Audit and matching code](../assessments/F4-E4-T5/advance-profile/README.md#match-progress-to-marker-identities).
+Rechecked six original parent receipts, terminal counters and
+progress hashes against [operation timing](../assessments/F4-E4-T5/operation-timing.json)
+and [minimum admission](../assessments/F4-E4-T5/minimum-admission.json).
+
+| Progress | Slot | Calls | Attempts | Advances |
+| --- | --- | ---: | ---: | ---: |
+| V11 | 20/3 | 43 | 73 | 61 |
+| V11 | 2/2 | 15 | 25 | 18 |
+| V11 | 20/2 | 27 | 41 | 32 |
+| V11 | 2/3 | 25 | 36 | 25 |
+| V12 | 20/2 | 15 | 24 | 17 |
+| V12 | 2/3 | 22 | 32 | 20 |
+
+All 346 readings were unique by direction and attempt offset
+within the same game and turn. They identify 173 intervals by
+turn, picker seat, one-based call within that seat and turn,
+zero-based round and candidate, and one-based advance in the
+attempt. The historical games have no corresponding JFR markers.
+The matching test uses controlled event windows. It rejects
+clock-edge overlap, different caller threads, reordered calls,
+duplicate offsets, incomplete evidence and loss. Calls without
+advances still count when numbering calls.
+
+**Review.** Seventeen tests passed. All six games reported zero
+copied worker timeouts at choice checks. RolloutGuard measures
+only timeout count deltas around explicit choices. There is no
+worker ID or successful wait duration for work inside an advance.
+ST5d.2c.7b.2b therefore needs explicit wait and thread start
+evidence in the disposable build. Use verified V11 progress and
+match start, turn and end clock brackets. Attribute only complete
+intervals and keep unidentified workers separate. The first pair
+is 20/2 with reference first. Review before 2/3 with order reversed.
