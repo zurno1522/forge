@@ -2036,3 +2036,62 @@ draws and calculate expected agreement under uniform independent
 sampling for these two positions. Do that before more live runs.
 ST5d.2c.6 retains profiling within advances and ST5e retains
 matched Commander positions. No change to thresholds or gameplay.
+
+### ST5d.2d.5 · Draw distribution and expected repeatability
+
+**Selected scope.** Verify the round-by-round score mapping using
+the fixture's Java shuffles. Then enumerate the possible paired score
+counts under a model of independent uniform six-card draws from
+each 32-card library. Compare 20 and 50 rounds with 100, 200, 500
+and 1,000 as cost illustrations only. Include the 80-point bonus,
+strict majority, ties and the never-worse exception. Check small
+counts against exhaustive ordered samples. Report expected score
+before and after the bonus, choice frequency, agreement across two
+independent searches and cost in rollouts. No extra games, live
+changes or inference about general decks. The model must be kept
+distinct from a finite, deterministically seeded Java trajectory.
+
+**[Draw model results](../assessments/F4-E4-T5/delayed-pruning/README.md#draw-model).**
+Replaying the shuffle order reproduced all 5,600 paired scores,
+including 1,600 repeated prefix pairs. Rumbling Baloth always scored
+125. Collected Company scored −6, 220 or 446 for zero, one or two
+creatures respectively. These are evaluator points in this fixture.
+The expected Company lead before the heuristic bonus is 72.68 at
+five hits and 107.73 at six. The bonus changes the comparison to
+−7.32 and +27.73. Each one- or two-creature result wins its round,
+each miss loses. The never-worse exception cannot overturn a failed
+majority here.
+
+| Rounds | Rollouts | Company, five hits | Agreement, five hits | Company, six hits | Agreement, six hits |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 20 | 40 | 44.069% | 50.703% | 78.328% | 66.049% |
+| 50 | 100 | 39.035% | 52.405% | 88.324% | 79.374% |
+| 100 | 200 | 32.314% | 56.256% | 94.717% | 89.991% |
+| 200 | 400 | 27.439% | 60.180% | 99.023% | 98.065% |
+| 500 | 1,000 | 16.813% | 72.028% | 99.988% | 99.976% |
+| 1,000 | 2,000 | 8.371% | 84.660% | >99.999% | >99.999% |
+
+**Interpretation.** At six hits the earlier 18/20 agreement at 50
+rounds is compatible with a considerably lower underlying rate.
+The model reaches 85% by 100 rounds in that position and narrowly
+misses 90% there. At five hits even 20 times the 50-round work falls
+short of 85%. The difference comes from repeatedly sampling near
+the heuristic override threshold. More simulations can help and still
+be a poor use of a shared allowance. These calculations describe
+repeated picker decisions under the stated assumptions. They do not
+estimate which card wins more games or establish that the bonus is
+appropriate. Never count identical heuristic fallbacks as agreement.
+
+**Review.** The Java replay rejected a changed score. The nine
+fixture tests passed, including exhaustive verification of all
+906,192 possible six-card sets at each hit count, independent
+ordered searches at small caps and a 226-round tie check. The
+calculation assumes each fresh shuffle is independent. Forge's
+deterministic sequence reproduced the observations but that alone
+cannot prove independence. No general stopping rule is selected.
+
+**Priority.** ST5d.2c.6 is next to check available profiling evidence
+before adding any timers. Assign ST5d.2d.6 to assess the contribution
+of the override bonus separately from draw variance in these fixtures
+before recommending a change to the scoring rule. Keep target checks
+and action quality separate in ST5e. Preserve normal budgets.

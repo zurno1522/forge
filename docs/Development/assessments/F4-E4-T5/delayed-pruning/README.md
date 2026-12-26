@@ -132,3 +132,35 @@ python3 -B "$STUDY/margins.py" --trace "$TMP/probe.log"
 The parser expects the English card labels and TestNG summary from
 this fixture. Only the final array per option is used. Timing with
 verbose tracing is unsuitable for estimating normal picker cost.
+
+## Draw model
+
+[ST5d.2d.5](../../../learning/Adaptive-Search-Budgeting.md#st5d2d5--draw-distribution-and-expected-repeatability)
+checks the score mapping on the recorded streams, then computes
+choice probabilities for independent uniform draws. Run here with
+JDK 21 and Python 3. No Forge classpath or new match is required.
+
+```bash
+python3 -B margins.py
+java VerifyDraws.java scores.csv
+python3 -B draw_model.py
+python3 -B -m unittest discover
+```
+
+[VerifyDraws.java](VerifyDraws.java) uses the fixture order, sizes
+and random seeds. Each round shuffles the first opponent's library
+before the focal player's. The viewer knows their own hand. The
+library starts with the eligible creatures followed by Forests.
+Different players, visible cards or orderings would require a new check.
+
+[draw_model.py](draw_model.py) counts unordered six-card subsets.
+If there are H hits, the numbers producing zero and one creature
+are C(32−H,6) and H × C(32−H,5). The rest produce two. Across N
+independent rounds, let Z count misses and T count two-creature
+results. Company must satisfy both 2Z < N and 15N + 226(T−Z) > 0.
+For each Z passing the majority test, the code sums the weights of
+all remaining T passing the score test using the binomial recurrence.
+For Company probability p the chance of agreement across two independent
+searches is p² + (1−p)². The calculation uses exact integers up to display.
+The tests independently enumerate all six-card draws, short ordered
+searches, and a longer cap with exact score ties.
