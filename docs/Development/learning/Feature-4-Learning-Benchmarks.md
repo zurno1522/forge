@@ -2426,10 +2426,10 @@ and throughput limit useful sensitivity on a shared PC.
 
 ## F4-E4-T1-ST72 · Distinguish repeated inputs from different blocker trials
 
-**ST72a selected.** Inventory the inputs to each combat prediction
-in attacker selection and evaluation using existing code and
-profiles first. Distinguish mutable blocker lists, opponent changes
-and state changes before designing repeat counters.
+[ST72a complete for forecast inputs and scope](Commander-Runner-Qualification.md#st72a--combat-forecast-inputs-and-measurement-coverage).
+ST72b owns opt-in controller and worker counters on fixed positions.
+Keep request identity separate from effective blocker membership.
+Preserve the original worker totals, disabled path and cleanup.
 
 **Proposed before any optimization.** Follow the ST71 measurement
 design. Reconcile total worker counts and durations, quantify distinct

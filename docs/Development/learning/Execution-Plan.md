@@ -251,8 +251,9 @@ default. [ST5d.2c.7a complete for offline joins](Adaptive-Search-Budgeting.md#st
 [ST5d.2c.7b.2a complete for progress linkage](Adaptive-Search-Budgeting.md#st5d2c7b2a--progress-and-turn-linkage).
 [ST5d.2c.7b.2b complete for live diagnostics](Adaptive-Search-Budgeting.md#st5d2c7b2b--live-advance-profiles).
 [ST5d.2c.8 complete for nested work](Adaptive-Search-Budgeting.md#st5d2c8--inside-attacker-selection-and-state-checks).
-Prioritize F4-E4-T1-ST72a for combat prediction inputs ahead of further
-timing trials. ST5d.2c.9 and .10 retain defender and static work.
+[F4-E4-T1-ST72a complete for forecast coverage](Commander-Runner-Qualification.md#st72a--combat-forecast-inputs-and-measurement-coverage).
+ST72b prioritizes fixed-position counters across controller and worker
+paths before further games. ST5d.2c.9 and .10 retain defender and static work.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.

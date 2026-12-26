@@ -2435,3 +2435,77 @@ random draws and expiration cleanup on controlled fixtures. The
 [existing fidelity tests](../../../forge-gui-desktop/src/test/java/forge/ai/FlatMonteCarloFidelityTest.java)
 exercise danger estimates and copy behavior. They do not prove safe
 reuse across mutations or opponents.
+
+### ST72a · Combat forecast inputs and measurement coverage
+
+**F4-E4-T1-ST72a.** Extend ST71 with the two
+[marked games](Adaptive-Search-Budgeting.md#st5d2c7b2b--live-advance-profiles).
+Run [forecast.py](../assessments/F4-E4-T5/advance-profile/forecast.py)
+with the corresponding local events.txt produced by
+[ReadLive](../assessments/F4-E4-T5/advance-profile/README.md#one-live-diagnostic-pair).
+Count each execution sample strictly between match clock brackets
+with a `ComputerUtil.predictNextCombat` frame once at its outermost
+request. Split out threads with an earlier JFR ThreadStart under
+`AiController.chooseSpellAbilitiesToPlayFromList`. This is a thread
+classification only. The ST5d analysis of waits requires the caller
+and wait as well. Neither profile had an incomplete execution stack.
+
+| Request | 20/2 evaluation | 20/2 other | 2/3 evaluation | 2/3 other |
+| --- | ---: | ---: | ---: | ---: |
+| Board evaluation under defender selection | 182 | 159 | 155 | 90 |
+| Other board evaluation | 118 | 14 | 357 | 17 |
+| Reserving blockers | 15 | 240 | 200 | 107 |
+| Picker risk adjustment | 0 | 18 | 0 | 44 |
+| Effect AI | 0 | 0 | 15 | 0 |
+| Life danger | 0 | 1 | 0 | 1 |
+| Total | 315 | 432 | 727 | 259 |
+
+These are whole-match samples, including forecasts outside
+rollouts. They overlap the advance study. Of 1,733 samples, 691
+(39.9%) were outside identified evaluation threads. A worker-only
+measurement misses a material path. Samples cannot tell how often
+a method ran, whether the same question recurred or how many
+requests ended early.
+
+**What varies at entry.** The following distinctions extend the
+[ST71 source review](Commander-Runner-Qualification.md#combat-prediction-callers-and-state-lifetime) at revision `23a70dcbb85`.
+
+* Board evaluation when the AI is present passes one opponent,
+  serious and checkDiff both true, payment zero and no exclusions.
+  Defender selection skips the loop with fewer than two opponents.
+  Otherwise it requests one rating per opponent. A cached rating
+  can skip prediction. The final defender choice can consume a
+  random draw even when ratings are already available.
+* Reserving blockers starts with candidate exclusions minus possible
+  blockers. Only a non-aggro pilot requests the baseline. The
+  serious flag follows playAggro and checkDiff follows the non-aggro
+  profile flag. A trial adds a non-vigilant card before prediction.
+  A lethal outcome rolls that back and stops. An unfavorable trade
+  can roll back and continue. Accepted exclusions persist. Capture
+  membership at request entry, including the baseline, since the
+  same collection can have different contents by return.
+* Effect AI passes its current options before sorting them, with
+  both flags false. CountersPutAi filters possible blockers against
+  one opponent before a checkDiff query over all opponents. Neither
+  an empty blocker list bypass nor a cached return creates an
+  opponent trial. Picker risk asks about incoming danger and can
+  reverse the roles to measure pressure against one opponent.
+* The defending player, attacking opponent, phase and active player
+  determine present vs next-turn legality. With no attackers the
+  forecast skips blocking. Otherwise AiBlockController removes the
+  supplied exclusions from creatures in play. A null or empty list
+  removes nothing. Different exclusion sets can remove identical
+  blockers. The serious, payment and checkDiff fields affect how
+  each result is consumed and whether later opponents are visited.
+
+**Acceptance and priority.** Checked the two match totals and
+tested nested callers, incomplete stacks and thread scope. No
+equivalence or reuse claim. Prioritize ST72b before replay. Define
+separate opt-in counters for outer requests, actual opponent visits,
+baseline vs trial, and effective blocker changes on the controller
+and evaluation worker paths. Scope any identity to one game copy
+and decision. Distinguish interrupted, empty and nested calls.
+Reconcile the original worker totals and test rollback, equal-size
+swaps, skipped opponents and cleanup on fixed positions before
+measuring overhead. Preserve the existing worker line and disabled
+path. Keep any further live trial conditional on that review.
