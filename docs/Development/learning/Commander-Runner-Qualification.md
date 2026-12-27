@@ -2913,3 +2913,35 @@ and times, chosen defender, subsequent blocks and random stream.
 Alternate order, retain worker-level observations and compare paired
 elapsed differences. Require an unambiguous worker-to-result join.
 This measures the probe on fixed inputs only. No live trials.
+
+**Complete (scoped).** Both [worker runs](../assessments/F4-E4-T1/forecast-inputs/README.md#paired-evaluation-workers)
+passed. Of 128 workers, 32 warmed the two JVMs. All 96 measured
+workers chose the Grizzly Bears' controller twice and used Serra
+Angel to block lethal damage. The next random long matched for each
+seed and game type across both stock orders and both study orders.
+Each of the 24 measured active workers made six rating requests
+and three computations. Three prediction visits included two
+empty visits and one blocker trial. All outer prediction windows
+enclosed the native timer inside the worker duration.
+
+| Game | Stock paired median ms [range] | Recording paired median ms [range] |
+| --- | ---: | ---: |
+| Original | −4.65 [−21.15, 3.89] | −2.85 [−83.37, 9.24] |
+| Rollout copy | +1.01 [−21.36, 29.21] | −1.51 [−16.69, 28.42] |
+
+**Review.** Thirteen study reader tests passed including overlapping
+windows, timing bounds, cache behavior and random divergence.
+All clocks include the evaluation callback. The native worker
+duration excludes thread creation and the controller wait. The
+variation in the stock repeat and wide ranges prevent a claim of
+low overhead or a speedup. The fixture injects a fixed question,
+so it cannot establish the frequency of reuse in games.
+
+### ST72d.7 · Worker CPU time and order effects
+
+**Selected.** Reverse JVM order, retain the paired worker checks
+and measure current-thread CPU and elapsed time for the callback
+workload including recorder aggregation and close. Separate callback
+cost from scheduling effects. Compare both orders to the stock
+repeat, report precision limits and decide whether to keep the
+probe offline. No new gameplay or production instrumentation.

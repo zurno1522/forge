@@ -266,7 +266,8 @@ Defer ST5d.2c.11 pending a state and trigger fidelity study.
 [ST72d.5b complete for payments and costs](Commander-Runner-Qualification.md#st72d5b--copied-declaration-cost-and-fidelity).
 [ST72d.5b.1 complete for random drift](Commander-Runner-Qualification.md#st72d5b1--random-consumption-during-recalculation).
 [ST72d.5c complete for downstream readers](Commander-Runner-Qualification.md#st72d5c--downstream-rating-reuse-and-scheduling).
-Keep PR-024 separate. ST72d.6 measures fixed worker costs before live use.
+[ST72d.6 complete for worker measurements](Commander-Runner-Qualification.md#st72d6--worker-measurement-cost).
+Keep PR-024 separate. ST72d.7 checks CPU cost and order effects.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.

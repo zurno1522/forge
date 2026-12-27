@@ -234,3 +234,30 @@ change. Bypass fails on a stale score during detain. Refresh
 passes both cases. The hook reads the score before combat-specific
 adjustments and checks the actual DetainAi stack. Only this fixture
 uses the stack walker. Do not time it.
+
+## Paired evaluation workers
+
+ST72d.6 uses prepare.py alone. Use the ST72c paired cost commands
+in two fresh dedicated JVMs, running study then stock. Add
+`-Dforge.benchmark.combatTiming=true`, use `forge.ai.WorkerCost`
+instead of ForecastCost and replace the extraction and analysis
+commands after TestNG with the following.
+
+```bash
+    grep -E '^(WORKER_BEGIN|WORKER_END|COMBAT_WORKER_V1) ' "$TMP/$vm.log" > "$TMP/$vm.txt"
+done
+cat "$TMP/study.txt" "$TMP/stock.txt" > "$TMP/worker-cost.txt"
+python3 -B "$STUDY/worker_cost.py" "$TMP/worker-cost.txt"
+```
+
+Only retain successful TestNG runs. WorkerCost enables dedicated
+process containment. The legality callback injects a fixed workload
+on the native evaluation thread. Java checks defender and blocker
+identity before emitting WORKER_END. The beginning marker identifies
+VM, seed, game type, order and recording status. The end repeats
+the key and supplies next random long, lookups, computations,
+blocker trials and outer prediction nanoseconds. A single existing
+worker record must fall between each pair. This association works
+only for this serial fixture. Negative seeds are warmup. Report
+the difference between the active and inactive worker durations
+per seed and the corresponding order difference for stock.
