@@ -11,6 +11,8 @@ import org.mockito.Mockito;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.lang.management.ManagementFactory;
+import java.lang.management.ThreadMXBean;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -18,11 +20,18 @@ import java.util.concurrent.atomic.AtomicReference;
 
 /** One serial, supervised worker between each pair of markers. No policy experiments. */
 public class WorkerCost extends FlatMcTestBase {
+    private static final ThreadMXBean CPU = Boolean.getBoolean("study.cpu")
+            ? ManagementFactory.getThreadMXBean() : null;
+
     private record Result(boolean targeted, boolean repeated, boolean blocked, long next,
                           int lookups, int computed, int trials, long prediction) {}
 
     @Test
     public void pairedWorkers() throws Exception {
+        if (CPU != null) {
+            Assert.assertTrue(CPU.isCurrentThreadCpuTimeSupported() && CPU.isThreadCpuTimeEnabled(),
+                    "callback CPU measurement unavailable");
+        }
         boolean stock = Boolean.getBoolean("study.stock");
         for (var type : List.of(ComputerUtil.class, AiAttackController.class, AiBlockController.class,
                 BenchmarkCombatTiming.class)) {
@@ -77,7 +86,10 @@ public class WorkerCost extends FlatMcTestBase {
                     .filter(SpellAbility::isActivatedAbility).findFirst().orElseThrow());
             ability.setActivatingPlayer(player);
             var observed = new AtomicReference<Result>();
+            long[] duration = new long[2]; // published by the worker Future before the completion marker
             Mockito.doAnswer(invocation -> {
+                long start = CPU == null ? 0 : System.nanoTime();
+                long cpu = CPU == null ? 0 : CPU.getCurrentThreadCpuTime();
                 try (var scope = enabled ? new ForecastStudy(board) : null) {
                     var first = AiAttackController.choosePreferredDefenderPlayer(player, true);
                     var second = AiAttackController.choosePreferredDefenderPlayer(player, true);
@@ -99,6 +111,11 @@ public class WorkerCost extends FlatMcTestBase {
                             lookups, computed, trials, nanos);
                     Assert.assertTrue(observed.compareAndSet(null, result), "repeated legality callback");
                 }
+                if (CPU != null) {
+                    duration[0] = CPU.getCurrentThreadCpuTime() - cpu;
+                    duration[1] = System.nanoTime() - start;
+                    Assert.assertTrue(cpu >= 0 && duration[0] > 0);
+                }
                 return false;
             }).when(ability).canPlay();
             var choose = AiController.class.getDeclaredMethod("chooseSpellAbilitiesToPlayFromList",
@@ -111,8 +128,9 @@ public class WorkerCost extends FlatMcTestBase {
             var r = observed.get();
             Assert.assertNotNull(r);
             Assert.assertTrue(r.targeted && r.repeated && r.blocked, r.toString());
-            System.out.printf("WORKER_END %s %d %d %d %d %d%n",
-                    key, r.next, r.lookups, r.computed, r.trials, r.prediction);
+            System.out.printf("WORKER_END %s %d %d %d %d %d%s%n",
+                    key, r.next, r.lookups, r.computed, r.trials, r.prediction,
+                    CPU == null ? "" : " " + duration[0] + " " + duration[1]);
         } finally {
             if (copy) { board.closeEventObservations(); }
             game.closeEventObservations();

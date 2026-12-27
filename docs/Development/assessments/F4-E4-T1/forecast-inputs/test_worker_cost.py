@@ -1,7 +1,7 @@
 from pathlib import Path
 import unittest
 
-from worker_cost import compare
+from worker_cost import compare, reverse_repeat
 
 
 class WorkerCostReview(unittest.TestCase):
@@ -33,3 +33,31 @@ class WorkerCostReview(unittest.TestCase):
             rows[i] = b" ".join(fields)
             with self.assertRaisesRegex(ValueError, message):
                 compare(rows)
+
+    def test_cpu_window_must_fit_worker_and_cover_prediction(self):
+        rows = Path(__file__).with_name("worker-cpu.txt").read_bytes().splitlines()
+        results = reverse_repeat(rows, self.lines)
+        self.assertEqual(len(results), 128)
+        fields = rows[2].split()
+        duration, elapsed = map(int, (rows[1].split()[5], rows[1].split()[-1]))
+        for cpu, wall in [(0, duration), (duration, duration - 1),
+                          (1, elapsed - 1), (1, duration + 1)]:
+            bad = b" ".join(fields[:-2] + [str(cpu).encode(), str(wall).encode()])
+            with self.assertRaisesRegex(ValueError, "inconsistent callback clocks"):
+                compare(rows[:2] + [bad] + rows[3:], cpu=True)
+
+    def test_replay_requires_reversed_jvms_and_same_experiment(self):
+        rows = Path(__file__).with_name("worker-cpu.txt").read_bytes().splitlines()
+        half = len(rows) // 2
+        with self.assertRaisesRegex(ValueError, "study-first"):
+            reverse_repeat(rows[half:] + rows[:half], self.lines)
+        # Consistent within this replay, divergent from the prior run.
+        changed = []
+        for line in rows:
+            if line.startswith(b"WORKER_END "):
+                fields = line.split()
+                fields[5] = str(int(fields[5]) + 1).encode()
+                line = b" ".join(fields)
+            changed.append(line)
+        with self.assertRaisesRegex(ValueError, "replay changed randomness"):
+            reverse_repeat(changed, self.lines)

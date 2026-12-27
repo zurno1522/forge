@@ -2438,9 +2438,10 @@ and throughput limit useful sensitivity on a shared PC.
 [ST72d.5b.1 complete for random drift](Commander-Runner-Qualification.md#st72d5b1--random-consumption-during-recalculation).
 [ST72d.5c complete for downstream readers](Commander-Runner-Qualification.md#st72d5c--downstream-rating-reuse-and-scheduling).
 [ST72d.6 complete for worker measurements](Commander-Runner-Qualification.md#st72d6--worker-measurement-cost).
-Keep PR-024 separate. ST72d.7 checks CPU cost and order effects.
-ST72d retains worker costs, rating requests versus computations,
-blocker assignments, payment fidelity and timing precision before live use.
+[ST72d.7 complete for callback CPU](Commander-Runner-Qualification.md#st72d7--worker-cpu-time-and-order-effects).
+Keep PR-024 separate and the probe offline. Select ST73a for existing turn evidence.
+ST72d completes fixed comparisons. Live use remains deferred pending
+tighter timing precision and a bounded replay plan.
 
 **Proposed before any optimization.** Follow the ST71 measurement
 design. Reconcile total worker counts and durations, quantify distinct
@@ -2450,7 +2451,7 @@ play. No cache or heuristic change selected.
 
 ## F4-E4-T1-ST73 · Attribute long turns outside search
 
-**Proposed after ST72.** Four turns with no picker calls in the
+**ST73a selected for retained evidence.** Four turns with no picker calls in the
 ST5d.2a workload probe consumed 66.89 seconds. Reconcile phase
 intervals with native turn durations and separate priority sessions,
 combat and residual time. Check existing diagnostics first and

@@ -261,3 +261,23 @@ worker record must fall between each pair. This association works
 only for this serial fixture. Negative seeds are warmup. Report
 the difference between the active and inactive worker durations
 per seed and the corresponding order difference for stock.
+
+## Callback CPU measurement
+
+For ST72d.7 repeat the paired workers in stock then study order
+with `-Dstudy.cpu=true` and a fresh build and homes. Keep the
+earlier reference. On a JVM with current thread CPU time enabled,
+the final two WORKER_END values are elapsed CPU and monotonic wall
+nanoseconds in the legality callback. The worker samples the CPU
+clock inside the wall interval, surrounding the optional scope,
+two defender selections, the block, result capture and close.
+
+```bash
+cat "$TMP/stock.txt" "$TMP/study.txt" > "$TMP/worker-cpu.txt"
+python3 -B "$STUDY/worker_cost.py" --cpu "$TMP/worker-cpu.txt"
+```
+
+Pass a different ST72d.6 worker-cost.txt as the positional argument
+to compare with a local first run. The checker requires the same
+recorded workload and random values across JVM orders. CPU costs
+exclude work on other threads, including concurrent garbage collection.

@@ -1,4 +1,5 @@
 """Join one serial native worker per marker pair before estimating recording cost."""
+from dataclasses import dataclass
 from itertools import product
 from pathlib import Path
 from statistics import median
@@ -11,7 +12,15 @@ VMS = ("stock", "study")
 SEEDS = range(-4, 12)
 
 
-def compare(lines):
+@dataclass(frozen=True)
+class Sample:
+    duration: int
+    draw: int
+    cpu: int = 0
+    wall: int = 0
+
+
+def compare(lines, *, cpu=False):
     pending = worker = None
     results = {}
     draws = {}
@@ -38,7 +47,13 @@ def compare(lines):
             _, vm, seed, game, order, *fields = line.decode("ascii").split()
             if not worker or pending != (vm, int(seed), game, int(order)):
                 raise ValueError("missing worker or mismatched completion")
-            draw, lookups, computed, trials, nanos = map(int, fields)
+            draw, lookups, computed, trials, nanos, *clocks = map(int, fields)
+            if len(clocks) != (2 if cpu else 0):
+                raise ValueError("wrong callback clock mode")
+            if cpu:
+                used, elapsed = clocks
+                if not (0 < used <= elapsed <= worker.duration and max(nanos, worker.elapsed) <= elapsed):
+                    raise ValueError(f"inconsistent callback clocks {pending}")
             if active:
                 if (lookups, computed, trials) != (6, 3, 1) or not worker.elapsed <= nanos <= worker.duration:
                     raise ValueError(f"prediction work or timing disagrees {pending}")
@@ -46,22 +61,47 @@ def compare(lines):
                 raise ValueError("unexpected recording")
             if draws.setdefault((int(seed), game), draw) != draw:
                 raise ValueError(f"worker randomness changed {pending}")
-            results[pending] = worker
+            results[pending] = Sample(worker.duration, draw, *clocks)
             pending = worker = None
     if pending or results.keys() != expected:
         raise ValueError("incomplete worker comparison")
     return results
 
 
-def report(results):
+def reverse_repeat(lines, reference):
+    first = compare(reference)
+    second = compare(lines, cpu=True)
+    for rows, vms in ((first, ("study", "stock")), (second, ("stock", "study"))):
+        expected = [(vm, seed, GAMES[(seed + i) % 2], order)
+                    for vm, seed, i, order in product(vms, SEEDS, range(2), range(2))]
+        if list(rows) != expected:
+            raise ValueError("expected alternating boards, study-first then stock-first")
+    for key in first:
+        if second[key].draw != first[key].draw:
+            raise ValueError(f"CPU replay changed randomness {key}")
+    return second
+
+
+def report(results, metric="duration"):
     for vm, game in product(VMS, GAMES):
-        off = [results[vm, seed, game, seed % 2].duration for seed in range(12)]
-        on = [results[vm, seed, game, 1 - seed % 2].duration for seed in range(12)]
+        off = [getattr(results[vm, seed, game, seed % 2], metric) for seed in range(12)]
+        on = [getattr(results[vm, seed, game, 1 - seed % 2], metric) for seed in range(12)]
         delta = [(b - a) / 1e6 for a, b in zip(off, on)]
-        print(vm, game, "medians ms", median(off) / 1e6, median(on) / 1e6,
+        print(metric, vm, game, "medians ms", median(off) / 1e6, median(on) / 1e6,
               "paired delta ms (median/min/max)", median(delta), min(delta), max(delta))
 
 
 if __name__ == "__main__":
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("worker-cost.txt")
-    report(compare(path.read_bytes().splitlines()))
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("path", type=Path, nargs="?", default=Path(__file__).with_name("worker-cost.txt"))
+    parser.add_argument("--cpu", type=Path)
+    args = parser.parse_args()
+    reference = args.path.read_bytes().splitlines()
+    if args.cpu:
+        rows = reverse_repeat(args.cpu.read_bytes().splitlines(), reference)
+        for metric in ("duration", "wall", "cpu"):
+            report(rows, metric)
+    else:
+        report(compare(reference))

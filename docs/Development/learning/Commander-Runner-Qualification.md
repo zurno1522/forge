@@ -2945,3 +2945,36 @@ workload including recorder aggregation and close. Separate callback
 cost from scheduling effects. Compare both orders to the stock
 repeat, report precision limits and decide whether to keep the
 probe offline. No new gameplay or production instrumentation.
+
+**Complete (scoped).** The [reverse repeat](../assessments/F4-E4-T1/forecast-inputs/README.md#callback-cpu-measurement)
+verified another 128 worker windows, including 32 warmups.
+All next random values matched the earlier run and all defender,
+blocker, rating and legacy timer checks passed. Each cell below
+summarizes twelve paired differences in milliseconds.
+
+| Game | VM | Callback CPU median [range] | Callback wall median | Worker wall median |
+| --- | --- | ---: | ---: | ---: |
+| Original | Stock repeat | +1.06 [−5.75, 18.11] | +1.66 | +1.71 |
+| Original | Recording | −0.84 [−4.81, 5.81] | −2.02 | −1.96 |
+| Rollout copy | Stock repeat | +1.12 [−2.62, 10.13] | +1.44 | +1.05 |
+| Rollout copy | Recording | +0.69 [−1.48, 5.11] | −0.66 | +1.82 |
+
+**Review and gate.** The copy worker elapsed difference changed
+sign between runs. CPU time reduced some spread but variability
+on stock repeats exceeds the observed recording differences. The
+repeat also added clock reads, so it cannot isolate a JVM order
+effect. Fifteen reader tests passed including impossible CPU
+intervals, order changes and mismatched replays. ST72d completes
+the fixed comparisons. Keep the recorder offline. Defer live use
+under ST72 pending tighter precision and a bounded replay plan.
+Retain the PR-024 correctness issue separately. Next inspect
+existing evidence for ST73 before adding any new measurement.
+
+### ST73a · Existing evidence for turns outside search
+
+**Selected under F4-E4-T1-ST73.** Review the original ST5d.2a
+turns 31–33 and 35 in workload90. Reconcile the elapsed total
+and search absence with the retained source. Identify any phase,
+priority, combat and worker intervals available for those exact
+turns. Keep unmatched samples separate. No new games, telemetry,
+default changes or attribution by inference.
