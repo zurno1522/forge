@@ -270,7 +270,8 @@ Defer ST5d.2c.11 pending a state and trigger fidelity study.
 [ST72d.7 complete for callback CPU](Commander-Runner-Qualification.md#st72d7--worker-cpu-time-and-order-effects).
 Keep PR-024 separate and the probe offline.
 [ST73a complete for the original four turns](Commander-Runner-Qualification.md#st73a--existing-evidence-for-turns-outside-search).
-ST73b reviews existing marked games without further play.
+[ST73b complete for marked turns](Commander-Runner-Qualification.md#st73b--recorded-games-with-turn-clocks-and-evaluation-waits).
+ST73c checks priority samples and the mana sorting hypothesis.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.

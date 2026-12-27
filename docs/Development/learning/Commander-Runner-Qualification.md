@@ -3015,3 +3015,43 @@ their progress and JFR clocks. Measure original evaluation waits,
 classify strictly interior execution samples and separate residual
 work. Require reliable joins and preserve unmatched or ambiguous
 time. Do not transfer findings to the unrecorded workload90 game.
+
+**Complete (scoped).** The [reader](../assessments/F4-E4-T1/turn-intervals/turn_profile.py)
+revalidated the two marked V11 games, re-exported their JFR events
+with ReadLive and matched every progress boundary to its clock.
+Both exports also matched the local ST5d.2c.7b.2b text byte for byte.
+Run with JDK 21 on PATH and the two original profile directories in
+20/2 then 2/3 order. [Results and source hashes](../assessments/F4-E4-T1/turn-intervals/marked.json).
+
+| Candidate | No-picker turns | Interior seconds | Single evaluation waits | Attack pool waits | Outside measured waits |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 20/2 | 35/45 | 66.980 | 1,524 in 7.856 s | 25 in 0.048 s | 59.076 s |
+| 2/3 | 36/48 | 51.415 | 1,528 in 12.938 s | 19 in 0.033 s | 38.444 s |
+
+Strictly inside these turn brackets, all original game-thread waits
+matched worker launches. This accounts for 11.8% and 25.2% of
+interior elapsed time. The longest such turn in each recording
+lasted 6.386 and 6.158 seconds. Neither reached the duration of
+the shortest selected ST73a turn. The time outside matched waits
+includes unsampled activity, scheduling and other waits.
+
+| Candidate | Main samples | Priority | Play | Stack | State | Attack | Block | Other | Inside linked evaluation workers |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 20/2 | 3,337 | 1,025 | 244 | 451 | 967 | 446 | 64 | 140 | 396 |
+| 2/3 | 1,950 | 992 | 118 | 179 | 384 | 161 | 3 | 113 | 707 |
+
+**Review.** Exclusive outer action on the original thread determines
+the main categories. No pool worker sample matched. One other-thread
+sample in 2/3 remains unassigned. Counts are samples, separate from
+elapsed time. Seven tests passed for interval and wait boundaries,
+worker identity, nested waits and pooled work. Keep exact phase
+durations open. Prioritize ST73c for the observed priority path
+and the old 20/2 timeout hypothesis before new instrumentation.
+
+### ST73c · Priority samples and the mana sorting hypothesis
+
+**Selected.** Use the same recordings and no-picker windows to
+identify work within priority and its linked evaluation workers.
+Check mana sorting, canUntap and replacement lookups, including
+overlap. Keep the earlier reference timeout and marked runs separate.
+No new games or wall-time attribution from sample counts.

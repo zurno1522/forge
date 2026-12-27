@@ -1,0 +1,123 @@
+"""ST73b. Attribute original thread waits in existing marked no-picker turns."""
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+from outside import HERE, outside, summarize, load_json
+
+PROFILE = HERE.parents[1] / "F4-E4-T5/advance-profile"
+sys.path.insert(0, str(PROFILE))
+from live import read, turn_windows
+
+PHASE = "forge.game.phase.PhaseHandler."
+ACTIONS = {
+    "forge.ai.PlayerControllerAi.chooseSpellAbilityToPlayWithContext": "priority",
+    "forge.ai.PlayerControllerAi.playChosenSpellAbility": "play",
+    "forge.game.zone.MagicStack.resolveStack": "stack",
+    PHASE + "declareAttackersTurnBasedAction": "attack",
+    PHASE + "declareBlockersTurnBasedAction": "block",
+    PHASE + "checkStateBasedEffects": "state",
+    "forge.game.GameAction.checkStateEffects": "state",
+}
+EVAL = "forge.ai.AiController.chooseSpellAbilitiesToPlayFromList"
+ATTACK = "forge.ai.AiAttackController.declareAttackers"
+
+
+def main_action(frames):
+    if "INCOMPLETE" in frames:
+        return "incomplete"
+    # Attribute nested state checks to the outer operation on the game thread.
+    return next((ACTIONS[f] for f in reversed(frames) if f in ACTIONS), "other")
+
+
+def measure(data, turn, thread):
+    waits = Counter()
+    samples = Counter()
+    linked = {}
+    previous = turn.start
+    for event in sorted(data["forge.EvaluationWait"]):
+        if event.thread != thread or event.end <= turn.start or event.begin >= turn.end:
+            continue
+        if not turn.start < event.begin <= event.end < turn.end or event.begin < previous:
+            raise ValueError("overlapping or unbounded game-thread wait")
+        previous = event.end
+        ident, copied, returned = event.fields[:3]
+        pool = ident == "-1"
+        role = "attack" if pool else "evaluation"
+        frame = ATTACK if pool else EVAL
+        starts = [s for s in data["jdk.ThreadStart"] if turn.start < s.begin < event.end
+                  and s.fields[0] == str(thread) and frame in s.fields
+                  and (event.begin < s.begin if pool else str(s.thread) == ident)]
+        if copied != "false" or returned != "true" or not starts or (not pool and len(starts) != 1):
+            waits["unmatched"] += 1
+            waits["unmatchedNanos"] += event.end - event.begin
+            continue
+        waits[role] += 1
+        waits[role + "Nanos"] += event.end - event.begin
+        for launch in starts:
+            if launch.thread in linked:
+                raise ValueError("duplicate worker association")
+            linked[launch.thread] = (max(launch.begin, event.begin), event.end, role)
+    for sample in data["jdk.ExecutionSample"]:
+        if not turn.start < sample.begin < turn.end:
+            continue
+        if sample.thread == thread:
+            samples["main." + main_action(sample.fields)] += 1
+        elif sample.thread in linked and linked[sample.thread][0] < sample.begin < linked[sample.thread][1]:
+            samples["worker." + linked[sample.thread][2]] += 1
+        else:
+            samples["otherThread"] += 1
+    inner = turn.end - turn.start
+    return dict(interiorNanos=inner, waits=dict(waits), samples=dict(samples),
+                residualNanos=inner - waits["attackNanos"] - waits["evaluationNanos"])
+
+
+def audit(root):
+    report = summarize(load_json(root / "plan.json"), root / "runs")
+    known, = (a for a in load_json(PROFILE / "live-results.json")
+              if "jfrSha256" in a and a["planDigest"] == report["planDigest"])
+    game, = (g for g in report["games"] if g["id"] == known["slot"])
+    progress = game["progress"]
+    folder = root / "runs" / known["planDigest"] / known["slot"]
+    raw = (folder / "progress.jsonl").read_bytes()
+    recording = root / "run.jfr"
+    if (game["status"] != "NORMAL" or not progress["finalSearchVerified"] or progress["partialTailBytes"]
+            or progress["progressSha256"] != known["progressSha256"]
+            or hashlib.sha256(raw).hexdigest() != known["progressSha256"]
+            or hashlib.sha256(recording.read_bytes()).hexdigest() != known["jfrSha256"]
+            or load_json(folder / "attempt.json")["childSha256"] != known["childSha256"]):
+        raise ValueError("profile inputs changed")
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "events.txt"
+        with path.open("wb") as output:
+            subprocess.run(["java", str(PROFILE / "ReadLive.java"), str(recording)], stdout=output, check=True)
+        data = read(path)
+    rows = [json.loads(line) for line in raw.splitlines()]
+    turns = turn_windows(rows, data["forge.Clock"])
+    thread, = {e.thread for e in data["forge.Clock"]}
+    results = []
+    for turn, a, b in zip(turns, rows[:-1], rows[1:], strict=True):
+        interval = outside(a, b)
+        if interval is None:
+            continue
+        metrics = measure(data, turn, thread)
+        results.append(dict(turn=turn.number, seat=a["seat"], elapsedNanos=interval["elapsedNanos"],
+                            priorityCalls=sum(interval["priorityCallsBySeat"]), **metrics))
+    totals = {k: sum(t[k] for t in results)
+              for k in ("elapsedNanos", "interiorNanos", "priorityCalls", "residualNanos")}
+    for key in ("waits", "samples"):
+        counts = Counter()
+        for t in results:
+            counts.update(t[key])
+        totals[key] = dict(sorted(counts.items()))
+    return dict(slot=known["slot"], turns=len(turns), noPicker=len(results),
+                progressSha256=known["progressSha256"], jfrSha256=known["jfrSha256"], totals=totals,
+                longest=max(results, key=lambda t: t["elapsedNanos"]))
+
+
+if __name__ == "__main__":
+    print(json.dumps([audit(Path(root)) for root in sys.argv[1:]], indent=2, sort_keys=True))

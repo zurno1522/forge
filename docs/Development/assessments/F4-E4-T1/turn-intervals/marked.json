@@ -1,0 +1,109 @@
+[
+  {
+    "jfrSha256": "3bcd4be01eb214da5acc9fed63246ffab8e109c9def7046ebe529c26ed8dab77",
+    "longest": {
+      "elapsedNanos": 6386394249,
+      "interiorNanos": 6386391415,
+      "priorityCalls": 88,
+      "residualNanos": 5558543066,
+      "samples": {
+        "main.attack": 32,
+        "main.block": 5,
+        "main.other": 6,
+        "main.play": 15,
+        "main.priority": 125,
+        "main.stack": 43,
+        "main.state": 93,
+        "worker.evaluation": 49
+      },
+      "seat": 1,
+      "turn": 31,
+      "waits": {
+        "attack": 1,
+        "attackNanos": 2821177,
+        "evaluation": 78,
+        "evaluationNanos": 825027172
+      }
+    },
+    "noPicker": 35,
+    "progressSha256": "727b4f5bc0f352703a431705257d75a3ca7abed0f679638c19db61a8176b9bee",
+    "slot": "20/2/candidate",
+    "totals": {
+      "elapsedNanos": 66980080749,
+      "interiorNanos": 66979924536,
+      "priorityCalls": 1739,
+      "residualNanos": 59076134160,
+      "samples": {
+        "main.attack": 446,
+        "main.block": 64,
+        "main.other": 140,
+        "main.play": 244,
+        "main.priority": 1025,
+        "main.stack": 451,
+        "main.state": 967,
+        "worker.evaluation": 396
+      },
+      "waits": {
+        "attack": 25,
+        "attackNanos": 47572063,
+        "evaluation": 1524,
+        "evaluationNanos": 7856218313
+      }
+    },
+    "turns": 45
+  },
+  {
+    "jfrSha256": "469fcde0c7f112508ce490d53f7182c0ce54efc15c2d3dc47ed6479f8aed3c65",
+    "longest": {
+      "elapsedNanos": 6158120620,
+      "interiorNanos": 6158117418,
+      "priorityCalls": 114,
+      "residualNanos": 5581347436,
+      "samples": {
+        "main.attack": 48,
+        "main.block": 1,
+        "main.other": 6,
+        "main.play": 16,
+        "main.priority": 169,
+        "main.stack": 34,
+        "main.state": 80,
+        "worker.evaluation": 32
+      },
+      "seat": 1,
+      "turn": 45,
+      "waits": {
+        "attack": 1,
+        "attackNanos": 834841,
+        "evaluation": 95,
+        "evaluationNanos": 575935141
+      }
+    },
+    "noPicker": 36,
+    "progressSha256": "8481f6b2e6e6cc614ce67f294a6ff54742d90b5e086b64c5c701a51d7cdec32d",
+    "slot": "2/3/candidate",
+    "totals": {
+      "elapsedNanos": 51415099223,
+      "interiorNanos": 51414972821,
+      "priorityCalls": 1715,
+      "residualNanos": 38443897955,
+      "samples": {
+        "main.attack": 161,
+        "main.block": 3,
+        "main.other": 113,
+        "main.play": 118,
+        "main.priority": 992,
+        "main.stack": 179,
+        "main.state": 384,
+        "otherThread": 1,
+        "worker.evaluation": 707
+      },
+      "waits": {
+        "attack": 19,
+        "attackNanos": 33162268,
+        "evaluation": 1528,
+        "evaluationNanos": 12937912598
+      }
+    },
+    "turns": 48
+  }
+]
