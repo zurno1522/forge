@@ -2455,7 +2455,8 @@ play. No cache or heuristic change selected.
 [ST73b complete for marked turns](Commander-Runner-Qualification.md#st73b--recorded-games-with-turn-clocks-and-evaluation-waits).
 [ST73c complete for the timeout hypothesis](Commander-Runner-Qualification.md#st73c--priority-samples-and-the-mana-sorting-hypothesis).
 [ST73d complete for replacement callers](Commander-Runner-Qualification.md#st73d--callers-of-replacement-lookup).
-ST73e checks repeated land entry questions on fixed hands.
+[ST73e complete for repeated entry checks](Commander-Runner-Qualification.md#st73e--repeated-land-entry-questions).
+ST73f checks disposable single-choice reuse.
 Four turns with no picker calls in the
 ST5d.2a workload probe consumed 66.89 seconds. Reconcile phase
 intervals with native turn durations and separate priority sessions,

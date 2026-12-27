@@ -3117,3 +3117,35 @@ tap answers and subsequent random draw with stock controls. Include
 a conditional entry and a changed board. Identify side effects and
 scope limits before any reuse proposal. No production cache or
 gameplay changes.
+
+**Complete (scoped).** Two [fixed-hand builds](../assessments/F4-E4-T1/turn-intervals/README.md#land-entry-questions)
+each passed 41 TestNG tests. All six [land selections](../assessments/F4-E4-T1/turn-intervals/land-questions.txt)
+matched stock by index, tap mask and next random long. The three-turn
+planner queries the predicate for deduplication, then again to add
+a source, including recursive future choices. When no plan wins
+the margin, the controller can ask once more per land.
+
+| Land objects | Planner calls per choice | Fallback without Forest | Fallback with Forest |
+| ---: | ---: | ---: | ---: |
+| 2 | 8 | 0 | 2 |
+| 3 | 30 | 3 | 3 |
+| 4 | 49 | 4 | 4 |
+
+**Review.** All 190 answers agreed within each choice by card
+identity. The same Hinterland Harbor changed from tapped to untapped
+after a Forest entered. Two Forests remained distinct. Every choice
+selected Harbor, limiting coverage. ReplacementHandler's entry
+probe creates a last-known copy, recomputes static abilities and
+can write stored keywords and replacements back to the card.
+AiController also sets an activating player. Matching booleans
+alone cannot prove safe reuse. Never share across decisions.
+
+### ST73f · Single-choice land reuse experiment
+
+**Selected.** Try a lazy identity map limited to one invocation
+of chooseBestLandToPlay in a disposable build. Keep the source
+predicate, order, legal candidate list and fallback logic. Compare
+against stock for conditional entry, duplicate basics, clearly
+preferred alternatives and actual battlefield entry. Check land
+identity, paid land drop, tap state, random sequence and number of
+computations. No production change or live trial.
