@@ -77,11 +77,30 @@ def subwork(group, frames):
     return None
 
 
+def defender_branch(frames):
+    """Follow the forecast initiated by this defender rating, ignoring nested questions."""
+    choice = "forge.ai.AiAttackController.choosePreferredDefenderPlayer"
+    prefix = "forge.ai.ComputerUtil."
+    path = list(reversed(frames))
+    path = path[path.index(choice) + 1:]
+    if not path or path[0] != prefix + "evaluateBoardPosition":
+        return "otherDefender"
+    compute = prefix + "evaluateBoardPositionChanged"
+    if compute not in path:
+        return "boardLookup"
+    forecast = path[path.index(compute) + 1:]
+    if forecast[:2] != [prefix + "predictNextCombatsRemainingLife", prefix + "predictNextCombat"]:
+        return "boardOnly"
+    if forecast[2:4] == [prefix + "buildPredictedCombat", "forge.ai.AiBlockController.assignBlockersForCombat"]:
+        return "boardBlocking"
+    return "boardPredictionOther"
+
+
 def analyze(identity, bounds, mode, data):
     first, last = bounds
     start, end, thread = first.end, last.begin, first.thread
     samples = [e for e in data["jdk.ExecutionSample"] if start < e.begin < end]
-    counts, detail = Counter(), Counter()
+    counts, detail, branches = Counter(), Counter(), Counter()
     for sample in samples:
         if sample.thread == thread:
             if "INCOMPLETE" in sample.fields:
@@ -98,6 +117,8 @@ def analyze(identity, bounds, mode, data):
             sub = subwork(group, sample.fields)
             if sub:
                 detail[sub] += 1
+                if sub == "chooseDefender":
+                    branches[defender_branch(sample.fields)] += 1
     parks = sum(overlap(e, start, end) for e in data["jdk.ThreadPark"] if e.thread == thread)
     gc = sum(overlap(e, start, end) for e in data["jdk.GCPhasePause"])
     workers = Counter()
@@ -131,8 +152,11 @@ def analyze(identity, bounds, mode, data):
                 and "INCOMPLETE" not in e.fields for e in samples)
     workers["otherThreadSamples"] = sum(e.thread != thread for e in samples) - sum(
         workers[k + "Samples"] for k in ("eval", "attack"))
-    return dict(identity=list(identity), mode=mode, duration=last.offset - first.offset,
+    result = dict(identity=list(identity), mode=mode, duration=last.offset - first.offset,
                 caller=dict(counts), detail=dict(detail), parks=parks, gc=gc, workers=dict(workers))
+    if branches:
+        result["branches"] = dict(branches)
+    return result
 
 
 def report(directory):

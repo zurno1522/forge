@@ -251,6 +251,9 @@
           "attackSamples": 0,
           "otherThreadSamples": 0
         },
+        "branches": {
+          "boardBlocking": 1
+        },
         "limitExcess": 0,
         "turnExcess": 0
       },
@@ -524,6 +527,9 @@
           "attackSamples": 0,
           "otherThreadSamples": 0
         },
+        "branches": {
+          "boardBlocking": 1
+        },
         "limitExcess": 0,
         "turnExcess": 0
       },
@@ -688,6 +694,10 @@
           "attackSamples": 0,
           "otherThreadSamples": 0
         },
+        "branches": {
+          "boardBlocking": 2,
+          "boardOnly": 1
+        },
         "limitExcess": 0,
         "turnExcess": 0
       },
@@ -723,6 +733,10 @@
           "attackStarts": 2,
           "attackSamples": 0,
           "otherThreadSamples": 0
+        },
+        "branches": {
+          "boardBlocking": 4,
+          "boardOnly": 1
         },
         "limitExcess": 0,
         "turnExcess": 0
@@ -760,6 +774,10 @@
           "attackStarts": 2,
           "attackSamples": 0,
           "otherThreadSamples": 0
+        },
+        "branches": {
+          "boardOnly": 1,
+          "boardBlocking": 4
         },
         "limitExcess": 0,
         "turnExcess": 0
@@ -912,6 +930,9 @@
           "attackStarts": 1,
           "attackSamples": 0,
           "otherThreadSamples": 0
+        },
+        "branches": {
+          "boardBlocking": 4
         },
         "limitExcess": 0,
         "turnExcess": 0
@@ -1112,6 +1133,10 @@
           "attackSamples": 0,
           "otherThreadSamples": 0
         },
+        "branches": {
+          "boardBlocking": 5,
+          "boardPredictionOther": 1
+        },
         "limitExcess": 0,
         "turnExcess": 0
       },
@@ -1146,6 +1171,9 @@
           "attackStarts": 2,
           "attackSamples": 0,
           "otherThreadSamples": 0
+        },
+        "branches": {
+          "boardBlocking": 3
         },
         "limitExcess": 63975117,
         "turnExcess": 0
@@ -1345,6 +1373,9 @@
           "attackSamples": 0,
           "otherThreadSamples": 0
         },
+        "branches": {
+          "boardBlocking": 1
+        },
         "limitExcess": 0,
         "turnExcess": 0
       },
@@ -1404,6 +1435,10 @@
           "attackStarts": 2,
           "attackSamples": 0,
           "otherThreadSamples": 0
+        },
+        "branches": {
+          "boardOnly": 1,
+          "boardBlocking": 7
         },
         "limitExcess": 32348367,
         "turnExcess": 0

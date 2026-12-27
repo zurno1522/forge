@@ -6,7 +6,7 @@ import unittest
 from attribute import PHASE, PICKER
 from check import Marker
 from linkage import Turn
-from live import Event, analyze, read, subwork, turn_windows
+from live import Event, analyze, defender_branch, read, subwork, turn_windows
 
 
 class LiveAttributionTest(unittest.TestCase):
@@ -84,3 +84,17 @@ class LiveAttributionTest(unittest.TestCase):
         self.assertEqual(subwork("state", [static, state]), "staticChecks")
         self.assertEqual(subwork("state", [state, static, state]), "otherState")
         self.assertEqual(subwork("state", [static, "forge.game.Game.fireEvent", state]), "otherState")
+
+    def test_defender_rating_requires_a_direct_forecast_before_counting_blocker_work(self):
+        prefix = "forge.ai.ComputerUtil."
+        choice = [prefix + "evaluateBoardPosition",
+                  "forge.ai.AiAttackController.choosePreferredDefenderPlayer"]
+        rating = [prefix + "evaluateBoardPositionChanged"] + choice
+        forecast = [prefix + "buildPredictedCombat", prefix + "predictNextCombat",
+                    prefix + "predictNextCombatsRemainingLife"] + rating
+        block = ["forge.ai.AiBlockController.assignBlockersForCombat"] + forecast
+        self.assertEqual(defender_branch(choice), "boardLookup")
+        self.assertEqual(defender_branch(block), "boardBlocking")
+        self.assertEqual(defender_branch(forecast), "boardPredictionOther")
+        self.assertEqual(defender_branch(block + ["forge.ai.CreatureEvaluator.evaluateCreature"] + rating),
+                         "boardOnly")

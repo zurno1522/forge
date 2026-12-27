@@ -2429,7 +2429,8 @@ and throughput limit useful sensitivity on a shared PC.
 [ST72a complete for forecast inputs and scope](Commander-Runner-Qualification.md#st72a--combat-forecast-inputs-and-measurement-coverage).
 [ST72b complete for fixed counters](Commander-Runner-Qualification.md#st72b--fixed-combat-prediction-counters).
 [ST72c complete for fixed overhead](Commander-Runner-Qualification.md#st72c--fixed-forecast-measurement-cost).
-ST72d retains worker costs, payment fidelity and timing precision before live use.
+ST72d retains worker costs, rating requests versus computations,
+blocker assignments, payment fidelity and timing precision before live use.
 
 **Proposed before any optimization.** Follow the ST71 measurement
 design. Reconcile total worker counts and durations, quantify distinct
@@ -2527,6 +2528,7 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    [ST5d.2c.7b.2a complete for progress linkage](Adaptive-Search-Budgeting.md#st5d2c7b2a--progress-and-turn-linkage).
    [ST5d.2c.7b.2b complete for live diagnostics](Adaptive-Search-Budgeting.md#st5d2c7b2b--live-advance-profiles).
    [ST5d.2c.8 complete for nested work](Adaptive-Search-Budgeting.md#st5d2c8--inside-attacker-selection-and-state-checks).
-   ST5d.2c.9 and .10 retain defender choice and static recalculation after ST72a.
+   [ST5d.2c.9 complete for defender selection](Adaptive-Search-Budgeting.md#st5d2c9--defender-selection-inside-advances).
+   ST5d.2c.10 checks static recalculation on existing evidence.
    ST5d.2d covers depth and
    position-based allocation. ST5e owns matched trials and cross-deck validation.

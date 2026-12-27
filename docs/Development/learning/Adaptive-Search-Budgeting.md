@@ -2498,3 +2498,50 @@ candidate list during iteration. Review defender selection as a
 separate path under ST5d.2c.9. ST5d.2c.10 owns an inventory of
 static recalculation callers and invalidation requirements. No
 cache, shortcut, additional live pair or new allowance selected.
+
+### ST5d.2c.9 · Defender selection inside advances
+
+**F4-E4-T5 scope.** Reconcile the 37 defender samples from ST5d.2c.8
+against the retained marked games. Separate board evaluation,
+combat forecasting and blocker assignments from the final choice.
+Inspect cache scope, decision inputs and random tie handling before
+recommending any change. Exclude replay and heuristic modifications.
+
+**Complete for the two marked games.** Reprocessed the original
+[intervals](../assessments/F4-E4-T5/advance-profile/live-results.json)
+with the [caller reader](../assessments/F4-E4-T5/advance-profile/live.py).
+Each setup sample entered evaluateBoardPosition and reached
+evaluateBoardPositionChanged. Count the direct remaining-life
+prediction under that rating only. A nested prediction under a
+different scoring operation has a different owner.
+
+| Slot | Setup samples | Assigning predicted blockers | Other prediction | Other board work |
+| --- | ---: | ---: | ---: | ---: |
+| 20/2 | 15 | 12 | 0 | 3 |
+| 2/3 | 22 | 20 | 1 | 1 |
+| Of which late in 2/3 | 11 | 10 | 0 | 1 |
+
+The other prediction checked whether an opponent could attack next
+turn. In both games the largest sampled cost during defender choice
+was predicting how the AI would block an opponent's attack. These
+samples do not measure cache hit rates. Faster paths can go unsampled.
+
+**Source review.** AiAttackController chooses a preferred player
+during construction. With at least two opponents it asks for one
+rating each. Beyond board position it considers low life, monarch,
+initiative and loss restrictions. The final draw among players
+within ten plus turn number of the best score can consume randomness.
+Actual attack declaration can target a planeswalker or battle.
+ComputerUtil caches a rating by AI and opponent identity. AiController
+clears the shared cache on entering chooseSpellAbilityToPlayImpl.
+The key lacks a board revision. Skipping a rating or reusing a
+defender across mutations could affect both risk and downstream
+randomness. These profiles cannot establish an incorrect cached hit.
+
+**Review and priority.** All 26 reader tests passed including a
+nested forecast under unrelated creature scoring. All previous
+interval fields and counts reconciled. Extend ST72d's proposed
+measurement to distinguish board rating requests, computations,
+and blocker assignments before any reuse trial. ST5d.2c.10 next
+checks direct static work, its invalidation points and the effect
+of trigger resets on repeated state checks. Keep defaults unchanged.
