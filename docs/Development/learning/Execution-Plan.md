@@ -253,8 +253,9 @@ default. [ST5d.2c.7a complete for offline joins](Adaptive-Search-Budgeting.md#st
 [ST5d.2c.8 complete for nested work](Adaptive-Search-Budgeting.md#st5d2c8--inside-attacker-selection-and-state-checks).
 [F4-E4-T1-ST72a complete for forecast coverage](Commander-Runner-Qualification.md#st72a--combat-forecast-inputs-and-measurement-coverage).
 [ST72b complete for fixed counters](Commander-Runner-Qualification.md#st72b--fixed-combat-prediction-counters).
-ST72c measures overhead and behavior on fixed positions before any
-live use. ST5d.2c.9 and .10 retain defender and static work.
+[ST72c complete for fixed overhead](Commander-Runner-Qualification.md#st72c--fixed-forecast-measurement-cost).
+Keep live counters deferred under ST72d. ST5d.2c.9 and .10 review
+defender selection and static recalculation on existing evidence.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.

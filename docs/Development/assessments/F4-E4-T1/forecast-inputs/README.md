@@ -50,3 +50,38 @@ the distinct counts. Nested requests are counted separately.
 Visit depth follows the worker timer, which may have already closed
 when scoring asks another question. No game object is retained by
 the resulting measurements.
+
+## Paired cost check
+
+For ST72c compile the test sources and generated hooks together
+as above. Use the same JDK and original CP. From forge-gui-desktop
+run the following with two fresh homes.
+
+```bash
+for vm in stock study; do
+    mkdir "$TMP/$vm-home"
+    if [ "$vm" = stock ]; then
+        paths="$CP:$TMP/classes"
+        stock=true
+    else
+        paths="$TMP/classes:$CP"
+        stock=false
+    fi
+    timeout 240 java -Xmx1g -Duser.home="$TMP/$vm-home" -Dstudy.stock="$stock" \
+        -Djava.awt.headless=true -cp "$paths" org.testng.TestNG -d "$TMP/$vm-results" \
+        -testclass forge.ai.ForecastCost > "$TMP/$vm.log" 2>&1
+    grep '^COST ' "$TMP/$vm.log" | sed "s/^/$vm /" > "$TMP/$vm.txt"
+done
+cat "$TMP/stock.txt" "$TMP/study.txt" > "$TMP/cost.txt"
+python3 -B "$STUDY/cost.py" "$TMP/cost.txt"
+```
+
+Recheck [the retained observations](cost.txt) with `python3 -B cost.py`.
+Each row lists VM, COST, seed index (add 29100), life, order, recording
+flag, free attacker and subsequent blocker bit masks, first random long
+after selection, request and visit counts, and elapsed nanoseconds.
+Bits 0 to 2 represent Rumbling Baloth, Centaur Courser and Grizzly Bears.
+The last two counts are unavailable with recording off and encoded as
+zero. Six negative seed indices warm each VM. The two stock calls per
+board and seed measure repeat variation in the same order as the
+corresponding unrecorded and recorded study calls.

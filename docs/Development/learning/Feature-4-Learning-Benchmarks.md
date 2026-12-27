@@ -2428,7 +2428,8 @@ and throughput limit useful sensitivity on a shared PC.
 
 [ST72a complete for forecast inputs and scope](Commander-Runner-Qualification.md#st72a--combat-forecast-inputs-and-measurement-coverage).
 [ST72b complete for fixed counters](Commander-Runner-Qualification.md#st72b--fixed-combat-prediction-counters).
-ST72c owns the fixed-position overhead and behavioral comparison.
+[ST72c complete for fixed overhead](Commander-Runner-Qualification.md#st72c--fixed-forecast-measurement-cost).
+ST72d retains worker costs, payment fidelity and timing precision before live use.
 
 **Proposed before any optimization.** Follow the ST71 measurement
 design. Reconcile total worker counts and durations, quantify distinct

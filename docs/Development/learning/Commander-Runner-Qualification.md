@@ -2552,3 +2552,44 @@ Production classes, timing logs, budgets and choices are unchanged.
 ST72c next compares seeded fixed positions with recording enabled,
 inactive hooks and the stock build. Check decisions and subsequent
 random draws, quantify cost and keep live measurement conditional.
+
+### ST72c · Fixed forecast measurement cost
+
+**F4-E4-T1-ST72c scope.** Compare stock classes and the disposable
+build on two four-player boards. Alternate recording order within
+each seed in the disposable build and repeat both orders without
+hooks in stock. Check identical reserve decisions, subsequent block
+assignments and the next random draw. Include counter aggregation
+and cleanup in the measurement. Report paired spread and keep
+worker throughput, near-deadline play and live claims out of scope.
+
+**Complete for the controlled comparison.** [Fixture, retained observations and checker](../assessments/F4-E4-T1/forecast-inputs/README.md#paired-cost-check).
+Two fresh JVMs, each with 24 warmup and 48 measured decisions.
+Checked class origins. For each life total compare the two calls
+per seed with order alternating over 12 seeds. Both stock calls
+use unmodified Forge. The study pairs compare hooks inactive with
+recording active. Measure from attack controller construction
+through reserve selection, counter aggregation and cleanup.
+
+| Life | VM | Median paired change ms [range] | Median paired change % [range] |
+| ---: | --- | ---: | ---: |
+| 2 | Stock repeat | +0.13 [−2.84, 7.16] | +0.6 [−20.1, 53.0] |
+| 2 | Study | +1.93 [−48.16, 49.53] | +19.7 [−84.8, 457.5] |
+| 20 | Stock repeat | −0.90 [−85.31, 17.79] | −4.3 [−83.4, 79.8] |
+| 20 | Study | +1.57 [−17.55, 11.01] | +5.7 [−53.8, 127.2] |
+
+All 24 positions preserved the reserve mask, next random long and
+subsequent blocking mask across both stock and both study conditions.
+At two life all 12 kept a Bear back. At 20 life eight released all
+three attackers and four released only the Baloth. Each observation
+saw seven requests. Opponent visits fell from 15 at 20 life to 13
+at two life. Both cases made the same number of requests.
+
+**Review.** Both TestNG processes passed. Two additional tests
+reject changed choices, changed random draws and incomplete pairs.
+Warmup and VM variability limit interpretation. A median near two
+milliseconds does not bound perturbation of a live deadline. Keep
+counters offline. Worker overhead, payment-sensitive positions and
+repeated trials with tighter timing control remain ST72d prerequisites
+for a proposed live probe. ST5d.2c.9 and .10 can proceed with
+existing profiles and code first.
