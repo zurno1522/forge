@@ -5,6 +5,11 @@
       "elapsedNanos": 6386394249,
       "evaluation": {
         "blockerBonus": 3,
+        "caller.forge.ai.ComputerUtilCombat.isCombatDamagePrevented": 8,
+        "caller.forge.ai.ComputerUtilMana.groupSourcesByManaColor": 1,
+        "caller.forge.game.card.Card.canTap": 2,
+        "caller.forge.game.card.Card.canUntap": 4,
+        "caller.forge.game.player.Player.cantLoseCheck": 4,
         "complete": 49,
         "replacement": 19,
         "score": 1,
@@ -14,6 +19,8 @@
       },
       "interiorNanos": 6386391415,
       "priority": {
+        "caller.forge.ai.AiController.landEntersTapped": 29,
+        "caller.forge.game.card.Card.canTap": 11,
         "complete": 125,
         "replacement": 40
       },
@@ -45,6 +52,15 @@
       "elapsedNanos": 66980080749,
       "evaluation": {
         "blockerBonus": 9,
+        "caller.forge.ai.ComputerUtil.isETBprevented": 8,
+        "caller.forge.ai.ComputerUtilCombat.canAttackNextTurn": 5,
+        "caller.forge.ai.ComputerUtilCombat.isCombatDamagePrevented": 31,
+        "caller.forge.ai.ComputerUtilMana.groupSourcesByManaColor": 3,
+        "caller.forge.ai.ComputerUtilMana.predictManaReplacement": 1,
+        "caller.forge.game.card.Card.canTap": 55,
+        "caller.forge.game.card.Card.canUntap": 28,
+        "caller.forge.game.player.Player.cantLoseCheck": 29,
+        "caller.forge.game.spellability.Spell.isCounterableBy": 2,
         "complete": 396,
         "replacement": 162,
         "score": 7,
@@ -54,6 +70,9 @@
       },
       "interiorNanos": 66979924536,
       "priority": {
+        "caller.forge.ai.AiController.landEntersTapped": 171,
+        "caller.forge.game.card.Card.canTap": 80,
+        "caller.forge.game.card.Card.canUntap": 6,
         "complete": 1025,
         "replacement": 257,
         "untap": 6
@@ -85,6 +104,9 @@
       "elapsedNanos": 6158120620,
       "evaluation": {
         "blockerBonus": 1,
+        "caller.forge.ai.ComputerUtilCombat.isCombatDamagePrevented": 1,
+        "caller.forge.game.card.Card.canTap": 2,
+        "caller.forge.game.card.Card.canUntap": 9,
         "complete": 32,
         "replacement": 12,
         "score": 4,
@@ -94,6 +116,8 @@
       },
       "interiorNanos": 6158117418,
       "priority": {
+        "caller.forge.ai.AiController.landEntersTapped": 41,
+        "caller.forge.game.card.Card.canTap": 6,
         "complete": 169,
         "replacement": 47
       },
@@ -125,6 +149,14 @@
       "elapsedNanos": 51415099223,
       "evaluation": {
         "blockerBonus": 17,
+        "caller.forge.ai.ComputerUtilCombat.canAttackNextTurn": 11,
+        "caller.forge.ai.ComputerUtilCombat.isCombatDamagePrevented": 67,
+        "caller.forge.ai.ComputerUtilMana.groupSourcesByManaColor": 3,
+        "caller.forge.ai.ComputerUtilMana.predictManaReplacement": 3,
+        "caller.forge.game.card.Card.canTap": 65,
+        "caller.forge.game.card.Card.canUntap": 75,
+        "caller.forge.game.player.Player.cantLoseCheck": 32,
+        "caller.forge.game.spellability.Spell.isCounterableBy": 2,
         "complete": 707,
         "replacement": 258,
         "score": 18,
@@ -134,6 +166,11 @@
       },
       "interiorNanos": 51414972821,
       "priority": {
+        "caller.forge.ai.AiController.landEntersTapped": 160,
+        "caller.forge.game.card.Card.canTap": 69,
+        "caller.forge.game.card.Card.canUntap": 2,
+        "caller.forge.game.player.Player.cantLoseCheck": 2,
+        "caller.forge.game.spellability.Spell.isCounterableBy": 1,
         "complete": 992,
         "replacement": 234,
         "untap": 2

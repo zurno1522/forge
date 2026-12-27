@@ -62,3 +62,12 @@ class PriorityPaths(unittest.TestCase):
         self.assertEqual(priority_path(list(reversed(path)))["sortScoreUntapReplacement"], 0)
         self.assertEqual(priority_path([BONUS, *path[:-1]])["fromBlockerBonus"], 0)
         self.assertEqual(priority_path(["INCOMPLETE", *path]), {"incomplete": 1})
+
+    def test_innermost_replacement_skips_handler_helpers_and_preserves_missing_callers(self):
+        from turn_profile import REPLACE, UNTAP, priority_path
+        helper = "forge.game.replacement.ReplacementHandler.cantHappenCheck"
+        nested = priority_path([REPLACE, helper, UNTAP, REPLACE, "forge.ai.AiController.landEntersTapped"])
+        self.assertEqual(nested["repeatedLookupFrame"], 1)
+        self.assertEqual(nested["caller." + UNTAP], 1)
+        self.assertEqual(sum(v for k, v in nested.items() if k.startswith("caller.")), 1)
+        self.assertEqual(priority_path([REPLACE, helper])["caller.unknown"], 1)

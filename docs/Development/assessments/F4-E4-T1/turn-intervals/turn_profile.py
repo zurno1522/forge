@@ -50,6 +50,14 @@ def priority_path(frames):
                           ("replacement", REPLACE), ("blockerBonus", BONUS)):
         if method in frames:
             result[label] += 1
+    if REPLACE in frames:
+        # ReadLive emits leaf first and omits non-Forge frames. Attribute the innermost lookup.
+        handler = REPLACE.rsplit(".", 1)[0]
+        outer = frames[frames.index(REPLACE) + 1:]
+        caller = next((f for f in outer if not f.startswith((handler + ".", handler + "$"))), "unknown")
+        result["caller." + caller] += 1
+        if REPLACE in outer:
+            result["repeatedLookupFrame"] += 1
     path = iter(reversed(frames))
     if all(method in path for method in (SORT, SCORE, UNTAP, REPLACE)):
         result["sortScoreUntapReplacement"] += 1
@@ -146,6 +154,10 @@ def audit(root):
         counts = Counter()
         for t in results:
             counts.update(t[key])
+        if key in ("priority", "evaluation"):
+            callers = sum(n for method, n in counts.items() if method.startswith("caller."))
+            if callers != counts["replacement"]:
+                raise ValueError("replacement callers do not reconcile")
         totals[key] = dict(sorted(counts.items()))
     return dict(slot=known["slot"], turns=len(turns), noPicker=len(results),
                 progressSha256=known["progressSha256"], jfrSha256=known["jfrSha256"], totals=totals,

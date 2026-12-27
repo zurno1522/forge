@@ -3085,3 +3085,35 @@ the nearest external Forge caller, retaining recursive and missing
 caller counts. Reconcile the complete partitions to ST73c and
 compare both games before recommending a measurement boundary.
 Keep state checks outside priority separate. No engine edits.
+
+**Complete (scoped).** Count each stack once at the innermost
+getReplacementList, skipping ReplacementHandler helpers to reach
+the nearest retained external Forge frame. Both [partitions](../assessments/F4-E4-T1/turn-intervals/marked.json)
+reconcile exactly. No missing caller or repeated lookup frame
+occurred in these samples.
+
+| Slot and context | Land enters tapped | Can tap | Can untap | Combat damage prevention | Cannot lose | Other | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 20/2 priority | 171 | 80 | 6 | 0 | 0 | 0 | 257 |
+| 2/3 priority | 160 | 69 | 2 | 0 | 2 | 1 | 234 |
+| 20/2 evaluation | 0 | 55 | 28 | 31 | 29 | 19 | 162 |
+| 2/3 evaluation | 0 | 65 | 75 | 67 | 32 | 19 | 258 |
+
+**Review.** Land entry checks account for 331 of 491 main
+priority replacement samples, 331 of 2,017 main priority samples
+overall. The worker distribution differs substantially. Re-exported
+both recordings, matched every earlier field and tested nested and
+missing callers. These counts cannot distinguish many cheap calls
+from a few expensive calls. The planner and the fallback both ask
+whether lands enter tapped. ST73e checks for repeated work before
+considering an optimization.
+
+### ST73e · Repeated land entry questions
+
+**Selected.** On fixed multi-land hands use a disposable build to
+count actual land entry checks in one choice by card identity,
+distinguishing planner and fallback. Compare the resulting land,
+tap answers and subsequent random draw with stock controls. Include
+a conditional entry and a changed board. Identify side effects and
+scope limits before any reuse proposal. No production cache or
+gameplay changes.
