@@ -85,3 +85,12 @@ The last two counts are unavailable with recording off and encoded as
 zero. Six negative seed indices warm each VM. The two stock calls per
 board and seed measure repeat variation in the same order as the
 corresponding unrecorded and recorded study calls.
+
+The retained cost observations use the probe version in
+`a2adbfa4c66`, before adding separate rating lookup and computation
+counters. Use that revision for the historical overhead comparison.
+ST72d.1 adds a RATING_CHANGE line with the starting rating, the
+second query after a controlled hand change, the result after a
+cache clear and the number of computations. The fixture asserts
+the recomputed hand-size change. It leaves any future earlier
+invalidation free to take effect.

@@ -27,6 +27,8 @@ final class ForecastStudy implements AutoCloseable {
     final boolean copy;
     final boolean worker;
     private final List<Request> requests = new ArrayList<>();
+    private final Map<Long, Integer> lookups = new HashMap<>();
+    private final Map<Long, Integer> computations = new HashMap<>();
     private List<Visit> visits;
     private Set<Piece> available;
     private boolean predicting;
@@ -54,6 +56,16 @@ final class ForecastStudy implements AutoCloseable {
         for (Card c : cards) { keys.add(new Piece(c.getId(), c.getGameTimestamp())); }
         return Set.copyOf(keys);
     }
+
+    static void rating(Player opponent, boolean computed) {
+        ForecastStudy scope = ACTIVE.get();
+        if (scope == null) { return; }
+        if (opponent.getGame().getId() != scope.gameId) { throw new IllegalStateException("different game"); }
+        (computed ? scope.computations : scope.lookups).merge(opponent.getId(), 1, Integer::sum);
+    }
+
+    Map<Long, Integer> lookups() { return Map.copyOf(lookups); }
+    Map<Long, Integer> computations() { return Map.copyOf(computations); }
 
     static int remaining(Kind kind, Player ai, boolean serious, boolean diff, int payment,
                          CardCollection excluded, List<Player> opponents) {

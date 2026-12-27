@@ -2429,6 +2429,8 @@ and throughput limit useful sensitivity on a shared PC.
 [ST72a complete for forecast inputs and scope](Commander-Runner-Qualification.md#st72a--combat-forecast-inputs-and-measurement-coverage).
 [ST72b complete for fixed counters](Commander-Runner-Qualification.md#st72b--fixed-combat-prediction-counters).
 [ST72c complete for fixed overhead](Commander-Runner-Qualification.md#st72c--fixed-forecast-measurement-cost).
+[ST72d.1 complete for board ratings](Commander-Runner-Qualification.md#st72d1--board-rating-requests-and-computations).
+ST72d.2 checks native cache lifetime after a controlled stale rating.
 ST72d retains worker costs, rating requests versus computations,
 blocker assignments, payment fidelity and timing precision before live use.
 

@@ -258,7 +258,8 @@ default. [ST5d.2c.7a complete for offline joins](Adaptive-Search-Budgeting.md#st
 ST72d retains the rating and blocker comparison before live use.
 [ST5d.2c.10 complete for static work](Adaptive-Search-Budgeting.md#st5d2c10--static-recalculation-during-state-checks).
 Defer ST5d.2c.11 pending a state and trigger fidelity study.
-ST72d prioritizes fixed board-rating and blocker comparisons before live use.
+[ST72d.1 complete for board ratings](Commander-Runner-Qualification.md#st72d1--board-rating-requests-and-computations).
+ST72d.2 checks native decision boundaries after a controlled stale rating.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.

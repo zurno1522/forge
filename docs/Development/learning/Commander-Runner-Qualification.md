@@ -2593,3 +2593,32 @@ counters offline. Worker overhead, payment-sensitive positions and
 repeated trials with tighter timing control remain ST72d prerequisites
 for a proposed live probe. ST5d.2c.9 and .10 can proceed with
 existing profiles and code first.
+
+### ST72d.1 · Board rating requests and computations
+
+**F4-E4-T1-ST72d.1 scope.** Extend the fixed probe at rating entry
+and inside the existing cache supplier. Separate lookups, actual
+rating computations, forecast visits and blocking pool construction.
+Check cold and warm defender selection, isolation of a simulator
+copy, explicit cache clearing and a controlled mutation. Keep any
+invalidation change conditional on evidence of a reachable defect.
+
+**Complete for fixed rating observations.** Added independent
+per-opponent counts at lookup and supplier entry in the disposable
+[probe](../assessments/F4-E4-T1/forecast-inputs/ForecastProbe.java).
+Two consecutive preferred-defender requests in a four-player game
+made six rating lookups. The first three computed ratings and
+started three forecasts, one with attackers. The second three reused
+all ratings. A third choice after clearing the cache computed all
+three again. A GameSimulator copy with the same player IDs computed
+its own rating despite the original rating remaining in the cache.
+
+**Review.** Nineteen TestNG cases and both worker comparisons
+passed. In a controlled mutation, adding a Forest to the opponent's
+hand left the cached rating at 84. Clearing the cache yielded 99,
+consistent with the hand-size term. The same players were used on
+both sides. This establishes a stale result for a direct query
+without a clear. It does not demonstrate that normal decision flow
+skips a required clear. ST72d.2 takes priority to check the native
+priority and declaration boundaries on fixed positions before
+considering a cache change. Worker and payment checks stay with ST72d.

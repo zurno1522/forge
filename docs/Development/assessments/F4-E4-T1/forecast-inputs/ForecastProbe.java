@@ -1,6 +1,7 @@
 package forge.ai;
 
 import forge.ai.simulation.FlatMcTestBase;
+import forge.ai.simulation.GameSimulator;
 import forge.deck.Deck;
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
@@ -176,6 +177,72 @@ public class ForecastProbe extends FlatMcTestBase {
             Assert.assertFalse(controller.worker);
             Assert.assertEquals(observed.get().requests(), controller.requests());
             Assert.assertEquals(controller.counts(), new ForecastStudy.Counts(1, 1, 3, 0, 2, 0, 1, 1, 0));
+        }
+    }
+
+    @Test
+    public void repeatedDefenderRatingsOnlyForecastOnActualComputations() {
+        pod();
+        AiCache.clear();
+        try (var scope = new ForecastStudy(game)) {
+            AiAttackController.choosePreferredDefenderPlayer(ai, true);
+            var cold = scope.counts();
+            Assert.assertEquals(scope.lookups().size(), 3);
+            Assert.assertEquals(scope.computations(), scope.lookups());
+            Assert.assertEquals(cold, new ForecastStudy.Counts(3, 3, 3, 0, 2, 0, 1, 1, 0));
+            AiAttackController.choosePreferredDefenderPlayer(ai, true);
+            Assert.assertEquals(scope.counts(), cold);
+            for (var opponent : ai.getOpponents()) {
+                Assert.assertEquals(scope.lookups().get(opponent.getId()).intValue(), 2);
+                Assert.assertEquals(scope.computations().get(opponent.getId()).intValue(), 1);
+            }
+            AiCache.clear();
+            AiAttackController.choosePreferredDefenderPlayer(ai, true);
+            Assert.assertEquals(scope.counts(), new ForecastStudy.Counts(6, 3, 6, 0, 4, 0, 2, 1, 0));
+        } finally {
+            AiCache.clear();
+        }
+    }
+
+    @Test
+    public void copyWithTheSamePlayerIdsStillComputesItsOwnRating() {
+        pod();
+        var copy = new GameSimulator(game, ai).getSimulatedGameState();
+        var copiedAi = copy.getPlayer(ai.getId());
+        var copiedOpponent = copy.getPlayer(opp.getId());
+        Assert.assertNotSame(copiedAi, ai);
+        Assert.assertNotSame(copiedOpponent, opp);
+        AiCache.clear();
+        try {
+            int original = ComputerUtil.evaluateBoardPosition(ai, opp);
+            try (var scope = new ForecastStudy(copy)) {
+                Assert.assertTrue(scope.copy);
+                Assert.assertEquals(ComputerUtil.evaluateBoardPosition(copiedAi, copiedOpponent), original);
+                Assert.assertEquals(scope.counts().blockerTrials(), 1);
+                Assert.assertEquals(scope.computations(), scope.lookups());
+            }
+        } finally {
+            AiCache.clear();
+            copy.closeEventObservations();
+        }
+    }
+
+    @Test
+    public void clearingTheCacheReflectsAHandChangeWithTheSamePlayerIdentities() {
+        pod();
+        AiCache.clear();
+        try (var scope = new ForecastStudy(game)) {
+            int before = ComputerUtil.evaluateBoardPosition(ai, opp);
+            put("Forest", opp, ZoneType.Hand);
+            int beforeClear = ComputerUtil.evaluateBoardPosition(ai, opp);
+            AiCache.clear();
+            int afterClear = ComputerUtil.evaluateBoardPosition(ai, opp);
+            Assert.assertEquals(afterClear - before, 15);
+            Assert.assertEquals(scope.lookups().get(opp.getId()).intValue(), 3);
+            System.out.printf("RATING_CHANGE %d %d %d %d%n", before, beforeClear, afterClear,
+                    scope.computations().get(opp.getId()));
+        } finally {
+            AiCache.clear();
         }
     }
 }

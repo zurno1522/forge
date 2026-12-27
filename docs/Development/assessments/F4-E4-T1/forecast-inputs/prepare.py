@@ -21,6 +21,11 @@ life = ("int predictNextCombatsRemainingLife(Player ai, boolean serious, boolean
         "final CardCollection excludedBlockers, final List<Player> opps) {")
 single = "Combat predictNextCombat(Player ai, Player opp, final CardCollection excludedBlockers) {"
 edit("ComputerUtil.java",
+     ('return AiCache.getCached("evaluateBoardPosition",',
+      'ForecastStudy.rating(opponent, false);\n        return AiCache.getCached("evaluateBoardPosition",'),
+     ("private static int evaluateBoardPositionChanged(final Player ai, final Player opponent) {",
+      """private static int evaluateBoardPositionChanged(final Player ai, final Player opponent) {
+        ForecastStudy.rating(opponent, true);"""),
      (danger, danger + '''
         return ForecastStudy.request(ForecastStudy.Kind.DANGER, ai, false, false, 0, null, opps,
                 () -> runDanger(ai, opps));
