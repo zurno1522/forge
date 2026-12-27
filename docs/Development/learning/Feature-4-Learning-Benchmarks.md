@@ -2460,7 +2460,8 @@ play. No cache or heuristic change selected.
 [ST73g complete for timing design](Commander-Runner-Qualification.md#st73g--measurement-design-for-time-outside-search).
 [ST73h complete for closed interval accounting](Commander-Runner-Qualification.md#st73h--closed-turn-accounting).
 [ST73i.1 complete for the capture adapter](Commander-Runner-Qualification.md#st73i1--disposable-original-turn-capture).
-ST73i.2 selected for fixed fidelity and cost checks.
+[ST73i.2 complete for fixed fidelity and cost checks](Commander-Runner-Qualification.md#st73i2--fixed-turn-fidelity-and-recording-cost).
+ST73j selected for Commander diagnostic readiness and offline checks.
 Four turns with no picker calls in the
 ST5d.2a workload probe consumed 66.89 seconds. Reconcile phase
 intervals with native turn durations and separate priority sessions,

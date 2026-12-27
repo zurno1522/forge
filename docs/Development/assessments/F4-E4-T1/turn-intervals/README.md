@@ -124,3 +124,59 @@ ID, Java thread ID, edge count and total planner and fallback
 queries. Edges give turn, ordinal, relative nanoseconds, action
 boundary, phase or action name and seat. Read the separate event
 sequence to check phase order, payments, damage and triggered work.
+
+## Fixed turn comparison
+
+ST73i.2 reuses the classes and variables from the preceding build.
+Run the following from the repository root with Bash. Each TestNG
+invocation uses a fresh JVM and home. The test checks where all
+three engine classes were loaded from. On stock, the temporary
+directory is last so only the fixture and helper are available there.
+
+```bash
+set -eu
+for vm in studyA stockA stockB studyB
+do
+    dir="$TMP/$vm"
+    mkdir "$dir"
+    paths="$TMP/classes:$CP"
+    stock=false
+    reverse=false
+    if [[ $vm == stock* ]]; then
+        paths="$CP:$TMP/classes"
+        stock=true
+    fi
+    if [[ $vm == *B ]]; then reverse=true; fi
+    (cd forge-gui-desktop && timeout 240 java -Xmx1g -Djava.awt.headless=true \
+        -Duser.home="$dir/home" -Dstudy.dir="$dir" -Dstudy.stock="$stock" \
+        -Dstudy.repeat=true -Dstudy.reverse="$reverse" -cp "$paths" \
+        org.testng.TestNG -d "$dir/results" -testclass forge.view.TurnFixture)
+done
+python3 -B "$U/turn_cost.py" "$TMP" "$TMP/turn-cost.jsonl"
+python3 -B "$U/turn_cost.py" "$U/turn-cost.jsonl"
+```
+
+Each JVM runs two fresh positions per seed, using 73300 plus
+the seed index. Indices −3 through −1 warm up the JVM. Include
+them in fidelity checks only. Indices 0 through 11 contribute
+two paired observations per seed across A and B. In studyA the
+first run records for odd indices and the second for even indices.
+StudyB reverses that order. Each stock observation controls for
+the same position index, order and JVM block.
+
+The raw reader checks all three progress rows and the event
+sequence against capture/single. Only the defending seat and
+next random value may vary across seeds. Each active capture
+must also pass interval accounting and reproduce the ordered
+actions and seats. The compact [rows](turn-cost.jsonl) retain
+clock inputs in ns, seat counts, defender, next random value
+and active boundary, planner and fallback totals. The second
+command recomputes comparisons only. Rechecking each individual
+event requires the raw run directories.
+
+Wall and current Java thread CPU clocks bracket progress start,
+gameplay and progress finish, including the final snapshot.
+Native elapsed stops before that final write. Position setup,
+hook registration, export and test assertions are outside the
+measured window. Other workers' CPU is excluded. Keep signed
+paired differences separate from median absolute differences.

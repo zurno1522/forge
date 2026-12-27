@@ -12,6 +12,8 @@ import forge.util.MyRandom;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.lang.management.ManagementFactory;
+import java.lang.management.ThreadMXBean;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -24,6 +26,8 @@ public class TurnFixture extends FlatMcTestBase {
     private static final Path ROOT = Path.of(System.getProperty("study.dir"));
     private static final boolean STOCK = Boolean.getBoolean("study.stock");
 
+    private static final ThreadMXBean CPU = ManagementFactory.getThreadMXBean();
+
     @Test
     public void fixedTurn() throws Exception {
         for (var type : new Class<?>[] {PhaseHandler.class, AiController.class, CommanderBenchmarkProgress.class}) {
@@ -33,7 +37,18 @@ public class TurnFixture extends FlatMcTestBase {
         }
         var saved = MyRandom.getRandom();
         try {
-            run(0, !STOCK, ROOT.resolve("single"));
+            Assert.assertTrue(CPU.isCurrentThreadCpuTimeSupported() && CPU.isThreadCpuTimeEnabled());
+            if (Boolean.getBoolean("study.repeat")) {
+                boolean reverse = Boolean.getBoolean("study.reverse");
+                for (int seed = -3; seed < 12; seed++) {
+                    for (int order = 0; order < 2; order++) {
+                        boolean active = !STOCK && ((((seed + order) & 1) == 1) != reverse);
+                        run(seed, active, ROOT.resolve(seed + "_" + order));
+                    }
+                }
+            } else {
+                run(0, !STOCK, ROOT.resolve("single"));
+            }
         } finally {
             AiCache.clear();
             MyRandom.setRandom(saved);
@@ -88,6 +103,8 @@ public class TurnFixture extends FlatMcTestBase {
                              + seats.get(damage.target().getId()));
                  }
              })) {
+            long wall = System.nanoTime();
+            long cpu = CPU.getCurrentThreadCpuTime();
             long start = System.nanoTime();
             progress.start(start);
             handler.setupFirstTurn(ai, null);
@@ -95,11 +112,15 @@ public class TurnFixture extends FlatMcTestBase {
                 handler.mainLoopStep();
             }
             progress.finish(System.nanoTime() - start);
+            cpu = CPU.getCurrentThreadCpuTime() - cpu;
+            wall = System.nanoTime() - wall;
             Assert.assertNull(game.getEventObservationFailure());
             Assert.assertEquals(handler.getTurn(), 2);
             if (enabled) { capture.write(folder.resolve("edges.txt")); }
             events.add("NEXT " + MyRandom.getRandom().nextLong());
             Files.write(folder.resolve("outcome.txt"), events);
+            String mode = STOCK ? "stock" : enabled ? "active" : "dormant";
+            Files.writeString(folder.resolve("cost.txt"), mode + " " + cpu + " " + wall + "\n");
             Assert.assertEquals(ai.getLandsInPlay().size(), 4);
             Assert.assertEquals(ai.getLandsInPlay().stream().filter(Card::isTapped).count(), 4L);
             Assert.assertTrue(events.contains("RESOLVE Elvish Visionary false"), events.toString());

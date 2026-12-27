@@ -3316,3 +3316,43 @@ spell and trigger ordering, next random value and priority counts.
 Reconcile every active interval. Measure elapsed and original
 thread CPU time separately, including progress recording and
 excluding post-run file export. No campaign or production changes.
+
+**Complete for fixed positions.** [Reproduction and evidence](../assessments/F4-E4-T1/turn-intervals/README.md#fixed-turn-comparison).
+All 120 positions agreed within seed on the land, the two Forests
+tapped for combat, four damage to the same defender, payment for
+Elvish Visionary, its resolution and draw trigger, phase order,
+the next random value and priority counts (12, 14, 12, 12).
+Every active recording reconciled 232 boundaries with the native
+clocks and action sequence. All three possible defenders appeared.
+These were short constructed turns with search disabled.
+
+Four JVMs ran in study, stock, stock, study order. After excluding
+three warmup seeds per JVM from cost, each row compares 24 pairs
+across 12 seeds. Times are medians in milliseconds. Absolute
+columns take the magnitude of each difference before aggregation.
+
+| Difference | Thread CPU | Absolute CPU | Wall | Absolute wall |
+| --- | ---: | ---: | ---: | ---: |
+| Active minus dormant | −3.08 | 17.03 | −6.30 | 33.31 |
+| Active minus stock | +1.45 | 40.58 | +11.63 | 39.99 |
+| Dormant minus stock | −10.25 | 40.64 | +16.82 | 47.87 |
+| Stock repeats within JVM, active position first in subtraction | +6.15 | 16.83 | +11.20 | 27.52 |
+| Stock B minus stock A, same position | −39.84 | 39.84 | −40.54 | 48.73 |
+
+**Review.** Between-JVM variation exceeds the signed recording
+differences. Active wall time exceeded dormant in 10 of 24 pairs
+and matched stock in neither direction consistently. A small
+overhead could be hidden. No speed claim or deadline adjustment.
+All four TestNG invocations and 21 turn tests passed. The benchmark
+suite ran 162 tests with two skips. Review added an ordered actor
+check since an incorrect play seat could preserve priority totals.
+The reader rejects changed payments, trigger order, random state,
+missing pairs and invalid clocks.
+
+### ST73j · Commander diagnostic readiness
+
+**Selected for design and offline checks.** Check how to bind the
+temporary capture to the actual child, verify V11 progress and
+turn ownership, size the buffer against retained games, and bound
+a possible paired diagnostic. Identify gaps before running it.
+Preserve existing gameplay limits, campaign and production output.

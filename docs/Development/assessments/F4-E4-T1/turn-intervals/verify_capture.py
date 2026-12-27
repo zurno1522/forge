@@ -17,18 +17,30 @@ def read_closed(path):
     return data.decode("utf-8").splitlines()
 
 
+def fixed_progress(folder):
+    path = folder / "progress.jsonl"
+    rows = [json.loads(line) for line in read_closed(path)]
+    if len(rows) != 3:
+        raise ValueError("expected three complete progress snapshots")
+    name, game, thread = rows[0]["id"].split("/", 2)
+    if name != folder.name or not game.isdecimal() or not thread.isdecimal():
+        raise ValueError("foreign progress identity")
+    slot = dict(id=rows[0]["id"], policies=["H"] * 4)
+    checked = read_progress(path, "fixed", slot, 2)
+    if (checked["turnsObserved"] != 2 or checked["lastSnapshot"]["kind"] != "MATCH_END"
+            or checked["lastSnapshot"]["version"] != "COMMANDER_PROGRESS_V1" or rows[1]["seat"] != 3):
+        raise ValueError("expected fixed turn and next opening")
+    return rows
+
+
 def verify(folder):
     lines = read_closed(folder / "edges.txt")
     tag, game, thread, count, planner, fallback = lines[0].split()
     if (tag != "CAPTURE" or int(count) != len(lines) - 1 or int(planner) < 0 or int(fallback) < 0):
         raise ValueError("invalid capture header")
-    slot = dict(id=f"{folder.name}/{game}/{thread}", policies=["H"] * 4)
-    path = folder / "progress.jsonl"
-    checked = read_progress(path, "fixed", slot, 2)
-    rows = [json.loads(line) for line in read_closed(path)]
-    if (checked["turnsObserved"] != 2 or checked["lastSnapshot"]["kind"] != "MATCH_END"
-            or checked["lastSnapshot"]["version"] != "COMMANDER_PROGRESS_V1" or rows[1]["seat"] != 3):
-        raise ValueError("expected fixed turn and next opening")
+    rows = fixed_progress(folder)
+    if rows[0]["id"] != f"{folder.name}/{game}/{thread}":
+        raise ValueError("foreign capture identity")
     edges = []
     for line in lines[1:]:
         number, sequence, nanos, kind, name, seat = line.split()
