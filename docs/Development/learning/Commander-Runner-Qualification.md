@@ -2509,3 +2509,46 @@ Reconcile the original worker totals and test rollback, equal-size
 swaps, skipped opponents and cleanup on fixed positions before
 measuring overhead. Preserve the existing worker line and disabled
 path. Keep any further live trial conditional on that review.
+
+### ST72b · Fixed combat prediction counters
+
+**F4-E4-T1-ST72b scope.** Use a disposable desktop test build
+to compare controller and timed worker forecasts with the same
+four-player position. Record opponent visits, early exits, empty
+and interrupted forecasts, baseline and trial origins, requested
+exclusions and the effective blocker pool. Compare scalar membership
+within a single decision and game only. Separate nested work from
+the original outer worker counts. Require real eligibility and
+damage checks, rollback and equal-size swaps, worker reconciliation,
+exception cleanup and unchanged behavior outside the probe. Retain
+no cards after observation. Leave optimization, production telemetry,
+new live games and changes to timing policy outside this item.
+
+**Complete for fixed positions.** The [probe and reproduction steps](../assessments/F4-E4-T1/forecast-inputs/README.md)
+use a disposable build. The four-player swap and rollback case made
+four requests and visited 12 opponents. Eight visits had no attackers.
+Three distinct requests produced only two distinct post-exclusion
+creature pools. Excluding a Forest changed the question without
+changing the pool. Two same-size exclusions produced different
+pools. The lethal case stopped after the second seat. The real
+attacker selector kept its only blocker when the trial proved lethal.
+
+The [worker comparison](../assessments/F4-E4-T1/forecast-inputs/worker-windows.txt)
+injected a fixed forecast at the legality callback inside a native
+worker. The same question ran on the controller. Both original and
+simulation-flagged fixtures matched three visits, two empty and zero
+aborted. Outer measured windows enclosed both legacy prediction
+times. These windows measure slightly different boundaries and do
+not establish overhead. The fixture marks a fresh game as a copy to
+test classification. It does not test the copier.
+
+**Review.** Sixteen TestNG cases and two log reconciliation tests
+passed. Corrected a distinction between nested requests and nested
+visits. Scoring can open another outer prediction after the previous
+timer closes. Added tests for that case, aborted nesting, cross-game
+scope rejection and fresh scopes. The probe records only scalar
+identities and memberships for explicitly scoped fixture calls.
+Production classes, timing logs, budgets and choices are unchanged.
+ST72c next compares seeded fixed positions with recording enabled,
+inactive hooks and the stock build. Check decisions and subsequent
+random draws, quantify cost and keep live measurement conditional.

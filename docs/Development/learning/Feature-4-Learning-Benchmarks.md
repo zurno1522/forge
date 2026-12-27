@@ -2427,9 +2427,8 @@ and throughput limit useful sensitivity on a shared PC.
 ## F4-E4-T1-ST72 · Distinguish repeated inputs from different blocker trials
 
 [ST72a complete for forecast inputs and scope](Commander-Runner-Qualification.md#st72a--combat-forecast-inputs-and-measurement-coverage).
-ST72b owns opt-in controller and worker counters on fixed positions.
-Keep request identity separate from effective blocker membership.
-Preserve the original worker totals, disabled path and cleanup.
+[ST72b complete for fixed counters](Commander-Runner-Qualification.md#st72b--fixed-combat-prediction-counters).
+ST72c owns the fixed-position overhead and behavioral comparison.
 
 **Proposed before any optimization.** Follow the ST71 measurement
 design. Reconcile total worker counts and durations, quantify distinct
