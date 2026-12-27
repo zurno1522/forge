@@ -11,7 +11,7 @@ import java.util.List;
 
 public class RefreshIsolation extends FlatMcTestBase {
     @Test
-    public void copiedDeclarationRefreshesOnlyItsOwnRatings() {
+    public void copiedDeclarationPreservesUnrelatedRatings() {
         game = initAndCreateGame(false, 4);
         ai = game.getPlayers().get(1);
         opp = game.getPlayers().get(0);
@@ -41,7 +41,7 @@ public class RefreshIsolation extends FlatMcTestBase {
                     () -> GameSimulator.resolveStack(copy, player.getWeakestOpponent())));
             Assert.assertNotNull(copy.getCombat().getDefenderByAttacker(copy.findById(angel.getId())));
             try (var scope = new ForecastStudy(copy)) {
-                Assert.assertEquals(ComputerUtil.evaluateBoardPosition(player, target), oldRating + 15);
+                Assert.assertEquals(ComputerUtil.evaluateBoardPosition(player, target), oldRating + (Boolean.getBoolean("study.bypass") ? 0 : 15));
                 ComputerUtil.evaluateBoardPosition(second, target);
                 Assert.assertTrue(scope.computations().isEmpty(), "both copied ratings must still be warm");
                 Assert.assertEquals(scope.lookups().get(target.getId()).intValue(), 2);

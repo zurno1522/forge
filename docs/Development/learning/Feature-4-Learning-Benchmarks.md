@@ -2433,8 +2433,9 @@ and throughput limit useful sensitivity on a shared PC.
 [ST72d.2 complete for controller boundaries](Commander-Runner-Qualification.md#st72d2--rating-lifetime-at-controller-boundaries).
 [ST72d.3 complete for native cache population](Commander-Runner-Qualification.md#st72d3--native-forecast-producer-before-simulated-combat).
 [ST72d.4 complete for the disposable refresh](Commander-Runner-Qualification.md#st72d4--scoped-rating-refresh-experiment).
-ST72d.5 owns unchanged-board costs, payment and random fidelity,
-concurrent publication and the production repair comparison.
+[ST72d.5a complete for late publication](Commander-Runner-Qualification.md#st72d5a--publication-during-copied-defender-selection).
+ST72d.5b owns unchanged-board costs, payments and random fidelity.
+ST72d.5c owns downstream cache reuse, scheduling and repair review.
 ST72d retains worker costs, rating requests versus computations,
 blocker assignments, payment fidelity and timing precision before live use.
 

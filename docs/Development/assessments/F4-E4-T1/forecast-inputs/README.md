@@ -142,3 +142,25 @@ repeat in a new directory without prepare_refresh.py, keeping the
 assertions active. The three new tests should fail on the baseline
 at the copied defender or rating assertions. Never put the altered
 classes on the ordinary game or benchmark classpath.
+
+## Late rating publication
+
+ST72d.5a uses the same fresh build steps above. After prepare.py
+and before javac, run the following from the repository root.
+
+```bash
+python3 -B "$STUDY/prepare_policy.py" "$TMP/src" bypass --publication
+```
+
+Add `-Dstudy.bypass=true` alongside `-Dstudy.refresh=true` and
+prepend `forge.ai.PublicationProbe,` to the ST72d.4 test list.
+For the negative control use `refresh --publication` in a fresh
+build and omit `-Dstudy.bypass=true`. Only PublicationProbe should
+fail, at the final target check. Both properties select assertions.
+The generated source selects the policy.
+
+The producer waits after the board evaluator returns, before the
+cache stores the score. The attacking thread changes the hand only
+after this signal. It allows publication and waits for completion
+after any invalidation and before constructing the attack controller.
+The timeouts bound failures. Never use these gates for timings.

@@ -2752,3 +2752,41 @@ including payments, subsequent draws, elapsed cost and concurrent
 evaluation lifetime. Compare a local bypass with invalidation before
 selecting a production repair. Avoid additional live campaigns
 until reviewed. ST72d retains the worker overhead gate.
+
+### ST72d.5a · Publication during copied defender selection
+
+**Selected under F4-E4-T1-ST72d.5.** Compare ST72d.4 invalidation
+with a disposable bypass limited to the initial defender rating
+in copied attack declarations. Hold a native supplier after scoring,
+change the board, then let it publish before selection. Require
+the current target despite late publication, both earlier regressions,
+and preservation of other callers' cache entries. Record the observed
+interleaving separately from any evidence of real scheduling.
+ST72d.5b follows with payment, random state and cost comparisons.
+No changes to the production policy, campaign or shared cache API.
+
+**Complete (scoped).** The [publication probe](../assessments/F4-E4-T1/forecast-inputs/README.md#late-rating-publication)
+held a zero score. The recipient drew four cards while another
+player held two. After release, invalidation alone attacked the
+two-card opponent, failing only the final target check (10/11).
+Bypassing the outer cache selected the four-card opponent (11/11).
+The Liliana and Opportunity cases also chose the current leader.
+Original-game behavior and other warm entries survived both builds.
+
+**Review.** The worker finished reading the game before mutation
+and finished publishing before lookup. This schedule demonstrates
+a weakness of eviction even with synchronized map operations. Its
+frequency and reachability in normal play remain unknown. A later
+ordinary query still returned the old score with bypass, by design.
+ST72d.5c will check downstream reuse and scheduling before recommending
+a production boundary. First measure recurring costs in ST72d.5b.
+
+### ST72d.5b · Copied declaration cost and fidelity
+
+**Selected under F4-E4-T1-ST72d.5.** Compare baseline, eviction
+and local bypass in isolated builds without the publication gates.
+Use fixed seeds, unchanged and changed warmed boards, opposing
+creatures, and payable and unaffordable attack costs. Verify actual
+defenders, tapped mana sources and subsequent PRNG draws. Compare
+elapsed times only after checking the complete paired evidence.
+Bound claims to these positions and retain the worker gate.
