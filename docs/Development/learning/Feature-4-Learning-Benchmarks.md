@@ -2435,7 +2435,7 @@ and throughput limit useful sensitivity on a shared PC.
 [ST72d.4 complete for the disposable refresh](Commander-Runner-Qualification.md#st72d4--scoped-rating-refresh-experiment).
 [ST72d.5a complete for late publication](Commander-Runner-Qualification.md#st72d5a--publication-during-copied-defender-selection).
 [ST72d.5b complete for payments and costs](Commander-Runner-Qualification.md#st72d5b--copied-declaration-cost-and-fidelity).
-ST72d.5b.1 prioritizes the random drift on unchanged positions.
+[ST72d.5b.1 complete for random drift](Commander-Runner-Qualification.md#st72d5b1--random-consumption-during-recalculation).
 ST72d.5c retains downstream reuse, scheduling and repair review.
 ST72d retains worker costs, rating requests versus computations,
 blocker assignments, payment fidelity and timing precision before live use.

@@ -2832,3 +2832,31 @@ to isolate extra draws on the fixed unchanged and changed boards.
 Check that traced results still reproduce the recorded target and
 random value. Separate forecast calls from other draws and determine
 whether the result can affect later choices. No change to game RNG.
+
+**Complete (scoped).** All 48 [debug replays](../assessments/F4-E4-T1/forecast-inputs/README.md#random-draw-attribution)
+matched the recorded free attack and next random long. Every warm
+advance used two draws (defender selection and aggression). Each
+clear used those two plus three calls from blocker assignment to
+`ComputerUtilCombat.lifeInDanger` at line 468. It samples a chance
+even when the threshold loop performs zero iterations. Other
+profiles can consume more. Skipping a draw globally would shift
+other seeded games.
+
+**Review.** After sampling the next long, both paths received the
+same artificial tie with the same player IDs and fresh ratings.
+Three of twelve seeds changed defender on unchanged boards. The
+same three changed after the hand changes. This establishes a
+possible later decision effect, with twelve seeds total. It does
+not estimate a game-level frequency. The reader checks recorded
+targets and next values, full stack counts and paired identities.
+Keep the shared RNG untouched. Require valid reuse on unchanged
+boards before recommending a repair. ST72d.5c checks other readers.
+
+### ST72d.5c · Downstream rating reuse and scheduling
+
+**Selected.** Compare copied declarations and a native attack
+trigger that queries the same opponents before the next priority
+reset. Track actual lookups and results, distinguish a stale input
+from an observed wrong target, and check whether the picker schedules
+concurrent access to a single copy. Use the evidence to recommend
+a repair boundary. Exclude production changes and new live runs.

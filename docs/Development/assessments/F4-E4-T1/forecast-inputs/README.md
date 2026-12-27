@@ -201,3 +201,24 @@ declaration and payment. Setup, copy, warming, hand change and
 reading the next random value lie outside it. The fixed positions
 use the same dormant study hooks. Discard four warmup seeds per
 JVM. Compare each seed only with its matching board and cost.
+
+## Random draw attribution
+
+ST72d.5b.1 uses only the baseline build from the declaration study.
+Run it with `-Dforge.undo.debug=true -Dstudy.draws=true` instead of
+the policy property in a fresh JVM and home. These debug settings
+select paired warm and cleared free attacks with no time estimates.
+Extract the lines and compare with the archived ST72d.5b reference.
+
+```bash
+grep '^DRAWS ' "$dir/log" > "$TMP/draws.txt"
+python3 -B "$STUDY/draws.py" "$TMP/draws.txt"
+```
+
+Each row gives policy, seed, prior hand change, actual attack,
+next long, calls within the advance, subsequent tie choice, old
+and recipient IDs, and counted stacks from MyRandom. After reading
+the long, the trailing player draws two cards to tie the leaders.
+Clear the cache in both arms, verify equal ratings and call the
+normal defender chooser. This controlled follow-up measures
+sensitivity to the random sequence. It is outside the advance.
