@@ -3,7 +3,20 @@
     "jfrSha256": "3bcd4be01eb214da5acc9fed63246ffab8e109c9def7046ebe529c26ed8dab77",
     "longest": {
       "elapsedNanos": 6386394249,
+      "evaluation": {
+        "blockerBonus": 3,
+        "complete": 49,
+        "replacement": 19,
+        "score": 1,
+        "sort": 1,
+        "sortScoreUntapReplacement": 1,
+        "untap": 4
+      },
       "interiorNanos": 6386391415,
+      "priority": {
+        "complete": 125,
+        "replacement": 40
+      },
       "priorityCalls": 88,
       "residualNanos": 5558543066,
       "samples": {
@@ -30,7 +43,21 @@
     "slot": "20/2/candidate",
     "totals": {
       "elapsedNanos": 66980080749,
+      "evaluation": {
+        "blockerBonus": 9,
+        "complete": 396,
+        "replacement": 162,
+        "score": 7,
+        "sort": 8,
+        "sortScoreUntapReplacement": 7,
+        "untap": 28
+      },
       "interiorNanos": 66979924536,
+      "priority": {
+        "complete": 1025,
+        "replacement": 257,
+        "untap": 6
+      },
       "priorityCalls": 1739,
       "residualNanos": 59076134160,
       "samples": {
@@ -56,7 +83,20 @@
     "jfrSha256": "469fcde0c7f112508ce490d53f7182c0ce54efc15c2d3dc47ed6479f8aed3c65",
     "longest": {
       "elapsedNanos": 6158120620,
+      "evaluation": {
+        "blockerBonus": 1,
+        "complete": 32,
+        "replacement": 12,
+        "score": 4,
+        "sort": 4,
+        "sortScoreUntapReplacement": 4,
+        "untap": 9
+      },
       "interiorNanos": 6158117418,
+      "priority": {
+        "complete": 169,
+        "replacement": 47
+      },
       "priorityCalls": 114,
       "residualNanos": 5581347436,
       "samples": {
@@ -83,7 +123,21 @@
     "slot": "2/3/candidate",
     "totals": {
       "elapsedNanos": 51415099223,
+      "evaluation": {
+        "blockerBonus": 17,
+        "complete": 707,
+        "replacement": 258,
+        "score": 18,
+        "sort": 16,
+        "sortScoreUntapReplacement": 16,
+        "untap": 75
+      },
       "interiorNanos": 51414972821,
+      "priority": {
+        "complete": 992,
+        "replacement": 234,
+        "untap": 2
+      },
       "priorityCalls": 1715,
       "residualNanos": 38443897955,
       "samples": {

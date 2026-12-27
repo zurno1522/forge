@@ -3055,3 +3055,33 @@ identify work within priority and its linked evaluation workers.
 Check mana sorting, canUntap and replacement lookups, including
 overlap. Keep the earlier reference timeout and marked runs separate.
 No new games or wall-time attribution from sample counts.
+
+**Complete for samples.** Rechecked the reference 20/2 log for
+the call chain from predictPowerBonusOfBlocker through sorting,
+scoring, canUntap and getReplacementList. [ST73b results](../assessments/F4-E4-T1/turn-intervals/marked.json)
+now include ordered stack checks. The two marked games give
+the following counts from strictly interior no-picker samples.
+Columns overlap. Count each named frame at most once per stack.
+
+| Slot and context | Complete | Sorting | Mana scoring | canUntap | Replacement list | Sort → score → untap → replacement |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 20/2 main priority | 1,025 | 0 | 0 | 6 | 257 | 0 |
+| 20/2 linked evaluation | 396 | 8 | 7 | 28 | 162 | 7 |
+| 2/3 main priority | 992 | 0 | 0 | 2 | 234 | 0 |
+| 2/3 linked evaluation | 707 | 16 | 18 | 75 | 258 | 16 |
+
+**Review.** The four-method path appeared in 23 of 1,103 linked
+evaluation samples. None also showed predictPowerBonusOfBlocker
+as its ancestor. The earlier timeout log captured only one instant.
+The samples cannot quantify elapsed time or rule out rare delays.
+All ST73b totals reproduced exactly. Eight tests passed, including
+out-of-order, repeated and incomplete frames. Prioritize ST73d for
+the common replacement-list callers over a mana-sort optimization.
+
+### ST73d · Callers of replacement lookup
+
+**Selected.** Partition the ST73c replacement-list samples by
+the nearest external Forge caller, retaining recursive and missing
+caller counts. Reconcile the complete partitions to ST73c and
+compare both games before recommending a measurement boundary.
+Keep state checks outside priority separate. No engine edits.

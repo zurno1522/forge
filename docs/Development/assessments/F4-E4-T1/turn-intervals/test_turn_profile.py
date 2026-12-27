@@ -50,3 +50,15 @@ class ProfileTurns(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "overlapping or unbounded"):
                 measure(self.data, self.turn, 1)
             self.data["forge.EvaluationWait"].pop()
+
+
+class PriorityPaths(unittest.TestCase):
+    def test_require_nested_caller_order_and_count_recursion_once(self):
+        from turn_profile import BONUS, REPLACE, SCORE, SORT, UNTAP, priority_path
+        path = [REPLACE, REPLACE, UNTAP, SCORE, SORT, BONUS]
+        observed = priority_path(path)
+        self.assertEqual(observed["fromBlockerBonus"], 1)
+        self.assertEqual(observed["replacement"], 1)
+        self.assertEqual(priority_path(list(reversed(path)))["sortScoreUntapReplacement"], 0)
+        self.assertEqual(priority_path([BONUS, *path[:-1]])["fromBlockerBonus"], 0)
+        self.assertEqual(priority_path(["INCOMPLETE", *path]), {"incomplete": 1})

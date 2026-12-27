@@ -34,9 +34,36 @@ def main_action(frames):
     return next((ACTIONS[f] for f in reversed(frames) if f in ACTIONS), "other")
 
 
+SORT = "forge.ai.ComputerUtilMana.sortManaAbilities"
+SCORE = "forge.game.spellability.SpellAbility.calculateScoreForManaAbility"
+UNTAP = "forge.game.card.Card.canUntap"
+REPLACE = "forge.game.replacement.ReplacementHandler.getReplacementList"
+BONUS = "forge.ai.ComputerUtilCombat.predictPowerBonusOfBlocker"
+
+
+def priority_path(frames):
+    """Count each frame family once, then require the ordered path seen at timeout."""
+    if "INCOMPLETE" in frames:
+        return Counter(incomplete=1)
+    result = Counter(complete=1)
+    for label, method in (("sort", SORT), ("score", SCORE), ("untap", UNTAP),
+                          ("replacement", REPLACE), ("blockerBonus", BONUS)):
+        if method in frames:
+            result[label] += 1
+    path = iter(reversed(frames))
+    if all(method in path for method in (SORT, SCORE, UNTAP, REPLACE)):
+        result["sortScoreUntapReplacement"] += 1
+        outer = iter(reversed(frames))
+        if all(method in outer for method in (BONUS, SORT, SCORE, UNTAP, REPLACE)):
+            result["fromBlockerBonus"] += 1
+    return result
+
+
 def measure(data, turn, thread):
     waits = Counter()
     samples = Counter()
+    priority = Counter()
+    evaluation = Counter()
     linked = {}
     previous = turn.start
     for event in sorted(data["forge.EvaluationWait"]):
@@ -66,13 +93,19 @@ def measure(data, turn, thread):
         if not turn.start < sample.begin < turn.end:
             continue
         if sample.thread == thread:
-            samples["main." + main_action(sample.fields)] += 1
+            action = main_action(sample.fields)
+            samples["main." + action] += 1
+            if action == "priority":
+                priority.update(priority_path(sample.fields))
         elif sample.thread in linked and linked[sample.thread][0] < sample.begin < linked[sample.thread][1]:
-            samples["worker." + linked[sample.thread][2]] += 1
+            role = linked[sample.thread][2]
+            samples["worker." + role] += 1
+            if role == "evaluation":
+                evaluation.update(priority_path(sample.fields))
         else:
             samples["otherThread"] += 1
     inner = turn.end - turn.start
-    return dict(interiorNanos=inner, waits=dict(waits), samples=dict(samples),
+    return dict(priority=dict(priority), evaluation=dict(evaluation), interiorNanos=inner, waits=dict(waits), samples=dict(samples),
                 residualNanos=inner - waits["attackNanos"] - waits["evaluationNanos"])
 
 
@@ -109,7 +142,7 @@ def audit(root):
                             priorityCalls=sum(interval["priorityCallsBySeat"]), **metrics))
     totals = {k: sum(t[k] for t in results)
               for k in ("elapsedNanos", "interiorNanos", "priorityCalls", "residualNanos")}
-    for key in ("waits", "samples"):
+    for key in ("waits", "samples", "priority", "evaluation"):
         counts = Counter()
         for t in results:
             counts.update(t[key])
