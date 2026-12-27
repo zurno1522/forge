@@ -116,3 +116,29 @@ stack resolver and attack declaration. NORMAL keeps the cache.
 CLEAR is an experimental control. PREVIOUS means seven lands
 remain on the attacked side after losing Sol Ring. CURRENT means
 the attack moved to the player with ten lands.
+
+## Copied attack declaration experiment
+
+For ST72d.4 repeat the first isolated build instructions in a fresh
+directory, adding this command immediately after prepare.py and
+before javac.
+
+```bash
+python3 -B "$STUDY/prepare_refresh.py" "$TMP/src"
+```
+
+Run from forge-gui-desktop with the temporary classes first.
+
+```bash
+timeout 180 java -Xmx1g -Duser.home="$TMP/home" -Djava.awt.headless=true \
+    -Dstudy.refresh=true -cp "$TMP/classes:$CP" org.testng.TestNG \
+    -d "$TMP/refresh-results" \
+    -testclass forge.ai.NativeForecast,forge.ai.RatingBoundary,forge.ai.RefreshIsolation,forge.ai.FlatMonteCarloFidelityTest
+```
+
+The flag enables the fresh-target assertions. Only the extra source
+preparation adds the experimental refresh. For the negative control,
+repeat in a new directory without prepare_refresh.py, keeping the
+assertions active. The three new tests should fail on the baseline
+at the copied defender or rating assertions. Never put the altered
+classes on the ordinary game or benchmark classpath.

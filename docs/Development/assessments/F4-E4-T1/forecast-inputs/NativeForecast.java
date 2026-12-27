@@ -65,7 +65,7 @@ public class NativeForecast extends FlatMcTestBase {
                 Assert.assertNotNull(defender);
                 System.out.printf("NATIVE_FORECAST %s %d %s%n", clear ? "CLEAR" : "NORMAL", lands,
                         defender == target ? "PREVIOUS" : defender == other ? "CURRENT" : "OTHER");
-                if (clear) { Assert.assertSame(defender, other); }
+                if (clear || Boolean.getBoolean("study.refresh")) { Assert.assertSame(defender, other); }
                 copy.closeEventObservations();
                 game.closeEventObservations();
             }

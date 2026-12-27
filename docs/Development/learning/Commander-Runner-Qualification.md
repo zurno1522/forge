@@ -2711,3 +2711,44 @@ a disposable, game-local rating refresh at copied attack declaration.
 Require the fresh target with no global clear and preserve other
 players' and games' warm entries. Keep production changes separate
 from measurement.
+
+### ST72d.4 · Scoped rating refresh experiment
+
+**F4-E4-T1-ST72d.4 scope.** Use a disposable build only. At
+non-overridden copied declarations discard board ratings keyed to
+the attacking player instance. Check the native Liliana case and
+the copied Opportunity boundary, original-game behavior and warm
+entries for other players, other copies and unrelated cache keys.
+This experiment does not authorize a default policy change.
+
+**Complete for the isolated experiment.** The [extra preparation
+step](../assessments/F4-E4-T1/forecast-inputs/README.md#copied-attack-declaration-experiment)
+removes entries for evaluateBoardPosition whose first player is
+the attacker by object identity. It runs before constructing the
+attack controller in a simulation copy. It leaves declarations
+with an attack override and original-game declarations alone.
+
+| Assertion | Diagnostic build | With scoped refresh |
+| --- | --- | --- |
+| Native Liliana follow-up | Attacked seven-land player | Attacked ten-land player |
+| Opportunity on copied stack | Attacked original leader | Attacked four-card recipient |
+| One-card increase after warming rating | Rating stayed at 0 | Rating reached 15 |
+| Direct original-game comparison | Original leader | Original leader |
+
+**Review.** The three fresh-result tests failed on the negative
+control at the intended assertions. All ten TestNG cases passed
+with refresh, including the original fidelity suite. Verified
+warm ratings for another player on the same copy, a separate copy
+with matching IDs and the original game. An unrelated cache key
+also survived. The intervention is isolated to the study build.
+No gameplay change or new benchmark run was made.
+
+**Remaining gap and priority.** This refresh also discards valid
+ratings for an unchanged copied board. More combat predictions may
+consume time and random draws. The cache is shared and a key removal
+alone cannot exclude a concurrent computation publishing afterward.
+Prioritize ST72d.5 to compare unchanged and changed copied positions,
+including payments, subsequent draws, elapsed cost and concurrent
+evaluation lifetime. Compare a local bypass with invalidation before
+selecting a production repair. Avoid additional live campaigns
+until reviewed. ST72d retains the worker overhead gate.

@@ -587,3 +587,10 @@ rollout copy. Resolution removed Sol Ring and one land. The next
 attack used the earlier leader. A cleared control changed defender.
 Keep the regression focused on the final follow-up path. Live
 incidence and current upstream applicability remain unverified.
+
+[ST72d.4](learning/Commander-Runner-Qualification.md#st72d4--scoped-rating-refresh-experiment)
+corrected the two copied attack targets in a disposable build by
+discarding only the attacker's board ratings before declaration.
+Three negative controls failed before refresh and passed afterward.
+Performance, randomness and concurrent publication remain open.
+This candidate has no production patch yet.

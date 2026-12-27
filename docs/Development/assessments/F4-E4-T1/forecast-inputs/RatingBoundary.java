@@ -57,7 +57,9 @@ public class RatingBoundary extends FlatMcTestBase {
                     Assert.assertNotNull(target);
                     System.out.printf("RATING_BOUNDARY %s %s%n", boundary,
                             target == old ? "PREVIOUS" : target == recipient ? "CURRENT" : "OTHER");
-                    if (boundary == Boundary.ADVANCE_CLEARED) { Assert.assertSame(target, recipient); }
+                    if (boundary == Boundary.ADVANCE_CLEARED || Boolean.getBoolean("study.refresh")) {
+                        Assert.assertSame(target, recipient);
+                    }
                     copy.closeEventObservations();
                     game.closeEventObservations();
                     continue;
