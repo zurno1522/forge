@@ -2456,7 +2456,8 @@ play. No cache or heuristic change selected.
 [ST73c complete for the timeout hypothesis](Commander-Runner-Qualification.md#st73c--priority-samples-and-the-mana-sorting-hypothesis).
 [ST73d complete for replacement callers](Commander-Runner-Qualification.md#st73d--callers-of-replacement-lookup).
 [ST73e complete for repeated entry checks](Commander-Runner-Qualification.md#st73e--repeated-land-entry-questions).
-ST73f checks disposable single-choice reuse.
+[ST73f complete for single-choice land reuse](Commander-Runner-Qualification.md#st73f--single-choice-land-reuse-experiment).
+ST73g defines the phase timing design.
 Four turns with no picker calls in the
 ST5d.2a workload probe consumed 66.89 seconds. Reconcile phase
 intervals with native turn durations and separate priority sessions,

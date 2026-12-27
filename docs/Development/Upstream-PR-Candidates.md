@@ -28,6 +28,7 @@ PR-001/002/006 historical review and upstream validation: **2026-11-14**, upstre
 | PR-020 | Reserve the intended unblockable attacker during AI mana payment | Reproduced a self-defeating Rogue's Passage activation. | Port native payment tests to current master and recheck the mana planner. |
 | PR-022 | Preserve face-down exile visibility when copying games | Reproduced and fixed locally during ST37. | Check current upstream copier and foretell changes before proposing. |
 | PR-024 | Refresh stale defender ratings across simulated resolution | Native AI target selection and stale attack reproduced locally. | Review upstream status and cache scope before proposing. |
+| PR-025 | Reuse a land entry answer within one AI land choice | Disposable prototype reduced repeat computations on fixed hands. | Performance candidate pending broader fidelity, timing and upstream review. |
 
 ## PR-001: temporary grants and expiry in copied games
 
@@ -603,3 +604,20 @@ A future copy-local lifetime needs to cover subsequent readers,
 reject old publications and preserve valid reuse. Establish
 mutation coverage before selecting a mechanism. Check current
 upstream applicability separately. No production patch selected.
+
+## PR-025 — Repeated land entry checks during AI land planning
+
+[ST73e](learning/Commander-Runner-Qualification.md#st73e--repeated-land-entry-questions)
+identified duplicate calls to AiController.landEntersTapped from
+LandPlanner and the fallback. [ST73f](learning/Commander-Runner-Qualification.md#st73f--single-choice-land-reuse-experiment)
+tested lazy reuse per card object within one choice. Six hands
+needed 18 computations instead of 190. The selected cards and
+next random values matched, including three actual plays in separate
+fixtures. No production change has been made.
+
+Classify as a potential performance improvement. Before proposing,
+review current upstream and open PRs, test real costs on varied
+boards and verify replacement and static-effect side effects.
+Cover multiple faces, play from other zones, different objects
+sharing a name and conditions that change between choices.
+Do not cache across calls or change projected future land rules.

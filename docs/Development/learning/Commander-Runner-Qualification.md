@@ -3149,3 +3149,35 @@ against stock for conditional entry, duplicate basics, clearly
 preferred alternatives and actual battlefield entry. Check land
 identity, paid land drop, tap state, random sequence and number of
 computations. No production change or live trial.
+
+**Complete for the disposable experiment.** Both JVMs passed all
+42 TestNG cases. The [single-choice experiment](../assessments/F4-E4-T1/turn-intervals/README.md#one-choice-reuse)
+used one lazy IdentityHashMap per invocation, shared by planner
+and fallback. Actual evaluations dropped from 190 to 18 across
+six choices. All [outcomes](../assessments/F4-E4-T1/turn-intervals/land-reuse.txt)
+matched stock by index, tap mask and next long. The map expired
+between calls and both Forests had independent entries.
+
+Three separate games resolved the selected land with no extra
+predicate calls before play. Harbor entered tapped without a
+Forest and untapped with one. With Island, Mountain and Raging
+Goblin, the second land was selected and entered untapped. Each
+game charged one land play and refused a second. All three next
+longs matched between builds.
+
+**Review.** This is a reduction in predicate calls, with no measured
+time saving yet. The planner still models future drops against the
+current board. No new assumption about projected land types was
+introduced. The tests cannot exclude side effects involving stored
+replacement abilities, multiple faces, continuous effects or unusual
+play zones. PR-025 retains this as a potential AI optimization.
+Keep it out of the baseline. ST73g defines the measurement boundary
+for phase timing before any further gameplay.
+
+### ST73g · Measurement design for time outside search
+
+**Selected for design.** Specify the minimum offline clock boundaries,
+exclusions, reconciliation, overhead and behavior checks needed to
+separate original-game phase, priority and combat time. Include how
+to test the land and mana hypotheses. Identify what decisions are
+required before any live experiment. No new timing policy or live run.

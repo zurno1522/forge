@@ -274,7 +274,8 @@ Keep PR-024 separate and the probe offline.
 [ST73c complete for the timeout hypothesis](Commander-Runner-Qualification.md#st73c--priority-samples-and-the-mana-sorting-hypothesis).
 [ST73d complete for replacement callers](Commander-Runner-Qualification.md#st73d--callers-of-replacement-lookup).
 [ST73e complete for repeated entry checks](Commander-Runner-Qualification.md#st73e--repeated-land-entry-questions).
-ST73f checks disposable single-choice reuse.
+[ST73f complete for single-choice land reuse](Commander-Runner-Qualification.md#st73f--single-choice-land-reuse-experiment).
+ST73g defines the phase timing design.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.

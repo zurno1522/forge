@@ -54,3 +54,27 @@ Hinterland Harbor, Forest, Island and a second Forest, taking the
 first two to four. Both builds directly verify each tap answer
 after reading the next long. Only the study observes the calls
 inside land selection.
+
+## One-choice reuse
+
+ST73f repeats the above test in a fresh directory with
+`--reuse` appended to prepare_land.py. Add `-Dstudy.reuse=true`
+only to the study JVM to require exactly one computation per
+card object. The flag enables assertions. The disposable generated
+source changes behavior. Keep the original classpath first for
+the stock JVM. Compare the LAND fields as above and additionally
+compare the three ENTRY lines.
+
+```bash
+grep '^ENTRY ' "$TMP/stock.log" > "$TMP/stock.entry"
+grep '^ENTRY ' "$TMP/study.log" > "$TMP/study.entry"
+diff "$TMP/stock.entry" "$TMP/study.entry"
+```
+
+These independent positions go straight from controller selection
+to a legal LandAbility resolution. No extra predicate calls occur
+between selection and play. ENTRY gives scenario, selected index,
+battlefield tap state and next long. Scenarios 0 and 1 use Harbor
+without and with a Forest on the battlefield. Scenario 2 uses
+Island, Mountain and Raging Goblin. All tests check the land
+play limit and the actual battlefield card.
