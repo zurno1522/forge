@@ -256,7 +256,9 @@ default. [ST5d.2c.7a complete for offline joins](Adaptive-Search-Budgeting.md#st
 [ST72c complete for fixed overhead](Commander-Runner-Qualification.md#st72c--fixed-forecast-measurement-cost).
 [ST5d.2c.9 complete for defender selection](Adaptive-Search-Budgeting.md#st5d2c9--defender-selection-inside-advances).
 ST72d retains the rating and blocker comparison before live use.
-ST5d.2c.10 checks static recalculation on existing evidence.
+[ST5d.2c.10 complete for static work](Adaptive-Search-Budgeting.md#st5d2c10--static-recalculation-during-state-checks).
+Defer ST5d.2c.11 pending a state and trigger fidelity study.
+ST72d prioritizes fixed board-rating and blocker comparisons before live use.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.

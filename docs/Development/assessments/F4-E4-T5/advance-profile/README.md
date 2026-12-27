@@ -155,3 +155,16 @@ worker samples inside the wait and after launch count. A normal
 return from invokeAll can include canceled tasks. Parks include only
 those captured by JFR. GC pauses, parks and waits may overlap and
 must never be added to caller sample counts or elapsed time.
+
+## Nested work
+
+The live reader adds a `branches` breakdown when `detail` contains
+defender selection or static checks. Sum these counts within their
+parent categories only. The two board prediction branches require
+a direct remaining-life forecast from the rating. `boardOnly` covers
+other rating work. `boardLookup` is a sample in a lookup with no
+visible computation frame and cannot prove a cache hit. The static
+branches follow the first operation under the state check, with
+direct filtering under affected-card selection kept separate.
+See [defender attribution](../../../learning/Adaptive-Search-Budgeting.md#st5d2c9--defender-selection-inside-advances)
+and [static attribution](../../../learning/Adaptive-Search-Budgeting.md#st5d2c10--static-recalculation-during-state-checks).

@@ -90,6 +90,10 @@
         "workers": {
           "otherThreadSamples": 0
         },
+        "branches": {
+          "cardScan": 1,
+          "otherStatic": 2
+        },
         "limitExcess": 15093208,
         "turnExcess": 0
       },
@@ -115,6 +119,10 @@
         "gc": 0,
         "workers": {
           "otherThreadSamples": 0
+        },
+        "branches": {
+          "otherContinuous": 1,
+          "filterAffected": 1
         },
         "limitExcess": 0,
         "turnExcess": 0
@@ -165,6 +173,9 @@
         "gc": 0,
         "workers": {
           "otherThreadSamples": 0
+        },
+        "branches": {
+          "otherStatic": 1
         },
         "limitExcess": 0,
         "turnExcess": 0
@@ -252,7 +263,8 @@
           "otherThreadSamples": 0
         },
         "branches": {
-          "boardBlocking": 1
+          "boardBlocking": 1,
+          "otherStatic": 1
         },
         "limitExcess": 0,
         "turnExcess": 0
@@ -281,6 +293,9 @@
         "gc": 0,
         "workers": {
           "otherThreadSamples": 0
+        },
+        "branches": {
+          "cardScan": 1
         },
         "limitExcess": 0,
         "turnExcess": 0
@@ -352,6 +367,9 @@
         "gc": 0,
         "workers": {
           "otherThreadSamples": 0
+        },
+        "branches": {
+          "otherStatic": 1
         },
         "limitExcess": 0,
         "turnExcess": 0
@@ -436,6 +454,10 @@
           "attackSamples": 0,
           "otherThreadSamples": 0
         },
+        "branches": {
+          "otherContinuous": 1,
+          "cardScan": 1
+        },
         "limitExcess": 0,
         "turnExcess": 0
       },
@@ -492,6 +514,11 @@
           "attackStarts": 2,
           "attackSamples": 0,
           "otherThreadSamples": 0
+        },
+        "branches": {
+          "cardScan": 1,
+          "otherContinuous": 1,
+          "filterAffected": 1
         },
         "limitExcess": 0,
         "turnExcess": 0
@@ -592,6 +619,9 @@
           "attackSamples": 0,
           "otherThreadSamples": 0
         },
+        "branches": {
+          "filterAffected": 2
+        },
         "limitExcess": 0,
         "turnExcess": 0
       },
@@ -625,6 +655,9 @@
           "attackSamples": 0,
           "otherThreadSamples": 0
         },
+        "branches": {
+          "filterAffected": 3
+        },
         "limitExcess": 0,
         "turnExcess": 0
       },
@@ -656,6 +689,9 @@
           "attackStarts": 2,
           "attackSamples": 0,
           "otherThreadSamples": 0
+        },
+        "branches": {
+          "filterAffected": 4
         },
         "limitExcess": 0,
         "turnExcess": 0
@@ -695,8 +731,11 @@
           "otherThreadSamples": 0
         },
         "branches": {
+          "otherContinuous": 2,
           "boardBlocking": 2,
-          "boardOnly": 1
+          "boardOnly": 1,
+          "filterAffected": 2,
+          "otherAffected": 2
         },
         "limitExcess": 0,
         "turnExcess": 0
@@ -735,8 +774,11 @@
           "otherThreadSamples": 0
         },
         "branches": {
+          "filterAffected": 9,
+          "otherAffected": 1,
           "boardBlocking": 4,
-          "boardOnly": 1
+          "boardOnly": 1,
+          "otherContinuous": 1
         },
         "limitExcess": 0,
         "turnExcess": 0
@@ -776,8 +818,11 @@
           "otherThreadSamples": 0
         },
         "branches": {
+          "filterAffected": 7,
+          "otherStatic": 4,
           "boardOnly": 1,
-          "boardBlocking": 4
+          "boardBlocking": 4,
+          "otherContinuous": 1
         },
         "limitExcess": 0,
         "turnExcess": 0
@@ -867,6 +912,9 @@
         "gc": 0,
         "workers": {
           "otherThreadSamples": 0
+        },
+        "branches": {
+          "cardScan": 1
         },
         "limitExcess": 0,
         "turnExcess": 0
@@ -959,6 +1007,9 @@
         "workers": {
           "otherThreadSamples": 0
         },
+        "branches": {
+          "cardScan": 1
+        },
         "limitExcess": 0,
         "turnExcess": 0
       },
@@ -983,6 +1034,9 @@
         "gc": 0,
         "workers": {
           "otherThreadSamples": 0
+        },
+        "branches": {
+          "otherStatic": 1
         },
         "limitExcess": 0,
         "turnExcess": 0
@@ -1010,6 +1064,9 @@
         "workers": {
           "otherThreadSamples": 0
         },
+        "branches": {
+          "otherStatic": 1
+        },
         "limitExcess": 0,
         "turnExcess": 0
       },
@@ -1034,6 +1091,9 @@
         "gc": 0,
         "workers": {
           "otherThreadSamples": 0
+        },
+        "branches": {
+          "cardScan": 1
         },
         "limitExcess": 0,
         "turnExcess": 0
@@ -1061,6 +1121,10 @@
         "gc": 0,
         "workers": {
           "otherThreadSamples": 0
+        },
+        "branches": {
+          "otherStatic": 2,
+          "cardScan": 2
         },
         "limitExcess": 0,
         "turnExcess": 0
@@ -1097,6 +1161,10 @@
           "attackStarts": 2,
           "attackSamples": 0,
           "otherThreadSamples": 0
+        },
+        "branches": {
+          "otherContinuous": 1,
+          "filterAffected": 1
         },
         "limitExcess": 0,
         "turnExcess": 0
@@ -1135,7 +1203,8 @@
         },
         "branches": {
           "boardBlocking": 5,
-          "boardPredictionOther": 1
+          "boardPredictionOther": 1,
+          "cardScan": 1
         },
         "limitExcess": 0,
         "turnExcess": 0
@@ -1173,6 +1242,7 @@
           "otherThreadSamples": 0
         },
         "branches": {
+          "otherContinuous": 1,
           "boardBlocking": 3
         },
         "limitExcess": 63975117,
@@ -1201,6 +1271,9 @@
         "gc": 0,
         "workers": {
           "otherThreadSamples": 0
+        },
+        "branches": {
+          "otherContinuous": 1
         },
         "limitExcess": 0,
         "turnExcess": 0
@@ -1281,6 +1354,10 @@
         "workers": {
           "otherThreadSamples": 0
         },
+        "branches": {
+          "otherContinuous": 1,
+          "cardScan": 1
+        },
         "limitExcess": 0,
         "turnExcess": 0
       },
@@ -1307,6 +1384,9 @@
         "gc": 0,
         "workers": {
           "otherThreadSamples": 0
+        },
+        "branches": {
+          "otherContinuous": 1
         },
         "limitExcess": 0,
         "turnExcess": 0
@@ -1374,7 +1454,9 @@
           "otherThreadSamples": 0
         },
         "branches": {
-          "boardBlocking": 1
+          "cardScan": 2,
+          "boardBlocking": 1,
+          "otherStatic": 1
         },
         "limitExcess": 0,
         "turnExcess": 0
@@ -1402,6 +1484,9 @@
         "gc": 0,
         "workers": {
           "otherThreadSamples": 0
+        },
+        "branches": {
+          "otherStatic": 1
         },
         "limitExcess": 0,
         "turnExcess": 0
@@ -1437,6 +1522,8 @@
           "otherThreadSamples": 0
         },
         "branches": {
+          "otherStatic": 2,
+          "filterAffected": 3,
           "boardOnly": 1,
           "boardBlocking": 7
         },

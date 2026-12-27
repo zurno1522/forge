@@ -6,7 +6,7 @@ import unittest
 from attribute import PHASE, PICKER
 from check import Marker
 from linkage import Turn
-from live import Event, analyze, defender_branch, read, subwork, turn_windows
+from live import Event, analyze, defender_branch, read, static_branch, subwork, turn_windows
 
 
 class LiveAttributionTest(unittest.TestCase):
@@ -98,3 +98,16 @@ class LiveAttributionTest(unittest.TestCase):
         self.assertEqual(defender_branch(forecast), "boardPredictionOther")
         self.assertEqual(defender_branch(block + ["forge.ai.CreatureEvaluator.evaluateCreature"] + rating),
                          "boardOnly")
+
+    def test_static_filter_requires_direct_card_selection_within_the_current_layer(self):
+        check = "forge.game.GameAction.checkStaticAbilities"
+        state = [check, check, "forge.game.GameAction.checkStateEffects"]
+        apply = ["forge.game.staticability.StaticAbilityContinuous.applyContinuousAbility",
+                 "forge.game.staticability.StaticAbility.applyContinuousAbilityBefore"] + state
+        select = ["forge.game.staticability.StaticAbilityContinuous.getAffectedCards"] + apply
+        valid = ["forge.game.card.CardLists.getValidCards"]
+        self.assertEqual(static_branch(valid + select), "filterAffected")
+        self.assertEqual(static_branch(select), "otherAffected")
+        self.assertEqual(static_branch(valid + apply), "otherContinuous")
+        self.assertEqual(static_branch(valid + ["forge.game.Game.forEachCardInGame"] + state), "cardScan")
+        self.assertEqual(static_branch(state), "otherStatic")

@@ -2545,3 +2545,62 @@ measurement to distinguish board rating requests, computations,
 and blocker assignments before any reuse trial. ST5d.2c.10 next
 checks direct static work, its invalidation points and the effect
 of trigger resets on repeated state checks. Keep defaults unchanged.
+
+### ST5d.2c.10 · Static recalculation during state checks
+
+**F4-E4-T5 scope.** Reconcile the 78 marked caller samples under
+static checks by immediate Forge operation. Trace how the engine
+discovers and applies effects, how state changes cause subsequent
+checks, and what evidence would be needed to skip work. Use the
+existing two recordings only and preserve engine behavior.
+
+**Results.** Reprocessed all 45 [marked intervals](../assessments/F4-E4-T5/advance-profile/live-results.json).
+Start at the innermost state operation. Follow its immediate
+checkStaticAbilities call through overloaded methods to the next
+named Forge operation. For the initial application of a continuous
+effect distinguish direct affected-card filtering from the rest
+of card selection and other application work.
+
+| Slot | Filter affected cards | Other selection | Other continuous work | Scan game cards | Other static work |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 20/2 | 29 | 3 | 7 | 4 | 9 |
+| 2/3 | 4 | 0 | 5 | 9 | 8 |
+| Of which late in 20/2 | 0 | 0 | 0 | 1 | 2 |
+| Of which late in 2/3 | 3 | 0 | 1 | 0 | 2 |
+
+Of the 78 samples, 48 reached applyContinuousAbilityBefore
+and 33 reached CardLists.getValidCards directly under affected-card
+selection. The latter occurred in 29/52 samples in one game and
+4/26 in the other. It did not dominate both workloads.
+
+**Invalidation review.** [GameAction](../../../forge-game/src/main/java/forge/game/GameAction.java)
+can recheck state up to nine times as deaths, attachments,
+control and other state-based actions change the board. After
+resetting active triggers in play it recalculates again so an
+Always trigger exposed by the reset can fire. Each active pass
+clears previous effects, collects visible and hidden abilities,
+orders dependencies and applies layers. An effect already applied
+in one layer retains its affected cards across later layers
+within that pass. Newly acquired abilities may join the process.
+A normal check can run commands, repair controller and pairing
+state, and process Always and Immediate triggers even when
+runEvents is false.
+
+[StaticAbilityContinuous](../../../forge-game/src/main/java/forge/game/staticability/StaticAbilityContinuous.java)
+can depend on the host, controller, selected zones, phased cards,
+prior layers, hypothetical entering cards and defined objects.
+A stable permanent count or identical list of IDs cannot establish
+that filtering or the second pass is redundant. The JFR method
+names do not distinguish the two state call sites, the ability
+responsible, the number of valid candidates or repeated equivalent
+inputs.
+
+**Review and priority.** Reconciled all prior fields and verified
+the new categories sum to the original counts for each interval.
+All 27 attribution tests passed, including nested filtering on an
+unrelated path. Keep engine ordering and static checks intact.
+Defer ST5d.2c.11 until a controlled study can separate state loop
+and post-reset checks and verify layered effects, trigger order,
+zone transitions and entering-card fidelity. Prioritize ST72d
+on fixed combat positions because predicted blocking was prominent
+in both profiles. No additional live pair selected.

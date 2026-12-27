@@ -96,6 +96,25 @@ def defender_branch(frames):
     return "boardPredictionOther"
 
 
+def static_branch(frames):
+    """Take the next named operation under the check, skipping overloads."""
+    root = next(i for i, frame in enumerate(frames) if CATEGORIES.get(frame) == "state")
+    path = list(reversed(frames[:root]))
+    check = "forge.game.GameAction.checkStaticAbilities"
+    while path and path[0] == check:
+        path.pop(0)
+    if path[:1] == ["forge.game.Game.forEachCardInGame"]:
+        return "cardScan"
+    if path[:1] != ["forge.game.staticability.StaticAbility.applyContinuousAbilityBefore"]:
+        return "otherStatic"
+    effect = "forge.game.staticability.StaticAbilityContinuous."
+    if path[1:3] != [effect + "applyContinuousAbility", effect + "getAffectedCards"]:
+        return "otherContinuous"
+    if path[3:4] == ["forge.game.card.CardLists.getValidCards"]:
+        return "filterAffected"
+    return "otherAffected"
+
+
 def analyze(identity, bounds, mode, data):
     first, last = bounds
     start, end, thread = first.end, last.begin, first.thread
@@ -119,6 +138,8 @@ def analyze(identity, bounds, mode, data):
                 detail[sub] += 1
                 if sub == "chooseDefender":
                     branches[defender_branch(sample.fields)] += 1
+                elif sub == "staticChecks":
+                    branches[static_branch(sample.fields)] += 1
     parks = sum(overlap(e, start, end) for e in data["jdk.ThreadPark"] if e.thread == thread)
     gc = sum(overlap(e, start, end) for e in data["jdk.GCPhasePause"])
     workers = Counter()

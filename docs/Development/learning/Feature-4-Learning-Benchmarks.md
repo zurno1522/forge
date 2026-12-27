@@ -2529,6 +2529,7 @@ measurement. [Budget design](Adaptive-Search-Budgeting.md).
    [ST5d.2c.7b.2b complete for live diagnostics](Adaptive-Search-Budgeting.md#st5d2c7b2b--live-advance-profiles).
    [ST5d.2c.8 complete for nested work](Adaptive-Search-Budgeting.md#st5d2c8--inside-attacker-selection-and-state-checks).
    [ST5d.2c.9 complete for defender selection](Adaptive-Search-Budgeting.md#st5d2c9--defender-selection-inside-advances).
-   ST5d.2c.10 checks static recalculation on existing evidence.
+   [ST5d.2c.10 complete for static work](Adaptive-Search-Budgeting.md#st5d2c10--static-recalculation-during-state-checks).
+   ST5d.2c.11 remains deferred pending controlled state and trigger fidelity checks.
    ST5d.2d covers depth and
    position-based allocation. ST5e owns matched trials and cross-deck validation.
