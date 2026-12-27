@@ -3181,3 +3181,58 @@ exclusions, reconciliation, overhead and behavior checks needed to
 separate original-game phase, priority and combat time. Include how
 to test the land and mana hypotheses. Identify what decisions are
 required before any live experiment. No new timing policy or live run.
+
+**Complete for design.** Reuse CommanderBenchmarkProgress's existing
+monotonic match start, turn opening and finish timestamps. In a
+disposable build keep an ordered list of scalar boundaries on the
+dedicated game thread. Bind once to the original Game object by
+identity. Reject callbacks from other threads or copies for this
+timeline. Keep ordinal, relative nanoseconds, kind and seat only.
+Retain no board objects in exported observations. Do not alter
+event dispatch, consume random draws, change deadlines or write
+synchronously on each callback. If the bounded buffer fills, mark
+the game incomplete and discard its timing claims.
+
+| Boundary | Record | Why |
+| --- | --- | --- |
+| Native turn clock | Start a transition interval at the existing turn timestamp. End the previous turn there. | advanceToNextPhase can select the next phase before firing GameEventTurnBegan. |
+| GameEventTurnPhase | Start a new occurrence with its actual phase and ordinal. Close at the next occurrence or turn boundary. | setPhase skips identical values. Cleanup can repeat and replacements can skip phases. |
+| mainLoopStep | Bracket each state check, chooseSpellAbilityToPlayWithContext, individual playChosenSpellAbility and stack resolution with completion status. | A priority event precedes game-state bookkeeping. A controller may pass, choose multiple actions or act again. |
+| onPhaseBegin | Bracket original attack and block turn-based actions, including engine repair and payment. | Some phases grant no priority. Distinguish declaration from time spent elsewhere in combat. |
+| Controller and worker details | Attribute land choice within priority. Count predicate calls by planner and fallback. Retain existing evaluation wait and worker linkage separately. | A wait can contain work on several threads. Never add worker time to the caller's elapsed time. |
+
+**Accounting.** Use consecutive closed turn windows only. Keep
+pre-turn startup separate. Use phase occurrence as an independent
+dimension from activity. Partition intervals at each boundary,
+including transition time before the first phase event. Assign
+each segment to the outer main-loop action once or residual if
+none. Report nested land checks and worker waits as subsets.
+For each turn require the phase partition and the activity partition
+each to sum exactly to the native duration. Reconcile priorities
+per seat with progress and reject foreign keys, unmatched exits,
+time reversals, truncated data and unclosed actions. A zero-length
+interval is permitted when clocks tie. Use sequence to break ties.
+Retain write cost as a subset. Restrict no-picker analysis to the
+ST73a rules. Restarted games require separate identities and remain
+outside this scope.
+
+**Qualification and decisions.** First verify the accounting on
+closed, repeated and skipped phase sequences and interruption.
+Then compare unmodified, dormant and active builds on fixed
+four-player positions with passes, actual plays, land entry, combat
+taxes and stack resolution. Require identical legal outcomes,
+payments, trigger order and next random values. Alternate activation
+and JVM order, compare CPU and wall cost with stock repeats, and
+separate instrumentation overhead from any later optimization.
+Hot per-comparison timers in replacement scans or mana sorting
+require separate qualification. Keep them off initially. A future
+live diagnostic needs a bounded replay plan specifying slots, caps,
+watchdogs, containment, stop criteria and retained evidence. No
+production policy, default, new live run or speed claim follows
+from this design.
+
+**Review.** Checked the phase advance, repeated cleanup, game restart,
+priority loop and progress writer source. Exact historical phase
+times remain unavailable. The next fixed gate is ST73h for boundary
+accounting before a disposable capture adapter. PR-025 stays
+separate pending broader behavior and cost evidence.
