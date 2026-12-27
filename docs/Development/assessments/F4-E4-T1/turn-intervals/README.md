@@ -78,3 +78,15 @@ battlefield tap state and next long. Scenarios 0 and 1 use Harbor
 without and with a Forest on the battlefield. Scenario 2 uses
 Island, Mountain and Raging Goblin. All tests check the land
 play limit and the actual battlefield card.
+
+## Closed interval accounting
+
+ST73h exercises an in-memory function with ordered boundaries.
+Supply the original game, turn and thread identity independently,
+along with the two native turn clocks and four priority-call deltas.
+Within the turn, ordinals start at zero and are contiguous. A
+normal exit closes the exact action and acting seat. Incomplete
+or interrupted sequences are rejected. Repeated phase occurrences
+remain separate. Land time is already included in priority time.
+No capture adapter is installed. Run `python3 -B -m unittest discover`
+in this directory for the accounting and profile tests.

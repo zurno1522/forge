@@ -3236,3 +3236,37 @@ priority loop and progress writer source. Exact historical phase
 times remain unavailable. The next fixed gate is ST73h for boundary
 accounting before a disposable capture adapter. PR-025 stays
 separate pending broader behavior and cost evidence.
+
+### ST73h · Closed turn accounting
+
+**Selected under F4-E4-T1-ST73.** Build an offline reader for
+one complete original turn using ST73g's two partitions. Verify
+ordered boundaries, seat-level priority calls and closure against
+independent start and end values. Test repeated phases, missing
+activity, nested land work, interruption and crossed ownership.
+Use scalar fixtures only. No production wire format or engine hook.
+
+**Complete for offline accounting.** The [reader](../assessments/F4-E4-T1/turn-intervals/accounting.py)
+rejects missing ordinals, wrong owners, crossed actions,
+interruption, invalid combat phases, unknown phase names,
+nonmonotonic times and mismatched seat totals. It keeps repeated
+occurrences separate and accounts for a phase-free prefix.
+Review caught a missing phase stream that could otherwise have
+classified a whole turn as transition. Such a turn is now rejected.
+
+The 20-unit test interval assigned three units to transition, twelve
+to the first main phase and two and three to separate cleanup steps.
+Its independent activity partition assigned six to priority, three
+to land play and eleven to residual. Three units of nested land
+selection were already included in priority. All thirteen tests in
+the turn study passed, including zero-duration and rejected cases.
+
+**Review and next decision.** This qualifies the accounting rules
+on fixtures only. The verified historical data lacks phase and
+action boundaries. ST73i is proposed for a disposable original-game
+capture adapter, exercised first on fixed engine positions against
+ST73g's controls. It needs a new measurement hook in the phase
+loop and a way to bind it to native progress timestamps. Keep the
+engine, production logs and replay authorization unchanged pending
+selection. PR-024 and PR-025 remain independent candidates. No live
+clock adjustment follows from the samples or the land trial.

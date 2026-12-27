@@ -2458,7 +2458,8 @@ play. No cache or heuristic change selected.
 [ST73e complete for repeated entry checks](Commander-Runner-Qualification.md#st73e--repeated-land-entry-questions).
 [ST73f complete for single-choice land reuse](Commander-Runner-Qualification.md#st73f--single-choice-land-reuse-experiment).
 [ST73g complete for timing design](Commander-Runner-Qualification.md#st73g--measurement-design-for-time-outside-search).
-ST73h checks closed interval accounting before any timing hooks.
+[ST73h complete for closed interval accounting](Commander-Runner-Qualification.md#st73h--closed-turn-accounting).
+ST73i proposed for a disposable capture adapter before any further play.
 Four turns with no picker calls in the
 ST5d.2a workload probe consumed 66.89 seconds. Reconcile phase
 intervals with native turn durations and separate priority sessions,
