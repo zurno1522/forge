@@ -94,3 +94,16 @@ second query after a controlled hand change, the result after a
 cache clear and the number of computations. The fixture asserts
 the recomputed hand-size change. It leaves any future earlier
 invalidation free to take effect.
+
+## Defender cache lifetime
+
+For ST72d.2 run the paired JVM commands using
+`forge.ai.RatingBoundary` as the test class. Replace the COST
+extraction with `grep '^RATING_BOUNDARY ' "$TMP/$vm.log"` and
+compare the five lines from the two logs directly. The direct
+and advance cases deliberately warm the rating. PRIORITY inserts a
+native priority call and the CLEARED cases clear the shared cache
+as experimental controls. PREVIOUS is the player who led before
+the draw. CURRENT is the player with four cards after resolution.
+A successful process alone does not establish that both observed
+declarations used the current board.

@@ -2622,3 +2622,52 @@ without a clear. It does not demonstrate that normal decision flow
 skips a required clear. ST72d.2 takes priority to check the native
 priority and declaration boundaries on fixed positions before
 considering a cache change. Worker and payment checks stay with ST72d.
+
+### ST72d.2 · Rating lifetime at controller boundaries
+
+**F4-E4-T1-ST72d.2 scope.** Test a controlled hand-size change
+between preferred-player selection and the native attack controller.
+Compare direct declaration with an intervening priority session and
+a cleared control. Inspect the chosen defender with unmodified code
+too. Distinguish the fixed boundary from evidence that ordinary
+gameplay reaches it. Do not change selection policy or cache lifetime.
+
+**Complete for the controlled boundary.** The [four-player comparison](../assessments/F4-E4-T1/forecast-inputs/RatingBoundary.java)
+uses an untapped Serra Angel, no opposing creatures or lands and
+equal life. One opponent starts with two cards, the others with
+zero. The fixture warms the preferred-player ratings before a
+different opponent draws four Forests. The lead changes by 60
+points. Each 30-point margin exceeds the 15-point random selection
+window on turn five. Both the unchanged local Forge classes and
+the disposable counter build produced the following attacks.
+
+| Between rating lookup and declaration | Actual defender |
+| --- | --- |
+| Four draws, direct controller declaration | Original leader |
+| Four draws, native AI priority session | Four-card recipient |
+| Four draws, explicit cache clear | Four-card recipient |
+| GameSimulator copy, Opportunity resolves in phase advance | Original leader |
+| Same phase advance with cache cleared after resolution | Four-card recipient |
+
+In the copied case the fixture places Opportunity on the stack
+with its recipient as activator and target. It uses the phase
+advance and stack resolver used by the picker and stops at the
+attack declaration. The ordinary priority session enters
+chooseSpellAbilityToPlayImpl, which clears AiCache. A direct
+declaration constructs its attack controller without that clear.
+PhaseHandler.devAdvanceToPhase can resolve spells without handing
+out priority. Its resolver does not normally clear the cache.
+
+**Review and priority.** Both TestNG processes completed with
+identical defender observations. The tests assert the fresh controls
+and report the two stale paths without requiring stale behavior in
+a future fix. The fixture deliberately primes ratings. It bypasses
+spell choice and payment. The result shows a controlled effect on
+attack selection in the original local code, with no estimate of
+ordinary incidence or contribution to fallback counts. Logged
+[PR-024](../Upstream-PR-Candidates.md#pr-024--stale-defender-ratings-across-simulated-resolution).
+Prioritize ST72d.3 to identify a native rating producer followed by
+a state change and declaration without manual priming, before
+proposing a fix. Preserve existing decision and cache behavior
+pending that review. Do not clear a process-wide cache on all
+simulated phase changes on the strength of these fixtures.
