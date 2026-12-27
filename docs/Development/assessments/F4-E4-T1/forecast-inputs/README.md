@@ -222,3 +222,15 @@ the long, the trailing player draws two cards to tie the leaders.
 Clear the cache in both arms, verify equal ratings and call the
 normal defender chooser. This controlled follow-up measures
 sensitivity to the random sequence. It is outside the advance.
+
+## Trigger rating check
+
+For ST72d.5c repeat the declaration build for baseline, bypass
+and refresh. Add `--trigger` to prepare_policy.py, run only
+`forge.ai.TriggerRatings` and inspect the DETAIN lines and TestNG
+assertions. Use a separate fresh directory per build. Expect two
+negative controls. Baseline fails on the attack after the hand
+change. Bypass fails on a stale score during detain. Refresh
+passes both cases. The hook reads the score before combat-specific
+adjustments and checks the actual DetainAi stack. Only this fixture
+uses the stack walker. Do not time it.

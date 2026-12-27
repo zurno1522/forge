@@ -8,6 +8,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("dest", type=Path)
 parser.add_argument("policy", choices=("baseline", "refresh", "bypass"))
 parser.add_argument("--publication", action="store_true")
+parser.add_argument("--trigger", action="store_true")
 args = parser.parse_args()
 dest = args.dest
 source = Path("forge-ai/src/main/java/forge/ai")
@@ -62,3 +63,7 @@ if args.publication:
     edit(controller, (start, "PublicationProbe.beforeLookup(attacker);\n        " + start))
     edit("ComputerUtil.java", ("() -> evaluateBoardPositionChanged(ai, opponent),",
                               "() -> PublicationProbe.hold(evaluateBoardPositionChanged(ai, opponent)),"))
+
+if args.trigger:
+    threshold = "int lowLifeThreshold = Math.min(20, opp.getStartingLife());"
+    edit("AiAttackController.java", (threshold, "TriggerRatings.record(opp, score);\n            " + threshold))

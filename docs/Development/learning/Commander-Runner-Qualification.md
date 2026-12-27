@@ -2860,3 +2860,56 @@ reset. Track actual lookups and results, distinguish a stale input
 from an observed wrong target, and check whether the picker schedules
 concurrent access to a single copy. Use the evidence to recommend
 a repair boundary. Exclude production changes and new live runs.
+
+**Complete (scoped).** [Archon of the Triumvirate](../assessments/F4-E4-T1/forecast-inputs/README.md#trigger-rating-check)
+attacked with three opponents each controlling Grizzly Bears.
+The fixture warmed the ratings and exercised a real attack trigger.
+Stack-filtered scores show what DetainAi read after declaration.
+
+| After one opponent drew four | Attack | Recipient scores in detain | Creatures detained by controller ID |
+| --- | --- | --- | --- |
+| Baseline | Old leader | 80, 80 | 3, 0 |
+| Local bypass | Recipient | 80, 80 | 3, 0 |
+| Eviction | Recipient | 140, 140 | 3, 0 |
+
+All three unchanged controls attacked the old leader and read
+80 twice. The two negative controls failed respectively at attack
+identity and detain score. Eviction passed. Detain resolved for
+the same two creatures every time. The stale input reached a
+second consumer without changing those targets in this example.
+
+**Scheduling review.** FlatMonteCarloPicker calls rollout serially
+from the candidate loop. GameSimulator.forRollout creates a copy
+per attempt. In rolloutMain, playOut returns before phase advancement
+and its next priority call can clear the cache. If the last play
+uses the remaining allowance, resolution can flow into combat
+without another call. AiController waits for its evaluation Future.
+On timeout the supervised process cancels, joins and abandons
+(exit 86) if the worker remains alive without completion. The
+unsupervised path can continue with a surviving worker where
+Thread.stop is unsupported. No ordinary same-copy parallelism
+was established on the supervised path. The forced late publication
+is a robustness check, not a measured cause of campaign failures.
+
+**Repair review and priority.** Reject the two unconditional
+experiments. A declaration-only bypass leaves stale readers and
+both experiments shift random draws on unchanged boards. PR-024
+retains a proposed copy-local rating lifetime shared by declaration
+and triggers. Invalidate old computations on relevant state changes,
+including stack resolution, and prevent late publication into a
+new lifetime. A timestamp alone has no proven coverage of life,
+hand, counters, combat or static effects. Require mutation coverage,
+unchanged-board reuse, payment and random fidelity and upstream
+review before any production proposal. Keep this separate from
+the measurement work. ST72d.6 proceeds on unmodified decisions.
+
+### ST72d.6 · Worker measurement cost
+
+**Selected under F4-E4-T1-ST72d.** Compare stock, inactive and
+active hooks in paired fixed native workers on a game and a real
+rollout copy. Exercise repeated ratings and actual blocker trials.
+Check rating requests versus computations, legacy prediction counts
+and times, chosen defender, subsequent blocks and random stream.
+Alternate order, retain worker-level observations and compare paired
+elapsed differences. Require an unambiguous worker-to-result join.
+This measures the probe on fixed inputs only. No live trials.

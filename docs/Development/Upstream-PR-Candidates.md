@@ -594,3 +594,12 @@ discarding only the attacker's board ratings before declaration.
 Three negative controls failed before refresh and passed afterward.
 Performance, randomness and concurrent publication remain open.
 This candidate has no production patch yet.
+
+[ST72d.5 review](learning/Commander-Runner-Qualification.md#st72d5c--downstream-rating-reuse-and-scheduling)
+rules out both unconditional prototypes. The declaration bypass
+left stale scores in DetainAi. Eviction missed a forced late
+publication. Both consumed extra random draws on unchanged boards.
+A future copy-local lifetime needs to cover subsequent readers,
+reject old publications and preserve valid reuse. Establish
+mutation coverage before selecting a mechanism. Check current
+upstream applicability separately. No production patch selected.
