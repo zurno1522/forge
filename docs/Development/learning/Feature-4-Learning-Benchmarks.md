@@ -2431,7 +2431,8 @@ and throughput limit useful sensitivity on a shared PC.
 [ST72c complete for fixed overhead](Commander-Runner-Qualification.md#st72c--fixed-forecast-measurement-cost).
 [ST72d.1 complete for board ratings](Commander-Runner-Qualification.md#st72d1--board-rating-requests-and-computations).
 [ST72d.2 complete for controller boundaries](Commander-Runner-Qualification.md#st72d2--rating-lifetime-at-controller-boundaries).
-ST72d.3 owns a native reproduction without deliberate cache priming.
+[ST72d.3 complete for native cache population](Commander-Runner-Qualification.md#st72d3--native-forecast-producer-before-simulated-combat).
+ST72d.4 checks a scoped refresh on a disposable build.
 ST72d retains worker costs, rating requests versus computations,
 blocker assignments, payment fidelity and timing precision before live use.
 

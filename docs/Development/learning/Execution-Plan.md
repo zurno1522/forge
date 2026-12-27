@@ -260,8 +260,8 @@ ST72d retains the rating and blocker comparison before live use.
 Defer ST5d.2c.11 pending a state and trigger fidelity study.
 [ST72d.1 complete for board ratings](Commander-Runner-Qualification.md#st72d1--board-rating-requests-and-computations).
 [ST72d.2 complete for controller boundaries](Commander-Runner-Qualification.md#st72d2--rating-lifetime-at-controller-boundaries).
-Prioritize ST72d.3 for native cache population across a simulated resolution
-before changing cache behavior or proceeding with live measurement.
+[ST72d.3 complete for native cache population](Commander-Runner-Qualification.md#st72d3--native-forecast-producer-before-simulated-combat).
+ST72d.4 checks a scoped refresh on a disposable build before any production change.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.

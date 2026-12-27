@@ -107,3 +107,12 @@ as experimental controls. PREVIOUS is the player who led before
 the draw. CURRENT is the player with four cards after resolution.
 A successful process alone does not establish that both observed
 declarations used the current board.
+
+ST72d.3 uses the same two classpath orders with
+`forge.ai.NativeForecast` as the test class. Compare
+`grep '^NATIVE_FORECAST ' "$TMP/$vm.log"` for each VM. The calls
+use a real AI selection and payment followed by the simulator's
+stack resolver and attack declaration. NORMAL keeps the cache.
+CLEAR is an experimental control. PREVIOUS means seven lands
+remain on the attacked side after losing Sol Ring. CURRENT means
+the attack moved to the player with ten lands.

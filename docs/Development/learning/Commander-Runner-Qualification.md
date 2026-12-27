@@ -2671,3 +2671,43 @@ a state change and declaration without manual priming, before
 proposing a fix. Preserve existing decision and cache behavior
 pending that review. Do not clear a process-wide cache on all
 simulated phase changes on the strength of these fixtures.
+
+### ST72d.3 · Native forecast producer before simulated combat
+
+**F4-E4-T1-ST72d.3 scope.** Exercise one actual follow-up choice
+in a GameSimulator copy. Use Liliana of the Veil's ultimate because
+TwoPilesAi chooses a preferred player and resolution can change
+the ratings before combat. Verify selection, activation cost,
+resolution and attack target against a cleared control. No direct
+rating calls or manual priming. Distinguish a fixed final follow-up
+from an observed live game.
+
+**Complete for the fixed native path.** The
+[native follow-up](../assessments/F4-E4-T1/forecast-inputs/NativeForecast.java)
+uses GameSimulator.forRollout in a four-player position. The
+copied AI selected Liliana of the Veil's ultimate, targeted the
+leading opponent, paid six loyalty, resolved the ability and
+advanced to declare attackers. No call from the test asks Forge
+to rate a player. TwoPilesAi chooses the target and supplies the
+earlier ratings as part of its normal work.
+
+An initial board with 16 Forests failed the intended rank change.
+The two-pile heuristic groups the highest and lowest mana values,
+leaving 14 lands after sacrifice. The final position uses Sol Ring
+and eight Forests against ten Forests. The target lost Sol Ring
+and one land. With equal hands, life and library adjustments, the
+two relevant scores went from 104 vs 80 to 56 vs 80. Each margin
+is 24 points. Both original and instrumented builds attacked the
+previous leader. With an experimental cache clear after resolution,
+both attacked the ten-land player.
+
+**Review and priority.** The two TestNG processes checked real
+selection, target, loyalty, sacrifice and declaration. The fixture
+models the last permitted follow-up in the picker sequence. It
+does not prove how often the full picker reaches that boundary.
+Another priority call can reset the cache. A process-wide clear
+can also invalidate unrelated evaluations. Prioritize ST72d.4 for
+a disposable, game-local rating refresh at copied attack declaration.
+Require the fresh target with no global clear and preserve other
+players' and games' warm entries. Keep production changes separate
+from measurement.

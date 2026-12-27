@@ -27,7 +27,7 @@ PR-001/002/006 historical review and upstream validation: **2026-11-14**, upstre
 | PR-019 | Evaluate available mana for the intended activator | Reproduced stale and overwritten activators. | Adapt to upstream mana replacement changes before proposing. |
 | PR-020 | Reserve the intended unblockable attacker during AI mana payment | Reproduced a self-defeating Rogue's Passage activation. | Port native payment tests to current master and recheck the mana planner. |
 | PR-022 | Preserve face-down exile visibility when copying games | Reproduced and fixed locally during ST37. | Check current upstream copier and foretell changes before proposing. |
-| PR-024 | Refresh stale defender ratings across simulated resolution | Controlled attack target change on stock local classes. | Verify natural cache population, upstream status and cache scope before proposing. |
+| PR-024 | Refresh stale defender ratings across simulated resolution | Native AI target selection and stale attack reproduced locally. | Review upstream status and cache scope before proposing. |
 
 ## PR-001: temporary grants and expiry in copied games
 
@@ -579,3 +579,11 @@ the ratings. Confirm a naturally populated stale entry before
 classifying the fix. Check current upstream code and open PRs.
 Any repair should preserve legitimate reuse, random draw order
 and the isolation of unrelated games and evaluation workers.
+
+[ST72d.3](learning/Commander-Runner-Qualification.md#st72d3--native-forecast-producer-before-simulated-combat)
+confirmed native cache population without a direct rating query.
+The AI selected and paid for Liliana of the Veil's ultimate in a
+rollout copy. Resolution removed Sol Ring and one land. The next
+attack used the earlier leader. A cleared control changed defender.
+Keep the regression focused on the final follow-up path. Live
+incidence and current upstream applicability remain unverified.
