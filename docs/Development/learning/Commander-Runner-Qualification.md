@@ -3270,3 +3270,49 @@ loop and a way to bind it to native progress timestamps. Keep the
 engine, production logs and replay authorization unchanged pending
 selection. PR-024 and PR-025 remain independent candidates. No live
 clock adjustment follows from the samples or the land trial.
+
+### ST73i.1 · Disposable original turn capture
+
+**Selected under F4-E4-T1-ST73i.** Generate hooks in a separate
+build only. Bind to the original game and progress writer, use its
+existing timestamps and the emitted phase occurrences, and record
+the ST73g actions on the game thread. Exercise a native four-player
+fixture through a turn boundary. Require exact agreement with
+progress time and priority counters, rejection of incomplete
+captures, and isolation from other games and threads. ST73i.2
+owns outcome and cost comparison across classpaths and orders.
+Exclude live campaigns, production telemetry and policy changes.
+
+**Complete (scoped).** [Reproduction and fixed capture](../assessments/F4-E4-T1/turn-intervals/README.md#fixed-native-turn-capture).
+All three TestNG cases and 17 Python tests passed. The generated
+code uses a thread-local scope bound to one original game, one
+progress writer and a bounded buffer. Separate hooks bracket calls
+at the engine invocation sites. Exceptions still propagate through
+the original methods. Serialization follows the measured window.
+
+The first turn produced 50 priority calls (12, 14, 12, 12), 50 state
+checks, two plays, two stack resolutions and one attack and block
+declaration each. One land choice included eight planner and two
+fallback questions. Both partitions reconciled to 1,631,432,839 ns
+in the retained example. The next opening used the exact same
+timestamp as the close. This is one cold test run, with constructed
+rules and no search. It establishes no Commander cost estimate.
+
+**Review.** Verified the real progress writer against a second
+phase observer. Rejected crossed identities, swapped seats,
+altered phase order, missing closes and changed clocks. Overflow,
+restart and interrupted or open actions could not publish. A game
+copy, another thread and a foreign writer could not contaminate
+the original. The fixture truncates play deliberately at turn two.
+ST73i.2 must still check action and trigger order against stock,
+including stock variability and dormant hooks.
+
+### ST73i.2 · Fixed turn fidelity and recording cost
+
+**Selected.** Compare stock repeats with dormant and active hooks
+on fresh positions, alternating order within seed and reversing
+JVM order. Compare payments, actual land and combat outcomes,
+spell and trigger ordering, next random value and priority counts.
+Reconcile every active interval. Measure elapsed and original
+thread CPU time separately, including progress recording and
+excluding post-run file export. No campaign or production changes.

@@ -90,3 +90,37 @@ or interrupted sequences are rejected. Repeated phase occurrences
 remain separate. Land time is already included in priority time.
 No capture adapter is installed. Run `python3 -B -m unittest discover`
 in this directory for the accounting and profile tests.
+
+## Fixed native turn capture
+
+ST73i.1 uses the same absolute CP as the land study. Start in the
+Forge root with JDK 21. The generator creates three instrumented
+sources in a new directory. Keep all three first on the temporary
+classpath. The fixture uses four AI seats, constructed game rules
+and the benchmark progress writer with all search overrides off.
+
+```bash
+set -eu
+U="$PWD/docs/Development/assessments/F4-E4-T1/turn-intervals"
+TMP=$(mktemp -d)
+python3 -B "$U/capture/prepare.py" "$TMP/src"
+javac -J-Xmx1g --release 17 -proc:none -cp "$CP" -d "$TMP/classes" \
+    "$TMP/src/"*.java "$U/capture/"*.java
+mkdir "$TMP/check"
+(cd forge-gui-desktop && timeout 240 java -Xmx1g -Djava.awt.headless=true \
+    -Duser.home="$TMP/check/home" -Dstudy.dir="$TMP/check" -cp "$TMP/classes:$CP" \
+    org.testng.TestNG -d "$TMP/check/results" -testclass forge.view.TurnFixture,forge.view.CaptureIsolation)
+python3 -B "$U/verify_capture.py" "$TMP/check/single"
+```
+
+The checked-in capture/single contains one replayable reader input.
+The fixture stops after the second turn opens. MATCH_END marks the
+end of this test window only. It has no campaign receipt or winner.
+The two progress rows at turn openings and the closing row give
+independent time and priority checks. The opening of turn two closes
+turn one. Its own partial interval stays separate. Frame ordinal
+starts at zero per turn. The CAPTURE header records original game
+ID, Java thread ID, edge count and total planner and fallback
+queries. Edges give turn, ordinal, relative nanoseconds, action
+boundary, phase or action name and seat. Read the separate event
+sequence to check phase order, payments, damage and triggered work.
