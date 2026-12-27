@@ -1,0 +1,38 @@
+[
+  {
+    "slot": "20/2/candidate",
+    "planDigest": "54662ba3f1aa6a5fe4fd3a5287b03e0aee2cdbede9b4834f53040cc54b19f973",
+    "turns": 40,
+    "calls": 1841,
+    "minimumEdges": 7484,
+    "largestTurnMinimum": 387,
+    "overFixtureLimitByTurn": null
+  },
+  {
+    "slot": "20/2/candidate",
+    "planDigest": "d93a9be3299fd2da65c9a468bca3410964a6bbd49dc28e65ec67f5e5d8945193",
+    "turns": 45,
+    "calls": 2170,
+    "minimumEdges": 8815,
+    "largestTurnMinimum": 487,
+    "overFixtureLimitByTurn": 41
+  },
+  {
+    "slot": "2/3/candidate",
+    "planDigest": "daf7c38fe2a97ac3d9caba936df4e12df6339fb9a0310e7e3d0768ee53cd6dc1",
+    "turns": 48,
+    "calls": 2260,
+    "minimumEdges": 9184,
+    "largestTurnMinimum": 459,
+    "overFixtureLimitByTurn": 44
+  },
+  {
+    "slot": "2/3/candidate",
+    "planDigest": "c6eaaf04e0adbff2a3813b564b3a8336342835141ed97749eff8d95ebb70e2e3",
+    "turns": 41,
+    "calls": 1871,
+    "minimumEdges": 7607,
+    "largestTurnMinimum": 323,
+    "overFixtureLimitByTurn": null
+  }
+]

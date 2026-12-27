@@ -180,3 +180,21 @@ Native elapsed stops before that final write. Position setup,
 hook registration, export and test assertions are outside the
 measured window. Other workers' CPU is excluded. Keep signed
 paired differences separate from median absolute differences.
+
+## Whole game capacity
+
+ST73j checks V11 progress against the four original plans, receipts
+and [archived identities](../../F4-E4-T5/advance-profile/live-results.json).
+From this directory supply the directories containing plan.json
+and runs, in schedule order. Use the existing archived runs only.
+
+```bash
+python3 -B capacity.py "$REF20" "$MARKED20" "$MARKED2" "$REF2" | diff - capacity.json
+```
+
+The [results](capacity.json) count a minimum of three edges per
+accepted turn and four per priority call. This assumes the original
+controller calls counted by V11 each went through mainLoopStep.
+The last snapshot closes the final turn. A null overflow turn means
+the lower bound alone cannot establish overflow. These counts
+cannot reconstruct play, stack, land or phase timings.

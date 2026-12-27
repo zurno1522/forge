@@ -3356,3 +3356,62 @@ temporary capture to the actual child, verify V11 progress and
 turn ownership, size the buffer against retained games, and bound
 a possible paired diagnostic. Identify gaps before running it.
 Preserve existing gameplay limits, campaign and production output.
+
+**Complete for design.** The [capacity check](../assessments/F4-E4-T1/turn-intervals/README.md#whole-game-capacity)
+revalidated the four V11 operations games in ST5d.2c.7b.2b.
+Each accepted turn requires an opening, a phase and a close.
+In PhaseHandler.mainLoopStep every original priority call follows
+a state check inside the loop. Each contributes two entry and two
+exit records in total. Under this mapping the minimum omits
+additional state checks, phases, combat, plays, land and stack work.
+
+| Candidate | Build | Turns | Priority calls | Minimum edges | 8,192 exceeded by turn |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 20/2 | Reference | 40 | 1,841 | 7,484 | Unknown |
+| 20/2 | Marked | 45 | 2,170 | 8,815 | 41 |
+| 2/3 | Marked | 48 | 2,260 | 9,184 | 44 |
+| 2/3 | Reference | 41 | 1,871 | 7,607 | Unknown |
+
+**Binding.** CommanderBenchmarkChild.play creates the original
+game, seat map and progress writer on the dedicated thread. After
+the release handshake, Match.startGame reaches GameAction.startGame
+and PhaseHandler.startFirstTurn synchronously. Register the disposable
+capture against that game and writer before progress.start. Skip
+inspection. Keep the native first-turn write, progress.turn and
+progress.finish in place. Export after finish. Require an independent
+match between the side file, plan, slot, child, progress and receipt.
+Use the existing V11 reader before reconciling each closed turn
+against seat deltas. A short file, unknown owner, changed policy,
+restart, incomplete turn, overflow or unsuccessful game disqualifies
+the entire timing record. Preserve the original receipt.
+
+**Proposed diagnostic after offline validation.** Cap the side
+buffer at 32,768 entries per game, over three times the largest
+observed lower bound. This is a memory guard with no guarantee of
+completion. No disk flush during gameplay. Use the existing V11
+operations schedule and pod, 2 s turn allowance, same player and
+picker limits, JDK 21, 1 GiB heap, fresh homes and one supervised
+run_slot child at a time. Preserve 180 s game, 240 s process and
+8 s cleanup limits. No JFR in either arm. Compare stock then
+captured 20/2 once each. Only after full validation, reverse the
+order for 2/3. Maximum four development games with zero retries.
+Keep configs, verified input and build digests, receipts, progress
+and side files locally. Stop on any validation, containment or
+timeout failure. No pooling with prior evaluations. Different game
+paths preclude matched performance claims. Report no-picker turns
+separately with phase and activity partitions and nested land work.
+
+**Review.** Replayed all four archived inputs. Swapping two paths
+was rejected. All 25 turn tests passed, including a counter decrease
+hidden by another seat and an exactly full buffer followed by an
+empty turn. The fixture uses a V1-only reader, a small buffer and
+two openings. These are real gaps for whole games. ST73k takes
+priority before any proposed diagnostic.
+
+### ST73k · Offline V11 capture integration
+
+**Selected.** Exercise the larger buffer and native operations
+writer on a fixed position. Verify multiple closed turns, all
+priority deltas and the terminal clock. Bind the side file to its
+own progress and child output. Compile a temporary child adapter
+without launching a campaign. Keep V1 fixture compatibility.
