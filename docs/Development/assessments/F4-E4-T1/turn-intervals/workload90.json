@@ -1,0 +1,93 @@
+{
+  "slot": "20/3/candidate",
+  "planDigest": "59fdc39fe867b5851a33ef8c05cb937289fe182688d2d1f7246b2a334798faed",
+  "progressSha256": "103c18611ec15f92c1a51373fc64e213cf92bead38a0243aba5ed4009d10665e",
+  "verifiedTurns": 47,
+  "noPickerIntervals": 35,
+  "noPickerNanos": 115991503438,
+  "selectedNanos": 66888106177,
+  "selectedWriteNanos": 4409039,
+  "selectedCalls": 187,
+  "selected": [
+    {
+      "turn": 31,
+      "activeSeat": 1,
+      "elapsedNanos": 12904246929,
+      "progressWriteNanos": 660935,
+      "priorityCallsBySeat": [
+        11,
+        10,
+        10,
+        10
+      ],
+      "prioritySkips": {
+        "BYPASS": 2,
+        "EMPTY": 1,
+        "INELIGIBLE": 38
+      },
+      "attackSkips": {
+        "DISABLED": 1
+      }
+    },
+    {
+      "turn": 32,
+      "activeSeat": 2,
+      "elapsedNanos": 19512114237,
+      "progressWriteNanos": 491993,
+      "priorityCallsBySeat": [
+        13,
+        16,
+        13,
+        13
+      ],
+      "prioritySkips": {
+        "BYPASS": 5,
+        "EMPTY": 2,
+        "INELIGIBLE": 47,
+        "LAND_SINGLE": 1
+      },
+      "attackSkips": {
+        "DISABLED": 1
+      }
+    },
+    {
+      "turn": 33,
+      "activeSeat": 3,
+      "elapsedNanos": 13617066991,
+      "progressWriteNanos": 526710,
+      "priorityCallsBySeat": [
+        10,
+        10,
+        12,
+        10
+      ],
+      "prioritySkips": {
+        "BYPASS": 2,
+        "EMPTY": 2,
+        "INELIGIBLE": 37,
+        "LAND_SINGLE": 1
+      },
+      "attackSkips": {}
+    },
+    {
+      "turn": 35,
+      "activeSeat": 1,
+      "elapsedNanos": 20854678020,
+      "progressWriteNanos": 2729401,
+      "priorityCallsBySeat": [
+        13,
+        12,
+        12,
+        12
+      ],
+      "prioritySkips": {
+        "BYPASS": 2,
+        "EMPTY": 3,
+        "INELIGIBLE": 44
+      },
+      "attackSkips": {
+        "DISABLED": 1
+      }
+    }
+  ]
+}

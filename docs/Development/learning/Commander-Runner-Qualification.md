@@ -2978,3 +2978,40 @@ and search absence with the retained source. Identify any phase,
 priority, combat and worker intervals available for those exact
 turns. Keep unmatched samples separate. No new games, telemetry,
 default changes or attribution by inference.
+
+**Complete for the retained run.** The [interval audit](../assessments/F4-E4-T1/turn-intervals/outside.py)
+revalidated the matching parent receipt, progress hash, child,
+terminal counters and workload clock for candidate 20/3. To
+reproduce, pass the original workload90 directory containing
+plan.json and runs to outside.py. The [retained summary](../assessments/F4-E4-T1/turn-intervals/workload90.json)
+uses the opening seat and counter differences through the following
+boundary. Exclude intervals with a pending search at entry, a new
+start, a return, rollout activity or a drained picker call.
+
+| Turn | Active seat | Seconds | Priority calls across seats | Progress write ms |
+| ---: | ---: | ---: | ---: | ---: |
+| 31 | 1 | 12.904 | 41 | 0.661 |
+| 32 | 2 | 19.512 | 55 | 0.492 |
+| 33 | 3 | 13.617 | 42 | 0.527 |
+| 35 | 1 | 20.855 | 49 | 2.729 |
+
+**Review.** Across 47 turns, 35 complete intervals had no picker
+activity and totaled 115.992 seconds. The four selected intervals
+accounted for 66.888 seconds. Their 187 priority calls reconcile
+to 166 ineligible, 11 bypass, eight empty and two single land
+cases. Writing progress used 4.409 ms. Three attack searches
+were marked disabled. This indicates neither the cost of combat
+nor the number of attacks. V9 has no phase or priority durations.
+The child log had no worker timing records and the launch options
+did not enable JFR. The 20/2 timeout stack belongs to another game.
+Keep this time unattributed. Tests cover pending work, interval
+ownership, reordered seats and missing calls.
+
+### ST73b · Recorded games with turn clocks and evaluation waits
+
+**Selected.** Use the two existing ST5d.2c.7b.2b recordings only.
+Locate complete no-picker turns independently of timing. Reconcile
+their progress and JFR clocks. Measure original evaluation waits,
+classify strictly interior execution samples and separate residual
+work. Require reliable joins and preserve unmatched or ambiguous
+time. Do not transfer findings to the unrecorded workload90 game.

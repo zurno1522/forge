@@ -268,7 +268,9 @@ Defer ST5d.2c.11 pending a state and trigger fidelity study.
 [ST72d.5c complete for downstream readers](Commander-Runner-Qualification.md#st72d5c--downstream-rating-reuse-and-scheduling).
 [ST72d.6 complete for worker measurements](Commander-Runner-Qualification.md#st72d6--worker-measurement-cost).
 [ST72d.7 complete for callback CPU](Commander-Runner-Qualification.md#st72d7--worker-cpu-time-and-order-effects).
-Keep PR-024 separate and the probe offline. Select ST73a for existing turn evidence.
+Keep PR-024 separate and the probe offline.
+[ST73a complete for the original four turns](Commander-Runner-Qualification.md#st73a--existing-evidence-for-turns-outside-search).
+ST73b reviews existing marked games without further play.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.
