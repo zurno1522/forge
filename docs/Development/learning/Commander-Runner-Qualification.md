@@ -2790,3 +2790,45 @@ creatures, and payable and unaffordable attack costs. Verify actual
 defenders, tapped mana sources and subsequent PRNG draws. Compare
 elapsed times only after checking the complete paired evidence.
 Bound claims to these positions and retain the worker gate.
+
+**Complete (scoped), fidelity gap found.** Four sequential JDK 21
+processes ran the [declaration matrix](../assessments/F4-E4-T1/forecast-inputs/README.md#declaration-costs-and-attack-payments).
+Each used four warmup and twelve measured seeds with one Serra
+Angel, three opposing Grizzly Bears and two cards in the previous
+leader's hand. One opponent drew four cards on changed boards.
+Propaganda covered all opponents in the taxed cases.
+
+| Board | Attack | Warm baseline ms | Bypass ms | Eviction ms | Cleared ms |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Unchanged | Free | 10.07 | 15.52 | 13.60 | 9.64 |
+| Unchanged | One mana short | 10.23 | 14.59 | 14.26 | 15.81 |
+| Unchanged | Paid | 21.88 | 24.93 | 26.74 | 16.86 |
+| Changed | Free | 9.79 | 14.00 | 15.02 | 10.75 |
+| Changed | One mana short | 13.23 | 17.05 | 21.84 | 9.98 |
+| Changed | Paid | 20.92 | 30.30 | 24.76 | 18.21 |
+
+All 288 measured advances matched the expected payment. One mana
+produced no attack or tap. Two paid exactly two. On changed boards
+both experiments corrected all 24 payable or free attacks each.
+All fresh paths matched the cleared control's next random long.
+**All 72 differed from the warm baseline, including all 36 unchanged
+positions.** An identical attack can still leave the rollout on a
+different random sequence.
+
+**Review.** Medians span the whole phase advance. Bypass paired
+median increases were 4.06–5.05 ms on unchanged boards. Individual
+differences had both signs in every group. One JVM per build and
+one fixed board family cannot isolate cache cost or predict live
+throughput. The [reader](../assessments/F4-E4-T1/forecast-inputs/declarations.py)
+checks each slot and reports warm drift separately from disagreements
+among fresh paths. Seven Python tests passed including missing,
+duplicate, payment, target and random corruption checks. Prioritize
+ST72d.5b.1 before ST72d.5c. Neither experiment qualifies for adoption.
+
+### ST72d.5b.1 · Random consumption during recalculation
+
+**Selected.** Use the existing MyRandom counters and debug stacks
+to isolate extra draws on the fixed unchanged and changed boards.
+Check that traced results still reproduce the recorded target and
+random value. Separate forecast calls from other draws and determine
+whether the result can affect later choices. No change to game RNG.

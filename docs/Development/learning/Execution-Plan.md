@@ -263,8 +263,9 @@ Defer ST5d.2c.11 pending a state and trigger fidelity study.
 [ST72d.3 complete for native cache population](Commander-Runner-Qualification.md#st72d3--native-forecast-producer-before-simulated-combat).
 [ST72d.4 complete for the disposable refresh](Commander-Runner-Qualification.md#st72d4--scoped-rating-refresh-experiment).
 [ST72d.5a complete for late publication](Commander-Runner-Qualification.md#st72d5a--publication-during-copied-defender-selection).
-ST72d.5b prioritizes cost, payments and randomness. ST72d.5c checks
-downstream reuse and scheduling before production or live measurement.
+[ST72d.5b complete for payments and costs](Commander-Runner-Qualification.md#st72d5b--copied-declaration-cost-and-fidelity).
+ST72d.5b.1 prioritizes the random drift on unchanged positions.
+ST72d.5c retains downstream reuse, scheduling and repair review.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.

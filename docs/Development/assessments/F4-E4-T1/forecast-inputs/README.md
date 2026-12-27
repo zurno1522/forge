@@ -164,3 +164,40 @@ cache stores the score. The attacking thread changes the hand only
 after this signal. It allows publication and waits for completion
 after any invalidation and before constructing the attack controller.
 The timeouts bound failures. Never use these gates for timings.
+
+## Declaration costs and attack payments
+
+For ST72d.5b use the same desktop CP as above and a fresh TMP.
+Start at the repository root. Run sequential JVMs. Never add the
+publication gates to these builds.
+
+```bash
+set -eu
+STUDY="$PWD/docs/Development/assessments/F4-E4-T1/forecast-inputs"
+TMP=$(mktemp -d)
+for policy in baseline bypass refresh clear; do
+    dir="$TMP/$policy"
+    mkdir -p "$dir/home"
+    build="$policy"
+    if [ "$policy" = clear ]; then build=baseline; fi
+    python3 -B "$STUDY/prepare.py" "$dir/src"
+    python3 -B "$STUDY/prepare_policy.py" "$dir/src" "$build"
+    javac -J-Xmx1g --release 17 -proc:none -cp "$CP" -d "$dir/classes" \
+        "$dir/src/"*.java "$STUDY/"*.java
+    (cd forge-gui-desktop && timeout 240 java -Xmx1g -Duser.home="$dir/home" \
+        -Djava.awt.headless=true -Dstudy.policy="$policy" -cp "$dir/classes:$CP" \
+        org.testng.TestNG -d "$dir/results" -testclass forge.ai.DeclarationCost) > "$dir/log" 2>&1
+    grep '^DECLARATION ' "$dir/log" >> "$TMP/declarations.txt"
+done
+python3 -B "$STUDY/declarations.py" "$TMP/declarations.txt"
+```
+
+Each row records policy, seed index, cost, whether the hand
+changed, final defender, tapped land count, next random long and
+elapsed nanoseconds. The baseline retains pre-draw ratings.
+The clear control empties the cache immediately before timing.
+The timer includes the advance from the first main phase through
+declaration and payment. Setup, copy, warming, hand change and
+reading the next random value lie outside it. The fixed positions
+use the same dormant study hooks. Discard four warmup seeds per
+JVM. Compare each seed only with its matching board and cost.
