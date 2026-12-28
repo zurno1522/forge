@@ -584,3 +584,30 @@ start and end nanoseconds from progress.start, deduplicated input
 card count and the returned list size before filtering. Recording
 does not enumerate cards again. Selections are capped at 8,192.
 The generator accepts only a fixed build directory.
+
+### Enumeration clock checks
+
+Use TurnFixture in fresh homes as for the fixed wait controls,
+with study.operations=true for single and study.search=true for
+mixed. Use each classpath in turn with stock first, the fixed
+wait build first and then the enumeration build first. Compare
+outcome.txt including NEXT across all three. Compare turn,
+seat, priorityCalls, search counters and availability on every
+verified V11 progress row. Compare the clock-free action sequence
+and worker frequencies across both instrumented builds.
+
+From this directory the two retained enumeration fixtures can
+be replayed offline.
+
+```bash
+python3 -B enumeration_cost.py enumeration/examples/single
+python3 -B enumeration_cost.py enumeration/examples/mixed
+```
+
+A selection can be absent, can return before either enumeration
+site or can produce an empty list. Each enumeration must fit
+entirely in one interval outside evaluation and land choice.
+The gapNanos and siteNanos tables partition the same duration.
+The shape digest preserves ordered priority identity, selection
+boundaries, own-stack passes and the site, gap, card and ability
+counts without elapsed times.

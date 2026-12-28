@@ -4025,3 +4025,24 @@ mutation and rejection of unfinished or misowned measurements.
 enumeration and an empty returned list carry different meanings.
 ST73w.2 will preserve them and reject overlap with worker and land
 intervals. The fixed probe alone cannot show their relative cost.
+
+**ST73w.2 complete.** [Retained fixtures and reader](../assessments/F4-E4-T1/turn-intervals/README.md#enumeration-clock-checks).
+Six native fixture runs completed in fresh homes. Each position
+matched stock and the previous build on observed event order,
+defender, next random draw, priority, availability and search
+counters. Both instruments agreed on action order and worker
+frequencies. The mixed position returned one search after one
+rollout with reason too-slow in all three builds.
+
+| Position | Priority calls | Selection skipped | Ordinary lists | Own-stack passes | Empty lists | Cards across lists | Returned abilities |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Ordinary | 83 | 2 | 79 | 2 | 54 | 1,064 | 90 |
+| Mixed | 83 | 4 | 77 | 2 | 54 | 1,037 | 84 |
+
+**Review.** All 65 offline tests passed. Repeated selections,
+an early return without enumeration and cancellation were checked
+separately with controlled clocks. The ordinary cold run spent
+53.81 of 75.84 ms before evaluation in enumeration. The mixed
+one spent 14.76 of 96.47 ms there. These include startup effects
+and different decision paths. ST73w.3 will compare warmed ordinary
+positions, keeping both cold observations separate.

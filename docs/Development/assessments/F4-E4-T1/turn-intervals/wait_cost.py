@@ -102,7 +102,7 @@ def residual(gaps, lands, handling, expected):
     return result
 
 
-def priority_calls(edges, lines):
+def priority_calls(edges, lines, *, include_windows=False):
     digest = sha256(edges).hexdigest()
     header, *events = edges.decode().splitlines()
     threads = {int(header.split()[2])}
@@ -145,6 +145,8 @@ def priority_calls(edges, lines):
         observations.append(dict(otherNanos=other, turn=int(turn), ordinal=int(ordinal), seat=int(seat), evaluations=n,
                                  priorityNanos=stop - start, controllerNanos=durations, workerNanos=worker_time,
                                  getNanos=get, getOutcomes=outcomes, workerOutcomes=workers))
+        if include_windows:
+            observations[-1].update(gaps=gaps, lands=lands)
     if i != len(lines) or len(observations) != calls or sum(c["evaluations"] for c in observations) != count:
         raise ValueError("extra or missing priority records")
     return observations
