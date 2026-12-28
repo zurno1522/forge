@@ -14,8 +14,9 @@ sys.path.insert(0, str(PROFILE))
 from live import read, turn_windows
 
 PHASE = "forge.game.phase.PhaseHandler."
+PRIORITY = "forge.ai.PlayerControllerAi.chooseSpellAbilityToPlayWithContext"
 ACTIONS = {
-    "forge.ai.PlayerControllerAi.chooseSpellAbilityToPlayWithContext": "priority",
+    PRIORITY: "priority",
     "forge.ai.PlayerControllerAi.playChosenSpellAbility": "play",
     "forge.game.zone.MagicStack.resolveStack": "stack",
     PHASE + "declareAttackersTurnBasedAction": "attack",
@@ -67,10 +68,46 @@ def priority_path(frames):
     return result
 
 
+AI = "forge.ai.AiController."
+CARD = "forge.game.card.Card."
+ENUMERATE = "forge.ai.ComputerUtilAbility.getSpellAbilities"
+ALTERNATIVES = "forge.game.GameActionUtil.getAlternativeCosts"
+ZONE_CHECK = "forge.game.GameAction.hasStaticAbilityAffectingZone"
+
+
+def priority_route(frames):
+    """One route per complete stack. Follow only the outer priority's direct Forge path."""
+    if "INCOMPLETE" in frames or frames.count(PRIORITY) != 1:
+        return "unresolved"
+    path = frames[:frames.index(PRIORITY)][::-1]
+    wrappers = [AI + method for method in ("chooseSpellAbilityToPlayWithContext",
+                "chooseSpellAbilityToPlayNative", "chooseSpellAbilityToPlaySession",
+                "chooseSpellAbilityToPlayImpl")]
+    if path[:4] != wrappers:
+        return "unresolved"
+    if path[4:5] == [AI + "chooseBestLandToPlay"]:
+        return "landChoice"
+    if path[4:6] != [AI + "getSpellAbilityToPlay", ENUMERATE]:
+        return "otherPriority"
+    if path[6:7] != [CARD + "getAllPossibleAbilities"]:
+        return "enumeration.other"
+    rest = path[7:]
+    if rest and rest[0].startswith(CARD + "lambda$getAllPossibleAbilities$"):
+        rest = rest[1:]
+    if rest[:1] == [ALTERNATIVES]:
+        if rest[1:2] == [ZONE_CHECK]:
+            return "enumeration.card.alternative.zoneCheck"
+        return "enumeration.card.alternative.other"
+    if rest and rest[0].startswith("forge.game.spellability.") and rest[0].endswith((".canPlay", ".isPossible")):
+        return "enumeration.card.playability"
+    return "enumeration.card.other"
+
+
 def measure(data, turn, thread):
     waits = Counter()
     samples = Counter()
     priority = Counter()
+    routes = Counter()
     evaluation = Counter()
     linked = {}
     previous = turn.start
@@ -105,6 +142,7 @@ def measure(data, turn, thread):
             samples["main." + action] += 1
             if action == "priority":
                 priority.update(priority_path(sample.fields))
+                routes[priority_route(sample.fields)] += 1
         elif sample.thread in linked and linked[sample.thread][0] < sample.begin < linked[sample.thread][1]:
             role = linked[sample.thread][2]
             samples["worker." + role] += 1
@@ -113,7 +151,8 @@ def measure(data, turn, thread):
         else:
             samples["otherThread"] += 1
     inner = turn.end - turn.start
-    return dict(priority=dict(priority), evaluation=dict(evaluation), interiorNanos=inner, waits=dict(waits), samples=dict(samples),
+    return dict(routes=dict(routes), priority=dict(priority), evaluation=dict(evaluation),
+                interiorNanos=inner, waits=dict(waits), samples=dict(samples),
                 residualNanos=inner - waits["attackNanos"] - waits["evaluationNanos"])
 
 
@@ -150,7 +189,7 @@ def audit(root):
                             priorityCalls=sum(interval["priorityCallsBySeat"]), **metrics))
     totals = {k: sum(t[k] for t in results)
               for k in ("elapsedNanos", "interiorNanos", "priorityCalls", "residualNanos")}
-    for key in ("waits", "samples", "priority", "evaluation"):
+    for key in ("waits", "samples", "priority", "evaluation", "routes"):
         counts = Counter()
         for t in results:
             counts.update(t[key])
@@ -159,6 +198,8 @@ def audit(root):
             if callers != counts["replacement"]:
                 raise ValueError("replacement callers do not reconcile")
         totals[key] = dict(sorted(counts.items()))
+    if sum(totals["routes"].values()) != totals["priority"].get("complete", 0):
+        raise ValueError("priority routes do not reconcile")
     return dict(slot=known["slot"], turns=len(turns), noPicker=len(results),
                 progressSha256=known["progressSha256"], jfrSha256=known["jfrSha256"], totals=totals,
                 longest=max(results, key=lambda t: t["elapsedNanos"]))

@@ -26,6 +26,15 @@
       },
       "priorityCalls": 88,
       "residualNanos": 5558543066,
+      "routes": {
+        "enumeration.card.alternative.other": 12,
+        "enumeration.card.alternative.zoneCheck": 52,
+        "enumeration.card.other": 2,
+        "enumeration.card.playability": 26,
+        "enumeration.other": 1,
+        "landChoice": 30,
+        "otherPriority": 2
+      },
       "samples": {
         "main.attack": 32,
         "main.block": 5,
@@ -79,6 +88,16 @@
       },
       "priorityCalls": 1739,
       "residualNanos": 59076134160,
+      "routes": {
+        "enumeration.card.alternative.other": 169,
+        "enumeration.card.alternative.zoneCheck": 266,
+        "enumeration.card.other": 26,
+        "enumeration.card.playability": 332,
+        "enumeration.other": 5,
+        "landChoice": 176,
+        "otherPriority": 50,
+        "unresolved": 1
+      },
       "samples": {
         "main.attack": 446,
         "main.block": 64,
@@ -123,6 +142,14 @@
       },
       "priorityCalls": 114,
       "residualNanos": 5581347436,
+      "routes": {
+        "enumeration.card.alternative.other": 29,
+        "enumeration.card.alternative.zoneCheck": 65,
+        "enumeration.card.other": 3,
+        "enumeration.card.playability": 26,
+        "landChoice": 42,
+        "otherPriority": 4
+      },
       "samples": {
         "main.attack": 48,
         "main.block": 1,
@@ -177,6 +204,16 @@
       },
       "priorityCalls": 1715,
       "residualNanos": 38443897955,
+      "routes": {
+        "enumeration.card.alternative.other": 159,
+        "enumeration.card.alternative.zoneCheck": 355,
+        "enumeration.card.other": 20,
+        "enumeration.card.playability": 246,
+        "enumeration.other": 4,
+        "landChoice": 167,
+        "otherPriority": 39,
+        "unresolved": 2
+      },
       "samples": {
         "main.attack": 161,
         "main.block": 3,

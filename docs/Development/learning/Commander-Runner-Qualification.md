@@ -3945,3 +3945,51 @@ Identify candidate boundaries for the next measurement. Keep
 unresolved stacks explicit, reconcile to the original sample
 counts and keep this evidence separate from ST73t elapsed time.
 No new games or changes to the engine.
+
+**ST73v complete.** The [two archived JFR profiles](../assessments/F4-E4-T1/turn-intervals/marked.json)
+were re-exported and verified twice. On turns without picker activity,
+follow the complete original game-thread stack from
+PlayerControllerAi.chooseSpellAbilityToPlayWithContext through the
+native session and implementation. Require the direct Forge path
+through AiController.getSpellAbilityToPlay to count
+ComputerUtilAbility.getSpellAbilities. Within Card.getAllPossibleAbilities
+allow the compiler-generated lambda before the first called method.
+Count each sample once by that outer path, even when deeper frames
+revisit the same operations. Incomplete stacks remain separate.
+
+| Exclusive path | 20/2 | 2/3 |
+| --- | ---: | ---: |
+| Enumeration, alternative costs, static zone check | 266 | 355 |
+| Enumeration, other alternative costs | 169 | 159 |
+| Enumeration, canPlay or isPossible | 332 | 246 |
+| Enumeration, other work inside Card | 26 | 20 |
+| Enumeration outside Card.getAllPossibleAbilities | 5 | 4 |
+| Land choice | 176 | 167 |
+| Other priority work | 50 | 39 |
+| Unresolved controller path | 1 | 2 |
+| Complete priority samples | 1,025 | 992 |
+
+Enumeration accounted for 798/1,025 and 784/992 samples. These
+recordings predate ST73t. They do not measure elapsed time in its
+43.78 s interval, the number of cards visited or the number of
+repeated checks. Both old reports reproduced exactly after removing
+the new route fields. All 61 offline tests passed, including nested
+calls, incomplete paths and worker exclusion.
+
+**Review and next priority.** Propose ST73w for a disposable
+fixed-position measurement of the call to getSpellAbilities in
+getSpellAbilityToPlay. Compare its duration and position against
+the first evaluation marker per original priority call. Keep empty
+results, early returns, multiple calls and other paths distinct.
+Count cards and resulting abilities without extra rules queries.
+Check that duration fits its enclosing call, that copies and
+workers cannot contribute, and that choices, event order and next
+random values match stock. Measure recording cost before any new
+game. Defer nested timers until the outer measurement warrants them.
+
+GameActionUtil.getAlternativeCosts can check static effects on
+the stack, temporarily change a card's state and reevaluate static
+abilities. Card.getAllPossibleAbilities sets the activating player
+and tests canPlay and isPossible. A repeated stack frame alone
+cannot establish that results are reusable across cards or states.
+Keep caching, worker reuse, timeout changes and further games deferred.

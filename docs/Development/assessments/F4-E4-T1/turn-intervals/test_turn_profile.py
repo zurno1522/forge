@@ -71,3 +71,47 @@ class PriorityPaths(unittest.TestCase):
         self.assertEqual(nested["caller." + UNTAP], 1)
         self.assertEqual(sum(v for k, v in nested.items() if k.startswith("caller.")), 1)
         self.assertEqual(priority_path([REPLACE, helper])["caller.unknown"], 1)
+
+
+class PriorityRoutes(unittest.TestCase):
+    def setUp(self):
+        self.entry = [
+            "forge.ai.AiController.chooseSpellAbilityToPlayImpl",
+            "forge.ai.AiController.chooseSpellAbilityToPlaySession",
+            "forge.ai.AiController.chooseSpellAbilityToPlayNative",
+            "forge.ai.AiController.chooseSpellAbilityToPlayWithContext",
+            "forge.ai.PlayerControllerAi.chooseSpellAbilityToPlayWithContext",
+        ]
+        self.card = [
+            "forge.game.card.Card.getAllPossibleAbilities",
+            "forge.ai.ComputerUtilAbility.getSpellAbilities",
+            "forge.ai.AiController.getSpellAbilityToPlay",
+            *self.entry,
+        ]
+
+    def test_disjoint_sample_counts_follow_outer_caller_and_ignore_other_threads(self):
+        from turn_profile import ALTERNATIVES, ZONE_CHECK
+        alt = [ZONE_CHECK, ALTERNATIVES, "forge.game.card.Card.lambda$getAllPossibleAbilities$4"]
+        nested = [*alt, "forge.game.spellability.Spell.canPlay",
+                  "forge.game.card.Card.lambda$getAllPossibleAbilities$5"]
+        data = {"forge.EvaluationWait": [], "jdk.ThreadStart": [], "jdk.ExecutionSample": [
+            Event(120, 120, 1, [*alt, *self.card]),
+            Event(130, 130, 1, [*nested, *self.card]),
+            Event(140, 140, 1, [*alt, "forge.ai.AiController.chooseBestLandToPlay", *self.entry]),
+            Event(150, 150, 1, [*alt, *self.card[1:]]),
+            Event(160, 160, 2, [*alt, *self.card]),
+            Event(170, 170, 1, [*alt, *self.card, "INCOMPLETE"]),
+        ]}
+        result = measure(data, Turn(7, 100, 200), 1)
+        self.assertEqual(result["routes"], {"enumeration.card.alternative.zoneCheck": 1,
+                                          "enumeration.card.playability": 1, "landChoice": 1,
+                                          "enumeration.other": 1})
+        self.assertEqual(result["priority"]["complete"], 4)
+        self.assertEqual(result["samples"]["main.incomplete"], 1)
+
+    def test_nonadjacent_zone_check_and_unresolved_priority_are_preserved(self):
+        from turn_profile import ALTERNATIVES, ZONE_CHECK, priority_route
+        self.assertEqual(priority_route([ZONE_CHECK, "forge.game.GameAction.checkStaticAbilities",
+                                         ALTERNATIVES, *self.card]), "enumeration.card.alternative.other")
+        self.assertEqual(priority_route([*self.card, *self.entry]), "unresolved")
+        self.assertEqual(priority_route(self.entry[1:]), "unresolved")
