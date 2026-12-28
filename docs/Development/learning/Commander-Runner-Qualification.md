@@ -3476,3 +3476,33 @@ inputs or prepare a separately identified matched pair. Check
 both builds' deck printings, player profile, original schedule,
 limits, resources and classpaths in isolation. No games, policy
 changes, held-out seeds or use of old receipts for new builds.
+
+**Complete.** [Build procedure and checked pair](../assessments/F4-E4-T1/turn-intervals/README.md#matched-build-preflight).
+Recovered all 99 reference jars by content from the 20/2 runtime.
+All eight recompiled stock class files matched the archive exactly
+after restoring debug metadata on PhaseHandler and the child.
+The marked build changed eight entries across three jars including
+two new helper classes. Checked all other entries against stock.
+
+Both fresh inspections agreed on all four registered decks,
+resolved printings, Commander legality, Default profiles and JVM.
+The new inspections have separate input records. Both schedules
+reproduce all 232 original assignments. This is an identity check,
+not a request to run the schedule. Preserved the V11 operations
+settings, game and process limits and 1 GiB heap.
+
+**Review.** The 34 turn tests passed, including rejection of
+changed packaged resources, an unexpected class and stale stock
+bytecode. The first review used only the archived file paths.
+Checking the runner's content-addressed snapshots recovered the
+missing jars without substituting other builds. The fresh inspections
+replace the unavailable temporary file for these new plans only.
+
+### ST73n · Paired development turn diagnostics
+
+**Selected under the continuing ST73 investigation.** Follow the
+ST73j diagnostic limits on the two existing development assignments
+with no new seeds or campaign. Run 20/2 reference then capture,
+verify each receipt and V11 evidence, and review the pair before
+selecting reversed 2/3. Use fresh homes and the checked classpaths.
+Stop on failure. No retries, changes to limits or calibration claims.

@@ -274,3 +274,40 @@ are subsets of priority time. Do not add them to turn duration.
 This comparison requires attack search to stay disabled. Seat
 totals cannot identify which individual priority invocation hosted
 a particular picker when multiple invocations are possible.
+
+## Matched build preflight
+
+ST73m uses the earlier 20/2 reference plan, config and runtime
+snapshot as ARCHIVE. The original source paths may no longer exist.
+Recover each jar in order from
+`runs/<planDigest>/runtime/<sha256>.jar` and verify its bytes.
+Preserve the original config and plan. Work in a fresh PAIR
+directory with stock and marked class directories, plus reference
+and capture subdirectories for the new plans and configs.
+
+* Use the recovered classpath with JDK 21, javac --release 17 and
+  annotation processing disabled. Compile AiController and
+  CommanderBenchmarkProgress normally and compile PhaseHandler
+  and CommanderBenchmarkChild with -g. Preserve the original
+  package layout in stock. Use the same flags on the generated
+  sources in marked. Compile TurnCapture there as well. Include
+  marked first when resolving its classes in a second compiler pass.
+* Keep the restored classpath for reference. In capture update
+  copies of forge-game.jar, forge-ai.jar and forge-gui-desktop.jar
+  from the corresponding forge/game, forge/ai and forge/view
+  output packages. Never modify an archived jar.
+* For each build run the original Java command with a fresh
+  inspection home and the matching classpath. Invoke
+  forge.view.CommanderBenchmarkChild with --inspect, a new
+  inspection.json path and the four pinned registrations in
+  plan deck order. Update the inspection and jar entries with
+  their new paths and hashes. Give each game its own fresh home.
+  Update only executionConfigDigest on each new copy of the plan.
+* From this directory run
+  `python3 -B review_pair.py "$ARCHIVE" "$PAIR"`.
+  The check reopens the files and compares the complete plans,
+  runtime, class contents, profiles and printing inventories.
+  [This assessment](pair-review.json) identifies the local pair.
+  Paths and jar packaging can change digests on another build.
+
+The check reads existing artifacts. It launches no games.
