@@ -4252,3 +4252,19 @@ Assign the unresolved CPU difference to proposed ST73z before
 new probe use. Check JVM warmup, compilation and controller CPU
 at matched boundaries if precise overhead becomes necessary.
 Prioritize the queued ST73y design investigation.
+
+**ST73y complete for investigation.** The [design and cost review](Ability-Inventory-Investigation.md)
+found that retaining the ordered card sources leaves the main
+enumeration work in place. On four fixed datasets, even assigning
+all otherwise unclassified controller time to gathering sources
+gave just 2.83–3.41% of the measured turn before maintenance.
+The review found zone mutations that a GameEventZone subscription
+alone would miss. Revalidating a subset cannot recover a missing
+ability. Defer the inventory prototype and retain full rebuilding.
+
+**Review.** All 82 offline tests passed. The new checks reject
+unknown time categories, exclude disabled and warmup turns and
+preserve the cost of empty enumerations. No candidate visibility,
+game logic or gameplay limits changed. ST73z takes priority before
+considering a more targeted measurement. Revisit ST73y only with
+evidence of net benefit and the stated equivalence checks.

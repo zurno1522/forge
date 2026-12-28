@@ -296,8 +296,8 @@ ST73s.4 complete for offline wait attribution.
 [ST73v complete for archived priority profiles](Commander-Runner-Qualification.md#st73v--priority-paths-in-archived-profiles).
 [ST73w complete for fixed-position enumeration](Commander-Runner-Qualification.md#st73w--fixed-ability-enumeration-timing).
 [ST73x complete for within-build measurement](Commander-Runner-Qualification.md#st73x--within-build-enumeration-cost). No further games selected.
-[ST73y selected for incremental ability inventory investigation](Commander-Runner-Qualification.md#st73y--incremental-ability-inventory-investigation) before individual rules optimizations.
-ST73z proposed for JVM and controller CPU attribution before expanding instrumentation.
+[ST73y investigation complete, prototype deferred](Commander-Runner-Qualification.md#st73y--incremental-ability-inventory-investigation).
+ST73z next for JVM and controller CPU attribution before expanding instrumentation.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.
