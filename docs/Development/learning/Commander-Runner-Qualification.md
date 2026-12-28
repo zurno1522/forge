@@ -4139,3 +4139,32 @@ Retain a separate wait-only build as a check on shared changes.
 Review variability before expanding to nested alternative-cost
 or playability timers. Hold additional Commander runs, caching
 and gameplay changes until the measurement is qualified.
+
+### ST73y · Incremental ability inventory investigation
+
+**Planned under F4-E4-T1.** Review after ST73x and before choosing
+individual rules optimizations. Determine whether maintaining a
+per-player inventory of potential ability sources could reduce
+repeated enumeration across priority calls in four-player Commander.
+The empty lists in ST73w give a reason to investigate. They do
+not show that an empty list stays empty at the next priority.
+
+Compare the existing rebuild with a conservative inventory that
+retains only structural information. Keep native rules checks,
+alternative costs, targeting, payment, AI filtering and final
+legality at decision time. Map the dependencies of the own-stack
+copy check and ordinary selection separately. Account for changes
+to zones, visibility, control, card identity and faces, granted or
+removed abilities, continuous effects, phase, stack, permissions
+and available resources. Include changes caused by other players,
+game copies and rollbacks. Uncertain invalidation requires a fresh
+rebuild. Never share mutable abilities between players or games.
+
+**Deliverable and decision.** Document what could safely be reused,
+what forces rebuilding and what work would remain. Propose an
+equivalence check against native ordered candidates, including
+ability identity, alternative costs, empty results, observed choices,
+event order and next random state. Estimate potential savings net
+of update cost, memory and copy overhead. Explicitly recommend
+whether to pursue a bounded prototype. This task covers investigation
+only. No implementation, policy change or new campaign is selected.

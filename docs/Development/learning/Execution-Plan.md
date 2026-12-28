@@ -296,6 +296,7 @@ ST73s.4 complete for offline wait attribution.
 [ST73v complete for archived priority profiles](Commander-Runner-Qualification.md#st73v--priority-paths-in-archived-profiles).
 [ST73w complete for fixed-position enumeration](Commander-Runner-Qualification.md#st73w--fixed-ability-enumeration-timing).
 ST73x proposed for isolating recording cost within the same build. No further games selected.
+[ST73y planned for incremental ability inventory investigation](Commander-Runner-Qualification.md#st73y--incremental-ability-inventory-investigation) before individual rules optimizations.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.
