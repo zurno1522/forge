@@ -2486,7 +2486,7 @@ Behavior matched. Timing remains inconclusive.
 [ST74.3 complete for offline design, ST74.4 proposed before timing rules changes](Commander-Runner-Qualification.md#st743--lower-variance-measurement-design).
 Defer nested timers. [ST5e.1–3 complete for the 450/750 ms trial](Adaptive-Search-Budgeting.md#st5e3--matched-decision-budget-trial).
 [ST5e.4 complete for the later calls](Adaptive-Search-Budgeting.md#st5e4--later-searches-on-the-same-turn).
-Prioritize ST5e.5a repeatability and ST5e.4a excess analysis before
+Select ST5e.5a fixed repeatability and ST5e.4a offline excess analysis before
 a separate turn-budget experiment. Preserve production defaults.
 Four turns with no picker calls in the
 ST5d.2a workload probe consumed 66.89 seconds. Reconcile phase

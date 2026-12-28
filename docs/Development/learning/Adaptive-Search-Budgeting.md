@@ -2783,3 +2783,45 @@ that extra work improved play. Before increasing the turn budget:
    and throughput criteria before any trial. Preserve the same grants
    across decks. ST5e.5 retains cross-deck validation and T1-ST3
    retains reference calibration.
+
+### ST5e.5a · Fixed spell repeatability
+
+**Selected under F4-E4-T5.** The earlier replay lacks recoverable
+boards and original candidate identities. Construct two four-player
+second-main positions using the earlier Baloth and Company options
+with six or ten hits in 32 cards. Give the player six Forests and
+a Grizzly Bears follow-up. Compare only the same two supplied lines
+in order. Keep the normal heuristic bonus, hidden shuffle, guarded
+operations, six-round ceiling and a five-second enclosing deadline.
+Disable hold, discovery and opponent lookahead for this isolated
+comparison. Test 450 and 750 ms with 2,000 ms fresh or 1,000 ms
+remaining. The latter emulates a prior charge. Compare pruning on
+and off with identical seeds and caps. Keep the original game intact.
+
+* ST5e.5a.1 verifies the fixture on a separate smoke stream and
+  tests the reader before measuring. Require successful follow-up
+  submissions in scored copied games, matching original options,
+  library and board, and an unchanged live random stream after
+  the single expected seed draw.
+* ST5e.5a.2 uses two sequential JVMs in opposite condition orders,
+  each with eight independent streams per position, adjacent streams
+  paired within JVM. Rotate the starting condition across streams.
+  Keep cold calls and misses. Maximum 128 calls per JVM, 300 s
+  per launch, no replacements. Preserve incomplete evidence.
+  Report scored comparison coverage, agreement when both compare,
+  one-round overrides, and disagreement with a scored unpruned
+  control separately. Budget-dependent sample counts can confound
+  pruning effects. Report these separately from same-depth results.
+  No inference about actual Doctor turns, strength or full pod
+  repeatability. ST5e.4a then uses existing V11 evidence only.
+
+**ST5e.5a.1 complete.** The initial smoke exposed an incorrect
+fixture assertion about the random source. MyRandom wraps an input
+generator. Verify the installed wrapper and its next draw. The
+corrected smoke passed 16/16 searches on the separate stream,
+including the fallback. Each scored attempt submitted a follow-up.
+The supplied options are both playable and unchanged on return.
+Three offline tests verify missing pairs, depth and reversal order.
+The [probe and reader](../assessments/F4-E4-T5/decision-repeatability/repeatability.py)
+check distinct effective seeds, position order, budget, candidate
+and evidence bindings. ST5e.5a.2 retains all scheduled measurements.

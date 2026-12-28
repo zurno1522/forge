@@ -1,0 +1,32 @@
+import unittest
+
+from repeatability import group, schedule
+
+
+def call(selected, rounds=1, pruned=False):
+    attempts = [dict(candidate=i, scored=True) for _ in range(rounds) for i in (0, 1)]
+    return dict(comparison="FALLBACK" if selected is None else "PRUNED_PAIR" if pruned else "PAIRED",
+                pairedRounds=rounds, evidence=dict(selected=selected, attempts=attempts))
+
+
+class RepeatabilityTest(unittest.TestCase):
+    def test_misses_cannot_turn_into_agreement_or_move_the_pairs(self):
+        observed = [call(1), call(None), call(None), call(1), call(1), call(0), call(0), call(0)]
+        result = group(observed, observed)
+        self.assertEqual((result["compared"], result["both"], result["agree"]), (6, 2, 1))
+        self.assertEqual(result["bothOverride"], 0)
+        self.assertEqual(result["oneRoundOverrides"], 3)
+
+    def test_reversal_with_more_samples_is_not_a_same_depth_reversal(self):
+        observed = [call(1, 2, True), call(0, 2, True), call(1, 2), call(0, 2, True)]
+        controls = [call(0, 3), call(1, 2), call(0, 2), call(None)]
+        result = group(observed, controls)
+        self.assertEqual((result["prunedWithControl"], result["prunedDisagreements"]), (2, 2))
+        self.assertEqual((result["sameDepth"], result["sameDepthDisagreements"]), (1, 1))
+
+    def test_order_reverses_for_each_position_and_stream(self):
+        for stream in range(8):
+            for hits in (6, 10):
+                orders = [[c for _, s, h, c in schedule(r) if s == stream and h == hits] for r in (1, 2)]
+                self.assertEqual(sorted(orders[0]), list(range(8)))
+                self.assertEqual(orders[0], orders[1][::-1])

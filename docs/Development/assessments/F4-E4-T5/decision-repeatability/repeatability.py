@@ -1,0 +1,110 @@
+"""Validate the fixed guarded spell study, including incomplete comparisons."""
+import gzip
+import json
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[5] / "tools/commander-benchmark"))
+from picker_cost import measure
+from schedule import unique_fields
+
+OPTIONS = ["Rumbling Baloth", "Collected Company"]
+PAIRED = ("PAIRED", "PRUNED_PAIR")
+
+
+def schedule(run):
+    for stream in range(1 if run == 0 else 8):
+        for hits in (6, 10):
+            for i in range(8):
+                yield run, stream, hits, (stream + (7 - i if run == 2 else i)) % 8
+
+
+def checked(rows, runs):
+    index, seeds, owners = {}, {}, {}
+    order = (key for run in runs for key in schedule(run))
+    for key, row in zip(order, rows, strict=True):
+        run, stream, hits, condition = key
+        observed = tuple(row[k] for k in ("run", "stream", "hits", "condition"))
+        seed = row["seed"]
+        if (key != observed or any(type(n) is not int for n in (*observed, seed, row["returned"]))
+                or row["options"] != OPTIONS or row["returned"] not in (0, 1)):
+            raise ValueError("position, candidate or order mismatch")
+        owner = run, stream, hits
+        # java.util.Random takes only the low 48 seed bits.
+        if (seeds.setdefault(owner, seed) != seed
+                or owners.setdefault(seed % (1 << 48), owner) != owner):
+            raise ValueError("stream drift or reuse")
+        call = measure(row["call"], staged=True, evidence=True, work=True, clock="operations")
+        evidence, clock = call["evidence"], call["turnClock"]
+        request = (450 if condition % 2 == 0 else 750) * 1_000_000
+        balance = (1 if condition & 2 else 2) * 1_000_000_000
+        if (clock["turnBudgetNanos"] != 2_000_000_000 or clock["remainingNanos"] != balance
+                or call["mode"] != "MAIN" or call["requestedNanos"] != request
+                or call["budgetNanos"] != request or evidence["candidates"] != 2
+                or evidence["playCap"] != 6 or evidence["truncated"]
+                or (condition >= 4 and evidence["pruned"])
+                or row["returned"] != (evidence["selected"] or 0)):
+            raise ValueError("changed treatment or selection")
+        for attempt in evidence["attempts"]:
+            work = attempt["work"]
+            if (attempt["round"] >= 6 or work["checksTruncated"]
+                    or work["startOffsetNanos"] + attempt["nanos"] > clock["chargedNanos"]
+                    or (attempt["scored"] and not work["submissions"])):
+                raise ValueError("unverified horizon, elapsed charge or spell follow-up")
+        index[key] = call
+    return index
+
+
+def choice(call):
+    return call["evidence"]["selected"] if call["comparison"] in PAIRED else None
+
+
+def group(calls, controls):
+    # Adjacent independent streams form a pair even if one failed. Never re-pair survivors.
+    choices = list(map(choice, calls))
+    eligible = [(x, y) for x, y in zip(choices[::2], choices[1::2], strict=True)
+                if x is not None and y is not None]
+    matched = [(c, other) for c, other in zip(calls, controls, strict=True)
+               if choice(c) is not None and choice(other) is not None]
+    dropped = [(x, y) for x, y in matched if x["comparison"] == "PRUNED_PAIR"]
+    def depth(call):
+        return tuple(sum(a["scored"] and a["candidate"] == i for a in call["evidence"]["attempts"])
+                     for i in (0, 1))
+    same = [(x, y) for x, y in dropped if depth(x) == depth(y)]
+    return dict(searches=len(calls), compared=sum(v is not None for v in choices),
+                overrides=choices.count(1),
+                oneRoundOverrides=sum(choice(c) == 1 and c["pairedRounds"] == 1 for c in calls),
+                both=len(eligible), agree=sum(x == y for x, y in eligible),
+                bothOverride=sum(x == y == 1 for x, y in eligible),
+                matchedControls=len(matched), prunedWithControl=len(dropped),
+                prunedDisagreements=sum(choice(x) != choice(y) for x, y in dropped),
+                sameDepth=len(same), sameDepthDisagreements=sum(choice(x) != choice(y) for x, y in same))
+
+
+def report(index):
+    result = {}
+    for hits in (6, 10):
+        for k in range(4):
+            def calls(condition):
+                return [index[run, stream, hits, condition] for run in (1, 2) for stream in range(8)]
+            key = f"{hits} hits / {1000 if k & 2 else 2000} left / {750 if k % 2 else 450} ms"
+            result[key] = group(calls(k), calls(k + 4))
+    return result
+
+
+def read(path):
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt") as source:
+        for line in source:
+            if not line.endswith("\n"):
+                raise ValueError("incomplete observation")
+            yield json.loads(line, object_pairs_hook=unique_fields)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 3:
+        index = checked(read(Path(sys.argv[2])), [int(sys.argv[1])])
+        print(len(index), "fixed searches verified")
+    else:
+        index = checked(read(Path(__file__).with_name("observations.jsonl.gz")), [1, 2])
+        print(json.dumps(report(index), indent=2))
