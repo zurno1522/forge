@@ -5,9 +5,11 @@ set -eu
 u="$PWD/docs/Development/assessments/F4-E4-T1/turn-intervals"
 out=$(realpath "$1")
 case "$2" in
-  build)
+  build|build-cpu)
+    extra_step=()
+    if [[ $2 == build-cpu ]]; then extra_step+=(--cpu); fi
     for build in toggle waits; do
-      python3 -B "$u/toggle/prepare.py" "$out/$build-src" "$build"
+      python3 -B "$u/toggle/prepare.py" "$out/$build-src" "$build" "${extra_step[@]}"
       extra=()
       if [[ $build == toggle ]]; then extra+=("$u/enumeration/EnumerationCapture.java"); fi
       javac -J-Xmx1g --release 17 -proc:none -cp "$CP" -d "$out/$build" \
@@ -16,7 +18,7 @@ case "$2" in
     exit 0 ;;
   smoke) vms=(toggleSmoke waitsSmoke); repeat=false ;;
   measure) vms=(toggleA waitsA waitsB toggleB); repeat=true ;;
-  *) echo "usage: run.sh EXISTING_OUT build|smoke|measure" >&2; exit 2 ;;
+  *) echo "usage: run.sh EXISTING_OUT build|build-cpu|smoke|measure" >&2; exit 2 ;;
 esac
 for vm in "${vms[@]}"; do
   dir="$out/$vm"

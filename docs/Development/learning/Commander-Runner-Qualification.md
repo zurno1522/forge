@@ -4268,3 +4268,35 @@ preserve the cost of empty enumerations. No candidate visibility,
 game logic or gameplay limits changed. ST73z takes priority before
 considering a more targeted measurement. Revisit ST73y only with
 evidence of net benefit and the stated equivalence checks.
+
+### ST73z · Fixed controller CPU and JVM warmup
+
+**Selected under F4-E4-T1 for fixed positions only.** ST73x found
+a CPU difference even when the enumeration recorder was switched
+off. Locate that difference before considering nested rules timers.
+
+1. **ST73z.1** Add matching controller thread CPU snapshots at the
+   existing action boundaries of both disposable builds. Bind them
+   to the verified elapsed events and full turn clock. Record JVM
+   compilation time around the turn separately. Verify the ST73x
+   on/off/on controls, monotonicity and interval ownership.
+2. **ST73z.2** Reuse ST73x's four JVMs, fixed seed schedule and
+   behavior checks in fresh homes. Partition the controller CPU
+   difference inside and outside priority and by top-level action.
+   Compare early and late positions and both JVM orders. Treat
+   JVM compilation as context only. Preserve the earlier evidence.
+
+Stop after the fixed comparison. No production code, new Commander
+games, nested ability hooks, policy or timeout changes.
+
+**ST73z.1 complete.** Both [CPU fixture builds](../assessments/F4-E4-T1/turn-intervals/README.md#fixed-controller-cpu-clocks)
+passed the six-position switch and wait controls. CPU rows
+reconciled to every native edge and enclosing thread CPU total.
+All 82 offline tests passed. Reordered markers, exchanged inputs,
+decreasing clocks and a disagreement with the outer CPU interval
+prevented attribution. Nested land CPU stays inside priority.
+
+**Review.** A clock read at each boundary adds work to both
+builds. ST73z.2 will compare matched positions and check whether
+the earlier difference still appears before attributing it.
+Sampling compilation activity cannot identify a compiled method.

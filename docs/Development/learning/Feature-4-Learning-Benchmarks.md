@@ -2479,7 +2479,7 @@ ST73s.4 complete for offline wait attribution.
 [ST73w complete for fixed-position enumeration](Commander-Runner-Qualification.md#st73w--fixed-ability-enumeration-timing).
 [ST73x complete for within-build measurement](Commander-Runner-Qualification.md#st73x--within-build-enumeration-cost). No further games selected.
 [ST73y investigation complete, prototype deferred](Commander-Runner-Qualification.md#st73y--incremental-ability-inventory-investigation).
-ST73z next for JVM and controller CPU attribution before expanding instrumentation.
+[ST73z.1 verified, ST73z.2 comparing fixed controller CPU](Commander-Runner-Qualification.md#st73z--fixed-controller-cpu-and-jvm-warmup) before expanding instrumentation.
 Four turns with no picker calls in the
 ST5d.2a workload probe consumed 66.89 seconds. Reconcile phase
 intervals with native turn durations and separate priority sessions,

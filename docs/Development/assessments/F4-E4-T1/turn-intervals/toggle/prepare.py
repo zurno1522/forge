@@ -3,8 +3,8 @@ from pathlib import Path
 import subprocess
 import sys
 
-if len(sys.argv) != 3 or sys.argv[2] not in ("toggle", "waits"):
-    raise SystemExit("usage: prepare.py DEST toggle|waits")
+if len(sys.argv) < 3 or sys.argv[3:] not in ([], ["--cpu"]) or sys.argv[2] not in ("toggle", "waits"):
+    raise SystemExit("usage: prepare.py DEST toggle|waits [--cpu]")
 dest = Path(sys.argv[1])
 base = Path(__file__).resolve().parents[1]
 toggle = sys.argv[2] == "toggle"
@@ -63,3 +63,41 @@ generate(base / "capture/TurnFixture.java", [
             events.add("NEXT " + MyRandom.getRandom().nextLong());
             Files.write(folder.resolve("outcome.txt"), events);'''),
 ])
+
+if sys.argv[3:]:
+    # Sample the same original game thread at existing edges. Do not
+    # include JVM-wide compiler time in the controller's CPU budget.
+    generate(dest / "TurnCapture.java", [
+        ("    private final Edge[] edges;", """    private final Edge[] edges;
+    private final long[] threadCpu;
+    private static final java.lang.management.ThreadMXBean CPU =
+            java.lang.management.ManagementFactory.getThreadMXBean();
+
+    void writeCpu(Path folder, long start, long end, long compileStart, long compileEnd) throws IOException {
+        if (!finished || invalid || ACTIVE.get() != this) { throw new IllegalStateException(); }
+        try (var out = Files.newBufferedWriter(folder.resolve("cpu.txt"), StandardOpenOption.CREATE_NEW)) {
+            out.write("CPU " + digest(folder.resolve("edges.txt")) + " " + digest(folder.resolve("cost.txt"))
+                    + " " + start + " " + end + " " + compileStart + " " + compileEnd + "\\n");
+            for (int i = 0; i < size; i++) {
+                out.write(edges[i].turn + " " + edges[i].sequence + " " + threadCpu[i] + "\\n");
+            }
+        }
+    }"""),
+        ("edges = new Edge[capacity];", "edges = new Edge[capacity];\n        threadCpu = new long[capacity];"),
+        ("        edges[size++] =", """        if (Thread.currentThread().getId() != thread) { invalid = true; return; }
+        threadCpu[size] = CPU.getCurrentThreadCpuTime();
+        edges[size++] ="""),
+    ])
+    generate(dest / "TurnFixture.java", [
+        ("            long wall = System.nanoTime();", """            var compiler = ManagementFactory.getCompilationMXBean();
+            Assert.assertTrue(compiler != null && compiler.isCompilationTimeMonitoringSupported());
+            long compileStart = compiler.getTotalCompilationTime();
+            long wall = System.nanoTime();"""),
+        ("            long cpu = CPU.getCurrentThreadCpuTime();", "            long cpuStart = CPU.getCurrentThreadCpuTime();"),
+        ("            cpu = CPU.getCurrentThreadCpuTime() - cpu;", """            long cpuEnd = CPU.getCurrentThreadCpuTime();
+            long cpu = cpuEnd - cpuStart;"""),
+        ("            wall = System.nanoTime() - wall;", """            wall = System.nanoTime() - wall;
+            long compileEnd = compiler.getTotalCompilationTime();"""),
+        ("            Assert.assertEquals(ai.getLandsInPlay().size(), 4);", """            capture.writeCpu(folder, cpuStart, cpuEnd, compileStart, compileEnd);
+            Assert.assertEquals(ai.getLandsInPlay().size(), 4);"""),
+    ])

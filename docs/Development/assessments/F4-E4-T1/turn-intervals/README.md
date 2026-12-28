@@ -726,3 +726,28 @@ after subtracting all verified priority windows. Priority contains
 prepare, launch, wait, cancel and other. Only signed totals across
 the same pairs are additive. Worker execution can overlap wait and
 is excluded. Controller CPU is available only for the entire turn.
+
+### Fixed controller CPU clocks
+
+ST73z uses a fresh output directory, JDK 21 with controller CPU
+and compilation monitoring enabled, and the same exported CP.
+Run from the repository root after defining U as above.
+
+```bash
+set -eu
+TMP=$(mktemp -d)
+bash "$U/toggle/run.sh" "$TMP" build-cpu
+bash "$U/toggle/run.sh" "$TMP" smoke
+python3 -B "$U/controller_cpu.py" "$TMP"
+```
+
+The disposable recorder samples ThreadMXBean at every existing
+edge on the original thread. The CPU header binds edges.txt and
+cost.txt by their SHA-256 digests, followed by start and end
+controller CPU in nanoseconds and JVM compilation counters in
+milliseconds. Each subsequent row contains turn, ordinal and
+the absolute thread CPU clock. Validate the original turn edges
+first. Reuse the same nesting and seat checks on the CPU clock.
+Keep setup, marker gaps and finish time outside the turn windows.
+Worker CPU is excluded. JVM-wide compilation time is contextual
+and cannot be added to the measured controller CPU.
