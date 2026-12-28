@@ -299,7 +299,10 @@ ST73s.4 complete for offline wait attribution.
 [ST73y investigation complete, prototype deferred](Commander-Runner-Qualification.md#st73y--incremental-ability-inventory-investigation).
 [ST73z complete for fixed controller CPU](Commander-Runner-Qualification.md#st73z--fixed-controller-cpu-and-jvm-warmup).
 [ST74.1 complete for warmup design and offline calibration](Commander-Runner-Qualification.md#st74--warmup-and-measurement-reliability).
-ST74.2a and ST74.2c verified, ST74.2b under review. No nested timers or additional games.
+[ST74.2 complete for repeated fixed turns](Commander-Runner-Qualification.md#st742b--repeated-fixed-turns).
+Behavior matched. Timing remains inconclusive.
+[ST74.3 proposed next for lower-variance measurement design](Commander-Runner-Qualification.md#st743--lower-variance-measurement-design).
+Defer nested timers and additional games.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.

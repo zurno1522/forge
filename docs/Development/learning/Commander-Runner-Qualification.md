@@ -4460,3 +4460,82 @@ replacement build and a reversed launch record. Both readers
 accepted the original launch record and produced byte-identical
 reports. This checks consistency with the supplied record. The
 compact data alone cannot revalidate raw engine events.
+
+### ST74.2b · Repeated fixed turns
+
+**Complete. Timing inconclusive.** All eight TestNG JVMs finished in
+the selected order without retries. All 768 fixed turns (384 warmup,
+384 measured) matched the checked ST73x behavior, including action
+order, next random draw, worker ownership and enabled enumeration
+counts and paths. These are repeated observations of 12 seeds.
+This fixture does not check individual ability identities or represent
+independent Commander games. [Reproduce the comparison](../assessments/F4-E4-T1/turn-intervals/README.md#repeated-fixed-blocks)
+on the retained evidence. The launch used JDK 21, a two-CPU quota,
+an 8 GiB memory limit and 1 GiB maximum heap per sequential JVM.
+
+Wall medians in ms per fixed turn. Cold is the first turn of W1.
+W1 and W2 are warmup. M1 and M2 use the same positions as warmup.
+Drift is the median of the 24 paired M2 minus M1 differences.
+The last column uses the original controller thread CPU clock.
+
+| Pass | JVM | Cold | W1 | W2 | M1 | M2 | Wall drift | CPU drift |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| first | toggleA | 798.46 | 106.35 | 55.45 | 54.49 | 44.29 | -6.37 | -6.10 |
+| first | waitsA | 1005.39 | 166.12 | 92.09 | 48.04 | 46.99 | -2.39 | -6.26 |
+| first | waitsB | 896.76 | 120.80 | 60.29 | 53.07 | 60.02 | 11.79 | 4.48 |
+| first | toggleB | 889.44 | 109.53 | 66.42 | 60.74 | 40.47 | -20.43 | -8.50 |
+| repeat | waitsB | 805.62 | 90.69 | 98.59 | 76.70 | 57.40 | -16.96 | -10.20 |
+| repeat | toggleB | 823.83 | 91.70 | 73.51 | 79.15 | 59.13 | -12.97 | 15.69 |
+| repeat | toggleA | 867.37 | 106.60 | 54.11 | 43.46 | 51.23 | 6.79 | -3.17 |
+| repeat | waitsA | 1370.90 | 168.80 | 129.84 | 99.82 | 58.55 | -33.04 | -19.77 |
+
+Each group pairs 12 seed differences in ms. Within is enumeration
+recording enabled minus disabled. Order is the same subtraction in
+the wait-only build. Subtract order from within for each seed before
+taking the median. Absolute uses the absolute adjusted difference
+per seed. CPU uses the same adjustment separately. The wall criteria
+alone determine the result.
+
+| Pass | Order and block | Within | Order | Adjusted | Absolute | Adjusted CPU |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| first | A M1 | -3.86 | -15.51 | 19.18 | 28.94 | 3.96 |
+| first | A M2 | 7.25 | -1.87 | 9.13 | 15.40 | 5.25 |
+| first | B M1 | -2.17 | 6.27 | -8.93 | 15.14 | 1.08 |
+| first | B M2 | 2.08 | -16.94 | 8.10 | 20.47 | 2.18 |
+| repeat | A M1 | -2.99 | -5.79 | 13.81 | 28.91 | -2.98 |
+| repeat | A M2 | 5.10 | -0.59 | 9.72 | 19.67 | 3.39 |
+| repeat | B M1 | -5.93 | 3.70 | 7.67 | 25.54 | -1.94 |
+| repeat | B M2 | 2.73 | -3.39 | 1.25 | 14.62 | 0.11 |
+
+**Review.** Seven of eight JVMs missed the 3 ms drift criterion.
+Six of eight order medians and seven of eight adjusted medians
+missed the 3 ms criterion. All eight median absolute adjusted
+differences exceeded 5.73 ms, ranging from 14.62 to 28.94 ms.
+Even the 1.25 ms adjusted median in repeat B M2 came with a
+14.62 ms median absolute difference. No launch or position was
+discarded. An independent calculation using game number and
+activation parity reproduced the drift and adjusted medians on
+both clocks. The 96 offline tests passed. The Commander runner
+suite had 160 passes and two environment-dependent skips.
+
+Matching the seed windows removed a confound from ST74.1.
+Timing still moves in both directions even in the wait-only
+build. This experiment cannot distinguish the cost of recording
+enumeration from that variation. It also cannot establish how
+much faster a game would be if enumeration itself were cheaper.
+Keep ST73y deferred and preserve engine behavior and time limits.
+
+### ST74.3 · Lower-variance measurement design
+
+**Proposed next under F4-E4-T1, ahead of nested timers.** Use
+existing data first. Compare batching matched turns against
+isolating a single priority decision. Check the noise of an
+unchanged control, the sensitivity to a known added cost and
+whether the comparison survives both activation orders. Preserve
+position and worker checks. Distinguish controller CPU, worker
+waits and elapsed time. Treat a repeated seed as one workload.
+Define the smallest effect that matters, independent validation,
+a finite run limit and rejection rules before selecting a new
+measurement. If the existing data cannot support the design,
+record that limit. Further instrumentation and new Commander
+runs remain deferred.

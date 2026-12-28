@@ -808,3 +808,17 @@ schedule and class manifest digests match the data.
 ```bash
 python3 -B "$U/reliability.py" "$TMP/blocks.jsonl" "$TMP/environment.json"
 ```
+
+To reproduce the recorded ST74.2b comparison with no new JVMs,
+use the [eight compact samples](toggle/blocks.jsonl) and their
+[launch record](toggle/blocks-environment.json).
+
+```bash
+python3 -B "$U/reliability.py" "$U/toggle/blocks.jsonl" "$U/toggle/blocks-environment.json"
+```
+
+The report shows wall time and original controller thread CPU
+separately. A2 and B2 refer to the first measured block. A3 and
+B3 refer to the last block. The suffix letter selects the activation
+order. Each issue names the run, JVM or matched group, and failed
+timing criterion. Invalid inputs stop the reader before a verdict.

@@ -1,0 +1,50 @@
+{
+  "java": "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)\n",
+  "classPathSha256": "0dfd58fa3c209a3ae1421496aa5746b7780739f2e1f0609fd3275fbc371189f7",
+  "cpuMax": "200000 100000",
+  "memoryMax": "8589934592",
+  "commonArguments": [
+    "-Djava.awt.headless=true",
+    "-Xmx1g",
+    "-Dstudy.repeat=true"
+  ],
+  "schedule": [
+    [
+      "first",
+      "toggleA"
+    ],
+    [
+      "first",
+      "waitsA"
+    ],
+    [
+      "first",
+      "waitsB"
+    ],
+    [
+      "first",
+      "toggleB"
+    ],
+    [
+      "repeat",
+      "waitsB"
+    ],
+    [
+      "repeat",
+      "toggleB"
+    ],
+    [
+      "repeat",
+      "toggleA"
+    ],
+    [
+      "repeat",
+      "waitsA"
+    ]
+  ],
+  "timeoutSeconds": 240,
+  "builds": {
+    "toggle": "29c1b44abc0923e2f0b32e510b7672fb1f2e7ddac2e663462ad98ac094f2d3e6",
+    "waits": "4fb40adf34717cd06514d7b1b7a043a8bc37380f5dd679a6fa23e1fe187c1884"
+  }
+}
