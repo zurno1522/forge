@@ -298,7 +298,8 @@ ST73s.4 complete for offline wait attribution.
 [ST73x complete for within-build measurement](Commander-Runner-Qualification.md#st73x--within-build-enumeration-cost). No further games selected.
 [ST73y investigation complete, prototype deferred](Commander-Runner-Qualification.md#st73y--incremental-ability-inventory-investigation).
 [ST73z complete for fixed controller CPU](Commander-Runner-Qualification.md#st73z--fixed-controller-cpu-and-jvm-warmup).
-[ST74 proposed for warmup and measurement reliability](Commander-Runner-Qualification.md#st74--warmup-and-measurement-reliability) before nested timing or additional games.
+[ST74.1 complete for warmup design and offline calibration](Commander-Runner-Qualification.md#st74--warmup-and-measurement-reliability).
+ST74.2 proposed for block-aware fixed validation before nested timing or additional games.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.

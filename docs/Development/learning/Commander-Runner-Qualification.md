@@ -4350,3 +4350,81 @@ seeing the differences. Preserve a cold-start result for real game
 startup. Use the existing data to check the design first. Defer
 nested rules timers and a new Commander pair until measurement
 quality is sufficient for the intended comparison.
+
+**ST74.1 selected for design and offline calibration only.**
+Measure how much the median fixed turn still changed between
+the early and late halves of ST73x and ST73z. Compare the scale
+of variation with list construction using the same wall clock.
+Specify a fixed schedule, stop rules and evidence for a possible
+follow-up. No new measurements during design.
+
+**ST74.1 complete for design.** [Offline window review](../assessments/F4-E4-T1/turn-intervals/warmup_review.py)
+revalidated the two fixed schedules. Each early window has both
+orders for seeds 0–5, each late window both orders for seeds 6–11.
+The first observed turn is the fixed position in a new JVM after
+data loading. It excludes process startup. Keep the previous
+Commander launch and gameplay clocks separate.
+
+| Experiment | First fixed turn range | Median wall change from early to late across four JVMs | Median list construction per enabled turn | Median absolute wait-only order difference |
+| --- | ---: | ---: | ---: | ---: |
+| ST73x | 721–925 ms | −31.62 to −11.86 ms | 6.24 ms | 16.76 ms |
+| ST73z | 869–1,217 ms | −37.46 to −6.18 ms | 5.73 ms | 24.13 ms |
+
+All eight JVMs had lower late wall medians. Only seven had lower
+CPU medians. The seed sets differ across halves, so the change
+cannot be assigned to JVM warmup alone. The single-turn order
+variation is larger than the entire measured list construction
+time. Avoid drawing a conclusion from one small paired difference.
+
+**ST74.2 proposed for a bounded fixed reliability check.** Use the
+ST73x classes without the extra CPU edge reads. Keep the two
+compile outputs fixed across all launches. Record their identities,
+JDK version, JVM arguments, classpath identity, CPU allowance and
+memory limit. The following schedule is a design choice for this
+development check. It makes no change to gameplay budgets.
+
+* Each JVM runs four consecutive blocks. Each block contains
+  seeds 0–11 in the same order with both positions per seed. The
+  first two blocks are warmup. Always report the cold first turn
+  and each warmup block. Use the last two blocks for measurement
+  regardless of timing. Match the same seed, order and activation
+  across measured blocks. Preserve A and B activation order from
+  ST73x so half the seeds start enabled in each block.
+* Launch toggleA, waitsA, waitsB, toggleB sequentially. Repeat in
+  fresh homes as waitsB, toggleB, toggleA, waitsA. Limit the study
+  to eight JVMs, 96 turns each, 768 fixed turns in total, with the
+  existing 240 s timeout per JVM. No retries, replacement windows
+  or new seeds. Preserve incomplete evidence if a JVM fails.
+* Validate the full block, seed and order identity including
+  monotonic game number. Compare every position with ST73x for
+  observed actions, next random draw, priority ownership, wait
+  coverage and enabled paths. Retain all mismatches. Check that
+  all disabled turns omit enumeration. Any failed or incomplete
+  validation prevents a cost conclusion.
+* Report both measured blocks separately. For each JVM compare
+  the median signed difference between identical positions in
+  the two blocks. In each build order report the median enabled
+  minus disabled wall cost, the matched wait-only order difference
+  and their paired difference as in ST73x. Report CPU separately.
+  Preserve individual values, signed medians and median absolute
+  differences. A repeated seed remains one fixed position.
+* Use 3 ms per fixed turn as a proposed coarse diagnostic tolerance,
+  roughly half the previously observed enumeration time. Require
+  absolute median block drift below 3 ms in each JVM, absolute
+  median wait-only order effect below 3 ms in each measured block
+  of each wait-only JVM, and absolute median adjusted wall cost
+  below 3 ms in each measured block and build order in both runs.
+  Also flag median absolute adjusted differences above the smaller
+  observed gross list time (5.73 ms) as unresolved variability.
+  Require all checks before recommending more fixed instrumentation.
+  This screen cannot establish equivalence or resolve smaller effects.
+  If unresolved, keep the result inconclusive and prioritize a
+  lower-variance benchmark design over additional timers.
+
+**Review.** All 91 offline tests passed. A controlled slowdown
+in just one JVM remained visible with reversed input order, and
+opposite order effects did not cancel in the absolute summary.
+The prior reader assumes a single seed pass with a fixed game
+number. ST74.2 requires block-aware validation before any run.
+This plan sets a maximum and an interpretation for a proposed
+experiment. No new game execution or policy change is selected.

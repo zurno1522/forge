@@ -2480,7 +2480,8 @@ ST73s.4 complete for offline wait attribution.
 [ST73x complete for within-build measurement](Commander-Runner-Qualification.md#st73x--within-build-enumeration-cost). No further games selected.
 [ST73y investigation complete, prototype deferred](Commander-Runner-Qualification.md#st73y--incremental-ability-inventory-investigation).
 [ST73z complete for fixed controller CPU](Commander-Runner-Qualification.md#st73z--fixed-controller-cpu-and-jvm-warmup).
-[ST74 proposed for warmup and measurement reliability](Commander-Runner-Qualification.md#st74--warmup-and-measurement-reliability) before nested timing or additional games.
+[ST74.1 complete for warmup design and offline calibration](Commander-Runner-Qualification.md#st74--warmup-and-measurement-reliability).
+ST74.2 proposed for block-aware fixed validation before nested timing or additional games.
 Four turns with no picker calls in the
 ST5d.2a workload probe consumed 66.89 seconds. Reconcile phase
 intervals with native turn durations and separate priority sessions,
