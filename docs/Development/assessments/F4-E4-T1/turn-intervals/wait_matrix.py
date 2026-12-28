@@ -33,6 +33,12 @@ def compare(data):
             continue
         if not waits or sum(waits["controllerNanos"].values()) != waits["priorityNanos"]:
             raise ValueError("missing or inconsistent wait recording")
+        split = waits["getNanos"]
+        if (split.keys() != {"before", "during", "after", "neverEntered"}
+                or any(type(n) is not int or n < 0 for n in split.values())
+                or sum(split.values()) != waits["controllerNanos"]["wait"]
+                or split["during"] > waits["workerNanos"] or split["neverEntered"]):
+            raise ValueError("inconsistent get partition")
         frequency = waits["evaluationsPerCall"]
         workers = sum(int(n) * calls for n, calls in frequency.items())
         if (sum(frequency.values()) != sum(row["calls"]) or workers == 0
@@ -61,6 +67,8 @@ def compare(data):
                          for name, values in groups.items()}
     output["measuredControllerNanos"] = {key: sum(r["controllerNanos"][key] for r in measured)
                                           for key in measured[0]["controllerNanos"]}
+    output["measuredGetNanos"] = {key: sum(r["getNanos"][key] for r in measured)
+                                  for key in measured[0]["getNanos"]}
     output["evaluations"] = sum(r["getOutcomes"]["RETURNED"] for r in measured)
     return output
 

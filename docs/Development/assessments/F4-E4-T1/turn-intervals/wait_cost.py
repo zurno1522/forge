@@ -54,8 +54,15 @@ def evaluation(line, earliest, latest, threads):
     elif status not in (1, 2, 3) or not launch <= start <= stop <= (end if outcome == "ERROR" else finish):
         raise ValueError("worker outside its lifetime")
     caller = dict(prepare=launch - begin, launch=wait - launch, wait=end - wait, cancel=joined - cancel)
-    # Only the overlap is inside Future.get. Neither worker measure adds elapsed time.
-    return finish, outcome, status, caller, stop - start, max(0, min(stop, end) - max(start, wait))
+    # Clip both worker boundaries to the get interval. A cancelled task
+    # without an entry marker has no observed start or completion.
+    if status == 0:
+        parts = dict(before=0, during=0, after=0, neverEntered=end - wait)
+    else:
+        left = min(end, max(wait, start))
+        right = min(end, max(wait, stop))
+        parts = dict(before=left - wait, during=right - left, after=end - right, neverEntered=0)
+    return finish, outcome, status, caller, stop - start, parts
 
 
 def partition(edges, lines, expected):
@@ -69,7 +76,8 @@ def partition(edges, lines, expected):
         raise ValueError("unbound or incomplete wait recording")
     durations, outcomes, workers, frequencies = Counter(), Counter(), Counter(), Counter()
     i = 1
-    elapsed = worker_time = overlap = 0
+    elapsed = worker_time = 0
+    get = Counter()
     for turn, ordinal, seat, start, stop in windows(events):
         if i >= len(lines):
             raise ValueError("missing priority observation")
@@ -82,20 +90,20 @@ def partition(edges, lines, expected):
         elapsed += stop - start
         prior = start
         for line in lines[i:i+n]:
-            prior, outcome, status, caller, work, shared = evaluation(line, prior, stop, threads)
+            prior, outcome, status, caller, work, parts = evaluation(line, prior, stop, threads)
             durations.update(caller)
             outcomes[outcome] += 1
             workers[("notStarted", "returned", "expired", "threw")[status]] += 1
             worker_time += work
-            overlap += shared
+            get.update(parts)
         i += n
     if i != len(lines) or sum(frequencies.values()) != calls or sum(outcomes.values()) != count:
         raise ValueError("extra or missing priority records")
     durations["other"] = elapsed - sum(durations.values())
-    if elapsed != expected or durations["other"] < 0 or overlap > durations["wait"]:
+    if elapsed != expected or durations["other"] < 0 or sum(get.values()) != durations["wait"] or get["during"] > worker_time:
         raise ValueError("priority elapsed mismatch")
     return dict(priorityNanos=elapsed, controllerNanos=dict(durations), workerNanos=worker_time,
-                workerDuringGetNanos=overlap, getOutcomes=dict(outcomes), workerOutcomes=dict(workers),
+                getNanos=dict(get), getOutcomes=dict(outcomes), workerOutcomes=dict(workers),
                 evaluationsPerCall=dict(sorted(frequencies.items())))
 
 

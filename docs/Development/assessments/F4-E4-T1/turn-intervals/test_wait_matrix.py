@@ -19,7 +19,8 @@ class PairedWaitCost(unittest.TestCase):
                         if active:
                             cpu += 2 if seed >= 0 else 40
                             waits = dict(priorityNanos=4000, controllerNanos={"wait": 4000},
-                                         getOutcomes={"RETURNED": 11}, workerOutcomes={"returned": 11},
+                                         getNanos=dict(before=500, during=2000, after=1500, neverEntered=0),
+                                         workerNanos=2200, getOutcomes={"RETURNED": 11}, workerOutcomes={"returned": 11},
                                          evaluationsPerCall={"0": 39, "1": 11})
                     row = dict(vm=vm, seed=seed, order=order, mode="active" if active else "dormant",
                                cpu=cpu * 10**6, wall=cpu * 2 * 10**6, native=5000000,
@@ -38,4 +39,9 @@ class PairedWaitCost(unittest.TestCase):
     def test_equal_totals_cannot_mask_different_worker_multiplicity(self):
         self.data[0]["waits"]["evaluationsPerCall"] = {"0": 40, "1": 9, "2": 1}
         with self.assertRaisesRegex(ValueError, "worker coverage"):
+            compare(self.data)
+
+    def test_subtotals_must_reconcile_even_when_the_controller_total_is_intact(self):
+        self.data[0]["waits"]["getNanos"]["before"] += 1
+        with self.assertRaisesRegex(ValueError, "get partition"):
             compare(self.data)

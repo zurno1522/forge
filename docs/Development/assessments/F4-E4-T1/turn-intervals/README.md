@@ -494,3 +494,17 @@ directories. For the mixed control repeat the search-enabled V11
 fixture in two new homes, using the previous classes first and
 then the new ones. Compare the complete outcome.txt files and
 the seat counters, search outcomes and availability in progress.
+
+### Time inside Future.get
+
+ST73s.4 splits the controller wait into the part before the
+worker entry marker, the part overlapping the measured worker
+body, and the part after the worker exit marker. A cancelled
+evaluation that never started has its own category. Clip worker
+times to the get interval before calculating durations. When the
+worker finishes before get the whole interval follows the exit.
+When the worker starts after a timeout the whole interval precedes
+entry. The four getNanos durations sum to controllerNanos.wait.
+Reproduce the measured totals with the retained matrix command
+above. Durations describe elapsed time. JVM scheduling, other
+threads, bookkeeping and preemption can all contribute.

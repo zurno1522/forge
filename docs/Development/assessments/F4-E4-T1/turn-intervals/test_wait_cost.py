@@ -15,9 +15,9 @@ class WorkerAccounting(unittest.TestCase):
                 self.assertEqual(result["evaluationsPerCall"], {0: 83 - started, 1: started})
                 self.assertEqual(result["getOutcomes"], {"RETURNED": started})
                 self.assertEqual(sum(result["controllerNanos"].values()), result["priorityNanos"])
-                self.assertGreater(result["workerDuringGetNanos"], 0)
-                self.assertLessEqual(result["workerDuringGetNanos"], result["workerNanos"])
-                self.assertLessEqual(result["workerDuringGetNanos"], result["controllerNanos"]["wait"])
+                self.assertGreater(result["getNanos"]["during"], 0)
+                self.assertLessEqual(result["getNanos"]["during"], result["workerNanos"])
+                self.assertLessEqual(result["getNanos"]["during"], result["controllerNanos"]["wait"])
 
     def test_interrupted_native_call_has_two_workers_and_separate_cleanup(self):
         path = EXAMPLES / "repeated"
@@ -29,7 +29,7 @@ class WorkerAccounting(unittest.TestCase):
         self.assertEqual(result["workerOutcomes"], {"returned": 2})
         self.assertEqual(result["controllerNanos"]["cancel"], 191742963 - 190843541)
         self.assertEqual(result["controllerNanos"]["wait"], 132356918 - 98547741 + 186714770 - 171183810)
-        self.assertLess(result["workerDuringGetNanos"], result["workerNanos"])
+        self.assertLess(result["getNanos"]["during"], result["workerNanos"])
 
     def setUp(self):
         self.edges = b"CAPTURE 1 7 2 0 0\n1 0 2 enter priority 3\n1 1 102 exit priority 3\n"
@@ -42,7 +42,7 @@ class WorkerAccounting(unittest.TestCase):
         result = partition(self.edges, self.rows, 100)
         self.assertEqual(result["controllerNanos"], dict(prepare=4, launch=10, wait=30, cancel=20, other=36))
         self.assertEqual(result["workerNanos"], 38)
-        self.assertEqual(result["workerDuringGetNanos"], 19)
+        self.assertEqual(result["getNanos"], dict(before=8, during=19, after=3, neverEntered=0))
         self.assertEqual(result["workerOutcomes"], {"expired": 1, "returned": 1})
 
     def test_cancellation_before_worker_entry_and_exceptional_completion(self):
@@ -50,6 +50,7 @@ class WorkerAccounting(unittest.TestCase):
         self.rows[3] = "E 9 32 35 40 50 TIMED_OUT 57 77 false -1 -1 0"
         result = partition(self.edges, self.rows, 100)
         self.assertEqual(result["workerNanos"], 17)
+        self.assertEqual(result["getNanos"], dict(before=0, during=13, after=2, neverEntered=10))
         self.assertEqual(result["workerOutcomes"], {"threw": 1, "notStarted": 1})
 
     def test_foreign_binding_or_missing_zero_worker_call_rejected(self):
@@ -68,3 +69,10 @@ class WorkerAccounting(unittest.TestCase):
             rows[index] = " ".join(parts)
             with self.subTest(row=rows[index]), self.assertRaises(ValueError):
                 partition(self.edges, rows, 100)
+
+    def test_worker_finished_before_get_or_started_only_after_timeout(self):
+        self.rows[2] = "E 8 4 5 10 30 RETURNED -1 -1 false 6 9 1"
+        self.rows[3] = "E 9 32 35 40 50 TIMED_OUT 57 77 false 52 61 1"
+        result = partition(self.edges, self.rows, 100)
+        self.assertEqual(result["getNanos"], dict(before=10, during=0, after=20, neverEntered=0))
+        self.assertEqual(result["workerNanos"], 12)

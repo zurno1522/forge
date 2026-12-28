@@ -3808,3 +3808,34 @@ entry, during the worker and after worker exit. Handle a worker
 that finishes before get or starts after a timeout. Keep launch
 and cancellation outside this partition. Use the retained fixed
 evidence to review what these clocks can and cannot establish.
+
+**ST73s.4 complete.** [Wait partition](../assessments/F4-E4-T1/turn-intervals/README.md#time-inside-futureget).
+The 24 measured positions had 1,200 priority calls and 264
+evaluations. Of 289.02 ms inside get, 58.28 ms (20.16%) preceded
+worker entry, 208.96 ms (72.30%) overlapped the worker body and
+21.79 ms (7.54%) followed its exit. All 264 workers entered.
+This is a decomposition of the same wait clock. The separate
+219.97 ms launch window includes Thread.start and can itself
+overlap worker execution. CPU, scheduling delay and theoretical
+savings from reuse cannot be inferred from these observations.
+
+**Review and next decision.** Revalidated all raw positions.
+The prior overlap values match the new middle segment exactly.
+All 53 turn tests passed. The benchmark suite ran 162 tests with
+two service checks skipped. Tests cover workers completing before
+get, entering after timeout and never starting. These are fixed
+constructed positions with search off for the measured repeats.
+The mixed fixtures qualify attachment and fallback behavior only.
+Earlier Commander games lack the worker markers. No game was
+added to their sample and no production defaults changed.
+
+**ST73t proposed for Commander attribution.** If selected, first
+extend the disposable child preflight to the wait classes and
+require an independently bound wait export. Reuse ST73j limits
+and stop criteria for a new, separately identified pair on 20/2
+only. Verify returned and interrupted worker evidence, counts,
+behavior and wall cost before any second assignment. Summarize
+no-picker turns separately, including the distribution across
+priority calls and seats. Keep worker reuse and thread-pool
+changes deferred. A safe design would also have to preserve
+thread-local state, cancellation, termination and game isolation.
