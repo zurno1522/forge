@@ -1,6 +1,7 @@
 package forge.ai.simulation;
 
 import forge.ai.AiController;
+import forge.ai.AiProps;
 import forge.game.phase.PhaseType;
 import forge.game.spellability.SpellAbility;
 import forge.game.zone.ZoneType;
@@ -26,6 +27,30 @@ public class SearchAvailabilityTest extends FlatMcTestBase {
         final var field = AiController.class.getDeclaredField(name);
         field.setAccessible(true);
         field.set(brain(), value);
+    }
+
+    @Test
+    public void trialRegistrationAndGuardedLandPickerShareTheEffectiveRequest() throws Exception {
+        final var activity = landChoice();
+        activity.measureOperations();
+        activity.enableAvailability(true);
+        final var key = AiProps.FLAT_MC_DECISION_BUDGET_MS;
+        Assert.assertEquals(brain().getIntProperty(key), 450);
+        Assert.expectThrows(IllegalArgumentException.class, () -> activity.trialDecisionBudget("751"));
+        activity.trialDecisionBudget("750");
+        Assert.assertEquals(brain().getProperty(key), "750");
+        final var config = FlatMonteCarloPicker.Config.fromProfile(brain(), ai);
+        Assert.assertEquals(config.budgetNanos, 750_000_000L);
+        Assert.assertEquals(config.turnBudgetNanos, 2_000_000_000L);
+        Assert.assertEquals(config.hardLimit(config.softBudget(Long.MAX_VALUE)), 1_500_000_000L);
+        setCounter("flatMcTurn", game.getPhaseHandler().getTurn());
+        setCounter("flatMcTurnSpentNanos", 1_000_000_000L);
+        Assert.assertTrue(brain().chooseSpellAbilityToPlay().get(0).isLandAbility());
+        final var call = activity.drainTimings().get(0);
+        Assert.assertEquals(call.get("requestedNanos"), 750_000_000L);
+        Assert.assertEquals(call.get("limitNanos"), 1_000_000_000L);
+        setUpGame();
+        Assert.assertEquals(brain().getIntProperty(key), 450);
     }
 
     @Test

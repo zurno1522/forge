@@ -2664,3 +2664,20 @@ Operations can still overrun before reaching the next guard.
 properties. Changing just the picker would leave an incorrect
 registration. ST5e.2 must bind the effective request to the
 inspection, frozen command, all registrations and progress.
+
+### ST5e.2 · Isolated 450 and 750 ms requests
+
+**Complete.** [Trial preparation](../../../tools/commander-benchmark/README.md#prepare-the-guarded-commander-budget-trial)
+uses the same guarded operations build for both values. The child
+assigns the effective property to each original controller before
+registration. Only that property may change in the two inspections.
+The existing clock still clips grants. A live land choice with 1 s
+left requested 750 ms and received a 1 s extended grant. A fresh
+game read 450 ms. The 92 Java tests passed. The runner suite passed
+162 with two live service checks skipped.
+
+**Review.** Both inspections reproduced all four seats and printings,
+including the unchanged 2 s turn allowance. The preparation tests
+reject a stale seat, a different turn budget, rollout setting or
+printing and a conflicting command. Prepared inputs preserve all
+232 assignments. ST5e.3 uses just the selected slot in each arm.

@@ -160,6 +160,10 @@ def summarize(plan, runs):
         raise ValueError("frozen configuration differs from plan")
     option = "-Dforge.benchmark.turnClock="
     policies = [arg[len(option):] for arg in config["javaCommand"] if arg.startswith(option)]
+    decision_option = "-Dforge.benchmark.decisionMs="
+    budgets = [arg[len(decision_option):] for arg in config["javaCommand"] if arg.startswith(decision_option)]
+    if budgets and (policies != ["operations"] or budgets not in (["450"], ["750"])):
+        raise ValueError("invalid frozen decision budget trial")
     attempts = parent_attempts(schedule, runs)
     games = []
     for slot in schedule["slots"]:
@@ -185,12 +189,15 @@ def summarize(plan, runs):
         last = progress["lastSnapshot"]
         if last and policies != ([last["clockPolicy"]] if "clockPolicy" in last else []):
             raise ValueError("progress clock disagrees with frozen command")
-        if last and policies and progress["pickerTiming"]["calls"]:
+        if last and policies and (budgets or progress["pickerTiming"]["calls"]):
             with (work / "child.jsonl").open("rb") as stream:
                 registration = json.loads(stream.readline(), object_pairs_hook=unique_fields)
             properties = registration["participants"][0]["properties"]
             if digest(properties) != config["propertiesDigest"]:
                 raise ValueError("unexpected clock profile")
+            if budgets and (properties["FLAT_MC_DECISION_BUDGET_MS"] != budgets[0]
+                            or properties["FLAT_MC_TURN_BUDGET_MS"] != "2000"):
+                raise ValueError("registered trial budget differs from frozen command")
             turn_clock.check_profile(progress["pickerTiming"]["calls"], properties, last["clockPolicy"])
         window = process["launchToReapSeconds"] - process["launchToGameSeconds"]
         if last and last["elapsedNanos"] / 1e9 > window + 1e-6:

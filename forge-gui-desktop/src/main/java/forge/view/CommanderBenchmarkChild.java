@@ -64,6 +64,11 @@ public final class CommanderBenchmarkChild {
         if (mcSeat < 0 || mcSeat > 4) {
             throw new IllegalArgumentException("invalid MC seat");
         }
+        final String decisionMs = System.getProperty("forge.benchmark.decisionMs");
+        if (decisionMs != null && CommanderBenchmarkProgress.Detail.configured()
+                != CommanderBenchmarkProgress.Detail.CLOCK_OPERATIONS) {
+            throw new IllegalArgumentException("Decision budget trial requires turnClock=operations");
+        }
         BenchmarkEvaluationBoundary.enableForDedicatedProcess();
         if (System.getProperty("java.awt.headless") == null) {
             System.setProperty("java.awt.headless", "true");
@@ -102,6 +107,13 @@ public final class CommanderBenchmarkChild {
             final AiController brain = ((PlayerControllerAi) player.getController()).getAi();
             if (seat == null || activity.put(seat, brain.observeBenchmarkSearch()) != null || playerSeats.put(player.getId(), seat) != null) {
                 throw new IllegalStateException("unrecognized or duplicate participant");
+            }
+            if (decisionMs != null) {
+                if (brain.getIntProperty(AiProps.FLAT_MC_DECISION_BUDGET_MS) != 450
+                        || brain.getIntProperty(AiProps.FLAT_MC_TURN_BUDGET_MS) != 2000) {
+                    throw new IllegalStateException("Decision budget trial requires the original 450/2000 ms profile");
+                }
+                activity.get(seat).trialDecisionBudget(decisionMs);
             }
             brain.setFlatMonteCarloOverride(seat == mcSeat);
             brain.setFlatMonteCarloMaxOverride(false);

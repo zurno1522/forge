@@ -988,3 +988,26 @@ estimate would not fit even with that optimistic balance. Exact fits
 are allowed. Other admissions are undetermined because later work
 from prior calls is missing. This is a retrospective check of recorded
 timings. Changing the clock can change every subsequent choice.
+
+## Prepare the guarded Commander budget trial
+
+For ST5e.2 use a frozen development plan and V2 config for the reviewed
+Doctor lineup with the rebuilt desktop and AI jars. The base command
+must have one isolated home, `-Dforge.benchmark.turnClock=operations`
+and no decision override. Use the original 450/2000 ms Default
+inspection, a 180 s game window and 240 s process window. Update the
+plan's executionConfigDigest after rebuilding. Keep original receipts
+in place. From the repository root run
+
+```bash
+python3 -B tools/commander-benchmark/prepare_budget_trial.py "$PLAN" "$CONFIG" "$NEW_DIR"
+```
+
+This runs two inspections without playing games. Each new directory
+(450 and 750) has its own config, plan and inspection. The child uses
+`-Dforge.benchmark.decisionMs=450` or `750` for every original seat.
+The command is scoped to V11. Normal games retain their profile.
+The new digest binds the effective profile and the reader verifies
+the observed requests after mode and remaining-turn adjustments.
+A launch still needs its own run directory and the same scheduled
+candidate ID in both arms. Keep these replays out of outcome estimates.
