@@ -508,3 +508,34 @@ entry. The four getNanos durations sum to controllerNanos.wait.
 Reproduce the measured totals with the retained matrix command
 above. Durations describe elapsed time. JVM scheduling, other
 threads, bookkeeping and preemption can all contribute.
+
+## Commander worker recording
+
+ST73t uses the [matched build preflight](README.md#matched-build-preflight)
+with a fresh pair of homes and plans. From the repository root run
+`python3 -B "$HERE/waits/prepare.py" "$PAIR/src" --child`, with HERE
+pointing to this directory. Include waits/WaitCapture.java alongside
+the generated sources in marked. Keep the fixture and test classes
+in a separate copy for TestNG. Use the extra flag below to require all
+three WaitCapture classes in the checked build.
+
+From this directory, before gameplay, save the reviewed identities
+as in [this preflight](wait-pair-review.json). Run the second command
+only on the completed 20/2 candidate pair.
+
+```sh
+python3 -B review_pair.py "$ARCHIVE" "$PAIR" --waits > "$PAIR/review.json"
+python3 -B worker_game.py "$PAIR" "$PAIR/review.json"
+```
+
+The child writes waits.sha256 after native completion and the edge
+binding. It contains the hashes of edges.sha256 and waits.txt in
+that order. The reader checks these against the reviewed child,
+progress and edge hashes and reconciles every call to the verified
+turn and seat. The two bindings detect missing or mixed artifacts.
+They provide no authentication against deliberate replacement.
+Priority distributions use nearest rank across calls, with separate
+groups for calls with and without an evaluation. A repeated evaluation
+still belongs to one call. Seat numbers identify the acting player.
+Worker and get intervals overlap. Only controllerNanos components
+can be added to recover the full priority duration.

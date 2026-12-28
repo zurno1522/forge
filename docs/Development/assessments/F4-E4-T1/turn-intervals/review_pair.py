@@ -1,7 +1,7 @@
 """ST73m. Read-only check of the two prepared V11 development builds."""
+import argparse
 import json
 from pathlib import Path
-import sys
 from zipfile import ZipFile
 
 from outside import HERE, load_json
@@ -14,7 +14,7 @@ MODULES = {"forge-game.jar": "forge/game", "forge-ai.jar": "forge/ai",
            "forge-gui-desktop.jar": "forge/view"}
 
 
-def check_module(original, captured, stock, marked, package):
+def check_module(original, captured, stock, marked, package, *, waits=False):
     """Every replacement must come from the compiled adapter, including nested classes."""
     def files(root):
         return {p.relative_to(root).as_posix(): p.read_bytes()
@@ -22,6 +22,9 @@ def check_module(original, captured, stock, marked, package):
 
     baseline, replacements = files(stock), files(marked)
     additions = {"forge/view/TurnCapture.class", "forge/view/TurnCapture$Edge.class"} if package == "forge/view" else set()
+    if waits and package == "forge/view":
+        additions.update({"forge/view/WaitCapture.class", "forge/view/WaitCapture$Priority.class",
+                          "forge/view/WaitCapture$Evaluation.class"})
     if not baseline or replacements.keys() != baseline.keys() | additions:
         raise ValueError("incomplete recompile")
     with ZipFile(original) as a, ZipFile(captured) as b:
@@ -75,7 +78,7 @@ def settings(config):
     return copy, Path(home.split("=", 1)[1]).resolve()
 
 
-def review(archive, pair):
+def review(archive, pair, *, waits=False):
     source = load_json(HERE.parents[1] / "F4-E4-T5/advance-profile/live-results.json")[0]
     prior = load_json(archive / "plan.json")
     original = load_json(archive / "config.json")
@@ -108,7 +111,7 @@ def review(archive, pair):
             raise ValueError("reference runtime changed")
         if name in MODULES:
             changed[name] = check_module(ref["path"], marked["path"], pair / "stock",
-                                         pair / "marked", MODULES[name])
+                                         pair / "marked", MODULES[name], waits=waits)
         elif ref["sha256"] != marked["sha256"]:
             raise ValueError("external dependency changed")
     if changed.keys() != MODULES.keys():
@@ -117,4 +120,8 @@ def review(archive, pair):
 
 
 if __name__ == "__main__":
-    print(json.dumps(review(Path(sys.argv[1]), Path(sys.argv[2])), indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path)
+    parser.add_argument("pair", type=Path)
+    parser.add_argument("--waits", action="store_true")
+    print(json.dumps(review(**vars(parser.parse_args())), indent=2))

@@ -1,0 +1,33 @@
+{
+  "reference": {
+    "planDigest": "9d03bc39b26d03c4568e72f7a8c4ed9335569e87c859b907bac561d91f0febdd",
+    "inspectionDigest": "831898cd69d90136503b9c632d8be60341580ddea80ced44fdca48a59b82a53b",
+    "classPathDigest": "d4983018d179772d4c48f69a6d572906a7a704b4bff5519cfd95e229f1663739"
+  },
+  "capture": {
+    "planDigest": "d6b5cd60b38ed2d673da0070f6ffb08d91a55841845da62fd742e85a8cb15ec7",
+    "inspectionDigest": "831898cd69d90136503b9c632d8be60341580ddea80ced44fdca48a59b82a53b",
+    "classPathDigest": "921af5893b00843f147ec67b9ca846a637d12808b9ece34edd5b8ccf70065277"
+  },
+  "jars": 99,
+  "changed": {
+    "forge-gui-desktop.jar": [
+      "forge/view/CommanderBenchmarkChild.class",
+      "forge/view/CommanderBenchmarkProgress.class",
+      "forge/view/TurnCapture$Edge.class",
+      "forge/view/TurnCapture.class",
+      "forge/view/WaitCapture$Evaluation.class",
+      "forge/view/WaitCapture$Priority.class",
+      "forge/view/WaitCapture.class"
+    ],
+    "forge-game.jar": [
+      "forge/game/phase/PhaseHandler.class"
+    ],
+    "forge-ai.jar": [
+      "forge/ai/AiController$1.class",
+      "forge/ai/AiController$BenchmarkSearchActivity.class",
+      "forge/ai/AiController.class"
+    ]
+  },
+  "slots": 232
+}

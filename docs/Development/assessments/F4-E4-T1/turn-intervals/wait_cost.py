@@ -65,7 +65,7 @@ def evaluation(line, earliest, latest, threads):
     return finish, outcome, status, caller, stop - start, parts
 
 
-def partition(edges, lines, expected):
+def priority_calls(edges, lines):
     digest = sha256(edges).hexdigest()
     header, *events = edges.decode().splitlines()
     threads = {int(header.split()[2])}
@@ -74,10 +74,8 @@ def partition(edges, lines, expected):
     if (tag != "WAITS" or bound != digest or calls < 0 or not 0 <= count <= 8192
             or calls + count != len(lines) - 1):
         raise ValueError("unbound or incomplete wait recording")
-    durations, outcomes, workers, frequencies = Counter(), Counter(), Counter(), Counter()
+    observations = []
     i = 1
-    elapsed = worker_time = 0
-    get = Counter()
     for turn, ordinal, seat, start, stop in windows(events):
         if i >= len(lines):
             raise ValueError("missing priority observation")
@@ -86,8 +84,8 @@ def partition(edges, lines, expected):
         n = int(n)
         if (prefix, number, key, owner) != ("P", turn, ordinal, seat) or n < 0 or i + n > len(lines):
             raise ValueError("wrong or incomplete priority observation")
-        frequencies[n] += 1
-        elapsed += stop - start
+        durations, outcomes, workers, get = Counter(), Counter(), Counter(), Counter()
+        worker_time = 0
         prior = start
         for line in lines[i:i+n]:
             prior, outcome, status, caller, work, parts = evaluation(line, prior, stop, threads)
@@ -97,14 +95,39 @@ def partition(edges, lines, expected):
             worker_time += work
             get.update(parts)
         i += n
-    if i != len(lines) or sum(frequencies.values()) != calls or sum(outcomes.values()) != count:
+        durations["other"] = stop - start - sum(durations.values())
+        if durations["other"] < 0 or sum(get.values()) != durations["wait"] or get["during"] > worker_time:
+            raise ValueError("priority elapsed mismatch")
+        observations.append(dict(turn=int(turn), ordinal=int(ordinal), seat=int(seat), evaluations=n,
+                                 priorityNanos=stop - start, controllerNanos=durations, workerNanos=worker_time,
+                                 getNanos=get, getOutcomes=outcomes, workerOutcomes=workers))
+    if i != len(lines) or len(observations) != calls or sum(c["evaluations"] for c in observations) != count:
         raise ValueError("extra or missing priority records")
-    durations["other"] = elapsed - sum(durations.values())
-    if elapsed != expected or durations["other"] < 0 or sum(get.values()) != durations["wait"] or get["during"] > worker_time:
-        raise ValueError("priority elapsed mismatch")
+    return observations
+
+
+def totals(observations):
+    durations, outcomes, workers, get = Counter(), Counter(), Counter(), Counter()
+    frequencies = Counter()
+    elapsed = worker_time = 0
+    for call in observations:
+        frequencies[call["evaluations"]] += 1
+        elapsed += call["priorityNanos"]
+        worker_time += call["workerNanos"]
+        durations.update(call["controllerNanos"])
+        outcomes.update(call["getOutcomes"])
+        workers.update(call["workerOutcomes"])
+        get.update(call["getNanos"])
     return dict(priorityNanos=elapsed, controllerNanos=dict(durations), workerNanos=worker_time,
                 getNanos=dict(get), getOutcomes=dict(outcomes), workerOutcomes=dict(workers),
                 evaluationsPerCall=dict(sorted(frequencies.items())))
+
+
+def partition(edges, lines, expected):
+    result = totals(priority_calls(edges, lines))
+    if result["priorityNanos"] != expected:
+        raise ValueError("priority elapsed mismatch")
+    return result
 
 
 def review(folder):

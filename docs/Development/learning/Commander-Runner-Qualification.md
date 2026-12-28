@@ -3839,3 +3839,27 @@ no-picker turns separately, including the distribution across
 priority calls and seats. Keep worker reuse and thread-pool
 changes deferred. A safe design would also have to preserve
 thread-local state, cancellation, termination and game isolation.
+
+### ST73t · Commander evaluation worker timing
+
+1. **ST73t.1** Verify the disposable wait-enabled child against the
+   archived stock build and deck inspection. Bind the additional
+   export to the existing receipts and check priority attribution.
+2. **ST73t.2** Run one fresh 20/2 candidate pair in stock then
+   instrumented order under ST73j limits. Stop on failure, preserve
+   both outcomes and review behavior, elapsed time and worker evidence
+   by priority call and seat before considering further games.
+
+**ST73t.1 complete.** The [preflight](../assessments/F4-E4-T1/turn-intervals/README.md#commander-worker-recording)
+verified 99 jars, all 232 scheduled slots and the same four resolved
+decks. Only the expected three modules changed. A separate copy of
+the marked build passed four TestNG cases covering the two fixtures,
+interruption and worker validation. Both child bindings reconciled
+on the fixtures. The mixed position retained 14 evaluations in 33
+priority calls on turns without search. All 56 offline tests passed,
+including changed exports, a foreign receipt and time shifted between
+seats. No change to the production child or timers.
+
+**Review.** The fixed positions cannot establish the cost distribution
+in Commander. Proceed to ST73t.2 only, keeping the original receipt
+even if worker evidence is incomplete. No retry or second assignment.

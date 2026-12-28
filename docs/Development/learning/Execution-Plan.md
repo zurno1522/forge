@@ -290,7 +290,8 @@ Keep PR-024 separate and the probe offline.
 [ST73r complete for offline skip timing bounds](Commander-Runner-Qualification.md#st73r--bounds-for-unordered-skip-reasons).
 [ST73s.1 complete for fixed worker timing](Commander-Runner-Qualification.md#st73s--original-controller-and-evaluation-worker-timing).
 ST73s.2 and ST73s.3 complete for interval accounting, fixed behavior and cost.
-ST73s.4 complete for offline wait attribution. ST73t proposed for a separately bounded Commander check. No additional games selected.
+ST73s.4 complete for offline wait attribution.
+[ST73t.1 preflight complete](Commander-Runner-Qualification.md#st73t--commander-evaluation-worker-timing). ST73t.2 limited to one new 20/2 pair.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.

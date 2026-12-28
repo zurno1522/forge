@@ -1,12 +1,14 @@
-"""Add evaluation timing to the ST73k fixed build only."""
+"""Add evaluation timing to the disposable fixed or V11 child build."""
 from pathlib import Path
 import subprocess
 import sys
 
 here = Path(__file__).resolve().parent
 base = here.parent / "capture"
+if len(sys.argv) < 2:
+    raise SystemExit("usage: prepare.py DEST [--child]")
 dest = Path(sys.argv[1])
-subprocess.run([sys.executable, "-B", base / "prepare.py", dest], check=True)
+subprocess.run([sys.executable, "-B", base / "prepare.py", dest, *sys.argv[2:]], check=True)
 
 
 def generate(src, edits):
@@ -70,3 +72,12 @@ generate(dest / "AiController.java", [
      """                if (probe != null) { probe.cancelEnd(aliveAtCheck, joinInterrupted); }
                 // TODO mark some as skipped to increase chance to find something playable next priority"""),
 ])
+
+if sys.argv[2:] == ["--child"]:
+    binding = '        Files.writeString(output.resolveSibling("edges.sha256"), binding, StandardOpenOption.CREATE_NEW);'
+    generate(dest / "TurnCapture.java", [
+        (binding, binding + r"""
+        Files.writeString(output.resolveSibling("waits.sha256"),
+                digest(output.resolveSibling("edges.sha256")) + " " + digest(output.resolveSibling("waits.txt")) + "\n",
+                StandardOpenOption.CREATE_NEW);"""),
+    ])

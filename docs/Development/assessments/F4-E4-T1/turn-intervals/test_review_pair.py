@@ -39,3 +39,25 @@ class ModuleReview(unittest.TestCase):
         (self.root / "stock" / self.name).write_bytes(b"different compiler output")
         with self.assertRaisesRegex(ValueError, "original bytecode"):
             self.review()
+
+    def test_worker_probe_requires_opt_in_and_all_helper_classes(self):
+        name = "forge/view/CommanderBenchmarkChild.class"
+        additions = ["TurnCapture", "TurnCapture$Edge", "WaitCapture", "WaitCapture$Priority",
+                     "WaitCapture$Evaluation"]
+        files = {"forge/view/" + helper + ".class": b"helper" for helper in additions}
+        self.write_jar("original", {name: b"child"})
+        files[name] = b"marked child"
+        self.write_jar("capture", files)
+        for directory, contents in (("stock", {name: b"child"}), ("marked", files)):
+            for key, data in contents.items():
+                path = self.root / directory / key
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(data)
+        args = (self.root / "original", self.root / "capture",
+                self.root / "stock", self.root / "marked", "forge/view")
+        self.assertEqual(check_module(*args, waits=True), sorted(files))
+        with self.assertRaisesRegex(ValueError, "incomplete recompile"):
+            check_module(*args)
+        (self.root / "marked/forge/view/WaitCapture$Evaluation.class").unlink()
+        with self.assertRaisesRegex(ValueError, "incomplete recompile"):
+            check_module(*args, waits=True)
