@@ -3682,3 +3682,39 @@ and turn, bound time for a reason with k observations using the
 k shortest and k longest priority calls. Validate exact counts,
 keep bounds separate by matchup, and disclose non-additivity.
 Do not assign reasons to individual calls.
+
+**Complete.** [Method](../assessments/F4-E4-T1/turn-intervals/README.md#unordered-skip-reasons).
+Counts and clock partitions reconciled for all 3,230 priority
+calls on turns without picker activity. INELIGIBLE is a search
+availability category. It includes normal heuristic work. It
+does not establish that a play was illegal or a search failed.
+
+| Slot | INELIGIBLE calls | Possible seconds | Share of no-picker priority time | All priority seconds on these turns |
+| --- | ---: | ---: | ---: | ---: |
+| [20/2](../assessments/F4-E4-T1/turn-intervals/bounds-20-2.json) | 1,381 | 47.52–59.77 | 72.89–91.69% | 65.19 |
+| [2/3](../assessments/F4-E4-T1/turn-intervals/bounds-2-3.json) | 1,452 | 12.99–17.31 | 69.48–92.64% | 18.69 |
+
+Time in groups with mixed reasons was 46.63 s and 12.04 s.
+Each reason's bounds are independent. The slowest calls could
+be assigned to different reasons in different feasible orders.
+Separately, the Doctor seat (3 then 4) accounted for 20.09% and
+26.08% of priority time on these turns. The other three seats
+ran heuristics. This is a time breakdown for two game paths.
+It gives no measure of player skill or statistical repeatability.
+
+**Review.** All 43 turn tests passed. Recomputed both ST73o
+summaries unchanged. A count transferred across seats fails
+even if the grand total is unchanged. The benchmark suite ran
+162 tests, with two service checks skipped. The original
+question about long turns now has direct measurements. Raising
+the Monte Carlo allowance cannot remove priority work already
+occurring on turns with zero picker calls. Retain the existing
+budget. No production changes or additional games.
+
+**Next decision.** ST73s remains deferred. Prefer the narrow
+controller and wait measurement specified in ST73q if pursuing
+game throughput. It requires separate qualification of the new
+hook. The alternative of adjusting the search policy addresses
+a different question under F4-E4-T5. No additional evidence
+from the four completed games can assign exact worker waits
+or evaluate the counterfactual rollout.

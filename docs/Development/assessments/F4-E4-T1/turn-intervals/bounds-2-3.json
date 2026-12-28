@@ -1,0 +1,37 @@
+{
+  "slot": "2/3/candidate",
+  "totalNanos": 18689796159,
+  "mixedNanos": 12035183752,
+  "reasons": {
+    "BYPASS": {
+      "calls": 110,
+      "minimumNanos": 602571713,
+      "maximumNanos": 3166126868
+    },
+    "EMPTY": {
+      "calls": 57,
+      "minimumNanos": 280412378,
+      "maximumNanos": 739915876
+    },
+    "INELIGIBLE": {
+      "calls": 1452,
+      "minimumNanos": 12985854242,
+      "maximumNanos": 17314130715
+    },
+    "LAND_INELIGIBLE": {
+      "calls": 11,
+      "minimumNanos": 34722030,
+      "maximumNanos": 895192864
+    },
+    "LAND_SINGLE": {
+      "calls": 11,
+      "minimumNanos": 36194411,
+      "maximumNanos": 542453416
+    },
+    "REACTIVE_PAUSED": {
+      "calls": 5,
+      "minimumNanos": 372775300,
+      "maximumNanos": 855679914
+    }
+  }
+}

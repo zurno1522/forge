@@ -67,7 +67,7 @@ def summarize(calls):
                 longest=sorted(calls, key=lambda c: -c["nanos"])[:10])
 
 
-def review(root, prior):
+def verified_calls(root, prior):
     captured = prior["capture"]
     key = captured["result"]["id"]
     checked = verify_slot(root, key)
@@ -78,6 +78,13 @@ def review(root, prior):
     calls = calls_by_turn(edges.decode().splitlines()[1:], checked["turns"])
     if sum(c["nanos"] for c in calls) != captured["noPicker"]["activityNanos"]["priority"]:
         raise ValueError("different no-picker subset")
+    return path.parent, checked["turns"], calls
+
+
+def review(root, prior):
+    captured = prior["capture"]
+    _, _, calls = verified_calls(root, prior)
+    key = captured["result"]["id"]
     longest = captured["longestNoPicker"]["turn"]
     return dict(slot=key, edgesSha256=captured["edgesSha256"], **summarize(calls),
                 longestTurn=dict(turn=longest, **distribution([c for c in calls if c["turn"] == longest])))

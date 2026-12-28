@@ -366,3 +366,19 @@ ending at each snapshot, including the last partial turn.
 python3 -B early_calls.py "$PAIR" diagnostic-20-2.json | diff - opening-20-2.json
 python3 -B early_calls.py "$REVERSE" diagnostic-2-3.json | diff - opening-2-3.json
 ```
+
+## Unordered skip reasons
+
+For each seat on each no-picker turn ST73r checks reason totals
+against the number of completed priority calls. If a reason has
+k calls its least possible elapsed time is the sum of the shortest
+k calls in that seat and turn. The greatest uses the longest k.
+Sum these independently across seat and turn groups. Different
+reasons can share the same extremal calls, so never add upper
+bounds or lower bounds across reasons. These are constraints
+from missing order, independent of statistical confidence.
+
+```bash
+python3 -B skip_bounds.py "$PAIR/capture" diagnostic-20-2.json | diff - bounds-20-2.json
+python3 -B skip_bounds.py "$REVERSE/capture" diagnostic-2-3.json | diff - bounds-2-3.json
+```
