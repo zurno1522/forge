@@ -2477,8 +2477,9 @@ ST73s.4 complete for offline wait attribution.
 [ST73u complete for offline controller timing](Commander-Runner-Qualification.md#st73u--locate-remaining-controller-time).
 [ST73v complete for archived priority profiles](Commander-Runner-Qualification.md#st73v--priority-paths-in-archived-profiles).
 [ST73w complete for fixed-position enumeration](Commander-Runner-Qualification.md#st73w--fixed-ability-enumeration-timing).
-[ST73x.2 measured, ST73x.3 reviewing existing clocks](Commander-Runner-Qualification.md#st73x--within-build-enumeration-cost). No further games selected.
-[ST73y planned for incremental ability inventory investigation](Commander-Runner-Qualification.md#st73y--incremental-ability-inventory-investigation) before individual rules optimizations.
+[ST73x complete for within-build measurement](Commander-Runner-Qualification.md#st73x--within-build-enumeration-cost). No further games selected.
+[ST73y selected for incremental ability inventory investigation](Commander-Runner-Qualification.md#st73y--incremental-ability-inventory-investigation) before individual rules optimizations.
+ST73z proposed for JVM and controller CPU attribution before expanding instrumentation.
 Four turns with no picker calls in the
 ST5d.2a workload probe consumed 66.89 seconds. Reconcile phase
 intervals with native turn durations and separate priority sessions,

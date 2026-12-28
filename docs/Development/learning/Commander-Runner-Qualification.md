@@ -4234,3 +4234,21 @@ turn and wait clocks to compare time inside and outside priority
 at the disabled position. Check what these clocks can establish
 about the difference between builds. Keep CPU and elapsed time
 separate. No new hooks or launches.
+
+**ST73x.3 complete.** The [clock report](../assessments/F4-E4-T1/turn-intervals/README.md#measure-the-same-build)
+reused all 24 disabled pairs. Relative to the wait-only build,
+the median native elapsed difference was +8.19 ms. The median
+inside priority was −2.61 ms and outside was +13.54 ms. Signed
+totals across the same pairs reconcile at −100.15 ms inside
+plus +81.42 ms outside for −18.73 ms overall. Within priority,
+other controller time rose in 21 pairs, while worker launch time
+fell in 19. Median differences cannot be summed.
+
+**Review.** All 79 offline tests passed. CPU is only available
+for the full turn, so a per-method CPU explanation would exceed
+the evidence. ST73x is complete for measurement. Treat timing
+as diagnostic and keep new game instrumentation deferred.
+Assign the unresolved CPU difference to proposed ST73z before
+new probe use. Check JVM warmup, compilation and controller CPU
+at matched boundaries if precise overhead becomes necessary.
+Prioritize the queued ST73y design investigation.

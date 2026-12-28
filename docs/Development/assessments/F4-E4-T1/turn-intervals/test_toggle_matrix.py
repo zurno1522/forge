@@ -19,7 +19,7 @@ class WithinBuildCost(unittest.TestCase):
             if item["enumeration"]:
                 extra += 90 if row["seed"] < 0 else 3 if row["seed"] < 6 else 1
             row["cpu"] = (50 + 7 * row["order"] + extra) * 10**6
-            row["wall"] = row["cpu"] + 20 * 10**6
+            row["wall"] = row["cpu"] + 1000 * 10**6
             row["native"] = row["wall"] - 1000
         cpu = compare(reversed(self.rows))["cpu"]
         self.assertEqual(cpu["all"]["within"]["n"], 24)
@@ -49,3 +49,28 @@ class WithinBuildCost(unittest.TestCase):
         self.rows[0]["workerShape"] = "a" * 64
         with self.assertRaisesRegex(ValueError, "evaluation owners"):
             validate(self.rows)
+
+    def test_same_position_partition_excludes_enabled_rows_and_worker_overlap(self):
+        before = compare(self.rows)["disabledElapsed"]
+        # In B, the first position of even seeds has recording enabled.
+        for item in self.rows:
+            row = item["turn"]
+            if row["vm"] == "toggleB" and row["seed"] == 0:
+                extra = 5_000_000 if row["order"] == 0 else 800_000
+                row["native"] += extra
+                row["wall"] += extra
+                item["waits"]["workerNanos"] += 400_000
+        after = compare(self.rows)["disabledElapsed"]
+        self.assertEqual(after["outsidePriority"]["totalNanos"] - before["outsidePriority"]["totalNanos"],
+                         800_000)
+        self.assertEqual(after["priority"], before["priority"])
+        self.assertEqual(after["native"]["totalNanos"],
+                         after["outsidePriority"]["totalNanos"] + after["priority"]["totalNanos"])
+        self.assertEqual(after["priority"]["totalNanos"],
+                         sum(after[k]["totalNanos"] for k in ("prepare", "launch", "wait", "cancel", "other")))
+
+    def test_priority_cannot_outlast_native_turn_even_if_controller_parts_balance(self):
+        row = self.rows[0]
+        row["turn"]["native"] = row["waits"]["priorityNanos"] - 1
+        with self.assertRaisesRegex(ValueError, "priority duration"):
+            compare(self.rows)

@@ -718,3 +718,11 @@ exports.
 The comparison includes a short warmup and just two JVMs per
 build. Each seed repeats the same fixed board. These pairs cannot
 establish a production overhead bound or predict a campaign result.
+
+The disabledElapsed section uses the same disabled position in
+the two builds after warmup. Native elapsed time spans progress
+start through the fixed endpoint. Outside priority is the remainder
+after subtracting all verified priority windows. Priority contains
+prepare, launch, wait, cancel and other. Only signed totals across
+the same pairs are additive. Worker execution can overlap wait and
+is excluded. Controller CPU is available only for the entire turn.
