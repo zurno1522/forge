@@ -294,7 +294,7 @@ ST73s.4 complete for offline wait attribution.
 [ST73t complete for one Commander pair](Commander-Runner-Qualification.md#st73t--commander-evaluation-worker-timing).
 [ST73u complete for offline controller timing](Commander-Runner-Qualification.md#st73u--locate-remaining-controller-time).
 [ST73v complete for archived priority profiles](Commander-Runner-Qualification.md#st73v--priority-paths-in-archived-profiles).
-ST73w proposed for fixed-position ability enumeration timing. No further games selected.
+[ST73w.1 complete, ST73w.2 checking enumeration clocks](Commander-Runner-Qualification.md#st73w--fixed-ability-enumeration-timing). No further games selected.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.

@@ -555,3 +555,32 @@ report it once as land. Absent components are zero. Totals must
 reconcile for each call and with the independent land clock for
 every turn. Rank the five busiest turns without picker activity by
 total other time, retaining chronological order for ties.
+
+## Fixed ability enumeration
+
+ST73w extends the [fixed wait build](README.md#fixed-evaluation-waits)
+in another temporary directory. Use the same JDK and CP, run from
+the repository root and keep generated classes ahead of stock for
+the recorded position.
+
+```bash
+TMP=$(mktemp -d)
+python3 -B "$U/enumeration/prepare.py" "$TMP/src"
+javac -J-Xmx1g --release 17 -proc:none -cp "$CP" -d "$TMP/classes" \
+    "$TMP/src/"*.java "$U/waits/WaitCapture.java" "$U/enumeration/"*.java "$U/capture/TurnFixture.java"
+mkdir "$TMP/tests"
+(cd forge-gui-desktop && timeout 240 java -Xmx1g -Djava.awt.headless=true \
+    -Duser.home="$TMP/tests/home" -Dstudy.dir="$TMP/tests" -cp "$TMP/classes:$CP" \
+    org.testng.TestNG -d "$TMP/tests/results" -testclass forge.view.EnumerationProbeTest)
+```
+
+The ENUM header binds enumeration.txt to the SHA-256 of waits.txt,
+then gives the priority and selection counts. P gives turn, priority
+entry ordinal, seat and number of getSpellAbilityToPlay invocations.
+Each S reports the enumeration count and whether the own-stack copy
+check caused an immediate pass. OWN identifies that check and MAIN
+identifies the ordinary list construction in any phase. Both carry
+start and end nanoseconds from progress.start, deduplicated input
+card count and the returned list size before filtering. Recording
+does not enumerate cards again. Selections are capped at 8,192.
+The generator accepts only a fixed build directory.

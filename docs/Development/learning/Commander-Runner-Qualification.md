@@ -3993,3 +3993,35 @@ abilities. Card.getAllPossibleAbilities sets the activating player
 and tests canPlay and isPossible. A repeated stack frame alone
 cannot establish that results are reusable across cards or states.
 Keep caching, worker reuse, timeout changes and further games deferred.
+
+### ST73w · Fixed ability enumeration timing
+
+**Selected under F4-E4-T1.** Investigate the ST73u interval using
+the ST73v caller path. No complete games, production changes, cache
+or new budget. Keep nested rules timers deferred.
+
+1. **ST73w.1** Add a disposable fixed-position recorder around both
+   getSpellAbilities sites in getSpellAbilityToPlay. Distinguish
+   the own-stack copy check from ordinary enumeration, including
+   empty results, early returns, repeated work and skipped paths.
+   Check original game, thread, priority and seat ownership.
+2. **ST73w.2** Bind recordings to the validated wait and priority
+   clocks. Reconcile enumeration with evaluation and land intervals.
+   Exercise mixed and ordinary positions against stock and the
+   previous probe. Preserve event order, choices and next random draw.
+3. **ST73w.3** Measure incremental recording cost against the wait
+   build in reversed blocks. Review evidence and gaps before proposing
+   further measurement.
+
+**ST73w.1 complete.** The [fixed probe](../assessments/F4-E4-T1/turn-intervals/README.md#fixed-ability-enumeration)
+found two direct sites in the selected method. The early own-stack
+copy check can return before ordinary enumeration. The initial
+two-turn fixture captured both paths with 79 ordinary enumerations
+and two own-stack passes in 83 priority calls. Three TestNG cases
+verified isolation, repeated selections, snapshotting before list
+mutation and rejection of unfinished or misowned measurements.
+
+**Review.** An absent method invocation, an invocation without
+enumeration and an empty returned list carry different meanings.
+ST73w.2 will preserve them and reject overlap with worker and land
+intervals. The fixed probe alone cannot show their relative cost.
