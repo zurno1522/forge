@@ -21,11 +21,12 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Random;
 
-/** A fixed four-seat turn plus the next opening, never a campaign result. */
+/** One or two fixed four-seat turns plus the next opening, never a campaign result. */
 public class TurnFixture extends FlatMcTestBase {
     private static final Path ROOT = Path.of(System.getProperty("study.dir"));
     private static final boolean STOCK = Boolean.getBoolean("study.stock");
 
+    private static final boolean OPERATIONS = Boolean.getBoolean("study.operations");
     private static final ThreadMXBean CPU = ManagementFactory.getThreadMXBean();
 
     @Test
@@ -34,6 +35,10 @@ public class TurnFixture extends FlatMcTestBase {
             boolean local = type.getProtectionDomain().getCodeSource().getLocation().equals(
                     TurnFixture.class.getProtectionDomain().getCodeSource().getLocation());
             Assert.assertEquals(local, !STOCK, type.getName());
+        }
+        if (OPERATIONS) {
+            Assert.assertFalse(STOCK || Boolean.getBoolean("study.repeat"),
+                    "Operations requires one instrumented fixture");
         }
         var saved = MyRandom.getRandom();
         try {
@@ -79,12 +84,15 @@ public class TurnFixture extends FlatMcTestBase {
         put("Hinterland Harbor", ai, ZoneType.Hand);
         put("Elvish Visionary", ai, ZoneType.Hand);
         game.getAction().checkStateEffects(true);
+        Path output = folder.resolve("fixture");
         var events = new ArrayList<String>();
         var handler = game.getPhaseHandler();
-        try (var progress = new CommanderBenchmarkProgress(folder.resolve("fixture"), "fixed",
+        try (var progress = new CommanderBenchmarkProgress(output, "fixed",
                      folder.getFileName() + "/" + game.getId() + "/" + Thread.currentThread().getId(),
-                     counters, true);
-             var capture = enabled ? new TurnCapture(game, progress, seats, 8192) : null;
+                     counters, OPERATIONS ? CommanderBenchmarkProgress.Detail.CLOCK_OPERATIONS
+                             : CommanderBenchmarkProgress.Detail.TURN);
+             var capture = !enabled ? null : OPERATIONS ? TurnCapture.operations(game, progress, seats)
+                     : new TurnCapture(game, progress, seats, 8192);
              var subscription = game.observeEventEmission(event -> {
                  if (event instanceof GameEventTurnBegan turn) {
                      progress.turn(turn, seats);
@@ -108,14 +116,29 @@ public class TurnFixture extends FlatMcTestBase {
             long start = System.nanoTime();
             progress.start(start);
             handler.setupFirstTurn(ai, null);
-            for (int step = 0; step < 160 && handler.getTurn() < 2 && !game.isGameOver(); step++) {
+            int stop = OPERATIONS ? 3 : 2;
+            for (int step = 0; step < 160 && handler.getTurn() < stop && !game.isGameOver(); step++) {
                 handler.mainLoopStep();
             }
-            progress.finish(System.nanoTime() - start);
+            if (OPERATIONS) { handler.mainLoopStep(); }
+            long elapsed = System.nanoTime() - start;
+            progress.finish(elapsed);
             cpu = CPU.getCurrentThreadCpuTime() - cpu;
             wall = System.nanoTime() - wall;
             Assert.assertNull(game.getEventObservationFailure());
-            Assert.assertEquals(handler.getTurn(), 2);
+            Assert.assertEquals(handler.getTurn(), stop);
+            if (OPERATIONS) {
+                var activity = new ArrayList<Map<String, Object>>();
+                counters.forEach((seat, count) -> activity.add(Map.of("seat", seat, "search", count.snapshot())));
+                try (var out = Files.newBufferedWriter(output)) {
+                    SimulationTraceWriter.appendJson(out, Map.of("kind", "FIXTURE_END", "startingSeat", 2,
+                            "nativeMatchNanos", elapsed, "activity", activity));
+                    out.newLine();
+                }
+                capture.writeBound(output);
+                Files.write(folder.resolve("outcome.txt"), events);
+                return;
+            }
             if (enabled) { capture.write(folder.resolve("edges.txt")); }
             events.add("NEXT " + MyRandom.getRandom().nextLong());
             Files.write(folder.resolve("outcome.txt"), events);

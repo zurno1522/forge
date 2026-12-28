@@ -3415,3 +3415,35 @@ writer on a fixed position. Verify multiple closed turns, all
 priority deltas and the terminal clock. Bind the side file to its
 own progress and child output. Compile a temporary child adapter
 without launching a campaign. Keep V1 fixture compatibility.
+
+**Complete for offline integration.** [V11 replay and verification](../assessments/F4-E4-T1/turn-intervals/README.md#v11-operations-and-side-file).
+Compiled the temporary child and exercised the same 32,768-entry
+capture and binding with the operations writer in a four-seat
+constructed fixture. The retained example recorded 385 boundaries.
+Seats 2 and 3 opened turns with 50 and 33 priority calls. Seat 4
+opened a partial third turn with zero calls. The three windows plus
+2,004,698 ns of startup reconcile to 2,218,620,218 ns. The V11
+reader checked terminal counters and timestamps. The side file
+binds to both flushed outputs. Side export failure disqualifies
+timing and leaves native outcome handling in place.
+
+**Review.** All 30 turn tests and four Java cases passed. A second
+local build using compiled class directories in place of three
+unavailable temporary jars reproduced all 385 boundaries and
+seat counts. Rechecked all 120 V1 positions. Review tightened
+the state check immediately before each priority invocation.
+A synthetic reorder preserving total calls and clocks now fails.
+A removed zero-call turn, changed terminal clock and mixed files
+also fail. The existing unmarked 20/2 receipt has no side file
+and cannot supply these timings. The V11 fixture has no picker
+calls. ST73l needs a mixed search and no-search fixture before
+live use. The historical temporary jars and inspection file
+also require a separate preflight under ST73m.
+
+### ST73l · Mixed search and original turns
+
+**Selected for fixed testing.** Exercise one real search seat with
+the native V11 operations writer and one later turn without search.
+Verify search activity and copy isolation, phase order and seat
+deltas. Keep the four-seat construction, default search budgets,
+and receipt-free fixture scope. Review before ST73m.

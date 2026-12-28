@@ -1,6 +1,9 @@
-"""Generate only the three instrumented classes on a disposable test classpath."""
+"""Generate three instrumented classes and optionally the disposable V11 child."""
 from pathlib import Path
 import sys
+
+if len(sys.argv) < 2 or sys.argv[2:] not in ([], ["--child"]):
+    raise SystemExit("usage: prepare.py DEST [--child]")
 
 dest = Path(sys.argv[1])
 dest.mkdir()
@@ -61,3 +64,17 @@ edit("forge-gui-desktop", "view/CommanderBenchmarkProgress", [
      'TurnCapture.turn(this, turn.turnNumber(), now - startNanos);\n            snapshot(now - startNanos, "TURN_BEGAN",'),
     ('snapshot(matchNanos, "MATCH_END",', 'TurnCapture.finish(this, matchNanos);\n            snapshot(matchNanos, "MATCH_END",'),
 ])
+
+if sys.argv[2:] == ["--child"]:
+    edit("forge-gui-desktop", "view/CommanderBenchmarkChild", [
+        ("var subscription = game.observeEventEmission",
+         "var capture = inspect ? null : TurnCapture.operations(game, progress, playerSeats);\n"
+         "             var subscription = game.observeEventEmission"),
+        ("progress.finish(matchNanos);",
+         """progress.finish(matchNanos);
+            try {
+                capture.writeBound(output);
+            } catch (IOException | RuntimeException failure) {
+                System.err.println("Discarding turn capture: " + failure);
+            }"""),
+    ])

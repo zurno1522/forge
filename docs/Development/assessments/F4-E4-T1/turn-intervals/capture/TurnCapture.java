@@ -104,6 +104,30 @@ public final class TurnCapture implements AutoCloseable {
         return answer;
     }
 
+    static TurnCapture operations(Game game, CommanderBenchmarkProgress progress, Map<Long, Integer> seats) {
+        return new TurnCapture(game, progress, seats, 32768);
+    }
+
+    private static String digest(Path file) throws IOException {
+        try {
+            var hash = java.security.MessageDigest.getInstance("SHA-256");
+            try (var input = new java.security.DigestInputStream(Files.newInputStream(file), hash)) {
+                input.transferTo(java.io.OutputStream.nullOutputStream());
+            }
+            return java.util.HexFormat.of().formatHex(hash.digest());
+        } catch (java.security.NoSuchAlgorithmException impossible) {
+            throw new IllegalStateException(impossible);
+        }
+    }
+
+    void writeBound(Path output) throws IOException {
+        var path = output.resolveSibling("edges.txt");
+        write(path);
+        String binding = digest(output) + " " + digest(output.resolveSibling("progress.jsonl"))
+                + " " + digest(path) + "\n";
+        Files.writeString(output.resolveSibling("edges.sha256"), binding, StandardOpenOption.CREATE_NEW);
+    }
+
     void write(Path path) throws IOException {
         if (invalid || !finished || game.getEventObservationFailure() != null || ACTIVE.get() != this) {
             throw new IllegalStateException("incomplete turn capture");

@@ -198,3 +198,43 @@ controller calls counted by V11 each went through mainLoopStep.
 The last snapshot closes the final turn. A null overflow turn means
 the lower bound alone cannot establish overflow. These counts
 cannot reconstruct play, stack, land or phase timings.
+
+## V11 operations and side file
+
+ST73k uses the same JDK and absolute test classpath as the
+[fixed fixture](README.md#fixed-native-turn-capture). From the repository
+root run a new build. The optional fourth generated class is the
+child adapter. This exercise compiles it and runs only TestNG.
+
+```bash
+set -eu
+U="$PWD/docs/Development/assessments/F4-E4-T1/turn-intervals"
+TMP=$(mktemp -d)
+python3 -B "$U/capture/prepare.py" "$TMP/src" --child
+javac -J-Xmx1g --release 17 -proc:none -cp "$CP" -d "$TMP/classes" \
+    "$TMP/src/"*.java "$U/capture/"*.java
+mkdir "$TMP/v11"
+(cd forge-gui-desktop && timeout 240 java -Xmx1g -Djava.awt.headless=true \
+    -Duser.home="$TMP/v11/home" -Dstudy.dir="$TMP/v11" -Dstudy.operations=true \
+    -cp "$TMP/classes:$CP" org.testng.TestNG -d "$TMP/v11/results" -testclass forge.view.TurnFixture)
+python3 -B "$U/verify_operations.py" "$TMP/v11/single"
+python3 -B "$U/verify_operations.py" "$U/capture/operations/single"
+```
+
+The retained fixture terminates during the third opening. FIXTURE_END
+contains the test's independent native clock and terminal counters.
+In a disposable child, the same export runs only after the native
+outcome and progress have flushed. It writes edges.txt and then
+edges.sha256 containing the child, progress and edge file digests
+in that order. A partial export cannot qualify a timing study.
+The fixed fixture also has a second phase observer for comparison.
+The verified Game and thread are bound in memory during capture.
+
+For an existing marked development run, use
+`python3 -B "$U/verify_operations.py" "$ROOT" --slot 20/2/candidate`
+with plan.json and runs under ROOT. This requires a normal receipt
+and validated V11 operations progress. A slot cannot be verified
+using the fixture terminal. The side files are diagnostic only.
+The verifier reports time before the first turn separately and
+reuses the ST73a no-picker test. A turn containing any search
+remains in the report with noPicker false.

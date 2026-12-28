@@ -1,4 +1,4 @@
-"""Reconcile the fixed native turn study with V1 progress and the observed event sequence."""
+"""Reconcile action boundaries with verified progress and the fixed V1 fixture."""
 from collections import Counter
 from itertools import groupby
 import json
@@ -33,13 +33,14 @@ def fixed_progress(folder):
     return rows
 
 
-def verify(folder):
-    lines = read_closed(folder / "edges.txt")
+def reconcile(lines, rows, limit, *, fixture=None):
+    if not lines:
+        raise ValueError("missing capture header")
     tag, game, thread, count, planner, fallback = lines[0].split()
-    if (tag != "CAPTURE" or int(count) != len(lines) - 1 or int(planner) < 0 or int(fallback) < 0):
+    if (tag != "CAPTURE" or not game.isdecimal() or int(game) <= 0 or int(thread) <= 0
+            or not 0 < int(count) == len(lines) - 1 <= limit or int(planner) < 0 or int(fallback) < 0):
         raise ValueError("invalid capture header")
-    rows = fixed_progress(folder)
-    if rows[0]["id"] != f"{folder.name}/{game}/{thread}":
+    if fixture and rows[0]["id"] != f"{fixture.name}/{game}/{thread}":
         raise ValueError("foreign capture identity")
     edges = []
     for line in lines[1:]:
@@ -58,22 +59,34 @@ def verify(folder):
         events = list(events)
         result = account(Turn(game, number, int(thread)), first["elapsedNanos"],
                          last["elapsedNanos"], priorities, events)
+        for previous, edge in zip(events, events[1:]):
+            if ((edge.kind, edge.name) == ("enter", "priority")
+                    and (previous.kind, previous.name) != ("exit", "state")):
+                raise ValueError("missing state check before priority")
         phases.extend(name for name, _ in result["phases"][1:])
+        result["turn"] = number
+        result["activeSeat"] = first["seat"]
         result["calls"] = priorities
         result["entries"] = dict(Counter(e.name for e in events if e.kind == "enter"))
         result["writeNanos"] = last["priorWriteNanos"] - first["priorWriteNanos"]
         result["elapsedNanos"] = last["elapsedNanos"] - first["elapsedNanos"]
         turns.append(result)
-    observed = read_closed(folder / "outcome.txt")
-    if phases != [item for item in observed if item in PHASES]:
-        raise ValueError("phase sequence disagrees with original observer")
+    if fixture:
+        observed = read_closed(fixture / "outcome.txt")
+        if phases != [item for item in observed if item in PHASES]:
+            raise ValueError("phase sequence disagrees with original observer")
+    return dict(boundaries=len(edges), planner=int(planner), fallback=int(fallback), turns=turns)
+
+
+def verify(folder):
+    result = reconcile(read_closed(folder / "edges.txt"), fixed_progress(folder), 8192, fixture=folder)
+    turns = result.pop("turns")
     counts = turns[0]["entries"]
     if (counts.get("attack") != 1 or counts.get("block") != 1 or counts.get("play") != 2
             or counts.get("stack") != 2 or not counts.get("land") or not counts.get("state")
-            or int(planner) + int(fallback) == 0 or turns[1]["entries"]):
+            or result["planner"] + result["fallback"] == 0 or turns[1]["entries"]):
         raise ValueError("fixed actions did not run")
-    return dict(boundaries=len(edges), planner=int(planner), fallback=int(fallback),
-                turn=turns[0], nextOpening=turns[1])
+    return dict(result, turn=turns[0], nextOpening=turns[1])
 
 
 if __name__ == "__main__":
