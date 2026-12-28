@@ -289,7 +289,7 @@ Keep PR-024 separate and the probe offline.
 [ST73q complete for priority measurement gaps](Commander-Runner-Qualification.md#st73q--inside-original-priority-selection).
 [ST73r complete for offline skip timing bounds](Commander-Runner-Qualification.md#st73r--bounds-for-unordered-skip-reasons).
 [ST73s.1 complete for fixed worker timing](Commander-Runner-Qualification.md#st73s--original-controller-and-evaluation-worker-timing).
-ST73s.2 selected for interval accounting. No additional games.
+ST73s.2 complete for interval accounting. ST73s.3 selected for fixed behavior and cost. No additional games.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.

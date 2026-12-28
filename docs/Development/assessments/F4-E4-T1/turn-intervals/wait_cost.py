@@ -1,0 +1,113 @@
+"""ST73s. Reconcile an evaluation side file against independently verified priority windows."""
+from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+
+from verify_capture import read_closed, verify
+from verify_operations import verify_fixture
+
+
+def windows(edges):
+    # The turn reader already checked nesting and per-seat counters.
+    pending = None
+    for line in edges:
+        turn, ordinal, nanos, kind, name, seat = line.split()
+        if name != "priority":
+            continue
+        if kind == "enter" and pending is None:
+            pending = turn, ordinal, seat, int(nanos)
+        elif kind == "exit" and pending and (turn, seat) == (pending[0], pending[2]):
+            yield (*pending, int(nanos))
+            pending = None
+        else:
+            raise ValueError("invalid priority edge")
+    if pending:
+        raise ValueError("unclosed priority window")
+
+
+def evaluation(line, earliest, latest, threads):
+    tag, worker, begin, launch, wait, end, outcome, cancel, joined, interrupted, start, stop, status = line.split()
+    worker, begin, launch, wait, end, cancel, joined, start, stop, status = map(
+        int, (worker, begin, launch, wait, end, cancel, joined, start, stop, status))
+    if tag != "E" or worker <= 0 or worker in threads:
+        raise ValueError("unexpected or reused worker")
+    threads.add(worker)
+    if not earliest <= begin <= launch <= wait <= end <= latest:
+        raise ValueError("overlapping evaluation or invalid caller clocks")
+    if outcome == "RETURNED":
+        if (cancel, joined, interrupted) != (-1, -1, "false") or status not in (1, 2):
+            raise ValueError("invalid worker return")
+        finish = end
+    elif outcome in ("TIMED_OUT", "INTERRUPTED", "ERROR"):
+        if not end <= cancel <= joined <= latest or interrupted not in ("true", "false"):
+            raise ValueError("missing or invalid cancellation")
+        if outcome == "ERROR" and status != 3:
+            raise ValueError("missing worker failure")
+        finish = joined
+    else:
+        raise ValueError("unknown get outcome")
+    if status == 0:
+        if (start, stop) != (-1, -1):
+            raise ValueError("unexpected idle worker timestamps")
+    elif status not in (1, 2, 3) or not launch <= start <= stop <= (end if outcome == "ERROR" else finish):
+        raise ValueError("worker outside its lifetime")
+    caller = dict(prepare=launch - begin, launch=wait - launch, wait=end - wait, cancel=joined - cancel)
+    # Only the overlap is inside Future.get. Neither worker measure adds elapsed time.
+    return finish, outcome, status, caller, stop - start, max(0, min(stop, end) - max(start, wait))
+
+
+def partition(edges, lines, expected):
+    digest = sha256(edges).hexdigest()
+    header, *events = edges.decode().splitlines()
+    threads = {int(header.split()[2])}
+    tag, bound, calls, count = lines[0].split()
+    calls, count = int(calls), int(count)
+    if (tag != "WAITS" or bound != digest or calls < 0 or not 0 <= count <= 8192
+            or calls + count != len(lines) - 1):
+        raise ValueError("unbound or incomplete wait recording")
+    durations, outcomes, workers, frequencies = Counter(), Counter(), Counter(), Counter()
+    i = 1
+    elapsed = worker_time = overlap = 0
+    for turn, ordinal, seat, start, stop in windows(events):
+        if i >= len(lines):
+            raise ValueError("missing priority observation")
+        prefix, number, key, owner, n = lines[i].split()
+        i += 1
+        n = int(n)
+        if (prefix, number, key, owner) != ("P", turn, ordinal, seat) or n < 0 or i + n > len(lines):
+            raise ValueError("wrong or incomplete priority observation")
+        frequencies[n] += 1
+        elapsed += stop - start
+        prior = start
+        for line in lines[i:i+n]:
+            prior, outcome, status, caller, work, shared = evaluation(line, prior, stop, threads)
+            durations.update(caller)
+            outcomes[outcome] += 1
+            workers[("notStarted", "returned", "expired", "threw")[status]] += 1
+            worker_time += work
+            overlap += shared
+        i += n
+    if i != len(lines) or sum(frequencies.values()) != calls or sum(outcomes.values()) != count:
+        raise ValueError("extra or missing priority records")
+    durations["other"] = elapsed - sum(durations.values())
+    if elapsed != expected or durations["other"] < 0 or overlap > durations["wait"]:
+        raise ValueError("priority elapsed mismatch")
+    return dict(priorityNanos=elapsed, controllerNanos=dict(durations), workerNanos=worker_time,
+                workerDuringGetNanos=overlap, getOutcomes=dict(outcomes), workerOutcomes=dict(workers),
+                evaluationsPerCall=dict(sorted(frequencies.items())))
+
+
+def review(folder):
+    if (folder / "fixture").exists():
+        turns = verify_fixture(folder)["turns"]
+    else:
+        report = verify(folder)
+        turns = [report["turn"], report["nextOpening"]]
+    expected = sum(t["activity"].get("priority", 0) for t in turns)
+    return partition((folder / "edges.txt").read_bytes(), read_closed(folder / "waits.txt"), expected)
+
+
+if __name__ == "__main__":
+    print(json.dumps(review(Path(sys.argv[1])), indent=2))

@@ -1,0 +1,70 @@
+from hashlib import sha256
+from pathlib import Path
+import unittest
+
+from wait_cost import partition, review, read_closed
+
+EXAMPLES = Path(__file__).parent / "waits/examples"
+
+
+class WorkerAccounting(unittest.TestCase):
+    def test_native_turns_with_and_without_search_reconcile_get_and_activity(self):
+        for name, started in (("single", 25), ("mixed", 23)):
+            with self.subTest(name=name):
+                result = review(EXAMPLES / name)
+                self.assertEqual(result["evaluationsPerCall"], {0: 83 - started, 1: started})
+                self.assertEqual(result["getOutcomes"], {"RETURNED": started})
+                self.assertEqual(sum(result["controllerNanos"].values()), result["priorityNanos"])
+                self.assertGreater(result["workerDuringGetNanos"], 0)
+                self.assertLessEqual(result["workerDuringGetNanos"], result["workerNanos"])
+                self.assertLessEqual(result["workerDuringGetNanos"], result["controllerNanos"]["wait"])
+
+    def test_interrupted_native_call_has_two_workers_and_separate_cleanup(self):
+        path = EXAMPLES / "repeated"
+        edges = (path / "edges.txt").read_bytes()
+        rows = read_closed(path / "waits.txt")
+        result = partition(edges, rows, 192428820 - 3143727)
+        self.assertEqual(result["evaluationsPerCall"], {2: 1})
+        self.assertEqual(result["getOutcomes"], {"RETURNED": 1, "INTERRUPTED": 1})
+        self.assertEqual(result["workerOutcomes"], {"returned": 2})
+        self.assertEqual(result["controllerNanos"]["cancel"], 191742963 - 190843541)
+        self.assertEqual(result["controllerNanos"]["wait"], 132356918 - 98547741 + 186714770 - 171183810)
+        self.assertLess(result["workerDuringGetNanos"], result["workerNanos"])
+
+    def setUp(self):
+        self.edges = b"CAPTURE 1 7 2 0 0\n1 0 2 enter priority 3\n1 1 102 exit priority 3\n"
+        self.header = "WAITS " + sha256(self.edges).hexdigest()
+        self.rows = [self.header + " 1 2", "P 1 0 3 2",
+                     "E 8 4 5 10 30 RETURNED -1 -1 false 6 27 2",
+                     "E 9 32 35 40 50 TIMED_OUT 57 77 false 48 65 1"]
+
+    def test_worker_can_run_before_wait_and_through_cancellation(self):
+        result = partition(self.edges, self.rows, 100)
+        self.assertEqual(result["controllerNanos"], dict(prepare=4, launch=10, wait=30, cancel=20, other=36))
+        self.assertEqual(result["workerNanos"], 38)
+        self.assertEqual(result["workerDuringGetNanos"], 19)
+        self.assertEqual(result["workerOutcomes"], {"expired": 1, "returned": 1})
+
+    def test_cancellation_before_worker_entry_and_exceptional_completion(self):
+        self.rows[2] = "E 8 4 5 10 25 ERROR 27 30 false 6 23 3"
+        self.rows[3] = "E 9 32 35 40 50 TIMED_OUT 57 77 false -1 -1 0"
+        result = partition(self.edges, self.rows, 100)
+        self.assertEqual(result["workerNanos"], 17)
+        self.assertEqual(result["workerOutcomes"], {"threw": 1, "notStarted": 1})
+
+    def test_foreign_binding_or_missing_zero_worker_call_rejected(self):
+        with self.assertRaisesRegex(ValueError, "unbound"):
+            partition(self.edges.replace(b"1 0 2", b"1 0 3"), self.rows, 99)
+        with self.assertRaisesRegex(ValueError, "missing priority"):
+            partition(self.edges, [self.header + " 0 0"], 100)
+
+    def test_impossible_ownership_and_clocks(self):
+        for index, field, value in [(1, 1, 2), (1, 2, 1), (1, 3, 2), (2, 1, 7), (3, 1, 8),
+                                    (3, 2, 29), (3, 7, 49), (3, 8, 103), (3, 11, 78),
+                                    (2, 10, 4), (2, 11, 31), (2, 12, 3)]:
+            rows = self.rows.copy()
+            parts = rows[index].split()
+            parts[field] = str(value)
+            rows[index] = " ".join(parts)
+            with self.subTest(row=rows[index]), self.assertRaises(ValueError):
+                partition(self.edges, rows, 100)

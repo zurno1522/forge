@@ -418,3 +418,39 @@ Absent intervals use −1 at both ends. A cancelled task that never
 entered the worker uses outcome 0. Live workers at the join check
 invalidate the capture. The native worker outcome describes the
 evaluation body and can differ from the caller's get outcome.
+
+### Worker interval accounting
+
+Run these commands after the fixed evaluation build. Both runs
+use fresh JVMs and homes. The V11 fixture includes two turns and
+the next opening. For the retained evidence, replace the input
+folders to wait_cost.py with waits/examples/single and
+waits/examples/mixed in this directory.
+
+```bash
+for mode in single mixed
+do
+    dir="$TMP/$mode"
+    mkdir "$dir"
+    search=false
+    if [[ $mode == mixed ]]; then search=true; fi
+    (cd forge-gui-desktop && timeout 240 java -Xmx1g -Djava.awt.headless=true \
+        -Duser.home="$dir/home" -Dstudy.dir="$dir" -Dstudy.operations=true \
+        -Dstudy.search="$search" -cp "$TMP/classes:$CP" org.testng.TestNG \
+        -d "$dir/results" -testclass forge.view.TurnFixture)
+    python3 -B "$U/wait_cost.py" "$dir/$mode"
+done
+```
+
+The reader first verifies native progress and the turn edges.
+Every priority occurrence must have exactly one P record,
+including calls without workers. Within one call evaluations
+run sequentially. The controller partition is preparation before
+launch, thread launch until get, get itself, cancel and join, and
+the remaining time. The last category includes any exception
+handling before cancellation. A worker can start or finish before
+get, run through cancellation or never enter the callable. Its
+elapsed time and its intersection with get are separate measures.
+Neither measures worker CPU. The repeated example is a focused
+native worker test with a manually opened priority scope. Its
+unit test uses the original start and end from the retained edges.

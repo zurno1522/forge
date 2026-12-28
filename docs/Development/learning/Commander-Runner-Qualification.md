@@ -3756,3 +3756,23 @@ were ignored. Two further native V11 fixtures passed. Each had
 and 23 with search. The writer caps evaluations at 8,192 for
 the fixture. ST73s.2 must independently reconcile these intervals
 and exclude overlapping worker time from the controller total.
+
+**ST73s.2 complete.** [Reader and fixed evidence](../assessments/F4-E4-T1/turn-intervals/README.md#worker-interval-accounting).
+Both recorded V11 positions reconcile to their native progress.
+All times below are milliseconds for a single cold fixed fixture.
+The last column overlaps the get interval.
+
+| Search | Priority | Prepare | Launch | Get | Cancel | Other | Worker inside get |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Disabled | 486.06 | 47.24 | 53.73 | 151.58 | 0 | 233.52 | 140.60 |
+| Seat 2 | 1,040.56 | 6.17 | 48.36 | 31.00 | 0 | 955.03 | 21.87 |
+
+**Review.** All 49 turn tests passed. They cover missing zero-worker
+calls, mixed identities, nonmonotonic clocks, overlapping evaluations,
+cancellation before worker start, interrupted get, worker expiry
+and failure. The reader keeps wait time distinct from worker
+lifetime and excludes copied search workers. Other time includes
+the picker when active. The interruption fixture accounted for
+two workers under the same priority ordinal and separated cleanup
+from the wait. Neither cold run supports a Commander cost estimate.
+ST73s.3 remains the fixed behavior and overhead check.
