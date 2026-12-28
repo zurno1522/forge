@@ -1011,3 +1011,18 @@ The new digest binds the effective profile and the reader verifies
 the observed requests after mode and remaining-turn adjustments.
 A launch still needs its own run directory and the same scheduled
 candidate ID in both arms. Keep these replays out of outcome estimates.
+
+With both attempts saved in `450/runs` and `750/runs` beneath
+the prepared directory, review the same slot in both arms with
+
+```bash
+python3 -B tools/commander-benchmark/budget_trial_report.py "$NEW_DIR" 20/3/candidate
+```
+
+The reader checks the frozen commands, schedule, builds, inspections,
+registrations, progress and parent outcomes. It reports paired and
+pruned comparisons together under `paired`. An immediate simulated
+win is a separate result. A later call has less than the full turn
+balance at entry. Skipped priority windows remain separate because
+they cannot be matched to unobserved choices. A timeout only reports
+flushed observations and has no completed match duration.

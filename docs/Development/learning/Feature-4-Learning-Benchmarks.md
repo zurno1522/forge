@@ -2484,7 +2484,7 @@ ST73s.4 complete for offline wait attribution.
 [ST74.2 complete for repeated fixed turns](Commander-Runner-Qualification.md#st742b--repeated-fixed-turns).
 Behavior matched. Timing remains inconclusive.
 [ST74.3 complete for offline design, ST74.4 proposed before timing rules changes](Commander-Runner-Qualification.md#st743--lower-variance-measurement-design).
-Defer nested timers. ST5e.1–2 verified. ST5e.3 selected. See the [ST5e budget sequence](Adaptive-Search-Budgeting.md#st5e--commander-budget-qualification) for the separate two-game development check.
+Defer nested timers. ST5e.1–3 verified. ST5e.4 selected for offline turn review. See the [ST5e budget sequence](Adaptive-Search-Budgeting.md#st5e--commander-budget-qualification) for the separate two-game development check.
 Four turns with no picker calls in the
 ST5d.2a workload probe consumed 66.89 seconds. Reconcile phase
 intervals with native turn durations and separate priority sessions,

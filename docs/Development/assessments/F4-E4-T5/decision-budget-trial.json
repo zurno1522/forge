@@ -1,0 +1,1332 @@
+{
+  "slot": {
+    "id": "20/3/candidate",
+    "block": 20,
+    "rotation": 3,
+    "arm": "candidate",
+    "seed": 277502730243717,
+    "seats": [
+      "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5",
+      "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0",
+      "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+      "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3"
+    ],
+    "focalSeat": 4,
+    "policies": [
+      "H",
+      "H",
+      "H",
+      "M"
+    ]
+  },
+  "classPathDigest": "0261c7770cf3e3c0d3e98e1a2b0297e45a33b16bfa89362ff234604d8ae1d0ab",
+  "gameSeconds": 180,
+  "wallSeconds": 240,
+  "arms": {
+    "450": {
+      "planDigest": "21d8c29b671872b0d924953dc7af11d9510f227ff07192445f919ecc40d644b1",
+      "progressSha256": "8a38e2d31475767b03b6abac4c7da5f25f86d5b0e5ce121c7c08305d10f10c26",
+      "childSha256": "08018ceebbdab859219e9a419a99dd2a08459cbf5fd9c0e6d4e31cf5b86cb984",
+      "partialTailBytes": 0,
+      "propertiesDigest": "413447c27ce1196bce915b65253833dedc00830ac049fde4902d871d44045cfd",
+      "result": {
+        "id": "20/3/candidate",
+        "status": "NORMAL",
+        "startingSeat": 3,
+        "winnerSeat": 2,
+        "outcome": "WIN"
+      },
+      "nativeMatchNanos": 84947436119,
+      "turnsObserved": 46,
+      "finalSearchVerified": true,
+      "totals": {
+        "returns": 14,
+        "attempts": 21,
+        "reasons": {
+          "kept-heuristic": 5,
+          "override": 1,
+          "too-slow": 7,
+          "no-time": 1
+        },
+        "gates": {
+          "ALLOWED": 7,
+          "TIME": 5,
+          "BOUNDARY": 2
+        },
+        "paired": 6,
+        "pairedRounds": {
+          "1": 6
+        },
+        "pairedReasons": {
+          "kept-heuristic": 5,
+          "override": 1
+        },
+        "laterCalls": 5,
+        "laterComparisons": {
+          "PAIRED": 2,
+          "FALLBACK": 3
+        },
+        "laterRoutes": {
+          "MAIN": 5
+        }
+      },
+      "comparisons": {
+        "counts": {
+          "PAIRED": 6,
+          "FALLBACK": 8
+        },
+        "byMode": {
+          "MAIN": {
+            "PAIRED": 6,
+            "FALLBACK": 8
+          }
+        }
+      },
+      "clock": {
+        "policy": "operations",
+        "turnBudgetNanos": 2000000000,
+        "seatTurns": 9,
+        "elapsedNanos": 9538613771,
+        "chargedNanos": 9538613771,
+        "limitsAboveBalance": 0,
+        "clippedExtensions": 1,
+        "pastHardLimitNanos": {
+          "observed": 3,
+          "median": 16836065,
+          "p95": 169737806,
+          "maximum": 169737806
+        },
+        "pastTurnBudgetNanos": {
+          "observed": 1,
+          "median": 940445,
+          "p95": 940445,
+          "maximum": 940445
+        }
+      },
+      "availability": {
+        "prioritySkips": {
+          "INELIGIBLE": 353,
+          "EMPTY": 79,
+          "BYPASS": 44,
+          "MAIN_SINGLE": 6,
+          "LAND_SINGLE": 4,
+          "MAIN_PAUSED": 1,
+          "REACTIVE_PAUSED": 3,
+          "MAIN_BUDGET": 1
+        },
+        "attackSkips": {
+          "DISABLED": 6
+        },
+        "routes": {
+          "LAND": 3,
+          "MAIN": 11
+        },
+        "selections": {
+          "SAME_ABILITY": 13,
+          "PASS": 1
+        },
+        "plays": {
+          "SUCCEEDED": 13
+        }
+      },
+      "calls": [
+        {
+          "turn": 2,
+          "seat": 4,
+          "requestedNanos": 450000000,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "turnClock": {
+            "chargedNanos": 754637399,
+            "remainingNanos": 2000000000,
+            "elapsedNanos": 754637399,
+            "turnBudgetNanos": 2000000000
+          },
+          "rollouts": 2,
+          "comparison": "PAIRED",
+          "pairedRounds": 1,
+          "gate": "ALLOWED",
+          "reason": "kept-heuristic",
+          "disposition": {
+            "play": "SUCCEEDED",
+            "route": "LAND",
+            "selection": "SAME_ABILITY"
+          },
+          "candidates": 3,
+          "stops": []
+        },
+        {
+          "turn": 6,
+          "seat": 4,
+          "requestedNanos": 450000000,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "turnClock": {
+            "chargedNanos": 621948625,
+            "remainingNanos": 2000000000,
+            "elapsedNanos": 621948625,
+            "turnBudgetNanos": 2000000000
+          },
+          "rollouts": 2,
+          "comparison": "PAIRED",
+          "pairedRounds": 1,
+          "gate": "ALLOWED",
+          "reason": "override",
+          "disposition": {
+            "play": "SUCCEEDED",
+            "route": "LAND",
+            "selection": "SAME_ABILITY"
+          },
+          "candidates": 3,
+          "stops": []
+        },
+        {
+          "turn": 10,
+          "seat": 4,
+          "requestedNanos": 450000000,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "turnClock": {
+            "chargedNanos": 757938057,
+            "remainingNanos": 2000000000,
+            "elapsedNanos": 757938057,
+            "turnBudgetNanos": 2000000000
+          },
+          "rollouts": 2,
+          "comparison": "PAIRED",
+          "pairedRounds": 1,
+          "gate": "ALLOWED",
+          "reason": "kept-heuristic",
+          "disposition": {
+            "play": "SUCCEEDED",
+            "route": "LAND",
+            "selection": "SAME_ABILITY"
+          },
+          "candidates": 2,
+          "stops": []
+        },
+        {
+          "turn": 10,
+          "seat": 4,
+          "requestedNanos": 450000000,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "turnClock": {
+            "chargedNanos": 745099109,
+            "remainingNanos": 1242061943,
+            "elapsedNanos": 745099109,
+            "turnBudgetNanos": 2000000000
+          },
+          "rollouts": 2,
+          "comparison": "PAIRED",
+          "pairedRounds": 1,
+          "gate": "ALLOWED",
+          "reason": "kept-heuristic",
+          "disposition": {
+            "play": "SUCCEEDED",
+            "route": "MAIN",
+            "selection": "SAME_ABILITY"
+          },
+          "candidates": 2,
+          "stops": []
+        },
+        {
+          "turn": 14,
+          "seat": 4,
+          "requestedNanos": 450000000,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "turnClock": {
+            "chargedNanos": 823246461,
+            "remainingNanos": 2000000000,
+            "elapsedNanos": 823246461,
+            "turnBudgetNanos": 2000000000
+          },
+          "rollouts": 1,
+          "comparison": "FALLBACK",
+          "pairedRounds": null,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "disposition": {
+            "play": "SUCCEEDED",
+            "route": "MAIN",
+            "selection": "SAME_ABILITY"
+          },
+          "candidates": 2,
+          "stops": []
+        },
+        {
+          "turn": 14,
+          "seat": 4,
+          "requestedNanos": 450000000,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "turnClock": {
+            "chargedNanos": 443720730,
+            "remainingNanos": 1176753539,
+            "elapsedNanos": 443720730,
+            "turnBudgetNanos": 2000000000
+          },
+          "rollouts": 2,
+          "comparison": "PAIRED",
+          "pairedRounds": 1,
+          "gate": "ALLOWED",
+          "reason": "kept-heuristic",
+          "disposition": {
+            "play": "SUCCEEDED",
+            "route": "MAIN",
+            "selection": "SAME_ABILITY"
+          },
+          "candidates": 2,
+          "stops": []
+        },
+        {
+          "turn": 18,
+          "seat": 4,
+          "requestedNanos": 450000000,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "turnClock": {
+            "chargedNanos": 623112151,
+            "remainingNanos": 2000000000,
+            "elapsedNanos": 623112151,
+            "turnBudgetNanos": 2000000000
+          },
+          "rollouts": 1,
+          "comparison": "FALLBACK",
+          "pairedRounds": null,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "disposition": {
+            "play": "SUCCEEDED",
+            "route": "MAIN",
+            "selection": "SAME_ABILITY"
+          },
+          "candidates": 2,
+          "stops": []
+        },
+        {
+          "turn": 22,
+          "seat": 4,
+          "requestedNanos": 450000000,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "turnClock": {
+            "chargedNanos": 499519690,
+            "remainingNanos": 2000000000,
+            "elapsedNanos": 499519690,
+            "turnBudgetNanos": 2000000000
+          },
+          "rollouts": 1,
+          "comparison": "FALLBACK",
+          "pairedRounds": null,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "disposition": {
+            "play": "SUCCEEDED",
+            "route": "MAIN",
+            "selection": "SAME_ABILITY"
+          },
+          "candidates": 5,
+          "stops": []
+        },
+        {
+          "turn": 26,
+          "seat": 4,
+          "requestedNanos": 450000000,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "turnClock": {
+            "chargedNanos": 851252940,
+            "remainingNanos": 2000000000,
+            "elapsedNanos": 851252940,
+            "turnBudgetNanos": 2000000000
+          },
+          "rollouts": 1,
+          "comparison": "FALLBACK",
+          "pairedRounds": null,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "disposition": {
+            "play": "SUCCEEDED",
+            "route": "MAIN",
+            "selection": "SAME_ABILITY"
+          },
+          "candidates": 5,
+          "stops": []
+        },
+        {
+          "turn": 26,
+          "seat": 4,
+          "requestedNanos": 450000000,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "turnClock": {
+            "chargedNanos": 598654570,
+            "remainingNanos": 1148747060,
+            "elapsedNanos": 598654570,
+            "turnBudgetNanos": 2000000000
+          },
+          "rollouts": 1,
+          "comparison": "FALLBACK",
+          "pairedRounds": null,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "disposition": {
+            "play": "SUCCEEDED",
+            "route": "MAIN",
+            "selection": "SAME_ABILITY"
+          },
+          "candidates": 2,
+          "stops": []
+        },
+        {
+          "turn": 34,
+          "seat": 4,
+          "requestedNanos": 450000000,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "turnClock": {
+            "chargedNanos": 818543594,
+            "remainingNanos": 2000000000,
+            "elapsedNanos": 818543594,
+            "turnBudgetNanos": 2000000000
+          },
+          "rollouts": 2,
+          "comparison": "PAIRED",
+          "pairedRounds": 1,
+          "gate": "ALLOWED",
+          "reason": "kept-heuristic",
+          "disposition": {
+            "play": "SUCCEEDED",
+            "route": "MAIN",
+            "selection": "SAME_ABILITY"
+          },
+          "candidates": 2,
+          "stops": []
+        },
+        {
+          "turn": 42,
+          "seat": 4,
+          "requestedNanos": 450000000,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "turnClock": {
+            "chargedNanos": 916836065,
+            "remainingNanos": 2000000000,
+            "elapsedNanos": 916836065,
+            "turnBudgetNanos": 2000000000
+          },
+          "rollouts": 2,
+          "comparison": "FALLBACK",
+          "pairedRounds": null,
+          "gate": "ALLOWED",
+          "reason": "no-time",
+          "disposition": {
+            "play": "UNOBSERVED",
+            "route": "MAIN",
+            "selection": "PASS"
+          },
+          "candidates": 2,
+          "stops": [
+            "AFTER_RESOLVE"
+          ]
+        },
+        {
+          "turn": 42,
+          "seat": 4,
+          "requestedNanos": 450000000,
+          "budgetNanos": 450000000,
+          "limitNanos": 900000000,
+          "turnClock": {
+            "chargedNanos": 1069737806,
+            "remainingNanos": 1083163935,
+            "elapsedNanos": 1069737806,
+            "turnBudgetNanos": 2000000000
+          },
+          "rollouts": 1,
+          "comparison": "FALLBACK",
+          "pairedRounds": null,
+          "gate": "BOUNDARY",
+          "reason": "too-slow",
+          "disposition": {
+            "play": "SUCCEEDED",
+            "route": "MAIN",
+            "selection": "SAME_ABILITY"
+          },
+          "candidates": 4,
+          "stops": [
+            "AFTER_SCORE"
+          ]
+        },
+        {
+          "turn": 42,
+          "seat": 4,
+          "requestedNanos": 13426129,
+          "budgetNanos": 13426129,
+          "limitNanos": 13426129,
+          "turnClock": {
+            "chargedNanos": 14366574,
+            "remainingNanos": 13426129,
+            "elapsedNanos": 14366574,
+            "turnBudgetNanos": 2000000000
+          },
+          "rollouts": 1,
+          "comparison": "FALLBACK",
+          "pairedRounds": null,
+          "gate": "BOUNDARY",
+          "reason": "too-slow",
+          "disposition": {
+            "play": "SUCCEEDED",
+            "route": "MAIN",
+            "selection": "SAME_ABILITY"
+          },
+          "candidates": 2,
+          "stops": [
+            "AFTER_REVALIDATE"
+          ]
+        }
+      ]
+    },
+    "750": {
+      "planDigest": "cd74719ff3eae6e273d1e2223d1f057134a7479e8d7f96ec69101b475cf01c5b",
+      "progressSha256": "81655e6b1494847e6b890908f82f4c8fe571608c934999ccc5e140463f0a9a81",
+      "childSha256": "5a60798f6a45e676c139d671f6a5e257ded621a15e421086932aa5c38869784a",
+      "partialTailBytes": 0,
+      "propertiesDigest": "68b7d8fc4a03b5696bb2fc4413f6dca7da3989b44187534602568adee9996349",
+      "result": {
+        "id": "20/3/candidate",
+        "status": "NORMAL",
+        "startingSeat": 3,
+        "winnerSeat": 2,
+        "outcome": "WIN"
+      },
+      "nativeMatchNanos": 103422510001,
+      "turnsObserved": 49,
+      "finalSearchVerified": true,
+      "totals": {
+        "returns": 28,
+        "attempts": 53,
+        "reasons": {
+          "kept-heuristic": 8,
+          "override": 3,
+          "too-slow": 9,
+          "no-time": 4,
+          "hold": 4
+        },
+        "gates": {
+          "ALLOWED": 19,
+          "TIME": 6,
+          "BOUNDARY": 3
+        },
+        "paired": 15,
+        "pairedRounds": {
+          "1": 13,
+          "2": 2
+        },
+        "pairedReasons": {
+          "kept-heuristic": 8,
+          "override": 3,
+          "hold": 4
+        },
+        "laterCalls": 14,
+        "laterComparisons": {
+          "PAIRED": 5,
+          "FALLBACK": 9
+        },
+        "laterRoutes": {
+          "MAIN": 10,
+          "RESPOND": 3,
+          "END_STEP": 1
+        }
+      },
+      "comparisons": {
+        "counts": {
+          "PAIRED": 14,
+          "FALLBACK": 13,
+          "PRUNED_PAIR": 1
+        },
+        "byMode": {
+          "MAIN": {
+            "PAIRED": 11,
+            "FALLBACK": 11
+          },
+          "RESPOND": {
+            "PRUNED_PAIR": 1,
+            "PAIRED": 3,
+            "FALLBACK": 1
+          },
+          "END_STEP": {
+            "FALLBACK": 1
+          }
+        }
+      },
+      "clock": {
+        "policy": "operations",
+        "turnBudgetNanos": 2000000000,
+        "seatTurns": 14,
+        "elapsedNanos": 22684986977,
+        "chargedNanos": 22684986977,
+        "limitsAboveBalance": 0,
+        "clippedExtensions": 14,
+        "pastHardLimitNanos": {
+          "observed": 7,
+          "median": 23253056,
+          "p95": 144468333,
+          "maximum": 144468333
+        },
+        "pastTurnBudgetNanos": {
+          "observed": 6,
+          "median": 33145942.5,
+          "p95": 144468333,
+          "maximum": 144468333
+        }
+      },
+      "availability": {
+        "prioritySkips": {
+          "EMPTY": 74,
+          "INELIGIBLE": 394,
+          "BYPASS": 59,
+          "MAIN_SINGLE": 4,
+          "LAND_SINGLE": 4,
+          "REACTIVE_BUDGET": 3,
+          "MAIN_BUDGET": 4,
+          "MAIN_PAUSED": 1,
+          "REACTIVE_PAUSED": 10
+        },
+        "attackSkips": {
+          "DISABLED": 7
+        },
+        "routes": {
+          "LAND": 3,
+          "MAIN": 19,
+          "RESPOND": 5,
+          "END_STEP": 1
+        },
+        "selections": {
+          "SAME_ABILITY": 19,
+          "PASS": 9
+        },
+        "plays": {
+          "SUCCEEDED": 19
+        }
+      },
+      "calls": [
+        {
+          "turn": 2,
+          "seat": 4,
+          "requestedNanos": 750000000,
+          "budgetNanos": 750000000,
+          "limitNanos": 1500000000,
+          "turnClock": {
+            "elapsedNanos": 1301634444,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 1301634444,
+            "remainingNanos": 2000000000
+          },
+          "rollouts": 2,
+          "comparison": "PAIRED",
+          "pairedRounds": 1,
+          "gate": "ALLOWED",
+          "reason": "kept-heuristic",
+          "disposition": {
+            "route": "LAND",
+            "selection": "SAME_ABILITY",
+            "play": "SUCCEEDED"
+          },
+          "candidates": 3,
+          "stops": []
+        },
+        {
+          "turn": 6,
+          "seat": 4,
+          "requestedNanos": 750000000,
+          "budgetNanos": 750000000,
+          "limitNanos": 1500000000,
+          "turnClock": {
+            "elapsedNanos": 576910085,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 576910085,
+            "remainingNanos": 2000000000
+          },
+          "rollouts": 2,
+          "comparison": "PAIRED",
+          "pairedRounds": 1,
+          "gate": "ALLOWED",
+          "reason": "override",
+          "disposition": {
+            "route": "LAND",
+            "selection": "SAME_ABILITY",
+            "play": "SUCCEEDED"
+          },
+          "candidates": 3,
+          "stops": []
+        },
+        {
+          "turn": 10,
+          "seat": 4,
+          "requestedNanos": 750000000,
+          "budgetNanos": 750000000,
+          "limitNanos": 1500000000,
+          "turnClock": {
+            "elapsedNanos": 799640676,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 799640676,
+            "remainingNanos": 2000000000
+          },
+          "rollouts": 2,
+          "comparison": "PAIRED",
+          "pairedRounds": 1,
+          "gate": "ALLOWED",
+          "reason": "kept-heuristic",
+          "disposition": {
+            "route": "LAND",
+            "selection": "SAME_ABILITY",
+            "play": "SUCCEEDED"
+          },
+          "candidates": 2,
+          "stops": []
+        },
+        {
+          "turn": 10,
+          "seat": 4,
+          "requestedNanos": 750000000,
+          "budgetNanos": 750000000,
+          "limitNanos": 1200359324,
+          "turnClock": {
+            "elapsedNanos": 553616040,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 553616040,
+            "remainingNanos": 1200359324
+          },
+          "rollouts": 2,
+          "comparison": "PAIRED",
+          "pairedRounds": 1,
+          "gate": "ALLOWED",
+          "reason": "kept-heuristic",
+          "disposition": {
+            "route": "MAIN",
+            "selection": "SAME_ABILITY",
+            "play": "SUCCEEDED"
+          },
+          "candidates": 2,
+          "stops": []
+        },
+        {
+          "turn": 14,
+          "seat": 4,
+          "requestedNanos": 750000000,
+          "budgetNanos": 750000000,
+          "limitNanos": 1500000000,
+          "turnClock": {
+            "elapsedNanos": 811598298,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 811598298,
+            "remainingNanos": 2000000000
+          },
+          "rollouts": 1,
+          "comparison": "FALLBACK",
+          "pairedRounds": null,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "disposition": {
+            "route": "MAIN",
+            "selection": "SAME_ABILITY",
+            "play": "SUCCEEDED"
+          },
+          "candidates": 2,
+          "stops": []
+        },
+        {
+          "turn": 14,
+          "seat": 4,
+          "requestedNanos": 750000000,
+          "budgetNanos": 750000000,
+          "limitNanos": 1188401702,
+          "turnClock": {
+            "elapsedNanos": 647859473,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 647859473,
+            "remainingNanos": 1188401702
+          },
+          "rollouts": 2,
+          "comparison": "PAIRED",
+          "pairedRounds": 1,
+          "gate": "ALLOWED",
+          "reason": "kept-heuristic",
+          "disposition": {
+            "route": "MAIN",
+            "selection": "SAME_ABILITY",
+            "play": "SUCCEEDED"
+          },
+          "candidates": 2,
+          "stops": []
+        },
+        {
+          "turn": 18,
+          "seat": 4,
+          "requestedNanos": 750000000,
+          "budgetNanos": 750000000,
+          "limitNanos": 1500000000,
+          "turnClock": {
+            "elapsedNanos": 1107707103,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 1107707103,
+            "remainingNanos": 2000000000
+          },
+          "rollouts": 1,
+          "comparison": "FALLBACK",
+          "pairedRounds": null,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "disposition": {
+            "route": "MAIN",
+            "selection": "SAME_ABILITY",
+            "play": "SUCCEEDED"
+          },
+          "candidates": 2,
+          "stops": []
+        },
+        {
+          "turn": 22,
+          "seat": 4,
+          "requestedNanos": 750000000,
+          "budgetNanos": 750000000,
+          "limitNanos": 1500000000,
+          "turnClock": {
+            "elapsedNanos": 895514784,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 895514784,
+            "remainingNanos": 2000000000
+          },
+          "rollouts": 2,
+          "comparison": "PAIRED",
+          "pairedRounds": 1,
+          "gate": "ALLOWED",
+          "reason": "kept-heuristic",
+          "disposition": {
+            "route": "MAIN",
+            "selection": "SAME_ABILITY",
+            "play": "SUCCEEDED"
+          },
+          "candidates": 5,
+          "stops": []
+        },
+        {
+          "turn": 26,
+          "seat": 4,
+          "requestedNanos": 750000000,
+          "budgetNanos": 750000000,
+          "limitNanos": 1500000000,
+          "turnClock": {
+            "elapsedNanos": 1001799775,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 1001799775,
+            "remainingNanos": 2000000000
+          },
+          "rollouts": 2,
+          "comparison": "PAIRED",
+          "pairedRounds": 1,
+          "gate": "ALLOWED",
+          "reason": "kept-heuristic",
+          "disposition": {
+            "route": "MAIN",
+            "selection": "SAME_ABILITY",
+            "play": "SUCCEEDED"
+          },
+          "candidates": 5,
+          "stops": []
+        },
+        {
+          "turn": 26,
+          "seat": 4,
+          "requestedNanos": 750000000,
+          "budgetNanos": 750000000,
+          "limitNanos": 998200225,
+          "turnClock": {
+            "elapsedNanos": 1142668558,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 1142668558,
+            "remainingNanos": 998200225
+          },
+          "rollouts": 2,
+          "comparison": "FALLBACK",
+          "pairedRounds": null,
+          "gate": "ALLOWED",
+          "reason": "no-time",
+          "disposition": {
+            "route": "MAIN",
+            "selection": "SAME_ABILITY",
+            "play": "SUCCEEDED"
+          },
+          "candidates": 2,
+          "stops": [
+            "AFTER_CHOICE"
+          ]
+        },
+        {
+          "turn": 34,
+          "seat": 4,
+          "requestedNanos": 750000000,
+          "budgetNanos": 750000000,
+          "limitNanos": 1500000000,
+          "turnClock": {
+            "elapsedNanos": 1363144749,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 1363144749,
+            "remainingNanos": 2000000000
+          },
+          "rollouts": 2,
+          "comparison": "PAIRED",
+          "pairedRounds": 1,
+          "gate": "ALLOWED",
+          "reason": "kept-heuristic",
+          "disposition": {
+            "route": "MAIN",
+            "selection": "SAME_ABILITY",
+            "play": "SUCCEEDED"
+          },
+          "candidates": 3,
+          "stops": []
+        },
+        {
+          "turn": 34,
+          "seat": 4,
+          "requestedNanos": 636855251,
+          "budgetNanos": 636855251,
+          "limitNanos": 636855251,
+          "turnClock": {
+            "elapsedNanos": 368085388,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 368085388,
+            "remainingNanos": 636855251
+          },
+          "rollouts": 1,
+          "comparison": "FALLBACK",
+          "pairedRounds": null,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "disposition": {
+            "route": "MAIN",
+            "selection": "SAME_ABILITY",
+            "play": "SUCCEEDED"
+          },
+          "candidates": 2,
+          "stops": []
+        },
+        {
+          "turn": 38,
+          "seat": 4,
+          "requestedNanos": 750000000,
+          "budgetNanos": 750000000,
+          "limitNanos": 1500000000,
+          "turnClock": {
+            "elapsedNanos": 1512912744,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 1512912744,
+            "remainingNanos": 2000000000
+          },
+          "rollouts": 1,
+          "comparison": "FALLBACK",
+          "pairedRounds": null,
+          "gate": "BOUNDARY",
+          "reason": "too-slow",
+          "disposition": {
+            "route": "MAIN",
+            "selection": "SAME_ABILITY",
+            "play": "SUCCEEDED"
+          },
+          "candidates": 3,
+          "stops": [
+            "AFTER_SCORE"
+          ]
+        },
+        {
+          "turn": 38,
+          "seat": 4,
+          "requestedNanos": 487087256,
+          "budgetNanos": 487087256,
+          "limitNanos": 487087256,
+          "turnClock": {
+            "elapsedNanos": 530126085,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 530126085,
+            "remainingNanos": 487087256
+          },
+          "rollouts": 1,
+          "comparison": "FALLBACK",
+          "pairedRounds": null,
+          "gate": "BOUNDARY",
+          "reason": "too-slow",
+          "disposition": {
+            "route": "MAIN",
+            "selection": "PASS",
+            "play": "UNOBSERVED"
+          },
+          "candidates": 2,
+          "stops": [
+            "AFTER_SCORE"
+          ]
+        },
+        {
+          "turn": 42,
+          "seat": 4,
+          "requestedNanos": 750000000,
+          "budgetNanos": 750000000,
+          "limitNanos": 1500000000,
+          "turnClock": {
+            "elapsedNanos": 1043084948,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 1043084948,
+            "remainingNanos": 2000000000
+          },
+          "rollouts": 2,
+          "comparison": "PAIRED",
+          "pairedRounds": 1,
+          "gate": "ALLOWED",
+          "reason": "kept-heuristic",
+          "disposition": {
+            "route": "MAIN",
+            "selection": "SAME_ABILITY",
+            "play": "SUCCEEDED"
+          },
+          "candidates": 5,
+          "stops": []
+        },
+        {
+          "turn": 42,
+          "seat": 4,
+          "requestedNanos": 750000000,
+          "budgetNanos": 750000000,
+          "limitNanos": 956915052,
+          "turnClock": {
+            "elapsedNanos": 971001598,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 971001598,
+            "remainingNanos": 956915052
+          },
+          "rollouts": 4,
+          "comparison": "FALLBACK",
+          "pairedRounds": null,
+          "gate": "ALLOWED",
+          "reason": "no-time",
+          "disposition": {
+            "route": "MAIN",
+            "selection": "PASS",
+            "play": "UNOBSERVED"
+          },
+          "candidates": 2,
+          "stops": [
+            "AFTER_PLAY"
+          ]
+        },
+        {
+          "turn": 43,
+          "seat": 4,
+          "requestedNanos": 750000000,
+          "budgetNanos": 750000000,
+          "limitNanos": 1500000000,
+          "turnClock": {
+            "elapsedNanos": 882352990,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 882352990,
+            "remainingNanos": 2000000000
+          },
+          "rollouts": 4,
+          "comparison": "PRUNED_PAIR",
+          "pairedRounds": 2,
+          "gate": "ALLOWED",
+          "reason": "hold",
+          "disposition": {
+            "route": "RESPOND",
+            "selection": "PASS",
+            "play": "UNOBSERVED"
+          },
+          "candidates": 2,
+          "stops": []
+        },
+        {
+          "turn": 43,
+          "seat": 4,
+          "requestedNanos": 750000000,
+          "budgetNanos": 750000000,
+          "limitNanos": 1117647010,
+          "turnClock": {
+            "elapsedNanos": 608256405,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 608256405,
+            "remainingNanos": 1117647010
+          },
+          "rollouts": 2,
+          "comparison": "PAIRED",
+          "pairedRounds": 1,
+          "gate": "ALLOWED",
+          "reason": "hold",
+          "disposition": {
+            "route": "RESPOND",
+            "selection": "PASS",
+            "play": "UNOBSERVED"
+          },
+          "candidates": 2,
+          "stops": []
+        },
+        {
+          "turn": 43,
+          "seat": 4,
+          "requestedNanos": 509390605,
+          "budgetNanos": 509390605,
+          "limitNanos": 509390605,
+          "turnClock": {
+            "elapsedNanos": 264406411,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 264406411,
+            "remainingNanos": 509390605
+          },
+          "rollouts": 2,
+          "comparison": "PAIRED",
+          "pairedRounds": 1,
+          "gate": "ALLOWED",
+          "reason": "hold",
+          "disposition": {
+            "route": "RESPOND",
+            "selection": "PASS",
+            "play": "UNOBSERVED"
+          },
+          "candidates": 2,
+          "stops": []
+        },
+        {
+          "turn": 43,
+          "seat": 4,
+          "requestedNanos": 244984194,
+          "budgetNanos": 244984194,
+          "limitNanos": 244984194,
+          "turnClock": {
+            "elapsedNanos": 171129547,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 171129547,
+            "remainingNanos": 244984194
+          },
+          "rollouts": 1,
+          "comparison": "FALLBACK",
+          "pairedRounds": null,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "disposition": {
+            "route": "RESPOND",
+            "selection": "PASS",
+            "play": "UNOBSERVED"
+          },
+          "candidates": 2,
+          "stops": []
+        },
+        {
+          "turn": 44,
+          "seat": 4,
+          "requestedNanos": 750000000,
+          "budgetNanos": 750000000,
+          "limitNanos": 1500000000,
+          "turnClock": {
+            "elapsedNanos": 571074963,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 571074963,
+            "remainingNanos": 2000000000
+          },
+          "rollouts": 4,
+          "comparison": "PAIRED",
+          "pairedRounds": 2,
+          "gate": "ALLOWED",
+          "reason": "hold",
+          "disposition": {
+            "route": "RESPOND",
+            "selection": "PASS",
+            "play": "UNOBSERVED"
+          },
+          "candidates": 2,
+          "stops": []
+        },
+        {
+          "turn": 44,
+          "seat": 4,
+          "requestedNanos": 1500000000,
+          "budgetNanos": 1428925037,
+          "limitNanos": 1428925037,
+          "turnClock": {
+            "elapsedNanos": 1452178093,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 1452178093,
+            "remainingNanos": 1428925037
+          },
+          "rollouts": 2,
+          "comparison": "FALLBACK",
+          "pairedRounds": null,
+          "gate": "ALLOWED",
+          "reason": "no-time",
+          "disposition": {
+            "route": "END_STEP",
+            "selection": "SAME_ABILITY",
+            "play": "SUCCEEDED"
+          },
+          "candidates": 2,
+          "stops": [
+            "AFTER_PLAY"
+          ]
+        },
+        {
+          "turn": 45,
+          "seat": 4,
+          "requestedNanos": 750000000,
+          "budgetNanos": 750000000,
+          "limitNanos": 1500000000,
+          "turnClock": {
+            "elapsedNanos": 1354323610,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 1354323610,
+            "remainingNanos": 2000000000
+          },
+          "rollouts": 1,
+          "comparison": "FALLBACK",
+          "pairedRounds": null,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "disposition": {
+            "route": "MAIN",
+            "selection": "SAME_ABILITY",
+            "play": "SUCCEEDED"
+          },
+          "candidates": 6,
+          "stops": []
+        },
+        {
+          "turn": 45,
+          "seat": 4,
+          "requestedNanos": 645676390,
+          "budgetNanos": 645676390,
+          "limitNanos": 645676390,
+          "turnClock": {
+            "elapsedNanos": 385032646,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 385032646,
+            "remainingNanos": 645676390
+          },
+          "rollouts": 1,
+          "comparison": "FALLBACK",
+          "pairedRounds": null,
+          "gate": "TIME",
+          "reason": "too-slow",
+          "disposition": {
+            "route": "MAIN",
+            "selection": "SAME_ABILITY",
+            "play": "SUCCEEDED"
+          },
+          "candidates": 2,
+          "stops": []
+        },
+        {
+          "turn": 45,
+          "seat": 4,
+          "requestedNanos": 260643744,
+          "budgetNanos": 260643744,
+          "limitNanos": 260643744,
+          "turnClock": {
+            "elapsedNanos": 367369405,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 367369405,
+            "remainingNanos": 260643744
+          },
+          "rollouts": 1,
+          "comparison": "FALLBACK",
+          "pairedRounds": null,
+          "gate": "BOUNDARY",
+          "reason": "too-slow",
+          "disposition": {
+            "route": "MAIN",
+            "selection": "PASS",
+            "play": "UNOBSERVED"
+          },
+          "candidates": 3,
+          "stops": [
+            "AFTER_ADVANCE"
+          ]
+        },
+        {
+          "turn": 48,
+          "seat": 4,
+          "requestedNanos": 750000000,
+          "budgetNanos": 750000000,
+          "limitNanos": 1500000000,
+          "turnClock": {
+            "elapsedNanos": 796624459,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 796624459,
+            "remainingNanos": 2000000000
+          },
+          "rollouts": 2,
+          "comparison": "PAIRED",
+          "pairedRounds": 1,
+          "gate": "ALLOWED",
+          "reason": "override",
+          "disposition": {
+            "route": "MAIN",
+            "selection": "SAME_ABILITY",
+            "play": "SUCCEEDED"
+          },
+          "candidates": 3,
+          "stops": []
+        },
+        {
+          "turn": 48,
+          "seat": 4,
+          "requestedNanos": 750000000,
+          "budgetNanos": 750000000,
+          "limitNanos": 1203375541,
+          "turnClock": {
+            "elapsedNanos": 830559283,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 830559283,
+            "remainingNanos": 1203375541
+          },
+          "rollouts": 2,
+          "comparison": "PAIRED",
+          "pairedRounds": 1,
+          "gate": "ALLOWED",
+          "reason": "override",
+          "disposition": {
+            "route": "MAIN",
+            "selection": "SAME_ABILITY",
+            "play": "SUCCEEDED"
+          },
+          "candidates": 2,
+          "stops": []
+        },
+        {
+          "turn": 48,
+          "seat": 4,
+          "requestedNanos": 372816258,
+          "budgetNanos": 372816258,
+          "limitNanos": 372816258,
+          "turnClock": {
+            "elapsedNanos": 374374417,
+            "turnBudgetNanos": 2000000000,
+            "chargedNanos": 374374417,
+            "remainingNanos": 372816258
+          },
+          "rollouts": 2,
+          "comparison": "FALLBACK",
+          "pairedRounds": null,
+          "gate": "ALLOWED",
+          "reason": "no-time",
+          "disposition": {
+            "route": "MAIN",
+            "selection": "PASS",
+            "play": "UNOBSERVED"
+          },
+          "candidates": 2,
+          "stops": [
+            "AFTER_CHOICE"
+          ]
+        }
+      ]
+    }
+  }
+}

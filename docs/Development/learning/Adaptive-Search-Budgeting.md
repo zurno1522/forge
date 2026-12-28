@@ -2681,3 +2681,52 @@ including the unchanged 2 s turn allowance. The preparation tests
 reject a stale seat, a different turn budget, rollout setting or
 printing and a conflicting command. Prepared inputs preserve all
 232 assignments. ST5e.3 uses just the selected slot in each arm.
+
+### ST5e.3 · Matched decision budget trial
+
+**Complete for one development assignment.** Both children used
+the guarded operations build at 1f6e1f8e53b and the [same assignment](../assessments/F4-E4-T5/decision-budget-trial.json).
+Seat 3 started and seat 2 won both games. Only Doctor/Yasmin in seat
+4 searched. Each child had a 1 GiB heap on the two-CPU, 8 GiB host.
+Both received 2 s of search per controller per global turn, 180 s of
+gameplay and a 240 s process window. No retries or concurrent tests.
+
+| Observed | 450 ms | 750 ms |
+| --- | ---: | ---: |
+| Turns | 46 | 49 |
+| Native match seconds | 84.95 | 103.42 |
+| Search seconds charged | 9.54 | 22.68 |
+| Picker calls / reported rollout attempts | 14 / 21 | 28 / 53 |
+| Recommendations with a scored pair | 6/14 (42.9%) | 15/28 (53.6%) |
+| With at least two paired rounds | 0 | 2 |
+| Too slow / no time | 7 / 1 | 9 / 4 |
+| Kept heuristic / hold / override | 5 / 0 / 1 | 8 / 4 / 3 |
+| Controller accepted proposed ability / passed | 13 / 1 | 19 / 9 |
+| Successful play reports | 13 | 19 |
+| Grants exceeding remaining balance | 0 | 0 |
+| Calls exceeding granted time | 3 | 7 |
+
+One 750 ms recommendation retained its comparison through pruning.
+All four overrides across both games had **one paired round**.
+Each game changed a land choice on turn 6. The longer-budget game
+also changed two MAIN choices on turn 48. The controller selected
+the proposed ability and reported successful play each time.
+Resolution, strategic value and consistency across fresh samples
+remain unknown. Keep the paired rounds separate from decisions to
+hold and actual game wins.
+
+**Review.** Recomputed every grant against the remaining turn
+balance and checked each elapsed charge. The raw scored-attempt
+counts independently reproduced 6 and 15 comparisons. The report
+reproduced byte for byte. Both terminal counters reconciled and
+no recorded copied worker wait timed out. The benchmark suite
+passed 164 tests with two live service skips. Tests distinguish
+a pruned competitor from an unopposed selection and reject mixed
+treatments, inspection changes and mismatched inputs.
+
+The larger allowance accompanied higher coverage and more absolute
+fallbacks. The games already differed in search workload and active
+windows. Treat the fixed launch order and one assignment as limitations.
+ST5e.4 takes priority over any turn-budget increase. The 85% and
+90% goals apply to repeatability across independent searches.
+This pair supplies no such measurement.
