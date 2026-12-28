@@ -75,10 +75,12 @@ def check_vm(vm, rows, expected):
     return index
 
 
-def checked(matrices):
+def checked(matrices, environment):
     expected = reference()
     builds, result = {}, {}
     schedule = [(run, vm) for run, vms in RUNS.items() for vm in vms]
+    if environment["schedule"] != [list(entry) for entry in schedule]:
+        raise ValueError("unexpected recorded launch order")
     for (run, vm), sample in zip(schedule, matrices, strict=True):
         if (sample["run"], sample["vm"]) != (run, vm):
             raise ValueError("unexpected launch order")
@@ -87,6 +89,8 @@ def checked(matrices):
         result[run, vm] = check_vm(vm, sample["rows"], expected)
     if builds["toggle"] == builds["waits"]:
         raise ValueError("missing independent baseline")
+    if builds != environment["builds"]:
+        raise ValueError("builds differ from launch record")
     return result
 
 
@@ -102,8 +106,8 @@ def paired(index, run, suffix, block, clock):
     return {k: stats([d[k] for d in differences]) for k in differences[0]}
 
 
-def compare(matrices):
-    index = checked(matrices)
+def compare(matrices, environment):
+    index = checked(matrices, environment)
     result = {}
     issues = []
     for run, vms in RUNS.items():
@@ -141,10 +145,10 @@ if __name__ == "__main__":
     if source.is_dir():
         expected = reference()
         matrices = [collect(source, run, vm, expected) for run, vms in RUNS.items() for vm in vms]
-        report = compare(matrices)
+        report = compare(matrices, json.loads((source / "environment.json").read_text()))
         with Path(sys.argv[2]).open("x") as out:
             for sample in matrices:
                 print(json.dumps(sample, separators=(",", ":")), file=out)
     else:
-        report = compare(load_matrix(source))
+        report = compare(load_matrix(source), json.loads(Path(sys.argv[2]).read_text()))
     print(json.dumps(report, indent=2))

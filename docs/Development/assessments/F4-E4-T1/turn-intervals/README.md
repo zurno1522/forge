@@ -799,3 +799,12 @@ defender, next random draw, priority counts, worker ownership and
 the enabled enumeration paths and sizes. The raw reader additionally
 checks event and action order, clocks, class manifests and worker
 completion. Keep raw artifacts to repeat those checks.
+
+Keep the launcher's environment.json alongside the compact file.
+To review compact evidence without starting TestNG, supply both
+paths to the reader. Both input modes verify that the launch
+schedule and class manifest digests match the data.
+
+```bash
+python3 -B "$U/reliability.py" "$TMP/blocks.jsonl" "$TMP/environment.json"
+```

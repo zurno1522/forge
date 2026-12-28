@@ -4444,3 +4444,19 @@ All 95 offline tests passed. A block swap with the same seed,
 a missing position, changed build or observed outcome, one
 drifting JVM and large opposite differences were all detected.
 ST74.2b retains the design limits and stops on validation failure.
+
+**ST74.2c selected during evidence review.** The offline check
+requires consistent builds across repetitions but could accept
+all four samples of one build from a different compilation.
+Before interpreting ST74.2b, require the schedule and both class
+manifest digests to agree with the saved launch record on raw
+and compact input. Exercise a consistent replacement and a
+misordered launch record. Preserve the ongoing run unchanged.
+
+**ST74.2c complete.** The raw and compact readers now check
+the recorded schedule and class manifest digests. All 96 offline
+tests passed, including rejection of an otherwise consistent
+replacement build and a reversed launch record. Both readers
+accepted the original launch record and produced byte-identical
+reports. This checks consistency with the supplied record. The
+compact data alone cannot revalidate raw engine events.
