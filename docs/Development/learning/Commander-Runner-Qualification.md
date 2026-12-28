@@ -4539,3 +4539,31 @@ a finite run limit and rejection rules before selecting a new
 measurement. If the existing data cannot support the design,
 record that limit. Further instrumentation and new Commander
 runs remain deferred.
+
+**ST74.3 complete for offline design.** [Batch control](../assessments/F4-E4-T1/turn-intervals/batch_control.py)
+averages the 12 within-seed order differences per measured wait-only
+block, matching the nominal recording order. The code then adds
+3 ms to each nominally enabled turn. This checks resolution against
+an unchanged build. The added delay is arithmetic and cannot model
+a change in scheduling. Each pass retains A2, A3, B2, B3 in order.
+
+| Pass | Wall control means (ms) | Controller CPU control means (ms) |
+| --- | --- | --- |
+| First | −16.99, −2.49, 6.98, −8.00 | −2.92, −1.36, 0.80, −3.57 |
+| Repeat | −12.83, −17.49, −12.62, −4.16 | −2.54, −2.40, −2.67, 0.23 |
+
+Zero of eight wall batches and three CPU batches met the
+[predeclared screen](Adaptive-Search-Budgeting.md#st5e--commander-budget-qualification).
+The 97 offline tests include a balanced order effect and an isolated
+stall in both orders. The compact rows lack individual priority calls.
+Whole-turn batches cannot support a 3 ms savings claim here.
+
+**ST74.4 proposed, before nested timer work.** Isolate a reproducible
+priority call with the same legal options, ordering, worker ownership
+and next random draw. Before timing a change, compare identical
+implementations in both orders, at most two calibration and two fresh
+validation JVMs, 24 matched pairs per JVM after 24 warmup pairs.
+Use the same 3 ms effect and 1.5 ms tolerances on each per-call mean.
+Stop on behavioral mismatch, missing worker completion or failed
+control. This design does not authorize launches. The budget trial
+can measure scored comparisons without inferring small speed changes.
