@@ -2645,3 +2645,22 @@ variable at a time. These priorities follow the owner budget review.
    Seek 85% initial and 90% preferred agreement. T1-ST3 retains
    reference qualification, throughput and completion. No default
    change or F5 training follows from this feasibility check.
+
+### ST5e.1 · Guarded clock review
+
+**Complete for the guarded operations recorder.** The existing
+TurnClock clips both grants, including the end-step extension,
+against the controller balance. The soft grant also reserves half
+the remaining outer AI allowance. The picker records elapsed time
+in its finally block and the controller charges the result. A call
+with only 1 ns left returned the playable land without a rollout,
+blocked a second request and reset on the next global turn.
+Late challenger scores were rejected. The 91 focused Java tests
+and 26 clock and evidence reader tests passed on the unchanged
+baseline. No additional production clock is needed for this trial.
+Operations can still overrun before reaching the next guard.
+
+**Review.** The child inspects and signs the resolved Default
+properties. Changing just the picker would leave an incorrect
+registration. ST5e.2 must bind the effective request to the
+inspection, frozen command, all registrations and progress.
