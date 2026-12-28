@@ -3776,3 +3776,35 @@ the picker when active. The interruption fixture accounted for
 two workers under the same priority ordinal and separated cleanup
 from the wait. Neither cold run supports a Commander cost estimate.
 ST73s.3 remains the fixed behavior and overhead check.
+
+**ST73s.3 complete.** [Reproduction and paired inputs](../assessments/F4-E4-T1/turn-intervals/README.md#incremental-wait-recording-cost).
+All 120 positions passed the ST73i.2 behavior checks. Thirty
+active wait recordings each contained 50 priority calls with
+11 worker evaluations, all returned. A separate search-enabled
+pair agreed on all 385 boundary counts, event order, payment,
+combat outcome, search and availability counters and next random
+value. Each scored one land rollout, then returned too-slow.
+
+Median paired differences in ms for 24 pairs over 12 measured
+seeds, relative to the previous temporary turn recorder.
+
+| Clock | Active | Dormant | Incremental | Median absolute incremental | Incremental A | Incremental B |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Game thread CPU | +9.16 | +5.34 | −2.68 | 6.14 | −1.74 | −4.19 |
+| Wall | +6.19 | +3.80 | +1.34 | 18.68 | +5.50 | −13.04 |
+
+**Review.** Fifty-one turn tests passed. Alternating order and
+subtracting the dormant difference within each pair left wall
+time higher in 12 of 24 pairs. The small signed difference
+cannot establish negligible cost. Keep the probe disposable.
+The 24 measured active positions accumulated 895.70 ms of
+priority, including 219.97 ms from launch to get and 289.02 ms
+in get. Only 208.96 ms of get overlapped the measured worker
+body. ST73s.4 will separate the remaining get time using these
+same recordings. No additional games or JVM measurements.
+
+**ST73s.4 selected.** Reconcile time inside get before worker
+entry, during the worker and after worker exit. Handle a worker
+that finishes before get or starts after a timeout. Keep launch
+and cancellation outside this partition. Use the retained fixed
+evidence to review what these clocks can and cannot establish.

@@ -69,12 +69,12 @@ def read_turn(root, vm, seed, order):
                defender, random, calls[1], capture)
 
 
-def compare(rows):
+def index_rows(rows, vms):
     index = {}
     outcomes = {}
     for r in rows:
         key = r.vm, r.seed, r.order
-        if key in index or r.vm not in VMS or r.seed not in SEEDS or r.order not in (0, 1):
+        if key in index or r.vm not in vms or r.seed not in SEEDS or r.order not in (0, 1):
             raise ValueError(f"unexpected or duplicate position {key}")
         active = bool((r.seed + r.order) % 2) != r.vm.endswith("B")
         mode = "stock" if r.vm.startswith("stock") else "active" if active else "dormant"
@@ -88,8 +88,13 @@ def compare(rows):
                 or outcomes.setdefault(r.seed, outcome) != outcome):
             raise ValueError(f"behavior changed {key}")
         index[key] = r
-    if len(index) != len(VMS) * len(SEEDS) * 2:
+    if len(index) != len(vms) * len(SEEDS) * 2:
         raise ValueError("incomplete fixed turn matrix")
+    return index
+
+
+def compare(rows):
+    index = index_rows(rows, VMS)
     pairs = {"active - dormant": [], "active - stock": [], "dormant - stock": [],
              "stock at active position - other stock": [], "stockB - stockA": []}
     for seed in SEEDS:

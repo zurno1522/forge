@@ -454,3 +454,43 @@ elapsed time and its intersection with get are separate measures.
 Neither measures worker CPU. The repeated example is a focused
 native worker test with a manually opened priority scope. Its
 unit test uses the original start and end from the retained edges.
+
+### Incremental wait recording cost
+
+ST73s.3 uses the same 15 seeds and orders as ST73i.2. The baseline
+is the previous turn recorder. Reuse TMP, U and CP from the fixed
+evaluation build. Compile the baseline without worker timing.
+Run four JVMs sequentially with TestNG. No extra data is written
+during the measured window beyond the original progress updates.
+
+```bash
+python3 -B "$U/capture/prepare.py" "$TMP/previous-src"
+javac -J-Xmx1g --release 17 -proc:none -cp "$CP" -d "$TMP/previous" \
+    "$TMP/previous-src/"*.java "$U/capture/TurnCapture.java" "$U/capture/TurnFixture.java"
+for vm in waitsA previousA previousB waitsB
+do
+    dir="$TMP/$vm"
+    mkdir "$dir"
+    classes="$TMP/classes"
+    reverse=false
+    if [[ $vm == previous* ]]; then classes="$TMP/previous"; fi
+    if [[ $vm == *B ]]; then reverse=true; fi
+    (cd forge-gui-desktop && timeout 240 java -Xmx1g -Djava.awt.headless=true \
+        -Duser.home="$dir/home" -Dstudy.dir="$dir" -Dstudy.repeat=true \
+        -Dstudy.reverse="$reverse" -cp "$classes:$CP" org.testng.TestNG \
+        -d "$dir/results" -testclass forge.view.TurnFixture)
+done
+python3 -B "$U/wait_matrix.py" "$TMP" "$TMP/wait-matrix.jsonl"
+python3 -B "$U/wait_matrix.py" "$U/waits/matrix.jsonl"
+```
+
+For each seed and block subtract the baseline from the new build
+at the same activation and order. For the incremental column,
+subtract the dormant difference from the active difference
+within each pair before aggregating. Each block has 12 measured
+pairs. The retained matrix supports recomputing these differences
+and the duration totals. Raw validation requires the original
+directories. For the mixed control repeat the search-enabled V11
+fixture in two new homes, using the previous classes first and
+then the new ones. Compare the complete outcome.txt files and
+the seat counters, search outcomes and availability in progress.

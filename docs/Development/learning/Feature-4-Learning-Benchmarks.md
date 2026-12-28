@@ -2471,7 +2471,8 @@ play. No cache or heuristic change selected.
 [ST73q complete for priority measurement gaps](Commander-Runner-Qualification.md#st73q--inside-original-priority-selection).
 [ST73r complete for offline skip timing bounds](Commander-Runner-Qualification.md#st73r--bounds-for-unordered-skip-reasons).
 [ST73s.1 complete for fixed worker timing](Commander-Runner-Qualification.md#st73s--original-controller-and-evaluation-worker-timing).
-ST73s.2 complete for interval accounting. ST73s.3 selected for fixed behavior and cost. No additional games.
+ST73s.2 and ST73s.3 complete for interval accounting, fixed behavior and cost.
+ST73s.4 selected for offline wait attribution. No additional games.
 Four turns with no picker calls in the
 ST5d.2a workload probe consumed 66.89 seconds. Reconcile phase
 intervals with native turn durations and separate priority sessions,
