@@ -2483,8 +2483,8 @@ ST73s.4 complete for offline wait attribution.
 [ST74.1 complete for warmup design and offline calibration](Commander-Runner-Qualification.md#st74--warmup-and-measurement-reliability).
 [ST74.2 complete for repeated fixed turns](Commander-Runner-Qualification.md#st742b--repeated-fixed-turns).
 Behavior matched. Timing remains inconclusive.
-[ST74.3 proposed next for lower-variance measurement design](Commander-Runner-Qualification.md#st743--lower-variance-measurement-design).
-Defer nested timers and additional games.
+[ST74.3 selected for lower-variance measurement design](Commander-Runner-Qualification.md#st743--lower-variance-measurement-design).
+Defer nested timers. See the [ST5e budget sequence](Adaptive-Search-Budgeting.md#st5e--commander-budget-qualification) for the separate two-game development check.
 Four turns with no picker calls in the
 ST5d.2a workload probe consumed 66.89 seconds. Reconcile phase
 intervals with native turn durations and separate priority sessions,

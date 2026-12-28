@@ -2604,3 +2604,44 @@ and post-reset checks and verify layered effects, trigger order,
 zone transitions and entering-card fidelity. Prioritize ST72d
 on fixed combat positions because predicted blocking was prominent
 in both profiles. No additional live pair selected.
+
+## ST5e · Commander budget qualification
+
+**F4-E4-T5, selected development sequence.** Keep production settings,
+the original ST68 outcomes and the held-out split unchanged. Test one
+variable at a time. These priorities follow the owner budget review.
+
+1. **T1-ST74.3 first.** On the retained wait-only controls compare
+   matched batches to the 3 ms screen. Add 3 ms per nominally enabled
+   turn offline to check sensitivity. Require every batch to stay within
+   1.5 ms of zero and recover the added cost above 1.5 ms in both orders.
+   Assess whether a single priority call can be isolated. This gates
+   small speed claims. Counting finished, scored comparisons under
+   different time allowances does not depend on resolving 3 ms.
+2. **ST5e.1.** Verify that guarded searches clip the extended grant
+   to the turn and AI balance, charge the whole call, exclude late
+   scores and preserve fallback. Cover a second request on the same
+   turn and review any gaps before changing the request.
+3. **ST5e.2.** Add a dedicated benchmark option for 450 or 750 ms
+   with the guarded operations recorder. Verify the effective profile
+   from inspection through picker and report for every seat. Keep the
+   2,000 ms per-controller allowance each global turn, the normal mode
+   multipliers and all other properties. No change to ordinary Forge.
+4. **ST5e.3.** One matched feasibility check. Use the published ST68
+   20/3 candidate in fresh homes, 450 then 750, one child each on
+   identical jars, pinned decks, seat order and seed. Preserve the
+   original 180 s game and 240 s process limits. No retries. Stop on
+   invalid input or evidence. Retain interruptions and partial counts.
+   Review actual budget grants, overruns, scored pairs, time stops,
+   recommendations, controller selections and play results separately.
+   Do not infer strength, repeatability or precise speed from two games.
+5. **ST5e.4 planned.** Before adjusting the turn balance, check for
+   lost opportunities later on the same turn, including reactive calls.
+   Only test a different balance in a separate matched design. Keep
+   ability generation and static work under T1 pending ST74.3.
+6. **ST5e.5 planned.** Check independent streams and positions with
+   real follow-up spells, rotate decks and seats, track missing pairs,
+   pruning reversals and action quality against the original policy.
+   Seek 85% initial and 90% preferred agreement. T1-ST3 retains
+   reference qualification, throughput and completion. No default
+   change or F5 training follows from this feasibility check.
