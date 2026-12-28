@@ -2468,7 +2468,8 @@ play. No cache or heuristic change selected.
 [ST73n complete for both diagnostic pairs](Commander-Runner-Qualification.md#st73n--paired-development-turn-diagnostics).
 [ST73o complete for priority call concentration](Commander-Runner-Qualification.md#st73o--priority-call-concentration).
 [ST73p complete for read-only timing divergence review](Commander-Runner-Qualification.md#st73p--comparable-calls-before-divergence).
-ST73q selected for review of priority measurement gaps.
+[ST73q complete for priority measurement gaps](Commander-Runner-Qualification.md#st73q--inside-original-priority-selection).
+ST73r selected for offline skip timing bounds. ST73s deferred.
 Four turns with no picker calls in the
 ST5d.2a workload probe consumed 66.89 seconds. Reconcile phase
 intervals with native turn durations and separate priority sessions,

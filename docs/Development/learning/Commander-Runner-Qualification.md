@@ -3633,3 +3633,52 @@ call to existing evaluation waits, land and search measurements.
 Determine what is missing to attribute the no-picker tail, and
 set a stop condition before further runtime work. Preserve timers
 and the completed four-game cap.
+
+**Complete for design.** The outer interval runs from the
+PhaseHandler invocation through the controller return. Within
+AiController.chooseSpellAbilityToPlaySession, the shared session
+deadline covers planning and the selection path. The caller may
+wait for main phase, evaluate PlayBeforeLandDrop cards, filter and
+choose lands, or enter getSpellAbilityToPlay. That path builds
+and deduplicates available cards, handles own triggers and
+responses and can evaluate more than one list. Sorting and
+preparation in chooseSpellAbilitiesToPlayFromList precede the
+worker. Future.get waits only for the remaining deadline.
+Cancellation, joining and subsequent controller work occur
+outside that wait. A single priority interval can therefore
+contain zero or multiple waits.
+
+**Available evidence.** The outer measurements include a nested
+chooseBestLandToPlay interval. That excludes some earlier land
+filtering and later hold checks. V11 tracks picker calls separately.
+The ST73b JFR workers have thread and time evidence from *other*
+games. Their waits cannot be assigned to these calls. Existing
+AiPriorityWorkers records outcomes for decision observation.
+BenchmarkSearchAvailability.finish aggregates skips and drain
+publishes counts per seat at the next snapshot. It preserves no
+per-call order for skips. On 20/2 turn 31 seat 2 had 20 INELIGIBLE
+calls, but seat 1 mixed 16 of those with one LAND_SINGLE and
+six BYPASS. Inferring a unique reason for every measured call
+would silently manufacture evidence.
+
+**Review and stop condition.** First compute the range consistent
+with each reason count using existing calls under ST73r. If
+ambiguity remains, retain it. The next direct measurement would
+need the enclosing priority ordinal, seat, wait start and end,
+return or interruption, and a separate cancellation interval.
+Bind only the original controller on the dedicated thread. Keep
+nested land and worker time from being counted twice. Retain
+unattributed time for direct selection, setup and scheduling.
+Require fixed tests for zero, one and repeated evaluations,
+interruption, worker completion and unchanged next random state
+before considering a new diagnostic. Defer this additional hook
+under ST73s pending review of the existing evidence and cost.
+The four-game cap is exhausted. No further live run is selected.
+
+### ST73r · Bounds for unordered skip reasons
+
+**Selected for offline evidence.** Within each no-picker seat
+and turn, bound time for a reason with k observations using the
+k shortest and k longest priority calls. Validate exact counts,
+keep bounds separate by matchup, and disclose non-additivity.
+Do not assign reasons to individual calls.
