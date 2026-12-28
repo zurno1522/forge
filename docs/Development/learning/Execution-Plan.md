@@ -284,7 +284,8 @@ Keep PR-024 separate and the probe offline.
 [ST73l complete for mixed search and original turns](Commander-Runner-Qualification.md#st73l--mixed-search-and-original-turns).
 [ST73m complete for frozen input preflight](Commander-Runner-Qualification.md#st73m--frozen-input-preflight).
 [ST73n complete for both diagnostic pairs](Commander-Runner-Qualification.md#st73n--paired-development-turn-diagnostics).
-ST73o selected for priority call concentration. ST73p owns timing divergence.
+[ST73o complete for priority call concentration](Commander-Runner-Qualification.md#st73o--priority-call-concentration).
+ST73p selected for read-only timing divergence review.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.

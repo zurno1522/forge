@@ -338,3 +338,17 @@ the two home paths changed between the pairs.
 ```bash
 python3 -B diagnostic.py "$REVERSE" 2/3/candidate reverse-review.json | diff - diagnostic-2-3.json
 ```
+
+## Priority call timing
+
+ST73o reuses the same complete recordings. The reader rechecks
+the slot, edges and seat totals before excluding all turns with
+any search. Each call includes its nested land selection. Report
+times in nanoseconds. Percentiles use nearest rank. The longest
+list identifies turn, original boundary ordinal, seat and phase.
+The 100 ms grouping is descriptive and imposes no limit.
+
+```bash
+python3 -B priority_cost.py "$PAIR/capture" diagnostic-20-2.json | diff - priority-20-2.json
+python3 -B priority_cost.py "$REVERSE/capture" diagnostic-2-3.json | diff - priority-2-3.json
+```

@@ -3568,3 +3568,34 @@ capture games and only turns with no picker activity. Measure
 call duration by acting seat and phase, identify the slowest
 calls, and check how much time is concentrated in a few calls.
 Validate count and duration against the existing partitions.
+
+**Complete.** [Call timing procedure](../assessments/F4-E4-T1/turn-intervals/README.md#priority-call-timing).
+Every original priority call was checked against the seat and
+turn totals. The table excludes all seats on any turn with a picker.
+
+| Assignment | Calls | Median ms | P95 ms | Maximum ms | Longest ten share | Calls ≥100 ms | Their time share |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [20/2](../assessments/F4-E4-T1/turn-intervals/priority-20-2.json) | 1,584 | 6.48 | 136.53 | 1,364.04 | 11.51% | 212 | 52.17% |
+| [2/3](../assessments/F4-E4-T1/turn-intervals/priority-2-3.json) | 1,646 | 6.44 | 38.90 | 300.73 | 9.72% | 17 | 13.73% |
+
+MAIN1 contributed the most priority time in both, 17.55 s and
+4.67 s. On 20/2 turn 31, 34 calls at or above 100 ms contributed
+5.12 s. The slowest call that turn took 462 ms. The two longest
+calls in that game occurred on turn 42 for seat 4. On 2/3 turn
+45 the ten longest accounted for 54.85% of priority time within
+that turn. Concentration differs by turn and matchup.
+
+**Review.** All 38 tests passed, including a repeated phase,
+nested land choice, threshold equality and a seat mismatch on
+an excluded turn. These elapsed times include waits. Identifying
+the specific work inside a slow call requires evidence below the
+controller boundary. Defer new instrumentation. ST73q owns that
+design question after ST73p.
+
+### ST73p · Comparable calls before divergence
+
+**Selected for read-only review.** Use the four closed V11
+inputs. Compare the earliest search counter and availability
+differences, matching seat, turn, route and recorded work where
+possible. Identify why the first differing fallback occurred
+and the limits of attribution. No new games or deadline changes.

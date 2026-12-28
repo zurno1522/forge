@@ -1,0 +1,251 @@
+{
+  "slot": "20/2/candidate",
+  "edgesSha256": "dbca5606ff302c1966c90928d32c288d2fba78537a45d64d2948b9a1e3a9afd7",
+  "total": {
+    "calls": 1584,
+    "nanos": 65189302833,
+    "p50": 6480401,
+    "p95": 136525921,
+    "maximum": 1364035370,
+    "topTenNanos": 7500261526,
+    "atLeast100ms": 212,
+    "atLeast100msNanos": 34008263558
+  },
+  "bySeat": {
+    "1": {
+      "calls": 465,
+      "nanos": 17204142712,
+      "p50": 8784703,
+      "p95": 140526925,
+      "maximum": 462062937,
+      "topTenNanos": 2363655874,
+      "atLeast100ms": 57,
+      "atLeast100msNanos": 8352422217
+    },
+    "2": {
+      "calls": 388,
+      "nanos": 14021937492,
+      "p50": 3441565,
+      "p95": 125031694,
+      "maximum": 467415699,
+      "topTenNanos": 2106230324,
+      "atLeast100ms": 48,
+      "atLeast100msNanos": 6571056851
+    },
+    "3": {
+      "calls": 267,
+      "nanos": 13096337579,
+      "p50": 5369017,
+      "p95": 141254265,
+      "maximum": 205521558,
+      "topTenNanos": 1710211020,
+      "atLeast100ms": 55,
+      "atLeast100msNanos": 6974730840
+    },
+    "4": {
+      "calls": 464,
+      "nanos": 20866885050,
+      "p50": 5905936,
+      "p95": 137566640,
+      "maximum": 1364035370,
+      "topTenNanos": 6753304727,
+      "atLeast100ms": 52,
+      "atLeast100msNanos": 12110053650
+    }
+  },
+  "byPhase": {
+    "COMBAT_BEGIN": {
+      "calls": 122,
+      "nanos": 5711205307,
+      "p50": 4833205,
+      "p95": 127898274,
+      "maximum": 1254812255,
+      "topTenNanos": 2804475154,
+      "atLeast100ms": 18,
+      "atLeast100msNanos": 3637668307
+    },
+    "COMBAT_DAMAGE": {
+      "calls": 65,
+      "nanos": 2700538440,
+      "p50": 6990585,
+      "p95": 144658500,
+      "maximum": 178616151,
+      "topTenNanos": 1353650475,
+      "atLeast100ms": 11,
+      "atLeast100msNanos": 1454359973
+    },
+    "COMBAT_DECLARE_ATTACKERS": {
+      "calls": 214,
+      "nanos": 8835216133,
+      "p50": 7966481,
+      "p95": 132721453,
+      "maximum": 190396708,
+      "topTenNanos": 1522682034,
+      "atLeast100ms": 35,
+      "atLeast100msNanos": 4464217321
+    },
+    "COMBAT_DECLARE_BLOCKERS": {
+      "calls": 55,
+      "nanos": 3142270222,
+      "p50": 66549377,
+      "p95": 130397022,
+      "maximum": 164221999,
+      "topTenNanos": 1262583064,
+      "atLeast100ms": 11,
+      "atLeast100msNanos": 1363158917
+    },
+    "COMBAT_END": {
+      "calls": 120,
+      "nanos": 3666865723,
+      "p50": 4587810,
+      "p95": 106070655,
+      "maximum": 169239941,
+      "topTenNanos": 1217704298,
+      "atLeast100ms": 9,
+      "atLeast100msNanos": 1118270287
+    },
+    "COMBAT_FIRST_STRIKE_DAMAGE": {
+      "calls": 15,
+      "nanos": 434845987,
+      "p50": 6062326,
+      "p95": 98142815,
+      "maximum": 98142815,
+      "topTenNanos": 415936679,
+      "atLeast100ms": 0,
+      "atLeast100msNanos": 0
+    },
+    "DRAW": {
+      "calls": 124,
+      "nanos": 5082147378,
+      "p50": 4992479,
+      "p95": 125447312,
+      "maximum": 1219118612,
+      "topTenNanos": 2467694682,
+      "atLeast100ms": 11,
+      "atLeast100msNanos": 2573391620
+    },
+    "END_OF_TURN": {
+      "calls": 139,
+      "nanos": 4333768068,
+      "p50": 5425779,
+      "p95": 141254265,
+      "maximum": 205521558,
+      "topTenNanos": 1595776369,
+      "atLeast100ms": 15,
+      "atLeast100msNanos": 2138789029
+    },
+    "MAIN1": {
+      "calls": 335,
+      "nanos": 17553163391,
+      "p50": 10866004,
+      "p95": 154789664,
+      "maximum": 1364035370,
+      "topTenNanos": 4394842805,
+      "atLeast100ms": 56,
+      "atLeast100msNanos": 10094445913
+    },
+    "MAIN2": {
+      "calls": 257,
+      "nanos": 8376077887,
+      "p50": 6170152,
+      "p95": 146860650,
+      "maximum": 257449510,
+      "topTenNanos": 1909355574,
+      "atLeast100ms": 29,
+      "atLeast100msNanos": 4246279388
+    },
+    "UPKEEP": {
+      "calls": 138,
+      "nanos": 5353204297,
+      "p50": 6147136,
+      "p95": 120933944,
+      "maximum": 962580263,
+      "topTenNanos": 2180346125,
+      "atLeast100ms": 17,
+      "atLeast100msNanos": 2917682803
+    }
+  },
+  "longest": [
+    {
+      "turn": 42,
+      "ordinal": 47,
+      "phase": "MAIN1",
+      "seat": 4,
+      "nanos": 1364035370
+    },
+    {
+      "turn": 42,
+      "ordinal": 56,
+      "phase": "COMBAT_BEGIN",
+      "seat": 4,
+      "nanos": 1254812255
+    },
+    {
+      "turn": 42,
+      "ordinal": 14,
+      "phase": "DRAW",
+      "seat": 4,
+      "nanos": 1219118612
+    },
+    {
+      "turn": 42,
+      "ordinal": 5,
+      "phase": "UPKEEP",
+      "seat": 4,
+      "nanos": 962580263
+    },
+    {
+      "turn": 42,
+      "ordinal": 31,
+      "phase": "MAIN1",
+      "seat": 4,
+      "nanos": 864048928
+    },
+    {
+      "turn": 28,
+      "ordinal": 116,
+      "phase": "COMBAT_BEGIN",
+      "seat": 2,
+      "nanos": 467415699
+    },
+    {
+      "turn": 31,
+      "ordinal": 71,
+      "phase": "MAIN1",
+      "seat": 1,
+      "nanos": 462062937
+    },
+    {
+      "turn": 27,
+      "ordinal": 141,
+      "phase": "MAIN1",
+      "seat": 1,
+      "nanos": 320049805
+    },
+    {
+      "turn": 32,
+      "ordinal": 117,
+      "phase": "MAIN1",
+      "seat": 2,
+      "nanos": 309819659
+    },
+    {
+      "turn": 31,
+      "ordinal": 131,
+      "phase": "MAIN1",
+      "seat": 1,
+      "nanos": 276317998
+    }
+  ],
+  "longestTurn": {
+    "turn": 31,
+    "calls": 83,
+    "nanos": 9526540064,
+    "p50": 96301831,
+    "p95": 190396708,
+    "maximum": 462062937,
+    "topTenNanos": 2219950776,
+    "atLeast100ms": 34,
+    "atLeast100msNanos": 5122260085
+  }
+}
