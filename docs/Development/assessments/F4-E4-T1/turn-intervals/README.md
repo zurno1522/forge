@@ -352,3 +352,17 @@ The 100 ms grouping is descriptive and imposes no limit.
 python3 -B priority_cost.py "$PAIR/capture" diagnostic-20-2.json | diff - priority-20-2.json
 python3 -B priority_cost.py "$REVERSE/capture" diagnostic-2-3.json | diff - priority-2-3.json
 ```
+
+## First different search gate
+
+ST73p compares the opening searches in verified V11 order.
+The prefix must agree on turn, seat, mode, route, first candidate
+index, candidate count, first status, check sites and work counts.
+These are structural controls. The files contain no exact board
+or candidate identities. Counter differences belong to the turn
+ending at each snapshot, including the last partial turn.
+
+```bash
+python3 -B early_calls.py "$PAIR" diagnostic-20-2.json | diff - opening-20-2.json
+python3 -B early_calls.py "$REVERSE" diagnostic-2-3.json | diff - opening-2-3.json
+```

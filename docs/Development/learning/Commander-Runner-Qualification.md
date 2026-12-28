@@ -3599,3 +3599,37 @@ inputs. Compare the earliest search counter and availability
 differences, matching seat, turn, route and recorded work where
 possible. Identify why the first differing fallback occurred
 and the limits of attribution. No new games or deadline changes.
+
+**Complete.** [Reproduction](../assessments/F4-E4-T1/turn-intervals/README.md#first-different-search-gate).
+The first different search count in each pair came on the second
+land search. Both arms had the same first candidate index, scored
+status, check sequence, two loops, three choices, two passes and
+one submission. Each used the 900 ms limit. Forge projects the
+second completion by adding the measured first rollout duration
+to elapsed time at the check. Copy and follow-up are included.
+
+| Slot, turn | Build | First ms | Copy ms | Follow-up ms | Projected ms | Gate |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| [20/2, 5](../assessments/F4-E4-T1/turn-intervals/opening-20-2.json) | Stock first | 535.97 | 211.66 | 283.82 | 1,072.06 | Refused |
+| 20/2, 5 | Capture second | 363.21 | 177.43 | 155.12 | 726.55 | Allowed |
+| [2/3, 8](../assessments/F4-E4-T1/turn-intervals/opening-2-3.json) | Capture first | 501.78 | 208.01 | 223.60 | 1,003.65 | Refused |
+| 2/3, 8 | Stock second | 246.19 | 100.37 | 117.93 | 492.47 | Allowed |
+
+**Review.** These refusals occurred before the hard deadline.
+The untried second rollout's true cost is unknown. All four
+land attempts played successfully with SAME_ABILITY. Neither
+recording nor stock consistently won the comparison. Both first
+launches refused, but two different assignments cannot establish
+an order effect. No extrapolation to deck quality or win rate.
+The original progress and all 40 turn tests passed. The later 2/3
+turn 12 divergence remains outside the matched prefix. Keep
+the existing limits and avoid further timing comparisons on
+divergent paths.
+
+### ST73q · Inside original priority selection
+
+**Selected for design review only.** Map the original priority
+call to existing evaluation waits, land and search measurements.
+Determine what is missing to attribute the no-picker tail, and
+set a stop condition before further runtime work. Preserve timers
+and the completed four-game cap.

@@ -1,0 +1,183 @@
+{
+  "slot": "2/3/candidate",
+  "firstDifferences": {
+    "search": 8,
+    "availability": 12,
+    "priorityCalls": 14
+  },
+  "openingCalls": [
+    {
+      "turn": 4,
+      "seat": 4,
+      "mode": "MAIN",
+      "work": {
+        "candidate": 0,
+        "candidates": 3,
+        "status": "SCORED",
+        "checks": [
+          "BEFORE_REVALIDATE",
+          "AFTER_REVALIDATE",
+          "BEFORE_COPY",
+          "AFTER_COPY",
+          "AFTER_SHUFFLE",
+          "BEFORE_APPLY",
+          "AFTER_APPLY",
+          "PRIORITY",
+          "AFTER_CHOICE",
+          "BEFORE_ADVANCE",
+          "AFTER_ADVANCE",
+          "PRIORITY",
+          "AFTER_CHOICE",
+          "BEFORE_SCORE",
+          "AFTER_SCORE",
+          "CLEANUP"
+        ],
+        "loops": 2,
+        "passes": 2,
+        "choices": 2,
+        "submissions": 0
+      },
+      "reference": {
+        "reason": "kept-heuristic",
+        "gate": "ALLOWED",
+        "disposition": {
+          "selection": "SAME_ABILITY",
+          "route": "LAND",
+          "play": "SUCCEEDED"
+        },
+        "rollouts": 2,
+        "firstStageNanos": {
+          "REVALIDATE": 1020824,
+          "TARGET": 0,
+          "SETUP": 27402,
+          "COPY": 203519282,
+          "SHUFFLE": 1756863,
+          "APPLY": 11274510,
+          "FOLLOW_UP": 77287867,
+          "SCORE": 13218845,
+          "CLEANUP": 2395
+        },
+        "firstNanos": 308107988,
+        "checkNanos": 309867387,
+        "limitNanos": 900000000,
+        "projectedNanos": 617975375,
+        "marginNanos": 282024625
+      },
+      "capture": {
+        "reason": "kept-heuristic",
+        "gate": "ALLOWED",
+        "disposition": {
+          "play": "SUCCEEDED",
+          "route": "LAND",
+          "selection": "SAME_ABILITY"
+        },
+        "rollouts": 2,
+        "firstStageNanos": {
+          "REVALIDATE": 519700,
+          "TARGET": 0,
+          "SETUP": 19999,
+          "COPY": 244185976,
+          "SHUFFLE": 3770065,
+          "APPLY": 13661334,
+          "FOLLOW_UP": 112561174,
+          "SCORE": 28403890,
+          "CLEANUP": 3609
+        },
+        "firstNanos": 403125747,
+        "checkNanos": 404677122,
+        "limitNanos": 900000000,
+        "projectedNanos": 807802869,
+        "marginNanos": 92197131
+      }
+    },
+    {
+      "turn": 8,
+      "seat": 4,
+      "mode": "MAIN",
+      "work": {
+        "candidate": 0,
+        "candidates": 3,
+        "status": "SCORED",
+        "checks": [
+          "BEFORE_REVALIDATE",
+          "AFTER_REVALIDATE",
+          "BEFORE_COPY",
+          "AFTER_COPY",
+          "AFTER_SHUFFLE",
+          "BEFORE_APPLY",
+          "AFTER_APPLY",
+          "PRIORITY",
+          "AFTER_CHOICE",
+          "BEFORE_ADVANCE",
+          "AFTER_ADVANCE",
+          "PRIORITY",
+          "AFTER_CHOICE",
+          "AFTER_PLAY",
+          "BEFORE_RESOLVE",
+          "AFTER_RESOLVE",
+          "PRIORITY",
+          "AFTER_CHOICE",
+          "BEFORE_SCORE",
+          "AFTER_SCORE",
+          "CLEANUP"
+        ],
+        "loops": 2,
+        "passes": 2,
+        "choices": 3,
+        "submissions": 1
+      },
+      "reference": {
+        "reason": "kept-heuristic",
+        "gate": "ALLOWED",
+        "disposition": {
+          "selection": "SAME_ABILITY",
+          "route": "LAND",
+          "play": "SUCCEEDED"
+        },
+        "rollouts": 2,
+        "firstStageNanos": {
+          "REVALIDATE": 25384,
+          "TARGET": 0,
+          "SETUP": 10855,
+          "COPY": 100372067,
+          "SHUFFLE": 1248319,
+          "APPLY": 10806930,
+          "FOLLOW_UP": 117927767,
+          "SCORE": 15799768,
+          "CLEANUP": 2048
+        },
+        "firstNanos": 246193138,
+        "checkNanos": 246279363,
+        "limitNanos": 900000000,
+        "projectedNanos": 492472501,
+        "marginNanos": 407527499
+      },
+      "capture": {
+        "reason": "too-slow",
+        "gate": "TIME",
+        "disposition": {
+          "play": "SUCCEEDED",
+          "route": "LAND",
+          "selection": "SAME_ABILITY"
+        },
+        "rollouts": 1,
+        "firstStageNanos": {
+          "REVALIDATE": 19658,
+          "TARGET": 0,
+          "SETUP": 11463,
+          "COPY": 208014331,
+          "SHUFFLE": 3620929,
+          "APPLY": 22557281,
+          "FOLLOW_UP": 223595939,
+          "SCORE": 43955986,
+          "CLEANUP": 3068
+        },
+        "firstNanos": 501778655,
+        "checkNanos": 501866703,
+        "limitNanos": 900000000,
+        "projectedNanos": 1003645358,
+        "marginNanos": -103645358
+      }
+    }
+  ]
+}
