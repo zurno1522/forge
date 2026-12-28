@@ -649,3 +649,12 @@ Neither compares times between different seeds.
 ```bash
 python3 -B enumeration_matrix.py enumeration/matrix.jsonl enumeration/repeat.jsonl
 ```
+
+ST73w.5 uses waitsB, enumerationB, enumerationA, waitsA, with the
+same compiled classes and fresh homes. This puts the wait-only
+build in the outer two positions. The sign is always enumeration
+minus wait-only. Compare with the original using the same checks.
+
+```bash
+python3 -B enumeration_matrix.py enumeration/matrix.jsonl enumeration/swap.jsonl
+```

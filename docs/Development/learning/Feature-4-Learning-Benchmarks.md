@@ -2476,7 +2476,8 @@ ST73s.4 complete for offline wait attribution.
 [ST73t complete for one Commander pair](Commander-Runner-Qualification.md#st73t--commander-evaluation-worker-timing).
 [ST73u complete for offline controller timing](Commander-Runner-Qualification.md#st73u--locate-remaining-controller-time).
 [ST73v complete for archived priority profiles](Commander-Runner-Qualification.md#st73v--priority-paths-in-archived-profiles).
-[ST73w.4 complete, ST73w.5 checking JVM position](Commander-Runner-Qualification.md#st73w--fixed-ability-enumeration-timing). No further games selected.
+[ST73w complete for fixed-position enumeration](Commander-Runner-Qualification.md#st73w--fixed-ability-enumeration-timing).
+ST73x proposed for isolating recording cost within the same build. No further games selected.
 Four turns with no picker calls in the
 ST5d.2a workload probe consumed 66.89 seconds. Reconcile phase
 intervals with native turn durations and separate priority sessions,

@@ -4099,3 +4099,43 @@ enumerationA, waitsA in fresh homes. Preserve the same classes,
 positions and within-block activation orders as the repeat. Verify
 behavior and estimate the differences with the same sign convention.
 Stop after this fixed comparison, even if cost remains variable.
+
+**ST73w.5 complete.** [Position control](../assessments/F4-E4-T1/turn-intervals/enumeration/swap.jsonl).
+Reversing which build occupied the outer two JVM positions
+preserved behavior and list counts. The three fixed experiments
+gave the following results. Each row has 24 measured active pairs
+and 24 dormant pairs, using the same positions. CPU and wall
+figures are signed median differences per fixed turn in ms.
+Adjusted figures subtract each dormant difference from its paired
+active difference before taking the median.
+
+| Run | Enumeration before evaluation | Share of that interval | Active CPU | Dormant CPU | Adjusted CPU | Adjusted wall |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 76.61 / 96.75 ms | 79.18% | +26.47 | +26.60 | +0.83 | +12.48 |
+| Reversed blocks | 69.31 / 91.05 ms | 76.13% | +23.25 | +20.17 | +2.29 | −5.32 |
+| Swapped builds | 79.76 / 100.92 ms | 79.03% | +21.00 | +17.89 | +2.82 | −3.55 |
+
+The positive aggregate CPU difference survived the position swap.
+In the two swapped blocks the dormant differences were −3.09 and
++31.94 ms. Position alone does not explain the pattern. Fresh JVM
+variation and costs shared by both modes remain unresolved. The
+fixed measurements support investigating enumeration. They cannot
+establish a share of full Commander gameplay, a causal overhead
+estimate or the savings from skipping empty results.
+
+**Review.** All 360 raw fixed turns regenerated the retained rows.
+The 71 offline tests passed. The previous ST73s matrix output
+reproduced byte for byte after sharing its comparison functions.
+The tests compare ability counts and recorded paths, without
+asserting the identity of every intermediate ability.
+
+**Next priority proposed under F4-E4-T1-ST73x.** Isolate recording
+cost within a single compiled build on fixed positions. Leave
+priority and wait recording active in both modes. Alternate only
+enumeration recording in matched seed pairs, reverse pair order
+and report early and late blocks separately. Preserve existing
+behavior checks and verify that disabled spans emit no records.
+Retain a separate wait-only build as a check on shared changes.
+Review variability before expanding to nested alternative-cost
+or playability timers. Hold additional Commander runs, caching
+and gameplay changes until the measurement is qualified.
