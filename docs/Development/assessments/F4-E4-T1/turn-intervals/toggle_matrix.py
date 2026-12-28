@@ -25,10 +25,14 @@ def read(root):
             for order in (0, 1):
                 row = read_turn(root, vm, seed, order)
                 folder = root / vm / f"{seed}_{order}"
-                clocks = evidence(folder, enabled(vm, seed, order))
-                owners = [line for line in read_closed(folder / "waits.txt") if line.startswith("P ")]
-                yield dict(turn=asdict(row), build=build,
-                           workerShape=sha256("\n".join(owners).encode()).hexdigest(), **clocks)
+                yield observation(row, folder, build)
+
+
+def observation(row, folder, build):
+    clocks = evidence(folder, enabled(row.vm, row.seed, row.order))
+    owners = [line for line in read_closed(folder / "waits.txt") if line.startswith("P ")]
+    return dict(turn=asdict(row), build=build,
+                workerShape=sha256("\n".join(owners).encode()).hexdigest(), **clocks)
 
 
 def validate(records):

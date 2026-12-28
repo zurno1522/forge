@@ -35,14 +35,17 @@ class Row:
 
 
 def read_turn(root, vm, seed, order):
-    folder = root / vm / f"{seed}_{order}"
+    return read_position(root / vm / f"{seed}_{order}", vm, seed, order, (seed - SEEDS.start) * 2 + order + 1)
+
+
+def read_position(folder, vm, seed, order, game_number):
     (cost,) = read_closed(folder / "cost.txt")
     mode, cpu, wall = cost.split()
     if (folder / "edges.txt").exists() != (mode == "active"):
         raise ValueError("unexpected or missing recording")
     progress = fixed_progress(folder)
     game = int(progress[0]["id"].split("/")[1])
-    if game != (seed - SEEDS.start) * 2 + order + 1:
+    if game != game_number:
         raise ValueError("unexpected game order")
     calls = []
     for row in progress:

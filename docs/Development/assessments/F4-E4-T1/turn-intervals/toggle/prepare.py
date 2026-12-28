@@ -3,8 +3,8 @@ from pathlib import Path
 import subprocess
 import sys
 
-if len(sys.argv) < 3 or sys.argv[3:] not in ([], ["--cpu"]) or sys.argv[2] not in ("toggle", "waits"):
-    raise SystemExit("usage: prepare.py DEST toggle|waits [--cpu]")
+if len(sys.argv) < 3 or sys.argv[3:] not in ([], ["--cpu"], ["--blocks"]) or sys.argv[2] not in ("toggle", "waits"):
+    raise SystemExit("usage: prepare.py DEST toggle|waits [--cpu|--blocks]")
 dest = Path(sys.argv[1])
 base = Path(__file__).resolve().parents[1]
 toggle = sys.argv[2] == "toggle"
@@ -64,7 +64,7 @@ generate(base / "capture/TurnFixture.java", [
             Files.write(folder.resolve("outcome.txt"), events);'''),
 ])
 
-if sys.argv[3:]:
+if sys.argv[3:] == ["--cpu"]:
     # Sample the same original game thread at existing edges. Do not
     # include JVM-wide compiler time in the controller's CPU budget.
     generate(dest / "TurnCapture.java", [
@@ -100,4 +100,12 @@ if sys.argv[3:]:
             long compileEnd = compiler.getTotalCompilationTime();"""),
         ("            Assert.assertEquals(ai.getLandsInPlay().size(), 4);", """            capture.writeCpu(folder, cpuStart, cpuEnd, compileStart, compileEnd);
             Assert.assertEquals(ai.getLandsInPlay().size(), 4);"""),
+    ])
+
+if sys.argv[3:] == ["--blocks"]:
+    generate(dest / "TurnFixture.java", [
+        ("for (int seed = -3; seed < 12; seed++) {", """for (int position = 0; position < 48; position++) {
+                    int block = position / 12;
+                    int seed = position % 12;"""),
+        ('ROOT.resolve(seed + "_" + order)', 'ROOT.resolve(block + "_" + seed + "_" + order)'),
     ])

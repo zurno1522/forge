@@ -5,9 +5,10 @@ set -eu
 u="$PWD/docs/Development/assessments/F4-E4-T1/turn-intervals"
 out=$(realpath "$1")
 case "$2" in
-  build|build-cpu)
+  build|build-cpu|build-blocks)
     extra_step=()
     if [[ $2 == build-cpu ]]; then extra_step+=(--cpu); fi
+    if [[ $2 == build-blocks ]]; then extra_step+=(--blocks); fi
     for build in toggle waits; do
       python3 -B "$u/toggle/prepare.py" "$out/$build-src" "$build" "${extra_step[@]}"
       extra=()
@@ -18,7 +19,7 @@ case "$2" in
     exit 0 ;;
   smoke) vms=(toggleSmoke waitsSmoke); repeat=false ;;
   measure) vms=(toggleA waitsA waitsB toggleB); repeat=true ;;
-  *) echo "usage: run.sh EXISTING_OUT build|build-cpu|smoke|measure" >&2; exit 2 ;;
+  *) echo "usage: run.sh EXISTING_OUT build|build-cpu|build-blocks|smoke|measure" >&2; exit 2 ;;
 esac
 for vm in "${vms[@]}"; do
   dir="$out/$vm"

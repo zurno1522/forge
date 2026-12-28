@@ -771,3 +771,31 @@ Land is nested under priority. Outside priority includes combat,
 play, stack, state, residual and setup or finish time outside turn
 windows. Compilation medians cover both positions and are reported
 separately for each JVM and seed group.
+
+## Repeated fixed blocks
+
+ST74.1 reviews existing data with `python3 -B warmup_review.py`
+from this directory. ST74.2 uses the same absolute desktop CP
+and JDK 21 as ST73x on a Linux cgroup v2 host. Define U from
+the repository root and use a fresh output directory. The run
+command launches eight fixed TestNG JVMs and stops on failure.
+The other commands below compile or read evidence.
+
+```bash
+set -eu
+U="$PWD/docs/Development/assessments/F4-E4-T1/turn-intervals"
+TMP=$(mktemp -d)
+export CP
+bash "$U/toggle/run.sh" "$TMP" build-blocks
+python3 -B "$U/run_reliability.py" "$TMP"
+python3 -B "$U/reliability.py" "$TMP" "$TMP/blocks.jsonl"
+```
+
+Each directory name includes JVM, repeat and position identity.
+The turn directory is block_seed_order and the game number must
+equal 1 + 24 × block + 2 × seed + order. Check all four blocks
+against ST73x. Each row retains clock readings and a digest of the
+defender, next random draw, priority counts, worker ownership and
+the enabled enumeration paths and sizes. The raw reader additionally
+checks event and action order, clocks, class manifests and worker
+completion. Keep raw artifacts to repeat those checks.

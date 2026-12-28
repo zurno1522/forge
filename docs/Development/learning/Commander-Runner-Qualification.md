@@ -4428,3 +4428,19 @@ The prior reader assumes a single seed pass with a fixed game
 number. ST74.2 requires block-aware validation before any run.
 This plan sets a maximum and an interpretation for a proposed
 experiment. No new game execution or policy change is selected.
+
+**ST74.2 selected for the bounded fixed comparison.** Implement
+and review block identification and matched controls first
+(ST74.2a). Verify the run envelope and fixed behavior before
+interpreting any clocks. Then execute the eight-JVM check once
+(ST74.2b) and apply the ST74.1 criteria. Preserve failures.
+No change to workload policy or complete games.
+
+**ST74.2a complete.** [Fixed block protocol](../assessments/F4-E4-T1/turn-intervals/README.md#repeated-fixed-blocks).
+The generated fixture is the only changed class in each ST73x
+build. Each repeat has distinct homes. The reader requires both
+launch orders and the same build identity across repetitions.
+All 95 offline tests passed. A block swap with the same seed,
+a missing position, changed build or observed outcome, one
+drifting JVM and large opposite differences were all detected.
+ST74.2b retains the design limits and stops on validation failure.
