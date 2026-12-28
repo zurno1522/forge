@@ -32,6 +32,17 @@ def bound_turns(folder, checked, child_hash, *, fixture=False):
     result["nativeMatchNanos"] = last["elapsedNanos"]
     for turn, first, end in zip(result["turns"], rows[:-1], rows[1:], strict=True):
         turn["noPicker"] = outside(first, end) is not None
+        # Attack searches are disabled in the selected child. Every other
+        # returned picker runs inside the original controller's priority call.
+        picker_time = [0] * 4
+        for row in end["activity"]:
+            for call in row["pickerCalls"]:
+                if call["mode"] == "ATTACK":
+                    raise ValueError("unexpected attack search")
+                picker_time[row["seat"] - 1] += call["turnClock"]["elapsedNanos"]
+        if any(t > window for t, window in zip(picker_time, turn["priorityNanosBySeat"])):
+            raise ValueError("picker time exceeds acting seat priority time")
+        turn["pickerNanosBySeat"] = picker_time
     return result
 
 
@@ -43,10 +54,14 @@ def verify_fixture(folder):
     rows = [json.loads(line) for line in read_closed(path)]
     if [row["seat"] for row in rows] != [2, 3, 4, 0]:
         raise ValueError("expected two turns and the third opening")
-    slot = dict(id=rows[0]["id"], policies=["H"] * 4)
+    mixed = folder.name == "mixed"
+    slot = dict(id=rows[0]["id"], policies=["H", "M" if mixed else "H", "H", "H"])
     checked = read_progress(path, "fixed", slot, 2, terminal)
     child_hash = sha256((folder / "fixture").read_bytes()).hexdigest()
-    return bound_turns(folder, checked, child_hash, fixture=True)
+    result = bound_turns(folder, checked, child_hash, fixture=True)
+    if mixed and [t["noPicker"] for t in result["turns"]] != [False, True, True]:
+        raise ValueError("expected search only on the first turn")
+    return result
 
 
 def verify_slot(root, slot):

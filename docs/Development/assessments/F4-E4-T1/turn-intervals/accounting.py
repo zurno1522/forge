@@ -36,6 +36,7 @@ def account(owner, start, end, priorities, events):
     phases = [["transition", 0]]
     totals = Counter()
     calls = [0] * 4
+    priority_time = [0] * 4
     stack = []
     prior = start
     closed = False
@@ -48,6 +49,8 @@ def account(owner, start, end, priorities, events):
         prior = edge.nanos
         phases[-1][1] += delta
         totals[stack[0][0] if stack else "residual"] += delta
+        if stack and stack[0][0] == "priority":
+            priority_time[stack[0][1] - 1] += delta
         if stack and stack[-1][0] == "land":
             land += delta
         if i == 0:
@@ -90,4 +93,5 @@ def account(owner, start, end, priorities, events):
         raise ValueError("missing close or priority mismatch")
     if sum(totals.values()) != end - start or sum(v for _, v in phases) != end - start:
         raise ValueError("duration mismatch")
-    return dict(phases=phases, activity=dict(totals), landWithinPriority=land)
+    return dict(phases=phases, activity=dict(totals), landWithinPriority=land,
+                priorityNanosBySeat=priority_time)

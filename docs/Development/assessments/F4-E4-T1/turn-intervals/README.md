@@ -238,3 +238,39 @@ using the fixture terminal. The side files are diagnostic only.
 The verifier reports time before the first turn separately and
 reuses the ST73a no-picker test. A turn containing any search
 remains in the report with noPicker false.
+
+## Mixed search fixture
+
+ST73l uses the same compiled classes and absolute CP as ST73k.
+Run both JVMs sequentially with search active only on seat 2.
+The retained [mixed input](capture/operations/mixed) includes
+the extra random draw after the test window. Compare outcomes
+with stock running the same search profile. Timing can affect
+how many rollouts finish and what is played.
+
+```bash
+set -eu
+for mode in stock captured
+do
+    dir="$TMP/$mode"
+    mkdir "$dir"
+    stock=false
+    paths="$TMP/classes:$CP"
+    if [[ $mode == stock ]]; then
+        stock=true
+        paths="$CP:$TMP/classes"
+    fi
+    (cd forge-gui-desktop && timeout 240 java -Xmx1g -Djava.awt.headless=true \
+        -Duser.home="$dir/home" -Dstudy.dir="$dir" -Dstudy.stock="$stock" \
+        -Dstudy.search=true -cp "$paths" org.testng.TestNG -d "$dir/results" -testclass forge.view.TurnFixture)
+done
+python3 -B "$U/verify_operations.py" "$TMP/captured/mixed"
+cmp "$TMP/stock/mixed/outcome.txt" "$TMP/captured/mixed/outcome.txt"
+```
+
+The reader checks that picker time fits inside the same seat's
+priority time on that turn. Both picker and nested land times
+are subsets of priority time. Do not add them to turn duration.
+This comparison requires attack search to stay disabled. Seat
+totals cannot identify which individual priority invocation hosted
+a particular picker when multiple invocations are possible.

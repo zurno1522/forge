@@ -26,7 +26,8 @@ public class TurnFixture extends FlatMcTestBase {
     private static final Path ROOT = Path.of(System.getProperty("study.dir"));
     private static final boolean STOCK = Boolean.getBoolean("study.stock");
 
-    private static final boolean OPERATIONS = Boolean.getBoolean("study.operations");
+    private static final boolean SEARCH = Boolean.getBoolean("study.search");
+    private static final boolean OPERATIONS = SEARCH || Boolean.getBoolean("study.operations");
     private static final ThreadMXBean CPU = ManagementFactory.getThreadMXBean();
 
     @Test
@@ -37,8 +38,8 @@ public class TurnFixture extends FlatMcTestBase {
             Assert.assertEquals(local, !STOCK, type.getName());
         }
         if (OPERATIONS) {
-            Assert.assertFalse(STOCK || Boolean.getBoolean("study.repeat"),
-                    "Operations requires one instrumented fixture");
+            Assert.assertFalse(Boolean.getBoolean("study.repeat"),
+                    "Operations requires a single fixture");
         }
         var saved = MyRandom.getRandom();
         try {
@@ -52,7 +53,7 @@ public class TurnFixture extends FlatMcTestBase {
                     }
                 }
             } else {
-                run(0, !STOCK, ROOT.resolve("single"));
+                run(0, !STOCK, ROOT.resolve(SEARCH ? "mixed" : "single"));
             }
         } finally {
             AiCache.clear();
@@ -73,7 +74,9 @@ public class TurnFixture extends FlatMcTestBase {
             seats.put(player.getId(), seat);
             var brain = ((PlayerControllerAi) player.getController()).getAi();
             brain.setUseSimulation(null);
-            brain.setFlatMonteCarloOverride(false);
+            brain.setFlatMonteCarloOverride(SEARCH && player == ai);
+            brain.setFlatMonteCarloMaxOverride(false);
+            Assert.assertEquals(brain.flatMonteCarloActive(), SEARCH && player == ai);
             brain.setFlatMonteCarloAttackOverride(false);
             counters.put(seat, brain.observeBenchmarkSearch());
             put("Forest", 16, player, ZoneType.Library);
@@ -135,7 +138,13 @@ public class TurnFixture extends FlatMcTestBase {
                             "nativeMatchNanos", elapsed, "activity", activity));
                     out.newLine();
                 }
-                capture.writeBound(output);
+                if (SEARCH) {
+                    var search = counters.get(2).snapshot();
+                    Assert.assertTrue(((Number) search.get("started")).longValue() > 0, search.toString());
+                    Assert.assertEquals(search.get("started"), search.get("returned"));
+                }
+                if (enabled) { capture.writeBound(output); }
+                events.add("NEXT " + MyRandom.getRandom().nextLong());
                 Files.write(folder.resolve("outcome.txt"), events);
                 return;
             }

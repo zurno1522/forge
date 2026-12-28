@@ -20,6 +20,7 @@ class TurnAccounting(unittest.TestCase):
         self.assertEqual(result["phases"], [["transition", 3], ["MAIN1", 12], ["CLEANUP", 2], ["CLEANUP", 3]])
         self.assertEqual(result["activity"], {"priority": 6, "play": 3, "residual": 11})
         self.assertEqual(result["landWithinPriority"], 3)
+        self.assertEqual(result["priorityNanosBySeat"], [0, 6, 0, 0])
 
     def test_combat_boundaries_allow_a_zero_duration_phase(self):
         edges = [(20, "start"), (20, "phase", "COMBAT_BEGIN"), (20, "phase", "COMBAT_DECLARE_ATTACKERS"),

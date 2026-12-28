@@ -2463,7 +2463,8 @@ play. No cache or heuristic change selected.
 [ST73i.2 complete for fixed fidelity and cost checks](Commander-Runner-Qualification.md#st73i2--fixed-turn-fidelity-and-recording-cost).
 [ST73j complete for diagnostic readiness design](Commander-Runner-Qualification.md#st73j--commander-diagnostic-readiness).
 [ST73k complete for offline V11 capture integration](Commander-Runner-Qualification.md#st73k--offline-v11-capture-integration).
-ST73l selected for mixed search and original turns. ST73m owns input preflight.
+[ST73l complete for mixed search and original turns](Commander-Runner-Qualification.md#st73l--mixed-search-and-original-turns).
+ST73m selected for frozen input preflight only.
 Four turns with no picker calls in the
 ST5d.2a workload probe consumed 66.89 seconds. Reconcile phase
 intervals with native turn durations and separate priority sessions,

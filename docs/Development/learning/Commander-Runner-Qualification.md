@@ -3447,3 +3447,32 @@ the native V11 operations writer and one later turn without search.
 Verify search activity and copy isolation, phase order and seat
 deltas. Keep the four-seat construction, default search budgets,
 and receipt-free fixture scope. Review before ST73m.
+
+**Complete for the mixed fixture.** [Reproduction](../assessments/F4-E4-T1/turn-intervals/README.md#mixed-search-fixture).
+On seat 2's first turn the land picker scored its first rollout,
+returned too-slow and retained the heuristic land. Its 553,362,059 ns
+fit inside 791,279,958 ns of seat 2 priority. The next turn and
+partial opening both had zero picker calls. The original game
+still recorded 385 boundaries and 50 then 33 priority calls.
+The stock search JVM returned the same reason and rollout count.
+Both search runs attacked seat 1, agreed on play, payment, trigger
+and phase order, and produced the same next random value. With
+search disabled the same position attacked seat 4. Keep search
+policy fixed when comparing builds.
+
+**Review.** All six Java cases and 32 turn tests passed. Switching
+two priority windows between seats preserves per-seat counts but
+can leave insufficient time for the picker's measured call. The
+new reader rejects this case. It establishes containment at seat
+and turn granularity only. This one fallback cannot estimate
+search success or prove timing neutrality. The next prerequisite
+is the actual Commander runtime and inspection preflight.
+
+### ST73m · Frozen input preflight
+
+**Selected for preparation only.** Audit the retained operations
+configuration against present files. Recover missing runtime
+inputs or prepare a separately identified matched pair. Check
+both builds' deck printings, player profile, original schedule,
+limits, resources and classpaths in isolation. No games, policy
+changes, held-out seeds or use of old receipts for new builds.

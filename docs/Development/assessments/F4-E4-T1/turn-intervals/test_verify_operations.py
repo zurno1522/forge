@@ -75,3 +75,48 @@ class OperationsCapture(unittest.TestCase):
         self.rebind()
         with self.assertRaises(ValueError):
             verify_fixture(self.folder)
+
+
+class MixedTurns(unittest.TestCase):
+    source = Path(__file__).parent / "capture/operations/mixed"
+
+    def test_real_land_search_stays_in_its_own_priority_window(self):
+        report = verify_fixture(self.source)
+        first, second, opening = report["turns"]
+        self.assertEqual(first["calls"], [12, 14, 12, 12])
+        self.assertEqual(second["calls"], [8, 8, 9, 8])
+        self.assertFalse(first["noPicker"])
+        self.assertEqual(first["pickerNanosBySeat"], [0, 553362059, 0, 0])
+        self.assertLess(first["pickerNanosBySeat"][1], first["priorityNanosBySeat"][1])
+        self.assertEqual(first["entries"]["land"], 1)
+        for t in (second, opening):
+            self.assertTrue(t["noPicker"])
+            self.assertEqual(t["pickerNanosBySeat"], [0] * 4)
+        for t in report["turns"]:
+            self.assertEqual(sum(t["priorityNanosBySeat"]), t["activity"].get("priority", 0))
+
+    def test_swapping_two_calls_preserves_counts_but_cannot_move_picker_to_another_seat(self):
+        with tempfile.TemporaryDirectory() as root:
+            folder = Path(root) / "mixed"
+            shutil.copytree(self.source, folder)
+            path = folder / "edges.txt"
+            lines = [line.split() for line in path.read_text().splitlines()]
+            windows = []
+            for i, fields in enumerate(lines[1:], 1):
+                if fields[0] != "1":
+                    break
+                if fields[3:5] == ["enter", "priority"]:
+                    start = i
+                if fields[3:5] == ["exit", "priority"]:
+                    windows.append((int(fields[2]) - int(lines[start][2]), start, i, fields[5]))
+            for seat, other in (("2", "3"), ("3", "2")):
+                _, start, end, _ = max(w for w in windows if w[3] == seat)
+                for fields in lines[start:end + 1]:
+                    fields[5] = other
+            path.write_text("".join(" ".join(fields) + "\n" for fields in lines))
+            binding = folder / "edges.sha256"
+            hashes = binding.read_text().split()
+            hashes[2] = sha256(path.read_bytes()).hexdigest()
+            binding.write_text(" ".join(hashes) + "\n")
+            with self.assertRaisesRegex(ValueError, "acting seat priority"):
+                verify_fixture(folder)
