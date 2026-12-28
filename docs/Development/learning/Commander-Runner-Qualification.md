@@ -4046,3 +4046,33 @@ separately with controlled clocks. The ordinary cold run spent
 one spent 14.76 of 96.47 ms there. These include startup effects
 and different decision paths. ST73w.3 will compare warmed ordinary
 positions, keeping both cold observations separate.
+
+**ST73w.3 complete.** [Cost protocol and retained rows](../assessments/F4-E4-T1/turn-intervals/README.md#incremental-enumeration-recording-cost).
+Four fresh JVMs completed 120 fixed turns. Excluding three warmup
+seeds per block leaves 24 active pairs and their 24 dormant controls.
+All observed actions, defender choices, next random draws and worker
+frequencies matched. The enumeration build also reproduced the
+ordered sites, gap classifications and list sizes for each seed.
+
+Across 1,200 measured priority calls, 1,176 lists included 864 empty
+results and 48 own-stack checks. Enumeration consumed 76.61 of
+96.75 ms before evaluation (79.18% pooled, median 76.65% per turn)
+and 105.18 of 161.74 ms on calls without workers after land removal.
+The total 181.78 ms is part of 853.62 ms of priority time.
+Only 11.51 ms came from the own-stack site.
+
+**Review.** All 69 offline tests passed. Compared with the wait
+build, median controller CPU rose 26.47 ms active and 26.60 ms
+dormant, positive in all 24 comparisons for each mode. The median
+paired difference of differences was +0.83 ms CPU and +12.48 ms
+wall, with median absolute differences of 8.20 and 32.92 ms.
+An active-only explanation does not account for the dormant result.
+Do not extrapolate this experiment to Commander or treat the
+incremental estimate as the full cost.
+
+**ST73w.4 selected before any instrumentation expansion.** Repeat
+the same four fixed JVMs once using the identical compiled classes
+and reversed launch sequence in fresh homes. Revalidate every row,
+compare both modes and preserve both matrices even if they disagree.
+Check the timing concern before considering nested rules measurements.
+No new complete games.

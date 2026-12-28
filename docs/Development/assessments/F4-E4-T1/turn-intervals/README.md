@@ -611,3 +611,30 @@ The gapNanos and siteNanos tables partition the same duration.
 The shape digest preserves ordered priority identity, selection
 boundaries, own-stack passes and the site, gap, card and ability
 counts without elapsed times.
+
+### Incremental enumeration recording cost
+
+Use the [wait timing protocol](README.md#incremental-wait-recording-cost)
+with the enumeration classes at TMP/classes. For the baseline use
+waits/prepare.py instead of capture/prepare.py and compile
+waits/WaitCapture.java instead of capture/TurnCapture.java. The
+generator supplies the marked TurnCapture. Run the four fresh JVMs
+as enumerationA, waitsA, waitsB, enumerationB. Select the baseline
+classpath for waits* and set study.reverse=true for *B as before.
+From this directory run the following checks.
+
+```bash
+python3 -B enumeration_matrix.py "$TMP" "$TMP/enumeration.jsonl"
+python3 -B enumeration_matrix.py enumeration/matrix.jsonl
+```
+
+The first command validates the raw clocks, position and action
+sequence before retaining summaries. The second checks and aggregates
+the retained rows. Both builds must agree on worker multiplicity and
+observed outcomes. Only the enumeration build records list sizes and
+sites. Its two orders must match on each seed's ordered enumeration
+shape. This checks sizes and paths, without recording ability identities.
+The measured cost excludes writing the diagnostic files. CPU refers
+to the controller thread. Report active and dormant differences as
+well as their paired difference. A build effect shared by both modes
+can disappear in the paired difference.
