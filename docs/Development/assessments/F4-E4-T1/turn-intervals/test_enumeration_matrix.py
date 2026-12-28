@@ -42,3 +42,24 @@ class EnumerationMatrix(unittest.TestCase):
         item["siteNanos"]["MAIN"] += extra
         with self.assertRaisesRegex(ValueError, "clock partition"):
             compare(self.records)
+
+    def test_shift_across_all_modes_of_one_seed_is_detected_only_by_replication(self):
+        from copy import deepcopy
+        from enumeration_matrix import replication
+        repeat = deepcopy(self.records)
+        for record in repeat:
+            if record["turn"]["seed"] == 0:
+                record["turn"]["nextRandom"] += 1
+        compare(repeat)
+        with self.assertRaisesRegex(ValueError, "across runs"):
+            replication(self.records, repeat)
+
+    def test_repeat_reports_block_b_first_without_reversing_cost_sign(self):
+        from enumeration_matrix import replication
+        repeat = list(reversed(self.records))
+        result = replication(self.records, repeat)
+        a = result["original"]["cpu"]["incremental"]
+        b = result["repeat"]["cpu"]["incremental"]
+        self.assertNotEqual(a["firstBlockMedianMs"], a["secondBlockMedianMs"])
+        self.assertEqual(a["secondBlockMedianMs"], b["firstBlockMedianMs"])
+        self.assertEqual(a["medianMs"], b["medianMs"])

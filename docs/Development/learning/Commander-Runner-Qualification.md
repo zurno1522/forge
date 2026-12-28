@@ -4076,3 +4076,26 @@ and reversed launch sequence in fresh homes. Revalidate every row,
 compare both modes and preserve both matrices even if they disagree.
 Check the timing concern before considering nested rules measurements.
 No new complete games.
+
+**ST73w.4 complete.** [Replication](../assessments/F4-E4-T1/turn-intervals/enumeration/repeat.jsonl).
+All 120 positions matched the first run on observed outcomes,
+worker frequencies and recorded enumeration paths and counts.
+Enumeration used 69.31 of 91.05 ms before evaluation (76.13%
+pooled, median 77.80%). Controller CPU differences remained
+positive in 18 of 24 comparisons for both modes. The medians
+were +23.25 ms active and +20.17 ms dormant. After subtracting
+the dormant difference the medians were +2.29 ms CPU and
+−5.32 ms wall. CPU differences in the final block were just
++0.36 ms active and +0.31 ms dormant.
+
+**Review.** All 71 offline tests passed. Reversing the launch
+sequence exchanged the two activation orders, but both experiments
+placed the enumeration build in the outer JVM positions. Neither
+the build nor the position can be isolated as the cause.
+
+**ST73w.5 selected for a position control.** Exchange the outer
+and inner JVM positions once using waitsB, enumerationB,
+enumerationA, waitsA in fresh homes. Preserve the same classes,
+positions and within-block activation orders as the repeat. Verify
+behavior and estimate the differences with the same sign convention.
+Stop after this fixed comparison, even if cost remains variable.

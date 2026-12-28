@@ -74,6 +74,36 @@ def compare(data):
                 beforeShare=dict(n=len(shares), minimum=min(shares), median=median(shares), maximum=max(shares)))
 
 
+def replication(original, repeat):
+    """Compare the same fixed positions across fresh JVMs without pooling their clocks."""
+    def behavior(rows):
+        by_position = {}
+        for record in rows:
+            turn = record["turn"]
+            key = turn["vm"], turn["seed"], turn["order"]
+            waits = record["waits"]
+            lists = record["enumeration"]
+            by_position[key] = (turn["defender"], turn["nextRandom"],
+                                waits and waits["evaluationsPerCall"],
+                                lists and (lists["shapeSha256"], lists["counts"]))
+        return by_position
+
+    first = compare(original)
+    second = compare(repeat)
+    if behavior(original) != behavior(repeat):
+        raise ValueError("fixed behavior changed across runs")
+    # paired_cost indexes block A then B. In the repeat, B ran first.
+    for clock in ("cpu", "wall"):
+        for group in second[clock].values():
+            a, b = group["firstBlockMedianMs"], group["secondBlockMedianMs"]
+            group.update(firstBlockMedianMs=b, secondBlockMedianMs=a)
+    return dict(original=first, repeat=second)
+
+
+def load_matrix(path):
+    return [json.loads(line) for line in read_closed(path)]
+
+
 if __name__ == "__main__":
     source = Path(sys.argv[1])
     if source.is_dir():
@@ -82,6 +112,8 @@ if __name__ == "__main__":
         with Path(sys.argv[2]).open("x") as out:
             for item in data:
                 print(json.dumps(item, separators=(",", ":")), file=out)
+    elif len(sys.argv) == 3:
+        result = replication(load_matrix(source), load_matrix(Path(sys.argv[2])))
     else:
-        result = compare(json.loads(line) for line in read_closed(source))
+        result = compare(load_matrix(source))
     print(json.dumps(result, indent=2))

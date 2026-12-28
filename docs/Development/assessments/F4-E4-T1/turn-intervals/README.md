@@ -638,3 +638,14 @@ The measured cost excludes writing the diagnostic files. CPU refers
 to the controller thread. Report active and dormant differences as
 well as their paired difference. A build effect shared by both modes
 can disappear in the paired difference.
+
+ST73w.4 repeats the same positions in new homes, retaining the
+compiled directories. Launch enumerationB, waitsB, waitsA,
+enumerationA. The two-file form below checks each matrix and
+matches every fixed position across runs. It reports the second
+file in B then A block order. The one-file form assumes A then B.
+Neither compares times between different seeds.
+
+```bash
+python3 -B enumeration_matrix.py enumeration/matrix.jsonl enumeration/repeat.jsonl
+```
