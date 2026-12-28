@@ -3863,3 +3863,57 @@ seats. No change to the production child or timers.
 **Review.** The fixed positions cannot establish the cost distribution
 in Commander. Proceed to ST73t.2 only, keeping the original receipt
 even if worker evidence is incomplete. No retry or second assignment.
+
+**ST73t.2 complete.** [Verified timing report](../assessments/F4-E4-T1/turn-intervals/worker-20-2.json).
+Both fresh development games finished normally on turn 38 with
+seat 1 winning. The pair exhausted the selected two launches.
+
+| 20/2 candidate | Gameplay | Launch to reap | Priority calls | Search returns | Rollouts | Decided by rollouts |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Stock | 134.63 s | 144.92 s | 1,821 | 25 | 44 | 12 |
+| Recorded | 129.22 s | 140.16 s | 1,889 | 20 | 32 | 9 |
+
+Cumulative search results first differed at the turn 10 opening.
+Availability matched on 34 of 39 snapshots. Seat 3 first recorded
+MAIN_PAUSED on turn 29 in the marked arm where stock had an extra
+search return. The marked game also had six REACTIVE_PAUSED skips
+on turn 31. Cumulative priority counts first differed at the turn
+36 opening. These paths cannot measure instrumentation overhead.
+
+All 1,657 recorded evaluation workers returned normally. There
+were no interrupted waits or cancellations here. Interruption is
+covered by the separate fixture. The 27 turns without picker
+activity consumed 68.84 s, including 56.46 s across 1,302 priority
+calls. Each of 1,158 calls started one worker. The other 144
+started none, including the longest call (827 ms on turn 38).
+
+| Acting seat | Calls | Workers | Priority | Launch | Wait | Other controller time | Call p95 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 358 | 285 | 16.13 s | 0.22 s | 2.12 s | 13.74 s | 161 ms |
+| 2 | 340 | 300 | 13.01 s | 0.19 s | 1.16 s | 11.60 s | 153 ms |
+| 3 | 250 | 250 | 14.97 s | 0.20 s | 3.14 s | 11.59 s | 208 ms |
+| 4 | 354 | 323 | 12.35 s | 0.18 s | 0.68 s | 11.43 s | 139 ms |
+
+Preparation accounts for a further 0.22 s overall. Launch was
+0.79 s (1.39%) and waiting 7.09 s (12.56%). Worker execution
+overlapped 96.02% of waiting. The fixed-position launch share
+of 24.56% did not carry over to this game. The remaining 48.36 s
+(85.66%) includes direct controller work and scheduling. Choosing
+a land consumed 1.57 s within priority. Keep all nested times
+separate. Neither a thread pool nor longer deadlines are justified
+by this sample.
+
+**Review.** Both native receipts, progress and observed clocks
+reconciled. The benchmark suite ran 162 tests with two skipped.
+The largest gap is now the position of time outside evaluation.
+Prioritize ST73u over another pair. Preserve the original campaign,
+development seed count and budgets.
+
+### ST73u · Locate remaining controller time
+
+**Selected for offline analysis.** Split ST73t's remaining time
+on turns without search before, between and after evaluations,
+inside cancellation handling and on calls with no evaluation.
+Reconcile the existing land intervals separately without counting
+them twice. Check the busiest turns and seats before proposing
+any new instrumentation. No more games selected.

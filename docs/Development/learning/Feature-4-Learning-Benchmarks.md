@@ -2473,7 +2473,8 @@ play. No cache or heuristic change selected.
 [ST73s.1 complete for fixed worker timing](Commander-Runner-Qualification.md#st73s--original-controller-and-evaluation-worker-timing).
 ST73s.2 and ST73s.3 complete for interval accounting, fixed behavior and cost.
 ST73s.4 complete for offline wait attribution.
-[ST73t.1 preflight complete](Commander-Runner-Qualification.md#st73t--commander-evaluation-worker-timing). ST73t.2 limited to one new 20/2 pair.
+[ST73t complete for one Commander pair](Commander-Runner-Qualification.md#st73t--commander-evaluation-worker-timing).
+[ST73u selected for offline controller timing](Commander-Runner-Qualification.md#st73u--locate-remaining-controller-time). No further games selected.
 Four turns with no picker calls in the
 ST5d.2a workload probe consumed 66.89 seconds. Reconcile phase
 intervals with native turn durations and separate priority sessions,

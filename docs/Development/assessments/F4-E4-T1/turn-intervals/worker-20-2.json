@@ -1,0 +1,686 @@
+{
+  "reference": {
+    "planDigest": "9d03bc39b26d03c4568e72f7a8c4ed9335569e87c859b907bac561d91f0febdd",
+    "progressSha256": "bb21952e6253b665ef781167e5fea94eaef417eb3f271b2b1b702d02c3a35c93",
+    "childSha256": "91e8176ab9e72199bc3cb9e52029ac70d95e3fa67ec6560de37a43e1df7fe04c",
+    "result": {
+      "id": "20/2/candidate",
+      "status": "NORMAL",
+      "startingSeat": 3,
+      "winnerSeat": 1,
+      "outcome": "WIN"
+    },
+    "nativeMatchNanos": 134632828388,
+    "turns": 38,
+    "priorityCalls": 1821,
+    "launchToReapSeconds": 144.9173196769989,
+    "childCpuSeconds": 223.250185,
+    "returnedReasons": {
+      "hold": 6,
+      "kept-heuristic": 5,
+      "no-time": 5,
+      "override": 1,
+      "too-slow": 8
+    },
+    "search": {
+      "started": 25,
+      "returned": 25,
+      "rollouts": 44,
+      "decidedByRollouts": 12
+    },
+    "noPickerTurns": 26,
+    "noPickerNanos": 54834724927
+  },
+  "capture": {
+    "planDigest": "d6b5cd60b38ed2d673da0070f6ffb08d91a55841845da62fd742e85a8cb15ec7",
+    "progressSha256": "2042f040c72b0d303a3390ac4694bc262fa51e189ebe1af0e399acd70dbb21b5",
+    "childSha256": "16a8f7bbdbec65a9d1d88f86d233c7564ed128bc0f3b572f3e38830a13915257",
+    "result": {
+      "id": "20/2/candidate",
+      "status": "NORMAL",
+      "startingSeat": 3,
+      "winnerSeat": 1,
+      "outcome": "WIN"
+    },
+    "nativeMatchNanos": 129219190896,
+    "turns": 38,
+    "priorityCalls": 1889,
+    "launchToReapSeconds": 140.16231162299664,
+    "childCpuSeconds": 208.30502099999998,
+    "returnedReasons": {
+      "hold": 4,
+      "kept-heuristic": 4,
+      "no-time": 1,
+      "override": 1,
+      "too-slow": 10
+    },
+    "search": {
+      "started": 20,
+      "returned": 20,
+      "rollouts": 32,
+      "decidedByRollouts": 9
+    },
+    "noPickerTurns": 27,
+    "noPickerNanos": 68835545165,
+    "edgesSha256": "2328ea5a24bbede67c9dda63cf144f64fc97871cb32eeb4f7696b1f94c6aa8bb",
+    "boundaries": 8758,
+    "beforeFirstTurnNanos": 1000782343,
+    "allTurns": {
+      "turns": 38,
+      "elapsedNanos": 128218408553,
+      "callsBySeat": [
+        507,
+        487,
+        397,
+        498
+      ],
+      "activityNanos": {
+        "residual": 1841764162,
+        "state": 6189485512,
+        "priority": 109915068624,
+        "play": 1850225641,
+        "attack": 5174425472,
+        "stack": 3178630515,
+        "block": 68808627
+      },
+      "phaseNanos": {
+        "transition": 43362749,
+        "UNTAP": 142812467,
+        "UPKEEP": 8082867704,
+        "DRAW": 11075791136,
+        "MAIN1": 29194323153,
+        "COMBAT_BEGIN": 8902917900,
+        "COMBAT_DECLARE_ATTACKERS": 23821905394,
+        "COMBAT_DECLARE_BLOCKERS": 2953095209,
+        "COMBAT_FIRST_STRIKE_DAMAGE": 659140883,
+        "COMBAT_DAMAGE": 2760921346,
+        "COMBAT_END": 6460785919,
+        "MAIN2": 24114764487,
+        "END_OF_TURN": 9843383245,
+        "CLEANUP": 162336961
+      },
+      "priorityNanosBySeat": [
+        25851631073,
+        21466625845,
+        41622372360,
+        20974439346
+      ],
+      "landWithinPriorityNanos": 1877146733,
+      "pickerWithinPriorityNanos": 12484132174
+    },
+    "noPicker": {
+      "turns": 27,
+      "elapsedNanos": 68835545165,
+      "callsBySeat": [
+        358,
+        340,
+        250,
+        354
+      ],
+      "activityNanos": {
+        "residual": 1271969972,
+        "state": 4063380343,
+        "priority": 56459320479,
+        "play": 1157861008,
+        "attack": 3663416667,
+        "stack": 2176944676,
+        "block": 42652020
+      },
+      "phaseNanos": {
+        "transition": 30439807,
+        "UNTAP": 89477264,
+        "UPKEEP": 4990683504,
+        "DRAW": 4190914808,
+        "MAIN1": 14638448618,
+        "COMBAT_BEGIN": 5331579578,
+        "COMBAT_DECLARE_ATTACKERS": 12800053235,
+        "COMBAT_DECLARE_BLOCKERS": 2010799692,
+        "COMBAT_FIRST_STRIKE_DAMAGE": 650738934,
+        "COMBAT_DAMAGE": 1608519938,
+        "COMBAT_END": 4087081694,
+        "MAIN2": 12625762292,
+        "END_OF_TURN": 5671028994,
+        "CLEANUP": 110016807
+      },
+      "priorityNanosBySeat": [
+        16129606426,
+        13011647676,
+        14970029956,
+        12348036421
+      ],
+      "landWithinPriorityNanos": 1567951350,
+      "pickerWithinPriorityNanos": 0
+    },
+    "longestNoPicker": {
+      "phases": [
+        [
+          "transition",
+          1260239
+        ],
+        [
+          "UNTAP",
+          6128766
+        ],
+        [
+          "UPKEEP",
+          705467103
+        ],
+        [
+          "DRAW",
+          526898878
+        ],
+        [
+          "MAIN1",
+          1400415399
+        ],
+        [
+          "COMBAT_BEGIN",
+          575741530
+        ],
+        [
+          "COMBAT_DECLARE_ATTACKERS",
+          2620468005
+        ],
+        [
+          "COMBAT_DECLARE_BLOCKERS",
+          524019208
+        ],
+        [
+          "COMBAT_FIRST_STRIKE_DAMAGE",
+          525784687
+        ],
+        [
+          "COMBAT_DAMAGE",
+          585166695
+        ],
+        [
+          "COMBAT_END",
+          508836969
+        ],
+        [
+          "MAIN2",
+          4293512857
+        ],
+        [
+          "END_OF_TURN",
+          1116440060
+        ],
+        [
+          "CLEANUP",
+          5249269
+        ]
+      ],
+      "activity": {
+        "residual": 61453853,
+        "state": 366473131,
+        "priority": 12343866354,
+        "play": 98092054,
+        "stack": 189674687,
+        "attack": 325939240,
+        "block": 9890346
+      },
+      "landWithinPriority": 5632339,
+      "priorityNanosBySeat": [
+        3255025702,
+        2647307987,
+        3753292469,
+        2688240196
+      ],
+      "turn": 31,
+      "activeSeat": 1,
+      "calls": [
+        26,
+        22,
+        22,
+        22
+      ],
+      "entries": {
+        "state": 92,
+        "priority": 92,
+        "play": 5,
+        "stack": 10,
+        "land": 1,
+        "attack": 1,
+        "block": 1
+      },
+      "writeNanos": 769155,
+      "elapsedNanos": 13395389665,
+      "noPicker": true,
+      "pickerNanosBySeat": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "slot": "20/2/candidate",
+  "waitsSha256": "f32ee29d0bbeb6f297e6823c3d1fa8def889fcdeb12e1714834226efa9634da9",
+  "workers": {
+    "allTurns": {
+      "priorityNanos": 109915068624,
+      "controllerNanos": {
+        "other": 94669603280,
+        "prepare": 363309201,
+        "launch": 1053170286,
+        "wait": 13828985857,
+        "cancel": 0
+      },
+      "workerNanos": 13420781140,
+      "getNanos": {
+        "before": 227871740,
+        "during": 13410551165,
+        "after": 190562952,
+        "neverEntered": 0
+      },
+      "getOutcomes": {
+        "RETURNED": 1657
+      },
+      "workerOutcomes": {
+        "returned": 1657
+      },
+      "evaluationsPerCall": {
+        "0": 232,
+        "1": 1657
+      },
+      "priority": {
+        "calls": 1889,
+        "totalNanos": 109915068624,
+        "medianNanos": 6766700,
+        "p95Nanos": 189293459,
+        "maxNanos": 1405264012
+      },
+      "withoutWorker": {
+        "calls": 232,
+        "totalNanos": 10254762804,
+        "medianNanos": 4159040,
+        "p95Nanos": 178964195,
+        "maxNanos": 916608990
+      },
+      "withWorker": {
+        "calls": 1657,
+        "totalNanos": 99660305820,
+        "medianNanos": 7877816,
+        "p95Nanos": 191205066,
+        "maxNanos": 1405264012
+      },
+      "longest": {
+        "turn": 25,
+        "ordinal": 39,
+        "seat": 3,
+        "evaluations": 1,
+        "priorityNanos": 1405264012,
+        "controllerNanos": {
+          "prepare": 6456754,
+          "launch": 102378,
+          "wait": 177576347,
+          "cancel": 0,
+          "other": 1221128533
+        },
+        "workerNanos": 177318065,
+        "getNanos": {
+          "before": 59250,
+          "during": 177318065,
+          "after": 199032,
+          "neverEntered": 0
+        },
+        "getOutcomes": {
+          "RETURNED": 1
+        },
+        "workerOutcomes": {
+          "returned": 1
+        }
+      }
+    },
+    "noPicker": {
+      "priorityNanos": 56459320479,
+      "controllerNanos": {
+        "other": 48363248319,
+        "prepare": 221243942,
+        "launch": 785007462,
+        "wait": 7089820756,
+        "cancel": 0
+      },
+      "workerNanos": 6816230517,
+      "getNanos": {
+        "before": 155065540,
+        "during": 6807979216,
+        "after": 126776000,
+        "neverEntered": 0
+      },
+      "getOutcomes": {
+        "RETURNED": 1158
+      },
+      "workerOutcomes": {
+        "returned": 1158
+      },
+      "evaluationsPerCall": {
+        "0": 144,
+        "1": 1158
+      },
+      "priority": {
+        "calls": 1302,
+        "totalNanos": 56459320479,
+        "medianNanos": 6271561,
+        "p95Nanos": 164181228,
+        "maxNanos": 826576045
+      },
+      "withoutWorker": {
+        "calls": 144,
+        "totalNanos": 4534243615,
+        "medianNanos": 4466330,
+        "p95Nanos": 114012152,
+        "maxNanos": 826576045
+      },
+      "withWorker": {
+        "calls": 1158,
+        "totalNanos": 51925076864,
+        "medianNanos": 6583872,
+        "p95Nanos": 166145381,
+        "maxNanos": 443336123
+      },
+      "longest": {
+        "turn": 38,
+        "ordinal": 31,
+        "seat": 1,
+        "evaluations": 0,
+        "priorityNanos": 826576045,
+        "controllerNanos": {
+          "other": 826576045
+        },
+        "workerNanos": 0,
+        "getNanos": {},
+        "getOutcomes": {},
+        "workerOutcomes": {}
+      }
+    },
+    "noPickerBySeat": {
+      "1": {
+        "priorityNanos": 16129606426,
+        "controllerNanos": {
+          "prepare": 60958061,
+          "launch": 216110997,
+          "wait": 2115398153,
+          "cancel": 0,
+          "other": 13737139215
+        },
+        "workerNanos": 2031493948,
+        "getNanos": {
+          "before": 44624712,
+          "during": 2025517083,
+          "after": 45256358,
+          "neverEntered": 0
+        },
+        "getOutcomes": {
+          "RETURNED": 285
+        },
+        "workerOutcomes": {
+          "returned": 285
+        },
+        "evaluationsPerCall": {
+          "0": 73,
+          "1": 285
+        },
+        "priority": {
+          "calls": 358,
+          "totalNanos": 16129606426,
+          "medianNanos": 11231529,
+          "p95Nanos": 160744002,
+          "maxNanos": 826576045
+        },
+        "withoutWorker": {
+          "calls": 73,
+          "totalNanos": 2939378664,
+          "medianNanos": 5722509,
+          "p95Nanos": 114196735,
+          "maxNanos": 826576045
+        },
+        "withWorker": {
+          "calls": 285,
+          "totalNanos": 13190227762,
+          "medianNanos": 13470646,
+          "p95Nanos": 164711910,
+          "maxNanos": 292684492
+        },
+        "longest": {
+          "turn": 38,
+          "ordinal": 31,
+          "seat": 1,
+          "evaluations": 0,
+          "priorityNanos": 826576045,
+          "controllerNanos": {
+            "other": 826576045
+          },
+          "workerNanos": 0,
+          "getNanos": {},
+          "getOutcomes": {},
+          "workerOutcomes": {}
+        }
+      },
+      "2": {
+        "priorityNanos": 13011647676,
+        "controllerNanos": {
+          "other": 11598958212,
+          "prepare": 63957511,
+          "launch": 190465957,
+          "wait": 1158265996,
+          "cancel": 0
+        },
+        "workerNanos": 1096543537,
+        "getNanos": {
+          "before": 36792342,
+          "during": 1096478680,
+          "after": 24994974,
+          "neverEntered": 0
+        },
+        "getOutcomes": {
+          "RETURNED": 300
+        },
+        "workerOutcomes": {
+          "returned": 300
+        },
+        "evaluationsPerCall": {
+          "0": 40,
+          "1": 300
+        },
+        "priority": {
+          "calls": 340,
+          "totalNanos": 13011647676,
+          "medianNanos": 4807438,
+          "p95Nanos": 152941429,
+          "maxNanos": 443336123
+        },
+        "withoutWorker": {
+          "calls": 40,
+          "totalNanos": 521635548,
+          "medianNanos": 1776761,
+          "p95Nanos": 106483344,
+          "maxNanos": 109149399
+        },
+        "withWorker": {
+          "calls": 300,
+          "totalNanos": 12490012128,
+          "medianNanos": 5748704,
+          "p95Nanos": 156546189,
+          "maxNanos": 443336123
+        },
+        "longest": {
+          "turn": 28,
+          "ordinal": 98,
+          "seat": 2,
+          "evaluations": 1,
+          "priorityNanos": 443336123,
+          "controllerNanos": {
+            "prepare": 145819,
+            "launch": 323584,
+            "wait": 331255109,
+            "cancel": 0,
+            "other": 111611611
+          },
+          "workerNanos": 330994439,
+          "getNanos": {
+            "before": 216424,
+            "during": 330994439,
+            "after": 44246,
+            "neverEntered": 0
+          },
+          "getOutcomes": {
+            "RETURNED": 1
+          },
+          "workerOutcomes": {
+            "returned": 1
+          }
+        }
+      },
+      "3": {
+        "priorityNanos": 14970029956,
+        "controllerNanos": {
+          "prepare": 42034055,
+          "launch": 198616909,
+          "wait": 3135709877,
+          "cancel": 0,
+          "other": 11593669115
+        },
+        "workerNanos": 3063823324,
+        "getNanos": {
+          "before": 42588488,
+          "during": 3061613745,
+          "after": 31507644,
+          "neverEntered": 0
+        },
+        "getOutcomes": {
+          "RETURNED": 250
+        },
+        "workerOutcomes": {
+          "returned": 250
+        },
+        "evaluationsPerCall": {
+          "1": 250
+        },
+        "priority": {
+          "calls": 250,
+          "totalNanos": 14970029956,
+          "medianNanos": 6413750,
+          "p95Nanos": 208196085,
+          "maxNanos": 370199118
+        },
+        "withoutWorker": {
+          "calls": 0,
+          "totalNanos": 0,
+          "medianNanos": null,
+          "p95Nanos": null,
+          "maxNanos": null
+        },
+        "withWorker": {
+          "calls": 250,
+          "totalNanos": 14970029956,
+          "medianNanos": 6413750,
+          "p95Nanos": 208196085,
+          "maxNanos": 370199118
+        },
+        "longest": {
+          "turn": 34,
+          "ordinal": 77,
+          "seat": 3,
+          "evaluations": 1,
+          "priorityNanos": 370199118,
+          "controllerNanos": {
+            "prepare": 84364,
+            "launch": 269950,
+            "wait": 196124031,
+            "cancel": 0,
+            "other": 173720773
+          },
+          "workerNanos": 195954170,
+          "getNanos": {
+            "before": 117725,
+            "during": 195954170,
+            "after": 52136,
+            "neverEntered": 0
+          },
+          "getOutcomes": {
+            "RETURNED": 1
+          },
+          "workerOutcomes": {
+            "returned": 1
+          }
+        }
+      },
+      "4": {
+        "priorityNanos": 12348036421,
+        "controllerNanos": {
+          "other": 11433481777,
+          "prepare": 54294315,
+          "launch": 179813599,
+          "wait": 680446730,
+          "cancel": 0
+        },
+        "workerNanos": 624369708,
+        "getNanos": {
+          "before": 31059998,
+          "during": 624369708,
+          "after": 25017024,
+          "neverEntered": 0
+        },
+        "getOutcomes": {
+          "RETURNED": 323
+        },
+        "workerOutcomes": {
+          "returned": 323
+        },
+        "evaluationsPerCall": {
+          "0": 31,
+          "1": 323
+        },
+        "priority": {
+          "calls": 354,
+          "totalNanos": 12348036421,
+          "medianNanos": 5705481,
+          "p95Nanos": 138840073,
+          "maxNanos": 195482445
+        },
+        "withoutWorker": {
+          "calls": 31,
+          "totalNanos": 1073229403,
+          "medianNanos": 4466330,
+          "p95Nanos": 117266858,
+          "maxNanos": 183752634
+        },
+        "withWorker": {
+          "calls": 323,
+          "totalNanos": 11274807018,
+          "medianNanos": 5757913,
+          "p95Nanos": 138840073,
+          "maxNanos": 195482445
+        },
+        "longest": {
+          "turn": 31,
+          "ordinal": 266,
+          "seat": 4,
+          "evaluations": 1,
+          "priorityNanos": 195482445,
+          "controllerNanos": {
+            "prepare": 120735,
+            "launch": 277732,
+            "wait": 5424793,
+            "cancel": 0,
+            "other": 189659185
+          },
+          "workerNanos": 3343780,
+          "getNanos": {
+            "before": 70971,
+            "during": 3343780,
+            "after": 2010042,
+            "neverEntered": 0
+          },
+          "getOutcomes": {
+            "RETURNED": 1
+          },
+          "workerOutcomes": {
+            "returned": 1
+          }
+        }
+      }
+    }
+  }
+}
