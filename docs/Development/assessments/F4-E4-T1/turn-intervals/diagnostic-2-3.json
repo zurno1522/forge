@@ -1,0 +1,259 @@
+{
+  "reference": {
+    "planDigest": "7885b70bae810a7226d7eee1eb2698ec8c7d3310fdc82f392825d4a6e3cd23b1",
+    "progressSha256": "d2270be993e32eb30767eb011a0627a993a485dba17c93674df574afbab5a006",
+    "childSha256": "0a4ae3a2371e7e8276d120884e2d7a611da62e8c06f65883436ab79f9781251f",
+    "result": {
+      "id": "2/3/candidate",
+      "status": "NORMAL",
+      "startingSeat": 1,
+      "winnerSeat": 2,
+      "outcome": "WIN"
+    },
+    "nativeMatchNanos": 58611347015,
+    "turns": 51,
+    "priorityCalls": 2372,
+    "launchToReapSeconds": 68.63224023699877,
+    "childCpuSeconds": 132.01907,
+    "returnedReasons": {
+      "heuristic-unsimulatable": 1,
+      "hold": 3,
+      "kept-heuristic": 15,
+      "no-time": 2,
+      "override": 7,
+      "too-slow": 5
+    },
+    "search": {
+      "started": 33,
+      "returned": 33,
+      "rollouts": 74,
+      "decidedByRollouts": 25
+    },
+    "noPickerTurns": 37,
+    "noPickerNanos": 27501400549
+  },
+  "capture": {
+    "planDigest": "4a1a83e8934f87fdb56134447b724b075da8ed6114dee4791d5fe4f6bb5b35c5",
+    "progressSha256": "b15b45b98523760fa078085fdc51f17f6714c32d0a701542a1a4fdf795deabcb",
+    "childSha256": "18b4c85c2fa3d3a2186f1ca2c8a101bc1122140e9031ed9310e3a6fb87b0b880",
+    "result": {
+      "id": "2/3/candidate",
+      "status": "NORMAL",
+      "startingSeat": 1,
+      "winnerSeat": 1,
+      "outcome": "WIN"
+    },
+    "nativeMatchNanos": 62461896245,
+    "turns": 48,
+    "priorityCalls": 2253,
+    "launchToReapSeconds": 72.26587633500094,
+    "childCpuSeconds": 139.708145,
+    "returnedReasons": {
+      "hold": 2,
+      "kept-heuristic": 8,
+      "no-time": 1,
+      "override": 6,
+      "target-override": 1,
+      "too-slow": 12
+    },
+    "search": {
+      "started": 30,
+      "returned": 30,
+      "rollouts": 52,
+      "decidedByRollouts": 17
+    },
+    "noPickerTurns": 35,
+    "noPickerNanos": 30580010039,
+    "edgesSha256": "c34c8c6159ced6650b3f871b9bcd37a1ea3a6df7cefd1f6678dcab7940557743",
+    "boundaries": 10419,
+    "beforeFirstTurnNanos": 1655745876,
+    "allTurns": {
+      "turns": 48,
+      "elapsedNanos": 60806150369,
+      "callsBySeat": [
+        580,
+        564,
+        569,
+        540
+      ],
+      "activityNanos": {
+        "residual": 2380873689,
+        "state": 4862864995,
+        "priority": 44823585762,
+        "play": 2322268551,
+        "attack": 3126489661,
+        "stack": 3181812776,
+        "block": 108254935
+      },
+      "phaseNanos": {
+        "transition": 70343811,
+        "UNTAP": 192806044,
+        "UPKEEP": 2351838923,
+        "DRAW": 2817992287,
+        "MAIN1": 23068511031,
+        "COMBAT_BEGIN": 2992494452,
+        "COMBAT_DECLARE_ATTACKERS": 6027380540,
+        "COMBAT_DECLARE_BLOCKERS": 675588188,
+        "COMBAT_FIRST_STRIKE_DAMAGE": 52326983,
+        "COMBAT_DAMAGE": 823733824,
+        "COMBAT_END": 1987728193,
+        "MAIN2": 15573666843,
+        "END_OF_TURN": 3977530758,
+        "CLEANUP": 194208492
+      },
+      "priorityNanosBySeat": [
+        7121630779,
+        5915397164,
+        4838208329,
+        26948349490
+      ],
+      "landWithinPriorityNanos": 1907632445,
+      "pickerWithinPriorityNanos": 16368157832
+    },
+    "noPicker": {
+      "turns": 35,
+      "elapsedNanos": 30580010039,
+      "callsBySeat": [
+        435,
+        418,
+        425,
+        368
+      ],
+      "activityNanos": {
+        "residual": 1839298787,
+        "state": 3476643203,
+        "priority": 18689796159,
+        "play": 1740520047,
+        "attack": 2312821455,
+        "stack": 2424739227,
+        "block": 96191161
+      },
+      "phaseNanos": {
+        "transition": 56239901,
+        "UNTAP": 139536997,
+        "UPKEEP": 1854751705,
+        "DRAW": 2374483600,
+        "MAIN1": 7208385597,
+        "COMBAT_BEGIN": 1596037564,
+        "COMBAT_DECLARE_ATTACKERS": 4562446707,
+        "COMBAT_DECLARE_BLOCKERS": 518349491,
+        "COMBAT_FIRST_STRIKE_DAMAGE": 42849132,
+        "COMBAT_DAMAGE": 639311836,
+        "COMBAT_END": 1361539252,
+        "MAIN2": 7174653881,
+        "END_OF_TURN": 2917767579,
+        "CLEANUP": 133656797
+      },
+      "priorityNanosBySeat": [
+        5404421033,
+        4719003872,
+        3691862444,
+        4874508810
+      ],
+      "landWithinPriorityNanos": 728746473,
+      "pickerWithinPriorityNanos": 0
+    },
+    "longestNoPicker": {
+      "phases": [
+        [
+          "transition",
+          2338271
+        ],
+        [
+          "UNTAP",
+          5793605
+        ],
+        [
+          "UPKEEP",
+          117415151
+        ],
+        [
+          "DRAW",
+          112320904
+        ],
+        [
+          "MAIN1",
+          146315436
+        ],
+        [
+          "COMBAT_BEGIN",
+          167539732
+        ],
+        [
+          "COMBAT_DECLARE_ATTACKERS",
+          915343043
+        ],
+        [
+          "COMBAT_DECLARE_BLOCKERS",
+          158466262
+        ],
+        [
+          "COMBAT_FIRST_STRIKE_DAMAGE",
+          733372
+        ],
+        [
+          "COMBAT_DAMAGE",
+          170140055
+        ],
+        [
+          "COMBAT_END",
+          132055601
+        ],
+        [
+          "MAIN2",
+          1215887601
+        ],
+        [
+          "END_OF_TURN",
+          302615749
+        ],
+        [
+          "CLEANUP",
+          4630553
+        ]
+      ],
+      "activity": {
+        "residual": 74359683,
+        "state": 189357815,
+        "priority": 2244918333,
+        "attack": 691843966,
+        "stack": 128699695,
+        "block": 44955236,
+        "play": 77460607
+      },
+      "landWithinPriority": 5603701,
+      "priorityNanosBySeat": [
+        248583024,
+        156016291,
+        166159467,
+        1674159551
+      ],
+      "turn": 45,
+      "activeSeat": 1,
+      "calls": [
+        19,
+        16,
+        16,
+        16
+      ],
+      "entries": {
+        "state": 67,
+        "priority": 67,
+        "land": 2,
+        "attack": 1,
+        "stack": 6,
+        "block": 1,
+        "play": 3
+      },
+      "writeNanos": 1885817,
+      "elapsedNanos": 3451595335,
+      "noPicker": true,
+      "pickerNanosBySeat": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

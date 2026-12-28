@@ -330,3 +330,11 @@ activity. Each accounts for the entire duration since the first
 turn opened. The noPicker subset includes only turns with no
 search, as defined in ST73a. All times include waits on other
 threads. Child CPU includes startup and all JVM workers.
+
+For the second pair use the [reversed preflight](reverse-review.json)
+and its own root containing both arms. Capture ran first. Only
+the two home paths changed between the pairs.
+
+```bash
+python3 -B diagnostic.py "$REVERSE" 2/3/candidate reverse-review.json | diff - diagnostic-2-3.json
+```

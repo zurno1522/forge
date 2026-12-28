@@ -3533,3 +3533,38 @@ turn tests passed. Retain the caveat about elapsed variation.
 Select the planned reversed 2/3 pair under ST73n, capture first
 with fresh homes. ST73o owns the next offline check of priority
 call concentration by seat and phase using existing edges.
+
+**2/3 complete.** [Reversed pair](../assessments/F4-E4-T1/turn-intervals/diagnostic-2-3.json).
+The capture game took 62.46 s over 48 turns, with seat 1 winning.
+Stock took 58.61 s over 51 turns, with seat 2 winning. All 10,419
+boundaries reconciled. Capture returned 30 searches with 17 decided
+by rollouts. Stock returned 33 with 25 decided by rollouts. The
+12 too-slow returns in capture versus five in stock are path-specific.
+
+**Divergence review.** The first search counter difference was
+on turn 8. Both land selections succeeded. Stock scored two
+rollouts and kept the heuristic while capture returned too-slow
+after one. On turn 12 the first nonland MAIN search in stock
+selected an override and played it. Capture held and passed.
+The availability records first differed on this turn and
+cumulative priority counts first differed on turn 14. These
+snapshots cannot identify the first hidden state difference
+or establish that the recorder caused a different winner.
+
+Of 30.58 s in 35 turns without Monte Carlo, 18.69 s was
+priority, including 0.73 s in land choice. The longest of
+those turns was turn 45, with 2.25 s in priority out of
+3.45 s total. This confirms the priority focus on two different
+paths. Keep both diagnostics separate. All four games closed
+normally. No extra runs or retries. The effect of recording on
+deadline-sensitive paths remains unresolved. ST73p owns a
+read-only review of the timing differences at comparable calls
+before any broader use of the probe.
+
+### ST73o · Priority call concentration
+
+**Selected for offline analysis.** Use only the two verified
+capture games and only turns with no picker activity. Measure
+call duration by acting seat and phase, identify the slowest
+calls, and check how much time is concentrated in a few calls.
+Validate count and duration against the existing partitions.
