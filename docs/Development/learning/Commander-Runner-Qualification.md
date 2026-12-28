@@ -3718,3 +3718,41 @@ hook. The alternative of adjusting the search policy addresses
 a different question under F4-E4-T5. No additional evidence
 from the four completed games can assign exact worker waits
 or evaluate the counterfactual rollout.
+
+### ST73s · Original controller and evaluation worker timing
+
+**Selected under F4-E4-T1-ST73.** Qualify a disposable measurement
+on fixed positions after the ST73q design review. Keep the four
+completed Commander games and all gameplay limits unchanged.
+No additional campaigns, production hooks or policy changes.
+
+* ST73s.1 captures original evaluation preparation, Future.get
+  and cancellation with priority ownership. Observe worker entry,
+  completion and outcome independently. Reject incomplete evidence.
+  Test isolation, repeated evaluations and interruption.
+* ST73s.2 reconciles the clocks with native progress and priority
+  calls. Verify fixed positions with and without Monte Carlo and
+  test missing or inconsistent measurements.
+* ST73s.3 compares recording cost and fixed behavior against the
+  previous temporary build, including order and random state.
+  Review limitations before any live use.
+
+**ST73s.1 complete.** [Fixed wait capture](../assessments/F4-E4-T1/turn-intervals/README.md#fixed-evaluation-waits).
+The generator leaves the original child, source tree, shared
+deadline expression and exception paths intact. The original
+thread binds each evaluation to an open priority record. The
+worker receives only a scalar timing object. Preparation begins
+before sorting a nonempty list. Launch and get are separate.
+Cancellation covers the native cancel and join path. Worker
+timestamps cover the callable body to its outcome marker.
+
+**Review.** Five TestNG cases passed. The native interruption test
+executed two evaluations under one priority call. The first get
+returned. The second was interrupted and its worker terminated
+during cancellation. A live worker after join or missing worker
+completion prevented publication. Copies and other caller threads
+were ignored. Two further native V11 fixtures passed. Each had
+83 original priority calls with 25 evaluations without search
+and 23 with search. The writer caps evaluations at 8,192 for
+the fixture. ST73s.2 must independently reconcile these intervals
+and exclude overlapping worker time from the controller total.

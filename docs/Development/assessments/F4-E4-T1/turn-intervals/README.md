@@ -382,3 +382,39 @@ from missing order, independent of statistical confidence.
 python3 -B skip_bounds.py "$PAIR/capture" diagnostic-20-2.json | diff - bounds-20-2.json
 python3 -B skip_bounds.py "$REVERSE/capture" diagnostic-2-3.json | diff - bounds-2-3.json
 ```
+
+## Fixed evaluation waits
+
+ST73s uses a separate temporary generator. Run from the repository
+root with JDK 21 and the same absolute desktop test classpath CP,
+including Mockito. The generator modifies only temporary copies
+of the ST73k classes. It excludes the live child.
+
+```bash
+set -eu
+U="$PWD/docs/Development/assessments/F4-E4-T1/turn-intervals"
+TMP=$(mktemp -d)
+python3 -B "$U/waits/prepare.py" "$TMP/src"
+javac -J-Xmx1g --release 17 -proc:none -cp "$CP" -d "$TMP/classes" \
+    "$TMP/src/"*.java "$U/waits/"*.java "$U/capture/TurnFixture.java" "$U/capture/CaptureIsolation.java"
+mkdir "$TMP/tests"
+(cd forge-gui-desktop && timeout 240 java -Xmx1g -Djava.awt.headless=true \
+    -Duser.home="$TMP/tests/home" -Dstudy.dir="$TMP/tests" -cp "$TMP/classes:$CP" \
+    org.testng.TestNG -d "$TMP/tests/results" \
+    -testclass forge.view.WaitProbeTest,forge.view.CaptureIsolation,forge.view.TurnFixture)
+```
+
+The interruption test deliberately interrupts the caller inside
+the native Future.get path. Forge prints the caught exception.
+Require all five tests to pass. The file waits.txt starts with
+WAITS, the SHA-256 of edges.txt and the priority and evaluation
+counts. P rows hold turn, entering priority ordinal, seat and
+evaluation count, including zero. Each E row gives worker thread,
+preparation start, launch, wait start and end, get outcome,
+cancellation start and end, interrupted join flag, worker entry
+and exit, and native worker outcome (1 returned, 2 expired, 3 threw).
+All timestamps use the same match-relative monotonic ns clock.
+Absent intervals use −1 at both ends. A cancelled task that never
+entered the worker uses outcome 0. Live workers at the join check
+invalidate the capture. The native worker outcome describes the
+evaluation body and can differ from the caller's get outcome.
