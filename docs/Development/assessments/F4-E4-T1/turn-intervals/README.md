@@ -658,3 +658,29 @@ minus wait-only. Compare with the original using the same checks.
 ```bash
 python3 -B enumeration_matrix.py enumeration/matrix.jsonl enumeration/swap.jsonl
 ```
+
+## Within-build enumeration controls
+
+ST73x reuses the ST73w probe in a disposable fixed build. Each turn
+gets a new capture. A constructor argument controls whether it allocates
+an EnumerationCapture, records list timings and exports enumeration.txt.
+Turn and worker recording stay active. The second build includes just
+the turn and wait probes. Use JDK 21 on PATH, Bash and the absolute
+desktop test classpath CP as for ST73w. Run from the repository root.
+
+```bash
+set -eu
+U="$PWD/docs/Development/assessments/F4-E4-T1/turn-intervals"
+TMP=$(mktemp -d)
+export CP
+bash "$U/toggle/run.sh" "$TMP" build
+bash "$U/toggle/run.sh" "$TMP" smoke
+python3 -B "$U/toggle_check.py" "$TMP"
+```
+
+The two smoke JVMs run three copies of the same position each.
+The first JVM alternates on, off, on. The second has no enumeration
+probe. Compare the event sequence and next random value, verify
+each wait file and its priority owners, then compare enabled list
+paths. Require no enumeration output on the four disabled turns.
+Each JVM records its compiled class hashes before launch.

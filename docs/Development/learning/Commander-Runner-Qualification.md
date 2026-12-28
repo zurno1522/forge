@@ -4168,3 +4168,36 @@ event order and next random state. Estimate potential savings net
 of update cost, memory and copy overhead. Explicitly recommend
 whether to pursue a bounded prototype. This task covers investigation
 only. No implementation, policy change or new campaign is selected.
+
+### ST73x · Within-build enumeration cost
+
+**Selected under F4-E4-T1.** Isolate the cost of recording lists
+from differences shared by both modes of a disposable build.
+
+1. **ST73x.1** Keep turn and wait capture active in every fixed
+   position. Enable enumeration per capture in one compiled build.
+   Confirm that switching it off suppresses the list recorder and
+   its output while preserving the existing clocks.
+2. **ST73x.2** Verify paired behavior, identities and timings
+   with reversed activation order and a separate wait-only build.
+   Use four fresh JVMs, the ST73w fixed seeds and two orders, and
+   exclude the first three seed pairs per JVM. Compare the first
+   six measured seeds with the last six and retain signed CPU and
+   wall differences. Review variability and any remaining gaps.
+
+Keep search disabled for this fixed cost comparison. No complete
+games, production changes, caching or new nested timers.
+
+**ST73x.1 complete.** [Within-build controls](../assessments/F4-E4-T1/turn-intervals/README.md#within-build-enumeration-controls).
+Both TestNG fixtures passed. All six fixed turns had 50 priority
+calls and 11 normally returned workers. The two enabled positions
+matched on 49 enumerations and their ordered paths. The other
+four produced no enumeration file. Event order, observed outcomes
+and next random values agreed. Compared with ST73w, only the
+generated fixture and the switchable TurnCapture changed among
+the shared compiled classes. All 73 offline tests passed.
+
+**Review.** The same-build check isolates enabling the recorder.
+It cannot isolate the cost of hooks present in both modes. Keep
+the separate wait-only control in ST73x.2 and compare like
+positions at the same order as well as within each JVM.
