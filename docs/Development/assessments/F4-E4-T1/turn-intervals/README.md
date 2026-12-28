@@ -751,3 +751,23 @@ first. Reuse the same nesting and seat checks on the CPU clock.
 Keep setup, marker gaps and finish time outside the turn windows.
 Worker CPU is excluded. JVM-wide compilation time is contextual
 and cannot be added to the measured controller CPU.
+
+After the CPU smoke check, run the same finite matrix once in
+the fresh CPU build directory. Keep the earlier ST73x rows in
+toggle/matrix.jsonl as the behavior reference.
+
+```bash
+bash "$U/toggle/run.sh" "$TMP" measure
+python3 -B "$U/controller_matrix.py" "$TMP" "$TMP/cpu.jsonl"
+python3 -B "$U/controller_matrix.py" "$U/toggle/cpu.jsonl"
+```
+
+The raw reader rechecks the native edges and clock bindings. The
+summary reader verifies the controller partitions and row identity
+against ST73x. Both require monotonic compiler counters within each
+JVM. The controller tables subtract wait-only from the matching
+disabled position. Add signed totalNanos for disjoint categories.
+Land is nested under priority. Outside priority includes combat,
+play, stack, state, residual and setup or finish time outside turn
+windows. Compilation medians cover both positions and are reported
+separately for each JVM and seed group.

@@ -4292,7 +4292,7 @@ games, nested ability hooks, policy or timeout changes.
 **ST73z.1 complete.** Both [CPU fixture builds](../assessments/F4-E4-T1/turn-intervals/README.md#fixed-controller-cpu-clocks)
 passed the six-position switch and wait controls. CPU rows
 reconciled to every native edge and enclosing thread CPU total.
-All 82 offline tests passed. Reordered markers, exchanged inputs,
+All 85 offline tests passed. Reordered markers, exchanged inputs,
 decreasing clocks and a disagreement with the outer CPU interval
 prevented attribution. Nested land CPU stays inside priority.
 
@@ -4300,3 +4300,53 @@ prevented attribution. Nested land CPU stays inside priority.
 builds. ST73z.2 will compare matched positions and check whether
 the earlier difference still appears before attributing it.
 Sampling compilation activity cannot identify a compiled method.
+
+**ST73z.2 complete.** [Controller CPU report](../assessments/F4-E4-T1/turn-intervals/README.md#fixed-controller-cpu-clocks)
+and [fixed evidence](../assessments/F4-E4-T1/turn-intervals/toggle/cpu.jsonl).
+All 120 positions matched ST73x on observed outcomes, worker
+ownership and the recorded list paths and sizes. The two builds
+each differed from their corresponding ST73x classes only in
+TurnCapture and TurnFixture. The table compares disabled recording
+against the wait-only build in the matching position.
+
+| Median controller CPU difference | Early | Late | All | Positive pairs |
+| --- | ---: | ---: | ---: | ---: |
+| Whole fixture | −19.37 ms | −4.00 ms | −8.08 ms | 6/24 |
+| Inside priority | −3.80 ms | −0.36 ms | −1.83 ms | 9/24 |
+| Outside priority | −12.75 ms | −4.93 ms | −8.49 ms | 6/24 |
+
+The ST73x +22.80 ms median did not recur. Both reversed blocks
+had negative whole-fixture medians (−10.81 and −7.25 ms).
+Signed totals across the new pairs were −30.31 ms inside priority
+and −178.36 ms outside it. Playing chosen actions, stack resolution,
+state checks and declaring attackers all contributed outside.
+These are differences between JVMs, not savings from the recorder.
+
+Adjusted on/off medians were +2.98 ms CPU and +8.34 ms wall.
+Median absolute differences were 10.85 and 40.06 ms respectively.
+Across JVMs the median compilation counter increase during a
+position ranged from 341 to 498 ms in warmups, 115 to 150 ms
+early and 29.5 to 106.5 ms late. The different clocks and new
+instrumentation prevent attributing the change to compilation or
+inferring a steady-state effect. This fixture does not establish
+the cost of measuring a full Commander game.
+
+**Review.** All 89 offline tests passed. The reader checked that
+a changed seed outcome shared by both builds cannot silently pass,
+that compiler time cannot regress within a JVM and that even a
+balanced CPU total cannot hide impossible land time. The earlier
+ST73z.1 test count above has been corrected to 85. No additional
+games or timers are selected.
+
+### ST74 · Warmup and measurement reliability
+
+**Proposed next under F4-E4-T1.** The three warmup seeds leave
+substantial compilation activity. Design a bounded fixed comparison
+with a separate warmup block, a common measured window across builds
+and an independent repeat. Specify the maximum work, matching
+criteria and what difference would change a decision before running
+it. Keep unstable runs visible. Do not pick a favorable cutoff after
+seeing the differences. Preserve a cold-start result for real game
+startup. Use the existing data to check the design first. Defer
+nested rules timers and a new Commander pair until measurement
+quality is sufficient for the intended comparison.
