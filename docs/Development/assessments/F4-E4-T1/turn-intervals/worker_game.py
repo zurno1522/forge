@@ -33,21 +33,27 @@ def distribution(calls):
 
 
 def describe(calls):
-    return dict(totals(calls), priority=distribution(calls),
+    other = Counter()
+    for call in calls:
+        other.update(call["otherNanos"])
+    return dict(totals(calls), priority=distribution(calls), otherNanos=other,
                 withoutWorker=distribution([c for c in calls if not c["evaluations"]]),
                 withWorker=distribution([c for c in calls if c["evaluations"]]),
                 longest=max(calls, key=lambda c: c["priorityNanos"], default=None))
 
 
 def breakdown(turns, calls):
-    counts, durations = Counter(), Counter()
+    counts, durations, land = Counter(), Counter(), Counter()
     for call in calls:
         key = call["turn"], call["seat"]
+        land[call["turn"]] += call["otherNanos"]["land"]
         counts[key] += 1
         durations[key] += call["priorityNanos"]
     quiet = set()
     for turn in turns:
         number = turn["turn"]
+        if land[number] != turn["landWithinPriority"]:
+            raise ValueError("land duration differs from verified turn")
         if turn["noPicker"]:
             quiet.add(number)
         for seat in range(1, 5):
@@ -58,7 +64,12 @@ def breakdown(turns, calls):
     if counts:
         raise ValueError("worker observations outside verified turns")
     subset = [c for c in calls if c["turn"] in quiet]
+    by_turn = {}
+    for call in subset:
+        by_turn.setdefault(call["turn"], Counter()).update(call["otherNanos"])
+    busiest = sorted(by_turn, key=lambda t: -sum(by_turn[t].values()))[:5]
     return dict(allTurns=describe(calls), noPicker=describe(subset),
+                topNoPickerTurnsByOtherNanos=[dict(turn=t, otherNanos=by_turn[t]) for t in busiest],
                 noPickerBySeat={i: describe([c for c in subset if c["seat"] == i]) for i in range(1, 5)})
 
 

@@ -2,7 +2,7 @@ from hashlib import sha256
 from pathlib import Path
 import unittest
 
-from wait_cost import partition, review, read_closed
+from wait_cost import partition, priority_calls, review, read_closed
 
 EXAMPLES = Path(__file__).parent / "waits/examples"
 
@@ -76,3 +76,22 @@ class WorkerAccounting(unittest.TestCase):
         result = partition(self.edges, self.rows, 100)
         self.assertEqual(result["getNanos"], dict(before=10, during=0, after=20, neverEntered=0))
         self.assertEqual(result["workerNanos"], 12)
+
+    def test_two_evaluations_keep_retry_gap_and_cancellation_handling_separate(self):
+        call, = priority_calls(self.edges, self.rows)
+        self.assertEqual(call["otherNanos"], dict(before=2, between=2, beforeCancel=7, after=25))
+        self.assertEqual(sum(call["otherNanos"].values()), call["controllerNanos"]["other"])
+
+    def test_land_removed_from_evaluation_free_calls_and_from_evaluation_gaps(self):
+        edges = (b"CAPTURE 1 7 10 0 0\n"
+                 b"1 0 2 enter priority 3\n1 1 5 enter land 3\n1 2 9 exit land 3\n1 3 10 exit priority 3\n"
+                 b"1 4 11 enter priority 2\n1 5 14 enter land 2\n1 6 18 exit land 2\n"
+                 b"1 7 48 enter land 2\n1 8 50 exit land 2\n1 9 53 exit priority 2\n")
+        rows = ["WAITS " + sha256(edges).hexdigest() + " 2 1", "P 1 0 3 0", "P 1 4 2 1",
+                "E 8 20 21 24 42 RETURNED -1 -1 false 22 40 1"]
+        idle, active = priority_calls(edges, rows)
+        self.assertEqual(idle["otherNanos"], dict(noEvaluation=4, land=4, beforeCancel=0))
+        self.assertEqual(active["otherNanos"], dict(before=5, land=6, after=9, beforeCancel=0))
+        rows[-1] = rows[-1].replace("8 20", "8 17")
+        with self.assertRaisesRegex(ValueError, "land overlaps"):
+            priority_calls(edges, rows)

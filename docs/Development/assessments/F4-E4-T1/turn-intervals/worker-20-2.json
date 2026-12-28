@@ -290,6 +290,13 @@
         "p95Nanos": 189293459,
         "maxNanos": 1405264012
       },
+      "otherNanos": {
+        "beforeCancel": 0,
+        "noEvaluation": 8405934869,
+        "before": 73957900148,
+        "after": 10428621530,
+        "land": 1877146733
+      },
       "withoutWorker": {
         "calls": 232,
         "totalNanos": 10254762804,
@@ -305,6 +312,11 @@
         "maxNanos": 1405264012
       },
       "longest": {
+        "otherNanos": {
+          "beforeCancel": 0,
+          "before": 228988302,
+          "after": 992140231
+        },
         "turn": 25,
         "ordinal": 39,
         "seat": 3,
@@ -365,6 +377,13 @@
         "p95Nanos": 164181228,
         "maxNanos": 826576045
       },
+      "otherNanos": {
+        "beforeCancel": 0,
+        "noEvaluation": 2990946156,
+        "before": 43776375792,
+        "after": 27975021,
+        "land": 1567951350
+      },
       "withoutWorker": {
         "calls": 144,
         "totalNanos": 4534243615,
@@ -380,6 +399,11 @@
         "maxNanos": 443336123
       },
       "longest": {
+        "otherNanos": {
+          "beforeCancel": 0,
+          "noEvaluation": 1730686,
+          "land": 824845359
+        },
         "turn": 38,
         "ordinal": 31,
         "seat": 1,
@@ -394,6 +418,57 @@
         "workerOutcomes": {}
       }
     },
+    "topNoPickerTurnsByOtherNanos": [
+      {
+        "turn": 31,
+        "otherNanos": {
+          "beforeCancel": 0,
+          "before": 9617121380,
+          "after": 1160423,
+          "noEvaluation": 1143339688,
+          "land": 5632339
+        }
+      },
+      {
+        "turn": 27,
+        "otherNanos": {
+          "beforeCancel": 0,
+          "before": 6040492308,
+          "after": 2111773,
+          "noEvaluation": 513554902,
+          "land": 3131273
+        }
+      },
+      {
+        "turn": 28,
+        "otherNanos": {
+          "beforeCancel": 0,
+          "before": 5698564501,
+          "after": 2634893,
+          "noEvaluation": 324646873
+        }
+      },
+      {
+        "turn": 34,
+        "otherNanos": {
+          "beforeCancel": 0,
+          "before": 5541748417,
+          "after": 384891,
+          "noEvaluation": 173273823,
+          "land": 39778261
+        }
+      },
+      {
+        "turn": 30,
+        "otherNanos": {
+          "beforeCancel": 0,
+          "before": 3579652316,
+          "after": 852623,
+          "noEvaluation": 5447653,
+          "land": 2738472
+        }
+      }
+    ],
     "noPickerBySeat": {
       "1": {
         "priorityNanos": 16129606426,
@@ -428,6 +503,13 @@
           "p95Nanos": 160744002,
           "maxNanos": 826576045
         },
+        "otherNanos": {
+          "beforeCancel": 0,
+          "before": 10765530120,
+          "after": 7576540,
+          "noEvaluation": 1880617381,
+          "land": 1083415174
+        },
         "withoutWorker": {
           "calls": 73,
           "totalNanos": 2939378664,
@@ -443,6 +525,11 @@
           "maxNanos": 292684492
         },
         "longest": {
+          "otherNanos": {
+            "beforeCancel": 0,
+            "noEvaluation": 1730686,
+            "land": 824845359
+          },
           "turn": 38,
           "ordinal": 31,
           "seat": 1,
@@ -490,6 +577,13 @@
           "p95Nanos": 152941429,
           "maxNanos": 443336123
         },
+        "otherNanos": {
+          "beforeCancel": 0,
+          "noEvaluation": 469624497,
+          "land": 52011051,
+          "before": 11072502594,
+          "after": 4820070
+        },
         "withoutWorker": {
           "calls": 40,
           "totalNanos": 521635548,
@@ -505,6 +599,11 @@
           "maxNanos": 443336123
         },
         "longest": {
+          "otherNanos": {
+            "beforeCancel": 0,
+            "before": 111590038,
+            "after": 21573
+          },
           "turn": 28,
           "ordinal": 98,
           "seat": 2,
@@ -564,6 +663,11 @@
           "p95Nanos": 208196085,
           "maxNanos": 370199118
         },
+        "otherNanos": {
+          "beforeCancel": 0,
+          "before": 11584353023,
+          "after": 9316092
+        },
         "withoutWorker": {
           "calls": 0,
           "totalNanos": 0,
@@ -579,6 +683,11 @@
           "maxNanos": 370199118
         },
         "longest": {
+          "otherNanos": {
+            "beforeCancel": 0,
+            "before": 173708078,
+            "after": 12695
+          },
           "turn": 34,
           "ordinal": 77,
           "seat": 3,
@@ -639,6 +748,13 @@
           "p95Nanos": 138840073,
           "maxNanos": 195482445
         },
+        "otherNanos": {
+          "beforeCancel": 0,
+          "noEvaluation": 640704278,
+          "land": 432525125,
+          "before": 10353990055,
+          "after": 6262319
+        },
         "withoutWorker": {
           "calls": 31,
           "totalNanos": 1073229403,
@@ -654,6 +770,11 @@
           "maxNanos": 195482445
         },
         "longest": {
+          "otherNanos": {
+            "beforeCancel": 0,
+            "before": 189646395,
+            "after": 12790
+          },
           "turn": 31,
           "ordinal": 266,
           "seat": 4,

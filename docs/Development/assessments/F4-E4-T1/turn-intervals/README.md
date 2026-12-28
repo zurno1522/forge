@@ -539,3 +539,19 @@ groups for calls with and without an evaluation. A repeated evaluation
 still belongs to one call. Seat numbers identify the acting player.
 Worker and get intervals overlap. Only controllerNanos components
 can be added to recover the full priority duration.
+
+### Remaining priority intervals
+
+The same worker_game command reproduces [the ST73t and ST73u
+report](worker-20-2.json). Within a priority call, otherNanos partitions
+controllerNanos.other. The first evaluation begins just before sorting
+a nonempty list. A normal return ends at the get marker. Other outcomes
+end at the cancellation completion marker. The gap from the failed
+get to cancellation start belongs to beforeCancel. The remaining
+intervals are before the first evaluation, between evaluations,
+after the last one and the full call if none ran. Each nested land
+choice must fit in a single such interval. Subtract it there and
+report it once as land. Absent components are zero. Totals must
+reconcile for each call and with the independent land clock for
+every turn. Rank the five busiest turns without picker activity by
+total other time, retaining chronological order for ties.

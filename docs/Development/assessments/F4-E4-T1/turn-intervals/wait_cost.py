@@ -11,15 +11,29 @@ from verify_operations import verify_fixture
 
 def windows(edges):
     # The turn reader already checked nesting and per-seat counters.
-    pending = None
+    pending = land = None
+    lands = []
     for line in edges:
         turn, ordinal, nanos, kind, name, seat = line.split()
+        if name == "land":
+            if not pending or (turn, seat) != (pending[0], pending[2]):
+                raise ValueError("land outside owning priority")
+            if kind == "enter" and land is None:
+                land = int(nanos)
+            elif kind == "exit" and land is not None:
+                lands.append((land, int(nanos)))
+                land = None
+            else:
+                raise ValueError("invalid land edge")
         if name != "priority":
             continue
         if kind == "enter" and pending is None:
             pending = turn, ordinal, seat, int(nanos)
         elif kind == "exit" and pending and (turn, seat) == (pending[0], pending[2]):
-            yield (*pending, int(nanos))
+            if land is not None:
+                raise ValueError("unclosed land window")
+            yield (*pending, int(nanos), lands)
+            lands = []
             pending = None
         else:
             raise ValueError("invalid priority edge")
@@ -62,7 +76,30 @@ def evaluation(line, earliest, latest, threads):
         left = min(end, max(wait, start))
         right = min(end, max(wait, stop))
         parts = dict(before=left - wait, during=right - left, after=end - right, neverEntered=0)
-    return finish, outcome, status, caller, stop - start, parts
+    handling = cancel - end if outcome != "RETURNED" else 0
+    return begin, finish, handling, outcome, status, caller, stop - start, parts
+
+
+def residual(gaps, lands, handling, expected):
+    """Carve nested land choices out of the controller gaps that contain them."""
+    result = Counter(beforeCancel=handling)
+    for name, start, end in gaps:
+        result[name] += end - start
+    previous = gaps[0][1]
+    for left, right in lands:
+        if not previous <= left <= right:
+            raise ValueError("unordered land windows")
+        previous = right
+        for name, start, end in gaps:
+            if start <= left and right <= end:
+                result[name] -= right - left
+                result["land"] += right - left
+                break
+        else:
+            raise ValueError("land overlaps evaluation")
+    if min(result.values()) < 0 or sum(result.values()) != expected:
+        raise ValueError("unbalanced controller gaps")
+    return result
 
 
 def priority_calls(edges, lines):
@@ -76,7 +113,7 @@ def priority_calls(edges, lines):
         raise ValueError("unbound or incomplete wait recording")
     observations = []
     i = 1
-    for turn, ordinal, seat, start, stop in windows(events):
+    for turn, ordinal, seat, start, stop, lands in windows(events):
         if i >= len(lines):
             raise ValueError("missing priority observation")
         prefix, number, key, owner, n = lines[i].split()
@@ -87,8 +124,13 @@ def priority_calls(edges, lines):
         durations, outcomes, workers, get = Counter(), Counter(), Counter(), Counter()
         worker_time = 0
         prior = start
+        gaps = []
+        handling = 0
         for line in lines[i:i+n]:
-            prior, outcome, status, caller, work, parts = evaluation(line, prior, stop, threads)
+            begin, finish, delay, outcome, status, caller, work, parts = evaluation(line, prior, stop, threads)
+            gaps.append(("between" if gaps else "before", prior, begin))
+            handling += delay
+            prior = finish
             durations.update(caller)
             outcomes[outcome] += 1
             workers[("notStarted", "returned", "expired", "threw")[status]] += 1
@@ -98,7 +140,9 @@ def priority_calls(edges, lines):
         durations["other"] = stop - start - sum(durations.values())
         if durations["other"] < 0 or sum(get.values()) != durations["wait"] or get["during"] > worker_time:
             raise ValueError("priority elapsed mismatch")
-        observations.append(dict(turn=int(turn), ordinal=int(ordinal), seat=int(seat), evaluations=n,
+        gaps.append(("after" if n else "noEvaluation", prior, stop))
+        other = residual(gaps, lands, handling, durations["other"])
+        observations.append(dict(otherNanos=other, turn=int(turn), ordinal=int(ordinal), seat=int(seat), evaluations=n,
                                  priorityNanos=stop - start, controllerNanos=durations, workerNanos=worker_time,
                                  getNanos=get, getOutcomes=outcomes, workerOutcomes=workers))
     if i != len(lines) or len(observations) != calls or sum(c["evaluations"] for c in observations) != count:

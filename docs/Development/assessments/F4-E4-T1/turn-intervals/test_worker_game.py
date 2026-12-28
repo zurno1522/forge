@@ -60,3 +60,16 @@ class WorkerGame(unittest.TestCase):
         self.bind()
         with self.assertRaisesRegex(ValueError, "incomplete"):
             bound_calls(self.root, self.hashes)
+
+    def test_quiet_turn_totals_exclude_busy_search_turn_and_reconcile_land(self):
+        turns = verify_fixture(self.root)["turns"]
+        _, calls = bound_calls(self.root, self.hashes)
+        report = breakdown(turns, calls)
+        only, = report["topNoPickerTurnsByOtherNanos"]
+        self.assertEqual(only["turn"], 2)
+        self.assertEqual(only["otherNanos"], report["noPicker"]["otherNanos"])
+        self.assertEqual(only["otherNanos"]["land"], 1317623245 - 1317252764)
+        self.assertEqual(sum(only["otherNanos"].values()), report["noPicker"]["controllerNanos"]["other"])
+        turns[1]["landWithinPriority"] += 1
+        with self.assertRaisesRegex(ValueError, "land duration"):
+            breakdown(turns, calls)

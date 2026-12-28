@@ -3917,3 +3917,31 @@ inside cancellation handling and on calls with no evaluation.
 Reconcile the existing land intervals separately without counting
 them twice. Check the busiest turns and seats before proposing
 any new instrumentation. No more games selected.
+
+**ST73u complete.** [Interval accounting](../assessments/F4-E4-T1/turn-intervals/README.md#remaining-priority-intervals)
+reproduced every previous ST73t result. Within the 48.36 s outside
+evaluation on turns without search, 43.776 s occurred before the
+first evaluation, 0.028 s after it and 2.991 s on calls without
+evaluation. These figures exclude 1.568 s of nested land choice.
+No repeated or cancelled evaluations occurred in the game.
+
+The interval before sorting the first nonempty list accounts for
+77.54% of all priority time on those turns. Seats 1 through 4
+contributed 10.77, 11.07, 11.58 and 10.35 s respectively. The
+largest residual turns were 31, 27, 28, 34 and 30. Turn 31 alone
+spent 9.62 s before evaluation. These are elapsed clocks. They
+include scheduling and any other work before the first marker.
+
+**Review.** All 59 offline tests passed, including separate recovery
+and retry gaps, land overlap rejection and independent turn totals.
+The clock does not identify which methods ran during that interval.
+Prioritize checking existing profiles before adding any hooks.
+
+### ST73v · Priority paths in archived profiles
+
+**Selected for offline analysis.** Partition complete original
+priority samples from the two ST73b recordings by caller path.
+Identify candidate boundaries for the next measurement. Keep
+unresolved stacks explicit, reconcile to the original sample
+counts and keep this evidence separate from ST73t elapsed time.
+No new games or changes to the engine.
