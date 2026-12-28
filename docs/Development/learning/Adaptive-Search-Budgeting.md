@@ -2730,3 +2730,56 @@ windows. Treat the fixed launch order and one assignment as limitations.
 ST5e.4 takes priority over any turn-budget increase. The 85% and
 90% goals apply to repeatability across independent searches.
 This pair supplies no such measurement.
+
+### ST5e.4 · Later searches on the same turn
+
+**Complete for the two saved replays.** Identify a later return
+from the remaining allowance at entry. Reconcile priority skips
+from each snapshot with the preceding turn. Keep paused calls
+separate. A budget skip records a bypass before candidate collection,
+so neither the availability of a challenger nor a missed override
+can be inferred.
+
+| Measure | 450 ms | 750 ms |
+| --- | ---: | ---: |
+| Scored comparisons on first calls | 4/9 | 10/14 |
+| Scored comparisons on later calls | 2/5 | 5/14 |
+| Later MAIN comparisons | 2/5 | 3/10 |
+| Later responses and end steps | No entries | 2/4 |
+| Extensions shortened by turn balance | 1 | 14 |
+| Main / reactive priority budget skips | 1 / 0 | 4 / 3 |
+| Turns over 2 s / turns with search | 1/9 | 6/14 |
+| Maximum actual turn excess | 0.94 ms | 144.47 ms |
+
+At 450 ms, turn 42 had one main budget skip. At 750 ms turns
+38 and 42 each had a main and a reactive skip, turn 44 had one
+reactive skip and turn 48 had two main skips. The other two 750 ms
+excesses on turns 26 and 45 had no budget skip. The longest excess
+ended after choosing a follow-up. The expired sample received no
+score. The original controller still had to wait for the operation.
+This timing is cooperative. The clips constrain authorized search
+time without guaranteeing that engine operations finish by it.
+
+**Gap review and revised order for F4-E4-T5.** Keep 450/2000 as
+the existing profile. Keep 750/2000 opt-in. Neither game establishes
+that extra work improved play. Before increasing the turn budget:
+
+1. **ST5e.5a proposed first.** On reproducible development positions
+   with real spell follow-ups, compare the two decision allowances
+   with independent random streams. Reverse launch order. Separate
+   first and later requests, one-round overrides and pruning reversals.
+   Track both failed comparisons and agreement conditional on completed
+   comparisons. Require matched candidate identity and unchanged
+   information access. A turn number alone cannot recreate a position.
+2. **ST5e.4a proposed next.** Use saved operation boundaries to
+   quantify the excess inside choice and phase advancement separately
+   from time lost before starting a later call. Decide whether a
+   narrower admission rule warrants testing. Keep the 200 ms rule
+   experimental. Only one call across both games entered below 200 ms.
+3. **ST5e.4b planned separately.** If later decisions still lose
+   useful comparisons, propose 2,000 versus 3,000 ms per controller
+   at a fixed decision setting. The proposed ceiling accommodates
+   two ordinary 1,500 ms comparisons. Predeclare limits, completion
+   and throughput criteria before any trial. Preserve the same grants
+   across decks. ST5e.5 retains cross-deck validation and T1-ST3
+   retains reference calibration.
