@@ -4201,3 +4201,36 @@ the shared compiled classes. All 73 offline tests passed.
 It cannot isolate the cost of hooks present in both modes. Keep
 the separate wait-only control in ST73x.2 and compare like
 positions at the same order as well as within each JVM.
+
+**ST73x.2 complete.** [Measurement protocol](../assessments/F4-E4-T1/turn-intervals/README.md#measure-the-same-build)
+and [120 retained fixed turns](../assessments/F4-E4-T1/turn-intervals/toggle/matrix.jsonl).
+Compiled classes matched across activation orders. All turns
+agreed with ST73w on priority counts, defender and next draw.
+Both builds matched on worker ownership per call. Enabled turns
+also matched ST73w on the recorded enumeration paths and sizes.
+
+Median differences in ms per turn after warmup follow. Each
+half has 12 pairs. The adjusted column removes the wait-only
+order difference separately in each pair.
+
+| Clock | Seeds | Enabled minus disabled | Wait-only order | Adjusted | Disabled minus wait-only |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Controller CPU | Early | −3.65 | +2.39 | −2.23 | +22.80 |
+| Controller CPU | Late | −3.16 | −1.94 | −0.48 | +21.25 |
+| Controller CPU | All | −3.44 | −0.29 | −0.48 | +22.80 |
+| Wall | Early | −3.33 | +2.49 | −2.26 | +11.50 |
+| Wall | Late | +0.57 | +0.38 | +7.61 | +5.32 |
+| Wall | All | −2.55 | +0.38 | +5.03 | +8.28 |
+
+**Review.** All 77 offline tests passed. Adjusted median absolute
+differences were 12.08 ms CPU and 21.48 ms wall. The experiment
+does not resolve a consistent recording penalty or speedup.
+The disabled build comparison had higher CPU in 21/24 pairs.
+That comparison spans separate JVMs. Enabling the list recorder
+alone cannot explain this difference.
+
+**ST73x.3 selected for offline review.** Use only the retained
+turn and wait clocks to compare time inside and outside priority
+at the disabled position. Check what these clocks can establish
+about the difference between builds. Keep CPU and elapsed time
+separate. No new hooks or launches.

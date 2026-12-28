@@ -684,3 +684,37 @@ probe. Compare the event sequence and next random value, verify
 each wait file and its priority owners, then compare enabled list
 paths. Require no enumeration output on the four disabled turns.
 Each JVM records its compiled class hashes before launch.
+
+### Measure the same build
+
+After the smoke check, use the same compiled directories and CP.
+The script runs toggleA, waitsA, waitsB and toggleB sequentially
+in fresh JVMs. Both modes keep all turn and worker observations.
+Only toggleA and toggleB enable list recording, alternating it
+between the two positions for each seed. B reverses A's order.
+
+```bash
+bash "$U/toggle/run.sh" "$TMP" measure
+python3 -B "$U/toggle_matrix.py" "$TMP" "$TMP/matrix.jsonl"
+python3 -B "$U/toggle_matrix.py" "$U/toggle/matrix.jsonl"
+```
+
+The first reader checks the compiled files against each launch
+manifest, native progress, actions, event order, wait owners and
+list evidence. The second rechecks the retained summaries. Exclude
+seeds −3 through −1 after validation. Early uses seeds 0–5 and
+late uses 6–11. Both include A and B. Each group uses signed
+per-pair differences. All costs exclude the post-turn diagnostic
+exports.
+
+* within subtracts disabled time from enabled time for each
+  seed in one JVM.
+* baselineOrder subtracts the matching positions in the wait-only
+  build, preserving which position in the first JVM was enabled.
+* adjusted subtracts baselineOrder from within before aggregation.
+* disabledVsBaseline compares the two builds at the disabled
+  position. Both record worker and turn clocks there.
+
+The comparison includes a short warmup and just two JVMs per
+build. Each seed repeats the same fixed board. These pairs cannot
+establish a production overhead bound or predict a campaign result.

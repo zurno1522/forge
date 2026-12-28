@@ -69,14 +69,14 @@ def read_turn(root, vm, seed, order):
                defender, random, calls[1], capture)
 
 
-def index_rows(rows, vms):
+def index_rows(rows, vms, *, always_active=False):
     index = {}
     outcomes = {}
     for r in rows:
         key = r.vm, r.seed, r.order
         if key in index or r.vm not in vms or r.seed not in SEEDS or r.order not in (0, 1):
             raise ValueError(f"unexpected or duplicate position {key}")
-        active = bool((r.seed + r.order) % 2) != r.vm.endswith("B")
+        active = always_active or (bool((r.seed + r.order) % 2) != r.vm.endswith("B"))
         mode = "stock" if r.vm.startswith("stock") else "active" if active else "dormant"
         if r.mode != mode or r.capture != ([232, 8, 2] if mode == "active" else []):
             raise ValueError(f"wrong mode or capture totals {key}")
