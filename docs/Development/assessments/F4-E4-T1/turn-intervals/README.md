@@ -311,3 +311,22 @@ and capture subdirectories for the new plans and configs.
   Paths and jar packaging can change digests on another build.
 
 The check reads existing artifacts. It launches no games.
+
+## Paired diagnostic reports
+
+Use Python 3.11 or newer from this directory on finished development
+artifacts. PAIR contains reference and capture subdirectories, each
+with plan.json, config.json and its own runs. For retained inputs
+the [preflight](pair-review.json) fixes the allowed plan digests.
+
+```bash
+python3 -B diagnostic.py "$PAIR" 20/2/candidate pair-review.json | diff - diagnostic-20-2.json
+```
+
+The reference supplies native clocks and search counters only.
+For capture the reader verifies all side files and summarizes
+the same observations twice, once by phase and once by outer
+activity. Each accounts for the entire duration since the first
+turn opened. The noPicker subset includes only turns with no
+search, as defined in ST73a. All times include waits on other
+threads. Child CPU includes startup and all JVM workers.

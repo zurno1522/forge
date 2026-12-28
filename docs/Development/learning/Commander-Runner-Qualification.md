@@ -3506,3 +3506,30 @@ with no new seeds or campaign. Run 20/2 reference then capture,
 verify each receipt and V11 evidence, and review the pair before
 selecting reversed 2/3. Use fresh homes and the checked classpaths.
 Stop on failure. No retries, changes to limits or calibration claims.
+
+**20/2 complete.** [Verified reports](../assessments/F4-E4-T1/turn-intervals/diagnostic-20-2.json).
+Both games ended normally on turn 43 with seat 1 winning.
+All 44 progress rows agreed on turn, active seat, cumulative
+priority counts and availability. Both recorded 1,980 priority
+calls, 11 picker returns and 34 turns with no picker use.
+Rollout decisions were 7/11 on stock and 9/11 with capture,
+with 21 and 20 rollouts respectively. Stock took 88.33 s of
+gameplay, capture 106.78 s. Different rollout work and the
+fixed-position cost variation limit conclusions about overhead.
+
+All 9,238 boundaries reconciled. Of 80.50 s on no-picker turns,
+65.19 s was in priority selection across all four seats. State
+checks accounted for 5.16 s, attack declaration 3.58 s and
+resolution 3.01 s. Nested land choice took 0.73 s. Turn 31
+lasted 10.29 s. Its 83 priority calls took 9.53 s in total,
+including only 3.85 ms of land choice. Combat declaration
+phase duration alone would overstate declaration cost because
+players receive priority in the same phase.
+
+**Review.** Both receipts, inputs, progress, side binding and
+two time partitions passed. The capture exceeded the old fixture
+cap. No timeout or observation failure was reported. All 36
+turn tests passed. Retain the caveat about elapsed variation.
+Select the planned reversed 2/3 pair under ST73n, capture first
+with fresh homes. ST73o owns the next offline check of priority
+call concentration by seat and phase using existing edges.
