@@ -1142,3 +1142,36 @@ its own game. Process durations cover all published attempts.
 * Pooled distributions weight observations equally. Check game and
   seed counts before interpreting the tail. Report truncated calls
   separately because their per-attempt evidence is incomplete.
+
+#### Prepare the reviewed Doctor research matchup
+
+After [building the desktop benchmark](Windows-First-Run.md),
+run from the checkout in Linux or WSL2. Use a new directory.
+The first command verifies the reviewed Doctor/Yasmin, Atarka,
+Emmara and Y'shtola decks, inspects the resolved cards and freezes
+the ST68 development schedule. It launches no games. Omitting
+`--research` keeps the original first-run decks and limits.
+
+```bash
+tools=tools/commander-benchmark
+work="$HOME/forge-research"
+python3 -B "$tools/prepare_first_run.py" --research "$work"
+```
+
+Run one slot at a time. Each command below starts a fresh JVM.
+Wait for a verified result before launching another slot. Keep
+timeouts in the report. Stop if the prior process exit is uncertain.
+
+```bash
+python3 -B "$tools/run_slot.py" "$work/plan.json" "$work/config.json" 1/1/candidate "$work/runs"
+python3 -B "$tools/run_slot.py" "$work/plan.json" "$work/config.json" 3/3/candidate "$work/runs"
+python3 -B "$tools/research_report.py" --run "$work" 1/1/candidate \
+  --run "$work" 3/3/candidate > "$work/timing.json"
+```
+
+Both commands use one frozen local configuration and JVM home.
+Keep this local series separate from the two isolated-home
+development observations. For the raw timing records, retain
+`runs` and use `progress_report.py "$work/plan.json" "$work/runs"`.
+The ordinary Windows run guide and its ZIP packager cover a
+different experiment.

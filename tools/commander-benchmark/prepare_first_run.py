@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 
 from runtime_inputs import file_hash, tree_hash, verify_inputs
 from schedule import build_schedule, digest, load_json
+from split_review import LINEUP, LINEUP_DIGEST, check_lineup
 
 TOOLS = Path(__file__).resolve().parent
 REPO = TOOLS.parents[1]
@@ -84,7 +85,16 @@ def pinned_decks(inspection, work):
     return decks
 
 
-def prepare(work):
+def research_plan(config, lineup):
+    """Bind the reviewed Doctor schedule to the current build without selecting or launching slots."""
+    plan = load_json(LINEUP.parents[1] / "F4-E4-T1/clash-reliability-plan.json")
+    if (plan["partition"] != "development" or plan["condition"] != "H/M"
+            or plan["decks"] != check_lineup(config, lineup)):
+        raise ValueError("unexpected research plan or deck order")
+    return dict(plan, executionConfigDigest=digest(config))
+
+
+def prepare(work, *, research=False):
     java = shutil.which("java")
     if java is None:
         raise ValueError("install the Ubuntu JDK and check java -version")
@@ -94,14 +104,21 @@ def prepare(work):
     command = [str(java), "-Xms256m", "-Xmx1g", f"-Duser.home={work}",
                *(f"--add-opens=java.base/java.{name}=ALL-UNNAMED"
                  for name in ("util", "lang", "lang.reflect", "text", "time"))]
+    sources = DECKS
+    if research:
+        lineup = load_json(LINEUP)
+        if digest(lineup) != LINEUP_DIGEST:
+            raise ValueError("lineup changed since review")
+        sources = [LINEUP.parent / "clash-2026-12-18" / d["file"] for d in lineup["decks"]]
+        command.extend(["-Djava.awt.headless=true", "-Dforge.benchmark.turnClock=research"])
     resources = REPO / "forge-gui/res"
     inputs = [*rules_inputs(resources), file_entry(resources / "ai/Default.ai"),
-              file_entry(resources / "formats/Casual/Commander.txt"), *(file_entry(deck) for deck in DECKS)]
+              file_entry(resources / "formats/Casual/Commander.txt"), *(file_entry(deck) for deck in sources)]
     inspection = work / "inspection.json"
     log_path = work / "inspection.log"
     with log_path.open("w") as log:
         inspect_command = [*command, "-cp", os.pathsep.join(map(str, jars)), "forge.view.CommanderBenchmarkChild",
-                           "--inspect", inspection, *DECKS]
+                           "--inspect", inspection, *sources]
         completed = subprocess.run(inspect_command, cwd=DESKTOP, stdout=log, stderr=subprocess.STDOUT)
     if completed.returncode:
         raise ValueError(f"Forge deck inspection exited with {completed.returncode}. See {log_path}")
@@ -118,11 +135,15 @@ def prepare(work):
               "wallSeconds": 120, "gameSeconds": 90, "cleanupSeconds": 8,
               "deckFiles": decks, "propertiesDigest": properties.pop(),
               "buildFiles": [*inputs, file_entry(inspection), *(file_entry(TOOLS / name) for name in scripts)]}
-    # Replay the published H/M development block, including its launch order.
-    plan = {"version": "COMMANDER_PLAN_V1", "executionConfigDigest": digest(config),
-            "decks": list(decks), "partition": "development", "condition": "H/M",
-            "excludedSeeds": [112345, 12051301],
-            "blocks": [{"seed": 12051302, "opponentOrder": 4, "candidateFirst": True}]}
+    if research:
+        config.update(wallSeconds=960, gameSeconds=900)
+        plan = research_plan(config, lineup)
+    else:
+        # Replay the published H/M development block, including its launch order.
+        plan = {"version": "COMMANDER_PLAN_V1", "executionConfigDigest": digest(config),
+                "decks": list(decks), "partition": "development", "condition": "H/M",
+                "excludedSeeds": [112345, 12051301],
+                "blocks": [{"seed": 12051302, "opponentOrder": 4, "candidateFirst": True}]}
     build_schedule(plan)
     for name, data in (("config", config), ("plan", plan)):
         (work / f"{name}.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
@@ -131,9 +152,11 @@ def prepare(work):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="a new directory for this development replay")
+    parser.add_argument("--research", action="store_true",
+                        help="prepare the Doctor challenge with V13 timing and 900/960 s watchdogs")
     args = parser.parse_args()
     try:
-        prepare(args.directory.resolve())
+        prepare(args.directory.resolve(), research=args.research)
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError, ET.ParseError) as error:
         parser.exit(2, f"Preparation failed: {error}\n")
     print(f"Prepared four decks, config.json and plan.json in {args.directory.resolve()}")

@@ -3750,3 +3750,15 @@ and four-game reports reproduced byte for byte.
 preparation path for a fresh research plan from the reviewed Doctor
 lineup, checking registration and preserving ordinary preparation.
 Verify inspection and plan binding without launching more games.
+
+**ST5f.2a complete.** [Opt-in preparation](../../../tools/commander-benchmark/README.md#prepare-the-reviewed-doctor-research-matchup)
+verifies the pinned Doctor challenge decks, resources, properties
+and development schedule. A fresh Maven build passed 30 selected
+tests. Real inspection and configuration verification reproduced
+the two study assignments with V13 and 900/960 s safeguards.
+The Python suite passed 181 tests with two service checks skipped.
+Review found no need to change the ordinary first-run workflow.
+The setup check launched no additional games. The local commands
+use one JVM home per prepared directory. Preserve the separate
+home and host details of each series. Continue with ST4e, including
+the scored worker timeout from ST5f.2.

@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 
+from prepare_first_run import research_plan
 from schedule import build_schedule, digest, load_json
 from split_review import HISTORY, LINEUP, review
 
@@ -31,6 +32,20 @@ class SplitReviewTest(unittest.TestCase):
                 "blocks": [{"seed": n, "opponentOrder": i, "candidateFirst": bool(i % 2)}
                            for i, n in enumerate(seeds)],
                 "excludedSeeds": self.history + [n + (1 << 48) for n in other]}
+
+    def test_research_reuses_doctor_assignments_but_binds_local_configuration(self):
+        self.config.update(gameSeconds=900, wallSeconds=960, javaCommand=["java", "-Dforge.benchmark.turnClock=research"])
+        scheduled = load_json(LINEUP.parents[1] / "F4-E4-T1/clash-reliability-plan.json")
+        plan = research_plan(self.config, self.lineup)
+        self.assertEqual(plan["executionConfigDigest"], digest(self.config))
+        self.assertEqual(build_schedule(plan)["slots"], build_schedule(scheduled)["slots"])
+        self.lineup["decks"].reverse()
+        with self.assertRaisesRegex(ValueError, "deck order"):
+            research_plan(self.config, self.lineup)
+        self.lineup["decks"].reverse()
+        self.config["deckFiles"][scheduled["decks"][0]]["printingsDigest"] = "a" * 64
+        with self.assertRaisesRegex(ValueError, "printings"):
+            research_plan(self.config, self.lineup)
 
     def test_alias_exclusions_preserve_distinct_schedules_and_assignment_counts(self):
         result = review(self.calibration, self.evaluation, self.config)
