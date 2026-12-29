@@ -3526,3 +3526,47 @@ reports reproduced byte for byte. Review found that the old
 fallback classification assumed 750 ms. It now uses the verified
 base setting and retains end-step scaling. The trial is available
 through the [benchmark guide](../../../tools/commander-benchmark/README.md#compare-base-decision-requests-with-four-seconds-per-turn).
+
+### ST5e.4c.3 · Live base request comparison
+
+**Complete for two assignments.** All four [fresh games](../assessments/F4-E4-T5/base-at-four.json)
+on fd8d794eb09 finished normally with verified counters and no recorded
+worker timeouts. Game order was 750 then 1,500 ms for 1/1 and reversed
+for 3/3. No retries. Both profiles used 4 s per controller per turn.
+A separate count from the progress records reproduced each game's
+skips, search count, decisions and paired comparisons.
+
+| Slot | Base ms | Turns | Paired / searches | ≥2 rounds | Fallbacks | Later MAIN paired | Budget / pause skips | Successful plays | Match s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1/1 | 750 | 32 | 12/17 | 2 | 5 | 6/7 | 0 / 0 | 11 | 67.20 |
+| 1/1 | 1,500 | 36 | 7/7 | 3 | 0 | 2/2 | 0 / 0 | 7 | 91.03 |
+| 3/3 | 750 | 35 | 24/32 | 7 | 8 | 15/17 | 0 / 0 | 25 | 96.56 |
+| 3/3 | 1,500 | 60 | 27/35 | 7 | 6 | 11/17 | 2 / 15 | 35 | 136.52 |
+
+The paired fraction rose from 36/49 (73.5%) to 34/42 (81.0%).
+The larger budget had two single-candidate returns outside both
+paired and fallback counts. No immediate wins, dropped returns or
+failed plays were recorded. Fallbacks fell from 13/49 to 6/42,
+including 12 and 2 respectively at the full extended limit. Four
+of the six longer-budget fallbacks had clipped grants. Average
+launch-to-reap time rose from 99.1 to 130.6 seconds per game.
+The two later MAIN counts both fell. The longer 3/3 game had
+more turns yet fewer later MAIN pairs. Different paths, opponent
+actions and game durations prevent a causal comparison of plays.
+
+**Review.** The larger 3/3 game had consecutive too-slow returns
+on calls 26–29 across turns 49, 52 and 55. On call 28 the phase
+advance check returned 572 ms past the 1,958 ms remaining. The
+next snapshot recorded one MAIN and one reactive budget skip.
+The fourth slow return triggered the existing three-turn pause.
+Snapshots 56–58 recorded ten MAIN, four reactive and one land
+pause skips. These are priority windows. The controller checks
+for the pause before establishing that alternatives were available.
+The game resumed searching on turn 59. No grant exceeded the
+balance and the controller charged the overrun.
+
+Prioritize ST5e.4c.4 for consistency. Add ST5e.4c.5 for review
+of how clipped calls contribute to the slow streak before changing
+either clock or the pause rule. The 1,125 ms midpoint remains an
+option for a subsequent separately selected comparison. Keep
+ordinary settings intact.
