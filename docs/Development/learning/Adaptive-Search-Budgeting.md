@@ -3035,3 +3035,73 @@ reward almost always choosing the same card. Keep the existing
 rule. Assign ST5e.5d to measure override and retention separately
 on a wider set of matched positions before recommending any
 margin change. Prioritize the ST5e.4b.2 design first.
+
+### ST5e.4b.2 · Turn allowance comparison design
+
+**Design only, F4-E4-T5.** Test whether a larger balance permits
+additional later comparisons at an acceptable cost. Keep the
+750 ms decision setting, V11 operations recorder, usual mode
+multipliers, outer AI deadline and existing fallback. Vary only
+the allowance per controller per global turn. No pooling across
+controllers, turns or archetypes. Keep the ordinary 450/2000
+settings and the historical 450 versus 750 experiment intact.
+
+**Frozen development order.** Verified both assignments against
+the ST5e.3 schedule and [workload records](../assessments/F4-E4-T5/workload-seats.json),
+including all four deck hashes and policy seats. Only the Doctor
+uses Monte Carlo. Each row uses two independent homes and the
+same start, decks, policies and seed within the row.
+
+| Order | Slot | Seed | Doctor seat | First allowance | Second allowance |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1–2 | 1/1/candidate | 194681302247200 | 2 | 2,000 ms | 3,000 ms |
+| 3–4 | 3/3/candidate | 94577237438502 | 4 | 3,000 ms | 2,000 ms |
+
+These are the two positive cases from ST5e.4b.1. Selection
+favors seeing an effect. Their earlier workload matches took
+68.24 and 211.08 seconds without local limits. They cannot serve
+as the timed control. Game paths may diverge even with the same
+seed. Do not pair individual decisions by call or turn number.
+
+**Proposed execution bounds.** Four serial children once, one
+build, same inspected inputs, 1 GiB heap, 180 s gameplay, 240 s
+process and 8 s cleanup each. Separate inspection homes. Use the
+existing supervised development runner and fresh outputs. Verify
+the frozen command, all four inspection and registration profiles,
+and each observed allowance, request, grant, elapsed charge and
+reset. Stop on an invalid assignment, unresolved process exit,
+invalid evidence or failure. Preserve partial records and report
+unstarted slots separately. No replacement seats or retries.
+
+**Proposed feasibility screen.** Require four normal terminal
+receipts with reconciled counters and no worker timeouts, lost
+charges or grants above the available balance. A copied operation
+may overrun. Report each excess and the summed excess beyond
+turn allowances. Separate first calls, later calls with prior
+charges and skips before entry by route. Count MAIN comparisons
+with a scored pair including pruning, show two-or-more rounds
+separately and retain calls without a comparison. Report later
+paired MAIN counts and fractions, holds, overrides, disposition
+and plays per game. Report the other modes for displacement.
+
+Advance to broader testing only with at least one extra later
+paired MAIN in total, no drop in that count in either assignment,
+and no drop in all-mode paired comparisons per hour of process
+time across the two games per arm. Use summed launch-to-reap
+time including startup. Also report gameplay time, games per
+hour and budget skips. Zero later calls in either arm of an
+assignment leave its comparison inconclusive. Higher counts
+alone cannot establish repeatability or quality. ST5e.5 and
+T1-ST3 retain the broader agreement and hardware targets.
+
+**Review and order.** ST5e.4b.2 complete for design. The existing
+pair reader compares home arguments as literal strings. Relative
+aliases or symlinks can conceal shared state. Prioritize ST5e.3a
+to reject those inputs and revalidate the previous report.
+ST5e.4b.3 would add a distinct opt-in benchmark setting bound to
+the operations child, controller, inspection, registration and
+report, rejecting other combinations. ST5e.4b.4 would execute
+the four children only after that verification. The earlier
+authorization fixed the live turn balance at 2 s. Obtain the
+owner's decision on this 3 s experiment before enabling it.
+ST5e.5d remains independent of the proposed allowance.

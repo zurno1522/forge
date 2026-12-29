@@ -306,7 +306,7 @@ Defer nested timers. [ST5e.1–3 complete for the 450/750 ms trial](Adaptive-Sea
 [ST5e.4 complete for the later calls](Adaptive-Search-Budgeting.md#st5e4--later-searches-on-the-same-turn).
 [ST5e.5a complete on two boards](Adaptive-Search-Budgeting.md#st5e5a--fixed-spell-repeatability). [ST5e.4a complete for saved overruns](Adaptive-Search-Budgeting.md#st5e4a--attribute-overrun-and-later-call-pressure). [ST5e.5b complete for single-round sensitivity](Adaptive-Search-Budgeting.md#st5e5b--one-round-override-sensitivity). [ST5e.4b.1 complete for offline feasibility](Adaptive-Search-Budgeting.md#st5e4b1--later-call-feasibility).
 [ST5e.5c complete for the margin replay](Adaptive-Search-Budgeting.md#st5e5c--separate-the-one-round-margin-from-sample-depth).
-Select ST5e.4b.2 for the turn-budget design. Preserve production defaults.
+[ST5e.4b.2 design complete](Adaptive-Search-Budgeting.md#st5e4b2--turn-allowance-comparison-design). Select ST5e.3a for home isolation and replay verification. ST5e.4b.3 awaits the turn trial decision. Preserve production defaults.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.
