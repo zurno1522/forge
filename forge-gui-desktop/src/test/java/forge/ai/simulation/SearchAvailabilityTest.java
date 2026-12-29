@@ -36,8 +36,8 @@ public class SearchAvailabilityTest extends FlatMcTestBase {
         activity.enableAvailability(true);
         final var key = AiProps.FLAT_MC_DECISION_BUDGET_MS;
         Assert.assertEquals(brain().getIntProperty(key), 450);
-        Assert.expectThrows(IllegalArgumentException.class, () -> activity.trialDecisionBudget("751"));
-        activity.trialDecisionBudget("750");
+        Assert.expectThrows(IllegalArgumentException.class, () -> activity.trialDecisionBudget("751", null));
+        activity.trialDecisionBudget("750", null);
         Assert.assertEquals(brain().getProperty(key), "750");
         final var config = FlatMonteCarloPicker.Config.fromProfile(brain(), ai);
         Assert.assertEquals(config.budgetNanos, 750_000_000L);
@@ -51,6 +51,29 @@ public class SearchAvailabilityTest extends FlatMcTestBase {
         Assert.assertEquals(call.get("limitNanos"), 1_000_000_000L);
         setUpGame();
         Assert.assertEquals(brain().getIntProperty(key), 450);
+    }
+
+    @Test
+    public void turnTrialClipsLaterLandSearchWithoutScalingDecisionTime() throws Exception {
+        for (int seconds = 2; seconds <= 5; seconds++) {
+            final var activity = landChoice();
+            activity.measureOperations();
+            activity.enableAvailability(true);
+            Assert.assertEquals(brain().getIntProperty(AiProps.FLAT_MC_TURN_BUDGET_MS), 2000);
+            final String millis = Integer.toString(seconds * 1000);
+            activity.trialDecisionBudget("750", millis);
+            Assert.expectThrows(IllegalArgumentException.class, () -> activity.trialDecisionBudget("450", millis));
+            Assert.expectThrows(IllegalArgumentException.class, () -> activity.trialDecisionBudget("750", "3500"));
+            setCounter("flatMcTurn", game.getPhaseHandler().getTurn());
+            setCounter("flatMcTurnSpentNanos", 1_000_000_000L);
+            Assert.assertTrue(brain().chooseSpellAbilityToPlay().get(0).isLandAbility());
+            final var call = activity.drainTimings().get(0);
+            Assert.assertEquals(call.get("requestedNanos"), 750_000_000L);
+            Assert.assertEquals(call.get("limitNanos"), seconds == 2 ? 1_000_000_000L : 1_500_000_000L);
+            final var clock = (Map<?, ?>) call.get("turnClock");
+            Assert.assertEquals(clock.get("turnBudgetNanos"), seconds * 1_000_000_000L);
+            Assert.assertEquals(clock.get("remainingNanos"), (seconds - 1) * 1_000_000_000L);
+        }
     }
 
     @Test

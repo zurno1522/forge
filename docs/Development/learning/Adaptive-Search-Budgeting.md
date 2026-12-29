@@ -3254,3 +3254,43 @@ against full native choices and the two-option fixture. Discard
 the temporary arrays after emitting local indices. No live
 score export, additional random draws or change to the chosen
 action. The proposed turn comparison remains first.
+
+### ST5e.4b.3 · Four turn allowances
+
+**Owner update, F4-E4-T5.** Expand the earlier two-level screen
+to 2, 3, 4 and 5 seconds per controller per global turn. Change
+only this allowance. Keep the 750 ms request, mode multipliers,
+per-call extension, priority timeout, game, cleanup and process
+limits fixed. A larger turn balance can avoid clipping or skipping
+later calls. It cannot lengthen a fully funded first search.
+
+1. ST5e.4b.3 selects an explicit operations-only benchmark option,
+   inspection and registration checks, and tests of actual controller
+   grants. Preserve the old 450/750 trial, defaults and campaign.
+2. ST5e.4b.4 selects eight serial supervised games. Run the
+   ST5e.4b.2 assignments 1/1 ascending and 3/3 descending. Verify
+   the same schedule, settings, decks, seat policies and builds,
+   with a fresh home per launch. Compare each setting with 2 s
+   under the same coverage and throughput screen. Preserve all
+   failures and partial results. A verified game timeout counts
+   against the setting and does not prevent the other scheduled
+   launches. Stop on invalid evidence or uncertain process exit.
+   Count skips before entry, incomplete searches, unscored attempts,
+   paired comparisons, recommendations and submitted plays separately.
+3. ST5e.4b.5 selects a consistency check across all four settings
+   on the ST5e.5a boards. Hold earlier charges and candidate order
+   fixed. Compare independent pairs within a setting and matched
+   streams across settings. Preserve missing comparisons. Same-seed
+   games can diverge, so do not infer decision agreement from turn
+   numbers, winners or aggregate override rates. ST5e.5d.4 retains
+   independent sampling on live Commander positions.
+
+**ST5e.4b.3 complete.** The [turn preparation command](../../../tools/commander-benchmark/README.md#compare-turn-allowances-at-a-fixed-decision-setting)
+verified all four inspections against the baseline, eight distinct
+homes, and identical schedules. All 93 focused Java tests passed.
+A controller with 1 s spent clipped a guarded land search to 1 s
+at the baseline and granted 1.5 s at every larger setting. The
+benchmark suite ran 170 tests with two service skips. The original
+450/750 report still reproduced byte for byte. The four-level
+option requires operations mode and the 750 ms request. The old
+comparison rejects explicit turn trials. No profile file changed.

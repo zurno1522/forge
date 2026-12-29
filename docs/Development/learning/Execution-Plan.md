@@ -310,7 +310,7 @@ Defer nested timers. [ST5e.1–3 complete for the 450/750 ms trial](Adaptive-Sea
 [ST5e.3a verified home isolation](Adaptive-Search-Budgeting.md#st5e3a--verify-trial-home-isolation).
 [ST5e.5d.1 complete on disjoint samples](Adaptive-Search-Budgeting.md#st5e5d--check-retention-and-overrides-against-later-draws).
 [ST5e.5d.2 complete for Commander evidence](Adaptive-Search-Budgeting.md#st5e5d2--commander-evidence-review).
-[ST5e.5d.3 verified the disjoint sample design](Adaptive-Search-Budgeting.md#st5e5d3--disjoint-sample-design). ST5e.4b.3 awaits the turn trial decision. Defer ST5e.5d.4 until after budget testing. Preserve production defaults.
+[ST5e.5d.3 verified the disjoint sample design](Adaptive-Search-Budgeting.md#st5e5d3--disjoint-sample-design). [ST5e.4b.3 verified 2, 3, 4 and 5 seconds](Adaptive-Search-Budgeting.md#st5e4b3--four-turn-allowances). Select ST5e.4b.4–5 for paired games and fixed-position consistency. Preserve production defaults.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
 decks before broader claims. Preserve defaults and the original campaign.

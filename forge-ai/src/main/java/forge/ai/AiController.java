@@ -1649,6 +1649,10 @@ public class AiController {
                 && benchmarkActivity.decisionMs != null) {
             return benchmarkActivity.decisionMs;
         }
+        if (propName == AiProps.FLAT_MC_TURN_BUDGET_MS && benchmarkActivity != null
+                && benchmarkActivity.turnMs != null) {
+            return benchmarkActivity.turnMs;
+        }
         return AiProfileUtil.getProperty(getPlayer(), propName);
     }
     public int getIntProperty(AiProps propName) {
@@ -3030,14 +3034,19 @@ public class AiController {
 
         private FlatMonteCarloPicker.PairPolicy pairPolicy;
         private boolean minimum200;
-        private String decisionMs;
+        private String decisionMs, turnMs;
 
         /** Only the dedicated child sets this before inspecting or registering any seat. */
-        public void trialDecisionBudget(String millis) {
+        public void trialDecisionBudget(String millis, String turnMillis) {
+            if (turnMillis != null && (!"750".equals(millis)
+                    || !List.of("2000", "3000", "4000", "5000").contains(turnMillis))) {
+                throw new IllegalArgumentException("Turn trial requires 750 ms decisions and 2, 3, 4 or 5 seconds");
+            }
             if (!"450".equals(millis) && !"750".equals(millis)) {
                 throw new IllegalArgumentException("Expected a 450 or 750 ms benchmark decision budget");
             }
             decisionMs = millis;
+            turnMs = turnMillis;
         }
 
         public void trialMinimum200() {

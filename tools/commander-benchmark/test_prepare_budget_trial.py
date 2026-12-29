@@ -2,7 +2,7 @@ from copy import deepcopy
 from pathlib import Path
 import unittest
 
-from prepare_budget_trial import BUDGET, TURN, trial_command, trial_digest
+from prepare_budget_trial import BUDGET, TURN, frozen_trial, trial_command, trial_digest
 from schedule import digest
 
 
@@ -15,6 +15,32 @@ class BudgetTrialTest(unittest.TestCase):
         for bad in (args[:-1], args + [args[-1]], result):
             with self.assertRaisesRegex(ValueError, "operations"):
                 trial_command(bad, Path("/other"), "450")
+
+    def test_turn_trial_requires_fixed_decision_and_single_operations_treatment(self):
+        args = ["java", "-Duser.home=old", "-Dforge.benchmark.turnClock=operations"]
+        for turn in ("2000", "3000", "4000", "5000"):
+            command = trial_command(args, Path("/trial"), "750", turn)
+            self.assertEqual(frozen_trial(command), ("750", turn))
+        level = "-Dforge.benchmark.turnMs=3000"
+        decision = "-Dforge.benchmark.decisionMs=750"
+        for invalid in (args + [level], args + [level, decision, level],
+                        args + [decision, "-Dforge.benchmark.turnMs=3500"],
+                        args + [level, "-Dforge.benchmark.decisionMs=450"],
+                        args[:-1] + [decision, level]):
+            with self.assertRaises(ValueError):
+                frozen_trial(invalid)
+
+    def test_turn_trial_rejects_a_seat_still_using_the_default_allowance(self):
+        profile = {BUDGET: "450", TURN: "2000"}
+        original = dict(participants=[dict(seat=i, properties=profile.copy()) for i in range(1, 5)])
+        trial = deepcopy(original)
+        for seat in trial["participants"]:
+            seat["properties"] = {BUDGET: "750", TURN: "4000"}
+        self.assertEqual(trial_digest(original, trial, digest(profile), "750", "4000"),
+                         digest({BUDGET: "750", TURN: "4000"}))
+        trial["participants"][2]["properties"][TURN] = "2000"
+        with self.assertRaisesRegex(ValueError, "inspection changed"):
+            trial_digest(original, trial, digest(profile), "750", "4000")
 
     def test_empty_or_overriding_home_is_rejected_before_inspection(self):
         args = ["java", "-Dforge.benchmark.turnClock=operations"]

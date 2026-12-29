@@ -11,6 +11,7 @@ import operation_timing
 import search_work
 import turn_clock
 from picker_cost import interval, summarize_calls
+from prepare_budget_trial import frozen_trial
 from report import parent_attempts, valid_seat
 from run_slot import check_activity, check_attempt
 from schedule import build_schedule, digest, load_json, unique_fields
@@ -160,10 +161,7 @@ def summarize(plan, runs):
         raise ValueError("frozen configuration differs from plan")
     option = "-Dforge.benchmark.turnClock="
     policies = [arg[len(option):] for arg in config["javaCommand"] if arg.startswith(option)]
-    decision_option = "-Dforge.benchmark.decisionMs="
-    budgets = [arg[len(decision_option):] for arg in config["javaCommand"] if arg.startswith(decision_option)]
-    if budgets and (policies != ["operations"] or budgets not in (["450"], ["750"])):
-        raise ValueError("invalid frozen decision budget trial")
+    decision, turn = frozen_trial(config["javaCommand"])
     attempts = parent_attempts(schedule, runs)
     games = []
     for slot in schedule["slots"]:
@@ -189,14 +187,14 @@ def summarize(plan, runs):
         last = progress["lastSnapshot"]
         if last and policies != ([last["clockPolicy"]] if "clockPolicy" in last else []):
             raise ValueError("progress clock disagrees with frozen command")
-        if last and policies and (budgets or progress["pickerTiming"]["calls"]):
+        if last and policies and (decision or progress["pickerTiming"]["calls"]):
             with (work / "child.jsonl").open("rb") as stream:
                 registration = json.loads(stream.readline(), object_pairs_hook=unique_fields)
             properties = registration["participants"][0]["properties"]
             if digest(properties) != config["propertiesDigest"]:
                 raise ValueError("unexpected clock profile")
-            if budgets and (properties["FLAT_MC_DECISION_BUDGET_MS"] != budgets[0]
-                            or properties["FLAT_MC_TURN_BUDGET_MS"] != "2000"):
+            if decision and (properties["FLAT_MC_DECISION_BUDGET_MS"] != decision
+                             or properties["FLAT_MC_TURN_BUDGET_MS"] != (turn or "2000")):
                 raise ValueError("registered trial budget differs from frozen command")
             turn_clock.check_profile(progress["pickerTiming"]["calls"], properties, last["clockPolicy"])
         window = process["launchToReapSeconds"] - process["launchToGameSeconds"]

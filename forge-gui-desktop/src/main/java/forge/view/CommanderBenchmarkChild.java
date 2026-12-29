@@ -65,6 +65,10 @@ public final class CommanderBenchmarkChild {
             throw new IllegalArgumentException("invalid MC seat");
         }
         final String decisionMs = System.getProperty("forge.benchmark.decisionMs");
+        final String turnMs = System.getProperty("forge.benchmark.turnMs");
+        if (turnMs != null && decisionMs == null) {
+            throw new IllegalArgumentException("Turn trial requires an explicit decision budget");
+        }
         if (decisionMs != null && CommanderBenchmarkProgress.Detail.configured()
                 != CommanderBenchmarkProgress.Detail.CLOCK_OPERATIONS) {
             throw new IllegalArgumentException("Decision budget trial requires turnClock=operations");
@@ -113,7 +117,7 @@ public final class CommanderBenchmarkChild {
                         || brain.getIntProperty(AiProps.FLAT_MC_TURN_BUDGET_MS) != 2000) {
                     throw new IllegalStateException("Decision budget trial requires the original 450/2000 ms profile");
                 }
-                activity.get(seat).trialDecisionBudget(decisionMs);
+                activity.get(seat).trialDecisionBudget(decisionMs, turnMs);
             }
             brain.setFlatMonteCarloOverride(seat == mcSeat);
             brain.setFlatMonteCarloMaxOverride(false);

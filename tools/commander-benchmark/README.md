@@ -1026,3 +1026,25 @@ win is a separate result. A later call has less than the full turn
 balance at entry. Skipped priority windows remain separate because
 they cannot be matched to unobserved choices. A timeout only reports
 flushed observations and has no completed match duration.
+
+### Compare turn allowances at a fixed decision setting
+
+For the separate ST5e.4b trial use the same base inputs as above
+and a fresh output directory. The following command only inspects
+the four settings and prepares eight isolated launches.
+
+```bash
+python3 -B tools/commander-benchmark/prepare_budget_trial.py "$PLAN" "$CONFIG" "$NEW_DIR" --turns
+```
+
+The benchmark JVM requires operations timing, an explicit
+`-Dforge.benchmark.decisionMs=750` and one `-Dforge.benchmark.turnMs`
+value of 2000, 3000, 4000 or 5000. Preparation checks all four
+seats against the inspected 450/2000 profile. Each setting uses
+one inspection and separate directories for blocks 1 and 3.
+For a selected replay, set `D="$NEW_DIR/$MS/$BLOCK"` and use
+`run_slot.py "$D/plan.json" "$D/config.json" "$BLOCK/$BLOCK/candidate" "$D/runs"`
+with Python 3. Run block 1 in ascending order and block 3 in
+descending order, one child at a time. Review each receipt before
+the next launch. Keep failures and never retry a slot. The old
+decision-only comparison rejects these turn trials.

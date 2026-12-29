@@ -4,7 +4,7 @@ from collections import Counter
 import json
 from pathlib import Path
 
-from prepare_budget_trial import OPTION, home_argument, trial_digest
+from prepare_budget_trial import OPTION, TURN_OPTION, home_argument, trial_digest
 from progress_report import summarize
 from report import parent_attempts
 from runtime_inputs import file_hash
@@ -15,7 +15,8 @@ from split_review import LINEUP, check_lineup
 def common_inputs(config, inspection, ms):
     """Remove only the declared treatment and its per-process paths."""
     args = config["javaCommand"]
-    if ([x for x in args if x.startswith(OPTION)] != [f"{OPTION}={ms}"]
+    if (any(x.startswith(TURN_OPTION) for x in args)
+            or [x for x in args if x.startswith(OPTION)] != [f"{OPTION}={ms}"]
             or [x for x in args if x.startswith("-Dforge.benchmark.turnClock")] != [
                 "-Dforge.benchmark.turnClock=operations"]):
         raise ValueError("unexpected trial command")
