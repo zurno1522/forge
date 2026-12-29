@@ -556,9 +556,7 @@ class WorkloadProgressTest(unittest.TestCase):
         seat["search"].update(decidedByRollouts=3, returnedReasons={"kept-heuristic": 2, "wins": 1})
         self.assertEqual(timing_report(rows)["comparisons"]["counts"]["IMMEDIATE_WIN"], 1)
 
-    def test_cooperative_expiry_cannot_score_or_masquerade_as_a_wait(self):
-        from research_report import timing_summary
-
+    def current_research_rows(self):
         rows = self.research_rows()
         for row in rows:
             row["version"] = "COMMANDER_PROGRESS_V15"
@@ -567,6 +565,33 @@ class WorkloadProgressTest(unittest.TestCase):
                     for attempt in call["evidence"]["attempts"]:
                         for sample in attempt["work"]["copiedChoices"]:
                             sample.update(workerExpiries=0, priorityExpiries=0)
+        return rows
+
+    def test_detailed_lookup_failure_precedes_follow_up_and_requires_v15(self):
+        from research_report import failures
+
+        for reason in ("COPIED_MODES", "FLASHBACK_COST_MISMATCH"):
+            rows = self.current_research_rows()
+            attempt = rows[1]["activity"][0]["pickerCalls"][0]["evidence"]["attempts"][1]
+            attempt["scored"] = False
+            work = attempt["work"]
+            work["failure"] = reason
+            with self.assertRaisesRegex(ValueError, "invalid research failure"):
+                timing_report(rows)
+            work.update(choices=0, loops=0, passes=0, copiedChoices=[])
+            failure, = failures(timing_report(rows))
+            self.assertEqual(failure["failure"], reason)
+            older = self.research_rows()
+            for row in older:
+                row["version"] = "COMMANDER_PROGRESS_V14"
+            older[1]["activity"][0]["pickerCalls"][0]["evidence"]["attempts"][1] = attempt
+            with self.assertRaisesRegex(ValueError, "invalid research failure"):
+                timing_report(older)
+
+    def test_cooperative_expiry_cannot_score_or_masquerade_as_a_wait(self):
+        from research_report import timing_summary
+
+        rows = self.current_research_rows()
         attempt = rows[1]["activity"][0]["pickerCalls"][0]["evidence"]["attempts"][1]
         work = attempt["work"]
         choice = work["copiedChoices"][0]

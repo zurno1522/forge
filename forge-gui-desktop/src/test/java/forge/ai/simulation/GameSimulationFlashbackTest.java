@@ -103,6 +103,11 @@ public class GameSimulationFlashbackTest extends AITest {
                 .findFirst().orElseThrow();
         cheaper.setActivatingPlayer(ai);
         final GameSimulator simulator = GameSimulator.forRollout(game, ai, false);
+        final GameSimulator expired = GameSimulator.forRollout(game, ai, false);
+        expired.getSimulatedGameState().getEndOfTurn().executeUntil();
+        Assert.assertEquals(expired.applyForRollout(cheaper, true), GameSimulator.Application.FLASHBACK_COST_MISMATCH,
+                "A remaining printed flashback cannot substitute for an expired grant");
+        Assert.assertEquals(expired.getGameCopier().find(think).getZone().getZoneType(), ZoneType.Graveyard);
         Assert.assertTrue(simulator.applySpellAbility(cheaper), "Two mana must pay the granted cost, not the printed three-mana flashback");
         Assert.assertEquals(simulator.getSimulatedGameState().findById(think.getId()).getZone().getZoneType(), ZoneType.Exile);
         Assert.assertEquals(think.getZone().getZoneType(), ZoneType.Graveyard);

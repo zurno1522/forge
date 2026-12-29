@@ -92,14 +92,18 @@ def validate(call, *, guarded=False, operations=False, research=False):
 
 PRE_APPLICATION = {"REVALIDATION_FAILED", "TARGET_FAILED"}
 APPLICATION = {"ABILITY_NOT_FOUND", "LAND_INELIGIBLE", "COPIED_TARGETS", "PAYMENT_FAILED", "PLAY_REJECTED"}
-FAILURES = PRE_APPLICATION | APPLICATION | {"NO_COMBAT", "ATTACK_MAP", "ADVANCE", "ERROR",
-                                          "NO_SCORE"}
+LOOKUP_FAILURES = {"COPIED_MODES", "FLASHBACK_COST_MISMATCH"}
+OTHER_FAILURES = {"NO_COMBAT", "ATTACK_MAP", "ADVANCE", "ERROR", "NO_SCORE"}
 
 
 def check_research_attempts(call, version):
     """V13 allowed scored waits. V14 rejects waits. V15 also rejects cooperative expiry."""
     partial = version == "COMMANDER_PROGRESS_V15"
     fields = EXPIRY_FIELDS if partial else WAIT_FIELDS
+    before_play = PRE_APPLICATION | APPLICATION
+    if partial:
+        before_play |= LOOKUP_FAILURES
+    allowed = before_play | OTHER_FAILURES | set(EXPIRY_REASONS.values())
     for index, attempt in enumerate(call["evidence"]["attempts"]):
         work = attempt["work"]
         samples = work["copiedChoices"]
@@ -119,10 +123,10 @@ def check_research_attempts(call, version):
         if attempt["scored"]:
             continue
         reason = work.get("failure")
-        if (not isinstance(reason, str) or reason not in FAILURES | set(EXPIRY_REASONS.values())
+        if (not isinstance(reason, str) or reason not in allowed
                 or (reason in EXPIRY_REASONS.values() and not stops)
                 or (stops and reason not in {stops[0][1], "ERROR"})
-                or (reason in PRE_APPLICATION | APPLICATION and work["loops"])
+                or (reason in before_play and work["loops"])
                 or (reason in {"NO_COMBAT", "ATTACK_MAP"} and call["mode"] != "ATTACK")
                 or (reason == "ADVANCE" and call["mode"] != "END_STEP")):
             raise ValueError("invalid research failure")

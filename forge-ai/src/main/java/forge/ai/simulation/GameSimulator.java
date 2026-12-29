@@ -190,10 +190,15 @@ public class GameSimulator {
         }
     }
 
-    private SpellAbility findSaInSimGame(final SpellAbility sa) {
+    private record Lookup(SpellAbility ability, Application failure) {
+        static Lookup mapped(SpellAbility ability) { return new Lookup(ability, null); }
+        static Lookup rejected(Application failure) { return new Lookup(null, failure); }
+    }
+
+    private Lookup findSaInSimGame(final SpellAbility sa) {
         // is already an ability from sim game
         if (sa.getHostCard().getGame().equals(this.simGame)) {
-            return sa;
+            return Lookup.mapped(sa);
         }
         Card origHostCard = sa.getHostCard();
         Card hostCard = copier.find(origHostCard);
@@ -201,6 +206,7 @@ public class GameSimulator {
 
         final List<SpellAbility> candidates = hostCard.getAllPossibleAbilities(aiPlayer, true);
         if (sa.isFlashback()) {
+            Application failure = Application.ABILITY_NOT_FOUND;
             // A printed and a granted flashback can share a description but have different costs.
             for (final boolean exact : new boolean[] { true, false }) {
                 for (final SpellAbility candidate : candidates) {
@@ -208,12 +214,17 @@ public class GameSimulator {
                             : desc.startsWith(candidate.getDescription()))) { continue; }
                     final SpellAbility mapped = SpellAbilityChoiceCopier.copyCastChoices(sa,
                             candidate.copy(hostCard, aiPlayer, false, true), aiPlayer);
-                    if (mapped != null && mapped.getPayCosts().toSimpleString().equals(sa.getPayCosts().toSimpleString())) {
-                        return mapped;
+                    // Report the furthest check reached across all eligible matches.
+                    if (mapped == null) {
+                        if (failure == Application.ABILITY_NOT_FOUND) { failure = Application.COPIED_MODES; }
+                    } else if (mapped.getPayCosts().toSimpleString().equals(sa.getPayCosts().toSimpleString())) {
+                        return Lookup.mapped(mapped);
+                    } else {
+                        failure = Application.FLASHBACK_COST_MISMATCH;
                     }
                 }
             }
-            return null; // Never substitute another flashback cost when the selected one is unavailable.
+            return Lookup.rejected(failure); // Never substitute another flashback cost when the selected one is unavailable.
         }
         SpellAbility result = saMatcher(candidates, desc);
 
@@ -221,11 +232,9 @@ public class GameSimulator {
             System.err.println("[sim] no match for: " + desc + " in " + hostCard.getAllPossibleAbilities(aiPlayer, true) + " / unfiltered "
                     + hostCard.getAllPossibleAbilities(aiPlayer, false));
         }
-        if (result != null) {
-            result = SpellAbilityChoiceCopier.copyCastChoices(sa, result, aiPlayer);
-        }
-
-        return result;
+        if (result == null) { return Lookup.rejected(Application.ABILITY_NOT_FOUND); }
+        result = SpellAbilityChoiceCopier.copyCastChoices(sa, result, aiPlayer);
+        return result == null ? Lookup.rejected(Application.COPIED_MODES) : Lookup.mapped(result);
     }
 
     private SpellAbility saMatcher(Iterable<SpellAbility> candidates, String desc) {
@@ -262,7 +271,7 @@ public class GameSimulator {
             sa = origSa;
         } else {
             // TODO: optimize: prune identical SA (e.g. two of the same card in hand)
-            sa = findSaInSimGame(origSa);
+            sa = findSaInSimGame(origSa).ability();
             if (sa == null) {
                 System.err.println("Simulation: SA not found! " + origSa + " / " + origSa.getClass());
                 return new Score(Integer.MIN_VALUE);
@@ -347,7 +356,10 @@ public class GameSimulator {
         return applyForRollout(origSa, resolveStack) == Application.APPLIED;
     }
 
-    enum Application { APPLIED, LAND_INELIGIBLE, ABILITY_NOT_FOUND, PLAY_REJECTED, COPIED_TARGETS, PAYMENT_FAILED }
+    enum Application {
+        APPLIED, LAND_INELIGIBLE, ABILITY_NOT_FOUND, COPIED_MODES, FLASHBACK_COST_MISMATCH,
+        PLAY_REJECTED, COPIED_TARGETS, PAYMENT_FAILED
+    }
 
     Application applyForRollout(SpellAbility origSa, boolean resolveStack) {
         if (origSa.isLandAbility()) {
@@ -357,12 +369,13 @@ public class GameSimulator {
             Card hostCard = copier.find(origSa.getHostCard());
             aiPlayer.playLand(hostCard, origSa);
         } else {
-            SpellAbility sa = findSaInSimGame(origSa);
+            final Lookup lookup = findSaInSimGame(origSa);
+            final SpellAbility sa = lookup.ability();
             if (sa == null) {
                 if (Boolean.getBoolean("flatmc.trace")) {
                     System.err.println("[sim] applySpellAbility: not found " + origSa);
                 }
-                return Application.ABILITY_NOT_FOUND;
+                return lookup.failure();
             }
             sa.setActivatingPlayer(aiPlayer);
 

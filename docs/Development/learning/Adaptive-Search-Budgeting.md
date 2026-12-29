@@ -3935,3 +3935,26 @@ its first live series. Exercise actual copied spell application
 with valid and unavailable casting choices. Retain original lookup
 order, payment checks and visibility. Do not infer which case caused
 a V14 failure.
+
+**ST4e.5 complete for lookup diagnosis.** V15 separates no matching
+ability, unavailable copied modes and flashback cost mismatch. When
+several flashback abilities match, the result reflects the furthest
+check reached before rejection. A compatible match still succeeds.
+No card names or descriptions enter research progress.
+
+**Review.** Removing the draw mode only in the copy rejected Abzan
+Charm without moving it. An intact copy resolved the selected mode.
+Expiring Snapcaster Mage's grant only in a copy left the printed
+Think Twice flashback. It could not substitute for the original
+two-mana cost. The intact copy accepted the cheaper cost. All 119
+focused Java and 15 reader tests passed. Both historical reports
+reproduced exactly. These are controlled reproductions of rejection
+paths. A V14 record cannot identify a specific engine or card bug.
+Retain ST4e.5a for a targeted reproduction if new evidence narrows
+the cause. No relaxation of casting rules.
+
+**ST4e.6 selected.** Test real Future execution failure and an
+interrupted waiting controller. Keep cancellation, join behavior
+and ordinary fallbacks unchanged. Exclude failed choices in V15
+research, including without a trace. Verify the reason and counts
+before a live V15 development check.

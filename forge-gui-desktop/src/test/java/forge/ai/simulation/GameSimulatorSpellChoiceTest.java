@@ -113,6 +113,16 @@ public class GameSimulatorSpellChoiceTest extends SimulationTest {
         SpellAbility ability = ability(charm, ai);
         chooseModes(ability, "You draw");
 
+        GameSimulator missingMode = GameSimulator.forRollout(game, ai, false);
+        Card copied = missingMode.getGameCopier().find(charm);
+        SpellAbility copiedSpell = copied.getFirstSpellAbility();
+        copiedSpell.setAdditionalAbilityList("Choices", copiedSpell.getAdditionalAbilityList("Choices").stream()
+                .filter(mode -> !mode.getParam("SpellDescription").startsWith("You draw")).toList());
+        AssertJUnit.assertEquals("A matching spell without the chosen mode cannot substitute another mode",
+                GameSimulator.Application.COPIED_MODES, missingMode.applyForRollout(ability, true));
+        AssertJUnit.assertTrue(copied.isInZone(ZoneType.Hand));
+        AssertJUnit.assertTrue(charm.isInZone(ZoneType.Hand));
+
         GameSimulator simulator = simulate(game, ai, ability);
         Player simulatedAi = (Player) simulator.getGameCopier().find(ai);
         Player simulatedOpponent = (Player) simulator.getGameCopier().find(opponent);
