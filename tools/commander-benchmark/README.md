@@ -604,8 +604,9 @@ request the V3 report. It includes the V2 worker information.
 python3 -B tools/commander-benchmark/search_report.py plan.json runs --evaluation-callers
 ```
 
-Each marker adds a `caller` label. `ROLLOUT` means FlatMonteCarloPicker.playOut
-called the innermost priority decision. `MAIN_LOOP` means PhaseHandler.mainLoopStep
+Each marker adds a `caller` label. `ROLLOUT` means playOut or playOutResponding
+called the innermost priority decision directly or through the known
+RolloutGuard chooser frames. `MAIN_LOOP` means PhaseHandler.mainLoopStep
 did. Both may occur on one stack. The reader uses only the waiting thread’s
 TimeoutException immediately before a worker marker, requiring contiguous
 frames through CommanderBenchmarkChild.main. Missing, interrupted, unfamiliar

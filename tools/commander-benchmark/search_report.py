@@ -28,14 +28,21 @@ def evaluation_caller(stack):
             or stack[-1] != b"forge.view.CommanderBenchmarkChild.main"):
         return "UNKNOWN"
     # A rollout can itself be nested under mainLoopStep. Inspect the innermost
-    # player decision and its direct caller, never the sampled worker frames.
-    for decision, caller in zip(stack, stack[1:]):
+    # player decision and only known contiguous guard frames in its caller path.
+    for i, decision in enumerate(stack[:-1]):
         if decision in (b"forge.ai.PlayerControllerAi.chooseSpellAbilityToPlay",
                         b"forge.ai.PlayerControllerAi.chooseSpellAbilityToPlayWithContext"):
-            if caller == b"forge.ai.simulation.FlatMonteCarloPicker.playOut":
-                return "ROLLOUT"
-            if caller == b"forge.game.phase.PhaseHandler.mainLoopStep":
+            path = stack[i + 1:]
+            if path[0] == b"forge.game.phase.PhaseHandler.mainLoopStep":
                 return "MAIN_LOOP"
+            guard = b"forge.ai.simulation.RolloutGuard.choose"
+            if path[:2] == [b"forge.ai.simulation.RolloutGuard.observeChoice", guard]:
+                path = path[2:]
+            elif path[0] == guard:
+                path = path[1:]
+            if path[0] in (b"forge.ai.simulation.FlatMonteCarloPicker.playOut",
+                           b"forge.ai.simulation.FlatMonteCarloPicker.playOutResponding"):
+                return "ROLLOUT"
             break
     return "UNKNOWN"
 

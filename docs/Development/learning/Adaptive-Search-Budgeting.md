@@ -3699,3 +3699,15 @@ elapsed time. All 96 targeted Java tests and six workload reader
 tests passed. Review retained V9 separately. A worker timeout
 count identifies a wait during a chooser, without inferring
 which deadline expired. ST5f.2 owns live reconciliation.
+
+**ST5f.1a selected during live review.** A copied worker timeout
+in 3/3 was labeled UNKNOWN in the separate log diagnostic. Check
+the innermost caller through the two known RolloutGuard paths.
+Continue rejecting unrelated or incomplete traces. Keep this
+independent of authoritative search and result records. ST5f.2
+will count scored samples that contain a worker timeout separately.
+
+**ST5f.1a complete.** The actual wait diagnostic now identifies
+ROLLOUT through observeChoice and choose. Nine search reader
+tests passed, including response simulation and unknown intervening
+frames. No outcome or policy change. Continue ST5f.2.

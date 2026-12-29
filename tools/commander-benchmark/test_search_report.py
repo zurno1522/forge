@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 from runtime_inputs import file_hash
 from schedule import digest
-from search_report import summarize
+from search_report import evaluation_caller, summarize
 from test_run_slot import PEER, SlotFixture
 
 
@@ -174,3 +174,17 @@ class SearchReportTest(SlotFixture):
         log.unlink()
         missing = summarize(self.plan, self.work / "runs", evaluation_callers=True)
         self.assertIsNone(missing["games"][0]["unverifiedEvaluationTimeouts"])
+
+    def test_wait_path_accepts_only_contiguous_rollout_guard_frames(self):
+        waiting = [b"java.util.concurrent.FutureTask.get", b"forge.ai.AiController.chooseSpellAbilitiesToPlayFromList",
+                   b"forge.ai.PlayerControllerAi.chooseSpellAbilityToPlay"]
+        outer = [b"forge.ai.PlayerControllerAi.chooseSpellAbilityToPlayWithContext",
+                 b"forge.game.phase.PhaseHandler.mainLoopStep", b"forge.view.CommanderBenchmarkChild.main"]
+        observed = b"forge.ai.simulation.RolloutGuard.observeChoice"
+        chooser = b"forge.ai.simulation.RolloutGuard.choose"
+        for follow in (b"forge.ai.simulation.FlatMonteCarloPicker.playOut",
+                       b"forge.ai.simulation.FlatMonteCarloPicker.playOutResponding"):
+            for frames in ([chooser], [observed, chooser]):
+                self.assertEqual(evaluation_caller(waiting + frames + [follow] + outer), "ROLLOUT")
+            for frames in ([observed], [chooser, observed], [observed, chooser, b"other.call"]):
+                self.assertEqual(evaluation_caller(waiting + frames + [follow] + outer), "UNKNOWN")
