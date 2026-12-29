@@ -3570,3 +3570,41 @@ of how clipped calls contribute to the slow streak before changing
 either clock or the pause rule. The 1,125 ms midpoint remains an
 option for a subsequent separately selected comparison. Keep
 ordinary settings intact.
+
+### ST5e.4c.4 · Matched requests after warm-up
+
+**Complete on two fixed positions.** Revisit the 32 board and seed combinations from
+ST5e.4b.5. Each of two serial JVMs starts with eight excluded
+warm-ups on separate streams, then 64 measured searches. Reverse
+board and condition order in the second JVM. Run each stream
+with 4 s fresh and 2.5 s left under both base requests. Verify
+grants and the same options, seeds and returned abilities. Use
+the original 300 s per-process and 5 s AI limits. Retain failures,
+compare adjacent independent pairs without re-pairing and check
+the warmed 750 ms results against the prior 2.5 s balance.
+
+All 144 [recorded calls](../assessments/F4-E4-T5/decision-repeatability/README.md#base-request-comparison-at-four-seconds)
+verified. All 128 measured searches returned a paired comparison.
+The two boards vary how many creatures Collected Company can find
+in a 32-card library. Each row reuses the same 16 streams per board.
+
+| Hits | Balance | Independent pairs agreeing, 750 → 1,500 ms | Reached six rounds, 750 → 1,500 ms | Same pick across requests |
+| ---: | ---: | ---: | ---: | ---: |
+| 6 | 4 s | 4/8 → 4/8 | 8/16 → 12/16 | 14/16 |
+| 6 | 2.5 s | 4/8 → 4/8 | 8/16 → 12/16 | 16/16 |
+| 10 | 4 s | 6/8 → 6/8 | 4/16 → 5/16 | 16/16 |
+| 10 | 2.5 s | 7/8 → 6/8 | 2/16 → 5/16 | 15/16 |
+
+**Review.** All three switches favored the original Rumbling
+Baloth over Collected Company at six rounds. The shorter request
+had completed three, five and five rounds. All switches occurred
+in run 8. The warmed 750 ms setting itself changed two picks
+from the prior study at the same 2.5 s balance on the ten-hit
+board, one in each direction. Timing and order still matter.
+The longer base increased depth but failed to improve independent
+agreement in any cell. The 61/64 same-seed matches cannot establish
+85% repeatability or action quality. Keep ST5e.5e with ST74.4
+for broader counterbalanced validation and ST5e.5d.4 for live
+positions. Fourteen analysis tests passed, including cross-study
+seed drift and warm-up collisions. The earlier guarded, turn
+allowance and four-game reports reproduced byte for byte.

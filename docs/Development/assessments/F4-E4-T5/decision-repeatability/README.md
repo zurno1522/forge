@@ -103,3 +103,25 @@ includes a second comparison against the preceding allowance on
 the same streams. Counts of gained and lost comparisons are separate
 from changes between two returned picks. Reusing the streams across
 conditions does not increase the number of independent positions.
+
+## Base request comparison at four seconds
+
+Run `python3 -B base_consistency.py` here to check the [recorded calls](base.jsonl.gz)
+from runs 7 and 8 against runs 5 and 6. Reproduce with the same build
+procedure and runs 7 and 8 only, concatenated in numerical order.
+Each JVM starts with eight calls on excluded stream −1. The reader
+checks these calls for order, treatment and seed reuse. Only streams
+0–7 enter the comparison. Run 8 reverses board and condition order.
+
+| Condition | Base request | Turn balance | Extended limit |
+| --- | ---: | ---: | ---: |
+| 0 | 750 ms | 4 s | 1.5 s |
+| 1 | 1,500 ms | 4 s | 3 s |
+| 2 | 750 ms | 2.5 s | 1.5 s |
+| 3 | 1,500 ms | 2.5 s | 2.5 s |
+
+Each cell measures agreement between adjacent independent streams.
+`acrossRequests` instead holds the stream fixed. `previousToWarmed750`
+compares the earlier 4 s trial at 2.5 s remaining to condition 2.
+Order and process history differ between studies. A changed pick
+does not isolate JVM warm-up as its cause.

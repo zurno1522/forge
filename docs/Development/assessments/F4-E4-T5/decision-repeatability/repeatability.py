@@ -18,13 +18,14 @@ TURN_CELLS = [(prior, limit) for prior in (1500, 2500, 3500)
 
 
 def schedule(run):
-    if run not in range(7):
+    if run not in range(9):
         raise ValueError("unexpected run")
-    size = len(TURN_CELLS) if run >= 5 else 2 if run >= 3 else 8
-    for stream in range(1 if run == 0 else 8):
-        for hits in (6, 10):
-            for i in range(size):
-                yield run, stream, hits, (stream + (size - 1 - i if run in (2, 4, 6) else i)) % size
+    size = (8, 8, 8, 2, 2, len(TURN_CELLS), len(TURN_CELLS), 4, 4)[run]
+    order = range(size - 1, -1, -1) if run in (2, 4, 6, 8) else range(size)
+    for stream in range(-1 if run >= 7 else 0, 1 if run == 0 else 8):
+        for hits in ((10, 6) if run == 8 else (6, 10)):
+            for i in order:
+                yield run, stream, hits, (max(0, stream) + i) % size
 
 
 def checked(rows, runs):
@@ -49,13 +50,17 @@ def checked(rows, runs):
         request = (450 if fixed or condition % 2 == 0 else 750) * 1_000_000
         balance = (1 if condition & 2 else 2) * 1_000_000_000
         allowance = 2_000_000_000
-        if run >= 5:
+        if run >= 7:
+            allowance = 4_000_000_000
+            balance = allowance if condition < 2 else 2_500_000_000
+            request = (750 if condition % 2 == 0 else 1500) * 1_000_000
+        elif run >= 5:
             prior, limit = TURN_CELLS[condition]
             allowance = limit * 1_000_000
             balance = allowance - prior * 1_000_000
             request = min(750_000_000, balance)
-            if call["limitNanos"] != min(1_500_000_000, balance):
-                raise ValueError("unexpected extended grant")
+        if run >= 5 and call["limitNanos"] != min(2 * request, balance):
+            raise ValueError("unexpected extended grant")
         if (clock["turnBudgetNanos"] != allowance or clock["remainingNanos"] != balance
                 or call["mode"] != "MAIN" or call["requestedNanos"] != request
                 or call["budgetNanos"] != (None if fixed else request) or evidence["candidates"] != 2

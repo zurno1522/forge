@@ -27,17 +27,30 @@ public class DecisionRepeatability extends FlatMcTestBase {
     @Test
     public void compare() throws Exception {
         int run = Integer.getInteger("study.run", -1);
-        Assert.assertTrue(run >= 0 && run <= 6);
-        int size = run >= 5 ? 9 : run >= 3 ? 2 : 8;
+        Assert.assertTrue(run >= 0 && run <= 8);
+        int size = switch (run) {
+            case 3, 4 -> 2;
+            case 5, 6 -> 9;
+            case 7, 8 -> 4;
+            default -> 8;
+        };
         Random saved = MyRandom.getRandom();
-        SplittableRandom seeds = new SplittableRandom(8290471L + run);
+        // Revisit the exact streams from runs 5 and 6, including the startup-sensitive pair.
+        boolean baseTrial = run >= 7;
+        SplittableRandom seeds = new SplittableRandom(8290471L + (baseTrial ? run - 2 : run));
+        SplittableRandom warmup = new SplittableRandom(8290471L + run);
         try (var out = Files.newBufferedWriter(Path.of(System.getProperty("study.file")),
                 StandardOpenOption.CREATE_NEW)) {
-            for (int stream = 0; stream < (run == 0 ? 1 : 8); stream++) {
-                for (int hits : new int[]{6, 10}) {
-                    long seed = seeds.nextLong();
+            int[] boards = run == 8 ? new int[]{10, 6} : new int[]{6, 10};
+            for (int stream = baseTrial ? -1 : 0; stream < (run == 0 ? 1 : 8); stream++) {
+                SplittableRandom source = stream < 0 ? warmup : seeds;
+                long sixSeed = source.nextLong();
+                long tenSeed = source.nextLong();
+                for (int hits : boards) {
+                    long seed = hits == 6 ? sixSeed : tenSeed;
                     for (int i = 0; i < size; i++) {
-                        int condition = (stream + (run == 2 || run == 4 || run == 6 ? size - 1 - i : i)) % size;
+                        int order = run > 0 && run % 2 == 0 ? size - 1 - i : i;
+                        int condition = (Math.max(0, stream) + order) % size;
                         out.write(JSON.toJson(search(run, stream, seed, hits, condition)));
                         out.newLine();
                         out.flush();
@@ -85,6 +98,15 @@ public class DecisionRepeatability extends FlatMcTestBase {
             cfg.pruning = false;
             cfg.rolloutsPerCandidate = condition == 0 ? 1 : 6;
             cfg.extraRounds = 0;
+        } else if (run >= 7) {
+            cfg.turnBudgetNanos = 4_000_000_000L;
+            long remaining = condition < 2 ? cfg.turnBudgetNanos : 2_500_000_000L;
+            cfg.turnClock = new FlatMonteCarloPicker.TurnClock(cfg.turnBudgetNanos, remaining, true);
+            cfg.budgetNanos = condition % 2 == 0 ? 750_000_000L : 1_500_000_000L;
+            cfg.guardRollouts();
+            cfg.pruning = true;
+            cfg.rolloutsPerCandidate = 4;
+            cfg.extraRounds = 2;
         } else if (run >= 5) {
             // Sweep only funded cells. The controller skips entry at zero balance.
             int priorStep = condition < 4 ? 0 : condition < 7 ? 1 : 2;
