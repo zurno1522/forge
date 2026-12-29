@@ -3203,3 +3203,54 @@ should define a study-only comparison of native selectors on
 disjoint samples and verify it on known positions. Keep the
 diagnostic separate from campaign, gameplay and training data.
 No new game or production recorder change selected.
+
+### ST5e.5d.3 · Disjoint sample design
+
+**Selected offline for F4-E4-T5.** Before considering a new
+20-round Commander probe, verify a fixed split on the archived
+two-option scores. Keep complete, unpruned rounds in order.
+Use the same candidate list and sampled world across candidates
+within each round. For each depth record two distinct contrasts.
+
+| Depth | Initial | Equal-depth repeat | Later comparison |
+| ---: | --- | --- | --- |
+| 1 | 1 | 7 | 7–20 |
+| 6 | 1–6 | 7–12 | 7–20 |
+
+Each contrast uses disjoint samples. The two contrasts overlap
+and must stay separate. Report the complete initial-to-later
+choice counts, both constant choices and missing counts for
+each board. Check sensitivity of the later choice to including
+rounds 21–50. Commit the offline verification separately from
+any future Java work. Do not add simulations or modify Forge.
+
+**ST5e.5d.3 complete for offline design.** The [split reader](../assessments/F4-E4-T5/delayed-pruning/README.md#later-samples)
+verified all 40 streams per board, with zero missing. Counts
+below use that denominator. The constant comparisons against
+rounds 7–20 were 25 keep and 15 override at five hits, 14 keep
+and 26 override at six hits.
+
+| Hits | Depth | Same at equal depth | Same as rounds 7–20 | Keep → override against 7–20 | Override → keep against 7–20 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 | 1 | 25 | 24 | 12 | 4 |
+| 5 | 6 | 19 | 18 | 9 | 13 |
+| 6 | 1 | 27 | 21 | 14 | 5 |
+| 6 | 6 | 26 | 28 | 6 | 6 |
+
+Extending rounds 7–20 through 50 changed 15/40 and 16/40
+later choices respectively. That sensitivity comparison shares
+the first 14 samples. Treat the later choice as another estimate.
+No ground truth or improvement claim follows.
+
+**Review.** All 14 analysis tests passed, including a change
+only at round seven that flipped the single sample repeat but
+left both six-round choices intact. The earlier report reproduced
+unchanged. Defer ST5e.5d.4 until a further Commander diagnostic
+is justified after budget testing. It would need an isolated
+native selector probe with matched candidate order, preserving
+hold and override identities, counting alternate-to-alternate
+switches and retaining incomplete comparisons by route. Verify
+against full native choices and the two-option fixture. Discard
+the temporary arrays after emitting local indices. No live
+score export, additional random draws or change to the chosen
+action. The proposed turn comparison remains first.

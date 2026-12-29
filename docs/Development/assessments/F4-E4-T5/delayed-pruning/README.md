@@ -186,3 +186,10 @@ The early picks use the original one-round rule, the adjusted
 mean on the same first draw or the original six-round rule,
 all without pruning. The constant choices show the effect of
 an uneven distribution of later recommendations.
+
+Add `--split` for the [20-round design](../../../learning/Adaptive-Search-Budgeting.md#st5e5d3--disjoint-sample-design).
+Repeat compares equal lengths starting at rounds 1 and 7.
+Later compares the initial choice to rounds 7–20. Extended
+compares rounds 7–20 with 7–50, which share the same prefix.
+The last two columns count agreement with a constant pick.
+All 40 streams per board must reconcile before reporting.

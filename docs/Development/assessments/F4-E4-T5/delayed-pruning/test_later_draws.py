@@ -1,7 +1,7 @@
 import csv
 import unittest
 
-from later_draws import HERE, SENSITIVE, counts, load, split_choices
+from later_draws import HERE, SENSITIVE, contrasts, counts, load, split_choices
 
 
 class LaterDrawTest(unittest.TestCase):
@@ -24,3 +24,15 @@ class LaterDrawTest(unittest.TestCase):
                 self.assertEqual(sum(result[hits, rule, i, j] for i in (0, 1) for j in (0, 1)), 40)
         # 17 original one-round overrides on the six-hit board, versus 36 later.
         self.assertEqual(result[6, "one", 0, 1] - result[6, "one", 1, 0], 36 - 17)
+
+    def test_seventh_draw_can_change_the_repeat_without_changing_either_six_round_pick(self):
+        scores = [200] * 12 + [-200] * 8 + [200] * 30
+        first = contrasts(scores)
+        self.assertEqual(first["sixRepeat"], (1, 1))
+        self.assertEqual(first["sixLater"], (1, 0))
+        self.assertEqual(first["laterExtended"], (0, 1))
+        scores[6] = 0
+        second = contrasts(scores)
+        self.assertEqual(second["oneRepeat"], (1, 0))
+        self.assertEqual(second["sixRepeat"], (1, 1))
+        self.assertEqual(second["oneLater"], (1, 0))
