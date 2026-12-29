@@ -3134,3 +3134,36 @@ and the two constant-choice comparisons. No new launches or
 policy change. These are conditional checks on a different
 setup with no follow-up spell. They cannot identify optimal
 play or estimate frequency across decks.
+
+**ST5e.5d.1 complete.** The [later sample review](../assessments/F4-E4-T5/delayed-pruning/README.md#later-samples)
+verified the 20- and 50-round records and counted each long
+stream once. Columns show the early choice followed by the
+choice on the final 44 samples. Keep means Baloth.
+
+| Hits | Early rule | Keep → keep | Keep → override | Override → keep | Override → override | Same |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 5 | One round | 17 | 16 | 5 | 2 | 19/40 |
+| 5 | One adjusted mean | 9 | 9 | 13 | 9 | 18/40 |
+| 5 | Six rounds | 10 | 11 | 12 | 7 | 17/40 |
+| 6 | One round | 2 | 21 | 2 | 15 | 17/40 |
+| 6 | One adjusted mean | 1 | 9 | 3 | 27 | 28/40 |
+| 6 | Six rounds | 1 | 13 | 3 | 23 | 24/40 |
+
+Always keeping agreed 22/40 and 4/40 times respectively.
+Always overriding agreed 18/40 and 36/40 times. The smaller
+margin gained 11 matches at six hits but lost one at five.
+Neither result supports changing the rule. A position-specific
+constant can score well without using the samples at all.
+The [existing draw model](../assessments/F4-E4-T5/delayed-pruning/draw_model.py)
+at 44 rounds predicts just 54.37% and 73.34% agreement between
+two fresh references on these boards. Even the longer sample
+is uncertain. Keep these results separate from live coverage.
+
+**Review.** All 13 tests passed. An independent calculation
+reproduced every cell. The tests protect the sample boundary
+and direction of switches. ST5e.5d.2 owns the evidence review
+for actual Commander decisions. Check whether the retained
+20-round searches can distinguish repeated agreement from
+agreement with a later choice, by route and override direction,
+before scheduling any additional diagnostic. Keep ST5e.4b.3
+first when the turn trial is selected.

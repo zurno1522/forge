@@ -175,3 +175,14 @@ direction, vetoes by the majority test, matching adjacent pairs out
 of 20, and switches from 20 to 50 rounds at that bonus. The last
 two columns are the independent-draw model. A change of bonus can
 change pruning or the subsequent game, neither of which is modeled.
+
+## Later samples
+
+Run `python3 -B later_draws.py` here for ST5e.5d.1. The first
+word in each count column refers to the early pick, the second
+to the pick from rounds 7–50. Keep means Baloth and override
+means Company. The 20-round rows verify shared prefixes only.
+The early picks use the original one-round rule, the adjusted
+mean on the same first draw or the original six-round rule,
+all without pruning. The constant choices show the effect of
+an uneven distribution of later recommendations.
