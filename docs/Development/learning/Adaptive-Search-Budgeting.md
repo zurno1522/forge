@@ -3352,3 +3352,77 @@ Other candidates scored and both live choices played successfully.
 Separate copied-ability lookup from payment or play failure in a
 targeted diagnostic. Neither case identifies a specific engine bug.
 Complete the controlled agreement check first.
+
+### ST5e.4b.5 · Controlled repeatability under turn pressure
+
+**Selected design.** Use the two ST5e.5a boards. At each
+allowance, subtract a fixed earlier debit of 1.5, 2.5 or 3.5 s.
+These scenarios test successive seconds near exhaustion. Omit
+the three nonpositive balances where the controller could not
+enter. Do not count them as measured calls or agreements. For
+each of nine funded settings per board, run the same 16 streams.
+Use two serial JVMs in opposite rotated condition orders, 144
+searches each, 300 s process ceiling each and 5 s outer AI limit.
+Hold candidate order, pruning, follow-up and 750 ms nominal request
+fixed. A remaining 500 ms clips both soft and hard limits. Other
+cases allow the usual 1,500 ms extension. Verify every grant.
+
+Use disjoint adjacent pairs within each setting, preserve failures
+in their original positions and report eligible pairs, agreement,
+override counts and comparisons. At the same earlier charge,
+compare adjacent allowances on the same random streams. Distinguish
+newly completed comparisons, losses and changes between scored
+recommendations. Repeated streams across settings are dependent.
+No additional games, live-state identity assumptions or policy changes.
+
+**ST5e.4b.5 complete for the two constructed positions.** The
+[reader and retained searches](../assessments/F4-E4-T5/decision-repeatability/README.md#turn-allowance-comparison)
+verified 288 calls, including 285 with scored comparisons and
+three too-slow fallbacks. No stream was reused across boards
+or JVMs. Each cell below shows agreeing independent pairs over
+pairs with two scored recommendations. Dashes have no budget.
+
+| Creatures in 32 | Prior charge | 2 s | 3 s | 4 s | 5 s |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 6 | 1.5 s | 4/7 | 5/8 | 4/8 | 5/8 |
+| 6 | 2.5 s | — | 4/8 | 5/8 | 4/8 |
+| 6 | 3.5 s | — | — | 5/7 | 4/7 |
+| 10 | 1.5 s | 7/8 | 7/8 | 7/8 | 7/8 |
+| 10 | 2.5 s | — | 7/8 | 7/8 | 7/8 |
+| 10 | 3.5 s | — | — | 7/8 | 7/8 |
+
+On the six-hit position no setting reached 85%. On the ten-hit
+position 15 of 16 picks favored Company in every condition.
+Eight pairs per cell are too few to certify the target.
+
+**Matched streams across adjacent settings.** Increasing the
+available hard grant from 500 to 1,500 ms yielded 94 matched
+comparisons, three changes, one newly completed comparison
+and one missing at both settings. When both grants were already
+1,500 ms, three of 96 matched choices changed. Across both
+groups three changes favored each spell. These 190 comparisons
+reuse streams and are distinct from independent agreement.
+
+**Review.** All six changes involved different completed depths
+and only stream zero of the six-hit board in each JVM. Five
+came from a single stream. Startup order and stream-specific
+sensitivity are confounded. Keep these observations. All 11
+analysis tests passed and the previous guarded report reproduced
+unchanged. No setting justifies a new default. Retain 750 ms
+only for the benchmark. Leave ordinary Forge at 450/2000.
+
+**Revised priorities.**
+
+1. ST4e first. Separate copied revalidation, lookup and payment
+   failures before any timing change. Reproduce the two paths
+   in controlled cases and retain live-play outcomes separately.
+2. ST5e.4c proposed. Investigate full-grant fallbacks by stop
+   site using saved V11 evidence. If warranted, vary decision
+   time separately at a fixed allowance. Keep gameplay and
+   process limits fixed and require a new bounded plan.
+3. ST5e.5e with ST74.4. Move warm-up onto separate streams and
+   counterbalance board order. Repeat the same streams after
+   warm-up before attributing reversals to a larger allowance.
+   ST5e.5d.4 retains native live-position consistency before
+   broader validation of the 4 s and 3 s candidates against 2 s.
+   Defer 5 s unless a new workload shows persistent clipping.

@@ -27,8 +27,8 @@ public class DecisionRepeatability extends FlatMcTestBase {
     @Test
     public void compare() throws Exception {
         int run = Integer.getInteger("study.run", -1);
-        Assert.assertTrue(run >= 0 && run <= 4);
-        int size = run >= 3 ? 2 : 8;
+        Assert.assertTrue(run >= 0 && run <= 6);
+        int size = run >= 5 ? 9 : run >= 3 ? 2 : 8;
         Random saved = MyRandom.getRandom();
         SplittableRandom seeds = new SplittableRandom(8290471L + run);
         try (var out = Files.newBufferedWriter(Path.of(System.getProperty("study.file")),
@@ -37,7 +37,7 @@ public class DecisionRepeatability extends FlatMcTestBase {
                 for (int hits : new int[]{6, 10}) {
                     long seed = seeds.nextLong();
                     for (int i = 0; i < size; i++) {
-                        int condition = (stream + (run == 2 || run == 4 ? size - 1 - i : i)) % size;
+                        int condition = (stream + (run == 2 || run == 4 || run == 6 ? size - 1 - i : i)) % size;
                         out.write(JSON.toJson(search(run, stream, seed, hits, condition)));
                         out.newLine();
                         out.flush();
@@ -79,12 +79,25 @@ public class DecisionRepeatability extends FlatMcTestBase {
         cfg.discovery = false;
         cfg.targetVariants = 0;
         cfg.opponentLookaheadPercent = 0;
-        boolean fixedRounds = run >= 3;
+        boolean fixedRounds = run == 3 || run == 4;
         if (fixedRounds) {
             cfg.turnClock = FlatMonteCarloPicker.TurnClock.workload(2_000_000_000L, 2_000_000_000L);
             cfg.pruning = false;
             cfg.rolloutsPerCandidate = condition == 0 ? 1 : 6;
             cfg.extraRounds = 0;
+        } else if (run >= 5) {
+            // Sweep only funded cells. The controller skips entry at zero balance.
+            int priorStep = condition < 4 ? 0 : condition < 7 ? 1 : 2;
+            int first = priorStep == 0 ? 0 : priorStep == 1 ? 4 : 7;
+            long allowance = (2 + priorStep + condition - first) * 1_000_000_000L;
+            long remaining = allowance - (1_500_000_000L + priorStep * 1_000_000_000L);
+            cfg.turnBudgetNanos = allowance;
+            cfg.turnClock = new FlatMonteCarloPicker.TurnClock(allowance, remaining, true);
+            cfg.budgetNanos = Math.min(750_000_000L, remaining);
+            cfg.guardRollouts();
+            cfg.pruning = true;
+            cfg.rolloutsPerCandidate = 4;
+            cfg.extraRounds = 2;
         } else {
             long remaining = (condition & 2) == 0 ? 2_000_000_000L : 1_000_000_000L;
             cfg.turnClock = new FlatMonteCarloPicker.TurnClock(2_000_000_000L, remaining, true);

@@ -82,3 +82,24 @@ only argument. The extractor expects exactly this fixture and
 writes records to standard output after checking both runs
 against the retained search outcomes. Only the replay has
 per-round values. Timing from the replay is excluded.
+
+## Turn allowance comparison
+
+Run `python3 -B turn_consistency.py` here. The [288 observations](turns.jsonl.gz)
+are runs 5 and 6, with fresh streams and reversed condition order.
+Use the build instructions above with 5 and 6 only for a separately
+planned reproduction. Append their rows in numerical run order.
+
+| Condition | Already spent | Turn allowance, in condition order |
+| --- | ---: | --- |
+| 0–3 | 1,500 ms | 2, 3, 4, 5 s |
+| 4–6 | 2,500 ms | 3, 4, 5 s |
+| 7–8 | 3,500 ms | 4, 5 s |
+
+Each board and condition has eight independent pairs. Agreement
+excludes pairs missing either scored recommendation. Only positive
+balances are tested. Each row after the first within a prior charge
+includes a second comparison against the preceding allowance on
+the same streams. Counts of gained and lost comparisons are separate
+from changes between two returned picks. Reusing the streams across
+conditions does not increase the number of independent positions.

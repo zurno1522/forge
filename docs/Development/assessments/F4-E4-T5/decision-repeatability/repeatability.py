@@ -12,14 +12,19 @@ OPTIONS = ["Rumbling Baloth", "Collected Company"]
 PAIRED = ("PAIRED", "PRUNED_PAIR")
 
 
+# Ordered by prior charge, then whole-second allowance. Only funded cells enter.
+TURN_CELLS = [(prior, limit) for prior in (1500, 2500, 3500)
+              for limit in (2000, 3000, 4000, 5000) if prior < limit]
+
+
 def schedule(run):
-    if run not in range(5):
+    if run not in range(7):
         raise ValueError("unexpected run")
-    size = 2 if run >= 3 else 8
+    size = len(TURN_CELLS) if run >= 5 else 2 if run >= 3 else 8
     for stream in range(1 if run == 0 else 8):
         for hits in (6, 10):
             for i in range(size):
-                yield run, stream, hits, (stream + (size - 1 - i if run in (2, 4) else i)) % size
+                yield run, stream, hits, (stream + (size - 1 - i if run in (2, 4, 6) else i)) % size
 
 
 def checked(rows, runs):
@@ -37,17 +42,25 @@ def checked(rows, runs):
         if (seeds.setdefault(owner, seed) != seed
                 or owners.setdefault(seed % (1 << 48), owner) != owner):
             raise ValueError("stream drift or reuse")
-        fixed = run >= 3
+        fixed = run in (3, 4)
         call = measure(row["call"], staged=True, evidence=True, work=True,
                        clock="workload" if fixed else "operations")
         evidence, clock = call["evidence"], call["turnClock"]
         request = (450 if fixed or condition % 2 == 0 else 750) * 1_000_000
         balance = (1 if condition & 2 else 2) * 1_000_000_000
-        if (clock["turnBudgetNanos"] != 2_000_000_000 or clock["remainingNanos"] != balance
+        allowance = 2_000_000_000
+        if run >= 5:
+            prior, limit = TURN_CELLS[condition]
+            allowance = limit * 1_000_000
+            balance = allowance - prior * 1_000_000
+            request = min(750_000_000, balance)
+            if call["limitNanos"] != min(1_500_000_000, balance):
+                raise ValueError("unexpected extended grant")
+        if (clock["turnBudgetNanos"] != allowance or clock["remainingNanos"] != balance
                 or call["mode"] != "MAIN" or call["requestedNanos"] != request
                 or call["budgetNanos"] != (None if fixed else request) or evidence["candidates"] != 2
                 or evidence["playCap"] != 6 or evidence["truncated"]
-                or ((fixed or condition >= 4) and evidence["pruned"])
+                or ((fixed or (run < 3 and condition >= 4)) and evidence["pruned"])
                 or row["returned"] != (evidence["selected"] or 0)):
             raise ValueError("changed treatment or selection")
         horizon = 1 if fixed and condition == 0 else 6
