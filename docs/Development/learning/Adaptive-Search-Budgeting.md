@@ -3822,3 +3822,17 @@ A subsequent option could still score. The 98 focused Java tests and
 Exceptions remain errors, without guessing the rejected operation.
 No backfill of historical causes. Continue ST4e.3 and keep ST4e.4
 ahead of interpreting larger timing samples.
+
+**ST4e.2a selected during the ST4e.3 review.** Reproduced a reader
+gap by marking the baseline lookup unsuccessful while retaining a
+rollout-backed heuristic recommendation. The reader accepted this
+as an unscored selection. On V14 require agreement with the picker's
+baseline failure branch. Preserve an immediate winning line, which
+can return before that branch. Confirm fallback reporting separately
+from live play. Leave the independent ST4d loyalty policy untouched.
+
+**ST4e.2a complete.** The regression failed before the check. All
+13 focused reader tests now pass, including a failed baseline with
+a successful live fallback and a separate immediate win. The verified
+0/0 report reproduced byte for byte. No new game or timing policy
+was needed for this reader repair. Continue ST4e.3.

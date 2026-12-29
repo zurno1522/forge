@@ -119,6 +119,9 @@ def check_research_attempts(call, strict):
             expected = reason if reason in PRE_APPLICATION | {"ERROR"} else "NO_SCORE"
             if call["firstStatus"] != expected:
                 raise ValueError("research failure contradicts first status")
+        # An immediate win returns before the picker checks the heuristic line.
+        if attempt["candidate"] == 0 and call["decided"] and call["reason"] != "wins":
+            raise ValueError("rollout recommendation after failed baseline")
 
 
 def summarize(calls):

@@ -527,3 +527,31 @@ class WorkloadProgressTest(unittest.TestCase):
         call["firstStatus"] = "REVALIDATION_FAILED"
         with self.assertRaisesRegex(ValueError, "contradicts first status"):
             timing_report(rows)
+
+    def test_failed_baseline_allows_fallback_or_immediate_win_without_a_comparison(self):
+        from research_report import failures
+
+        rows = self.research_rows()
+        for row in rows:
+            row["version"] = "COMMANDER_PROGRESS_V14"
+        seat = rows[-1]["activity"][0]
+        call = seat["pickerCalls"][0]
+        first = call["evidence"]["attempts"][0]
+        first["scored"] = False
+        first["work"]["failure"] = "ABILITY_NOT_FOUND"
+        call["firstStatus"] = "NO_SCORE"
+        with self.assertRaisesRegex(ValueError, "failed baseline"):
+            timing_report(rows)
+
+        call.update(decided=False, reason="heuristic-unsimulatable")
+        call["evidence"]["selected"] = None
+        seat["search"].update(decidedByRollouts=2, returnedReasons={"kept-heuristic": 2, call["reason"]: 1})
+        result = timing_report(rows)
+        failure, = failures(result)
+        self.assertEqual((failure["candidate"], failure["searchReason"], failure["disposition"]["play"]),
+                         (0, "heuristic-unsimulatable", "SUCCEEDED"))
+
+        call.update(decided=True, reason="wins")
+        call["evidence"]["selected"] = 1
+        seat["search"].update(decidedByRollouts=3, returnedReasons={"kept-heuristic": 2, "wins": 1})
+        self.assertEqual(timing_report(rows)["comparisons"]["counts"]["IMMEDIATE_WIN"], 1)
