@@ -1,0 +1,1476 @@
+{
+  "decisionMs": 750,
+  "classPathDigest": "dca0e6d86d9ce1d99bdfc173f749f1457fe12ed15ee53376bf8a97381b783e73",
+  "summary": {
+    "2000": {
+      "returns": 33,
+      "paired": 27,
+      "deeper": 5,
+      "decided": 27,
+      "budgetSkips": 5,
+      "pauseSkips": 0,
+      "unscored": 3,
+      "normal": 2,
+      "usable": true,
+      "processSeconds": 126.44024756998988,
+      "gamesPerHour": 56.94389356533412,
+      "pairedPerHour": 768.7425631320107,
+      "laterMain": [
+        6,
+        8
+      ],
+      "laterMainPaired": [
+        4,
+        7
+      ]
+    },
+    "3000": {
+      "returns": 51,
+      "paired": 38,
+      "deeper": 9,
+      "decided": 38,
+      "budgetSkips": 1,
+      "pauseSkips": 8,
+      "unscored": 6,
+      "normal": 2,
+      "usable": true,
+      "processSeconds": 155.87737630800984,
+      "gamesPerHour": 46.19015389233251,
+      "pairedPerHour": 877.6129239543177,
+      "laterMain": [
+        7,
+        16
+      ],
+      "laterMainPaired": [
+        5,
+        9
+      ],
+      "screen": "ADVANCE"
+    },
+    "4000": {
+      "returns": 66,
+      "paired": 52,
+      "deeper": 19,
+      "decided": 55,
+      "budgetSkips": 0,
+      "pauseSkips": 0,
+      "unscored": 4,
+      "normal": 2,
+      "usable": true,
+      "processSeconds": 181.45537299499847,
+      "gamesPerHour": 39.679177756827606,
+      "pairedPerHour": 1031.6586216775177,
+      "laterMain": [
+        7,
+        23
+      ],
+      "laterMainPaired": [
+        5,
+        20
+      ],
+      "screen": "ADVANCE"
+    },
+    "5000": {
+      "returns": 30,
+      "paired": 21,
+      "deeper": 7,
+      "decided": 21,
+      "budgetSkips": 0,
+      "pauseSkips": 0,
+      "unscored": 7,
+      "normal": 2,
+      "usable": true,
+      "processSeconds": 191.04624765600602,
+      "gamesPerHour": 37.68720971146303,
+      "pairedPerHour": 395.71570197036175,
+      "laterMain": [
+        4,
+        4
+      ],
+      "laterMainPaired": [
+        4,
+        3
+      ],
+      "screen": "NO_GAIN"
+    }
+  },
+  "games": [
+    {
+      "turnMs": 2000,
+      "slot": "1/1/candidate",
+      "seed": 194681302247200,
+      "focalSeat": 2,
+      "result": {
+        "id": "1/1/candidate",
+        "status": "NORMAL",
+        "startingSeat": 3,
+        "winnerSeat": 3,
+        "outcome": "WIN"
+      },
+      "planDigest": "09656341a8316a54d5e3e5f634c77e53597e7c5babc2ea482cf4cc56d33a06fa",
+      "childSha256": "f1e6681c21f4816239b184bb90f95748534feb2720129082b2750eb5bb306732",
+      "progressSha256": "69a060c7c8070d6c5978db03f485db79940d79da7b7114de7ad1fb00db4cd4e1",
+      "partialTailBytes": 0,
+      "verified": true,
+      "turnsObserved": 32,
+      "nativeMatchNanos": 50745639677,
+      "processSeconds": 64.11462723699515,
+      "gameTimeout": false,
+      "wallTimeout": false,
+      "workerTimeoutMessages": 0,
+      "workerTimeouts": 0,
+      "truncatedCalls": 0,
+      "excludedAttempts": 0,
+      "availability": {
+        "prioritySkips": {
+          "INELIGIBLE": 277,
+          "EMPTY": 55,
+          "BYPASS": 31,
+          "LAND_SINGLE": 4,
+          "REACTIVE_BUDGET": 3
+        },
+        "attackSkips": {
+          "DISABLED": 5
+        },
+        "routes": {
+          "LAND": 3,
+          "MAIN": 10,
+          "RESPOND": 2
+        },
+        "selections": {
+          "SAME_ABILITY": 10,
+          "PASS": 5
+        },
+        "plays": {
+          "SUCCEEDED": 10
+        }
+      },
+      "totals": {
+        "returns": 15,
+        "attempts": 34,
+        "reasons": {
+          "kept-heuristic": 8,
+          "override": 2,
+          "too-slow": 4,
+          "hold": 1
+        },
+        "gates": {
+          "ALLOWED": 11,
+          "TIME": 3,
+          "BOUNDARY": 1
+        },
+        "paired": 11,
+        "pairedRounds": {
+          "2": 1,
+          "1": 10
+        },
+        "pairedReasons": {
+          "kept-heuristic": 8,
+          "override": 2,
+          "hold": 1
+        },
+        "laterCalls": 7,
+        "laterComparisons": {
+          "PAIRED": 4,
+          "FALLBACK": 3
+        },
+        "laterRoutes": {
+          "MAIN": 6,
+          "RESPOND": 1
+        },
+        "priorityEntries": 385,
+        "budgetSkips": 3,
+        "pauseSkips": 0,
+        "observedAttempts": 34,
+        "unscored": 1,
+        "decided": 11,
+        "comparisons": {
+          "PRUNED_PAIR": 1,
+          "PAIRED": 10,
+          "FALLBACK": 4
+        },
+        "deeper": 1,
+        "routes": {
+          "LAND": {
+            "first": {
+              "calls": 3,
+              "paired": 3
+            },
+            "later": {}
+          },
+          "MAIN": {
+            "first": {
+              "calls": 4,
+              "paired": 4
+            },
+            "later": {
+              "calls": 6,
+              "paired": 4
+            }
+          },
+          "RESPOND": {
+            "first": {
+              "calls": 1,
+              "paired": 0
+            },
+            "later": {
+              "calls": 1,
+              "paired": 0
+            }
+          }
+        },
+        "fallbackGrants": {
+          "turnClipped": 3,
+          "full": 1
+        }
+      },
+      "clock": {
+        "policy": "operations",
+        "turnBudgetNanos": 2000000000,
+        "seatTurns": 8,
+        "elapsedNanos": 12771399572,
+        "chargedNanos": 12771399572,
+        "limitsAboveBalance": 0,
+        "clippedExtensions": 7,
+        "pastHardLimitNanos": {
+          "observed": 1,
+          "median": 346846204,
+          "p95": 346846204,
+          "maximum": 346846204
+        },
+        "pastTurnBudgetNanos": {
+          "observed": 1,
+          "median": 346846204,
+          "p95": 346846204,
+          "maximum": 346846204
+        }
+      },
+      "missedBaselines": [],
+      "excesses": [
+        {
+          "call": 15,
+          "turn": 29,
+          "excessNanos": 346846204
+        }
+      ]
+    },
+    {
+      "turnMs": 3000,
+      "slot": "1/1/candidate",
+      "seed": 194681302247200,
+      "focalSeat": 2,
+      "result": {
+        "id": "1/1/candidate",
+        "status": "NORMAL",
+        "startingSeat": 3,
+        "winnerSeat": 1,
+        "outcome": "WIN"
+      },
+      "planDigest": "1f46a5a8e195d2afaa86b92f7930b60c86434c0ad414bf9c1b08a25edcdfb301",
+      "childSha256": "76bdc90834dd23549f017edb39150dbc40d422b70cab50ff501e800249bf9031",
+      "progressSha256": "34ee82a97ea67988121daf4ae9cf50c407c9f0162f7b01ab08c913ef8bdbd357",
+      "partialTailBytes": 0,
+      "verified": true,
+      "turnsObserved": 41,
+      "nativeMatchNanos": 56953766701,
+      "processSeconds": 69.61311111500254,
+      "gameTimeout": false,
+      "wallTimeout": false,
+      "workerTimeoutMessages": 0,
+      "workerTimeouts": 0,
+      "truncatedCalls": 0,
+      "excludedAttempts": 0,
+      "availability": {
+        "prioritySkips": {
+          "INELIGIBLE": 359,
+          "EMPTY": 75,
+          "BYPASS": 47,
+          "LAND_SINGLE": 5,
+          "MAIN_SINGLE": 2
+        },
+        "attackSkips": {
+          "DISABLED": 6
+        },
+        "routes": {
+          "LAND": 2,
+          "MAIN": 14,
+          "RESPOND": 5
+        },
+        "selections": {
+          "SAME_ABILITY": 14,
+          "PASS": 7
+        },
+        "plays": {
+          "SUCCEEDED": 14
+        }
+      },
+      "totals": {
+        "returns": 21,
+        "attempts": 60,
+        "reasons": {
+          "kept-heuristic": 11,
+          "override": 2,
+          "no-time": 1,
+          "too-slow": 2,
+          "hold": 5
+        },
+        "gates": {
+          "ALLOWED": 19,
+          "TIME": 2
+        },
+        "paired": 18,
+        "pairedRounds": {
+          "2": 5,
+          "1": 12,
+          "3": 1
+        },
+        "pairedReasons": {
+          "kept-heuristic": 11,
+          "override": 2,
+          "hold": 5
+        },
+        "laterCalls": 9,
+        "laterComparisons": {
+          "PAIRED": 5,
+          "FALLBACK": 2,
+          "PRUNED_PAIR": 2
+        },
+        "laterRoutes": {
+          "MAIN": 7,
+          "RESPOND": 2
+        },
+        "priorityEntries": 509,
+        "budgetSkips": 0,
+        "pauseSkips": 0,
+        "observedAttempts": 60,
+        "unscored": 1,
+        "decided": 18,
+        "comparisons": {
+          "PRUNED_PAIR": 4,
+          "PAIRED": 14,
+          "FALLBACK": 3
+        },
+        "deeper": 6,
+        "routes": {
+          "LAND": {
+            "first": {
+              "calls": 2,
+              "paired": 2
+            },
+            "later": {}
+          },
+          "MAIN": {
+            "first": {
+              "calls": 7,
+              "paired": 6
+            },
+            "later": {
+              "calls": 7,
+              "paired": 5
+            }
+          },
+          "RESPOND": {
+            "first": {
+              "calls": 3,
+              "paired": 3
+            },
+            "later": {
+              "calls": 2,
+              "paired": 2
+            }
+          }
+        },
+        "fallbackGrants": {
+          "full": 2,
+          "turnClipped": 1
+        }
+      },
+      "clock": {
+        "policy": "operations",
+        "turnBudgetNanos": 3000000000,
+        "seatTurns": 12,
+        "elapsedNanos": 18374483301,
+        "chargedNanos": 18374483301,
+        "limitsAboveBalance": 0,
+        "clippedExtensions": 4,
+        "pastHardLimitNanos": {
+          "observed": 1,
+          "median": 71120197,
+          "p95": 71120197,
+          "maximum": 71120197
+        },
+        "pastTurnBudgetNanos": {
+          "observed": 0,
+          "median": null,
+          "p95": null,
+          "maximum": null
+        }
+      },
+      "missedBaselines": [],
+      "excesses": [
+        {
+          "call": 6,
+          "turn": 20,
+          "excessNanos": 71120197
+        }
+      ]
+    },
+    {
+      "turnMs": 4000,
+      "slot": "1/1/candidate",
+      "seed": 194681302247200,
+      "focalSeat": 2,
+      "result": {
+        "id": "1/1/candidate",
+        "status": "NORMAL",
+        "startingSeat": 3,
+        "winnerSeat": 1,
+        "outcome": "WIN"
+      },
+      "planDigest": "86d091095401c3ada4dc6530a3f302a0f6619d3b5d2207fbdcfe8cb7095190e0",
+      "childSha256": "b999aa60557cf338eb8b1cf88797874c70586fa3f601fe8bfb1b11534d2b8998",
+      "progressSha256": "612f9dfee35d6e4d03ed4014983d86aec3bd2296ab186021847d444d85d2897a",
+      "partialTailBytes": 0,
+      "verified": true,
+      "turnsObserved": 41,
+      "nativeMatchNanos": 58339900151,
+      "processSeconds": 68.66227190100471,
+      "gameTimeout": false,
+      "wallTimeout": false,
+      "workerTimeoutMessages": 0,
+      "workerTimeouts": 0,
+      "truncatedCalls": 0,
+      "excludedAttempts": 0,
+      "availability": {
+        "prioritySkips": {
+          "INELIGIBLE": 362,
+          "EMPTY": 74,
+          "BYPASS": 56,
+          "LAND_SINGLE": 6,
+          "MAIN_SINGLE": 2
+        },
+        "attackSkips": {
+          "DISABLED": 6
+        },
+        "routes": {
+          "LAND": 2,
+          "MAIN": 14,
+          "RESPOND": 5
+        },
+        "selections": {
+          "SAME_ABILITY": 14,
+          "PASS": 7
+        },
+        "plays": {
+          "SUCCEEDED": 14
+        }
+      },
+      "totals": {
+        "returns": 21,
+        "attempts": 54,
+        "reasons": {
+          "kept-heuristic": 10,
+          "override": 2,
+          "too-slow": 4,
+          "hold": 5
+        },
+        "gates": {
+          "ALLOWED": 17,
+          "TIME": 2,
+          "BOUNDARY": 2
+        },
+        "paired": 17,
+        "pairedRounds": {
+          "1": 13,
+          "2": 4
+        },
+        "pairedReasons": {
+          "kept-heuristic": 10,
+          "override": 2,
+          "hold": 5
+        },
+        "laterCalls": 9,
+        "laterComparisons": {
+          "PAIRED": 6,
+          "PRUNED_PAIR": 1,
+          "FALLBACK": 2
+        },
+        "laterRoutes": {
+          "MAIN": 7,
+          "RESPOND": 2
+        },
+        "priorityEntries": 521,
+        "budgetSkips": 0,
+        "pauseSkips": 0,
+        "observedAttempts": 54,
+        "unscored": 2,
+        "decided": 17,
+        "comparisons": {
+          "PAIRED": 16,
+          "FALLBACK": 4,
+          "PRUNED_PAIR": 1
+        },
+        "deeper": 4,
+        "routes": {
+          "LAND": {
+            "first": {
+              "calls": 2,
+              "paired": 2
+            },
+            "later": {}
+          },
+          "MAIN": {
+            "first": {
+              "calls": 7,
+              "paired": 6
+            },
+            "later": {
+              "calls": 7,
+              "paired": 5
+            }
+          },
+          "RESPOND": {
+            "first": {
+              "calls": 3,
+              "paired": 2
+            },
+            "later": {
+              "calls": 2,
+              "paired": 2
+            }
+          }
+        },
+        "fallbackGrants": {
+          "full": 3,
+          "turnClipped": 1
+        }
+      },
+      "clock": {
+        "policy": "operations",
+        "turnBudgetNanos": 4000000000,
+        "seatTurns": 12,
+        "elapsedNanos": 18408937380,
+        "chargedNanos": 18408937380,
+        "limitsAboveBalance": 0,
+        "clippedExtensions": 1,
+        "pastHardLimitNanos": {
+          "observed": 2,
+          "median": 705082679.0,
+          "p95": 1393090839,
+          "maximum": 1393090839
+        },
+        "pastTurnBudgetNanos": {
+          "observed": 1,
+          "median": 17074519,
+          "p95": 17074519,
+          "maximum": 17074519
+        }
+      },
+      "missedBaselines": [],
+      "excesses": [
+        {
+          "call": 20,
+          "turn": 39,
+          "excessNanos": 1393090839
+        },
+        {
+          "call": 21,
+          "turn": 39,
+          "excessNanos": 17074519
+        }
+      ]
+    },
+    {
+      "turnMs": 5000,
+      "slot": "1/1/candidate",
+      "seed": 194681302247200,
+      "focalSeat": 2,
+      "result": {
+        "id": "1/1/candidate",
+        "status": "NORMAL",
+        "startingSeat": 3,
+        "winnerSeat": 3,
+        "outcome": "WIN"
+      },
+      "planDigest": "10cc66c1f30e99fae4f277a94c3b4448f94cd6f0763a9b9097bc5797717e6ae1",
+      "childSha256": "6b60dda7d986758a4eddff2543c87cfb6c1eb29109cf0df9758d8a4b9fb55183",
+      "progressSha256": "75243a7596ea597963959e6f5d1c586032f030b3dcd63f5fb0d9d8e928aeb14e",
+      "partialTailBytes": 0,
+      "verified": true,
+      "turnsObserved": 36,
+      "nativeMatchNanos": 65384220000,
+      "processSeconds": 79.52539180300664,
+      "gameTimeout": false,
+      "wallTimeout": false,
+      "workerTimeoutMessages": 0,
+      "workerTimeouts": 0,
+      "truncatedCalls": 0,
+      "excludedAttempts": 0,
+      "availability": {
+        "prioritySkips": {
+          "INELIGIBLE": 300,
+          "EMPTY": 53,
+          "BYPASS": 35,
+          "LAND_SINGLE": 5,
+          "MAIN_SINGLE": 2
+        },
+        "attackSkips": {
+          "DISABLED": 5
+        },
+        "routes": {
+          "LAND": 2,
+          "MAIN": 9,
+          "RESPOND": 5
+        },
+        "selections": {
+          "SAME_ABILITY": 9,
+          "PASS": 7
+        },
+        "plays": {
+          "SUCCEEDED": 9
+        }
+      },
+      "totals": {
+        "returns": 16,
+        "attempts": 52,
+        "reasons": {
+          "kept-heuristic": 7,
+          "override": 1,
+          "no-time": 1,
+          "hold": 5,
+          "too-slow": 2
+        },
+        "gates": {
+          "ALLOWED": 14,
+          "TIME": 1,
+          "BOUNDARY": 1
+        },
+        "paired": 13,
+        "pairedRounds": {
+          "2": 5,
+          "1": 7,
+          "3": 1
+        },
+        "pairedReasons": {
+          "kept-heuristic": 7,
+          "override": 1,
+          "hold": 5
+        },
+        "laterCalls": 6,
+        "laterComparisons": {
+          "PRUNED_PAIR": 1,
+          "PAIRED": 5
+        },
+        "laterRoutes": {
+          "MAIN": 4,
+          "RESPOND": 2
+        },
+        "priorityEntries": 411,
+        "budgetSkips": 0,
+        "pauseSkips": 0,
+        "observedAttempts": 52,
+        "unscored": 2,
+        "decided": 13,
+        "comparisons": {
+          "PRUNED_PAIR": 3,
+          "PAIRED": 10,
+          "FALLBACK": 3
+        },
+        "deeper": 6,
+        "routes": {
+          "LAND": {
+            "first": {
+              "calls": 2,
+              "paired": 2
+            },
+            "later": {}
+          },
+          "MAIN": {
+            "first": {
+              "calls": 5,
+              "paired": 3
+            },
+            "later": {
+              "calls": 4,
+              "paired": 4
+            }
+          },
+          "RESPOND": {
+            "first": {
+              "calls": 3,
+              "paired": 2
+            },
+            "later": {
+              "calls": 2,
+              "paired": 2
+            }
+          }
+        },
+        "fallbackGrants": {
+          "full": 3
+        }
+      },
+      "clock": {
+        "policy": "operations",
+        "turnBudgetNanos": 5000000000,
+        "seatTurns": 10,
+        "elapsedNanos": 16200034588,
+        "chargedNanos": 16200034588,
+        "limitsAboveBalance": 0,
+        "clippedExtensions": 0,
+        "pastHardLimitNanos": {
+          "observed": 2,
+          "median": 646633992.0,
+          "p95": 1256784494,
+          "maximum": 1256784494
+        },
+        "pastTurnBudgetNanos": {
+          "observed": 0,
+          "median": null,
+          "p95": null,
+          "maximum": null
+        }
+      },
+      "missedBaselines": [],
+      "excesses": [
+        {
+          "call": 6,
+          "turn": 20,
+          "excessNanos": 36483490
+        },
+        {
+          "call": 16,
+          "turn": 32,
+          "excessNanos": 1256784494
+        }
+      ]
+    },
+    {
+      "turnMs": 5000,
+      "slot": "3/3/candidate",
+      "seed": 94577237438502,
+      "focalSeat": 4,
+      "result": {
+        "id": "3/3/candidate",
+        "status": "NORMAL",
+        "startingSeat": 4,
+        "winnerSeat": 3,
+        "outcome": "WIN"
+      },
+      "planDigest": "2b24cdefd6d5806ad6f1a7663a306f56d127a946541e57a867e73bf16ecea50d",
+      "childSha256": "ec6742222456b46855120d4270fee944b2f7d6ef190aa1d6734bf7f6f453d1d6",
+      "progressSha256": "a1a6b41e32545ca94886d696fc2740888e93979ce107c15ca7955722b63bdfe5",
+      "partialTailBytes": 0,
+      "verified": true,
+      "turnsObserved": 44,
+      "nativeMatchNanos": 90813814893,
+      "processSeconds": 111.52085585299938,
+      "gameTimeout": false,
+      "wallTimeout": false,
+      "workerTimeoutMessages": 0,
+      "workerTimeouts": 0,
+      "truncatedCalls": 0,
+      "excludedAttempts": 0,
+      "availability": {
+        "prioritySkips": {
+          "BYPASS": 42,
+          "EMPTY": 73,
+          "INELIGIBLE": 278,
+          "MAIN_SINGLE": 2,
+          "LAND_SINGLE": 2
+        },
+        "attackSkips": {
+          "DISABLED": 4
+        },
+        "routes": {
+          "LAND": 4,
+          "MAIN": 10
+        },
+        "selections": {
+          "SAME_ABILITY": 14
+        },
+        "plays": {
+          "SUCCEEDED": 14
+        }
+      },
+      "totals": {
+        "returns": 14,
+        "attempts": 29,
+        "reasons": {
+          "kept-heuristic": 6,
+          "no-time": 1,
+          "override": 2,
+          "too-slow": 4,
+          "heuristic-unsimulatable": 1
+        },
+        "gates": {
+          "ALLOWED": 10,
+          "BOUNDARY": 3,
+          "TIME": 1
+        },
+        "paired": 8,
+        "pairedRounds": {
+          "1": 7,
+          "2": 1
+        },
+        "pairedReasons": {
+          "kept-heuristic": 6,
+          "override": 2
+        },
+        "laterCalls": 5,
+        "laterComparisons": {
+          "PAIRED": 4,
+          "FALLBACK": 1
+        },
+        "laterRoutes": {
+          "MAIN": 4,
+          "LAND": 1
+        },
+        "priorityEntries": 411,
+        "budgetSkips": 0,
+        "pauseSkips": 0,
+        "observedAttempts": 29,
+        "unscored": 5,
+        "decided": 8,
+        "comparisons": {
+          "PAIRED": 8,
+          "FALLBACK": 6
+        },
+        "deeper": 1,
+        "routes": {
+          "LAND": {
+            "first": {
+              "calls": 3,
+              "paired": 3
+            },
+            "later": {
+              "calls": 1,
+              "paired": 1
+            }
+          },
+          "MAIN": {
+            "first": {
+              "calls": 6,
+              "paired": 1
+            },
+            "later": {
+              "calls": 4,
+              "paired": 3
+            }
+          }
+        },
+        "fallbackGrants": {
+          "full": 6
+        }
+      },
+      "clock": {
+        "policy": "operations",
+        "turnBudgetNanos": 5000000000,
+        "seatTurns": 9,
+        "elapsedNanos": 15531928269,
+        "chargedNanos": 15531928269,
+        "limitsAboveBalance": 0,
+        "clippedExtensions": 0,
+        "pastHardLimitNanos": {
+          "observed": 4,
+          "median": 79354252.5,
+          "p95": 485509061,
+          "maximum": 485509061
+        },
+        "pastTurnBudgetNanos": {
+          "observed": 0,
+          "median": null,
+          "p95": null,
+          "maximum": null
+        }
+      },
+      "missedBaselines": [
+        {
+          "call": 13,
+          "turn": 29,
+          "firstStatus": "NO_SCORE",
+          "disposition": {
+            "play": "SUCCEEDED",
+            "selection": "SAME_ABILITY",
+            "route": "MAIN"
+          },
+          "limitNanos": 1500000000,
+          "elapsedNanos": 656963610,
+          "scored": [
+            false,
+            true,
+            true
+          ],
+          "firstSites": [
+            "BEFORE_REVALIDATE",
+            "AFTER_REVALIDATE",
+            "BEFORE_COPY",
+            "AFTER_COPY",
+            "AFTER_SHUFFLE",
+            "BEFORE_APPLY",
+            "AFTER_APPLY",
+            "CLEANUP"
+          ]
+        }
+      ],
+      "excesses": [
+        {
+          "call": 6,
+          "turn": 13,
+          "excessNanos": 86165532
+        },
+        {
+          "call": 8,
+          "turn": 17,
+          "excessNanos": 485509061
+        },
+        {
+          "call": 9,
+          "turn": 21,
+          "excessNanos": 17506085
+        },
+        {
+          "call": 10,
+          "turn": 21,
+          "excessNanos": 72542973
+        }
+      ]
+    },
+    {
+      "turnMs": 4000,
+      "slot": "3/3/candidate",
+      "seed": 94577237438502,
+      "focalSeat": 4,
+      "result": {
+        "id": "3/3/candidate",
+        "status": "NORMAL",
+        "startingSeat": 4,
+        "winnerSeat": 4,
+        "outcome": "WIN"
+      },
+      "planDigest": "4809c494b59254690526ed398c66e71bd00473406aeb93c372a65866750c9507",
+      "childSha256": "af55949a7cca603a2cf7ffb6e499122456decf2a2817258fd35e2db2ddc2122f",
+      "progressSha256": "e0a231bfe2c1efe62eb141bc463feeae7bbebaff1762b9db5a9a0ecbae72b904",
+      "partialTailBytes": 0,
+      "verified": true,
+      "turnsObserved": 54,
+      "nativeMatchNanos": 98235541080,
+      "processSeconds": 112.79310109399376,
+      "gameTimeout": false,
+      "wallTimeout": false,
+      "workerTimeoutMessages": 0,
+      "workerTimeouts": 0,
+      "truncatedCalls": 0,
+      "excludedAttempts": 0,
+      "availability": {
+        "prioritySkips": {
+          "INELIGIBLE": 450,
+          "EMPTY": 108,
+          "BYPASS": 97,
+          "MAIN_SINGLE": 6
+        },
+        "attackSkips": {
+          "DISABLED": 11
+        },
+        "routes": {
+          "LAND": 10,
+          "MAIN": 31,
+          "BLOCKED": 1,
+          "RESPOND": 1,
+          "END_STEP": 2
+        },
+        "selections": {
+          "SAME_ABILITY": 38,
+          "PASS": 7
+        },
+        "plays": {
+          "SUCCEEDED": 38
+        }
+      },
+      "totals": {
+        "returns": 45,
+        "attempts": 138,
+        "reasons": {
+          "kept-heuristic": 26,
+          "too-slow": 5,
+          "override": 3,
+          "no-time": 2,
+          "target-override": 1,
+          "hold": 5,
+          "wins": 3
+        },
+        "gates": {
+          "ALLOWED": 37,
+          "TIME": 5,
+          "NOT_REACHED": 3
+        },
+        "paired": 35,
+        "pairedRounds": {
+          "1": 20,
+          "2": 12,
+          "6": 1,
+          "5": 1,
+          "3": 1
+        },
+        "pairedReasons": {
+          "kept-heuristic": 26,
+          "override": 3,
+          "target-override": 1,
+          "hold": 5
+        },
+        "laterCalls": 28,
+        "laterComparisons": {
+          "PAIRED": 15,
+          "FALLBACK": 2,
+          "PRUNED_PAIR": 10,
+          "IMMEDIATE_WIN": 1
+        },
+        "laterRoutes": {
+          "MAIN": 23,
+          "LAND": 3,
+          "BLOCKED": 1,
+          "END_STEP": 1
+        },
+        "priorityEntries": 706,
+        "budgetSkips": 0,
+        "pauseSkips": 0,
+        "observedAttempts": 138,
+        "unscored": 2,
+        "decided": 38,
+        "comparisons": {
+          "PAIRED": 24,
+          "FALLBACK": 7,
+          "PRUNED_PAIR": 11,
+          "IMMEDIATE_WIN": 3
+        },
+        "deeper": 15,
+        "routes": {
+          "LAND": {
+            "first": {
+              "calls": 7,
+              "paired": 6
+            },
+            "later": {
+              "calls": 3,
+              "paired": 3
+            }
+          },
+          "MAIN": {
+            "first": {
+              "calls": 8,
+              "paired": 3
+            },
+            "later": {
+              "calls": 23,
+              "paired": 20
+            }
+          },
+          "BLOCKED": {
+            "first": {},
+            "later": {
+              "calls": 1,
+              "paired": 1
+            }
+          },
+          "RESPOND": {
+            "first": {
+              "calls": 1,
+              "paired": 1
+            },
+            "later": {}
+          },
+          "END_STEP": {
+            "first": {
+              "calls": 1,
+              "paired": 0
+            },
+            "later": {
+              "calls": 1,
+              "paired": 1
+            }
+          }
+        },
+        "fallbackGrants": {
+          "full": 7
+        }
+      },
+      "clock": {
+        "policy": "operations",
+        "turnBudgetNanos": 4000000000,
+        "seatTurns": 17,
+        "elapsedNanos": 40127760400,
+        "chargedNanos": 40127760400,
+        "limitsAboveBalance": 0,
+        "clippedExtensions": 4,
+        "pastHardLimitNanos": {
+          "observed": 2,
+          "median": 39702996.5,
+          "p95": 59624637,
+          "maximum": 59624637
+        },
+        "pastTurnBudgetNanos": {
+          "observed": 0,
+          "median": null,
+          "p95": null,
+          "maximum": null
+        }
+      },
+      "missedBaselines": [],
+      "excesses": [
+        {
+          "call": 21,
+          "turn": 41,
+          "excessNanos": 59624637
+        },
+        {
+          "call": 37,
+          "turn": 52,
+          "excessNanos": 19781356
+        }
+      ]
+    },
+    {
+      "turnMs": 3000,
+      "slot": "3/3/candidate",
+      "seed": 94577237438502,
+      "focalSeat": 4,
+      "result": {
+        "id": "3/3/candidate",
+        "status": "NORMAL",
+        "startingSeat": 4,
+        "winnerSeat": 1,
+        "outcome": "WIN"
+      },
+      "planDigest": "be284639e8810aea5161fdfb4a1e3eeea24480132f5eed281c2a11f279e0d6de",
+      "childSha256": "b203fc023113cc0f9fde57b814442ac78894e2a0854780f928fbf15d28c95927",
+      "progressSha256": "5de1a7625d50b96396e5a609c1fa6c9c686a59b975c3feb9c1f65994fe1b3ca7",
+      "partialTailBytes": 0,
+      "verified": true,
+      "turnsObserved": 47,
+      "nativeMatchNanos": 75413430028,
+      "processSeconds": 86.2642651930073,
+      "gameTimeout": false,
+      "wallTimeout": false,
+      "workerTimeoutMessages": 0,
+      "workerTimeouts": 0,
+      "truncatedCalls": 0,
+      "excludedAttempts": 0,
+      "availability": {
+        "prioritySkips": {
+          "EMPTY": 81,
+          "INELIGIBLE": 353,
+          "BYPASS": 50,
+          "REACTIVE_BUDGET": 1,
+          "MAIN_SINGLE": 5,
+          "REACTIVE_PAUSED": 8
+        },
+        "attackSkips": {
+          "DISABLED": 7
+        },
+        "routes": {
+          "LAND": 8,
+          "MAIN": 22
+        },
+        "selections": {
+          "SAME_ABILITY": 26,
+          "PASS": 4
+        },
+        "plays": {
+          "SUCCEEDED": 26
+        }
+      },
+      "totals": {
+        "returns": 30,
+        "attempts": 58,
+        "reasons": {
+          "kept-heuristic": 16,
+          "too-slow": 8,
+          "override": 3,
+          "heuristic-unsimulatable": 1,
+          "no-time": 1,
+          "hold": 1
+        },
+        "gates": {
+          "ALLOWED": 22,
+          "BOUNDARY": 3,
+          "TIME": 5
+        },
+        "paired": 20,
+        "pairedRounds": {
+          "1": 17,
+          "2": 3
+        },
+        "pairedReasons": {
+          "kept-heuristic": 16,
+          "override": 3,
+          "hold": 1
+        },
+        "laterCalls": 18,
+        "laterComparisons": {
+          "PAIRED": 10,
+          "PRUNED_PAIR": 1,
+          "FALLBACK": 7
+        },
+        "laterRoutes": {
+          "MAIN": 16,
+          "LAND": 2
+        },
+        "priorityEntries": 528,
+        "budgetSkips": 1,
+        "pauseSkips": 8,
+        "observedAttempts": 58,
+        "unscored": 5,
+        "decided": 20,
+        "comparisons": {
+          "PAIRED": 19,
+          "PRUNED_PAIR": 1,
+          "FALLBACK": 10
+        },
+        "deeper": 3,
+        "routes": {
+          "LAND": {
+            "first": {
+              "calls": 6,
+              "paired": 5
+            },
+            "later": {
+              "calls": 2,
+              "paired": 2
+            }
+          },
+          "MAIN": {
+            "first": {
+              "calls": 6,
+              "paired": 4
+            },
+            "later": {
+              "calls": 16,
+              "paired": 9
+            }
+          }
+        },
+        "fallbackGrants": {
+          "full": 5,
+          "turnClipped": 5
+        }
+      },
+      "clock": {
+        "policy": "operations",
+        "turnBudgetNanos": 3000000000,
+        "seatTurns": 12,
+        "elapsedNanos": 25961812748,
+        "chargedNanos": 25961812748,
+        "limitsAboveBalance": 0,
+        "clippedExtensions": 7,
+        "pastHardLimitNanos": {
+          "observed": 4,
+          "median": 39249001.5,
+          "p95": 247673252,
+          "maximum": 247673252
+        },
+        "pastTurnBudgetNanos": {
+          "observed": 3,
+          "median": 26774833,
+          "p95": 63290721,
+          "maximum": 63290721
+        }
+      },
+      "missedBaselines": [
+        {
+          "call": 17,
+          "turn": 33,
+          "firstStatus": "REVALIDATION_FAILED",
+          "disposition": {
+            "route": "MAIN",
+            "play": "SUCCEEDED",
+            "selection": "SAME_ABILITY"
+          },
+          "limitNanos": 1500000000,
+          "elapsedNanos": 454560451,
+          "scored": [
+            false,
+            true
+          ],
+          "firstSites": [
+            "BEFORE_REVALIDATE",
+            "AFTER_REVALIDATE",
+            "CLEANUP"
+          ]
+        }
+      ],
+      "excesses": [
+        {
+          "call": 7,
+          "turn": 13,
+          "excessNanos": 247673252
+        },
+        {
+          "call": 20,
+          "turn": 36,
+          "excessNanos": 15207282
+        },
+        {
+          "call": 22,
+          "turn": 36,
+          "excessNanos": 63290721
+        },
+        {
+          "call": 27,
+          "turn": 39,
+          "excessNanos": 1171626
+        }
+      ]
+    },
+    {
+      "turnMs": 2000,
+      "slot": "3/3/candidate",
+      "seed": 94577237438502,
+      "focalSeat": 4,
+      "result": {
+        "id": "3/3/candidate",
+        "status": "NORMAL",
+        "startingSeat": 4,
+        "winnerSeat": 1,
+        "outcome": "WIN"
+      },
+      "planDigest": "de1c4d1189cd668443d04047997e4732fd63e7a1cf656e4b38ac1bf4c08af672",
+      "childSha256": "3a4882f3a26ff4c33f3220103c15b556d12a6fbffec5074fa611c6ba9125085c",
+      "progressSha256": "0f5298b39eb202fca0fa35a5f975cb69f66fe0956efbc265b51092f7eea58f42",
+      "partialTailBytes": 0,
+      "verified": true,
+      "turnsObserved": 47,
+      "nativeMatchNanos": 49834423872,
+      "processSeconds": 62.32562033299473,
+      "gameTimeout": false,
+      "wallTimeout": false,
+      "workerTimeoutMessages": 0,
+      "workerTimeouts": 0,
+      "truncatedCalls": 0,
+      "excludedAttempts": 0,
+      "availability": {
+        "prioritySkips": {
+          "INELIGIBLE": 272,
+          "EMPTY": 69,
+          "BYPASS": 41,
+          "LAND_SINGLE": 2,
+          "MAIN_SINGLE": 4,
+          "MAIN_BUDGET": 2
+        },
+        "attackSkips": {
+          "DISABLED": 4
+        },
+        "routes": {
+          "LAND": 4,
+          "MAIN": 14
+        },
+        "selections": {
+          "SAME_ABILITY": 17,
+          "PASS": 1
+        },
+        "plays": {
+          "SUCCEEDED": 17
+        }
+      },
+      "totals": {
+        "returns": 18,
+        "attempts": 44,
+        "reasons": {
+          "kept-heuristic": 10,
+          "too-slow": 2,
+          "override": 6
+        },
+        "gates": {
+          "ALLOWED": 16,
+          "TIME": 1,
+          "BOUNDARY": 1
+        },
+        "paired": 16,
+        "pairedRounds": {
+          "1": 12,
+          "2": 4
+        },
+        "pairedReasons": {
+          "kept-heuristic": 10,
+          "override": 6
+        },
+        "laterCalls": 9,
+        "laterComparisons": {
+          "PAIRED": 7,
+          "PRUNED_PAIR": 1,
+          "FALLBACK": 1
+        },
+        "laterRoutes": {
+          "MAIN": 8,
+          "LAND": 1
+        },
+        "priorityEntries": 408,
+        "budgetSkips": 2,
+        "pauseSkips": 0,
+        "observedAttempts": 44,
+        "unscored": 2,
+        "decided": 16,
+        "comparisons": {
+          "PAIRED": 13,
+          "FALLBACK": 2,
+          "PRUNED_PAIR": 3
+        },
+        "deeper": 4,
+        "routes": {
+          "LAND": {
+            "first": {
+              "calls": 3,
+              "paired": 3
+            },
+            "later": {
+              "calls": 1,
+              "paired": 1
+            }
+          },
+          "MAIN": {
+            "first": {
+              "calls": 6,
+              "paired": 5
+            },
+            "later": {
+              "calls": 8,
+              "paired": 7
+            }
+          }
+        },
+        "fallbackGrants": {
+          "full": 1,
+          "turnClipped": 1
+        }
+      },
+      "clock": {
+        "policy": "operations",
+        "turnBudgetNanos": 2000000000,
+        "seatTurns": 9,
+        "elapsedNanos": 13545687798,
+        "chargedNanos": 13545687798,
+        "limitsAboveBalance": 0,
+        "clippedExtensions": 8,
+        "pastHardLimitNanos": {
+          "observed": 1,
+          "median": 25788428,
+          "p95": 25788428,
+          "maximum": 25788428
+        },
+        "pastTurnBudgetNanos": {
+          "observed": 1,
+          "median": 25788428,
+          "p95": 25788428,
+          "maximum": 25788428
+        }
+      },
+      "missedBaselines": [],
+      "excesses": [
+        {
+          "call": 18,
+          "turn": 33,
+          "excessNanos": 25788428
+        }
+      ]
+    }
+  ]
+}

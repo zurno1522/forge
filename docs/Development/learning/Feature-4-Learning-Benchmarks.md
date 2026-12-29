@@ -2492,7 +2492,7 @@ Defer nested timers. [ST5e.1–3 complete for the 450/750 ms trial](Adaptive-Sea
 [ST5e.3a verified home isolation](Adaptive-Search-Budgeting.md#st5e3a--verify-trial-home-isolation).
 [ST5e.5d.1 complete on disjoint samples](Adaptive-Search-Budgeting.md#st5e5d--check-retention-and-overrides-against-later-draws).
 [ST5e.5d.2 complete for Commander evidence](Adaptive-Search-Budgeting.md#st5e5d2--commander-evidence-review).
-[ST5e.5d.3 verified the disjoint sample design](Adaptive-Search-Budgeting.md#st5e5d3--disjoint-sample-design). [ST5e.4b.3 verified 2, 3, 4 and 5 seconds](Adaptive-Search-Budgeting.md#st5e4b3--four-turn-allowances). Select ST5e.4b.4–5 for paired games and fixed-position consistency. Preserve production defaults.
+[ST5e.5d.3 verified the disjoint sample design](Adaptive-Search-Budgeting.md#st5e5d3--disjoint-sample-design). [ST5e.4b.3 verified 2, 3, 4 and 5 seconds](Adaptive-Search-Budgeting.md#st5e4b3--four-turn-allowances). [ST5e.4b.4 verified eight games](Adaptive-Search-Budgeting.md#st5e4b4--eight-commander-launches). Select ST5e.4b.5 for fixed-position consistency, then ST4e. Preserve production defaults.
 Four turns with no picker calls in the
 ST5d.2a workload probe consumed 66.89 seconds. Reconcile phase
 intervals with native turn durations and separate priority sessions,

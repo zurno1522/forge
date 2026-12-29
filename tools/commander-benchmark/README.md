@@ -1048,3 +1048,21 @@ with Python 3. Run block 1 in ascending order and block 3 in
 descending order, one child at a time. Review each receipt before
 the next launch. Keep failures and never retry a slot. The old
 decision-only comparison rejects these turn trials.
+
+After all eight attempts, run
+
+```bash
+python3 -B tools/commander-benchmark/turn_trial_report.py "$NEW_DIR" > turn-results.json
+```
+
+The report binds each game to the published development schedule and
+its frozen inputs. It distinguishes priority windows skipped before
+search from returned decisions, paired comparisons, fallbacks and
+controller selections. A paired comparison includes a scored competitor
+subsequently pruned. The report separates later MAIN searches from
+land plays even though both use the MAIN picker. Counts from a timed-out
+game describe its verified prefix only. The comparison with 2000 ms
+is inconclusive if either setting lacks two complete games with usable
+later MAIN evidence. See the [screen](../../docs/Development/learning/Adaptive-Search-Budgeting.md#st5e4b2--turn-allowance-comparison-design)
+for the throughput and coverage criteria. Agreement between repeated
+recommendations requires matched positions separately.

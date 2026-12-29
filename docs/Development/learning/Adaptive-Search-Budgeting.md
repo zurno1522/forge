@@ -3294,3 +3294,61 @@ benchmark suite ran 170 tests with two service skips. The original
 450/750 report still reproduced byte for byte. The four-level
 option requires operations mode and the 750 ms request. The old
 comparison rejects explicit turn trials. No profile file changed.
+
+### ST5e.4b.4 · Eight Commander launches
+
+**Complete for two development assignments per setting.** Build
+7479be6fb7e. All [eight games](../assessments/F4-E4-T5/turn-allowance-trial.json)
+finished normally, with the same starting seats within each set,
+verified final counters, no retries and no observed worker timeouts.
+The two-CPU, 8 GiB environment used one 1 GiB JVM at a time.
+Per-hour figures extrapolate from summed launch-to-reap seconds.
+The first assignment started in seat 3 and the second in seat 4.
+
+| Seconds | Searches | Scored comparisons | With ≥2 paired rounds | Immediate wins | Fallbacks | Budget skips | Pause skips | Unscored attempts |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 33 | 27 (81.8%) | 5 | 0 | 6 | 5 | 0 | 3/78 |
+| 3 | 51 | 38 (74.5%) | 9 | 0 | 13 | 1 | 8 | 6/118 |
+| 4 | 66 | 52 (78.8%) | 19 | 3 | 11 | 0 | 0 | 4/192 |
+| 5 | 30 | 21 (70.0%) | 7 | 0 | 9 | 0 | 0 | 7/81 |
+
+Skips precede entry. Attempts occur inside searches. Fallback
+can occur after a scored attempt if its competitor never runs.
+An immediate simulated win can end search without a comparison.
+Across all settings the controller selected the same ability
+142 times and passed 38 times. All 142 submissions succeeded,
+including heuristic plays. No returned selection was recorded
+as dropped. Resolution and action quality remain unmeasured.
+
+| Seconds | Later MAIN paired 1/1 | Later MAIN paired 3/3 | Full-grant fallbacks | Games/h | Paired/h | Further screen |
+| ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 2 | 4/6 | 7/8 | 2/6 | 56.9 | 769 | Baseline |
+| 3 | 5/7 | 9/16 | 7/13 | 46.2 | 878 | Advance |
+| 4 | 5/7 | 20/23 | 10/11 | 39.7 | 1,032 | Advance |
+| 5 | 4/4 | 3/4 | 9/9 | 37.7 | 396 | No gain |
+
+The screen requires a count gain and preserved throughput.
+The 3 s later MAIN fraction declined in both games relative
+to baseline. At 4 s the second game supplied 35 of 52 pairs
+and all three immediate wins. Its 54 turns generated 45 calls.
+At 5 s the same assignment lasted 44 turns with 14 calls.
+A different path changes the number and kind of opportunities.
+Do not infer a best setting or higher win probability. Keep
+2 s as control and prioritize 4 s then 3 s in broader validation.
+
+**Review.** [The report](../../../tools/commander-benchmark/turn_trial_report.py)
+reproduced byte for byte. A separate count from raw attempts,
+priority skips and decisions matched each game. The runner suite
+ran 173 tests with two service skips. No grants exceeded available
+time. Copied work crossed the local limit on 2, 5, 4 and 6 calls
+respectively, exceeding the turn allowance on 2, 3, 1 and 0
+controller turns. Review the full-grant time stops before testing
+any additional decision time. Preserve the outer limits.
+
+Promote ST4e for two distinct failures on 3/3. The 3 s game
+failed revalidation on turn 33 before copying. At 5 s on turn 29
+the first rollout ended after application without a score.
+Other candidates scored and both live choices played successfully.
+Separate copied-ability lookup from payment or play failure in a
+targeted diagnostic. Neither case identifies a specific engine bug.
+Complete the controlled agreement check first.
