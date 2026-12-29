@@ -2,7 +2,7 @@ import json
 import unittest
 from unittest.mock import patch
 
-from research_report import MS, report, timing_summary, worker_waits
+from research_report import MS, paired_report, report, timing_summary, worker_waits
 from schedule import digest, load_json
 from test_run_slot import PEER, SlotFixture
 
@@ -69,7 +69,7 @@ PROGRESS = """
 
 
 class ResearchRunTest(SlotFixture):
-    def test_report_counts_only_verified_games_and_refuses_duplicate_assignment(self):
+    def configure_research(self):
         peer = PEER.replace("sys.argv[1:]", "sys.argv[3:]").replace("    print(json.dumps(row), file=stream)",
                            PROGRESS + "    print(json.dumps(row), file=stream)")
         with patch("test_run_slot.PEER", peer):
@@ -81,6 +81,33 @@ class ResearchRunTest(SlotFixture):
         path.write_text(json.dumps(config))
         self.plan["executionConfigDigest"] = digest(config)
         (self.work / "plan.json").write_text(json.dumps(self.plan))
+
+    def test_pair_keeps_missing_controls_and_matches_the_actual_focal_seat(self):
+        self.configure_research()
+        self.assertEqual(self.run_attempt("0/1/candidate").returncode, 0)
+        entry = (self.work, self.work, "0/1")
+        pending = paired_report([entry])
+        self.assertEqual(pending["verifiedPairs"], 0)
+        pair, = pending["pairs"]
+        self.assertIsNone(pair["sameStart"])
+        self.assertEqual(pair["control"]["status"], "MISSING_RECEIPT")
+        self.assertEqual(pair["control"]["focalOutcome"], "unknown")
+        self.assertEqual(pair["candidate"]["focalOutcome"], "win")
+        self.assertEqual(self.run_attempt("0/1/control").returncode, 0)
+        result = paired_report([entry, (self.work, self.work, "0/0")])
+        self.assertEqual((result["blocks"], result["assignedPairs"], result["verifiedPairs"]), (1, 2, 1))
+        complete = result["pairs"][0]
+        self.assertTrue(complete["sameStart"])
+        self.assertEqual(complete["control"]["focalOutcome"], "win")
+        self.assertEqual(complete["control"]["focalPriorityNanos"]["observed"], 1)
+        self.assertEqual(complete["control"]["opponentPriorityNanos"]["observed"], 3)
+        self.assertEqual(complete["candidate"]["focalPriorityNanos"]["observed"], 1)
+        self.assertNotIn("timing", complete["control"])
+        with self.assertRaisesRegex(ValueError, "distinct"):
+            paired_report([entry, entry])
+
+    def test_report_counts_only_verified_games_and_refuses_duplicate_assignment(self):
+        self.configure_research()
         run = self.run_attempt()
         self.assertEqual(run.returncode, 0, run.stderr)
         entry = (self.work, "0/0/candidate")

@@ -6,7 +6,7 @@ from pathlib import Path
 
 from prepare_budget_trial import home_argument
 from progress_report import summarize
-from report import parent_attempts
+from report import classify, parent_attempts
 from resource_report import distribution, measurement
 from run_slot import check_attempt
 from schedule import build_schedule, digest, load_json
@@ -128,7 +128,7 @@ def load_run(root):
     return family, config, slots, games, receipts
 
 
-def report(assignments):
+def observations(assignments, *, paired=False):
     family, host, version = None, None, None
     roots, games, complete, seen = {}, [], [], set()
     for root, key in assignments:
@@ -139,13 +139,17 @@ def report(assignments):
         if family is not None and group != family:
             raise ValueError("different plan, runtime or configuration")
         family = group
-        if key in seen or key not in slots or not key.endswith("/candidate"):
-            raise ValueError("expected distinct scheduled candidate slots")
+        if key in seen or key not in slots or (not paired and not key.endswith("/candidate")):
+            raise ValueError("expected distinct scheduled slots for this review")
         seen.add(key)
         slot, game = slots[key], records[key]
         progress = game["progress"]
         row = dict(slot=key, seed=slot["seed"], focalSeat=slot["focalSeat"], status=game["status"],
-                   finalSearchVerified=False, timing=None)
+                   finalSearchVerified=False)
+        if slot["arm"] == "candidate":
+            row["timing"] = None
+        if paired:
+            row.update(focalOutcome="unknown", focalPriorityNanos=None, opponentPriorityNanos=None)
         games.append(row)
         if key not in receipts:
             continue
@@ -159,6 +163,8 @@ def report(assignments):
         host = limits
         row.update(planDigest=receipt["planDigest"], result=result,
                    process=measurement(receipt["process"], game["status"]))
+        if paired:
+            row["focalOutcome"] = classify(result, slot["focalSeat"])
         if game["status"] == "NORMAL" and not (progress and progress["finalSearchVerified"]):
             raise ValueError("normal game lacks final research timing")
         if progress and progress["lastSnapshot"]:
@@ -167,15 +173,28 @@ def report(assignments):
                 raise ValueError("different research progress versions")
             version = observed_version
             timing = progress["pickerTiming"]
-            row.update(workerWaits=worker_waits(timing), progressSha256=progress["progressSha256"], turnsObserved=progress["turnsObserved"],
-                       partialTailBytes=progress["partialTailBytes"], finalSearchVerified=progress["finalSearchVerified"],
-                       timing=timing_summary([(slot["focalSeat"], timing)], version))
-            if version in {"COMMANDER_PROGRESS_V14", "COMMANDER_PROGRESS_V15"}:
+            if slot["arm"] == "candidate":
+                row["timing"] = timing_summary([(slot["focalSeat"], timing)], version)
+                row["workerWaits"] = worker_waits(timing)
+            row.update(progressSha256=progress["progressSha256"], turnsObserved=progress["turnsObserved"],
+                       partialTailBytes=progress["partialTailBytes"], finalSearchVerified=progress["finalSearchVerified"])
+            if paired:
+                sessions = timing["priorityTimings"]
+                row["focalPriorityNanos"] = distribution(
+                    s["elapsedNanos"] for s in sessions if s["seat"] == slot["focalSeat"])
+                row["opponentPriorityNanos"] = distribution(
+                    s["elapsedNanos"] for s in sessions if s["seat"] != slot["focalSeat"])
+            if slot["arm"] == "candidate" and version in {"COMMANDER_PROGRESS_V14", "COMMANDER_PROGRESS_V15"}:
                 row["failedSamples"] = failures(timing)
-            if progress["finalSearchVerified"]:
+            if not paired and progress["finalSearchVerified"]:
                 complete.append((slot["focalSeat"], timing))
     if not games:
         raise ValueError("no assignments")
+    return family, host, version, games, complete
+
+
+def report(assignments):
+    family, host, version, games, complete = observations(assignments)
     return dict(version="COMMANDER_RESEARCH_TIMING_V1", familyDigest=family, host=host,
                 **({"progressVersion": version} if version in {"COMMANDER_PROGRESS_V14", "COMMANDER_PROGRESS_V15"} else {}),
                 pastPriorGameLimit=sum(g["process"]["match"] > 180 for g in games if g["finalSearchVerified"]),
@@ -188,11 +207,34 @@ def report(assignments):
                 games=games)
 
 
+def paired_report(pairs):
+    """Review requested H/M pairs on the existing asymmetric research clock."""
+    assignments = [(root, f"{key}/{arm}") for control, candidate, key in pairs
+                   for arm, root in (("control", control), ("candidate", candidate))]
+    family, host, version, games, _ = observations(assignments, paired=True)
+    rows = []
+    for control, candidate in zip(games[::2], games[1::2]):
+        starts = [g.get("result", {}).get("startingSeat") for g in (control, candidate)]
+        rows.append(dict(assignment=control["slot"].rsplit("/", 1)[0],
+                         verified=control["finalSearchVerified"] and candidate["finalSearchVerified"],
+                         sameStart=None if None in starts else starts[0] == starts[1],
+                         control=control, candidate=candidate))
+    return dict(version="COMMANDER_RESEARCH_PAIRS_V1", familyDigest=family, host=host,
+                progressVersion=version, focalPrioritySeconds={"control": 5, "candidate": 90},
+                contrast="POLICY_AND_TIME", assignedPairs=len(rows), verifiedPairs=sum(r["verified"] for r in rows),
+                blocks=len({r["control"]["seed"] for r in rows}),
+                statuses={arm: Counter(r[arm]["status"] for r in rows) for arm in ("control", "candidate")},
+                pairs=rows)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run", nargs=2, action="append", required=True, metavar=("ROOT", "SLOT"))
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--pair", nargs=3, action="append", metavar=("CONTROL_ROOT", "CANDIDATE_ROOT", "BLOCK/ROTATION"))
+    mode.add_argument("--run", nargs=2, action="append", metavar=("ROOT", "SLOT"))
     args = parser.parse_args()
     try:
-        print(json.dumps(report(args.run), indent=2, allow_nan=False))
+        result = paired_report(args.pair) if args.pair else report(args.run)
+        print(json.dumps(result, indent=2, allow_nan=False))
     except (OSError, KeyError, ValueError, TypeError, AttributeError, OverflowError) as error:
         parser.exit(2, f"Research review stopped: {error}\n")

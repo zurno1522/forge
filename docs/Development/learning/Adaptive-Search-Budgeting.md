@@ -4097,3 +4097,34 @@ Changing the control allocation requires the owner's direction.
 ST5f.3e owns attribution of candidate omissions on fixed positions
 where legal alternatives are independently available. Retain
 ST4e.5a if a lookup failure recurs. No broad campaign selected.
+
+**ST5f.3c.1 selected independently of future clock settings.**
+Extend offline review of the existing research profile to its
+control receipts. Verify the same input family, host limits,
+progress version and assignments across roots. Pair by requested
+block and rotation within that family. Expose actual focal timing
+in both arms, the existing ceiling difference, outcomes and start
+agreement without pooling control and candidate searches. Retain
+missing receipts and interrupted prefixes. Validate on the supervisor
+fixture and the existing V15 candidate with missing control. No new
+launch, configuration or control-clock choice.
+
+**ST5f.3c.1 complete for existing research receipts.** The
+[paired reader](../../../tools/commander-benchmark/README.md#review-paired-research-receipts)
+checks each requested control and candidate independently. It
+reports the actual focal seat's priority durations even when all
+controllers use heuristics. Search evidence stays with the candidate.
+Controls with missing receipts stay unknown. The comparison label
+records the policy and clock difference.
+
+**Review.** The supervisor fixture exercised a partial pair, then
+a verified pair with the winner in seat two and a second missing
+pair in that same block. V15 assignment 4/0 retained all 445 focal
+and 1,920 opponent priorities, one missing control and zero verified
+pairs. All three candidate reports reproduced byte for byte. The
+suite ran 192 tests with two service checks skipped and no failures.
+No additional game launched. ST5f.3c.2 awaits the clock decision.
+For equal ceilings, require a separate registration and progress
+contract before ST5f.3d. For the existing clock, keep the combined
+policy and time interpretation and verify the pilot plan before
+launch. ST5f.3e retains the separate candidate-coverage question.

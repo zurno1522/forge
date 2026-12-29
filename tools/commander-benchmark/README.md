@@ -1222,3 +1222,24 @@ together for evidence and storage. Repeated all-heuristic controls
 share the same assignment and do not increase independent sample size.
 The preview does not qualify runtime inputs or establish comparable
 time limits for the two policies.
+
+### Review paired research receipts
+
+Use the same root twice when both receipts are in one run directory.
+Otherwise supply the two prepared roots, with the control first.
+
+```bash
+python3 -B tools/commander-benchmark/research_report.py \
+  --pair "$CONTROL" "$CANDIDATE" 4/0 > research-pairs.json
+```
+
+Repeat `--pair` for each intended block/rotation within one focal
+plan family. Include incomplete pairs. Each root must contain an
+initialized run with its frozen configuration. A missing receipt
+does not supply a result. Only two verified terminal records make
+a verified pair. Compare the focal priority timings by seat in
+both arms. Only the candidate has search timing. Under the current
+research profile the control has five seconds per priority and
+the Monte Carlo seat has 90. The report labels this comparison
+`POLICY_AND_TIME`. Existing candidate-only `--run` reports remain
+separate.
