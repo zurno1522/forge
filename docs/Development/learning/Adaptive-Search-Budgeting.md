@@ -3608,3 +3608,57 @@ for broader counterbalanced validation and ST5e.5d.4 for live
 positions. Fourteen analysis tests passed, including cross-study
 seed drift and warm-up collisions. The earlier guarded, turn
 allowance and four-game reports reproduced byte for byte.
+
+### ST5e.4c.5 · Slow streaks with limited turn balances
+
+**Offline review complete.** Reconcile the four new games
+and the earlier eight separately. Check the first pause in each
+against the controller, including slow returns with a reduced
+limit, good outcomes, pause skips and the next search. Compare
+counting only full grants up to the first point of divergence.
+Do not extrapolate the subsequent path or alter the pause rule.
+
+The [review script](../assessments/F4-E4-T5/turn-excess/slow_streaks.py)
+reconciles the [saved calls](../assessments/F4-E4-T5/turn-excess/streak-calls.json)
+against the two reports. Run `python3 -B slow_streaks.py` in
+that directory. To regenerate the calls, pass the original
+turn trial directory followed by the base trial directory.
+Both source reports must reproduce and each game must have
+verified final counters and a matching progress digest.
+
+[The controller](../../../forge-ai/src/main/java/forge/ai/AiController.java)
+counts both `too-slow` and `no-time` across turns. A successful
+return resets the streak. Errors use a separate counter and
+none appeared here. Four slow returns pause search until the
+current global turn plus three on the first trip. Search resumes
+with smaller limits. The control for this review counts only
+slow returns with the full extended grant, leaving the count
+unchanged on clipped slow returns. It stops at the observed trip.
+
+| Study | Base / turn | Slot | Calls | Global turns | Extended grants in ms | Paused windows | Next search turn |
+| --- | --- | --- | --- | --- | --- | ---: | ---: |
+| Eight games varying turn allowance | 750 ms / 3 s | 3/3 | 19–22 | 36 × 4 | 1,500 · 1,500 · 254 · 31 | 8 | 39 |
+| Four games varying base request | 1,500 ms / 4 s | 3/3 | 26–29 | 49 · 52 · 52 · 55 | 1,672 · 3,000 · 1,958 · 3,000 | 15 | 59 |
+
+**Gap review.** These were the only first trips observed. Each
+would have reached two under the alternative count. A clipped
+call can still be expensive. Call 28 alone cost 2,530 ms, and
+both full grants in that streak projected above 4 s. This
+review cannot predict the workload following a different pause
+decision or how many skipped windows had a useful alternative.
+All seven turn analysis tests passed. Ordinary behavior is intact.
+
+**Priorities after this comparison.**
+
+1. Resume ST4e on copied-action failures. Keep the production
+   defaults and the 750 ms benchmark reference unchanged.
+2. Add ST5e.4c.6 for a bounded benchmark of pause eligibility
+   before another budget increase. Compare the current rule
+   with a rule that ignores clipped slow calls, keeping the
+   same turn cap and overrun accounting. Check sustained
+   device slowness, repeated overruns, timeouts, later decisions
+   and recovery after a pause before recommending a change.
+   This needs a separate live protocol. No new launch selected.
+3. Retain ST5e.5d.4 and ST5e.5e with ST74.4 for consistency
+   on live positions and independent validation. The midpoint
+   remains deferred.

@@ -1,0 +1,1923 @@
+{
+  "69a060c7c8070d6c5978db03f485db79940d79da7b7114de7ad1fb00db4cd4e1": [
+    {
+      "turn": 4,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2000000000
+    },
+    {
+      "turn": 8,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2000000000
+    },
+    {
+      "turn": 8,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1294657473,
+      "balance": 1294657473
+    },
+    {
+      "turn": 12,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2000000000
+    },
+    {
+      "turn": 12,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 866868851,
+      "balance": 866868851
+    },
+    {
+      "turn": 16,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 1500000000,
+      "balance": 2000000000
+    },
+    {
+      "turn": 20,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 1500000000,
+      "balance": 2000000000
+    },
+    {
+      "turn": 20,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 872779244,
+      "balance": 872779244
+    },
+    {
+      "turn": 24,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2000000000
+    },
+    {
+      "turn": 24,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 848048475,
+      "balance": 848048475
+    },
+    {
+      "turn": 28,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2000000000
+    },
+    {
+      "turn": 28,
+      "mode": "MAIN",
+      "reason": "hold",
+      "limitNanos": 946819174,
+      "balance": 946819174
+    },
+    {
+      "turn": 28,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 277676043,
+      "balance": 277676043
+    },
+    {
+      "turn": 29,
+      "mode": "RESPOND",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 2000000000
+    },
+    {
+      "turn": 29,
+      "mode": "RESPOND",
+      "reason": "too-slow",
+      "limitNanos": 830230734,
+      "balance": 830230734
+    }
+  ],
+  "34ee82a97ea67988121daf4ae9cf50c407c9f0162f7b01ab08c913ef8bdbd357": [
+    {
+      "turn": 4,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 8,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 8,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 1500000000,
+      "balance": 1852145796
+    },
+    {
+      "turn": 12,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 16,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 20,
+      "mode": "MAIN",
+      "reason": "no-time",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 20,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1428879803,
+      "balance": 1428879803
+    },
+    {
+      "turn": 20,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 493419864,
+      "balance": 493419864
+    },
+    {
+      "turn": 21,
+      "mode": "RESPOND",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 21,
+      "mode": "RESPOND",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 1583680487
+    },
+    {
+      "turn": 21,
+      "mode": "RESPOND",
+      "reason": "hold",
+      "limitNanos": 1003273299,
+      "balance": 1003273299
+    },
+    {
+      "turn": 22,
+      "mode": "RESPOND",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 23,
+      "mode": "RESPOND",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 28,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 28,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2525430827
+    },
+    {
+      "turn": 32,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 36,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 36,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2083751676
+    },
+    {
+      "turn": 39,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 39,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 2074214235
+    },
+    {
+      "turn": 39,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1215221249,
+      "balance": 1215221249
+    }
+  ],
+  "612f9dfee35d6e4d03ed4014983d86aec3bd2296ab186021847d444d85d2897a": [
+    {
+      "turn": 4,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 8,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 8,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 1500000000,
+      "balance": 3357698254
+    },
+    {
+      "turn": 12,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 16,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 20,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 20,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3236552619
+    },
+    {
+      "turn": 20,
+      "mode": "MAIN",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 2175215372
+    },
+    {
+      "turn": 21,
+      "mode": "RESPOND",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 21,
+      "mode": "RESPOND",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 2959086045
+    },
+    {
+      "turn": 21,
+      "mode": "RESPOND",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 2427340747
+    },
+    {
+      "turn": 22,
+      "mode": "RESPOND",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 23,
+      "mode": "RESPOND",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 28,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 28,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3272713621
+    },
+    {
+      "turn": 32,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 36,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 36,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2931988193
+    },
+    {
+      "turn": 39,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 39,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 2990589217
+    },
+    {
+      "turn": 39,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 97498378,
+      "balance": 97498378
+    }
+  ],
+  "75243a7596ea597963959e6f5d1c586032f030b3dcd63f5fb0d9d8e928aeb14e": [
+    {
+      "turn": 4,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 5000000000
+    },
+    {
+      "turn": 8,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 5000000000
+    },
+    {
+      "turn": 8,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 1500000000,
+      "balance": 4107739510
+    },
+    {
+      "turn": 12,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 5000000000
+    },
+    {
+      "turn": 16,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 5000000000
+    },
+    {
+      "turn": 20,
+      "mode": "MAIN",
+      "reason": "no-time",
+      "limitNanos": 1500000000,
+      "balance": 5000000000
+    },
+    {
+      "turn": 20,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3463516510
+    },
+    {
+      "turn": 20,
+      "mode": "MAIN",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 2629101075
+    },
+    {
+      "turn": 21,
+      "mode": "RESPOND",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 5000000000
+    },
+    {
+      "turn": 21,
+      "mode": "RESPOND",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 3999790616
+    },
+    {
+      "turn": 21,
+      "mode": "RESPOND",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 3381881084
+    },
+    {
+      "turn": 22,
+      "mode": "RESPOND",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 5000000000
+    },
+    {
+      "turn": 23,
+      "mode": "RESPOND",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 5000000000
+    },
+    {
+      "turn": 28,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 5000000000
+    },
+    {
+      "turn": 28,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4169332489
+    },
+    {
+      "turn": 32,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 5000000000
+    }
+  ],
+  "a1a6b41e32545ca94886d696fc2740888e93979ce107c15ca7955722b63bdfe5": [
+    {
+      "turn": 1,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 5000000000
+    },
+    {
+      "turn": 5,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 5000000000
+    },
+    {
+      "turn": 5,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4285882372
+    },
+    {
+      "turn": 9,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 5000000000
+    },
+    {
+      "turn": 9,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3847164422
+    },
+    {
+      "turn": 13,
+      "mode": "MAIN",
+      "reason": "no-time",
+      "limitNanos": 1500000000,
+      "balance": 5000000000
+    },
+    {
+      "turn": 13,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 1500000000,
+      "balance": 3413834468
+    },
+    {
+      "turn": 17,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 5000000000
+    },
+    {
+      "turn": 21,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 5000000000
+    },
+    {
+      "turn": 21,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 3482493915
+    },
+    {
+      "turn": 25,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 5000000000
+    },
+    {
+      "turn": 25,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 1500000000,
+      "balance": 3559621190
+    },
+    {
+      "turn": 29,
+      "mode": "MAIN",
+      "reason": "heuristic-unsimulatable",
+      "limitNanos": 1500000000,
+      "balance": 5000000000
+    },
+    {
+      "turn": 33,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 5000000000
+    }
+  ],
+  "e0a231bfe2c1efe62eb141bc463feeae7bbebaff1762b9db5a9a0ecbae72b904": [
+    {
+      "turn": 1,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 5,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 5,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2770611658
+    },
+    {
+      "turn": 9,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 9,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2646733724
+    },
+    {
+      "turn": 13,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 13,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 3234299853
+    },
+    {
+      "turn": 17,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 17,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3235886065
+    },
+    {
+      "turn": 21,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 21,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2987310865
+    },
+    {
+      "turn": 21,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2434565097
+    },
+    {
+      "turn": 25,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 25,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2639153014
+    },
+    {
+      "turn": 29,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 29,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3104355006
+    },
+    {
+      "turn": 29,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 1500000000,
+      "balance": 1936821318
+    },
+    {
+      "turn": 33,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 33,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2780721877
+    },
+    {
+      "turn": 33,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2192963389
+    },
+    {
+      "turn": 41,
+      "mode": "MAIN",
+      "reason": "no-time",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 41,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2440375363
+    },
+    {
+      "turn": 44,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 44,
+      "mode": "MAIN",
+      "reason": "target-override",
+      "limitNanos": 1500000000,
+      "balance": 3109897486
+    },
+    {
+      "turn": 44,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 1500000000,
+      "balance": 2003025110
+    },
+    {
+      "turn": 44,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1003412969,
+      "balance": 1003412969
+    },
+    {
+      "turn": 47,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 47,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 3166347405
+    },
+    {
+      "turn": 47,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2239684574
+    },
+    {
+      "turn": 47,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1080640055,
+      "balance": 1080640055
+    },
+    {
+      "turn": 50,
+      "mode": "MAIN",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 50,
+      "mode": "BLOCKED",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3541026142
+    },
+    {
+      "turn": 50,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2888512663
+    },
+    {
+      "turn": 50,
+      "mode": "MAIN",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 2496968871
+    },
+    {
+      "turn": 51,
+      "mode": "RESPOND",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 51,
+      "mode": "END_STEP",
+      "reason": "kept-heuristic",
+      "limitNanos": 3000000000,
+      "balance": 3409916097
+    },
+    {
+      "turn": 52,
+      "mode": "MAIN",
+      "reason": "no-time",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 52,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2480218644
+    },
+    {
+      "turn": 52,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 1719750984
+    },
+    {
+      "turn": 52,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 723699012,
+      "balance": 723699012
+    },
+    {
+      "turn": 52,
+      "mode": "MAIN",
+      "reason": "hold",
+      "limitNanos": 376226627,
+      "balance": 376226627
+    },
+    {
+      "turn": 53,
+      "mode": "END_STEP",
+      "reason": "wins",
+      "limitNanos": 3000000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 54,
+      "mode": "MAIN",
+      "reason": "wins",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 54,
+      "mode": "MAIN",
+      "reason": "wins",
+      "limitNanos": 1500000000,
+      "balance": 3290579883
+    },
+    {
+      "turn": 54,
+      "mode": "MAIN",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 2860593290
+    }
+  ],
+  "5de1a7625d50b96396e5a609c1fa6c9c686a59b975c3feb9c1f65994fe1b3ca7": [
+    {
+      "turn": 1,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 5,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 5,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2068387146
+    },
+    {
+      "turn": 9,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 9,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2029084641
+    },
+    {
+      "turn": 13,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 13,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 1720898419
+    },
+    {
+      "turn": 17,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 17,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2242804911
+    },
+    {
+      "turn": 21,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 21,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 1626173961
+    },
+    {
+      "turn": 21,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 664981573,
+      "balance": 664981573
+    },
+    {
+      "turn": 25,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 25,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2025482293
+    },
+    {
+      "turn": 29,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 29,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 1724244351
+    },
+    {
+      "turn": 33,
+      "mode": "MAIN",
+      "reason": "heuristic-unsimulatable",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 33,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 1500000000,
+      "balance": 2545439549
+    },
+    {
+      "turn": 36,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 36,
+      "mode": "MAIN",
+      "reason": "no-time",
+      "limitNanos": 1500000000,
+      "balance": 1769199848
+    },
+    {
+      "turn": 36,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 253992566,
+      "balance": 253992566
+    },
+    {
+      "turn": 36,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 31419130,
+      "balance": 31419130
+    },
+    {
+      "turn": 39,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 39,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2100168181
+    },
+    {
+      "turn": 39,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 653886803,
+      "balance": 653886803
+    },
+    {
+      "turn": 39,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 101378488,
+      "balance": 101378488
+    },
+    {
+      "turn": 39,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 9271291,
+      "balance": 9271291
+    },
+    {
+      "turn": 42,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3000000000
+    },
+    {
+      "turn": 42,
+      "mode": "MAIN",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 2107965142
+    },
+    {
+      "turn": 42,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 802549256,
+      "balance": 802549256
+    }
+  ],
+  "0f5298b39eb202fca0fa35a5f975cb69f66fe0956efbc265b51092f7eea58f42": [
+    {
+      "turn": 1,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2000000000
+    },
+    {
+      "turn": 5,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2000000000
+    },
+    {
+      "turn": 5,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1172661186,
+      "balance": 1172661186
+    },
+    {
+      "turn": 9,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2000000000
+    },
+    {
+      "turn": 9,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1145113983,
+      "balance": 1145113983
+    },
+    {
+      "turn": 13,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 2000000000
+    },
+    {
+      "turn": 13,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 503298594,
+      "balance": 503298594
+    },
+    {
+      "turn": 17,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2000000000
+    },
+    {
+      "turn": 17,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 1517696072
+    },
+    {
+      "turn": 21,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2000000000
+    },
+    {
+      "turn": 21,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1388219863,
+      "balance": 1388219863
+    },
+    {
+      "turn": 25,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 1500000000,
+      "balance": 2000000000
+    },
+    {
+      "turn": 25,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 1231447335,
+      "balance": 1231447335
+    },
+    {
+      "turn": 29,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 1500000000,
+      "balance": 2000000000
+    },
+    {
+      "turn": 29,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 932615295,
+      "balance": 932615295
+    },
+    {
+      "turn": 33,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 1500000000,
+      "balance": 2000000000
+    },
+    {
+      "turn": 33,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 806777835,
+      "balance": 806777835
+    },
+    {
+      "turn": 33,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 128317199,
+      "balance": 128317199
+    }
+  ],
+  "ecf7ae7d28b1994c9202c4fc186c3e48df27e6b9bcbf6c63ea1bdc9099f795cd": [
+    {
+      "turn": 4,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 8,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 8,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2923330872
+    },
+    {
+      "turn": 12,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 12,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3023772453
+    },
+    {
+      "turn": 16,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 20,
+      "mode": "MAIN",
+      "reason": "no-time",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 20,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2488676950
+    },
+    {
+      "turn": 20,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 1500000000,
+      "balance": 1785679454
+    },
+    {
+      "turn": 24,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 24,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 2705580648
+    },
+    {
+      "turn": 28,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 28,
+      "mode": "MAIN",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 3240500489
+    },
+    {
+      "turn": 28,
+      "mode": "MAIN",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 1871980771
+    },
+    {
+      "turn": 29,
+      "mode": "RESPOND",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 29,
+      "mode": "RESPOND",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 3040813541
+    },
+    {
+      "turn": 29,
+      "mode": "RESPOND",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2006905292
+    }
+  ],
+  "574c5f6a0f6fea6841b522c63fbec93fec2b1b4f344cb87f1e4f3325715d1c05": [
+    {
+      "turn": 4,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 3000000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 8,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 3000000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 8,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 2698792632,
+      "balance": 2698792632
+    },
+    {
+      "turn": 12,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 3000000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 16,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 3000000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 20,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 3000000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 20,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1918043612,
+      "balance": 1918043612
+    }
+  ],
+  "4a77c8353638141f05dc9c6e219a624691d3082a1801296f7501fc6879f9e779": [
+    {
+      "turn": 1,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 3000000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 5,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 3000000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 5,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 2013741983,
+      "balance": 2013741983
+    },
+    {
+      "turn": 9,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 3000000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 9,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 2305914429,
+      "balance": 2305914429
+    },
+    {
+      "turn": 13,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 3000000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 13,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 2326129420,
+      "balance": 2326129420
+    },
+    {
+      "turn": 17,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 3000000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 17,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 2704696896,
+      "balance": 2704696896
+    },
+    {
+      "turn": 21,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 3000000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 21,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1656214957,
+      "balance": 1656214957
+    },
+    {
+      "turn": 21,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 622844849,
+      "balance": 622844849
+    },
+    {
+      "turn": 25,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 3000000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 25,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 2448453111,
+      "balance": 2448453111
+    },
+    {
+      "turn": 29,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 3000000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 29,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 2492104287,
+      "balance": 2492104287
+    },
+    {
+      "turn": 29,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1048226211,
+      "balance": 1048226211
+    },
+    {
+      "turn": 33,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 3000000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 33,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 2547989099,
+      "balance": 2547989099
+    },
+    {
+      "turn": 33,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1134759481,
+      "balance": 1134759481
+    },
+    {
+      "turn": 37,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 3000000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 41,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 3000000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 41,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 2661214184,
+      "balance": 2661214184
+    },
+    {
+      "turn": 45,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 3000000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 49,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 3000000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 49,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1672440264,
+      "balance": 1672440264
+    },
+    {
+      "turn": 52,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 3000000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 52,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1958182880,
+      "balance": 1958182880
+    },
+    {
+      "turn": 55,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 3000000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 59,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 3000000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 59,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 2547904032,
+      "balance": 2547904032
+    },
+    {
+      "turn": 59,
+      "mode": "MAIN",
+      "reason": "single-candidate",
+      "limitNanos": null,
+      "balance": 1669202799
+    },
+    {
+      "turn": 59,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1663014823,
+      "balance": 1663014823
+    },
+    {
+      "turn": 59,
+      "mode": "MAIN",
+      "reason": "single-candidate",
+      "limitNanos": null,
+      "balance": 587709739
+    },
+    {
+      "turn": 59,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 577521965,
+      "balance": 577521965
+    }
+  ],
+  "ebe15be986610511c17eaaf31abf360920c26c9538c0c7138fe44b77bc80944c": [
+    {
+      "turn": 1,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 5,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 5,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2849271529
+    },
+    {
+      "turn": 9,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 9,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2638334021
+    },
+    {
+      "turn": 13,
+      "mode": "MAIN",
+      "reason": "no-time",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 13,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2471964351
+    },
+    {
+      "turn": 17,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 17,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 2569016944
+    },
+    {
+      "turn": 17,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 1587541817
+    },
+    {
+      "turn": 21,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 21,
+      "mode": "MAIN",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 2723072846
+    },
+    {
+      "turn": 25,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 25,
+      "mode": "MAIN",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 3127649640
+    },
+    {
+      "turn": 25,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2279903451
+    },
+    {
+      "turn": 29,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 29,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3111697965
+    },
+    {
+      "turn": 29,
+      "mode": "MAIN",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 2304771765
+    },
+    {
+      "turn": 29,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 1500000000,
+      "balance": 1500670245
+    },
+    {
+      "turn": 32,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 32,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3261730468
+    },
+    {
+      "turn": 32,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 1500000000,
+      "balance": 2532149381
+    },
+    {
+      "turn": 32,
+      "mode": "MAIN",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 1936039019
+    },
+    {
+      "turn": 32,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1061058028,
+      "balance": 1061058028
+    },
+    {
+      "turn": 32,
+      "mode": "MAIN",
+      "reason": "hold",
+      "limitNanos": 583629433,
+      "balance": 583629433
+    },
+    {
+      "turn": 33,
+      "mode": "RESPOND",
+      "reason": "too-slow",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 33,
+      "mode": "RESPOND",
+      "reason": "hold",
+      "limitNanos": 1500000000,
+      "balance": 2505226211
+    },
+    {
+      "turn": 33,
+      "mode": "RESPOND",
+      "reason": "hold",
+      "limitNanos": 1478486949,
+      "balance": 1478486949
+    },
+    {
+      "turn": 33,
+      "mode": "END_STEP",
+      "reason": "too-slow",
+      "limitNanos": 711710494,
+      "balance": 711710494
+    },
+    {
+      "turn": 34,
+      "mode": "MAIN",
+      "reason": "override",
+      "limitNanos": 1500000000,
+      "balance": 4000000000
+    },
+    {
+      "turn": 34,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 3026903012
+    },
+    {
+      "turn": 34,
+      "mode": "MAIN",
+      "reason": "kept-heuristic",
+      "limitNanos": 1500000000,
+      "balance": 2241281257
+    }
+  ]
+}
