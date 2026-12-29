@@ -3978,3 +3978,36 @@ build, no retries. Validate the parent receipt, per-choice counts,
 failure index and timing. Stop on invalid evidence or uncertain exit.
 Retain ST4e.5a for any demonstrated copied lookup gap. Revisit
 ST5f.3 design after this check.
+
+**ST4e.7 complete.** The [V15 check](../assessments/F4-E4-T5/research-choice-signals.json)
+finished normally on development assignment 4/0, seat 1 with
+Doctor/Yasmin, without retries. All 54 turns and the terminal
+counts reconciled. Game time was 74.05 s and process time 88.60 s.
+The 14 searches all had scored comparisons, ten with a pruned
+competitor. Eight kept the heuristic choice, four overrode it,
+one changed targets and one held. All 13 submissions succeeded.
+The median first pair took 0.46 s and median full search 1.85 s.
+No first pairs and three full searches exceeded the extended
+reference. Two of ten active seat-turns exceeded four seconds.
+One focal priority exceeded five seconds. No budget or pause skips.
+
+**Review.** Reconciled 2,365 priority timings, 132 scored attempts,
+232 copied choices and all signal counts against the original rows.
+No failures, expired waits, cooperative expiry, worker errors,
+interruptions or truncated searches occurred. Thus controlled tests
+remain the evidence for rejection behavior. Both earlier versions
+still reproduce. The Python suite ran 189 tests with two service
+checks skipped and no failures. Keep all three versions separate.
+ST4e.5a awaits new evidence. No basis for a new production budget.
+
+### ST5f.3 · Matched strategy comparisons
+
+**ST5f.3a selected for offline design under F4-E4-T5.** Verify
+whether the same known four-deck pod can rotate which deck uses
+Monte Carlo while retaining the existing V1 scheduler. Construct
+and check the join across focal decks using the archived development
+schedule. Preserve every absolute seat, seed, arm order and three
+heuristic opponents within each comparison. Count independent
+blocks, unmatched cells and repeated controls separately. Define
+what existing diagnostics can establish before selecting any live
+comparison. No new campaigns or policy changes.
