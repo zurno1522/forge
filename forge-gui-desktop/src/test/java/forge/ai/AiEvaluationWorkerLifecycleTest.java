@@ -60,14 +60,48 @@ public class AiEvaluationWorkerLifecycleTest extends AITest {
             final List<?> batch = (List<?>) returned;
             Assert.assertEquals(batch.size(), 1);
             Assert.assertSame(batch.get(0), first, "Worker expiry retains actual approvals already accumulated");
-            Assert.assertEquals(brain.copiedWorkerExpiries(), expires && copy ? 1L : 0L);
+            Assert.assertEquals(brain.copiedChoiceSignals().workerExpiries(), expires && copy ? 1L : 0L);
             Assert.assertEquals(brain.copiedWorkerTimeouts(), 0L);
-            Assert.assertEquals(brain.copiedPriorityExpiries(), 0L);
+            Assert.assertEquals(brain.copiedChoiceSignals().priorityExpiries(), 0L);
             Mockito.verify(second, Mockito.times(1)).canPlay();
             Assert.assertNull(first.getLastStateBattlefield());
             Assert.assertNull(second.getLastStateBattlefield());
             Assert.assertFalse(game.isRecordingAiDecisions());
         } finally { game.closeEventObservations(); }
+    }
+
+    @Test(groups = {"UnitTest", "fast"})
+    public void copiedWorkerFailuresDistinguishAnExceptionFromAnInterruptedWait() throws Throwable {
+        final var game = initAndCreateGame();
+        game.markAsSimulationCopy();
+        final var player = game.getPlayers().get(1);
+        final var brain = ((PlayerControllerAi) player.getController()).getAi();
+        final var card = addCardToZone("Archivist", player, ZoneType.Battlefield);
+        final var ability = Mockito.spy(card.getSpellAbilities().stream()
+                .filter(SpellAbility::isActivatedAbility).findFirst().orElseThrow());
+        ability.setActivatingPlayer(player);
+        final var method = AiController.class.getDeclaredMethod("chooseSpellAbilitiesToPlayFromList",
+                List.class, boolean.class, int.class);
+        method.setAccessible(true);
+        final var caller = Thread.currentThread();
+        final var cancelled = new CountDownLatch(1);
+        Mockito.doThrow(new IllegalStateException("worker failed")).doAnswer(call -> {
+            caller.interrupt();
+            try { new CountDownLatch(1).await(5, TimeUnit.SECONDS); }
+            catch (InterruptedException expected) { cancelled.countDown(); }
+            return false;
+        }).doReturn(false).when(ability).canPlay();
+        try {
+            for (int attempt = 0; attempt < 3; attempt++) {
+                final var before = brain.copiedChoiceSignals();
+                Assert.assertEquals(method.invoke(brain, new ArrayList<>(List.of(ability)), false, 1), List.of());
+                Assert.assertEquals(brain.copiedChoiceSignals().since(before),
+                        new AiController.CopiedChoiceSignals(0, 0, 0, attempt == 0 ? 1 : 0, attempt == 1 ? 1 : 0));
+                if (attempt == 1) { Assert.assertEquals(cancelled.getCount(), 0L); }
+            }
+        } finally {
+            game.closeEventObservations();
+        }
     }
 
     @DataProvider
@@ -97,9 +131,9 @@ public class AiEvaluationWorkerLifecycleTest extends AITest {
         final Object limit = AITimeoutTracker.arm(System.nanoTime() - 1, false);
         try {
             Assert.assertNull(brain.chooseSpellAbilityToPlay());
-            Assert.assertEquals(brain.copiedPriorityExpiries(), 1L);
+            Assert.assertEquals(brain.copiedChoiceSignals().priorityExpiries(), 1L);
             Assert.assertEquals(brain.copiedWorkerTimeouts(), 0L);
-            Assert.assertEquals(brain.copiedWorkerExpiries(), 0L);
+            Assert.assertEquals(brain.copiedChoiceSignals().workerExpiries(), 0L);
         } finally {
             AITimeoutTracker.disarm(limit);
             game.closeEventObservations();
@@ -177,7 +211,7 @@ public class AiEvaluationWorkerLifecycleTest extends AITest {
                 Assert.assertFalse(worker.get().isAlive(), "Cooperative evaluation exits during the existing join");
                 Assert.assertNull(ability.getLastStateBattlefield());
             }
-            Assert.assertEquals(owner.getAi().copiedWorkerExpiries(), 0L,
+            Assert.assertEquals(owner.getAi().copiedChoiceSignals().workerExpiries(), 0L,
                     "An expiry after cancellation must not be published as a partial return");
             Mockito.verify(ability, Mockito.times(1)).canPlay();
             Assert.assertFalse(game.isRecordingAiDecisions());

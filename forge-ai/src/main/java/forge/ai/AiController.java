@@ -2811,7 +2811,7 @@ public class AiController {
         }
         final long left = cfg.turnBudgetNanos - flatMcTurnSpentNanos;
         if (benchmarkActivity != null && benchmarkActivity.workload) {
-            cfg.rejectCopiedTimeouts = benchmarkActivity.research;
+            cfg.rejectFailedCopies = benchmarkActivity.research;
             cfg.turnClock = FlatMonteCarloPicker.TurnClock.workload(cfg.turnBudgetNanos, left);
             return cfg;
         }
@@ -3189,8 +3189,22 @@ public class AiController {
     private long copiedWorkerExpiries;
     private long copiedPriorityExpiries;
 
-    public long copiedWorkerExpiries() { return copiedWorkerExpiries; }
-    public long copiedPriorityExpiries() { return copiedPriorityExpiries; }
+    private long copiedWorkerErrors;
+    private long copiedInterruptedWaits;
+
+    public record CopiedChoiceSignals(long workerTimeouts, long workerExpiries, long priorityExpiries,
+                                      long workerErrors, long interruptedWaits) {
+        public CopiedChoiceSignals since(CopiedChoiceSignals start) {
+            return new CopiedChoiceSignals(workerTimeouts - start.workerTimeouts, workerExpiries - start.workerExpiries,
+                    priorityExpiries - start.priorityExpiries, workerErrors - start.workerErrors,
+                    interruptedWaits - start.interruptedWaits);
+        }
+    }
+
+    public CopiedChoiceSignals copiedChoiceSignals() {
+        return new CopiedChoiceSignals(copiedWorkerTimeouts, copiedWorkerExpiries, copiedPriorityExpiries,
+                copiedWorkerErrors, copiedInterruptedWaits);
+    }
 
     // Publish partial-list status through the same Future as the approvals. A cancelled
     // worker must never write expiry evidence into the controller's next choice.
@@ -3755,6 +3769,11 @@ public class AiController {
             } catch (InterruptedException | ExecutionException | TimeoutException e) {
                 getOutcome = e instanceof InterruptedException ? AiPriorityWorkers.GetOutcome.INTERRUPTED
                         : e instanceof ExecutionException ? AiPriorityWorkers.GetOutcome.ERROR : AiPriorityWorkers.GetOutcome.TIMED_OUT;
+                if (game.isSimulationCopy()) {
+                    if (e instanceof TimeoutException) { copiedWorkerTimeouts++; }
+                    else if (e instanceof ExecutionException) { copiedWorkerErrors++; }
+                    else { copiedInterruptedWaits++; }
+                }
                 try {
                     if (sink != null) { sink.stopScalarReads(); }
                     if (decision != null) {
@@ -3762,7 +3781,6 @@ public class AiController {
                     }
                     e.printStackTrace();
                     if (e instanceof TimeoutException) {
-                        if (game.isSimulationCopy()) { copiedWorkerTimeouts++; }
                         // log where the eval thread currently is - each timeout doubles as a
                         // profiler sample for diagnosing remaining AI slowdowns from user logs
                         StringBuilder sb = new StringBuilder("AI eval thread at timeout:");

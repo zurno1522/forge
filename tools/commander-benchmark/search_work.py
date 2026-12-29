@@ -37,10 +37,11 @@ def check_stop(call, attempt, index, end):
             raise ValueError("first stop disagrees with picker gate")
 
 
-EXPIRY_REASONS = {"workerTimeouts": "COPIED_WORKER_TIMEOUT", "workerExpiries": "COPIED_WORKER_EXPIRED",
-                  "priorityExpiries": "COPIED_PRIORITY_EXPIRED"}
+STOP_REASONS = {"interruptedWaits": "COPIED_WAIT_INTERRUPTED", "workerErrors": "COPIED_WORKER_ERROR",
+                "workerTimeouts": "COPIED_WORKER_TIMEOUT", "workerExpiries": "COPIED_WORKER_EXPIRED",
+                "priorityExpiries": "COPIED_PRIORITY_EXPIRED"}
 WAIT_FIELDS = {"elapsedNanos", "workerTimeouts"}
-EXPIRY_FIELDS = {"elapsedNanos", *EXPIRY_REASONS}
+SIGNAL_FIELDS = {"elapsedNanos", *STOP_REASONS}
 
 
 def validate(call, *, guarded=False, operations=False, research=False):
@@ -63,7 +64,7 @@ def validate(call, *, guarded=False, operations=False, research=False):
         if research:
             samples = data["copiedChoices"]
             if (not isinstance(samples, list) or len(samples) != choices
-                    or any(not isinstance(s, dict) or s.keys() not in (WAIT_FIELDS, EXPIRY_FIELDS)
+                    or any(not isinstance(s, dict) or s.keys() not in (WAIT_FIELDS, SIGNAL_FIELDS)
                            or any(type(n) is not int or not 0 <= n < 2**63 for n in s.values()) for s in samples)
                     or sum(s["elapsedNanos"] for s in samples) > attempt["nanos"]):
                 raise ValueError("copied timing disagrees with attempt")
@@ -97,13 +98,13 @@ OTHER_FAILURES = {"NO_COMBAT", "ATTACK_MAP", "ADVANCE", "ERROR", "NO_SCORE"}
 
 
 def check_research_attempts(call, version):
-    """V13 allowed scored waits. V14 rejects waits. V15 also rejects cooperative expiry."""
-    partial = version == "COMMANDER_PROGRESS_V15"
-    fields = EXPIRY_FIELDS if partial else WAIT_FIELDS
+    """V13 allowed scored waits. V14 rejects waits. V15 also rejects expiry, errors and interruption."""
+    detailed = version == "COMMANDER_PROGRESS_V15"
+    fields = SIGNAL_FIELDS if detailed else WAIT_FIELDS
     before_play = PRE_APPLICATION | APPLICATION
-    if partial:
+    if detailed:
         before_play |= LOOKUP_FAILURES
-    allowed = before_play | OTHER_FAILURES | set(EXPIRY_REASONS.values())
+    allowed = before_play | OTHER_FAILURES | set(STOP_REASONS.values())
     for index, attempt in enumerate(call["evidence"]["attempts"]):
         work = attempt["work"]
         samples = work["copiedChoices"]
@@ -116,15 +117,15 @@ def check_research_attempts(call, version):
                 continue
         # Same precedence as RolloutGuard if more than one signal occurs in a single choice.
         stops = [(i, reason) for i, sample in enumerate(samples)
-                 for key, reason in EXPIRY_REASONS.items() if sample.get(key)]
+                 for key, reason in STOP_REASONS.items() if sample.get(key)]
         if stops and (attempt["scored"] or stops[0][0] != len(samples) - 1
                       or work["choices"] != work["passes"] + work["submissions"] + 1):
-            raise ValueError("copied timeout contributed a choice or score")
+            raise ValueError("copied failure contributed a choice or score")
         if attempt["scored"]:
             continue
         reason = work.get("failure")
         if (not isinstance(reason, str) or reason not in allowed
-                or (reason in EXPIRY_REASONS.values() and not stops)
+                or (reason in STOP_REASONS.values() and not stops)
                 or (stops and reason not in {stops[0][1], "ERROR"})
                 or (reason in before_play and work["loops"])
                 or (reason in {"NO_COMBAT", "ATTACK_MAP"} and call["mode"] != "ATTACK")

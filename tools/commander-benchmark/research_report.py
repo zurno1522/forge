@@ -63,11 +63,13 @@ def timing_summary(observations, version=None):
                                activeSeatTurnsPastBudget=sum(t > turn * MS for t in seats)))
     attempts = [a for c, _ in costs for a in c["evidence"]["attempts"]]
     affected = [a for a in attempts if any(s["workerTimeouts"] for s in a["work"]["copiedChoices"])]
-    expiries = {}
+    signals = {}
     if version == "COMMANDER_PROGRESS_V15":
-        expiries = dict(copiedWorkerExpiries=sum(s["workerExpiries"] for s in copied),
-                        copiedPriorityExpiries=sum(s["priorityExpiries"] for s in copied))
-    return dict(**expiries, attemptsWithWorkerTimeout=len(affected),
+        signals = dict(copiedWorkerExpiries=sum(s["workerExpiries"] for s in copied),
+                       copiedPriorityExpiries=sum(s["priorityExpiries"] for s in copied),
+                       copiedWorkerErrors=sum(s["workerErrors"] for s in copied),
+                       copiedInterruptedWaits=sum(s["interruptedWaits"] for s in copied))
+    return dict(**signals, attemptsWithWorkerTimeout=len(affected),
                 scoredAttemptsWithWorkerTimeout=sum(a["scored"] for a in affected),
                 rolloutNanos=distribution(a["nanos"] for a in attempts),
                 unscoredAttempts=sum(not a["scored"] for a in attempts),

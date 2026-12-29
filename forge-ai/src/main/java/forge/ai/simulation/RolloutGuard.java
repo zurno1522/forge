@@ -1,10 +1,10 @@
 package forge.ai.simulation;
 
+import forge.ai.AiController.CopiedChoiceSignals;
 import forge.ai.PlayerControllerAi;
 import forge.game.spellability.SpellAbility;
 
 import java.util.List;
-import java.util.function.LongSupplier;
 import java.util.function.Supplier;
 import java.util.function.ToLongFunction;
 
@@ -24,19 +24,19 @@ final class RolloutGuard {
         }
     }
 
-    /** An expired copied decision cannot establish either a pass or a play. */
-    static final class CopiedTimeout extends RuntimeException {
+    /** A failed copied decision cannot establish either a pass or a play. */
+    static final class CopiedFailure extends RuntimeException {
         private static final long serialVersionUID = 1L;
 
         final String reason;
 
-        CopiedTimeout(String reason) {
+        CopiedFailure(String reason) {
             super(reason, null, false, false);
             this.reason = reason;
         }
     }
 
-    private final boolean rejectCopiedTimeouts;
+    private final boolean rejectFailedCopies;
     private final long deadline;
     private final ToLongFunction<Site> clock;
     final SearchEvidence.Work work;
@@ -54,8 +54,8 @@ final class RolloutGuard {
     }
 
     RolloutGuard(long deadline, ToLongFunction<Site> clock, SearchEvidence.Work work, int choicesLeft,
-                 boolean rejectCopiedTimeouts) {
-        this.rejectCopiedTimeouts = rejectCopiedTimeouts;
+                 boolean rejectFailedCopies) {
+        this.rejectFailedCopies = rejectFailedCopies;
         this.choicesLeft = choicesLeft;
         this.deadline = deadline;
         this.clock = clock;
@@ -71,39 +71,37 @@ final class RolloutGuard {
     }
 
     List<SpellAbility> choose(PlayerControllerAi controller) {
-        if (!rejectCopiedTimeouts && (work == null || (work.boundaries == null && work.copiedChoices == null))) { return controller.chooseSpellAbilityToPlay(); }
-        final var ai = controller.getAi();
-        return observeChoice(ai::copiedWorkerTimeouts, ai::copiedWorkerExpiries, ai::copiedPriorityExpiries,
-                controller::chooseSpellAbilityToPlay);
+        if (!rejectFailedCopies && (work == null || (work.boundaries == null && work.copiedChoices == null))) { return controller.chooseSpellAbilityToPlay(); }
+        return observeChoice(controller.getAi()::copiedChoiceSignals, controller::chooseSpellAbilityToPlay);
     }
 
-    List<SpellAbility> observeChoice(LongSupplier timeouts, LongSupplier workers, LongSupplier priorities,
-                                     Supplier<List<SpellAbility>> choose) {
-        final long priorWorkers = workers.getAsLong();
-        final long priorPriorities = priorities.getAsLong();
-        final long before = timeouts.getAsLong();
+    List<SpellAbility> observeChoice(Supplier<CopiedChoiceSignals> signals, Supplier<List<SpellAbility>> choose) {
+        final CopiedChoiceSignals before = signals.get();
         final boolean measured = work != null && work.copiedChoices != null;
         final long start = measured ? System.nanoTime() : 0;
         final List<SpellAbility> result;
-        final long waits, workerExpiries, priorityExpiries;
+        final CopiedChoiceSignals delta;
         try {
             result = choose.get();
         } finally {
-            waits = timeouts.getAsLong() - before;
-            workerExpiries = workers.getAsLong() - priorWorkers;
-            priorityExpiries = priorities.getAsLong() - priorPriorities;
+            final long elapsed = measured ? System.nanoTime() - start : 0;
+            delta = signals.get().since(before);
             if (measured) {
-                work.copiedChoices.add(java.util.Map.of("elapsedNanos", System.nanoTime() - start,
-                        "workerTimeouts", waits, "workerExpiries", workerExpiries, "priorityExpiries", priorityExpiries));
+                work.copiedChoices.add(java.util.Map.of("elapsedNanos", elapsed,
+                        "workerTimeouts", delta.workerTimeouts(), "workerExpiries", delta.workerExpiries(),
+                        "priorityExpiries", delta.priorityExpiries(), "workerErrors", delta.workerErrors(),
+                        "interruptedWaits", delta.interruptedWaits()));
             } else if (work != null && work.boundaries != null) {
-                work.boundaries.workerTimeouts = waits;
+                work.boundaries.workerTimeouts = delta.workerTimeouts();
             }
         }
         // Preserve a thrown failure, including an enclosing AI deadline. Never throw from finally.
-        if (rejectCopiedTimeouts) {
-            if (waits > 0) { throw new CopiedTimeout("COPIED_WORKER_TIMEOUT"); }
-            if (workerExpiries > 0) { throw new CopiedTimeout("COPIED_WORKER_EXPIRED"); }
-            if (priorityExpiries > 0) { throw new CopiedTimeout("COPIED_PRIORITY_EXPIRED"); }
+        if (rejectFailedCopies) {
+            if (delta.interruptedWaits() > 0) { throw new CopiedFailure("COPIED_WAIT_INTERRUPTED"); }
+            if (delta.workerErrors() > 0) { throw new CopiedFailure("COPIED_WORKER_ERROR"); }
+            if (delta.workerTimeouts() > 0) { throw new CopiedFailure("COPIED_WORKER_TIMEOUT"); }
+            if (delta.workerExpiries() > 0) { throw new CopiedFailure("COPIED_WORKER_EXPIRED"); }
+            if (delta.priorityExpiries() > 0) { throw new CopiedFailure("COPIED_PRIORITY_EXPIRED"); }
         }
         return result;
     }

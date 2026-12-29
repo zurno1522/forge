@@ -3958,3 +3958,23 @@ interrupted waiting controller. Keep cancellation, join behavior
 and ordinary fallbacks unchanged. Exclude failed choices in V15
 research, including without a trace. Verify the reason and counts
 before a live V15 development check.
+
+**ST4e.6 complete.** Research captures the counters before and after
+each choice on its copied controller. Execution failures and interrupted
+waits have separate counts and failure reasons. Throwing out of the
+chooser still takes precedence. Earlier progress remains readable.
+The native worker test forced an execution error, interrupted a real
+wait, verified cancellation and then completed a clean choice. The
+guard rejected both failures with and without a writable trace.
+All 121 focused Java and 16 reader tests passed. V13 and V14 both
+reproduced byte for byte.
+
+**Review and ST4e.7 selection.** The counters cover only explicit
+copied follow-ups. They cannot tell us whether every nested callback
+completed. No other change to the native cancellation path. Check
+one fresh research assignment, the next development block 4 at
+rotation 0. Same ST5f research safeguards, fresh home, inspected
+build, no retries. Validate the parent receipt, per-choice counts,
+failure index and timing. Stop on invalid evidence or uncertain exit.
+Retain ST4e.5a for any demonstrated copied lookup gap. Revisit
+ST5f.3 design after this check.

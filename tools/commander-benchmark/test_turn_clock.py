@@ -493,10 +493,10 @@ class WorkloadProgressTest(unittest.TestCase):
         self.assertEqual(timing_report(rows)["comparisons"]["counts"]["PAIRED"], 6)
         for row in rows:
             row["version"] = "COMMANDER_PROGRESS_V14"
-        with self.assertRaisesRegex(ValueError, "copied timeout"):
+        with self.assertRaisesRegex(ValueError, "copied failure"):
             timing_report(rows)
         attempt["scored"] = False
-        with self.assertRaisesRegex(ValueError, "copied timeout"):
+        with self.assertRaisesRegex(ValueError, "copied failure"):
             timing_report(rows)
         work["passes"] = 0
         work["failure"] = "COPIED_WORKER_TIMEOUT"
@@ -564,7 +564,7 @@ class WorkloadProgressTest(unittest.TestCase):
                 for call in seat["pickerCalls"]:
                     for attempt in call["evidence"]["attempts"]:
                         for sample in attempt["work"]["copiedChoices"]:
-                            sample.update(workerExpiries=0, priorityExpiries=0)
+                            sample.update(workerExpiries=0, priorityExpiries=0, workerErrors=0, interruptedWaits=0)
         return rows
 
     def test_detailed_lookup_failure_precedes_follow_up_and_requires_v15(self):
@@ -596,7 +596,7 @@ class WorkloadProgressTest(unittest.TestCase):
         work = attempt["work"]
         choice = work["copiedChoices"][0]
         choice["workerExpiries"] = 1
-        with self.assertRaisesRegex(ValueError, "copied timeout"):
+        with self.assertRaisesRegex(ValueError, "copied failure"):
             timing_report(rows)
         attempt["scored"] = False
         work.update(passes=0, failure="COPIED_WORKER_TIMEOUT")
@@ -612,3 +612,22 @@ class WorkloadProgressTest(unittest.TestCase):
             row["version"] = "COMMANDER_PROGRESS_V14"
         with self.assertRaisesRegex(ValueError, "disagree with version"):
             timing_report(rows)
+
+    def test_interrupted_wait_wins_over_worker_error_but_both_counts_survive(self):
+        from research_report import timing_summary
+
+        rows = self.current_research_rows()
+        attempt = rows[1]["activity"][0]["pickerCalls"][0]["evidence"]["attempts"][1]
+        work = attempt["work"]
+        choice = work["copiedChoices"][0]
+        choice.update(workerErrors=1, interruptedWaits=1)
+        with self.assertRaisesRegex(ValueError, "copied failure"):
+            timing_report(rows)
+        attempt["scored"] = False
+        work.update(passes=0, failure="COPIED_WORKER_ERROR")
+        with self.assertRaisesRegex(ValueError, "invalid research failure"):
+            timing_report(rows)
+        work["failure"] = "COPIED_WAIT_INTERRUPTED"
+        totals = timing_summary([(1, timing_report(rows))], rows[0]["version"])
+        self.assertEqual((totals["copiedInterruptedWaits"], totals["copiedWorkerErrors"],
+                          totals["copiedWorkerTimeouts"], totals["unscoredAttempts"]), (1, 1, 0, 1))

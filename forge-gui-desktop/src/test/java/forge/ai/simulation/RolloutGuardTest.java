@@ -1,5 +1,6 @@
 package forge.ai.simulation;
 
+import forge.ai.AiController.CopiedChoiceSignals;
 import forge.ai.simulation.FlatMonteCarloPicker.Config;
 import forge.ai.simulation.FlatMonteCarloPicker.Mode;
 import forge.ai.simulation.RolloutGuard.Site;
@@ -343,12 +344,12 @@ public class RolloutGuardTest extends FlatMcTestBase {
         final var work = new SearchEvidence(true, true).begin(10, 100);
         final var guard = new RolloutGuard(130, site -> site == Site.AFTER_ADVANCE ? 131 : 130, work);
         final AtomicInteger timeouts = new AtomicInteger(3);
-        guard.observeChoice(timeouts::get, () -> 0, () -> 0, () -> {
+        guard.observeChoice(() -> new CopiedChoiceSignals(timeouts.get(), 0, 0, 0, 0), () -> {
             timeouts.incrementAndGet();
             return List.of();
         });
         guard.check(Site.AFTER_CHOICE);
-        guard.observeChoice(timeouts::get, () -> 0, () -> 0, List::of);
+        guard.observeChoice(() -> new CopiedChoiceSignals(timeouts.get(), 0, 0, 0, 0), List::of);
         guard.check(Site.AFTER_CHOICE);
         guard.check(Site.BEFORE_ADVANCE);
         Assert.expectThrows(RolloutGuard.Expired.class, () -> guard.check(Site.AFTER_ADVANCE));
@@ -367,11 +368,11 @@ public class RolloutGuardTest extends FlatMcTestBase {
         final var work = PickerTiming.research().evidence.begin(0, 0);
         final var guard = new RolloutGuard(Long.MAX_VALUE, null, work);
         final AtomicInteger timeouts = new AtomicInteger(3);
-        Assert.expectThrows(IllegalStateException.class, () -> guard.observeChoice(timeouts::get, () -> 0, () -> 0, () -> {
+        Assert.expectThrows(IllegalStateException.class, () -> guard.observeChoice(() -> new CopiedChoiceSignals(timeouts.get(), 0, 0, 0, 0), () -> {
             timeouts.incrementAndGet();
             throw new IllegalStateException("interrupted choice");
         }));
-        guard.observeChoice(timeouts::get, () -> 0, () -> 0, List::of);
+        guard.observeChoice(() -> new CopiedChoiceSignals(timeouts.get(), 0, 0, 0, 0), List::of);
         Assert.assertEquals(work.copiedChoices.size(), 2);
         Assert.assertEquals(work.copiedChoices.get(0).get("workerTimeouts").longValue(), 1L);
         Assert.assertEquals(work.copiedChoices.get(1).get("workerTimeouts").longValue(), 0L);
@@ -386,23 +387,23 @@ public class RolloutGuardTest extends FlatMcTestBase {
         final var plays = bears();
         for (final var trace : new SearchEvidence.Work[] {work, null}) {
             final var guard = new RolloutGuard(Long.MAX_VALUE, null, trace, 4, true);
-            Assert.assertTrue(guard.observeChoice(timeouts::get, () -> 0, () -> 0, List::of).isEmpty());
-            Assert.expectThrows(RolloutGuard.CopiedTimeout.class, () ->
-                    guard.observeChoice(timeouts::get, () -> 0, () -> 0, () -> {
+            Assert.assertTrue(guard.observeChoice(() -> new CopiedChoiceSignals(timeouts.get(), 0, 0, 0, 0), List::of).isEmpty());
+            Assert.expectThrows(RolloutGuard.CopiedFailure.class, () ->
+                    guard.observeChoice(() -> new CopiedChoiceSignals(timeouts.get(), 0, 0, 0, 0), () -> {
                         timeouts.incrementAndGet();
                         return List.of();
                     }));
-            Assert.expectThrows(RolloutGuard.CopiedTimeout.class, () ->
-                    guard.observeChoice(timeouts::get, () -> 0, () -> 0, () -> {
+            Assert.expectThrows(RolloutGuard.CopiedFailure.class, () ->
+                    guard.observeChoice(() -> new CopiedChoiceSignals(timeouts.get(), 0, 0, 0, 0), () -> {
                         timeouts.incrementAndGet();
                         return plays;
                     }));
-            Assert.assertSame(guard.observeChoice(timeouts::get, () -> 0, () -> 0, () -> plays), plays);
+            Assert.assertSame(guard.observeChoice(() -> new CopiedChoiceSignals(timeouts.get(), 0, 0, 0, 0), () -> plays), plays);
         }
         Assert.assertEquals(work.copiedChoices.stream().map(s -> s.get("workerTimeouts")).toList(),
                 List.of(0L, 1L, 1L, 0L));
         final var ordinary = new RolloutGuard(Long.MAX_VALUE, null, null);
-        Assert.assertTrue(ordinary.observeChoice(timeouts::get, () -> 0, () -> 0, () -> {
+        Assert.assertTrue(ordinary.observeChoice(() -> new CopiedChoiceSignals(timeouts.get(), 0, 0, 0, 0), () -> {
             timeouts.incrementAndGet();
             return List.of();
         }).isEmpty());
@@ -416,22 +417,47 @@ public class RolloutGuardTest extends FlatMcTestBase {
         final var plays = bears();
         for (final var trace : new SearchEvidence.Work[] {work, null}) {
             final var guard = new RolloutGuard(Long.MAX_VALUE, null, trace, 4, true);
-            final var worker = Assert.expectThrows(RolloutGuard.CopiedTimeout.class, () ->
-                    guard.observeChoice(() -> 0, workers::get, priorities::get, () -> {
+            final var worker = Assert.expectThrows(RolloutGuard.CopiedFailure.class, () ->
+                    guard.observeChoice(() -> new CopiedChoiceSignals(0, workers.get(), priorities.get(), 0, 0), () -> {
                         workers.incrementAndGet();
                         return plays;
                     }));
             Assert.assertEquals(worker.reason, "COPIED_WORKER_EXPIRED");
-            final var priority = Assert.expectThrows(RolloutGuard.CopiedTimeout.class, () ->
-                    guard.observeChoice(() -> 0, workers::get, priorities::get, () -> {
+            final var priority = Assert.expectThrows(RolloutGuard.CopiedFailure.class, () ->
+                    guard.observeChoice(() -> new CopiedChoiceSignals(0, workers.get(), priorities.get(), 0, 0), () -> {
                         priorities.incrementAndGet();
                         return null;
                     }));
             Assert.assertEquals(priority.reason, "COPIED_PRIORITY_EXPIRED");
-            Assert.assertSame(guard.observeChoice(() -> 0, workers::get, priorities::get, () -> plays), plays);
+            Assert.assertSame(guard.observeChoice(() -> new CopiedChoiceSignals(0, workers.get(), priorities.get(), 0, 0), () -> plays), plays);
         }
         Assert.assertEquals(work.copiedChoices.stream().map(s -> s.get("workerExpiries")).toList(), List.of(1L, 0L, 0L));
         Assert.assertEquals(work.copiedChoices.stream().map(s -> s.get("priorityExpiries")).toList(), List.of(0L, 1L, 0L));
+    }
+
+    @Test
+    public void failedEvaluationAndInterruptedWaitCannotReturnAnEmptyPass() {
+        final var work = PickerTiming.research().evidence.begin(0, 0);
+        final var errors = new AtomicInteger();
+        final var interruptions = new AtomicInteger();
+        final java.util.function.Supplier<CopiedChoiceSignals> signals =
+                () -> new CopiedChoiceSignals(0, 0, 0, errors.get(), interruptions.get());
+        for (var trace : new SearchEvidence.Work[] {work, null}) {
+            final var guard = new RolloutGuard(Long.MAX_VALUE, null, trace, 4, true);
+            var error = Assert.expectThrows(RolloutGuard.CopiedFailure.class, () -> guard.observeChoice(signals, () -> {
+                errors.incrementAndGet();
+                return List.of();
+            }));
+            Assert.assertEquals(error.reason, "COPIED_WORKER_ERROR");
+            var interrupted = Assert.expectThrows(RolloutGuard.CopiedFailure.class, () -> guard.observeChoice(signals, () -> {
+                interruptions.incrementAndGet();
+                return List.of();
+            }));
+            Assert.assertEquals(interrupted.reason, "COPIED_WAIT_INTERRUPTED");
+            Assert.assertTrue(guard.observeChoice(signals, List::of).isEmpty());
+        }
+        Assert.assertEquals(work.copiedChoices.stream().map(s -> s.get("workerErrors")).toList(), List.of(1L, 0L, 0L));
+        Assert.assertEquals(work.copiedChoices.stream().map(s -> s.get("interruptedWaits")).toList(), List.of(0L, 1L, 0L));
     }
 
     @Test

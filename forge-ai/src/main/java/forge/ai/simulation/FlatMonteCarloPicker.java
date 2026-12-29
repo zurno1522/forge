@@ -202,7 +202,7 @@ public final class FlatMonteCarloPicker {
         /** Optional benchmark clock for this call only. */
         public TurnClock turnClock;
         // Opt-in research policy. Still applies if progress output stops or the attempt trace fills.
-        public boolean rejectCopiedTimeouts;
+        public boolean rejectFailedCopies;
         java.util.function.ToLongFunction<Site> boundaryClock;
 
         private PairPolicy pairPolicy;
@@ -727,7 +727,7 @@ public final class FlatMonteCarloPicker {
                 final SearchEvidence.Work work = evidence == null ? null : evidence.begin(t0 - start, t0);
                 final Candidate cand = cands.get(c);
                 final RolloutGuard guard = new RolloutGuard(cutoff, cfg.boundaryClock, work,
-                        shortPair ? playoutPlays : Integer.MAX_VALUE, cfg.rejectCopiedTimeouts);
+                        shortPair ? playoutPlays : Integer.MAX_VALUE, cfg.rejectFailedCopies);
                 boolean stillWanted = true;
                 boolean aimed = true;
                 Long value = null;
@@ -1863,7 +1863,7 @@ public final class FlatMonteCarloPicker {
             return value;
         } catch (final AITimeoutTracker.Expired e) {
             throw e;
-        } catch (final RolloutGuard.CopiedTimeout e) {
+        } catch (final RolloutGuard.CopiedFailure e) {
             if (stages != null) { stages.enter(Stage.CLEANUP); }
             guard.problem = e.reason;
             return null;

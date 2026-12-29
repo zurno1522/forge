@@ -1111,8 +1111,11 @@ priority session catches expiry (`priorityExpiries`). A cancelled
 evaluation that finishes late cannot contribute a partial return.
 Keep these counts separate from `workerTimeouts`, which counts
 expired waits. Multiple signals can belong to the same choice.
-The summary retains all counts. The failure reason prioritizes a
-thrown error, then a wait timeout, worker expiry and priority expiry.
+Worker failures (`workerErrors`) and interruptions of the waiting
+thread (`interruptedWaits`) also invalidate the sample. The summary
+retains all counts. The failure reason prioritizes a thrown error,
+then interrupted wait, worker error, wait timeout, worker expiry
+and priority expiry.
 An outer live priority timeout remains a separate interruption.
 
 For V14 and V15, each unscored attempt includes `work.failure`. The report
