@@ -138,7 +138,7 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
             rows.add(row);
         });
         final String version = switch (detail) {
-            case CLOCK_RESEARCH -> "COMMANDER_PROGRESS_V14";
+            case CLOCK_RESEARCH -> "COMMANDER_PROGRESS_V15";
             case CLOCK_MINIMUM200 -> "COMMANDER_PROGRESS_V12";
             case CLOCK_OPERATIONS -> "COMMANDER_PROGRESS_V11";
             case CLOCK_PROJECTED, CLOCK_CARRYOVER, CLOCK_SHORTPAIR -> "COMMANDER_PROGRESS_V10";

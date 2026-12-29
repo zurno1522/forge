@@ -37,6 +37,12 @@ def check_stop(call, attempt, index, end):
             raise ValueError("first stop disagrees with picker gate")
 
 
+EXPIRY_REASONS = {"workerTimeouts": "COPIED_WORKER_TIMEOUT", "workerExpiries": "COPIED_WORKER_EXPIRED",
+                  "priorityExpiries": "COPIED_PRIORITY_EXPIRED"}
+WAIT_FIELDS = {"elapsedNanos", "workerTimeouts"}
+EXPIRY_FIELDS = {"elapsedNanos", *EXPIRY_REASONS}
+
+
 def validate(call, *, guarded=False, operations=False, research=False):
     evidence = call["evidence"]
     fields = FIELDS | {"stopSite"} if guarded else FIELDS
@@ -57,7 +63,7 @@ def validate(call, *, guarded=False, operations=False, research=False):
         if research:
             samples = data["copiedChoices"]
             if (not isinstance(samples, list) or len(samples) != choices
-                    or any(not isinstance(s, dict) or s.keys() != {"elapsedNanos", "workerTimeouts"}
+                    or any(not isinstance(s, dict) or s.keys() not in (WAIT_FIELDS, EXPIRY_FIELDS)
                            or any(type(n) is not int or not 0 <= n < 2**63 for n in s.values()) for s in samples)
                     or sum(s["elapsedNanos"] for s in samples) > attempt["nanos"]):
                 raise ValueError("copied timing disagrees with attempt")
@@ -87,30 +93,35 @@ def validate(call, *, guarded=False, operations=False, research=False):
 PRE_APPLICATION = {"REVALIDATION_FAILED", "TARGET_FAILED"}
 APPLICATION = {"ABILITY_NOT_FOUND", "LAND_INELIGIBLE", "COPIED_TARGETS", "PAYMENT_FAILED", "PLAY_REJECTED"}
 FAILURES = PRE_APPLICATION | APPLICATION | {"NO_COMBAT", "ATTACK_MAP", "ADVANCE", "ERROR",
-                                          "COPIED_WORKER_TIMEOUT", "NO_SCORE"}
+                                          "NO_SCORE"}
 
 
-def check_research_attempts(call, strict):
-    """Only V14 rejects copied worker waits and records attempt-local failure reasons."""
+def check_research_attempts(call, version):
+    """V13 allowed scored waits. V14 rejects waits. V15 also rejects cooperative expiry."""
+    partial = version == "COMMANDER_PROGRESS_V15"
+    fields = EXPIRY_FIELDS if partial else WAIT_FIELDS
     for index, attempt in enumerate(call["evidence"]["attempts"]):
         work = attempt["work"]
-        if not strict or attempt["scored"]:
+        samples = work["copiedChoices"]
+        if any(s.keys() != fields for s in samples):
+            raise ValueError("copied timing fields disagree with version")
+        if version == "COMMANDER_PROGRESS_V13" or attempt["scored"]:
             if "failure" in work:
                 raise ValueError("unexpected research failure")
-            if not strict:
+            if version == "COMMANDER_PROGRESS_V13":
                 continue
-        samples = work["copiedChoices"]
-        waits = any(s["workerTimeouts"] for s in samples)
-        if waits and (attempt["scored"] or not samples[-1]["workerTimeouts"]
-                      or any(s["workerTimeouts"] for s in samples[:-1])
+        # Same precedence as RolloutGuard if more than one signal occurs in a single choice.
+        stops = [(i, reason) for i, sample in enumerate(samples)
+                 for key, reason in EXPIRY_REASONS.items() if sample.get(key)]
+        if stops and (attempt["scored"] or stops[0][0] != len(samples) - 1
                       or work["choices"] != work["passes"] + work["submissions"] + 1):
             raise ValueError("copied timeout contributed a choice or score")
         if attempt["scored"]:
             continue
         reason = work.get("failure")
-        if (not isinstance(reason, str) or reason not in FAILURES
-                or (reason == "COPIED_WORKER_TIMEOUT" and not waits)
-                or (waits and reason not in {"COPIED_WORKER_TIMEOUT", "ERROR"})
+        if (not isinstance(reason, str) or reason not in FAILURES | set(EXPIRY_REASONS.values())
+                or (reason in EXPIRY_REASONS.values() and not stops)
+                or (stops and reason not in {stops[0][1], "ERROR"})
                 or (reason in PRE_APPLICATION | APPLICATION and work["loops"])
                 or (reason in {"NO_COMBAT", "ATTACK_MAP"} and call["mode"] != "ATTACK")
                 or (reason == "ADVANCE" and call["mode"] != "END_STEP")):

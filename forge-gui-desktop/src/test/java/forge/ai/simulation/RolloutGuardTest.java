@@ -343,12 +343,12 @@ public class RolloutGuardTest extends FlatMcTestBase {
         final var work = new SearchEvidence(true, true).begin(10, 100);
         final var guard = new RolloutGuard(130, site -> site == Site.AFTER_ADVANCE ? 131 : 130, work);
         final AtomicInteger timeouts = new AtomicInteger(3);
-        guard.observeChoice(timeouts::get, () -> {
+        guard.observeChoice(timeouts::get, () -> 0, () -> 0, () -> {
             timeouts.incrementAndGet();
             return List.of();
         });
         guard.check(Site.AFTER_CHOICE);
-        guard.observeChoice(timeouts::get, List::of);
+        guard.observeChoice(timeouts::get, () -> 0, () -> 0, List::of);
         guard.check(Site.AFTER_CHOICE);
         guard.check(Site.BEFORE_ADVANCE);
         Assert.expectThrows(RolloutGuard.Expired.class, () -> guard.check(Site.AFTER_ADVANCE));
@@ -367,11 +367,11 @@ public class RolloutGuardTest extends FlatMcTestBase {
         final var work = PickerTiming.research().evidence.begin(0, 0);
         final var guard = new RolloutGuard(Long.MAX_VALUE, null, work);
         final AtomicInteger timeouts = new AtomicInteger(3);
-        Assert.expectThrows(IllegalStateException.class, () -> guard.observeChoice(timeouts::get, () -> {
+        Assert.expectThrows(IllegalStateException.class, () -> guard.observeChoice(timeouts::get, () -> 0, () -> 0, () -> {
             timeouts.incrementAndGet();
             throw new IllegalStateException("interrupted choice");
         }));
-        guard.observeChoice(timeouts::get, List::of);
+        guard.observeChoice(timeouts::get, () -> 0, () -> 0, List::of);
         Assert.assertEquals(work.copiedChoices.size(), 2);
         Assert.assertEquals(work.copiedChoices.get(0).get("workerTimeouts").longValue(), 1L);
         Assert.assertEquals(work.copiedChoices.get(1).get("workerTimeouts").longValue(), 0L);
@@ -386,26 +386,52 @@ public class RolloutGuardTest extends FlatMcTestBase {
         final var plays = bears();
         for (final var trace : new SearchEvidence.Work[] {work, null}) {
             final var guard = new RolloutGuard(Long.MAX_VALUE, null, trace, 4, true);
-            Assert.assertTrue(guard.observeChoice(timeouts::get, List::of).isEmpty());
+            Assert.assertTrue(guard.observeChoice(timeouts::get, () -> 0, () -> 0, List::of).isEmpty());
             Assert.expectThrows(RolloutGuard.CopiedTimeout.class, () ->
-                    guard.observeChoice(timeouts::get, () -> {
+                    guard.observeChoice(timeouts::get, () -> 0, () -> 0, () -> {
                         timeouts.incrementAndGet();
                         return List.of();
                     }));
             Assert.expectThrows(RolloutGuard.CopiedTimeout.class, () ->
-                    guard.observeChoice(timeouts::get, () -> {
+                    guard.observeChoice(timeouts::get, () -> 0, () -> 0, () -> {
                         timeouts.incrementAndGet();
                         return plays;
                     }));
-            Assert.assertSame(guard.observeChoice(timeouts::get, () -> plays), plays);
+            Assert.assertSame(guard.observeChoice(timeouts::get, () -> 0, () -> 0, () -> plays), plays);
         }
         Assert.assertEquals(work.copiedChoices.stream().map(s -> s.get("workerTimeouts")).toList(),
                 List.of(0L, 1L, 1L, 0L));
         final var ordinary = new RolloutGuard(Long.MAX_VALUE, null, null);
-        Assert.assertTrue(ordinary.observeChoice(timeouts::get, () -> {
+        Assert.assertTrue(ordinary.observeChoice(timeouts::get, () -> 0, () -> 0, () -> {
             timeouts.incrementAndGet();
             return List.of();
         }).isEmpty());
+    }
+
+    @Test
+    public void researchDiscardsPartialApprovalsAndExpiredPassesButAcceptsTheNextChoice() {
+        final var work = PickerTiming.research().evidence.begin(0, 0);
+        final var workers = new AtomicInteger(2);
+        final var priorities = new AtomicInteger(3);
+        final var plays = bears();
+        for (final var trace : new SearchEvidence.Work[] {work, null}) {
+            final var guard = new RolloutGuard(Long.MAX_VALUE, null, trace, 4, true);
+            final var worker = Assert.expectThrows(RolloutGuard.CopiedTimeout.class, () ->
+                    guard.observeChoice(() -> 0, workers::get, priorities::get, () -> {
+                        workers.incrementAndGet();
+                        return plays;
+                    }));
+            Assert.assertEquals(worker.reason, "COPIED_WORKER_EXPIRED");
+            final var priority = Assert.expectThrows(RolloutGuard.CopiedTimeout.class, () ->
+                    guard.observeChoice(() -> 0, workers::get, priorities::get, () -> {
+                        priorities.incrementAndGet();
+                        return null;
+                    }));
+            Assert.assertEquals(priority.reason, "COPIED_PRIORITY_EXPIRED");
+            Assert.assertSame(guard.observeChoice(() -> 0, workers::get, priorities::get, () -> plays), plays);
+        }
+        Assert.assertEquals(work.copiedChoices.stream().map(s -> s.get("workerExpiries")).toList(), List.of(1L, 0L, 0L));
+        Assert.assertEquals(work.copiedChoices.stream().map(s -> s.get("priorityExpiries")).toList(), List.of(0L, 1L, 0L));
     }
 
     @Test

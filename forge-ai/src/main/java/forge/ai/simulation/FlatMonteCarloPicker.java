@@ -1865,7 +1865,7 @@ public final class FlatMonteCarloPicker {
             throw e;
         } catch (final RolloutGuard.CopiedTimeout e) {
             if (stages != null) { stages.enter(Stage.CLEANUP); }
-            guard.problem = "COPIED_WORKER_TIMEOUT";
+            guard.problem = e.reason;
             return null;
         } catch (final RolloutGuard.Expired e) {
             if (stages != null) { stages.enter(Stage.CLEANUP); }

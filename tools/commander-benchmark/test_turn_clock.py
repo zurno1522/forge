@@ -555,3 +555,35 @@ class WorkloadProgressTest(unittest.TestCase):
         call["evidence"]["selected"] = 1
         seat["search"].update(decidedByRollouts=3, returnedReasons={"kept-heuristic": 2, "wins": 1})
         self.assertEqual(timing_report(rows)["comparisons"]["counts"]["IMMEDIATE_WIN"], 1)
+
+    def test_cooperative_expiry_cannot_score_or_masquerade_as_a_wait(self):
+        from research_report import timing_summary
+
+        rows = self.research_rows()
+        for row in rows:
+            row["version"] = "COMMANDER_PROGRESS_V15"
+            for seat in row["activity"]:
+                for call in seat["pickerCalls"]:
+                    for attempt in call["evidence"]["attempts"]:
+                        for sample in attempt["work"]["copiedChoices"]:
+                            sample.update(workerExpiries=0, priorityExpiries=0)
+        attempt = rows[1]["activity"][0]["pickerCalls"][0]["evidence"]["attempts"][1]
+        work = attempt["work"]
+        choice = work["copiedChoices"][0]
+        choice["workerExpiries"] = 1
+        with self.assertRaisesRegex(ValueError, "copied timeout"):
+            timing_report(rows)
+        attempt["scored"] = False
+        work.update(passes=0, failure="COPIED_WORKER_TIMEOUT")
+        with self.assertRaisesRegex(ValueError, "invalid research failure"):
+            timing_report(rows)
+        work["failure"] = "COPIED_WORKER_EXPIRED"
+        summary = timing_summary([(1, timing_report(rows))], rows[0]["version"])
+        self.assertEqual((summary["copiedWorkerExpiries"], summary["copiedWorkerTimeouts"]), (1, 0))
+        choice.update(workerExpiries=0, priorityExpiries=1)
+        work["failure"] = "COPIED_PRIORITY_EXPIRED"
+        self.assertEqual(timing_summary([(1, timing_report(rows))], rows[0]["version"])["copiedPriorityExpiries"], 1)
+        for row in rows:
+            row["version"] = "COMMANDER_PROGRESS_V14"
+        with self.assertRaisesRegex(ValueError, "disagree with version"):
+            timing_report(rows)

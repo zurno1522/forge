@@ -20,11 +20,12 @@ import java.util.concurrent.atomic.AtomicReference;
 /** Native timeout audit: cancellation is not a shared-state termination fence. */
 public class AiEvaluationWorkerLifecycleTest extends AITest {
     @DataProvider
-    public Object[][] expiry() { return new Object[][] {{false}, {true}}; }
+    public Object[][] expiry() { return new Object[][] {{false, true}, {true, false}, {true, true}}; }
 
     @Test(dataProvider = "expiry", groups = {"UnitTest", "fast"})
-    public void nativeWorkerPreservesPriorApprovalWhenALaterEvaluationExpires(boolean expires) throws Throwable {
+    public void nativeWorkerPreservesPriorApprovalWhenALaterEvaluationExpires(boolean expires, boolean copy) throws Throwable {
         final var game = initAndCreateGame();
+        if (copy) { game.markAsSimulationCopy(); }
         final var player = game.getPlayers().get(1);
         fillLibrary(player, 20);
         final var firstCard = addCardToZone("Archivist", player, ZoneType.Battlefield);
@@ -59,6 +60,9 @@ public class AiEvaluationWorkerLifecycleTest extends AITest {
             final List<?> batch = (List<?>) returned;
             Assert.assertEquals(batch.size(), 1);
             Assert.assertSame(batch.get(0), first, "Worker expiry retains actual approvals already accumulated");
+            Assert.assertEquals(brain.copiedWorkerExpiries(), expires && copy ? 1L : 0L);
+            Assert.assertEquals(brain.copiedWorkerTimeouts(), 0L);
+            Assert.assertEquals(brain.copiedPriorityExpiries(), 0L);
             Mockito.verify(second, Mockito.times(1)).canPlay();
             Assert.assertNull(first.getLastStateBattlefield());
             Assert.assertNull(second.getLastStateBattlefield());
@@ -81,6 +85,25 @@ public class AiEvaluationWorkerLifecycleTest extends AITest {
     @Test(groups = {"UnitTest", "fast"})
     public void copiedControllerCountsAnActualTimedOutWait() throws Throwable {
         exerciseTimedNativeEvaluation(false, true);
+    }
+
+    @Test(groups = {"UnitTest", "fast"})
+    public void copiedPriorityExpiryIsSeparateFromWorkerCompletion() {
+        final var game = initAndCreateGame();
+        game.markAsSimulationCopy();
+        final var player = game.getPlayers().get(1);
+        final var brain = Mockito.spy(((PlayerControllerAi) player.getController()).getAi());
+        Mockito.doAnswer(call -> { AITimeoutTracker.check(); return false; }).when(brain).usesFullSimulation();
+        final Object limit = AITimeoutTracker.arm(System.nanoTime() - 1, false);
+        try {
+            Assert.assertNull(brain.chooseSpellAbilityToPlay());
+            Assert.assertEquals(brain.copiedPriorityExpiries(), 1L);
+            Assert.assertEquals(brain.copiedWorkerTimeouts(), 0L);
+            Assert.assertEquals(brain.copiedWorkerExpiries(), 0L);
+        } finally {
+            AITimeoutTracker.disarm(limit);
+            game.closeEventObservations();
+        }
     }
 
     void exerciseTimedNativeEvaluation(boolean ignoresCancellation) throws Throwable {
@@ -115,7 +138,13 @@ public class AiEvaluationWorkerLifecycleTest extends AITest {
                 try { release.await(); }
                 catch (InterruptedException interruption) {
                     cancelled.countDown();
-                    if (!ignoresCancellation) { return false; }
+                    if (!ignoresCancellation) {
+                        if (simulationCopy) {
+                            Thread.currentThread().interrupt();
+                            AITimeoutTracker.check();
+                        }
+                        return false;
+                    }
                 }
             }
             return false;
@@ -148,6 +177,8 @@ public class AiEvaluationWorkerLifecycleTest extends AITest {
                 Assert.assertFalse(worker.get().isAlive(), "Cooperative evaluation exits during the existing join");
                 Assert.assertNull(ability.getLastStateBattlefield());
             }
+            Assert.assertEquals(owner.getAi().copiedWorkerExpiries(), 0L,
+                    "An expiry after cancellation must not be published as a partial return");
             Mockito.verify(ability, Mockito.times(1)).canPlay();
             Assert.assertFalse(game.isRecordingAiDecisions());
             Assert.assertNull(game.getEventObservationFailure());

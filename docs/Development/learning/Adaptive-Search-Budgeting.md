@@ -3901,3 +3901,37 @@ checks skipped and no failures. No production limits changed.
    Retain ST5f.3 for matched strategy comparisons and ST5e.4c.6
    for a future bounded comparison. Avoid selecting a budget from
    these four development assignments.
+
+**ST4e.4 selected.** Reuse the evaluation lifecycle fixtures to
+distinguish returned partial approvals, cancelled waits and priority
+expiry. Count returned worker expiry only after successful Future.get.
+In research reject the affected attempt before treating a return as
+a pass or submission. Verify an unaffected later choice and retain
+ordinary behavior. Version the research progress as V15 and compare
+historical V13 and V14 reports byte for byte. Follow with ST4e.5
+before a new live timing check. No change to any clock.
+
+**ST4e.4 complete.** V15 separates returned evaluation expiry,
+expired waits and copied priority expiry for explicit follow-up
+choices. Future completion carries partial-list status. Only the
+receiving controller counts it after successful retrieval. Research
+excludes an affected attempt even when progress is off. The native
+partial-list fallback is unchanged for ordinary callers. Exceptions
+propagating out of a chooser still take precedence.
+
+**Review.** Native evaluation tests retained a real first approval
+before the next ability expired. Expiry after cancellation counted
+only as a wait timeout. A caught priority expiry was independent.
+The guard rejected partial plays and expired passes and accepted
+the following choice. All 106 focused Java tests and 22 Python
+tests passed. Both historical reports reproduced byte for byte.
+The same wait boundary can return an empty list after execution
+failure or caller interruption. Assign ST4e.6 after the demonstrated
+lookup gap and before new games. Require controlled exceptions,
+separate counts, no false passes and unchanged native cancellation.
+
+**ST4e.5 selected.** Refine copied rejection reasons on V15 before
+its first live series. Exercise actual copied spell application
+with valid and unavailable casting choices. Retain original lookup
+order, payment checks and visibility. Do not infer which case caused
+a V14 failure.

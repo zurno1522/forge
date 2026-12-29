@@ -23,7 +23,7 @@ def pair_end(call):
     return attempts[1]["work"]["startOffsetNanos"] + attempts[1]["nanos"]
 
 
-def timing_summary(observations):
+def timing_summary(observations, version=None):
     """Keep overlapping intervals separate. Never join balances across games."""
     costs, sessions, copied, pairs, seats = [], [], [], [], []
     comparisons, reasons, skips, selections, plays = (Counter() for _ in range(5))
@@ -63,7 +63,11 @@ def timing_summary(observations):
                                activeSeatTurnsPastBudget=sum(t > turn * MS for t in seats)))
     attempts = [a for c, _ in costs for a in c["evidence"]["attempts"]]
     affected = [a for a in attempts if any(s["workerTimeouts"] for s in a["work"]["copiedChoices"])]
-    return dict(attemptsWithWorkerTimeout=len(affected),
+    expiries = {}
+    if version == "COMMANDER_PROGRESS_V15":
+        expiries = dict(copiedWorkerExpiries=sum(s["workerExpiries"] for s in copied),
+                        copiedPriorityExpiries=sum(s["priorityExpiries"] for s in copied))
+    return dict(**expiries, attemptsWithWorkerTimeout=len(affected),
                 scoredAttemptsWithWorkerTimeout=sum(a["scored"] for a in affected),
                 rolloutNanos=distribution(a["nanos"] for a in attempts),
                 unscoredAttempts=sum(not a["scored"] for a in attempts),
@@ -163,20 +167,20 @@ def report(assignments):
             timing = progress["pickerTiming"]
             row.update(workerWaits=worker_waits(timing), progressSha256=progress["progressSha256"], turnsObserved=progress["turnsObserved"],
                        partialTailBytes=progress["partialTailBytes"], finalSearchVerified=progress["finalSearchVerified"],
-                       timing=timing_summary([(slot["focalSeat"], timing)]))
-            if version == "COMMANDER_PROGRESS_V14":
+                       timing=timing_summary([(slot["focalSeat"], timing)], version))
+            if version in {"COMMANDER_PROGRESS_V14", "COMMANDER_PROGRESS_V15"}:
                 row["failedSamples"] = failures(timing)
             if progress["finalSearchVerified"]:
                 complete.append((slot["focalSeat"], timing))
     if not games:
         raise ValueError("no assignments")
     return dict(version="COMMANDER_RESEARCH_TIMING_V1", familyDigest=family, host=host,
-                **({"progressVersion": version} if version == "COMMANDER_PROGRESS_V14" else {}),
+                **({"progressVersion": version} if version in {"COMMANDER_PROGRESS_V14", "COMMANDER_PROGRESS_V15"} else {}),
                 pastPriorGameLimit=sum(g["process"]["match"] > 180 for g in games if g["finalSearchVerified"]),
                 pastPriorProcessLimit=sum(g["process"]["wall"] > 240 for g in games if "process" in g),
                 gameSeconds=900, wallSeconds=960, copiedAiCeilingSeconds=2,
                 statuses=Counter(g["status"] for g in games), verifiedGames=len(complete),
-                verifiedTiming=timing_summary(complete),
+                verifiedTiming=timing_summary(complete, version),
                 nativeMatchSeconds=distribution(g["process"]["match"] for g in games if g["finalSearchVerified"]),
                 launchToReapSeconds=distribution(g["process"]["wall"] for g in games if "process" in g),
                 games=games)

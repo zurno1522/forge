@@ -20,7 +20,8 @@ from search_report import COUNTERS
 CLOCK_POLICIES = {"COMMANDER_PROGRESS_V7": ("reference", "bounded"), "COMMANDER_PROGRESS_V8": ("guarded",),
                   "COMMANDER_PROGRESS_V9": turn_clock.WORKLOAD_V9, "COMMANDER_PROGRESS_V10": turn_clock.PAIR,
                   "COMMANDER_PROGRESS_V11": ("operations",), "COMMANDER_PROGRESS_V12": ("minimum200",),
-                  "COMMANDER_PROGRESS_V13": ("research",), "COMMANDER_PROGRESS_V14": ("research",)}
+                  "COMMANDER_PROGRESS_V13": ("research",), "COMMANDER_PROGRESS_V14": ("research",),
+                  "COMMANDER_PROGRESS_V15": ("research",)}
 WORK = {"COMMANDER_PROGRESS_V6"} | CLOCK_POLICIES.keys()
 AVAILABILITY = {"COMMANDER_PROGRESS_V5"} | WORK
 EVIDENCE = {"COMMANDER_PROGRESS_V4"} | AVAILABILITY
@@ -37,7 +38,7 @@ def count(value):
 
 
 def check_counters(rows, slot, previous, calls, turn, elapsed, staged, evidence=False,
-                   availability=None, work=False, clock=None, sessions=None, strict_copies=False):
+                   availability=None, work=False, clock=None, sessions=None, version=None):
     check_activity(rows, slot)
     current = {}
     fields = {"seat", "priorityCalls", "search"}
@@ -82,7 +83,7 @@ def check_counters(rows, slot, previous, calls, turn, elapsed, staged, evidence=
                 priority_time += duration
                 sessions.extend(dict(s, seat=seat, turn=turn) for s in samples)
                 for call in observed:
-                    search_work.check_research_attempts(call, strict_copies)
+                    search_work.check_research_attempts(call, version)
             if clock in turn_clock.PAIR:
                 for call in observed:
                     eligible = (call["disposition"]["route"] == "MAIN" and call["evidence"]["candidates"] == 2
@@ -135,7 +136,7 @@ def read_progress(path, plan_id, slot, start, terminal=None):
             previous = check_counters(row["activity"], slot, previous, calls, turns, now - elapsed,
                                       row["version"] in STAGED,
                                       row["version"] in EVIDENCE, availability, row["version"] in WORK,
-                                      row.get("clockPolicy"), sessions, row["version"] == "COMMANDER_PROGRESS_V14")
+                                      row.get("clockPolicy"), sessions, row["version"])
             elapsed, cost = now, written
             turn, seat = count(row["turn"]), count(row["seat"])
             if row["kind"] == "TURN_BEGAN":

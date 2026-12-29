@@ -1924,6 +1924,7 @@ public class AiController {
         final AiDecisionRecorder decision;
         try { decision = beginDecisionCapture(phase); }
         catch (AITimeoutTracker.Expired expired) {
+            if (game.isSimulationCopy()) { copiedPriorityExpiries++; }
             if (availability() != null) { availability().expired(); }
             if (invocation != null) { invocation.returned(null, AiPriorityDecisionRecorder.Status.AI_TIMEOUT); }
             return null;
@@ -1957,6 +1958,7 @@ public class AiController {
             if (decision != null) {
                 publishDecision(decision, null, "AI_TIMEOUT", null);
             }
+            if (game.isSimulationCopy()) { copiedPriorityExpiries++; }
             if (availability() != null) { availability().expired(); }
             if (invocation != null) { invocation.returned(null, AiPriorityDecisionRecorder.Status.AI_TIMEOUT); }
             return null; // out of time: pass priority
@@ -3184,6 +3186,15 @@ public class AiController {
 
     // The caller of Future.get owns this count. A copied controller can serve several follow-ups.
     private long copiedWorkerTimeouts;
+    private long copiedWorkerExpiries;
+    private long copiedPriorityExpiries;
+
+    public long copiedWorkerExpiries() { return copiedWorkerExpiries; }
+    public long copiedPriorityExpiries() { return copiedPriorityExpiries; }
+
+    // Publish partial-list status through the same Future as the approvals. A cancelled
+    // worker must never write expiry evidence into the controller's next choice.
+    private record EvaluationResult(List<SpellAbility> approvals, boolean expired) {}
 
     public long copiedWorkerTimeouts() {
         return copiedWorkerTimeouts;
@@ -3567,7 +3578,7 @@ public class AiController {
                     ? new BenchmarkCombatTiming(System::nanoTime) : null;
             final boolean copy = timing != null && game.isSimulationCopy();
             final int turn = timing == null ? 0 : game.getPhaseHandler().getTurn();
-            Callable<List<SpellAbility>> evaluate = () -> {
+            Callable<EvaluationResult> evaluate = () -> {
                 int workerOutcome = 3;
                 if (sink != null) { sink.enterWorker(); }
                 if (timing != null) { timing.begin(); }
@@ -3704,13 +3715,13 @@ public class AiController {
                             }
 
                             workerOutcome = 1;
-                            return approvedPlays;
+                            return new EvaluationResult(approvedPlays, false);
                         } catch (AITimeoutTracker.Expired e) {
                             if (decision != null) {
                                 decision.interrupted("EVALUATION_TIMEOUT");
                             }
                             workerOutcome = 2;
-                            return approvedPlays; // whatever was approved before time ran out
+                            return new EvaluationResult(approvedPlays, true);
                         } finally {
                             if (decision != null) { evaluationDecision.remove(); }
                             AITimeoutTracker.disarm(evalLimit); // matters as soon as this runs on a pooled thread
@@ -3725,7 +3736,7 @@ public class AiController {
                     }
                 }
             };
-            FutureTask<List<SpellAbility>> future = new FutureTask<>(completed == null ? evaluate : () -> {
+            FutureTask<EvaluationResult> future = new FutureTask<>(completed == null ? evaluate : () -> {
                 try {
                     return evaluate.call();
                 } finally {
@@ -3737,7 +3748,9 @@ public class AiController {
             t.start();
             try {
                 // wait only for what is left of the shared deadline (not a fresh full timeout per call)
-                chosen = future.get(Math.max(0, deadlineNanos - System.nanoTime()), TimeUnit.NANOSECONDS);
+                final EvaluationResult result = future.get(Math.max(0, deadlineNanos - System.nanoTime()), TimeUnit.NANOSECONDS);
+                chosen = result.approvals();
+                if (result.expired() && game.isSimulationCopy()) { copiedWorkerExpiries++; }
                 getOutcome = AiPriorityWorkers.GetOutcome.RETURNED;
             } catch (InterruptedException | ExecutionException | TimeoutException e) {
                 getOutcome = e instanceof InterruptedException ? AiPriorityWorkers.GetOutcome.INTERRUPTED

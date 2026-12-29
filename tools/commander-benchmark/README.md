@@ -1099,13 +1099,23 @@ For new development research use `-Dforge.benchmark.turnClock=research`
 as the sole turn clock option. Use the workload90 safeguards above.
 Set gameSeconds to 900 and wallSeconds to 960 before freezing the
 plan. Omit decisionMs and turnMs overrides. Use fresh output and
-home directories. This mode enables V14 progress and inherits the
-finite search and priority rules of workload90. V9 and V13 remain readable.
-V14 rejects a rollout when a copied choice reports a worker wait
+home directories. This mode enables V15 progress and inherits the
+finite search and priority rules of workload90. V9, V13 and V14 remain readable.
+V14 and V15 reject a rollout when a copied choice reports a worker wait
 timeout. It retains elapsed time and the failed attempt. V13 allowed
-such attempts to score. Review the two versions separately.
+such attempts to score. Review each version separately.
 
-For V14, each unscored attempt includes `work.failure`. The report
+V15 also stops an attempt when an evaluation returns a partial
+list after cooperative expiry (`workerExpiries`) or the simulated
+priority session catches expiry (`priorityExpiries`). A cancelled
+evaluation that finishes late cannot contribute a partial return.
+Keep these counts separate from `workerTimeouts`, which counts
+expired waits. Multiple signals can belong to the same choice.
+The summary retains all counts. The failure reason prioritizes a
+thrown error, then a wait timeout, worker expiry and priority expiry.
+An outer live priority timeout remains a separate interruption.
+
+For V14 and V15, each unscored attempt includes `work.failure`. The report
 lists these under each game's `failedSamples`. Calls start at one,
 rounds and candidate indices at zero. Revalidation or target setup
 can fail before the copy. Copied ability lookup includes incompatible
