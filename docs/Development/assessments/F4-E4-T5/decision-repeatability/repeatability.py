@@ -67,16 +67,20 @@ def group(calls, controls):
     matched = [(c, other) for c, other in zip(calls, controls, strict=True)
                if choice(c) is not None and choice(other) is not None]
     dropped = [(x, y) for x, y in matched if x["comparison"] == "PRUNED_PAIR"]
+
     def depth(call):
         return tuple(sum(a["scored"] and a["candidate"] == i for a in call["evidence"]["attempts"])
                      for i in (0, 1))
+
     same = [(x, y) for x, y in dropped if depth(x) == depth(y)]
     return dict(searches=len(calls), compared=sum(v is not None for v in choices),
                 overrides=choices.count(1),
                 oneRoundOverrides=sum(choice(c) == 1 and c["pairedRounds"] == 1 for c in calls),
                 both=len(eligible), agree=sum(x == y for x, y in eligible),
                 bothOverride=sum(x == y == 1 for x, y in eligible),
-                matchedControls=len(matched), prunedWithControl=len(dropped),
+                matchedControls=len(matched),
+                controlDisagreements=sum(choice(x) != choice(y) for x, y in matched),
+                prunedWithControl=len(dropped),
                 prunedDisagreements=sum(choice(x) != choice(y) for x, y in dropped),
                 sameDepth=len(same), sameDepthDisagreements=sum(choice(x) != choice(y) for x, y in same))
 

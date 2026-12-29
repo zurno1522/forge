@@ -1,0 +1,54 @@
+# Guarded spell repeatability
+
+[Protocol and scope](../../../learning/Adaptive-Search-Budgeting.md#st5e5a--fixed-spell-repeatability).
+Run `python3 -B repeatability.py` here to check the retained V11 picker
+observations with the same clock, score and copied-operation readers as
+the Commander benchmark. Run `python3 -B -m unittest discover` to test
+the pair and pruning analysis.
+
+## Interpreting a row
+
+Each invocation builds a fresh board. The scripted first option is
+Rumbling Baloth. The challenger is Collected Company. The focal
+library contains either six or ten Leatherback Baloths among 32 cards.
+The remaining cards are Forests. The only other affordable spell in
+hand after either initial play is Grizzly Bears. Each scored simulation
+must report at least one follow-up submission. Submitting a play and
+resolving it are separate events. The real picker uses its usual hidden
+information shuffle. Only the study harness sees the fixture and seed.
+
+Each stream repeats the same seed across all eight conditions.
+In the condition number, bit 0 selects 750 instead of 450 ms,
+bit 1 selects 1,000 instead of 2,000 ms remaining, and bit 2
+disables pruning while preserving the six-round ceiling. The
+fixed approval order exercises the picker after candidate collection.
+This is a four-player test position with constructed hands and libraries.
+
+For each board and budget the 16 pruned searches form eight
+independent stream pairs. The adjacent pairs never move if a search
+fails. Agreement uses only pairs with two scored recommendations,
+including decisions reached by pruning. Keep counts of how often
+both recommended the override. A pruned search is checked against
+its own unpruned stream. Same depth requires equal scored sample
+counts for **each** option. Even with the same input seed, elapsed
+limits can lead to different numbers of completed rounds.
+
+## Rebuilding in an isolated directory
+
+Use JDK 21 and the absolute Forge desktop test classpath CP, including
+the built test classes, TestNG and the runtime jars at the study revision.
+From the Forge repository root, run the following only for a separately
+planned repeat. The smoke run (0) uses separate seeds.
+
+```bash
+set -eu
+U=docs/Development/assessments/F4-E4-T5/decision-repeatability
+D=$(mktemp -d)
+export CP
+bash "$U/run.sh" "$D" build
+for run in 0 1 2; do
+    bash "$U/run.sh" "$D" "$run"
+    python3 -B "$U/repeatability.py" "$run" "$D/$run/rows.jsonl"
+done
+cat "$D/1/rows.jsonl" "$D/2/rows.jsonl" | gzip -n > "$D/observations.jsonl.gz"
+```

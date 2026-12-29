@@ -2825,3 +2825,51 @@ Three offline tests verify missing pairs, depth and reversal order.
 The [probe and reader](../assessments/F4-E4-T5/decision-repeatability/repeatability.py)
 check distinct effective seeds, position order, budget, candidate
 and evidence bindings. ST5e.5a.2 retains all scheduled measurements.
+
+**ST5e.5a.2 complete.** Both JVMs finished all 128 scheduled
+searches. The [retained observations](../assessments/F4-E4-T5/decision-repeatability/README.md)
+contain 128 searches with pruning and 128 unpruned controls.
+Each of 2,325 scored simulations submitted one follow-up and
+reached its post-play check. Two searches returned too slow.
+The table counts pruning-enabled comparisons and agreement
+between independent streams when both produced a comparison.
+
+| Library hits | Remaining ms | Request ms | Compared | Agreed | Both overrode |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 6 | 2,000 | 450 | 15/16 | 5/7 | 5/7 |
+| 6 | 2,000 | 750 | 16/16 | 4/8 | 2/8 |
+| 6 | 1,000 | 450 | 16/16 | 3/8 | 2/8 |
+| 6 | 1,000 | 750 | 16/16 | 4/8 | 3/8 |
+| 10 | 2,000 | 450 | 16/16 | 7/8 | 7/8 |
+| 10 | 2,000 | 750 | 16/16 | 7/8 | 7/8 |
+| 10 | 1,000 | 450 | 16/16 | 7/8 | 7/8 |
+| 10 | 1,000 | 750 | 16/16 | 7/8 | 7/8 |
+
+The same streams recur across settings. Eight pairs per cell cannot
+qualify a budget. In 126 matched comparisons against unpruned
+controls, seven picks changed. Only two changes involved an
+elimination. Both compared two rounds with five. Among 74 cases
+with elimination and a scored control, 15 had equal scored depths
+and all 15 agreed. The five other changes illustrate why time-limited
+differences alone cannot establish a pruning error.
+
+**Review.** Four analysis tests passed including rejection of a
+reordered real candidate list and reused effective seed. An independent
+read of the scored attempts matched the table. None of the 99 overrides
+with pruning relied on a single round. This leaves the observed
+Commander pattern unresolved. After ST5e.4a, prioritize ST5e.5b,
+a controlled comparison of one versus six rounds on fresh streams,
+before ST5e.4b. Keep both clock defaults and pruning unchanged.
+
+### ST5e.4a · Attribute overrun and later-call pressure
+
+**Selected for offline analysis.** Revalidate the two ST5e.3 V11
+attempts against their recorded digests. Separate elapsed time
+past a call deadline from time beyond the full turn balance.
+Partition the excess by the operation crossing the boundary and
+the remaining return path. At subsequent entries distinguish
+previous charges inside their grants from prior excess. Verify
+each partition against the original counters. Leave the cost and
+potential outcome of skipped actions unknown. Review whether a
+minimum admission rule would have avoided observed overruns or
+lost comparisons.
