@@ -1,0 +1,162 @@
+{
+  "450": {
+    "progressSha256": "8a38e2d31475767b03b6abac4c7da5f25f86d5b0e5ce121c7c08305d10f10c26",
+    "crossings": [
+      {
+        "call": 12,
+        "turn": 42,
+        "seat": 4,
+        "mode": "MAIN",
+        "route": "MAIN",
+        "round": 0,
+        "candidate": 1,
+        "previousSite": "BEFORE_RESOLVE",
+        "stopSite": "AFTER_RESOLVE",
+        "startNanos": 870717024,
+        "endNanos": 916336678,
+        "limitNanos": 900000000,
+        "afterStopNanos": 99214
+      },
+      {
+        "call": 13,
+        "turn": 42,
+        "seat": 4,
+        "mode": "MAIN",
+        "route": "MAIN",
+        "round": 0,
+        "candidate": 0,
+        "previousSite": "BEFORE_SCORE",
+        "stopSite": "AFTER_SCORE",
+        "startNanos": 830310962,
+        "endNanos": 1069495347,
+        "limitNanos": 900000000,
+        "afterStopNanos": 177570
+      },
+      {
+        "call": 14,
+        "turn": 42,
+        "seat": 4,
+        "mode": "MAIN",
+        "route": "MAIN",
+        "round": 0,
+        "candidate": 0,
+        "previousSite": "BEFORE_REVALIDATE",
+        "stopSite": "AFTER_REVALIDATE",
+        "startNanos": 9731077,
+        "endNanos": 14269706,
+        "limitNanos": 13426129,
+        "afterStopNanos": 16374
+      }
+    ]
+  },
+  "750": {
+    "progressSha256": "81655e6b1494847e6b890908f82f4c8fe571608c934999ccc5e140463f0a9a81",
+    "crossings": [
+      {
+        "call": 10,
+        "turn": 26,
+        "seat": 4,
+        "mode": "MAIN",
+        "route": "MAIN",
+        "round": 0,
+        "candidate": 1,
+        "previousSite": "PRIORITY",
+        "stopSite": "AFTER_CHOICE",
+        "startNanos": 795416544,
+        "endNanos": 1142247032,
+        "limitNanos": 998200225,
+        "afterStopNanos": 178272
+      },
+      {
+        "call": 13,
+        "turn": 38,
+        "seat": 4,
+        "mode": "MAIN",
+        "route": "MAIN",
+        "round": 0,
+        "candidate": 0,
+        "previousSite": "BEFORE_SCORE",
+        "stopSite": "AFTER_SCORE",
+        "startNanos": 1426944404,
+        "endNanos": 1512759202,
+        "limitNanos": 1500000000,
+        "afterStopNanos": 78115
+      },
+      {
+        "call": 14,
+        "turn": 38,
+        "seat": 4,
+        "mode": "MAIN",
+        "route": "MAIN",
+        "round": 0,
+        "candidate": 0,
+        "previousSite": "BEFORE_SCORE",
+        "stopSite": "AFTER_SCORE",
+        "startNanos": 461519305,
+        "endNanos": 530019925,
+        "limitNanos": 487087256,
+        "afterStopNanos": 33986
+      },
+      {
+        "call": 16,
+        "turn": 42,
+        "seat": 4,
+        "mode": "MAIN",
+        "route": "MAIN",
+        "round": 1,
+        "candidate": 1,
+        "previousSite": "AFTER_CHOICE",
+        "stopSite": "AFTER_PLAY",
+        "startNanos": 956030189,
+        "endNanos": 970952890,
+        "limitNanos": 956915052,
+        "afterStopNanos": 14295
+      },
+      {
+        "call": 22,
+        "turn": 44,
+        "seat": 4,
+        "mode": "END_STEP",
+        "route": "END_STEP",
+        "round": 0,
+        "candidate": 1,
+        "previousSite": "AFTER_CHOICE",
+        "stopSite": "AFTER_PLAY",
+        "startNanos": 1379197410,
+        "endNanos": 1452111261,
+        "limitNanos": 1428925037,
+        "afterStopNanos": 23894
+      },
+      {
+        "call": 25,
+        "turn": 45,
+        "seat": 4,
+        "mode": "MAIN",
+        "route": "MAIN",
+        "round": 0,
+        "candidate": 0,
+        "previousSite": "BEFORE_ADVANCE",
+        "stopSite": "AFTER_ADVANCE",
+        "startNanos": 81659022,
+        "endNanos": 367299646,
+        "limitNanos": 260643744,
+        "afterStopNanos": 27139
+      },
+      {
+        "call": 28,
+        "turn": 48,
+        "seat": 4,
+        "mode": "MAIN",
+        "route": "MAIN",
+        "round": 0,
+        "candidate": 1,
+        "previousSite": "PRIORITY",
+        "stopSite": "AFTER_CHOICE",
+        "startNanos": 328424657,
+        "endNanos": 374275018,
+        "limitNanos": 372816258,
+        "afterStopNanos": 24467
+      }
+    ]
+  }
+}

@@ -2873,3 +2873,53 @@ each partition against the original counters. Leave the cost and
 potential outcome of skipped actions unknown. Review whether a
 minimum admission rule would have avoided observed overruns or
 lost comparisons.
+
+**ST5e.4a complete.** The [reader](../assessments/F4-E4-T5/turn-excess/turn_excess.py)
+joins saved crossings to the ST5e.3 calls. Run it without arguments
+to review the retained records. Pass the original trial root to
+regenerate crossings after checking the frozen trial, progress
+digests and both terminal records. The sums below count time from
+the deadline to the next operation check. Remaining elapsed time
+through picker return is separate. Turn excess overlaps picker
+excess. Never add those columns.
+
+| Crossing | 450 picker ms | 450 turn ms | 750 picker ms | 750 turn ms |
+| --- | ---: | ---: | ---: | ---: |
+| Follow-up choice | 0 | 0 | 145.51 | 145.51 |
+| Phase advancement | 0 | 0 | 106.66 | 106.66 |
+| Scoring | 169.50 | 0 | 55.69 | 42.93 |
+| Playing a follow-up | 0 | 0 | 37.22 | 37.22 |
+| Resolving | 16.34 | 0 | 0 | 0 |
+| Revalidation | 0.84 | 0.84 | 0 | 0 |
+| After the check | 0.84 | 0.10 | 0.97 | 0.81 |
+| Total before rounding | 187.51 | 0.94 | 346.04 | 333.13 |
+
+Only one of 14 later searches at 750 ms inherited a previous
+overrun. Turn 38 had already spent 1,500 ms inside the previous
+grant and 12.91 ms beyond it. The two largest turn excesses
+occurred on turns 26 and 45. Their calls entered with 998.20
+and 260.64 ms. Neither turn recorded a later budget skip. A 200 ms
+minimum would exclude neither call. At 450 ms it would exclude
+the last turn 42 fallback with 13.43 ms left. That call charged
+14.37 ms. Keep the minimum experimental.
+
+**Review.** Both total excess counts, maxima and sums reconciled.
+Tests exercise separate cutoffs, return costs, reset, missing
+crossings and stale balances. The first test exposed empty
+categories for operations with no excess. These are now omitted.
+Skip markers precede candidate collection and cannot establish
+the benefit of extra search. Keep ST5e.4b separate. Prioritize
+ST5e.5b and then an offline feasibility screen for later calls.
+
+### ST5e.5b · One-round override sensitivity
+
+**Selected diagnostic.** On the same controlled two-option boards,
+compare one and six scored rounds without pruning, using the existing
+finite workload mode to remove local time censoring. Retain the
+five-second outer AI deadline. Two fresh JVMs, eight new streams
+per board per JVM, opposite condition order, at most 32 calls per
+launch and 300 s each. No replacement measurements. Compare first
+recommendations with the deeper result on the same stream, and
+agreement across disjoint stream pairs at each depth. Preserve
+failures. A deeper pick is a comparison point, not ground truth.
+This tests sensitivity to sample count outside a wall budget.

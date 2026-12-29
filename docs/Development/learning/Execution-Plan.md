@@ -304,7 +304,7 @@ Behavior matched. Timing remains inconclusive.
 [ST74.3 complete for offline design, ST74.4 proposed before timing rules changes](Commander-Runner-Qualification.md#st743--lower-variance-measurement-design).
 Defer nested timers. [ST5e.1–3 complete for the 450/750 ms trial](Adaptive-Search-Budgeting.md#st5e3--matched-decision-budget-trial).
 [ST5e.4 complete for the later calls](Adaptive-Search-Budgeting.md#st5e4--later-searches-on-the-same-turn).
-[ST5e.5a complete on two boards](Adaptive-Search-Budgeting.md#st5e5a--fixed-spell-repeatability). ST5e.4a offline analysis and ST5e.5b single-round sensitivity take priority before
+[ST5e.5a complete on two boards](Adaptive-Search-Budgeting.md#st5e5a--fixed-spell-repeatability). [ST5e.4a complete for saved overruns](Adaptive-Search-Budgeting.md#st5e4a--attribute-overrun-and-later-call-pressure). Select ST5e.5b single-round sensitivity before
 a separate turn-budget experiment. Preserve production defaults.
 Keep the allowance identical across
 deck strategies. ST5e needs matched comparisons and rotated focal
