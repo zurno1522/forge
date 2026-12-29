@@ -64,3 +64,21 @@ with the outer five-second AI deadline retained. These runs do
 not measure the 450 or 750 ms policy. In a separate reproduction
 use the build instructions above with runs 3 and 4 and concatenate
 their rows in that order. Preserve misses even if one depth failed.
+
+## Checking the margin on the same samples
+
+Run `python3 -B margin_review.py` here. Each path gives four
+recommendations in order, 0 for Baloth and 1 for Company.
+
+1. Actual one-round rule with a 160-point margin.
+2. One-round mean with the normal 80-point bonus.
+3. Six-round mean with that same bonus.
+4. Actual six-round rule including the paired comparison.
+
+The [scores](scores.jsonl) came from separate runs 3 and 4
+with `JAVA_TOOL_OPTIONS=-Dflatmc.trace=true` set for both launches.
+To extract them from a reproduction, pass its directory as the
+only argument. The extractor expects exactly this fixture and
+writes records to standard output after checking both runs
+against the retained search outcomes. Only the replay has
+per-round values. Timing from the replay is excluded.

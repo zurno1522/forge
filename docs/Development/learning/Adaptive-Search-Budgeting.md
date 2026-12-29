@@ -3007,3 +3007,31 @@ one-round rule to a simple bonus-adjusted mean on that same
 draw, then the mean across six rounds, then the native six-round
 paired rule. Preserve switches in both directions. No change to
 the picker or production records.
+
+**ST5e.5c complete.** The [score review](../assessments/F4-E4-T5/decision-repeatability/README.md#checking-the-margin-on-the-same-samples)
+reproduced all 64 picks. All 32 streams had identical first
+score pairs across depths in the replay. The original records
+support comparison of choices, sample counts and seeds only.
+
+| Creatures in 32 | Native one-round overrides | One-round adjusted mean | Six-round adjusted mean | Native six-round overrides |
+| --- | ---: | ---: | ---: | ---: |
+| 6 | 8 | 15 | 13 | 13 |
+| 10 | 8 | 15 | 16 | 16 |
+
+The extra one-round margin kept Baloth on 14 streams where
+Company beat the ordinary bonus. Thirteen of those switched to
+Company at six rounds. One returned to Baloth on the deeper mean.
+Changing depth with the same bonus also reversed one original
+override and added one override that failed even the smaller
+margin on the first sample. The final paired rule changed no
+six-round choices here. This decomposition uses a specific order
+of checks. It cannot establish which play helped win a game.
+
+**Review.** The reader reproduces both native endpoints and
+rejects a different first sample even if the winner agrees.
+The lower margin would have picked Company 30/32 times,
+including two reversals at six rounds. Agreement alone can
+reward almost always choosing the same card. Keep the existing
+rule. Assign ST5e.5d to measure override and retention separately
+on a wider set of matched positions before recommending any
+margin change. Prioritize the ST5e.4b.2 design first.
