@@ -1110,3 +1110,35 @@ follow-up decisions, including interrupted calls. A worker timeout
 can occur before the copied game's nominal two-second ceiling.
 These measurements overlap. Never add a picker to its enclosing
 priority duration or a copied choice to its rollout.
+
+Use `research_report.py` for one or more distinct scheduled candidate
+slots. Each root has a plan.json and a runs directory. Repeat
+`--run` for the assignments to review, even if an attempted slot
+has no receipt. You can reuse the same root for multiple slots.
+
+```bash
+python3 -B tools/commander-benchmark/research_report.py \
+  --run "$FIRST" 1/1/candidate --run "$SECOND" 3/3/candidate > timing.json
+```
+
+The reader requires matching development schedules, frozen inputs
+apart from JVM home and matching recorded host limits. Keep different
+machines and background workloads separate. Save the original progress
+files alongside timing.json. Only games with verified terminal counts
+enter verifiedTiming. Each available interrupted prefix remains in
+its own game. Process durations cover all published attempts.
+
+* Search and first-pair times start at picker entry. The first pair
+  ends after scoring the first two options in round zero. A final
+  recommendation can require more candidates or rounds.
+* The thresholds count elapsed times strictly above each reference
+  setting, with the usual double request for end step. These counts
+  describe observed work. Applying cutoffs would change subsequent
+  decisions. Active seat-turn durations include only turns with searches.
+* Priority distributions include all four seats grouped by ceiling.
+  Skips and play outcomes refer to the focal controller. Worker waits
+  use one-based call numbers and zero-based round, candidate and copied
+  choice indices. A scored rollout may include a timed-out worker.
+* Pooled distributions weight observations equally. Check game and
+  seed counts before interpreting the tail. Report truncated calls
+  separately because their per-attempt evidence is incomplete.

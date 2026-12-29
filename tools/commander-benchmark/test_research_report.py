@@ -1,0 +1,102 @@
+import json
+import unittest
+from unittest.mock import patch
+
+from research_report import MS, report, timing_summary, worker_waits
+from schedule import digest, load_json
+from test_run_slot import PEER, SlotFixture
+
+
+def search(ms, mode="MAIN", interrupted=False):
+    return dict(mode=mode, seat=1, turn=4, turnClock={"elapsedNanos": ms * MS},
+                decided=not interrupted, reason="deadline" if interrupted else "override",
+                comparison="INTERRUPTED" if interrupted else "PAIRED",
+                evidence=dict(truncated=False, attempts=[
+                    dict(scored=True, candidate=i, round=0, nanos=100, work=dict(startOffsetNanos=i * 200 + 5,
+                         copiedChoices=[dict(elapsedNanos=30, workerTimeouts=i)])) for i in range(2)]))
+
+
+def observed(*calls):
+    return 1, dict(calls=calls, priorityTimings=[], availabilityBySeat={
+        1: dict(prioritySkips={}, selections={}, plays={}),
+        2: dict(prioritySkips={"LAND_PAUSED": 1}, selections={}, plays={})})
+
+
+class ThresholdTest(unittest.TestCase):
+    def test_turn_resets_between_games_and_extension_doubles_at_end_step(self):
+        result = timing_summary([observed(search(1500), search(2500)), observed(search(4001, "END_STEP"))])
+        self.assertEqual(result["activeSeatTurnNanos"]["observed"], 2)
+        self.assertEqual(result["thresholds"][1], dict(baseMs=1500, extendedMs=3000, turnMs=4000,
+                         callsPastBase=2, callsPastExtension=0, firstPairsPastExtension=0,
+                         activeSeatTurnsPastBudget=1))
+        self.assertEqual(result["pauseSkips"], 0)
+
+    def test_scored_and_unscored_worker_timeouts_are_local_to_their_attempt(self):
+        calls = [search(2400), search(2900)]
+        calls[1]["evidence"]["attempts"][1]["scored"] = False
+        observation = observed(*calls)
+        result = timing_summary([observation])
+        self.assertEqual(result["attemptsWithWorkerTimeout"], 2)
+        self.assertEqual(result["scoredAttemptsWithWorkerTimeout"], 1)
+        self.assertEqual(result["firstPairNanos"]["observed"], 1)
+        self.assertEqual([(w["call"], w["candidate"], w["scored"]) for w in worker_waits(observation[1])],
+                         [(1, 1, True), (2, 1, False)])
+
+    def test_interruption_can_have_a_pair_without_returning_a_recommendation(self):
+        result = timing_summary([observed(search(3100, interrupted=True))])
+        self.assertEqual(result["firstPairNanos"]["maximum"], 305)
+        self.assertEqual(result["searchNanos"]["observed"], 1)
+        self.assertEqual(result["recommendationNanos"]["observed"], 0)
+        self.assertEqual(result["copiedWorkerTimeouts"], 1)
+        self.assertEqual(result["thresholds"][1]["callsPastExtension"], 1)
+
+
+# Drive the real supervisor, receipt verifier and reader with a deterministic passing AI.
+PROGRESS = """
+    row["nativeMatchNanos"] = 1000000
+    with path.with_name("progress.jsonl").open("x") as progress:
+        for turn in (1, 0):
+            entries = []
+            for a in activity:
+                samples = [] if turn else [dict(elapsedNanos=7000, timeoutSeconds=90 if a["seat"]==int(mc) else 5)]
+                entries.append(dict(a, priorityCalls=len(samples), priorityTimings=samples, pickerCalls=[],
+                               availability=dict(prioritySkips={} if turn else {"EMPTY":1},attackSkips={},returns=[])))
+            print(json.dumps(dict(version="COMMANDER_PROGRESS_V13", clockPolicy="research", planDigest=plan,
+                       id=slot, kind="TURN_BEGAN" if turn else "MATCH_END", turn=turn, seat=turn,
+                       elapsedNanos=100 if turn else row["nativeMatchNanos"], priorWriteNanos=0,
+                       activity=entries)), file=progress)
+"""
+
+
+class ResearchRunTest(SlotFixture):
+    def test_report_counts_only_verified_games_and_refuses_duplicate_assignment(self):
+        peer = PEER.replace("sys.argv[1:]", "sys.argv[3:]").replace("    print(json.dumps(row), file=stream)",
+                           PROGRESS + "    print(json.dumps(row), file=stream)")
+        with patch("test_run_slot.PEER", peer):
+            self.configure("v2-normal")
+        path = self.work / "config.json"
+        config = load_json(path)
+        config["javaCommand"][3:3] = ["-Dforge.benchmark.turnClock=research", "-Duser.home=/isolated"]
+        config.update(gameSeconds=900, wallSeconds=960)
+        path.write_text(json.dumps(config))
+        self.plan["executionConfigDigest"] = digest(config)
+        (self.work / "plan.json").write_text(json.dumps(self.plan))
+        run = self.run_attempt()
+        self.assertEqual(run.returncode, 0, run.stderr)
+        entry = (self.work, "0/0/candidate")
+        result = report([entry, (self.work, "0/1/candidate")])
+        self.assertEqual(result["statuses"], {"NORMAL": 1, "MISSING_RECEIPT": 1})
+        self.assertEqual(result["verifiedGames"], 1)
+        self.assertEqual(result["verifiedTiming"]["priorityNanosByCeilingSeconds"]["5"]["observed"], 3)
+        self.assertEqual(result["verifiedTiming"]["prioritySkips"], {"EMPTY": 1})
+        with self.assertRaisesRegex(ValueError, "distinct"):
+            report([entry, entry])
+        second = (self.work, "0/1/candidate")
+        self.assertEqual(self.run_attempt(second[1]).returncode, 0)
+        self.assertEqual(report([entry, second])["verifiedGames"], 2)
+        receipt = self.work / "runs" / digest(self.plan) / second[1] / "attempt.json"
+        data = load_json(receipt)
+        data["process"]["host"]["affinityCpuCount"] += 1
+        receipt.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "host limits"):
+            report([entry, second])

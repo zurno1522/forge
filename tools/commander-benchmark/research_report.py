@@ -1,0 +1,177 @@
+"""Summarize opt-in Commander research timings across verified development assignments."""
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+
+from prepare_budget_trial import home_argument
+from progress_report import summarize
+from report import parent_attempts
+from resource_report import distribution, measurement
+from run_slot import check_attempt
+from schedule import build_schedule, digest, load_json
+
+MS = 1_000_000
+
+
+def pair_end(call):
+    """End of scoring the first two candidates, measured from picker entry."""
+    attempts = call["evidence"]["attempts"]
+    if len(attempts) < 2 or any(not a["scored"] or a["round"] or a["candidate"] != i
+                               for i, a in enumerate(attempts[:2])):
+        return None
+    return attempts[1]["work"]["startOffsetNanos"] + attempts[1]["nanos"]
+
+
+def timing_summary(observations):
+    """Keep overlapping intervals separate. Never join balances across games."""
+    costs, sessions, copied, pairs, seats = [], [], [], [], []
+    comparisons, reasons, skips, selections, plays = (Counter() for _ in range(5))
+    for focal, timing in observations:
+        turns = Counter()
+        for c in timing["calls"]:
+            nanos = c["turnClock"]["elapsedNanos"]
+            turns[c["seat"], c["turn"]] += nanos
+            costs.append((c, nanos))
+            comparisons[c["comparison"]] += 1
+            reasons[c["reason"]] += 1
+            end = pair_end(c)
+            if end is not None:
+                pairs.append(end)
+            for a in c["evidence"]["attempts"]:
+                copied.extend(a["work"]["copiedChoices"])
+        seats.extend(turns.values())
+        sessions.extend(timing["priorityTimings"])
+        activity = timing["availabilityBySeat"][focal]
+        skips.update(activity["prioritySkips"])
+        selections.update(activity["selections"])
+        plays.update(activity["plays"])
+
+    # A disabled deadline cannot prove whether an earlier stop would have changed a play.
+    thresholds = []
+    for base, turn in ((450, 2000), (1500, 4000)):
+        past_base = past_extension = first_pair_late = 0
+        for c, n in costs:
+            requested = base * MS * (2 if c["mode"] == "END_STEP" else 1)
+            past_base += n > requested
+            past_extension += n > 2 * requested
+            end = pair_end(c)
+            first_pair_late += end is not None and end > 2 * requested
+        thresholds.append(dict(baseMs=base, extendedMs=2 * base, turnMs=turn,
+                               callsPastBase=past_base, callsPastExtension=past_extension,
+                               firstPairsPastExtension=first_pair_late,
+                               activeSeatTurnsPastBudget=sum(t > turn * MS for t in seats)))
+    attempts = [a for c, _ in costs for a in c["evidence"]["attempts"]]
+    affected = [a for a in attempts if any(s["workerTimeouts"] for s in a["work"]["copiedChoices"])]
+    return dict(attemptsWithWorkerTimeout=len(affected),
+                scoredAttemptsWithWorkerTimeout=sum(a["scored"] for a in affected),
+                rolloutNanos=distribution(a["nanos"] for a in attempts),
+                unscoredAttempts=sum(not a["scored"] for a in attempts),
+                budgetSkips=sum(n for k, n in skips.items() if k.endswith("_BUDGET")),
+                pauseSkips=sum(n for k, n in skips.items() if k.endswith("_PAUSED")),
+                focalPriorityPastFiveSeconds=sum(s["timeoutSeconds"] == 90 and s["elapsedNanos"] > 5000 * MS
+                                                 for s in sessions),
+                copiedChoicesPastTwoSeconds=sum(s["elapsedNanos"] > 2000 * MS for s in copied),
+                searchNanos=distribution(n for _, n in costs),
+                recommendationNanos=distribution(n for c, n in costs if c["decided"]),
+                firstPairNanos=distribution(pairs), activeSeatTurnNanos=distribution(seats),
+                totalSearchNanos=sum(seats), thresholds=thresholds,
+                priorityNanosByCeilingSeconds={str(limit): distribution(
+                    s["elapsedNanos"] for s in sessions if s["timeoutSeconds"] == limit) for limit in (5, 90)},
+                copiedChoiceNanos=distribution(s["elapsedNanos"] for s in copied),
+                copiedWorkerTimeouts=sum(s["workerTimeouts"] for s in copied),
+                truncatedCalls=sum(c["evidence"]["truncated"] for c, _ in costs),
+                comparisons=comparisons, reasons=reasons, prioritySkips=skips,
+                selections=selections, plays=plays)
+
+
+def worker_waits(timing):
+    """Index from one for calls, from zero for local attempt and choice indices."""
+    return [dict(call=n, turn=call["turn"], mode=call["mode"], reason=call["reason"],
+                 round=a["round"], candidate=a["candidate"], scored=a["scored"], choice=i, **sample)
+            for n, call in enumerate(timing["calls"], 1)
+            for a in call["evidence"]["attempts"]
+            for i, sample in enumerate(a["work"]["copiedChoices"]) if sample["workerTimeouts"]]
+
+
+def load_run(root):
+    plan = load_json(root / "plan.json")
+    runs = root / "runs"
+    schedule = build_schedule(plan)
+    config = load_json(runs / digest(plan) / "config.json")
+    args = config["javaCommand"]
+    if (plan["partition"] != "development" or plan["condition"] != "H/M"
+            or [s for s in args if s.startswith("-Dforge.benchmark.turnClock")] != [
+                "-Dforge.benchmark.turnClock=research"]
+            or (config["gameSeconds"], config["wallSeconds"]) != (900, 960)):
+        raise ValueError("expected a development H/M research run with 900/960 s watchdogs")
+    # Ignore only the isolated JVM home and the derived plan digest.
+    common = dict(config, javaCommand=[s for s in args if s != home_argument(args)])
+    family = digest(dict(plan, executionConfigDigest=digest(common)))
+    games = {g["id"]: g for g in summarize(plan, runs)["games"]}
+    receipts = parent_attempts(schedule, runs)
+    slots = {s["id"]: s for s in schedule["slots"]}
+    return family, config, slots, games, receipts
+
+
+def report(assignments):
+    family, host = None, None
+    roots, games, complete, seen = {}, [], [], set()
+    for root, key in assignments:
+        root = Path(root).resolve()
+        if root not in roots:
+            roots[root] = load_run(root)
+        group, config, slots, records, receipts = roots[root]
+        if family is not None and group != family:
+            raise ValueError("different plan, runtime or configuration")
+        family = group
+        if key in seen or key not in slots or not key.endswith("/candidate"):
+            raise ValueError("expected distinct scheduled candidate slots")
+        seen.add(key)
+        slot, game = slots[key], records[key]
+        progress = game["progress"]
+        row = dict(slot=key, seed=slot["seed"], focalSeat=slot["focalSeat"], status=game["status"],
+                   finalSearchVerified=False, timing=None)
+        games.append(row)
+        if key not in receipts:
+            continue
+        receipt = receipts[key]
+        base = root / "runs" / receipt["planDigest"]
+        scope = load_json(base / key / "assignment.json").get("serviceScope")
+        result = check_attempt(base, config, slot, receipt, scope)
+        limits = receipt["process"]["host"]
+        if not isinstance(limits, dict) or not limits or (host is not None and host != limits):
+            raise ValueError("missing or different host limits")
+        host = limits
+        row.update(planDigest=receipt["planDigest"], result=result,
+                   process=measurement(receipt["process"], game["status"]))
+        if game["status"] == "NORMAL" and not (progress and progress["finalSearchVerified"]):
+            raise ValueError("normal game lacks final research timing")
+        if progress and progress["lastSnapshot"]:
+            timing = progress["pickerTiming"]
+            row.update(workerWaits=worker_waits(timing), progressSha256=progress["progressSha256"], turnsObserved=progress["turnsObserved"],
+                       partialTailBytes=progress["partialTailBytes"], finalSearchVerified=progress["finalSearchVerified"],
+                       timing=timing_summary([(slot["focalSeat"], timing)]))
+            if progress["finalSearchVerified"]:
+                complete.append((slot["focalSeat"], timing))
+    if not games:
+        raise ValueError("no assignments")
+    return dict(version="COMMANDER_RESEARCH_TIMING_V1", familyDigest=family, host=host,
+                pastPriorGameLimit=sum(g["process"]["match"] > 180 for g in games if g["finalSearchVerified"]),
+                pastPriorProcessLimit=sum(g["process"]["wall"] > 240 for g in games if "process" in g),
+                gameSeconds=900, wallSeconds=960, copiedAiCeilingSeconds=2,
+                statuses=Counter(g["status"] for g in games), verifiedGames=len(complete),
+                verifiedTiming=timing_summary(complete),
+                nativeMatchSeconds=distribution(g["process"]["match"] for g in games if g["finalSearchVerified"]),
+                launchToReapSeconds=distribution(g["process"]["wall"] for g in games if "process" in g),
+                games=games)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run", nargs=2, action="append", required=True, metavar=("ROOT", "SLOT"))
+    args = parser.parse_args()
+    try:
+        print(json.dumps(report(args.run), indent=2, allow_nan=False))
+    except (OSError, KeyError, ValueError, TypeError, AttributeError, OverflowError) as error:
+        parser.exit(2, f"Research review stopped: {error}\n")

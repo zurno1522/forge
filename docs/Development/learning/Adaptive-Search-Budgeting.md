@@ -3711,3 +3711,42 @@ will count scored samples that contain a worker timeout separately.
 ROLLOUT through observeChoice and choose. Nine search reader
 tests passed, including response simulation and unknown intervening
 frames. No outcome or policy change. Continue ST5f.2.
+
+**ST5f.2 complete for two development games.** The [research timing
+report](../assessments/F4-E4-T5/research-timing.json) records the
+two scheduled launches at a5eed27a39f. Raw per-turn counts, priority
+entries, copied choice totals, picker elapsed time and disabled
+local limits reconciled independently. No retries. No evidence
+truncated. Both games ended normally. Neither was a Doctor win.
+
+| Assignment | Turns | Game / process seconds | Comparisons | Rollouts | Above 1.5 / 3 s | Active turns above 4 s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1/1 | 31 | 71.22 / 87.56 | 14/14 | 138 | 10 / 5 | 4/8 |
+| 3/3 | 42 | 184.49 / 197.90 | 17/17 | 153 | 15 / 10 | 6/9 |
+
+All 31 searches returned comparisons. There were 13 heuristic
+retentions, nine overrides, two target overrides and seven holds.
+All 24 submitted plays succeeded. No budget or pause skips. Three
+first pairs exceeded the extended reference and 15 complete searches
+did. The median first pair took 0.88 s and the median search took
+2.91 s. The slowest search took 41.82 s. Seven focal priority entries
+exceeded 5 s. The observed game maximum exceeded the prior 180 s
+game watchdog. Neither process exceeded 240 s. These are measured
+threshold crossings, without replaying a cutoff.
+
+**Gap review.** One of 466 copied choices had a worker timeout.
+The first candidate in round zero of search 10 on turn 21 in 3/3
+still scored. All 291 recorded attempts scored, including that one.
+Assign ST4e the scored timeout alongside existing copied failures.
+Check whether an interrupted follow-up altered the simulated line
+before accepting its score for research. Do not discard the game
+or infer whether a different play would win. The two seeds cannot
+establish a reliable tail or a cause of non-aggro performance.
+The 182-test benchmark run passed with two service skips. Four
+research tests passed after adding host checks. Earlier eight-game
+and four-game reports reproduced byte for byte.
+
+**ST5f.2a selected for reproducible setup.** Provide an opt-in
+preparation path for a fresh research plan from the reviewed Doctor
+lineup, checking registration and preserving ordinary preparation.
+Verify inspection and plan binding without launching more games.

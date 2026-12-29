@@ -1,0 +1,427 @@
+{
+  "version": "COMMANDER_RESEARCH_TIMING_V1",
+  "familyDigest": "03da0ad47206af1c3af65df901b36d0f92465412d21bec80d0d03215521fe079",
+  "host": {
+    "os": "Linux",
+    "kernel": "6.18.64",
+    "architecture": "x86_64",
+    "affinityCpuCount": 3,
+    "cgroupV2Limits": [
+      {
+        "cpu.max": "200000 100000",
+        "memory.max": "8589934592"
+      }
+    ]
+  },
+  "pastPriorGameLimit": 1,
+  "pastPriorProcessLimit": 0,
+  "gameSeconds": 900,
+  "wallSeconds": 960,
+  "copiedAiCeilingSeconds": 2,
+  "statuses": {
+    "NORMAL": 2
+  },
+  "verifiedGames": 2,
+  "verifiedTiming": {
+    "attemptsWithWorkerTimeout": 1,
+    "scoredAttemptsWithWorkerTimeout": 1,
+    "rolloutNanos": {
+      "observed": 291,
+      "median": 330218378,
+      "p95": 1945845115,
+      "maximum": 3093143487
+    },
+    "unscoredAttempts": 0,
+    "budgetSkips": 0,
+    "pauseSkips": 0,
+    "focalPriorityPastFiveSeconds": 7,
+    "copiedChoicesPastTwoSeconds": 1,
+    "searchNanos": {
+      "observed": 31,
+      "median": 2910289752,
+      "p95": 33941263578,
+      "maximum": 41822694917
+    },
+    "recommendationNanos": {
+      "observed": 31,
+      "median": 2910289752,
+      "p95": 33941263578,
+      "maximum": 41822694917
+    },
+    "firstPairNanos": {
+      "observed": 31,
+      "median": 878214193,
+      "p95": 4175422830,
+      "maximum": 5086826440
+    },
+    "activeSeatTurnNanos": {
+      "observed": 17,
+      "median": 4554926673,
+      "p95": 53550091672,
+      "maximum": 53550091672
+    },
+    "totalSearchNanos": 168124085567,
+    "thresholds": [
+      {
+        "baseMs": 450,
+        "extendedMs": 900,
+        "turnMs": 2000,
+        "callsPastBase": 31,
+        "callsPastExtension": 30,
+        "firstPairsPastExtension": 11,
+        "activeSeatTurnsPastBudget": 16
+      },
+      {
+        "baseMs": 1500,
+        "extendedMs": 3000,
+        "turnMs": 4000,
+        "callsPastBase": 25,
+        "callsPastExtension": 15,
+        "firstPairsPastExtension": 3,
+        "activeSeatTurnsPastBudget": 10
+      }
+    ],
+    "priorityNanosByCeilingSeconds": {
+      "5": {
+        "observed": 2555,
+        "median": 3877130,
+        "p95": 45784617,
+        "maximum": 562534229
+      },
+      "90": {
+        "observed": 791,
+        "median": 5070049,
+        "p95": 208454534,
+        "maximum": 44054542384
+      }
+    },
+    "copiedChoiceNanos": {
+      "observed": 466,
+      "median": 22408384.5,
+      "p95": 713839806,
+      "maximum": 2093719842
+    },
+    "copiedWorkerTimeouts": 1,
+    "truncatedCalls": 0,
+    "comparisons": {
+      "PRUNED_PAIR": 20,
+      "PAIRED": 11
+    },
+    "reasons": {
+      "kept-heuristic": 13,
+      "override": 9,
+      "hold": 7,
+      "target-override": 2
+    },
+    "prioritySkips": {
+      "INELIGIBLE": 556,
+      "EMPTY": 121,
+      "BYPASS": 69,
+      "LAND_SINGLE": 8,
+      "MAIN_SINGLE": 6
+    },
+    "selections": {
+      "SAME_ABILITY": 24,
+      "PASS": 7
+    },
+    "plays": {
+      "SUCCEEDED": 24
+    }
+  },
+  "nativeMatchSeconds": {
+    "observed": 2,
+    "median": 127.8523567,
+    "p95": 184.487968267,
+    "maximum": 184.487968267
+  },
+  "launchToReapSeconds": {
+    "observed": 2,
+    "median": 142.73069597200083,
+    "p95": 197.90232607501093,
+    "maximum": 197.90232607501093
+  },
+  "games": [
+    {
+      "slot": "1/1/candidate",
+      "seed": 194681302247200,
+      "focalSeat": 2,
+      "status": "NORMAL",
+      "finalSearchVerified": true,
+      "timing": {
+        "attemptsWithWorkerTimeout": 0,
+        "scoredAttemptsWithWorkerTimeout": 0,
+        "rolloutNanos": {
+          "observed": 138,
+          "median": 263551461.5,
+          "p95": 657005817,
+          "maximum": 975735114
+        },
+        "unscoredAttempts": 0,
+        "budgetSkips": 0,
+        "pauseSkips": 0,
+        "focalPriorityPastFiveSeconds": 3,
+        "copiedChoicesPastTwoSeconds": 0,
+        "searchNanos": {
+          "observed": 14,
+          "median": 2185357102.5,
+          "p95": 6606595531,
+          "maximum": 6606595531
+        },
+        "recommendationNanos": {
+          "observed": 14,
+          "median": 2185357102.5,
+          "p95": 6606595531,
+          "maximum": 6606595531
+        },
+        "firstPairNanos": {
+          "observed": 14,
+          "median": 606117081.0,
+          "p95": 1022502715,
+          "maximum": 1022502715
+        },
+        "activeSeatTurnNanos": {
+          "observed": 8,
+          "median": 4564401582.0,
+          "p95": 8706016220,
+          "maximum": 8706016220
+        },
+        "totalSearchNanos": 40246887251,
+        "thresholds": [
+          {
+            "baseMs": 450,
+            "extendedMs": 900,
+            "turnMs": 2000,
+            "callsPastBase": 14,
+            "callsPastExtension": 14,
+            "firstPairsPastExtension": 1,
+            "activeSeatTurnsPastBudget": 7
+          },
+          {
+            "baseMs": 1500,
+            "extendedMs": 3000,
+            "turnMs": 4000,
+            "callsPastBase": 10,
+            "callsPastExtension": 5,
+            "firstPairsPastExtension": 0,
+            "activeSeatTurnsPastBudget": 4
+          }
+        ],
+        "priorityNanosByCeilingSeconds": {
+          "5": {
+            "observed": 1162,
+            "median": 3793884.0,
+            "p95": 36284467,
+            "maximum": 562534229
+          },
+          "90": {
+            "observed": 366,
+            "median": 4685999.5,
+            "p95": 107105296,
+            "maximum": 6664377247
+          }
+        },
+        "copiedChoiceNanos": {
+          "observed": 127,
+          "median": 13622835,
+          "p95": 76216954,
+          "maximum": 213907652
+        },
+        "copiedWorkerTimeouts": 0,
+        "truncatedCalls": 0,
+        "comparisons": {
+          "PRUNED_PAIR": 6,
+          "PAIRED": 8
+        },
+        "reasons": {
+          "kept-heuristic": 3,
+          "override": 4,
+          "hold": 7
+        },
+        "prioritySkips": {
+          "INELIGIBLE": 273,
+          "EMPTY": 46,
+          "BYPASS": 26,
+          "LAND_SINGLE": 5,
+          "MAIN_SINGLE": 2
+        },
+        "selections": {
+          "SAME_ABILITY": 7,
+          "PASS": 7
+        },
+        "plays": {
+          "SUCCEEDED": 7
+        }
+      },
+      "planDigest": "68952a7efa48117052fef0bd3d708ad82d1888cb4e56d71b5d7e83928db410f4",
+      "result": {
+        "id": "1/1/candidate",
+        "status": "NORMAL",
+        "startingSeat": 3,
+        "winnerSeat": 3,
+        "outcome": "WIN"
+      },
+      "process": {
+        "wall": 87.55906586899073,
+        "startup": 16.270121762994677,
+        "peak": 873232,
+        "status": "NORMAL",
+        "prep": 3.335363710997626,
+        "cleanup": 3.551799454726279e-05,
+        "match": 71.216745133,
+        "cpu": 149.480036,
+        "timeoutClock": null
+      },
+      "workerWaits": [],
+      "progressSha256": "9dc1ea8386ff41c6752b14f44ec659bb1cd2fba977e9434bf45f49f7ae883850",
+      "turnsObserved": 31,
+      "partialTailBytes": 0
+    },
+    {
+      "slot": "3/3/candidate",
+      "seed": 94577237438502,
+      "focalSeat": 4,
+      "status": "NORMAL",
+      "finalSearchVerified": true,
+      "timing": {
+        "attemptsWithWorkerTimeout": 1,
+        "scoredAttemptsWithWorkerTimeout": 1,
+        "rolloutNanos": {
+          "observed": 153,
+          "median": 508512366,
+          "p95": 2290251261,
+          "maximum": 3093143487
+        },
+        "unscoredAttempts": 0,
+        "budgetSkips": 0,
+        "pauseSkips": 0,
+        "focalPriorityPastFiveSeconds": 4,
+        "copiedChoicesPastTwoSeconds": 1,
+        "searchNanos": {
+          "observed": 17,
+          "median": 3226850884,
+          "p95": 41822694917,
+          "maximum": 41822694917
+        },
+        "recommendationNanos": {
+          "observed": 17,
+          "median": 3226850884,
+          "p95": 41822694917,
+          "maximum": 41822694917
+        },
+        "firstPairNanos": {
+          "observed": 17,
+          "median": 1250848775,
+          "p95": 5086826440,
+          "maximum": 5086826440
+        },
+        "activeSeatTurnNanos": {
+          "observed": 9,
+          "median": 4554926673,
+          "p95": 53550091672,
+          "maximum": 53550091672
+        },
+        "totalSearchNanos": 127877198316,
+        "thresholds": [
+          {
+            "baseMs": 450,
+            "extendedMs": 900,
+            "turnMs": 2000,
+            "callsPastBase": 17,
+            "callsPastExtension": 16,
+            "firstPairsPastExtension": 10,
+            "activeSeatTurnsPastBudget": 9
+          },
+          {
+            "baseMs": 1500,
+            "extendedMs": 3000,
+            "turnMs": 4000,
+            "callsPastBase": 15,
+            "callsPastExtension": 10,
+            "firstPairsPastExtension": 3,
+            "activeSeatTurnsPastBudget": 6
+          }
+        ],
+        "priorityNanosByCeilingSeconds": {
+          "5": {
+            "observed": 1393,
+            "median": 3972433,
+            "p95": 54453975,
+            "maximum": 358344979
+          },
+          "90": {
+            "observed": 425,
+            "median": 5623265,
+            "p95": 260374379,
+            "maximum": 44054542384
+          }
+        },
+        "copiedChoiceNanos": {
+          "observed": 339,
+          "median": 29710322,
+          "p95": 917995777,
+          "maximum": 2093719842
+        },
+        "copiedWorkerTimeouts": 1,
+        "truncatedCalls": 0,
+        "comparisons": {
+          "PRUNED_PAIR": 14,
+          "PAIRED": 3
+        },
+        "reasons": {
+          "kept-heuristic": 10,
+          "override": 5,
+          "target-override": 2
+        },
+        "prioritySkips": {
+          "INELIGIBLE": 283,
+          "EMPTY": 75,
+          "BYPASS": 43,
+          "MAIN_SINGLE": 4,
+          "LAND_SINGLE": 3
+        },
+        "selections": {
+          "SAME_ABILITY": 17
+        },
+        "plays": {
+          "SUCCEEDED": 17
+        }
+      },
+      "planDigest": "2e459340b2867cd5f497a7714976cf626186c11b3ab2ef0faacbe7e2668b8599",
+      "result": {
+        "id": "3/3/candidate",
+        "status": "NORMAL",
+        "startingSeat": 4,
+        "winnerSeat": 3,
+        "outcome": "WIN"
+      },
+      "process": {
+        "wall": 197.90232607501093,
+        "startup": 13.345255154999904,
+        "peak": 898564,
+        "status": "NORMAL",
+        "prep": 2.8569286999991164,
+        "cleanup": 2.88459996227175e-05,
+        "match": 184.487968267,
+        "cpu": 289.713647,
+        "timeoutClock": null
+      },
+      "workerWaits": [
+        {
+          "call": 10,
+          "turn": 21,
+          "mode": "MAIN",
+          "reason": "target-override",
+          "round": 0,
+          "candidate": 0,
+          "scored": true,
+          "choice": 0,
+          "workerTimeouts": 1,
+          "elapsedNanos": 2093719842
+        }
+      ],
+      "progressSha256": "03d0ba05d9106802a2d46464ceb16dbebd1cc5aa0297a5eed51ae53cbc52c382",
+      "turnsObserved": 42,
+      "partialTailBytes": 0
+    }
+  ]
+}
