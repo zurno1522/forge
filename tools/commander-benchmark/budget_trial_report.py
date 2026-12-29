@@ -4,7 +4,7 @@ from collections import Counter
 import json
 from pathlib import Path
 
-from prepare_budget_trial import OPTION, trial_digest
+from prepare_budget_trial import OPTION, home_argument, trial_digest
 from progress_report import summarize
 from report import parent_attempts
 from runtime_inputs import file_hash
@@ -17,9 +17,9 @@ def common_inputs(config, inspection, ms):
     args = config["javaCommand"]
     if ([x for x in args if x.startswith(OPTION)] != [f"{OPTION}={ms}"]
             or [x for x in args if x.startswith("-Dforge.benchmark.turnClock")] != [
-                "-Dforge.benchmark.turnClock=operations"]
-            or sum(x.startswith("-Duser.home=") for x in args) != 1):
+                "-Dforge.benchmark.turnClock=operations"]):
         raise ValueError("unexpected trial command")
+    home_argument(args)
     files = config["buildFiles"]
     records = [x for x in files if Path(x["path"]).name == "inspection.json"]
     if len(records) != 1 or records[0]["sha256"] != file_hash(inspection):
@@ -39,6 +39,16 @@ def outcomes(calls):
                 laterRoutes=Counter(c["disposition"]["route"] for c in later))
 
 
+def record_home(homes, config):
+    """Resolve relative JVM homes from the child's cwd, including existing symlinks."""
+    path = home_argument(config["javaCommand"]).partition("=")[2]
+    home = (Path(config["workingDirectory"]) / path).resolve()
+    if any(home == other or (home.exists() and other.exists() and home.samefile(other))
+           for other in homes):
+        raise ValueError("trial replay reused a home")
+    homes.add(home)
+
+
 def compare(root, key):
     result = {}
     base = None
@@ -55,10 +65,7 @@ def compare(root, key):
         record = arm / "inspection.json"
         inspection = load_json(record)
         common = common_inputs(config, record, ms)
-        home, = [arg for arg in config["javaCommand"] if arg.startswith("-Duser.home=")]
-        if home in homes:
-            raise ValueError("trial replay reused the first home")
-        homes.add(home)
+        record_home(homes, config)
         if base is None:
             if (check_lineup(config, load_json(LINEUP)) != plan["decks"]
                     or (config["gameSeconds"], config["wallSeconds"]) != (180, 240)):

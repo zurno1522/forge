@@ -16,6 +16,13 @@ class BudgetTrialTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "operations"):
                 trial_command(bad, Path("/other"), "450")
 
+    def test_empty_or_overriding_home_is_rejected_before_inspection(self):
+        args = ["java", "-Dforge.benchmark.turnClock=operations"]
+        for homes in (["-Duser.home="], ["-Duser.home=old", "-Duser.home"],
+                      ["-Duser.home=first", "-Duser.home=second"]):
+            with self.assertRaisesRegex(ValueError, "isolated home"):
+                trial_command(args + homes, Path("/trial"), "450")
+
     def test_inspection_rejects_one_stale_seat_or_other_changed_inputs(self):
         profile = {BUDGET: "450", TURN: "2000", "rollouts": "4"}
         original = dict(participants=[dict(seat=i, properties=profile.copy()) for i in range(1, 5)],

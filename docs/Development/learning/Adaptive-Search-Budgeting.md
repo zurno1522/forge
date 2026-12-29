@@ -3105,3 +3105,32 @@ the four children only after that verification. The earlier
 authorization fixed the live turn balance at 2 s. Obtain the
 owner's decision on this 3 s experiment before enabling it.
 ST5e.5d remains independent of the proposed allowance.
+
+### ST5e.3a · Verify trial home isolation
+
+**Complete.** Preparation and reporting reject empty, bare or
+multiple home settings. The report resolves each relative path
+against the child working directory and checks for shared paths
+and existing directory aliases. The earlier 450/750 report
+reproduced byte for byte. The six focused tests include a real
+temporary symlink, parent traversal, relative and absolute paths,
+and a separate home. The benchmark suite ran 168 tests, with two
+live service skips. An archive cannot establish the history of
+deleted or retargeted links. Maintain separate fresh directories
+at launch. No change to the old results or launch policy.
+
+### ST5e.5d · Check retention and overrides against later draws
+
+**ST5e.5d.1 selected offline.** Reuse the reconciled ST5d.2d.4
+scores, two four-Forest boards with five or six hits and 40
+streams each. Compare the native first-round rule, first-round
+adjusted mean and native six-round rule with rounds 7–50 on
+each stream. Use the native majority and never-worse rules on
+the 44 remaining samples. Exclude all six early rounds from that
+reference, including when evaluating the first sample. Show
+both directions of disagreement separately by position, the
+number of later retentions and switches from each initial choice,
+and the two constant-choice comparisons. No new launches or
+policy change. These are conditional checks on a different
+setup with no follow-up spell. They cannot identify optimal
+play or estimate frequency across decks.

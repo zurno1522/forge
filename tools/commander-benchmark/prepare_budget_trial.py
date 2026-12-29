@@ -17,16 +17,21 @@ TURN = "FLAT_MC_TURN_BUDGET_MS"
 OPTION = "-Dforge.benchmark.decisionMs"
 
 
+def home_argument(command):
+    homes = [s for s in command if s == "-Duser.home" or s.startswith("-Duser.home=")]
+    if len(homes) != 1 or not homes[0].partition("=")[2]:
+        raise ValueError("expected one isolated home")
+    return homes[0]
+
+
 def trial_command(command, root, millis):
     if millis not in ("450", "750"):
         raise ValueError("unexpected budget")
     if [s for s in command if s.startswith("-Dforge.benchmark.turnClock")] != [
             "-Dforge.benchmark.turnClock=operations"] or any(s.startswith(OPTION) for s in command):
         raise ValueError("expected the original operations command")
-    homes = [s for s in command if s.startswith("-Duser.home=")]
-    if len(homes) != 1:
-        raise ValueError("expected one isolated home")
-    return [s for s in command if s != homes[0]] + [f"{OPTION}={millis}", f"-Duser.home={root / 'home'}"]
+    home = home_argument(command)
+    return [s for s in command if s != home] + [f"{OPTION}={millis}", f"-Duser.home={root / 'home'}"]
 
 
 def trial_digest(before, after, original_digest, millis):

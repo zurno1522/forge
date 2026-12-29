@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from budget_trial_report import common_inputs, outcomes
+from budget_trial_report import common_inputs, outcomes, record_home
 from prepare_first_run import file_entry
 
 
@@ -20,6 +20,23 @@ class MatchedBudgetTest(unittest.TestCase):
         self.assertEqual(result["pairedReasons"], {"override": 1, "hold": 1})
         self.assertEqual(result["laterComparisons"], {"FALLBACK": 1, "PRUNED_PAIR": 1})
         self.assertEqual(result["laterRoutes"], {"RESPOND": 1, "END_STEP": 1})
+
+    def test_trial_homes_resolve_relative_to_child_and_reject_aliases(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "original").mkdir()
+            (root / "alias").symlink_to(root / "original", target_is_directory=True)
+            homes = set()
+
+            def register(path):
+                record_home(homes, dict(workingDirectory=tmp, javaCommand=["java", f"-Duser.home={path}"]))
+
+            register(root / "original")
+            for alias in ("original", "alias", "original/../original"):
+                with self.assertRaisesRegex(ValueError, "reused"):
+                    register(alias)
+            register("new")
+            self.assertEqual(len(homes), 2)
 
     def test_pair_may_change_homes_and_budget_but_not_heap_or_deck_or_inspection_content(self):
         with tempfile.TemporaryDirectory() as tmp:
