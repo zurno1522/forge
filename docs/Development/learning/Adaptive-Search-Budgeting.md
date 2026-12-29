@@ -4193,3 +4193,32 @@ picker. Use the next ST68 development block, 5/1 candidate, with a
 fresh JVM home and inspected inputs. Retain 1 GiB, the ST5f research
 clocks and no retries. Verify the receipt, activation counts, timing
 and any failures. Keep the changed build separate. No control launch.
+
+**ST5f.3e.3 complete.** The [V15 report](../assessments/F4-E4-T5/research-shortlist.json)
+covers one development assignment, 5/1 candidate on d2b1df04cda.
+The runtime picker matched the tested classes. The receipt and
+terminal counters agreed. Seat 2 started, seat 4 won. The match
+took 162.96 s, launch through reap 174.95 s. All 247 attempts scored,
+with 510 explicit copied choices and no reported worker failures.
+All 28 calls had paired evidence, including 25 with pruning.
+The picker kept 13 choices, changed eight actions and two targets,
+and held five times. All 23 submitted plays succeeded.
+
+**Review.** With local deadlines disabled, the first two scores
+arrived within 2.69 s on every call. Full searches took 2.44 s
+at the median and up to 16.61 s. Eleven calls crossed the 3 s
+extension reference (6 s at END_STEP). Eight of 11 active seat-turns
+exceeded 4 s. Seven of 499 focal priority windows ran past 5 s
+under the 90 s ceiling. No budget skips, pauses or picker fallbacks.
+These are elapsed times, not a replay of bounded choices. Three
+MAIN_SINGLE bypasses leave the candidate supply question open.
+V15 cannot identify the cards behind them or confirm that either
+picker fix fired. Keep this build and assignment separate.
+
+**ST5f.3e.4 selected.** Hold the board and width fixed. Move one
+legal aim across the worker approval cutoff and verify the copied
+effect. Check whether merging equivalent plays can now suppress
+alternate targets at MAIN_SINGLE. Separately trace a guarded
+legend through the width limit. Fix any regression in the new
+shortlist before considering broader changes to worker or guard
+policy. ST5f.3c.2 still owns the control clock.
