@@ -2490,7 +2490,8 @@ Defer nested timers. [ST5e.1–3 complete for the 450/750 ms trial](Adaptive-Sea
 [ST5e.5c complete for the margin replay](Adaptive-Search-Budgeting.md#st5e5c--separate-the-one-round-margin-from-sample-depth).
 [ST5e.4b.2 design complete](Adaptive-Search-Budgeting.md#st5e4b2--turn-allowance-comparison-design).
 [ST5e.3a verified home isolation](Adaptive-Search-Budgeting.md#st5e3a--verify-trial-home-isolation).
-[ST5e.5d.1 complete on disjoint samples](Adaptive-Search-Budgeting.md#st5e5d--check-retention-and-overrides-against-later-draws). Select ST5e.5d.2 for the Commander evidence review. ST5e.4b.3 awaits the turn trial decision. Preserve production defaults.
+[ST5e.5d.1 complete on disjoint samples](Adaptive-Search-Budgeting.md#st5e5d--check-retention-and-overrides-against-later-draws).
+[ST5e.5d.2 complete for Commander evidence](Adaptive-Search-Budgeting.md#st5e5d2--commander-evidence-review). ST5e.4b.3 awaits the turn trial decision. ST5e.5d.3 owns the disjoint sample design. Preserve production defaults.
 Four turns with no picker calls in the
 ST5d.2a workload probe consumed 66.89 seconds. Reconcile phase
 intervals with native turn durations and separate priority sessions,

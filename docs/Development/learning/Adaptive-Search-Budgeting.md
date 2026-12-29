@@ -3167,3 +3167,39 @@ for actual Commander decisions. Check whether the retained
 agreement with a later choice, by route and override direction,
 before scheduling any additional diagnostic. Keep ST5e.4b.3
 first when the turn trial is selected.
+
+### ST5e.5d.2 · Commander evidence review
+
+**Complete for the existing development game.** Rechecked the
+[20-round Commander record](../assessments/F4-E4-T5/convergence-commander.json)
+against its study patch digest. All 20 final picks match the
+recorded candidate index. All options scored in all rounds.
+The patch applied the picker to each cumulative prefix and
+separately counted equal choices across two shuffled groups.
+Only the equality count was saved for each split size.
+
+| Route | Calls | One-round split matches | First pick equal to final pick | Final overrides |
+| --- | ---: | ---: | ---: | ---: |
+| LAND | 2 | 400/400 | 2/2 | 0 |
+| MAIN | 13 | 2,580/2,600 | 11/13 | 6 |
+| RESPOND | 5 | 1,000/1,000 | 5/5 | 0 |
+
+Among the 13 MAIN searches, four overrides persisted, two
+baseline choices became overrides, five ended as retained plays
+and two as holds. Calls 4 and 6 each matched in all 200 single
+sample splits. Both changed from index 0 to 1 on round two and
+kept that choice. Call 17 had all 20 split disagreements yet its
+first recommendation persisted. Reusing the same 20 rounds
+across splits does not create 200 fresh searches per position.
+
+**Review and priority.** The first sample contributes to the
+final pick. Neither ranks nor aggregate equality counts recover
+the choices made from a disjoint later sample. There are no
+stored scores to recompute it. No amount of reanalysis of this
+file can supply those choices. Retain the current bonus and
+one-round margin. Prioritize the proposed turn experiment for
+coverage. Before another long Commander diagnostic, ST5e.5d.3
+should define a study-only comparison of native selectors on
+disjoint samples and verify it on known positions. Keep the
+diagnostic separate from campaign, gameplay and training data.
+No new game or production recorder change selected.
