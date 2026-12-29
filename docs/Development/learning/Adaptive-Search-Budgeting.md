@@ -4248,3 +4248,25 @@ alternative while retaining the shortcut for an unambiguous play.
 Keep worker limits, combo protections, revalidation and clocks.
 ST5f.3e.5 owns the guard ordering review. ST5f.3e.6 owns measuring
 raw worker limits separately, before any increase in evaluation work.
+
+**ST5f.3e.4a complete.** The original controller on MAIN2 with
+opposing Llanowar Elves compared two aims for two Prodigal Sorcerers
+but skipped the search for either one or nine. Both regressions
+failed before the correction. MAIN_SINGLE now checks the configured
+target variant allowance and the picker's own legal alternatives.
+All three counts produced two evaluated candidates. A Royal Assassin
+with only one tapped opposing creature still chose that target
+without a search. All 152 tests in the focused Java gate passed.
+
+**Review.** PR-028 tracks the earlier shortcut independent of PR-027.
+The new check can enumerate targets before the picker measures its
+own work. The picker must check again after revalidation may have
+changed the aim. Keep that cost in the enclosing priority timing.
+ST5f.3e.4b owns measuring it if priority time grows on target-heavy
+positions. No reuse of stale targets or changes to timer settings.
+The 5/1 timing report predates this correction.
+
+**ST5f.3e.5 selected.** Recheck Isamaru and the two alternatives
+through the native worker with and without the existing legend.
+Distinguish an actual lost comparison from supplying an approval
+that the worker already refuses. Keep guard and scoring policy fixed.

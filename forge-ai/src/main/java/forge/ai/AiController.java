@@ -2891,8 +2891,10 @@ public class AiController {
             if (source != null) { source.fallback(AiPriorityStages.Fallback.GUARD_REFUSED); source.cause(AiPriorityStages.Cause.FALLBACK_NO_PLAY); }
             return null;
         }
-        if (cfg != null && mode == FlatMonteCarloPicker.Mode.MAIN && extras.isEmpty() && approved.size() < 2
-                && !FlatMonteCarloPicker.isHoldPossible(player)) {
+        // One approved ability can still offer a choice of targets after duplicate plays have merged.
+        if (cfg != null && mode == FlatMonteCarloPicker.Mode.MAIN && extras.isEmpty() && approved.size() == 1
+                && !FlatMonteCarloPicker.isHoldPossible(player)
+                && (cfg.targetVariants <= 0 || FlatMonteCarloPicker.alternativeTargets(player, approved.get(0), 1).isEmpty())) {
             benchmarkBypass("MAIN_SINGLE");
             return approved.get(0); // nothing to compare
         }

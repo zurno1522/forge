@@ -8,6 +8,7 @@ import forge.game.phase.PhaseType;
 import forge.game.spellability.SpellAbility;
 import forge.game.zone.ZoneType;
 import org.testng.Assert;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import java.util.List;
@@ -119,5 +120,55 @@ public class FlatMonteCarloCandidateTest extends FlatMcTestBase {
         second.getTargets().add(pingers.get(0));
         Assert.assertTrue(second.canPlay());
         Assert.assertSame(FlatMonteCarloPicker.diversify(options, 2).get(1), second);
+    }
+
+    @DataProvider
+    public Object[][] activationCounts() {
+        return new Object[][] {{1}, {2}, {9}};
+    }
+
+    @Test(dataProvider = "activationCounts")
+    public void singlePlayStillComparesFaceAndCreatureAcrossActivationCounts(int count) {
+        setUpGame();
+        at(PhaseType.MAIN2, ai);
+        for (var player : game.getPlayers()) { fillLibrary(player, 20); }
+        var victim = put("Llanowar Elves", opp, ZoneType.Battlefield);
+        var pingers = put("Prodigal Sorcerer", count, ai, ZoneType.Battlefield);
+        pingers.forEach(c -> c.setSickness(false));
+        brain().setFlatMonteCarloOverride(true);
+        var activity = brain().observeBenchmarkSearch();
+        activity.enableAvailability(true);
+        activity.measureWorkload(false);
+
+        var chosen = brain().chooseSpellAbilityToPlay().get(0);
+        Assert.assertTrue(pingers.contains(chosen.getHostCard()));
+        var result = brain().getLastFlatMonteCarloResult();
+        Assert.assertNotNull(result, "A single distinct play still has two opposing targets");
+        Assert.assertEquals(result.candidatesEvaluated, 2);
+        Assert.assertTrue(result.decidedByRollouts);
+        Assert.assertEquals(chosen.getTargets().size(), 1);
+        var target = chosen.getTargets().iterator().next();
+        Assert.assertTrue(target == victim || target == opp);
+        Assert.assertTrue(victim.isInZone(ZoneType.Battlefield));
+        Assert.assertFalse(chosen.getHostCard().isTapped());
+    }
+
+    @Test
+    public void loneLegalAssassinationSkipsSearch() {
+        setUpGame();
+        at(PhaseType.MAIN2, ai);
+        var victim = put("Serra Angel", opp, ZoneType.Battlefield);
+        victim.setTapped(true);
+        var assassin = put("Royal Assassin", ai, ZoneType.Battlefield);
+        assassin.setSickness(false);
+        brain().setFlatMonteCarloOverride(true);
+        var activity = brain().observeBenchmarkSearch();
+        activity.enableAvailability(true);
+        activity.measureWorkload(false);
+
+        var chosen = brain().chooseSpellAbilityToPlay().get(0);
+        Assert.assertSame(chosen.getHostCard(), assassin);
+        Assert.assertSame(chosen.getTargets().iterator().next(), victim);
+        Assert.assertNull(brain().getLastFlatMonteCarloResult());
     }
 }

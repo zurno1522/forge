@@ -31,6 +31,7 @@ PR-001/002/006 historical review and upstream validation: **2026-11-14**, upstre
 | PR-025 | Reuse a land entry answer within one AI land choice | Disposable prototype reduced repeat computations on fixed hands. | Performance candidate pending broader fidelity, timing and upstream review. |
 | PR-026 | Preserve different flashback payments during Monte Carlo candidate selection | Reproduced and corrected locally on Think Twice. | Recheck upstream picker changes and PR-002 separately. |
 | PR-027 | Prevent equivalent activations from consuming multiple shortlist slots | Reproduced and corrected locally before the picker width limit. | Review diversification and filtering order upstream. |
+| PR-028 | Compare legal alternate targets of a lone approved play | Native controller skipped a two-target search. Corrected locally. | Review the MAIN shortcut separately from PR-027. |
 
 ## PR-001: temporary grants and expiry in copied games
 
@@ -648,3 +649,18 @@ slot with Lightning Bolt. A distinct target keeps the second
 activation eligible. See FlatMonteCarloCandidateTest for the
 two widths and independent copied resolutions. Check upstream
 and controller guard ordering before submission.
+
+## PR-028 — Alternate targets of a single approved ability
+
+With one untapped Prodigal Sorcerer and opposing Llanowar Elves,
+the main phase shortcut returned the approved activation immediately.
+The picker could compare the opponent and the Elves. Two equivalent
+approvals triggered that comparison even after the picker merged
+them. PR-027 exposed the same omission with an overfull list.
+
+The controller now consults the existing alternate-target rules
+before taking the shortcut. FlatMonteCarloCandidateTest exercises
+one, two and nine activations through the original AI controller
+and confirms a lone Royal Assassin with only one legal victim
+still skips search. Check current upstream and target enumeration
+overhead before proposing the change.
