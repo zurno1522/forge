@@ -4222,3 +4222,29 @@ alternate targets at MAIN_SINGLE. Separately trace a guarded
 legend through the width limit. Fix any regression in the new
 shortlist before considering broader changes to worker or guard
 policy. ST5f.3c.2 still owns the control clock.
+
+**ST5f.3e.4 complete.** The controlled MAIN check used five
+Prodigal Sorcerers, a width of two and four worker approvals.
+The preference stub aimed four at the opponent and one at Llanowar
+Elves. When the creature aim came fifth, the actual worker stopped
+after four approvals without evaluating it. Moving it to third
+retained both aims. The fifth activation killed the Elves in a
+separate copy. This is a collection limit, not a heuristic refusal.
+The picker can also recover the missing aim as a target variant.
+
+In a separate supplied list, a second Isamaru, Hound of Konda and
+Savannah Lions filled two places before Elite Vanguard. The guard
+correctly removed the duplicate legend. The controller returned
+Lions without a comparison. Vanguard resolved in a separate copy.
+This isolates guard ordering, without claiming a real heuristic
+would normally approve the duplicate legend.
+
+**Review and reprioritization.** At the same width and one variant,
+two equivalent approvals reached both the opponent and creature in
+two rollouts. Three equivalent approvals merged to one and skipped
+comparison. A single original approval also skipped both targets.
+Select ST5f.3e.4a immediately to correct MAIN_SINGLE for a real
+alternative while retaining the shortcut for an unambiguous play.
+Keep worker limits, combo protections, revalidation and clocks.
+ST5f.3e.5 owns the guard ordering review. ST5f.3e.6 owns measuring
+raw worker limits separately, before any increase in evaluation work.
