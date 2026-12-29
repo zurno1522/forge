@@ -3836,3 +3836,68 @@ from live play. Leave the independent ST4d loyalty policy untouched.
 a successful live fallback and a separate immediate win. The verified
 0/0 report reproduced byte for byte. No new game or timing policy
 was needed for this reader repair. Continue ST4e.3.
+
+**ST4e.3 complete for the two additional development games.**
+[Verified V14 report](../assessments/F4-E4-T5/research-copied-actions.json).
+Both Doctor/Yasmin assignments finished normally with separate
+homes and the same inspected build. No retries. Unchanged ST5f
+research settings. The new pair and the earlier V13 pair cover
+four different seats and seeds. They are not matched repeats.
+
+| Assignment | Game / process seconds | Paired searches | Median first pair / search seconds | Attempts scored | Copied choices |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0/0 | 154.52 / 167.50 | 17 of 18 | 0.74 / 3.82 | 185 of 187 | 365 |
+| 2/2 | 359.48 / 380.72 | 32 of 32 | 1.18 / 5.10 | 367 of 367 | 918 |
+
+Of 49 scored comparisons, 32 included a subsequently pruned
+competitor. There were 21 heuristic retentions, 15 overrides,
+two target overrides and 11 holds. The remaining search fell back.
+All 39 live submissions succeeded. Neither game recorded a budget
+skip, pause skip, reported copied worker wait timeout or truncated
+search. The timeout guard was exercised by fixtures. These games
+do not estimate how often it will fire.
+
+**Timing review.** Of 49 first pairs, three crossed the extended
+reference, compared with 30 of 50 entire searches. Use 1,500 ms
+base and 3,000 ms extension with the end-step multiplier. Fourteen
+of 19 active seat-turns exceeded four seconds of cumulative search.
+Twenty-three focal priority entries exceeded five seconds. These
+thresholds were inactive. In 2/2 on turn 27, search 13 took 2.41 s
+through the first pair and 54.19 s for all 54 attempts across nine
+candidates. The AI retained its original choice. On turn 33, six
+searches used 104.24 s altogether, spanning multiple priority entries.
+One game exceeded both earlier game and process limits. Neither a
+faster first pair nor a longer search establishes a better play.
+
+**Failure review.** Both failures were copied ability lookups in
+0/0. On turn 25, search 16 lost candidate 2. The other lines still
+supported an override. On turn 28, search 18 lost candidate 0, the
+heuristic choice. That forced fallback after only 0.54 s. Both
+resulting live submissions succeeded. A higher time allowance
+cannot restore a missing copied ability. The records do not
+identify the card or separate a missing description match from
+an incompatible cast choice. No evidence for changing card rules.
+
+**Verification.** Cross-checked both progress digests, raw search,
+attempt, priority and copied-choice distributions, failures and
+terminal counts. The original V13 report still reproduces byte
+for byte. The benchmark suite ran 186 tests with two service
+checks skipped and no failures. No production limits changed.
+
+**Next under F4-E4-T5, before ST5f.3.**
+
+1. ST4e.4. Check cooperative expiry on a returned evaluation and
+   expiry caught inside a copied priority session. Preserve the
+   distinction between partial worker results, worker wait timeouts,
+   genuine passes and an outer priority interruption. Require a
+   controlled reproduction and verify that late cancellation cannot
+   contaminate a later choice. Preserve V13 and V14 evidence.
+2. ST4e.5. Isolate the lookup failure demonstrated in ST4e.3.
+   Distinguish no description match, flashback cost mismatch and
+   incompatible copied modes without retrying the action or exposing
+   hidden cards. Reproduce a failure and verify the corresponding
+   legal play and copy before proposing any engine correction.
+3. Continue collecting timing with these checks. Keep ST4d separate.
+   Retain ST5f.3 for matched strategy comparisons and ST5e.4c.6
+   for a future bounded comparison. Avoid selecting a budget from
+   these four development assignments.
