@@ -2965,3 +2965,45 @@ which calls actually exhausted a clipped grant. Never infer
 a score from an interrupted attempt. These calculations cannot
 predict how earlier searches change with a larger balance.
 No live turn-budget change is selected.
+
+**ST5e.4b.1 complete.** The [screen](../assessments/F4-E4-T5/turn-excess/feasibility.py)
+reconciled both published sources, all earlier picker charges
+and the first-round endpoints. Of 21 eligible calls, six opened
+with a full balance and 15 followed another search on the turn.
+Five first calls fit both limits. Among later calls, zero fit
+2 s, two fit 3 s and twelve fit a fresh 1.5 s grant without any
+earlier charges. The two possible gains were:
+
+* 1/1 candidate, turn 20, call 8. The recorded earlier charges
+  already exceeded 2 s. The next pair took 612 ms and its
+  projection was also within the 842 ms remaining at 3 s.
+  The original full search held.
+* 3/3 candidate, turn 29, call 15. The earlier search took
+  1,076 ms. The next pair took 1,013 ms and projected 1,257 ms.
+  The original full search overrode the baseline and recorded
+  a successful play.
+
+Neither recommendation is a prediction for the clipped search.
+The underlying diagnostic could spend much longer than 3 s.
+In the separate live 750 ms game, calls 10, 14, 16, 22, 25
+and 28 exhausted their clipped grants. All six fell back.
+No alternate result can be recovered from the interrupted work.
+
+**Review.** The four tests cover previous land charges, exact
+projection limits, reset, missing scores and stale balances as
+well as the earlier excess partitions. Two possible recoveries
+justify a bounded development comparison after the margin review.
+Keep the campaign defaults. ST5e.4b.2 owns the comparison design.
+
+### ST5e.5c · Separate the one-round margin from sample depth
+
+**Selected for score replay only.** Reproduce the fixed-round
+streams once with the existing flatmc.trace diagnostic. Retain
+only the fixture scores. Require the same options, stream,
+depth, sample counts, outcomes and first score pair across
+depths. Stop if the replay differs. Two sequential JVMs with
+the same 32 calls and 300 s outer limit each. Compare the
+one-round rule to a simple bonus-adjusted mean on that same
+draw, then the mean across six rounds, then the native six-round
+paired rule. Preserve switches in both directions. No change to
+the picker or production records.

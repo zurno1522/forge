@@ -2486,7 +2486,7 @@ Behavior matched. Timing remains inconclusive.
 [ST74.3 complete for offline design, ST74.4 proposed before timing rules changes](Commander-Runner-Qualification.md#st743--lower-variance-measurement-design).
 Defer nested timers. [ST5e.1–3 complete for the 450/750 ms trial](Adaptive-Search-Budgeting.md#st5e3--matched-decision-budget-trial).
 [ST5e.4 complete for the later calls](Adaptive-Search-Budgeting.md#st5e4--later-searches-on-the-same-turn).
-[ST5e.5a complete on two boards](Adaptive-Search-Budgeting.md#st5e5a--fixed-spell-repeatability). [ST5e.4a complete for saved overruns](Adaptive-Search-Budgeting.md#st5e4a--attribute-overrun-and-later-call-pressure). [ST5e.5b complete for single-round sensitivity](Adaptive-Search-Budgeting.md#st5e5b--one-round-override-sensitivity). Select ST5e.4b.1 offline before
+[ST5e.5a complete on two boards](Adaptive-Search-Budgeting.md#st5e5a--fixed-spell-repeatability). [ST5e.4a complete for saved overruns](Adaptive-Search-Budgeting.md#st5e4a--attribute-overrun-and-later-call-pressure). [ST5e.5b complete for single-round sensitivity](Adaptive-Search-Budgeting.md#st5e5b--one-round-override-sensitivity). [ST5e.4b.1 complete for offline feasibility](Adaptive-Search-Budgeting.md#st5e4b1--later-call-feasibility). Select ST5e.5c margin review before
 a separate turn-budget experiment. Preserve production defaults.
 Four turns with no picker calls in the
 ST5d.2a workload probe consumed 66.89 seconds. Reconcile phase
