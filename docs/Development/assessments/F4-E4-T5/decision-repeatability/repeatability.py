@@ -13,10 +13,13 @@ PAIRED = ("PAIRED", "PRUNED_PAIR")
 
 
 def schedule(run):
+    if run not in range(5):
+        raise ValueError("unexpected run")
+    size = 2 if run >= 3 else 8
     for stream in range(1 if run == 0 else 8):
         for hits in (6, 10):
-            for i in range(8):
-                yield run, stream, hits, (stream + (7 - i if run == 2 else i)) % 8
+            for i in range(size):
+                yield run, stream, hits, (stream + (size - 1 - i if run in (2, 4) else i)) % size
 
 
 def checked(rows, runs):
@@ -34,20 +37,25 @@ def checked(rows, runs):
         if (seeds.setdefault(owner, seed) != seed
                 or owners.setdefault(seed % (1 << 48), owner) != owner):
             raise ValueError("stream drift or reuse")
-        call = measure(row["call"], staged=True, evidence=True, work=True, clock="operations")
+        fixed = run >= 3
+        call = measure(row["call"], staged=True, evidence=True, work=True,
+                       clock="workload" if fixed else "operations")
         evidence, clock = call["evidence"], call["turnClock"]
-        request = (450 if condition % 2 == 0 else 750) * 1_000_000
+        request = (450 if fixed or condition % 2 == 0 else 750) * 1_000_000
         balance = (1 if condition & 2 else 2) * 1_000_000_000
         if (clock["turnBudgetNanos"] != 2_000_000_000 or clock["remainingNanos"] != balance
                 or call["mode"] != "MAIN" or call["requestedNanos"] != request
-                or call["budgetNanos"] != request or evidence["candidates"] != 2
+                or call["budgetNanos"] != (None if fixed else request) or evidence["candidates"] != 2
                 or evidence["playCap"] != 6 or evidence["truncated"]
-                or (condition >= 4 and evidence["pruned"])
+                or ((fixed or condition >= 4) and evidence["pruned"])
                 or row["returned"] != (evidence["selected"] or 0)):
             raise ValueError("changed treatment or selection")
+        horizon = 1 if fixed and condition == 0 else 6
+        if fixed and call["comparison"] in PAIRED and call["pairedRounds"] != horizon:
+            raise ValueError("incomplete fixed depth")
         for attempt in evidence["attempts"]:
             work = attempt["work"]
-            if (attempt["round"] >= 6 or work["checksTruncated"]
+            if (attempt["round"] >= horizon or work.get("checksTruncated")
                     or work["startOffsetNanos"] + attempt["nanos"] > clock["chargedNanos"]
                     or (attempt["scored"] and not work["submissions"])):
                 raise ValueError("unverified horizon, elapsed charge or spell follow-up")

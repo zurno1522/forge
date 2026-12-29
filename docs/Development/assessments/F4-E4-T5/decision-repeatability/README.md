@@ -52,3 +52,15 @@ for run in 0 1 2; do
 done
 cat "$D/1/rows.jsonl" "$D/2/rows.jsonl" | gzip -n > "$D/observations.jsonl.gz"
 ```
+
+## Fixed round counts
+
+Run `python3 -B fixed_rounds.py` to compare one and six rounds in
+[the separate workload records](depth.jsonl.gz). The reader checks
+the budget records as well to exclude repeated effective seeds.
+Runs 3 and 4 use conditions 0 and 1 for one and six rounds,
+respectively. The local picker deadline is disabled in both,
+with the outer five-second AI deadline retained. These runs do
+not measure the 450 or 750 ms policy. In a separate reproduction
+use the build instructions above with runs 3 and 4 and concatenate
+their rows in that order. Preserve misses even if one depth failed.

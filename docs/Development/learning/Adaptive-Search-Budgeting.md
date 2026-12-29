@@ -2923,3 +2923,45 @@ recommendations with the deeper result on the same stream, and
 agreement across disjoint stream pairs at each depth. Preserve
 failures. A deeper pick is a comparison point, not ground truth.
 This tests sensitivity to sample count outside a wall budget.
+
+**ST5e.5b complete.** Both launches finished all 32 searches.
+The [fixed-round reader](../assessments/F4-E4-T5/decision-repeatability/README.md#fixed-round-counts)
+matched each one-round result to the six-round result on its own
+stream. All 448 attempts scored with follow-up submissions.
+
+| Hits | One-round agreement | Six-round agreement | One-round overrides | Six-round overrides | Kept to override | Override to kept |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 6 | 2/8 | 5/8 | 8/16 | 13/16 | 6 | 1 |
+| 10 | 4/8 | 8/8 | 8/16 | 16/16 | 8 | 0 |
+
+On these inputs most changes came from retaining the supplied
+baseline too early. Of 16 one-round overrides, 15 survived on
+the same stream. That conditional count is different from agreement
+across independent streams. The picker requires a larger average
+margin for a one-round override and uses a paired majority check
+with more samples. This comparison mixes those rules with sample
+depth. It does not establish which play is better.
+
+**Review.** All five analysis tests passed, including asymmetric
+missing depth and opposite-direction changes. Independent extraction
+of returned option indices reproduced the results. Rechecking the
+timed study produced an identical report. ST5e.5c should separate
+the override margin from the effect of sampling before changing the
+rule. Keep it behind the turn feasibility review. ST5e.5 retains
+real deck and seat validation.
+
+### ST5e.4b.1 · Later-call feasibility
+
+**Selected offline.** Compare a 2,000 and hypothetical 3,000 ms
+turn balance at the same 750 ms decision setting. Check the saved
+21 two-option MAIN calls against the four workload games. Hold
+all earlier recorded picker charges fixed, retaining exhausted
+balances, unsuccessful attempts and first calls. Require both
+the observed second completion and admission projection to fit
+the lesser of 1,500 ms and the remaining balance. Report gains
+by assignment. As a sensitivity check, use a fresh 1,500 ms
+deadline for every entry. For the live 750 ms replay, report
+which calls actually exhausted a clipped grant. Never infer
+a score from an interrupted attempt. These calculations cannot
+predict how earlier searches change with a larger balance.
+No live turn-budget change is selected.

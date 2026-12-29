@@ -27,7 +27,8 @@ public class DecisionRepeatability extends FlatMcTestBase {
     @Test
     public void compare() throws Exception {
         int run = Integer.getInteger("study.run", -1);
-        Assert.assertTrue(run >= 0 && run <= 2);
+        Assert.assertTrue(run >= 0 && run <= 4);
+        int size = run >= 3 ? 2 : 8;
         Random saved = MyRandom.getRandom();
         SplittableRandom seeds = new SplittableRandom(8290471L + run);
         try (var out = Files.newBufferedWriter(Path.of(System.getProperty("study.file")),
@@ -35,8 +36,8 @@ public class DecisionRepeatability extends FlatMcTestBase {
             for (int stream = 0; stream < (run == 0 ? 1 : 8); stream++) {
                 for (int hits : new int[]{6, 10}) {
                     long seed = seeds.nextLong();
-                    for (int i = 0; i < 8; i++) {
-                        int condition = (stream + (run == 2 ? 7 - i : i)) % 8;
+                    for (int i = 0; i < size; i++) {
+                        int condition = (stream + (run == 2 || run == 4 ? size - 1 - i : i)) % size;
                         out.write(JSON.toJson(search(run, stream, seed, hits, condition)));
                         out.newLine();
                         out.flush();
@@ -73,20 +74,27 @@ public class DecisionRepeatability extends FlatMcTestBase {
         var hand = ai.getCardsIn(ZoneType.Hand).stream().map(Card::getId).toList();
         var board = game.getCardsIn(ZoneType.Battlefield).stream().map(Card::getId).toList();
 
-        int ms = condition % 2 == 0 ? 450 : 750;
-        long remaining = (condition & 2) == 0 ? 2_000_000_000L : 1_000_000_000L;
         var cfg = new FlatMonteCarloPicker.Config();
-        cfg.turnClock = new FlatMonteCarloPicker.TurnClock(2_000_000_000L, remaining, true);
-        cfg.budgetNanos = ms * 1_000_000L;
-        cfg.guardRollouts();
         cfg.considerHolding = false;
         cfg.discovery = false;
         cfg.targetVariants = 0;
         cfg.opponentLookaheadPercent = 0;
-        cfg.pruning = condition < 4;
-        cfg.rolloutsPerCandidate = cfg.pruning ? 4 : 6;
-        cfg.extraRounds = cfg.pruning ? 2 : 0;
-        var timing = new PickerTiming(true, true, true, true);
+        boolean fixedRounds = run >= 3;
+        if (fixedRounds) {
+            cfg.turnClock = FlatMonteCarloPicker.TurnClock.workload(2_000_000_000L, 2_000_000_000L);
+            cfg.pruning = false;
+            cfg.rolloutsPerCandidate = condition == 0 ? 1 : 6;
+            cfg.extraRounds = 0;
+        } else {
+            long remaining = (condition & 2) == 0 ? 2_000_000_000L : 1_000_000_000L;
+            cfg.turnClock = new FlatMonteCarloPicker.TurnClock(2_000_000_000L, remaining, true);
+            cfg.budgetNanos = (condition % 2 == 0 ? 450 : 750) * 1_000_000L;
+            cfg.guardRollouts();
+            cfg.pruning = condition < 4;
+            cfg.rolloutsPerCandidate = cfg.pruning ? 4 : 6;
+            cfg.extraRounds = cfg.pruning ? 2 : 0;
+        }
+        var timing = new PickerTiming(true, true, true, !fixedRounds);
         MyRandom.setRandom(new Random(seed));
         var live = MyRandom.getRandom();
         var token = AITimeoutTracker.arm(System.nanoTime() + 5_000_000_000L, true);

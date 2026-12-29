@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 from repeatability import checked, group, read, schedule
+from fixed_rounds import sensitivity
 
 
 def call(selected, rounds=1, pruned=False):
@@ -38,6 +39,15 @@ class RepeatabilityTest(unittest.TestCase):
         rows[16]["seed"] = rows[0]["seed"] + (1 << 48)
         with self.assertRaisesRegex(ValueError, "reuse"):
             checked(rows, [1])
+
+    def test_same_seed_reversals_are_distinct_from_independent_pair_agreement(self):
+        short = [call(1), call(1), call(0), call(None)]
+        deep = [call(0, 6), call(1, 6), call(1, 6), call(1, 6)]
+        result = sensitivity(short, deep)
+        self.assertEqual(result["matched"], 3)
+        self.assertEqual((result["overrideToBaseline"], result["baselineToOverride"]), (1, 1))
+        self.assertEqual((result["one"]["agree"], result["one"]["both"]), (1, 1))
+        self.assertEqual((result["six"]["agree"], result["six"]["both"]), (1, 2))
 
     def test_order_reverses_for_each_position_and_stream(self):
         for stream in range(8):
