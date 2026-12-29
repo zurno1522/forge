@@ -4315,3 +4315,33 @@ discovery case. Contrast the first and last positions, one
 additional approval in the fixture and copied results. Preserve the
 live profile. Extending work on every priority needs separate
 budget evidence and direction.
+
+**ST5f.3e.6a complete at profile width.** Config.fromProfile gave
+five shortlist places and three discovery places. Eight isolated
+MAIN2 worker calls used ten ready Prodigal Sorcerers and one other
+activation against Llanowar Elves and a tapped Serra Angel. All
+inputs passed canPlay. Both orders and both limits used the native
+worker, diversification, guard and copied resolution.
+
+| Other source | Last, ten approvals | Last, eleven allowed in fixture | First, either limit | Copied effect when reached |
+| --- | --- | --- | --- | --- |
+| Royal Assassin | Unseen | Approved | Approved | Serra Angel went to the graveyard |
+| Thermo-Alchemist | Unseen | Discovery extra | Discovery extra | Opponent went from 20 to 19 |
+
+The ten equivalent approvals merged into one play. Neither the
+target fix nor a longer rollout can recover an unexamined source.
+The copies left both opposing creatures on the original battlefield.
+This fixture tests the cutoff under repeated activations. It cannot
+estimate its frequency in a pod or the value of those alternatives.
+
+**Review and next priority.** Close the ST5f.3e fixed-position
+review. Keep ST5f.3c.2 first for owner selection of the control
+clock, then ST5f.3d for matched development checks on one build.
+Do not pair the pre-correction 5/1 game with a new control.
+ST5f.3e.6b proposed for the next measurement design. Count capped
+MAIN workers with remaining inputs, distinct approvals below width
+and discovery capacity separately. Use aggregate counts only.
+Unexamined inputs do not prove a missed legal action. If frequent,
+compare a bounded additional scan on identical positions and measure
+priority cost before proposing a limit change. Existing V15 does
+not supply these counts. No schema or budget change selected.
