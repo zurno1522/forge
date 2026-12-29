@@ -16,6 +16,16 @@ class BudgetTrialTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "operations"):
                 trial_command(bad, Path("/other"), "450")
 
+    def test_longer_decision_request_is_scoped_to_explicit_four_second_turns(self):
+        args = ["java", "-Duser.home=old", "-Dforge.benchmark.turnClock=operations"]
+        command = trial_command(args, Path("/trial"), "1500", "4000")
+        self.assertEqual(frozen_trial(command), ("1500", "4000"))
+        for turn in (None, "2000", "3000", "5000"):
+            with self.assertRaisesRegex(ValueError, "budget combination"):
+                trial_command(args, Path("/trial"), "1500", turn)
+        with self.assertRaisesRegex(ValueError, "budget combination"):
+            frozen_trial([s for s in command if not s.startswith("-Dforge.benchmark.turnMs=")])
+
     def test_turn_trial_requires_fixed_decision_and_single_operations_treatment(self):
         args = ["java", "-Duser.home=old", "-Dforge.benchmark.turnClock=operations"]
         for turn in ("2000", "3000", "4000", "5000"):

@@ -77,6 +77,26 @@ public class SearchAvailabilityTest extends FlatMcTestBase {
     }
 
     @Test
+    public void longerRequestUsesThreeSecondsOnlyWhenTurnBalanceAllowsIt() throws Exception {
+        for (long spent : new long[]{0, 2_000_000_000L, 3_000_000_000L}) {
+            final var activity = landChoice();
+            activity.measureOperations();
+            activity.enableAvailability(true);
+            activity.trialDecisionBudget("1500", "4000");
+            Assert.expectThrows(IllegalArgumentException.class, () -> activity.trialDecisionBudget("1500", null));
+            Assert.expectThrows(IllegalArgumentException.class, () -> activity.trialDecisionBudget("1500", "5000"));
+            setCounter("flatMcTurn", game.getPhaseHandler().getTurn());
+            setCounter("flatMcTurnSpentNanos", spent);
+            Assert.assertTrue(brain().chooseSpellAbilityToPlay().get(0).isLandAbility());
+            final var call = activity.drainTimings().get(0);
+            final long left = 4_000_000_000L - spent;
+            Assert.assertEquals(call.get("requestedNanos"), Math.min(left, 1_500_000_000L));
+            Assert.assertEquals(call.get("budgetNanos"), Math.min(left, 1_500_000_000L));
+            Assert.assertEquals(call.get("limitNanos"), Math.min(left, 3_000_000_000L));
+        }
+    }
+
+    @Test
     public void minimumKeepsAPlayableMainChoiceWithoutStartingSearch() throws Exception {
         setUpGame();
         at(PhaseType.MAIN2, ai);

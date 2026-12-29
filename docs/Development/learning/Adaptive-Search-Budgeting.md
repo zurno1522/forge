@@ -3486,3 +3486,43 @@ causes, successful pairs and depth per search, later MAIN
 coverage, budget skips and controller outcomes before throughput.
 Keep the independent consistency check separate. Two games per
 setting cannot determine whether the selected cards improve play.
+
+### ST5e.4c.2 · Base request at four seconds
+
+**Owner selection, F4-E4-T5.** Test 1,500 ms as the base
+request against a fresh 750 ms control. Hold each controller's
+turn balance at 4 s. Defer the optional midpoint. Preserve
+existing end-step scaling and clipping to turn and AI time.
+Keep the 5 s priority limit, 2 s copied AI cap, 180 s gameplay,
+240 s process and 8 s cleanup windows. No ordinary profile change.
+
+1. ST5e.4c.2 verifies the benchmark-only combination in the
+   dedicated child, controller, guarded picker and frozen inputs.
+   Reject 1,500 ms without the explicit 4 s operations setting.
+   Require earlier reports to reproduce.
+2. ST5e.4c.3 runs four fresh serial development games under the
+   ST5e.4b.4 safeguards. Use 1/1 candidate in ascending order and
+   3/3 candidate in descending order. One inspected build, 1 GiB
+   heap and separate homes. No retries. Retain verified timeouts
+   as failures. Stop on uncertain exit or invalid evidence.
+   Compare fallbacks, paired fractions, two-or-more rounds,
+   later MAIN comparisons, skips, submissions and time per game.
+   Check each assignment and aggregate, keeping immediate wins
+   separate. No promotion based on two games per setting.
+3. ST5e.4c.4 checks repeatability separately on the two ST5e.5a
+   spell boards. Use disjoint warm-up streams, reversed board
+   and budget order, and the same measured seeds across settings.
+   Separate unavailable pairs from choice changes. Gameplay
+   paths can diverge and recommendations alone cannot show
+   better play. ST4e retains copied-action failures.
+
+**ST5e.4c.2 complete.** Both inspections matched the original
+profile except for the two budget fields. Verified four distinct
+homes and assignments. All 94 focused Java tests passed, including
+real guarded land choices with 4, 2 and 1 s left. They received
+3, 2 and 1 s extended grants. The benchmark suite ran 175 tests
+with two service skips. The original decision-only and turn
+reports reproduced byte for byte. Review found that the old
+fallback classification assumed 750 ms. It now uses the verified
+base setting and retains end-step scaling. The trial is available
+through the [benchmark guide](../../../tools/commander-benchmark/README.md#compare-base-decision-requests-with-four-seconds-per-turn).

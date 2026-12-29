@@ -1,4 +1,4 @@
-"""Review the eight isolated ST5e.4b Doctor development launches, including timed out prefixes."""
+"""Review isolated Doctor turn or decision budget trials, including timed out prefixes."""
 import argparse
 from collections import Counter
 from copy import deepcopy
@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from budget_trial_report import common_inputs, outcomes, record_home
-from prepare_budget_trial import BUDGET, TURN, TURN_LEVELS, TURN_OPTION, frozen_trial, trial_digest
+from prepare_budget_trial import BASE_AT_FOUR, BUDGET, TURN, TURN_TRIAL, TURN_OPTION, frozen_trial, trial_digest
 from progress_report import summarize
 from report import parent_attempts
 from runtime_inputs import file_hash
@@ -18,10 +18,10 @@ PAIRS = ("PAIRED", "PRUNED_PAIR")
 PLAN = LINEUP.parents[1] / "F4-E4-T1/clash-reliability-plan.json"
 
 
-def inputs(config, record, level, lineup):
+def inputs(config, record, level, lineup, decision="750"):
     """Verify each effective profile before normalizing to the reviewed Default for comparison."""
     args = config["javaCommand"]
-    if (frozen_trial(args) != ("750", level)
+    if (frozen_trial(args) != (decision, level)
             or [a for a in args if a.startswith("-Xmx")] != ["-Xmx1g"]
             or (config["gameSeconds"], config["wallSeconds"], config["cleanupSeconds"]) != (180, 240, 8)):
         raise ValueError("changed turn trial settings")
@@ -29,16 +29,16 @@ def inputs(config, record, level, lineup):
     original = deepcopy(inspected)
     for seat in original["participants"]:
         seat["properties"].update({BUDGET: "450", TURN: "2000"})
-    profile = trial_digest(original, inspected, lineup["propertiesDigest"], "750", level)
+    profile = trial_digest(original, inspected, lineup["propertiesDigest"], decision, level)
     if profile != config["propertiesDigest"]:
         raise ValueError("wrong inspection profile")
     normalized = dict(config, javaCommand=[a for a in args if a != f"{TURN_OPTION}={level}"],
                       propertiesDigest=lineup["propertiesDigest"])
     decks = check_lineup(normalized, lineup)
-    return common_inputs(normalized, record, "750"), original, decks
+    return common_inputs(normalized, record, decision), original, decks
 
 
-def coverage(calls, availability):
+def coverage(calls, availability, decision_ms=750):
     """Skips precede a search. Unscored work, fallback and rejected returns may overlap."""
     result = outcomes(calls)
     skips = availability["prioritySkips"]
@@ -55,7 +55,7 @@ def coverage(calls, availability):
         when = "later" if c["turnClock"]["remainingNanos"] < c["turnClock"]["turnBudgetNanos"] else "first"
         if c["comparison"] == "FALLBACK":
             # The normal extension is 2x the request. End-step doubles that request first.
-            full = 3_000_000_000 if c["mode"] == "END_STEP" else 1_500_000_000
+            full = decision_ms * 1_000_000 * (4 if c["mode"] == "END_STEP" else 2)
             limit = c["limitNanos"]
             if limit is None:
                 grants["noGrant"] += 1
@@ -88,7 +88,7 @@ def missed_baselines(calls):
     return misses
 
 
-def observe(root, plan, schedule, slot):
+def observe(root, plan, schedule, slot, decision_ms=750):
     runs = root / "runs"
     key = slot["id"]
     records = parent_attempts(schedule, runs)
@@ -120,18 +120,20 @@ def observe(root, plan, schedule, slot):
                 wallTimeout=process["wallTimeout"], workerTimeoutMessages=log.read_bytes().count(WAIT_HEADER),
                 workerTimeouts=sum(w["count"] for w in ops["workerTimeouts"]),
                 truncatedCalls=ops["truncatedCalls"], excludedAttempts=ops["excludedAttempts"],
-                availability=availability, totals=coverage(calls, availability), clock=clock,
+                availability=availability, totals=coverage(calls, availability, decision_ms), clock=clock,
                 missedBaselines=missed_baselines(calls),
                 excesses=[dict(call=i, turn=c["turn"], excessNanos=c["turnClock"]["elapsedNanos"] - c["limitNanos"])
                           for i, c in enumerate(calls, 1) if c["limitNanos"] is not None
                           and c["turnClock"]["elapsedNanos"] > c["limitNanos"]])
 
 
-def screen(games):
+def screen(games, *, base_at_four=False):
     """Compare the same two assignments per level. A timed-out prefix remains descriptive only."""
     groups = {}
-    for level in TURN_LEVELS:
-        arm = sorted((g for g in games if g["turnMs"] == int(level)), key=lambda g: g["slot"])
+    field = "decisionMs" if base_at_four else "turnMs"
+    for decision, turn in BASE_AT_FOUR if base_at_four else TURN_TRIAL:
+        level = decision if base_at_four else turn
+        arm = sorted((g for g in games if g[field] == int(level)), key=lambda g: g["slot"])
         if [g["slot"] for g in arm] != ["1/1/candidate", "3/3/candidate"]:
             raise ValueError("missing or duplicate assignment")
         later = [g["totals"]["routes"].get("MAIN", {}).get("later", {}) for g in arm]
@@ -147,6 +149,11 @@ def screen(games):
                              pairedPerHour=totals["paired"] * 3600 / seconds if complete == 2 else None,
                              laterMain=[r.get("calls", 0) for r in later],
                              laterMainPaired=[r.get("paired", 0) for r in later])
+        if base_at_four:
+            groups[level]["fallbacks"] = sum(g["totals"]["comparisons"].get("FALLBACK", 0) for g in arm)
+    if base_at_four:
+        # The earlier throughput gate belongs only to the separate turn-allowance screen.
+        return groups
     baseline = groups["2000"]
     for level, arm in groups.items():
         if level == "2000":
@@ -160,18 +167,19 @@ def screen(games):
     return groups
 
 
-def compare(root):
+def compare(root, *, base_at_four=False):
     lineup = load_json(LINEUP)
     reference = build_schedule(load_json(PLAN))["slots"]
     homes, games, starts = set(), [], {}
     baseline = None
-    for block, levels in (("1", TURN_LEVELS), ("3", reversed(TURN_LEVELS))):
-        for level in levels:
-            launch = root / level / block
+    trials = BASE_AT_FOUR if base_at_four else TURN_TRIAL
+    for block, settings in (("1", trials), ("3", reversed(trials))):
+        for decision, level in settings:
+            launch = root / (decision if base_at_four else level) / block
             plan = load_json(launch / "plan.json")
             schedule = build_schedule(plan)
             config = load_json(launch / "runs" / digest(plan) / "config.json")
-            common, original, decks = inputs(config, launch.parent / "inspection.json", level, lineup)
+            common, original, decks = inputs(config, launch.parent / "inspection.json", level, lineup, decision)
             record_home(homes, config)
             if baseline is None:
                 baseline = common, original
@@ -179,11 +187,16 @@ def compare(root):
                     or schedule["slots"] != reference):
                 raise ValueError("runtime or assignment drift")
             slot, = [s for s in reference if s["id"] == f"{block}/{block}/candidate"]
-            game = observe(launch, plan, schedule, slot)
+            game = observe(launch, plan, schedule, slot, int(decision))
             start = game["result"]["startingSeat"]
             if start is None or starts.setdefault(block, start) != start:
                 raise ValueError("unmatched starting seat")
+            if base_at_four:
+                game["decisionMs"] = int(decision)
             games.append(dict(turnMs=int(level), **game))
+    if base_at_four:
+        return dict(turnMs=4000, classPathDigest=digest([j["sha256"] for j in common["classPath"]]),
+                    summary=screen(games, base_at_four=True), games=games)
     return dict(decisionMs=750, classPathDigest=digest([j["sha256"] for j in common["classPath"]]),
                 summary=screen(games), games=games)
 
@@ -191,4 +204,6 @@ def compare(root):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
-    print(json.dumps(compare(parser.parse_args().root), indent=2, allow_nan=False))
+    parser.add_argument("--base-at-four", action="store_true", help="compare decision requests at a fixed 4 s")
+    args = parser.parse_args()
+    print(json.dumps(compare(args.root, base_at_four=args.base_at_four), indent=2, allow_nan=False))

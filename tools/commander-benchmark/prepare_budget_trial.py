@@ -19,8 +19,13 @@ TURN_OPTION = "-Dforge.benchmark.turnMs"
 TURN_LEVELS = ("2000", "3000", "4000", "5000")
 
 
+DECISION_TRIAL = (("450", None), ("750", None))
+TURN_TRIAL = tuple(("750", turn) for turn in TURN_LEVELS)
+BASE_AT_FOUR = (("750", "4000"), ("1500", "4000"))
+
+
 def validate_trial(millis, turn):
-    if millis not in ("450", "750") or (turn is not None and (millis != "750" or turn not in TURN_LEVELS)):
+    if (millis, turn) not in DECISION_TRIAL + TURN_TRIAL + BASE_AT_FOUR:
         raise ValueError("unexpected budget combination")
 
 
@@ -75,7 +80,9 @@ def trial_digest(before, after, original_digest, millis, turn=None):
     return digest(seats[0]["properties"])
 
 
-def prepare(plan, config, destination, *, turns=False):
+def prepare(plan, config, destination, *, turns=False, base_at_four=False):
+    if turns and base_at_four:
+        raise ValueError("choose one budget experiment")
     checked_config(plan, config)
     verify_inputs(config["classPath"])
     if (check_lineup(config, load_json(LINEUP)) != plan["decks"]
@@ -88,9 +95,9 @@ def prepare(plan, config, destination, *, turns=False):
     slots = build_schedule(plan)["slots"]
     destination.mkdir()
     prepared = []
-    treatments = [("750", turn) for turn in TURN_LEVELS] if turns else [("450", None), ("750", None)]
+    treatments = BASE_AT_FOUR if base_at_four else TURN_TRIAL if turns else DECISION_TRIAL
     for millis, turn in treatments:
-        root = destination / (turn or millis)
+        root = destination / (turn if turns else millis)
         root.mkdir()
         command = trial_command(config["javaCommand"], root, millis, turn)
         path = root / "inspection.json"
@@ -101,8 +108,8 @@ def prepare(plan, config, destination, *, turns=False):
                            check=True, timeout=180)
         profile = trial_digest(before, load_json(path), config["propertiesDigest"], millis, turn)
         files = [file_entry(path) if x is old else x for x in config["buildFiles"]]
-        for launch in ([root / "1", root / "3"] if turns else [root]):
-            if turns:
+        for launch in ([root / "1", root / "3"] if turn is not None else [root]):
+            if turn is not None:
                 launch.mkdir()
             arm = dict(config, javaCommand=trial_command(config["javaCommand"], launch, millis, turn),
                        propertiesDigest=profile, buildFiles=files)
@@ -122,6 +129,9 @@ if __name__ == "__main__":
     parser.add_argument("plan", type=Path)
     parser.add_argument("config", type=Path)
     parser.add_argument("destination", type=Path)
-    parser.add_argument("--turns", action="store_true", help="prepare 2–5 s trials at 750 ms for blocks 1 and 3")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--base-at-four", action="store_true", help="prepare 750 and 1500 ms requests at 4 s")
+    mode.add_argument("--turns", action="store_true", help="prepare 2–5 s trials at 750 ms for blocks 1 and 3")
     args = parser.parse_args()
-    prepare(load_json(args.plan), load_json(args.config), args.destination.resolve(), turns=args.turns)
+    prepare(load_json(args.plan), load_json(args.config), args.destination.resolve(),
+            turns=args.turns, base_at_four=args.base_at_four)

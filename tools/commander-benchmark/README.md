@@ -1066,3 +1066,28 @@ is inconclusive if either setting lacks two complete games with usable
 later MAIN evidence. See the [screen](../../docs/Development/learning/Adaptive-Search-Budgeting.md#st5e4b2--turn-allowance-comparison-design)
 for the throughput and coverage criteria. Agreement between repeated
 recommendations requires matched positions separately.
+
+### Compare base decision requests with four seconds per turn
+
+ST5e.4c uses a fresh directory and the same inspected development
+inputs as the turn trial. Prepare the two profiles with
+
+```bash
+python3 -B tools/commander-benchmark/prepare_budget_trial.py "$PLAN" "$CONFIG" "$NEW_DIR" --base-at-four
+```
+
+This mode holds `-Dforge.benchmark.turnMs=4000` fixed. Directories
+are now keyed by **decision** milliseconds. For an approved replay,
+use the same single-slot command and checks above with these
+`MS/BLOCK` pairs in the following order. Use `750/1`, `1500/1`, `1500/3`, `750/3`.
+Each game needs its own prepared home and runs directory. Review
+the four receipts together with
+
+```bash
+python3 -B tools/commander-benchmark/turn_trial_report.py "$NEW_DIR" --base-at-four > decision-results.json
+```
+
+The ordinary extended limits are 1,500 and 3,000 ms. End-step
+scaling and the remaining controller and AI balances still apply.
+The report groups games by decision setting and keeps throughput
+descriptive. Inspect the assignment breakdown before pooling counts.

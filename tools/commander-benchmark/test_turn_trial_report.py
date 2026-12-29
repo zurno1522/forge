@@ -31,6 +31,14 @@ class TurnTrialTest(unittest.TestCase):
         self.assertEqual(summary["fallbackGrants"], dict(turnClipped=1, full=1))
         self.assertEqual((summary["decided"], summary["paired"], summary["deeper"]), (1, 0, 0))
 
+    def test_same_deadline_can_be_full_or_clipped_depending_on_base_request(self):
+        call = dict(mode="MAIN", disposition=dict(route="MAIN"), decided=False, comparison="FALLBACK",
+                    reason="too-slow", gate="TIME", rollouts=1, pairedRounds=None, limitNanos=1_500_000_000,
+                    evidence=dict(attempts=[dict(scored=True)]),
+                    turnClock=dict(remainingNanos=1_500_000_000, turnBudgetNanos=4_000_000_000))
+        self.assertEqual(coverage([call], dict(prioritySkips={}), 750)["fallbackGrants"], {"full": 1})
+        self.assertEqual(coverage([call], dict(prioritySkips={}), 1500)["fallbackGrants"], {"turnClipped": 1})
+
     def test_more_pairs_cannot_hide_a_lost_assignment_lower_throughput_or_timeout(self):
         def game(turn, block, pairs, seconds):
             return dict(turnMs=turn, slot=f"{block}/{block}/candidate", processSeconds=seconds,

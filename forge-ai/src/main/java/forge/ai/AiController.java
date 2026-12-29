@@ -3038,12 +3038,12 @@ public class AiController {
 
         /** Only the dedicated child sets this before inspecting or registering any seat. */
         public void trialDecisionBudget(String millis, String turnMillis) {
-            if (turnMillis != null && (!"750".equals(millis)
-                    || !List.of("2000", "3000", "4000", "5000").contains(turnMillis))) {
-                throw new IllegalArgumentException("Turn trial requires 750 ms decisions and 2, 3, 4 or 5 seconds");
-            }
-            if (!"450".equals(millis) && !"750".equals(millis)) {
-                throw new IllegalArgumentException("Expected a 450 or 750 ms benchmark decision budget");
+            final boolean allowed = turnMillis == null
+                    ? "450".equals(millis) || "750".equals(millis)
+                    : ("750".equals(millis) && List.of("2000", "3000", "4000", "5000").contains(turnMillis))
+                            || ("1500".equals(millis) && "4000".equals(turnMillis));
+            if (!allowed) {
+                throw new IllegalArgumentException("Unsupported benchmark decision and turn budget combination");
             }
             decisionMs = millis;
             turnMs = turnMillis;
