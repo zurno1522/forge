@@ -4011,3 +4011,29 @@ heuristic opponents within each comparison. Count independent
 blocks, unmatched cells and repeated controls separately. Define
 what existing diagnostics can establish before selecting any live
 comparison. No new campaigns or policy changes.
+
+**ST5f.3a complete for the schedule.** The
+[offline preview](../../../tools/commander-benchmark/README.md#preview-matched-strategy-assignments)
+verified the [29-block development schedule](../assessments/F4-E4-T5/strategy-schedule-preview.json).
+All 116 seed and absolute seating combinations matched for each of
+Doctor/Yasmin, Atarka, Emmara and Y'shtola. No missing cells. Use
+the row where the new focal deck occupies seat one as rotation zero,
+including its arm order. The same pod has a different rotation number
+in every non-Doctor plan. Joining on a local slot ID would compare
+different seats. Preserve plan digest plus slot for evidence identity.
+
+**Review.** The four full schedules describe 464 H/M pairs and 928
+potential launches, including 348 repeated all-heuristic control
+assignments. No games were launched by this preview. Retain separate
+receipts for any controls actually run. The independent unit remains
+the seed block. Tests checked every opponent order and both initial
+arm orders, conflicting seeds even with the same Java effective seed,
+changed arm order, changed runtime and refusals outside development.
+The benchmark suite ran 191 tests with two service skips and no
+failures. This verifies scheduling, not game outcomes.
+
+**Reprioritized ST5f.3b for offline comparison design.** Review
+the control time allowance and evidence available for each arm
+before any rollout of these schedules. Define what is identifiable
+with the present research setup. Assign any changes to the clock
+or evidence contract separately before live work.

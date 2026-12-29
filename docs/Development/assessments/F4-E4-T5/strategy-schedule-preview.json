@@ -1,0 +1,35 @@
+{
+  "version": "COMMANDER_STRATEGY_PREVIEW_V1",
+  "referenceDigest": "3bd78aa766c32d16f168eceae3e1ee068007b81d45ca1512ecf2b6bd5b55cc20",
+  "blocks": 29,
+  "distinctSeatingsWithSeed": 116,
+  "variants": [
+    {
+      "focal": "fbb01990382434c433e906b82bef7e250071d717e7d43023ffc29d29497dd0b3",
+      "planDigest": "3bd78aa766c32d16f168eceae3e1ee068007b81d45ca1512ecf2b6bd5b55cc20",
+      "matchedPairs": 116,
+      "changedRotation": 0
+    },
+    {
+      "focal": "4be61e86c13d1097ea813a298fb52974ae7ae7dedd8f32f05b6057beff6b968b",
+      "planDigest": "63642e2a1d29ca5608522dcb7c15a7348e2ac113eeeb3f4113c75b4cc0d9f826",
+      "matchedPairs": 116,
+      "changedRotation": 116
+    },
+    {
+      "focal": "96a3579e658fd4fbf8a0c742c0aa4735adcd7889ec45ee33cb6e5d027b205ae5",
+      "planDigest": "435d9f601ba8804226d2a697ff9b944d89c3ee4dc6d80a2f6ef443658b98354e",
+      "matchedPairs": 116,
+      "changedRotation": 116
+    },
+    {
+      "focal": "e1c2d4fcda55735897eeb71774a9e02fb56de663a58b90271b5bacf6083b72f0",
+      "planDigest": "75f9d9b25973feba55b937276f7397f31531129e5b4de76fa307f3d8d859b67f",
+      "matchedPairs": 116,
+      "changedRotation": 116
+    }
+  ],
+  "plannedPairs": 464,
+  "repeatedControlAssignments": 348,
+  "plannedSlots": 928
+}

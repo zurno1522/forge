@@ -1203,3 +1203,22 @@ development observations. For the raw timing records, retain
 `runs` and use `progress_report.py "$work/plan.json" "$work/runs"`.
 The ordinary Windows run guide and its ZIP packager cover a
 different experiment.
+
+### Preview matched strategy assignments
+
+From the repository root, run the offline check on a development H/M plan.
+
+```bash
+python3 -B tools/commander-benchmark/strategy_schedule.py \
+  docs/Development/assessments/F4-E4-T1/clash-reliability-plan.json
+```
+
+This reads the plan and prints counts and plan digests. It never
+launches a game. Within each seed, it makes each deck the focal
+deck in turn and verifies the same absolute seats and control versus
+candidate order. Rotation numbers are local to a plan. Join by seed
+and ordered deck identities across plans. Keep plan digest and slot
+together for evidence and storage. Repeated all-heuristic controls
+share the same assignment and do not increase independent sample size.
+The preview does not qualify runtime inputs or establish comparable
+time limits for the two policies.
