@@ -237,4 +237,26 @@ public class SearchAvailabilityTest extends FlatMcTestBase {
         Assert.assertEquals(activity.drainTimings().size(), 2);
         Assert.assertEquals(activity.drainAvailability().get("returns"), List.of());
     }
+
+    @Test
+    public void researchTimesTheWholePriorityAndStillSearchesAfterNominalExhaustion() throws Exception {
+        final var activity = landChoice();
+        activity.measureResearchSessions();
+        activity.enableAvailability(true);
+        setCounter("flatMcTurn", game.getPhaseHandler().getTurn());
+        setCounter("flatMcTurnSpentNanos", 5_000_000_000L);
+        Assert.assertTrue(brain().chooseSpellAbilityToPlay().get(0).isLandAbility());
+        final var call = activity.drainTimings().get(0);
+        Assert.assertNull(call.get("limitNanos"));
+        Assert.assertNull(call.get("budgetNanos"));
+        final var session = activity.drainPriorityTimings().get(0);
+        final var clock = (Map<?, ?>) call.get("turnClock");
+        Assert.assertEquals(clock.get("remainingNanos"), 0L);
+        Assert.assertTrue((long) session.get("elapsedNanos") >= (long) clock.get("elapsedNanos"));
+        Assert.assertEquals(session.get("timeoutSeconds"), 90);
+        Assert.assertTrue(activity.drainPriorityTimings().isEmpty());
+        brain().setFlatMonteCarloOverride(false);
+        brain().chooseSpellAbilityToPlay();
+        Assert.assertEquals(activity.drainPriorityTimings().get(0).get("timeoutSeconds"), game.getAITimeout());
+    }
 }

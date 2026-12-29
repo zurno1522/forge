@@ -90,7 +90,8 @@ def measure(call, *, staged=False, evidence=False, work=False, clock=None):
             if cutoff <= offset or cutoff != call["firstLimitNanos"]:
                 raise ValueError("incorrect first-pair deadline")
         if work:
-            search_work.validate(call, guarded=guarded, operations=clock in turn_clock.OPERATIONS)
+            search_work.validate(call, guarded=guarded, operations=clock in turn_clock.OPERATIONS,
+                                 research=clock == "research")
             if pair and clock == "shortpair":
                 data = call["evidence"]
                 cap = data["playCap"]

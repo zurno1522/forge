@@ -18,8 +18,9 @@ from schedule import build_schedule, digest, load_json, unique_fields
 from search_report import COUNTERS
 
 CLOCK_POLICIES = {"COMMANDER_PROGRESS_V7": ("reference", "bounded"), "COMMANDER_PROGRESS_V8": ("guarded",),
-                  "COMMANDER_PROGRESS_V9": turn_clock.WORKLOAD, "COMMANDER_PROGRESS_V10": turn_clock.PAIR,
-                  "COMMANDER_PROGRESS_V11": ("operations",), "COMMANDER_PROGRESS_V12": ("minimum200",)}
+                  "COMMANDER_PROGRESS_V9": turn_clock.WORKLOAD_V9, "COMMANDER_PROGRESS_V10": turn_clock.PAIR,
+                  "COMMANDER_PROGRESS_V11": ("operations",), "COMMANDER_PROGRESS_V12": ("minimum200",),
+                  "COMMANDER_PROGRESS_V13": ("research",)}
 WORK = {"COMMANDER_PROGRESS_V6"} | CLOCK_POLICIES.keys()
 AVAILABILITY = {"COMMANDER_PROGRESS_V5"} | WORK
 EVIDENCE = {"COMMANDER_PROGRESS_V4"} | AVAILABILITY
@@ -36,7 +37,7 @@ def count(value):
 
 
 def check_counters(rows, slot, previous, calls, turn, elapsed, staged, evidence=False,
-                   availability=None, work=False, clock=None):
+                   availability=None, work=False, clock=None, sessions=None):
     check_activity(rows, slot)
     current = {}
     fields = {"seat", "priorityCalls", "search"}
@@ -44,6 +45,9 @@ def check_counters(rows, slot, previous, calls, turn, elapsed, staged, evidence=
         fields.add("pickerCalls")
     if availability is not None:
         fields.add("availability")
+    if clock == "research":
+        fields.add("priorityTimings")
+    priority_time = 0
     first_call = len(calls) if clock else 0
     for row in rows:
         seat, search = row["seat"], row["search"]
@@ -65,6 +69,18 @@ def check_counters(rows, slot, previous, calls, turn, elapsed, staged, evidence=
                 delta = totals["priorityCalls"] - prior.get("priorityCalls", 0)
                 search_availability.reconcile(row["availability"], observed, delta, availability[seat],
                                               minimum=clock == "minimum200")
+            if clock == "research":
+                samples = row["priorityTimings"]
+                ceiling = 90 if slot["policies"][seat - 1] == "M" else 5
+                if (not isinstance(samples, list) or len(samples) != delta
+                        or any(not isinstance(s, dict) or s.keys() != {"elapsedNanos", "timeoutSeconds"}
+                               or count(s["timeoutSeconds"]) != ceiling for s in samples)):
+                    raise ValueError("invalid priority timing or ceiling")
+                duration = sum(count(s["elapsedNanos"]) for s in samples)
+                if duration < sum(c["turnClock"]["elapsedNanos"] for c in observed if c["mode"] != "ATTACK"):
+                    raise ValueError("priority time excludes search")
+                priority_time += duration
+                sessions.extend(dict(s, seat=seat, turn=turn) for s in samples)
             if clock in turn_clock.PAIR:
                 for call in observed:
                     eligible = (call["disposition"]["route"] == "MAIN" and call["evidence"]["candidates"] == 2
@@ -73,6 +89,8 @@ def check_counters(rows, slot, previous, calls, turn, elapsed, staged, evidence=
                         raise ValueError("pair deadline disagrees with controller route")
             calls.extend(observed)
         current[seat] = totals
+    if priority_time > elapsed:
+        raise ValueError("priority time exceeds interval")
     if clock and sum(c["turnClock"]["elapsedNanos"] for c in calls[first_call:]) > elapsed:
         raise ValueError("combined controller time exceeds turn interval")
     return current
@@ -85,6 +103,7 @@ def read_progress(path, plan_id, slot, start, terminal=None):
     previous = {}
     last = None
     calls = availability = None
+    sessions = []
     finished = False
     with path.open("rb") as stream:
         for line in stream:
@@ -114,7 +133,7 @@ def read_progress(path, plan_id, slot, start, terminal=None):
             previous = check_counters(row["activity"], slot, previous, calls, turns, now - elapsed,
                                       row["version"] in STAGED,
                                       row["version"] in EVIDENCE, availability, row["version"] in WORK,
-                                      row.get("clockPolicy"))
+                                      row.get("clockPolicy"), sessions)
             elapsed, cost = now, written
             turn, seat = count(row["turn"]), count(row["seat"])
             if row["kind"] == "TURN_BEGAN":
@@ -143,6 +162,8 @@ def read_progress(path, plan_id, slot, start, terminal=None):
             result["pickerTiming"]["turnClock"] = turn_clock.summarize(calls, last["clockPolicy"])
         if last["version"] in WORK:
             result["pickerTiming"]["work"] = search_work.summarize(calls)
+        if last.get("clockPolicy") == "research":
+            result["pickerTiming"]["priorityTimings"] = sessions
         if last.get("clockPolicy") in turn_clock.OPERATIONS:
             result["pickerTiming"]["operations"] = operation_timing.summarize(calls)
         if last["version"] in EVIDENCE:

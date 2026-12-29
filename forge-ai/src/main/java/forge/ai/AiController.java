@@ -1890,6 +1890,8 @@ public class AiController {
 
     private List<SpellAbility> chooseSpellAbilityToPlayNative(final forge.game.phase.PriorityDecisionRequest request) {
         if (benchmarkActivity != null) { benchmarkActivity.priorityCalls++; }
+        final var sessions = benchmarkActivity == null ? null : benchmarkActivity.priorityTimings;
+        final long start = sessions == null ? 0 : System.nanoTime();
         if (actionTracker != null) { actionTracker.abandonPending("SUPERSEDED_BY_NEXT_SELECTION"); }
         final PhaseHandler phase = game.getPhaseHandler();
         final var observation = priorityObservation;
@@ -1904,7 +1906,17 @@ public class AiController {
             if (observer != null) { observer.finish(null, "ERROR"); }
             if (invocation != null) { invocation.threw(failure); }
             throw failure;
-        } finally { if (observation != null) { observation.end(invocation); } }
+        } finally {
+            if (sessions != null) {
+                sessions.add(Map.of("elapsedNanos", System.nanoTime() - start, "timeoutSeconds", priorityTimeoutSeconds()));
+            }
+            if (observation != null) { observation.end(invocation); }
+        }
+    }
+
+    private int priorityTimeoutSeconds() {
+        return benchmarkActivity != null && benchmarkActivity.extendedSession
+                && Boolean.TRUE.equals(flatMcOverride) ? 90 : game.getAITimeout();
     }
 
     private List<SpellAbility> chooseSpellAbilityToPlaySession(final PhaseHandler phase,
@@ -1919,9 +1931,7 @@ public class AiController {
         final FlatMonteCarloPicker.Result previousSearch = lastFlatMcResult;
         decisionRecorder = decision;
         final AITimeoutTracker.SessionKey id = AITimeoutTracker.key(game.getId(), player.getId());
-        final boolean extendedProbe = benchmarkActivity != null && benchmarkActivity.extendedSession
-                && Boolean.TRUE.equals(flatMcOverride);
-        final long timeoutNanos = TimeUnit.SECONDS.toNanos(extendedProbe ? 90 : game.getAITimeout());
+        final long timeoutNanos = TimeUnit.SECONDS.toNanos(priorityTimeoutSeconds());
         AITimeoutTracker.begin(id, timeoutNanos);
         final Object limit = AITimeoutTracker.arm(AITimeoutTracker.deadlineNanos(id, timeoutNanos), false);
         try {
@@ -3028,6 +3038,18 @@ public class AiController {
         private final Map<String, Long> reasons = new TreeMap<>();
 
         private List<PickerTiming> timings;
+        private List<Map<String, Object>> priorityTimings;
+
+        public void measureResearchSessions() {
+            measureWorkload(true);
+            priorityTimings = new ArrayList<>();
+        }
+
+        public List<Map<String, Object>> drainPriorityTimings() {
+            final var rows = List.copyOf(priorityTimings);
+            priorityTimings.clear();
+            return rows;
+        }
         private boolean profileStages, recordEvidence, measureWork;
         private Boolean boundedClock;
         private boolean guarded, workload, extendedSession, operations;
@@ -3108,6 +3130,7 @@ public class AiController {
         }
 
         public void disableTiming() {
+            priorityTimings = null;
             availability = null;
             timings = null;
         }
@@ -3167,7 +3190,9 @@ public class AiController {
     private PickerTiming beginBenchmarkSearch() {
         if (benchmarkActivity == null) { return null; }
         benchmarkActivity.started++;
-        return benchmarkActivity.timings == null ? null : new PickerTiming(
+        if (benchmarkActivity.timings == null) { return null; }
+        if (benchmarkActivity.priorityTimings != null) { return PickerTiming.research(); }
+        return new PickerTiming(
                 benchmarkActivity.profileStages, benchmarkActivity.recordEvidence, benchmarkActivity.measureWork,
                 benchmarkActivity.operations);
     }

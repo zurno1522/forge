@@ -35,6 +35,7 @@ final class SearchEvidence {
         int loops, choices, passes, submissions;
         boolean guarded;
         Boundaries boundaries;
+        List<Map<String, Long>> copiedChoices;
         RolloutGuard.Site stopSite;
 
         Work(long startOffsetNanos) { this.startOffsetNanos = startOffsetNanos; }
@@ -42,6 +43,11 @@ final class SearchEvidence {
         Map<String, Object> snapshot() {
             final Map<String, Object> row = Map.of("startOffsetNanos", startOffsetNanos, "loops", loops,
                     "choices", choices, "passes", passes, "submissions", submissions);
+            if (copiedChoices != null) {
+                final var measured = new LinkedHashMap<>(row);
+                measured.put("copiedChoices", List.copyOf(copiedChoices));
+                return measured;
+            }
             if (!guarded) { return row; }
             final var extended = new LinkedHashMap<>(row);
             extended.put("stopSite", stopSite);
@@ -71,6 +77,7 @@ final class SearchEvidence {
 
     private final boolean measureWork;
     private final boolean operations;
+    boolean measureCopiedChoices;
 
     SearchEvidence(boolean measureWork, boolean operations) {
         this.measureWork = measureWork;
@@ -80,6 +87,7 @@ final class SearchEvidence {
     Work begin(long offset, long start) {
         if (!measureWork || attempts.size() == MAX_ATTEMPTS) { return null; }
         Work work = new Work(offset);
+        if (measureCopiedChoices) { work.copiedChoices = new ArrayList<>(); }
         if (operations) { work.boundaries = new Boundaries(start); }
         return work;
     }

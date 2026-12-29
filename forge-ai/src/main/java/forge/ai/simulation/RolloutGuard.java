@@ -50,16 +50,22 @@ final class RolloutGuard {
     }
 
     List<SpellAbility> choose(PlayerControllerAi controller) {
-        if (work == null || work.boundaries == null) { return controller.chooseSpellAbilityToPlay(); }
+        if (work == null || (work.boundaries == null && work.copiedChoices == null)) { return controller.chooseSpellAbilityToPlay(); }
         return observeChoice(controller.getAi()::copiedWorkerTimeouts, controller::chooseSpellAbilityToPlay);
     }
 
     List<SpellAbility> observeChoice(LongSupplier timeouts, Supplier<List<SpellAbility>> choose) {
         final long before = timeouts.getAsLong();
+        final long start = work.copiedChoices == null ? 0 : System.nanoTime();
         try {
             return choose.get();
         } finally {
-            work.boundaries.workerTimeouts = timeouts.getAsLong() - before;
+            if (work.copiedChoices != null) {
+                work.copiedChoices.add(java.util.Map.of("elapsedNanos", System.nanoTime() - start,
+                        "workerTimeouts", timeouts.getAsLong() - before));
+            } else {
+                work.boundaries.workerTimeouts = timeouts.getAsLong() - before;
+            }
         }
     }
 

@@ -19,6 +19,12 @@ public final class PickerTiming {
     private int rollouts;
     private boolean decided;
 
+    public static PickerTiming research() {
+        final var timing = new PickerTiming(true, true, true);
+        timing.evidence.measureCopiedChoices = true;
+        return timing;
+    }
+
     public PickerTiming() {
         this(false);
     }

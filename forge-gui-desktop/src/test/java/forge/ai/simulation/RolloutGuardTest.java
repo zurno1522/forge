@@ -361,4 +361,21 @@ public class RolloutGuardTest extends FlatMcTestBase {
         Assert.assertEquals(((Map<?, ?>) checks.get(3)).get("offsetNanos"), 31L);
         Assert.assertEquals(work.stopSite, Site.AFTER_ADVANCE);
     }
+
+    @Test
+    public void researchKeepsInterruptedChooserTimeAndOnlyItsOwnWorkerTimeouts() {
+        final var work = PickerTiming.research().evidence.begin(0, 0);
+        final var guard = new RolloutGuard(Long.MAX_VALUE, null, work);
+        final AtomicInteger timeouts = new AtomicInteger(3);
+        Assert.expectThrows(IllegalStateException.class, () -> guard.observeChoice(timeouts::get, () -> {
+            timeouts.incrementAndGet();
+            throw new IllegalStateException("interrupted choice");
+        }));
+        guard.observeChoice(timeouts::get, List::of);
+        Assert.assertEquals(work.copiedChoices.size(), 2);
+        Assert.assertEquals(work.copiedChoices.get(0).get("workerTimeouts").longValue(), 1L);
+        Assert.assertEquals(work.copiedChoices.get(1).get("workerTimeouts").longValue(), 0L);
+        Assert.assertTrue(work.copiedChoices.get(0).get("elapsedNanos") >= 0);
+        Assert.assertFalse(work.snapshot().containsKey("stopSite"));
+    }
 }

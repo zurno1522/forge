@@ -20,11 +20,11 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
     private final Map<Integer, AiController.BenchmarkSearchActivity> activity;
     enum Detail {
         OFF, TURN, SEARCH, STAGES, EVIDENCE, AVAILABILITY, WORK, CLOCK_REFERENCE, CLOCK_BOUNDED, CLOCK_GUARDED,
-        CLOCK_OPERATIONS, CLOCK_MINIMUM200, CLOCK_WORKLOAD, CLOCK_WORKLOAD90, CLOCK_PROJECTED, CLOCK_CARRYOVER, CLOCK_SHORTPAIR;
+        CLOCK_OPERATIONS, CLOCK_MINIMUM200, CLOCK_WORKLOAD, CLOCK_WORKLOAD90, CLOCK_RESEARCH, CLOCK_PROJECTED, CLOCK_CARRYOVER, CLOCK_SHORTPAIR;
 
         boolean workload() { return this == CLOCK_WORKLOAD || this == CLOCK_WORKLOAD90; }
         boolean pair() { return this == CLOCK_PROJECTED || this == CLOCK_CARRYOVER || this == CLOCK_SHORTPAIR; }
-        boolean clock() { return this == CLOCK_MINIMUM200 || this == CLOCK_OPERATIONS || pair() || this == CLOCK_REFERENCE || this == CLOCK_BOUNDED || this == CLOCK_GUARDED || workload(); }
+        boolean clock() { return this == CLOCK_MINIMUM200 || this == CLOCK_OPERATIONS || pair() || this == CLOCK_REFERENCE || this == CLOCK_BOUNDED || this == CLOCK_GUARDED || workload() || this == CLOCK_RESEARCH; }
         boolean availability() { return this == AVAILABILITY || this == WORK || clock(); }
 
         static Detail configured() {
@@ -41,6 +41,7 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
                     case "shortpair" -> CLOCK_SHORTPAIR;
                     case "workload" -> CLOCK_WORKLOAD;
                     case "workload90" -> CLOCK_WORKLOAD90;
+                    case "research" -> CLOCK_RESEARCH;
                     default -> throw new IllegalArgumentException("Unknown benchmark turn clock " + policy);
                 };
             }
@@ -71,7 +72,9 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
         this.planDigest = planDigest;
         this.slot = slot;
         this.activity = activity;
-        if (detail.workload()) {
+        if (detail == Detail.CLOCK_RESEARCH) {
+            activity.values().forEach(AiController.BenchmarkSearchActivity::measureResearchSessions);
+        } else if (detail.workload()) {
             activity.values().forEach(counter -> counter.measureWorkload(detail == Detail.CLOCK_WORKLOAD90));
         } else if (detail == Detail.CLOCK_MINIMUM200) {
             activity.values().forEach(AiController.BenchmarkSearchActivity::trialMinimum200);
@@ -129,11 +132,13 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
             row.put("seat", id);
             row.put("priorityCalls", counter.priorityCalls());
             row.put("search", counter.snapshot());
+            if (detail == Detail.CLOCK_RESEARCH) { row.put("priorityTimings", counter.drainPriorityTimings()); }
             if (timed) { row.put("pickerCalls", counter.drainTimings()); }
             if (detail.availability()) { row.put("availability", counter.drainAvailability()); }
             rows.add(row);
         });
         final String version = switch (detail) {
+            case CLOCK_RESEARCH -> "COMMANDER_PROGRESS_V13";
             case CLOCK_MINIMUM200 -> "COMMANDER_PROGRESS_V12";
             case CLOCK_OPERATIONS -> "COMMANDER_PROGRESS_V11";
             case CLOCK_PROJECTED, CLOCK_CARRYOVER, CLOCK_SHORTPAIR -> "COMMANDER_PROGRESS_V10";

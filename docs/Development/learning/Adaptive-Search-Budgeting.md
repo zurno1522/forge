@@ -3662,3 +3662,40 @@ All seven turn analysis tests passed. Ordinary behavior is intact.
 3. Retain ST5e.5d.4 and ST5e.5e with ST74.4 for consistency
    on live positions and independent validation. The midpoint
    remains deferred.
+
+### ST5f · Research timing across games
+
+**Owner selection under F4-E4-T5.** Prefer complete searches for
+research. Keep gameplay and evaluation defaults unchanged. Use
+the existing workload90 behavior without local decision, extension,
+rollout or cumulative turn cutoffs. Keep finite rollouts, pruning,
+legality and memory checks. Retain 90 s focal priority, normal
+opponent priority, the 2 s copied AI ceiling and 900/960 s game
+and process safeguards. Treat 1,500/3,000/4,000 ms as comparison
+thresholds only. Preserve end-step scaling.
+
+1. ST5f.1 selected. Extend the opt-in workload diagnostics with
+   per-seat priority durations and per-attempt copied follow-up
+   selection times and worker timeout counts. Verify new progress
+   independently of V9 and preserve older reports.
+2. ST5f.2 selected. Reconcile across development games. Retain
+   assignment, timing distributions, observed threshold crossings,
+   interrupted and incomplete records and safety ceilings separately.
+   Verify on two serial ST68 Doctor assignments 1/1 and 3/3 with
+   fresh homes, one build, 1 GiB heap and no retry. Stop on
+   unverified exit or bad evidence. No settings change from two games.
+3. ST4e remains next for copied-action failures. ST5e.4c.6 is
+   deferred until a bounded comparison resumes. ST5e.5d.4 and
+   ST5e.5e retain consistency work. ST5f.3 planned for matched
+   comparisons across strategies after reliability review. Control
+   opponent policy, seat, deck and seed. Separate heuristic candidate
+   omissions from deadline effects, executed overrides and wins.
+   A timing difference alone cannot explain deck strength.
+
+**ST5f.1 complete for instrumentation.** [V13 diagnostics](../../../tools/commander-benchmark/README.md#research-timing-with-no-local-search-cutoffs)
+time priority entries and explicit copied follow-up choices.
+The reader checks seat ceilings, per-turn counts, and nested
+elapsed time. All 96 targeted Java tests and six workload reader
+tests passed. Review retained V9 separately. A worker timeout
+count identifies a wait during a chooser, without inferring
+which deadline expired. ST5f.2 owns live reconciliation.

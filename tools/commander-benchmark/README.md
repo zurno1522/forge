@@ -1091,3 +1091,21 @@ The ordinary extended limits are 1,500 and 3,000 ms. End-step
 scaling and the remaining controller and AI balances still apply.
 The report groups games by decision setting and keeps throughput
 descriptive. Inspect the assignment breakdown before pooling counts.
+
+### Research timing with no local search cutoffs
+
+For new development research use `-Dforge.benchmark.turnClock=research`
+as the sole turn clock option. Use the workload90 safeguards above.
+Set gameSeconds to 900 and wallSeconds to 960 before freezing the
+plan. Omit decisionMs and turnMs overrides. Use fresh output and
+home directories. This mode enables V13 progress and inherits the
+finite search and priority rules of workload90. V9 remains readable.
+
+`progress_report.py` includes `pickerTiming.priorityTimings` for
+original priority entries, including passes and heuristic work,
+by seat and global turn. Each attempt's `work.copiedChoices` records
+elapsed time and worker timeout counts around explicit simulated
+follow-up decisions, including interrupted calls. A worker timeout
+can occur before the copied game's nominal two-second ceiling.
+These measurements overlap. Never add a picker to its enclosing
+priority duration or a copied choice to its rollout.

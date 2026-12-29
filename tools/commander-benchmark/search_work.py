@@ -37,11 +37,13 @@ def check_stop(call, attempt, index, end):
             raise ValueError("first stop disagrees with picker gate")
 
 
-def validate(call, *, guarded=False, operations=False):
+def validate(call, *, guarded=False, operations=False, research=False):
     evidence = call["evidence"]
     fields = FIELDS | {"stopSite"} if guarded else FIELDS
     if operations:
         fields |= {"checks", "checksTruncated"}
+    if research:
+        fields = fields | {"copiedChoices"}
     previous_end = 0
     for i, attempt in enumerate(evidence["attempts"]):
         data = attempt["work"]
@@ -49,6 +51,13 @@ def validate(call, *, guarded=False, operations=False):
                 or any(type(data[key]) is not int or not 0 <= data[key] < 2**63 for key in FIELDS)):
             raise ValueError("invalid follow-up work")
         offset, loops, choices = data["startOffsetNanos"], data["loops"], data["choices"]
+        if research:
+            samples = data["copiedChoices"]
+            if (not isinstance(samples, list) or len(samples) != choices
+                    or any(not isinstance(s, dict) or s.keys() != {"elapsedNanos", "workerTimeouts"}
+                           or any(type(n) is not int or not 0 <= n < 2**63 for n in s.values()) for s in samples)
+                    or sum(s["elapsedNanos"] for s in samples) > attempt["nanos"]):
+                raise ValueError("copied timing disagrees with attempt")
         passes, submitted = data["passes"], data["submissions"]
         # An exception can leave the final chooser without a return.
         missing = choices - passes - submitted

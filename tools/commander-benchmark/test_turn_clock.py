@@ -453,3 +453,34 @@ class WorkloadProgressTest(unittest.TestCase):
         check_profile([call], profile, "workload90")
         with self.assertRaisesRegex(ValueError, "registered profile"):
             check_profile([dict(call, requestedNanos=0)], profile, "workload90")
+
+    def research_rows(self):
+        rows = self.workload_rows()
+        for row in rows:
+            row.update(version="COMMANDER_PROGRESS_V13", clockPolicy="research")
+            for seat in row["activity"]:
+                seat["priorityTimings"] = [dict(elapsedNanos=24, timeoutSeconds=90) for _ in seat["pickerCalls"]]
+                for call in seat["pickerCalls"]:
+                    first, second = call["evidence"]["attempts"]
+                    first["work"]["copiedChoices"] = []
+                    second["work"].update(loops=1, choices=1, passes=1,
+                                          copiedChoices=[dict(elapsedNanos=5, workerTimeouts=0)])
+        return rows
+
+    def test_research_preserves_priority_turns_and_requires_each_copied_choice(self):
+        rows = self.research_rows()
+        result = timing_report(rows)
+        self.assertEqual([s["turn"] for s in result["priorityTimings"]], [1, 1, 1, 1, 2, 2])
+        work = rows[1]["activity"][0]["pickerCalls"][0]["evidence"]["attempts"][1]["work"]
+        for bad in ([], [dict(elapsedNanos=99, workerTimeouts=0)], [dict(elapsedNanos=5, workerTimeouts=True)]):
+            work["copiedChoices"] = bad
+            with self.assertRaisesRegex(ValueError, "copied timing"):
+                timing_report(rows)
+
+    def test_research_rejects_missing_misconfigured_or_impossible_priority_times(self):
+        for samples in ([], [dict(elapsedNanos=24, timeoutSeconds=5)],
+                        [dict(elapsedNanos=23, timeoutSeconds=90)], [dict(elapsedNanos=100, timeoutSeconds=90)]):
+            rows = self.research_rows()
+            rows[-1]["activity"][0]["priorityTimings"] = samples
+            with self.assertRaisesRegex(ValueError, "priority"):
+                timing_report(rows)

@@ -7,7 +7,8 @@ PAIR = ("projected", "carryover", "shortpair")
 OPERATIONS = ("operations", "minimum200")
 MINIMUM_NANOS = 200_000_000
 BOUNDED = ("bounded", "guarded", *OPERATIONS, *PAIR)
-WORKLOAD = ("workload", "workload90")
+WORKLOAD_V9 = ("workload", "workload90")
+WORKLOAD = (*WORKLOAD_V9, "research")
 FIELDS = {"turnBudgetNanos", "remainingNanos", "elapsedNanos", "chargedNanos"}
 
 
