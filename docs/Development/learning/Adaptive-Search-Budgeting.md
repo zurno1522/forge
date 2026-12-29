@@ -4128,3 +4128,42 @@ For equal ceilings, require a separate registration and progress
 contract before ST5f.3d. For the existing clock, keep the combined
 policy and time interpretation and verify the pilot plan before
 launch. ST5f.3e retains the separate candidate-coverage question.
+
+**ST5f.3e.1 selected while ST5f.3c.2 is pending.** Audit candidate
+omissions on fixed MAIN positions independently of the research
+clock. Use native spell enumeration and separate copies to prove
+which alternatives actually cast from the same state. Trace admission
+through approved-play deduplication, discovery and the configured
+width. Start with printed and granted Think Twice flashback on the
+same card. Check both orders and an equivalent repeat. Preserve
+production budgets, existing scoring and the ability of the engine
+to reject an invalid action. Confirm any omission before treating
+it as a bug. A picker fixture alone cannot establish the frequency
+of a failure in a live pod.
+
+**ST5f.3e.1 finding and reprioritization.** The native spell list
+and alternative-cost expansion both retained two legal flashbacks
+with identical descriptions. In separate game copies they spent
+three and two mana respectively. The approved list collapsed to
+one even before applying a width cap. The same text-only identity
+also gates extras. Assign ST5f.3e.1a immediately to preserve distinct
+flashback payments at both boundaries while merging repeated copies
+of the same payment. Keep targeting and search widths unchanged.
+ST5f.3e.2 will check genuine width omissions separately.
+
+**ST5f.3e.1 and .1a complete on flashback.** Approved and discovery
+keys now include the same flashback cost representation used by
+GameSimulator. Both native regressions failed on the prior picker
+with only one candidate. The corrected picker kept both payments
+in either input order, merged the repeated payment and scored both
+options using one discovery slot. The 127-test Java gate passed,
+including existing scenario, payment, timing and controller tests.
+
+**Review.** This corrects an omission after candidate collection.
+It cannot prove that a particular historical controller offered both
+costs. Keep ST4e.5a distinct for copied lookup failures. No change
+to grants, mana rules or deadlines. Record PR-026 for upstream review.
+ST5f.3e.2 is next because diversification applies a width limit
+before the picker removes repeats. Verify equivalent activations,
+different targets and distinct spells under two widths. Guard the
+heuristic choice and check that widening still admits a new option.

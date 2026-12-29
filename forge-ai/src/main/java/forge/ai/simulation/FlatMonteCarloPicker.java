@@ -1010,19 +1010,12 @@ public final class FlatMonteCarloPicker {
         return Math.max(cfg.maxPlayoutPlays, Math.min(cfg.comboPlayoutPlays, spells + 2));
     }
 
-    /**
-     * Drops plays that are the same as an earlier one: same card name, same ability text and same targets, like two
-     * copies of a permanent with an activated ability. (Identical cards in hand are already merged by the heuristics.)
-     * Playing either gives the same result, so sampling both only wastes the time budget. The order is kept.
-     */
+    /** Keep the first representative of each play, including distinct flashback payments and chosen targets. */
     public static List<SpellAbility> dedupePlays(final List<SpellAbility> plays) {
         final List<SpellAbility> unique = new ArrayList<>(plays.size());
-        final Set<String> seen = new HashSet<>();
+        final Set<PlayKey> seen = new HashSet<>();
         for (final SpellAbility sa : plays) {
-            final Card host = sa.getHostCard();
-            final String key = (host == null ? "" : host.getName()) + "|" + sa.getDescription() + "|"
-                    + (sa.usesTargeting() ? String.valueOf(sa.getTargets()) : "");
-            if (seen.add(key)) {
+            if (seen.add(playKey(sa, true))) {
                 unique.add(sa);
             }
         }
@@ -1063,17 +1056,17 @@ public final class FlatMonteCarloPicker {
         FlatMonteCarloStats.noteTargetVariants(cfg.targetVariants - variantsLeft);
         // Plays the heuristics did not approve, found by discovery: they come last and are limited in number.
         int extrasLeft = cfg.extraCandidates;
-        final Set<String> seen = new HashSet<>();
+        final Set<PlayKey> seen = new HashSet<>();
         for (final Candidate c : cands) {
             if (!c.isHold()) {
-                seen.add(playKey(c.sa));
+                seen.add(playKey(c.sa, false));
             }
         }
         for (final SpellAbility sa : extras) {
             if (extrasLeft <= 0) {
                 break;
             }
-            if (!seen.add(playKey(sa))) {
+            if (!seen.add(playKey(sa, false))) {
                 continue;
             }
             GameObject target = null;
@@ -1145,9 +1138,15 @@ public final class FlatMonteCarloPicker {
         return cands;
     }
 
-    private static String playKey(final SpellAbility sa) {
+    private record PlayKey(String name, String description, String flashbackCost, String targets) {}
+
+    private static PlayKey playKey(final SpellAbility sa, final boolean includeTargets) {
         final Card host = sa.getHostCard();
-        return (host == null ? "" : host.getName()) + "|" + sa.getDescription();
+        // Printed and granted flashback can have identical text. Match GameSimulator's cost comparison.
+        final String cost = sa.isFlashback() ? sa.getPayCosts().toSimpleString() : null;
+        // Discovery assigns targets after checking for duplicates.
+        final String targets = includeTargets && sa.usesTargeting() ? String.valueOf(sa.getTargets()) : null;
+        return new PlayKey(host == null ? "" : host.getName(), sa.getDescription(), cost, targets);
     }
 
     /** What a play is for, for keeping the candidates varied and for deciding what discovery may add. */

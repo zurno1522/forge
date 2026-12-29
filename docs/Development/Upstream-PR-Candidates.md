@@ -29,6 +29,7 @@ PR-001/002/006 historical review and upstream validation: **2026-11-14**, upstre
 | PR-022 | Preserve face-down exile visibility when copying games | Reproduced and fixed locally during ST37. | Check current upstream copier and foretell changes before proposing. |
 | PR-024 | Refresh stale defender ratings across simulated resolution | Native AI target selection and stale attack reproduced locally. | Review upstream status and cache scope before proposing. |
 | PR-025 | Reuse a land entry answer within one AI land choice | Disposable prototype reduced repeat computations on fixed hands. | Performance candidate pending broader fidelity, timing and upstream review. |
+| PR-026 | Preserve different flashback payments during Monte Carlo candidate selection | Reproduced and corrected locally on Think Twice. | Recheck upstream picker changes and PR-002 separately. |
 
 ## PR-001: temporary grants and expiry in copied games
 
@@ -621,3 +622,17 @@ boards and verify replacement and static-effect side effects.
 Cover multiple faces, play from other zones, different objects
 sharing a name and conditions that change between choices.
 Do not cache across calls or change projected future land rules.
+
+## PR-026 — Flashback payments during Monte Carlo candidate selection
+
+The printed and Snapcaster-granted flashbacks on Think Twice both say
+"Draw a card." With three Islands available, both options can be cast
+and leave different amounts of mana behind. The picker dropped the
+second payment when merging approved options and when comparing a
+discovered option against an approved one. The shared play key now
+uses the same cost representation as the copied flashback lookup.
+PR-002 covers a later step, applying the chosen cost in the copy.
+
+The two FlatMonteCarloCandidateTest regressions failed on the prior
+picker and passed locally with the change. Verify against current
+upstream before proposing a fix. No card script change required.
