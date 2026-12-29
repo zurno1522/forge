@@ -4037,3 +4037,63 @@ the control time allowance and evidence available for each arm
 before any rollout of these schedules. Define what is identifiable
 with the present research setup. Assign any changes to the clock
 or evidence contract separately before live work.
+
+**ST5f.3b complete for offline design.** V1 schedules pair H/M by
+deck, seed and absolute seating. For a given focal deck, all three
+opponents stay heuristic in both arms. Repeat the comparison with a
+different focal deck before contrasting within-deck effects. Comparing
+the Doctor's raw win rate with Atarka's changes deck, seat and policy
+assignment together. One deck per strategy cannot identify a general
+archetype effect.
+
+**Clock audit.** The parent passes only the Monte Carlo seat, zero
+for an all-heuristic control. The child sets the override accordingly.
+Research enables extended sessions for every controller but
+`AiController.priorityTimeoutSeconds()` returns 90 only for an
+explicitly enabled Monte Carlo seat. The control has five seconds at
+every seat. Nested evaluations inherit the tighter armed or session
+deadline. Recorded ceiling, elapsed duration and reported expiry
+are different facts.
+
+| Progress | Assignment | Doctor priorities past 5 s / observed | Longest opponent priority |
+| --- | --- | ---: | ---: |
+| V13 | 1/1 | 3 / 366 | 0.56 s |
+| V13 | 3/3 | 4 / 425 | 0.36 s |
+| V14 | 0/0 | 7 / 411 | 2.26 s |
+| V14 | 2/2 | 16 / 461 | 2.13 s |
+| V15 | 4/0 | 1 / 445 | 0.59 s |
+
+All five observations are candidate games. Opponents cannot serve
+as the control for the Doctor. No control response or lost action
+can be inferred by cutting a recorded duration at five seconds.
+
+**Comparison contract.**
+
+* Register a single build, inspected printings, host limits, policies
+  and ceilings before either arm. Use distinct homes. Keep the same
+  opponents, launch order within each pair and game/process limits.
+  Report actual starts and any mismatch. No outcome-based replacement.
+* Keep assigned, missing, timed out, failed, abandoned and verified
+  counts for each arm and for pairs. Preserve incomplete timing
+  separately. Count wins by focal seat, retaining draws and missing
+  outcomes. Compare within each seed block before aggregating.
+* Use original priority timings for each seat in both arms. Only M
+  has search comparisons, candidate counts, copied failures and
+  override dispositions. A bypass or empty list does not enumerate
+  legal actions. A submitted play does not establish resolution.
+  After paths diverge, matching turn and call numbers cannot establish
+  decision consistency. ST5e.5d.4 retains position-level replication.
+
+**Review and next work.** The existing research reader accepts
+candidate slots only. ST5f.3c owns a paired reader with identical
+runtime checks, separate arm-specific ceilings and validation of
+missing evidence. ST5f.3d owns a small matched development check
+after the clock decision and reader verification. Preserve the
+current research profile. An equal-time comparison needs a separate
+opt-in contract identifying the focal seat independently of policy,
+verified at registration and in progress. With the present clocks,
+label the contrast as the combined effect of policy and time.
+Changing the control allocation requires the owner's direction.
+ST5f.3e owns attribution of candidate omissions on fixed positions
+where legal alternatives are independently available. Retain
+ST4e.5a if a lookup failure recurs. No broad campaign selected.
