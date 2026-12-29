@@ -115,7 +115,7 @@ def load_run(root):
 
 
 def report(assignments):
-    family, host = None, None
+    family, host, version = None, None, None
     roots, games, complete, seen = {}, [], [], set()
     for root, key in assignments:
         root = Path(root).resolve()
@@ -148,6 +148,10 @@ def report(assignments):
         if game["status"] == "NORMAL" and not (progress and progress["finalSearchVerified"]):
             raise ValueError("normal game lacks final research timing")
         if progress and progress["lastSnapshot"]:
+            observed_version = progress["lastSnapshot"]["version"]
+            if version is not None and version != observed_version:
+                raise ValueError("different research progress versions")
+            version = observed_version
             timing = progress["pickerTiming"]
             row.update(workerWaits=worker_waits(timing), progressSha256=progress["progressSha256"], turnsObserved=progress["turnsObserved"],
                        partialTailBytes=progress["partialTailBytes"], finalSearchVerified=progress["finalSearchVerified"],
@@ -157,6 +161,7 @@ def report(assignments):
     if not games:
         raise ValueError("no assignments")
     return dict(version="COMMANDER_RESEARCH_TIMING_V1", familyDigest=family, host=host,
+                **({"progressVersion": version} if version == "COMMANDER_PROGRESS_V14" else {}),
                 pastPriorGameLimit=sum(g["process"]["match"] > 180 for g in games if g["finalSearchVerified"]),
                 pastPriorProcessLimit=sum(g["process"]["wall"] > 240 for g in games if "process" in g),
                 gameSeconds=900, wallSeconds=960, copiedAiCeilingSeconds=2,

@@ -81,6 +81,18 @@ def validate(call, *, guarded=False, operations=False, research=False):
             operation_timing.validate(call, attempt, i, STOP_SITES)
 
 
+def check_copied_timeouts(call):
+    """V14 stops the attempt before using a timed-out follow-up as a play or pass."""
+    for attempt in call["evidence"]["attempts"]:
+        work = attempt["work"]
+        samples = work["copiedChoices"]
+        if any(s["workerTimeouts"] for s in samples):
+            if (attempt["scored"] or not samples[-1]["workerTimeouts"]
+                    or any(s["workerTimeouts"] for s in samples[:-1])
+                    or work["choices"] != work["passes"] + work["submissions"] + 1):
+                raise ValueError("copied timeout contributed a choice or score")
+
+
 def summarize(calls):
     groups = defaultdict(list)
     for call in calls:

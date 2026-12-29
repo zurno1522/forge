@@ -1099,8 +1099,11 @@ For new development research use `-Dforge.benchmark.turnClock=research`
 as the sole turn clock option. Use the workload90 safeguards above.
 Set gameSeconds to 900 and wallSeconds to 960 before freezing the
 plan. Omit decisionMs and turnMs overrides. Use fresh output and
-home directories. This mode enables V13 progress and inherits the
-finite search and priority rules of workload90. V9 remains readable.
+home directories. This mode enables V14 progress and inherits the
+finite search and priority rules of workload90. V9 and V13 remain readable.
+V14 rejects a rollout when a copied choice reports a worker wait
+timeout. It retains elapsed time and the failed attempt. V13 allowed
+such attempts to score. Review the two versions separately.
 
 `progress_report.py` includes `pickerTiming.priorityTimings` for
 original priority entries, including passes and heuristic work,

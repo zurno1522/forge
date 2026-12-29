@@ -3762,3 +3762,46 @@ The setup check launched no additional games. The local commands
 use one JVM home per prepared directory. Preserve the separate
 home and host details of each series. Continue with ST4e, including
 the scored worker timeout from ST5f.2.
+
+### ST4e · Copied action reliability
+
+**Selected under F4-E4-T5.** Keep continuous research timing and
+all ST5f safety limits. No budget, ordinary gameplay or training
+changes. Work in order, with a separate review per increment.
+
+1. ST4e.1. A timed-out worker can return an empty list to the
+   simulated chooser. The V13 turn 21 sample recorded two passes
+   and a submission across three choices. The first choice had
+   a worker timeout. Its intended play is unknowable. Stop a new
+   research sample on this signal before interpreting a return
+   as a pass or submitting an action. Keep the duration, exclude
+   the score and verify both ordinary passes and interrupted
+   choices. Preserve V13 historical evidence and check new data
+   under a separate version.
+2. ST4e.2. Distinguish heuristic revalidation and target rejection
+   from copied lookup and payment or play failures. Exercise
+   controlled failures at the actual application boundary. Keep
+   causes local to each attempt and live execution separate.
+3. ST4e.3. Verify both changes with the other two original ST68
+   development assignments 0/0 and 2/2. Run serially in isolated
+   homes on the same build with the 90/900/960 s research settings,
+   1 GiB heap and no retries. Stop on invalid evidence or uncertain
+   exit. Report worker waits and application failures even if a
+   game finishes. Keep these measurements separate from V13.
+
+**ST4e.1 complete for reported worker wait timeouts.** V14 rejects
+the affected attempt before recording a pass, submitting a play or
+using a score. The guard applies even without a writable trace.
+A genuine empty response still passes. A thrown exception retains
+precedence. The original invalid-candidate and fallback rules
+apply. V13 remains readable and its two-game report reproduced
+byte for byte. V14 rejects a score, further choices or a counted
+pass after the timeout. All 97 focused Java and 11 focused
+reader tests passed.
+
+**Review.** The signal counts a TimeoutException at the waiting
+controller. A cooperative evaluation expiry can return a partial
+list before that wait expires. Track this separately under ST4e.4
+and verify it independently of worker waits and outer priority
+expiry. No claim about how the earlier game would have played.
+Continue ST4e.2 before the fresh study.

@@ -24,6 +24,14 @@ final class RolloutGuard {
         }
     }
 
+    /** A copied worker wait expired. The resulting empty list cannot establish a pass. */
+    static final class CopiedTimeout extends RuntimeException {
+        private static final long serialVersionUID = 1L;
+
+        CopiedTimeout() { super("copied worker timeout", null, false, false); }
+    }
+
+    private final boolean rejectCopiedTimeouts;
     private final long deadline;
     private final ToLongFunction<Site> clock;
     final SearchEvidence.Work work;
@@ -35,6 +43,12 @@ final class RolloutGuard {
     }
 
     RolloutGuard(long deadline, ToLongFunction<Site> clock, SearchEvidence.Work work, int choicesLeft) {
+        this(deadline, clock, work, choicesLeft, false);
+    }
+
+    RolloutGuard(long deadline, ToLongFunction<Site> clock, SearchEvidence.Work work, int choicesLeft,
+                 boolean rejectCopiedTimeouts) {
+        this.rejectCopiedTimeouts = rejectCopiedTimeouts;
         this.choicesLeft = choicesLeft;
         this.deadline = deadline;
         this.clock = clock;
@@ -50,23 +64,30 @@ final class RolloutGuard {
     }
 
     List<SpellAbility> choose(PlayerControllerAi controller) {
-        if (work == null || (work.boundaries == null && work.copiedChoices == null)) { return controller.chooseSpellAbilityToPlay(); }
+        if (!rejectCopiedTimeouts && (work == null || (work.boundaries == null && work.copiedChoices == null))) { return controller.chooseSpellAbilityToPlay(); }
         return observeChoice(controller.getAi()::copiedWorkerTimeouts, controller::chooseSpellAbilityToPlay);
     }
 
     List<SpellAbility> observeChoice(LongSupplier timeouts, Supplier<List<SpellAbility>> choose) {
         final long before = timeouts.getAsLong();
-        final long start = work.copiedChoices == null ? 0 : System.nanoTime();
+        final boolean measured = work != null && work.copiedChoices != null;
+        final long start = measured ? System.nanoTime() : 0;
+        final List<SpellAbility> result;
+        final long waits;
         try {
-            return choose.get();
+            result = choose.get();
         } finally {
-            if (work.copiedChoices != null) {
+            waits = timeouts.getAsLong() - before;
+            if (measured) {
                 work.copiedChoices.add(java.util.Map.of("elapsedNanos", System.nanoTime() - start,
-                        "workerTimeouts", timeouts.getAsLong() - before));
-            } else {
-                work.boundaries.workerTimeouts = timeouts.getAsLong() - before;
+                        "workerTimeouts", waits));
+            } else if (work != null && work.boundaries != null) {
+                work.boundaries.workerTimeouts = waits;
             }
         }
+        // Preserve a thrown failure, including an enclosing AI deadline. Never throw from finally.
+        if (rejectCopiedTimeouts && waits > 0) { throw new CopiedTimeout(); }
+        return result;
     }
 
     private void observe(Site site, long now) {

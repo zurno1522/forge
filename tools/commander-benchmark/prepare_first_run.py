@@ -153,7 +153,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="a new directory for this development replay")
     parser.add_argument("--research", action="store_true",
-                        help="prepare the Doctor challenge with V13 timing and 900/960 s watchdogs")
+                        help="prepare the Doctor challenge with V14 timing and 900/960 s watchdogs")
     args = parser.parse_args()
     try:
         prepare(args.directory.resolve(), research=args.research)

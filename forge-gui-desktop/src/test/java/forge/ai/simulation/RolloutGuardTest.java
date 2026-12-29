@@ -378,4 +378,33 @@ public class RolloutGuardTest extends FlatMcTestBase {
         Assert.assertTrue(work.copiedChoices.get(0).get("elapsedNanos") >= 0);
         Assert.assertFalse(work.snapshot().containsKey("stopSite"));
     }
+
+    @Test
+    public void researchRejectsAWorkerTimeoutBeforePassOrPlayEvenWithoutRecording() {
+        final var work = PickerTiming.research().evidence.begin(0, 0);
+        final AtomicInteger timeouts = new AtomicInteger(3);
+        final var plays = bears();
+        for (final var trace : new SearchEvidence.Work[] {work, null}) {
+            final var guard = new RolloutGuard(Long.MAX_VALUE, null, trace, 4, true);
+            Assert.assertTrue(guard.observeChoice(timeouts::get, List::of).isEmpty());
+            Assert.expectThrows(RolloutGuard.CopiedTimeout.class, () ->
+                    guard.observeChoice(timeouts::get, () -> {
+                        timeouts.incrementAndGet();
+                        return List.of();
+                    }));
+            Assert.expectThrows(RolloutGuard.CopiedTimeout.class, () ->
+                    guard.observeChoice(timeouts::get, () -> {
+                        timeouts.incrementAndGet();
+                        return plays;
+                    }));
+            Assert.assertSame(guard.observeChoice(timeouts::get, () -> plays), plays);
+        }
+        Assert.assertEquals(work.copiedChoices.stream().map(s -> s.get("workerTimeouts")).toList(),
+                List.of(0L, 1L, 1L, 0L));
+        final var ordinary = new RolloutGuard(Long.MAX_VALUE, null, null);
+        Assert.assertTrue(ordinary.observeChoice(timeouts::get, () -> {
+            timeouts.incrementAndGet();
+            return List.of();
+        }).isEmpty());
+    }
 }

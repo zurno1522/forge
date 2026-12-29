@@ -484,3 +484,21 @@ class WorkloadProgressTest(unittest.TestCase):
             rows[-1]["activity"][0]["priorityTimings"] = samples
             with self.assertRaisesRegex(ValueError, "priority"):
                 timing_report(rows)
+
+    def test_research_timeout_ends_the_sample_without_synthesizing_a_pass_or_score(self):
+        rows = self.research_rows()
+        attempt = rows[1]["activity"][0]["pickerCalls"][0]["evidence"]["attempts"][1]
+        work = attempt["work"]
+        work["copiedChoices"][0]["workerTimeouts"] = 1
+        self.assertEqual(timing_report(rows)["comparisons"]["counts"]["PAIRED"], 6)
+        for row in rows:
+            row["version"] = "COMMANDER_PROGRESS_V14"
+        with self.assertRaisesRegex(ValueError, "copied timeout"):
+            timing_report(rows)
+        attempt["scored"] = False
+        with self.assertRaisesRegex(ValueError, "copied timeout"):
+            timing_report(rows)
+        work["passes"] = 0
+        result = timing_report(rows)
+        self.assertEqual(result["comparisons"]["counts"], {"PAIRED": 5, "NO_LIVE_PAIR": 1})
+        self.assertEqual(result["turnClock"]["elapsedNanos"], 144)

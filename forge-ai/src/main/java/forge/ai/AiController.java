@@ -2809,6 +2809,7 @@ public class AiController {
         }
         final long left = cfg.turnBudgetNanos - flatMcTurnSpentNanos;
         if (benchmarkActivity != null && benchmarkActivity.workload) {
+            cfg.rejectCopiedTimeouts = benchmarkActivity.research;
             cfg.turnClock = FlatMonteCarloPicker.TurnClock.workload(cfg.turnBudgetNanos, left);
             return cfg;
         }
@@ -3042,6 +3043,7 @@ public class AiController {
 
         public void measureResearchSessions() {
             measureWorkload(true);
+            research = true;
             priorityTimings = new ArrayList<>();
         }
 
@@ -3052,7 +3054,7 @@ public class AiController {
         }
         private boolean profileStages, recordEvidence, measureWork;
         private Boolean boundedClock;
-        private boolean guarded, workload, extendedSession, operations;
+        private boolean guarded, workload, extendedSession, operations, research;
 
         private FlatMonteCarloPicker.PairPolicy pairPolicy;
         private boolean minimum200;
