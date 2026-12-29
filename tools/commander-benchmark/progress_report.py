@@ -81,9 +81,8 @@ def check_counters(rows, slot, previous, calls, turn, elapsed, staged, evidence=
                     raise ValueError("priority time excludes search")
                 priority_time += duration
                 sessions.extend(dict(s, seat=seat, turn=turn) for s in samples)
-            if strict_copies:
                 for call in observed:
-                    search_work.check_copied_timeouts(call)
+                    search_work.check_research_attempts(call, strict_copies)
             if clock in turn_clock.PAIR:
                 for call in observed:
                     eligible = (call["disposition"]["route"] == "MAIN" and call["evidence"]["candidates"] == 2

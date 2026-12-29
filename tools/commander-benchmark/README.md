@@ -1105,6 +1105,16 @@ V14 rejects a rollout when a copied choice reports a worker wait
 timeout. It retains elapsed time and the failed attempt. V13 allowed
 such attempts to score. Review the two versions separately.
 
+For V14, each unscored attempt includes `work.failure`. The report
+lists these under each game's `failedSamples`. Calls start at one,
+rounds and candidate indices at zero. Revalidation or target setup
+can fail before the copy. Copied ability lookup includes incompatible
+casting choices. Copied target checks, payment and other play
+rejections are separate. Use the disposition to check whether the
+controller submitted a live play and how that went. An unsuccessful
+simulation alone does not imply a failed live play. V13 cannot
+attribute these causes.
+
 `progress_report.py` includes `pickerTiming.priorityTimings` for
 original priority entries, including passes and heuristic work,
 by seat and global turn. Each attempt's `work.copiedChoices` records

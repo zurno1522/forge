@@ -47,7 +47,10 @@ def validate(call, *, guarded=False, operations=False, research=False):
     previous_end = 0
     for i, attempt in enumerate(evidence["attempts"]):
         data = attempt["work"]
-        if (not isinstance(data, dict) or data.keys() != fields
+        expected = fields
+        if research and isinstance(data, dict) and "failure" in data:
+            expected = fields | {"failure"}
+        if (not isinstance(data, dict) or data.keys() != expected
                 or any(type(data[key]) is not int or not 0 <= data[key] < 2**63 for key in FIELDS)):
             raise ValueError("invalid follow-up work")
         offset, loops, choices = data["startOffsetNanos"], data["loops"], data["choices"]
@@ -81,16 +84,41 @@ def validate(call, *, guarded=False, operations=False, research=False):
             operation_timing.validate(call, attempt, i, STOP_SITES)
 
 
-def check_copied_timeouts(call):
-    """V14 stops the attempt before using a timed-out follow-up as a play or pass."""
-    for attempt in call["evidence"]["attempts"]:
+PRE_APPLICATION = {"REVALIDATION_FAILED", "TARGET_FAILED"}
+APPLICATION = {"ABILITY_NOT_FOUND", "LAND_INELIGIBLE", "COPIED_TARGETS", "PAYMENT_FAILED", "PLAY_REJECTED"}
+FAILURES = PRE_APPLICATION | APPLICATION | {"NO_COMBAT", "ATTACK_MAP", "ADVANCE", "ERROR",
+                                          "COPIED_WORKER_TIMEOUT", "NO_SCORE"}
+
+
+def check_research_attempts(call, strict):
+    """Only V14 rejects copied worker waits and records attempt-local failure reasons."""
+    for index, attempt in enumerate(call["evidence"]["attempts"]):
         work = attempt["work"]
+        if not strict or attempt["scored"]:
+            if "failure" in work:
+                raise ValueError("unexpected research failure")
+            if not strict:
+                continue
         samples = work["copiedChoices"]
-        if any(s["workerTimeouts"] for s in samples):
-            if (attempt["scored"] or not samples[-1]["workerTimeouts"]
-                    or any(s["workerTimeouts"] for s in samples[:-1])
-                    or work["choices"] != work["passes"] + work["submissions"] + 1):
-                raise ValueError("copied timeout contributed a choice or score")
+        waits = any(s["workerTimeouts"] for s in samples)
+        if waits and (attempt["scored"] or not samples[-1]["workerTimeouts"]
+                      or any(s["workerTimeouts"] for s in samples[:-1])
+                      or work["choices"] != work["passes"] + work["submissions"] + 1):
+            raise ValueError("copied timeout contributed a choice or score")
+        if attempt["scored"]:
+            continue
+        reason = work.get("failure")
+        if (not isinstance(reason, str) or reason not in FAILURES
+                or (reason == "COPIED_WORKER_TIMEOUT" and not waits)
+                or (waits and reason not in {"COPIED_WORKER_TIMEOUT", "ERROR"})
+                or (reason in PRE_APPLICATION | APPLICATION and work["loops"])
+                or (reason in {"NO_COMBAT", "ATTACK_MAP"} and call["mode"] != "ATTACK")
+                or (reason == "ADVANCE" and call["mode"] != "END_STEP")):
+            raise ValueError("invalid research failure")
+        if not index:
+            expected = reason if reason in PRE_APPLICATION | {"ERROR"} else "NO_SCORE"
+            if call["firstStatus"] != expected:
+                raise ValueError("research failure contradicts first status")
 
 
 def summarize(calls):

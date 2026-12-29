@@ -499,6 +499,31 @@ class WorkloadProgressTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "copied timeout"):
             timing_report(rows)
         work["passes"] = 0
+        work["failure"] = "COPIED_WORKER_TIMEOUT"
         result = timing_report(rows)
         self.assertEqual(result["comparisons"]["counts"], {"PAIRED": 5, "NO_LIVE_PAIR": 1})
         self.assertEqual(result["turnClock"]["elapsedNanos"], 144)
+
+    def test_application_failure_must_precede_follow_up_and_match_first_status(self):
+        rows = self.research_rows()
+        for row in rows:
+            row["version"] = "COMMANDER_PROGRESS_V14"
+        call = rows[1]["activity"][0]["pickerCalls"][0]
+        second = call["evidence"]["attempts"][1]
+        second["scored"] = False
+        work = second["work"]
+        work["failure"] = "PAYMENT_FAILED"
+        with self.assertRaisesRegex(ValueError, "invalid research failure"):
+            timing_report(rows)
+        work.update(loops=0, passes=0, choices=0, copiedChoices=[])
+        self.assertEqual(timing_report(rows)["calls"][0]["comparison"], "NO_LIVE_PAIR")
+        work["failure"] = "COPIED_WORKER_TIMEOUT"
+        with self.assertRaisesRegex(ValueError, "invalid research failure"):
+            timing_report(rows)
+        work["failure"] = "PAYMENT_FAILED"
+        first = call["evidence"]["attempts"][0]
+        first.update(scored=False)
+        first["work"]["failure"] = "ABILITY_NOT_FOUND"
+        call["firstStatus"] = "REVALIDATION_FAILED"
+        with self.assertRaisesRegex(ValueError, "contradicts first status"):
+            timing_report(rows)

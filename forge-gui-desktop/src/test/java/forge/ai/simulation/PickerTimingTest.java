@@ -248,7 +248,7 @@ public class PickerTimingTest extends FlatMcTestBase {
         Assert.assertSame(result.choice, bears);
 
         // Reverse the order so the first-attempt diagnostic covers the affordable play.
-        final PickerTiming reversed = new PickerTiming(true, true);
+        final PickerTiming reversed = PickerTiming.research();
         final var control = FlatMonteCarloPicker.choose(ai, List.of(elves, bears), List.of(),
                 cfg, sa -> true, FlatMonteCarloPicker.Mode.MAIN, reversed);
         reversed.finish(control);
@@ -264,6 +264,8 @@ public class PickerTimingTest extends FlatMcTestBase {
         Assert.assertEquals(attempts.size(), 2);
         Assert.assertEquals(((Map<?, ?>) attempts.get(0)).get("scored"), true);
         Assert.assertEquals(((Map<?, ?>) attempts.get(1)).get("scored"), false);
+        Assert.assertFalse(((Map<?, ?>) ((Map<?, ?>) attempts.get(0)).get("work")).containsKey("failure"));
+        Assert.assertEquals(((Map<?, ?>) ((Map<?, ?>) attempts.get(1)).get("work")).get("failure"), "PAYMENT_FAILED");
         Assert.assertFalse(forest.isTapped());
         Assert.assertTrue(bears.getHostCard().isInZone(ZoneType.Hand));
         Assert.assertTrue(elves.getHostCard().isInZone(ZoneType.Hand));

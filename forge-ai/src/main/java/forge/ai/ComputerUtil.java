@@ -82,13 +82,20 @@ import java.util.stream.Collectors;
 public class ComputerUtil {
 
     public static boolean handlePlayingSpellAbility(final Player ai, SpellAbility sa, Consumer<SpellAbility> chooseTargets) {
+        return playWithResult(ai, sa, chooseTargets) == PlayResult.PLAYED;
+    }
+
+    public enum PlayResult { PLAYED, PREVIOUS_FAILURE, ILLEGAL_TARGETS, SPLICE_REJECTED, MODE_REJECTED, PAYMENT_FAILED }
+
+    /** Preserve the point of rejection without rechecking targets or retrying a cost. */
+    public static PlayResult playWithResult(final Player ai, SpellAbility sa, Consumer<SpellAbility> chooseTargets) {
         final SpellAbility selectedAbility = sa;
         final Card source = sa.getHostCard();
         final Game game = source.getGame();
         RunawayLoop.note(ai, sa);
         if (!sa.isCopied() && !sa.isTrigger() && ai.getController() instanceof PlayerControllerAi pc) {
             if (pc.getAi().hasFailedToCast(sa)) {
-                return false;
+                return PlayResult.PREVIOUS_FAILURE;
             }
             // Costs must not be paid for something that can't go on the stack: if the targets are not legal now, they
             // won't be after paying either. A caller that chooses the targets itself (chooseTargets) does that later.
@@ -96,7 +103,7 @@ public class ComputerUtil {
                 pc.getAi().noteFailedCast(AiController.castKey(sa));
                 game.fireEvent(new forge.game.event.GameEventAddLog(forge.game.GameLogEntryType.STACK_ADD,
                         source + " - [AI did not cast, no legal targets] - " + sa.getDescription()));
-                return false;
+                return PlayResult.ILLEGAL_TARGETS;
             }
         }
         final Card host = sa.getHostCard();
@@ -113,7 +120,7 @@ public class ComputerUtil {
                 if (((PlayerControllerAi) ai.getController()).getAi().canPlaySa(sa) != AiPlayDecision.WillPlay) {
                     // for whatever reason the AI doesn't want to play the thing with the spliced subs anymore,
                     // proceeding past this point may result in an illegal play
-                    return false;
+                    return PlayResult.SPLICE_REJECTED;
                 }
             }
 
@@ -135,14 +142,14 @@ public class ComputerUtil {
         if (sa.getApi() == ApiType.Charm && !CharmEffect.makeChoices(sa)) {
             // 603.3c If no mode is chosen, the ability is removed from the stack.
             abandonCast(game, sa, hz, movedToStack, new CostPayment(sa.getPayCosts(), sa));
-            return false;
+            return PlayResult.MODE_REJECTED;
         }
         if (chooseTargets != null) {
             chooseTargets.accept(sa);
             if (!sa.isTargetNumberValid()) {
                 // the spell is already in the stack zone: it has to go back, or it is lost
                 abandonCast(game, sa, hz, movedToStack, new CostPayment(sa.getPayCosts(), sa));
-                return false;
+                return PlayResult.ILLEGAL_TARGETS;
             }
         }
         // Spell Permanents inherit their cost from Mana Cost
@@ -157,7 +164,7 @@ public class ComputerUtil {
             if (sa.getSplicedCards() != null && !sa.getSplicedCards().isEmpty()) {
                 game.getAction().reveal(sa.getSplicedCards(), ai, true, "Computer reveals spliced cards from ");
             }
-            return true;
+            return PlayResult.PLAYED;
         }
         // Should not arrive here: the costs could not be paid after all. What was paid is given back and the card goes
         // back to where it was cast from (it used to stay in the stack zone, gone from the game).
@@ -172,7 +179,7 @@ public class ComputerUtil {
                 csa.setSkip(true);
             }
         }
-        return false;
+        return PlayResult.PAYMENT_FAILED;
     }
 
     /**

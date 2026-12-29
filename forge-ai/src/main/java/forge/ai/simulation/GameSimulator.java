@@ -344,9 +344,15 @@ public class GameSimulator {
      *                     put there should resolve before it gets priority again (see {@link #resolveOwnTop})
      */
     public boolean applySpellAbility(SpellAbility origSa, boolean resolveStack) {
+        return applyForRollout(origSa, resolveStack) == Application.APPLIED;
+    }
+
+    enum Application { APPLIED, LAND_INELIGIBLE, ABILITY_NOT_FOUND, PLAY_REJECTED, COPIED_TARGETS, PAYMENT_FAILED }
+
+    Application applyForRollout(SpellAbility origSa, boolean resolveStack) {
         if (origSa.isLandAbility()) {
             if (!origSa.canPlay()) {
-                return false;
+                return Application.LAND_INELIGIBLE;
             }
             Card hostCard = copier.find(origSa.getHostCard());
             aiPlayer.playLand(hostCard, origSa);
@@ -356,24 +362,29 @@ public class GameSimulator {
                 if (Boolean.getBoolean("flatmc.trace")) {
                     System.err.println("[sim] applySpellAbility: not found " + origSa);
                 }
-                return false;
+                return Application.ABILITY_NOT_FOUND;
             }
             sa.setActivatingPlayer(aiPlayer);
 
             simGame.copyLastState();
-            boolean success = ComputerUtil.handlePlayingSpellAbility(aiPlayer, sa,
+            final var result = ComputerUtil.playWithResult(aiPlayer, sa,
                     playingSa -> SpellAbilityChoiceCopier.copyTargets(origSa, playingSa, copier::find));
-            if (!success) {
+            if (result != ComputerUtil.PlayResult.PLAYED) {
                 if (Boolean.getBoolean("flatmc.trace")) {
                     System.err.println("[sim] applySpellAbility: could not pay/play " + sa + " cost=" + sa.getPayCosts());
                 }
-                return false;
+                return switch (result) {
+                    case PREVIOUS_FAILURE, SPLICE_REJECTED, MODE_REJECTED -> Application.PLAY_REJECTED;
+                    case ILLEGAL_TARGETS -> Application.COPIED_TARGETS;
+                    case PAYMENT_FAILED -> Application.PAYMENT_FAILED;
+                    case PLAYED -> throw new IllegalStateException();
+                };
             }
         }
         if (resolveStack) {
             resolveStack(simGame, aiPlayer.getWeakestOpponent());
         }
-        return true;
+        return Application.APPLIED;
     }
 
     /**

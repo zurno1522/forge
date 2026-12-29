@@ -35,6 +35,8 @@ final class RolloutGuard {
     private final long deadline;
     private final ToLongFunction<Site> clock;
     final SearchEvidence.Work work;
+    // Attempt-local, including when concurrent games or nested searches run on another thread.
+    String problem = "NO_SCORE";
     private Site stop;
     private int choicesLeft;
 

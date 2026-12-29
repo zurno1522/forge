@@ -108,8 +108,6 @@ public final class FlatMonteCarloPicker {
     /** Decks full of cheap creatures and burn hold up less, they would rather spend the mana. */
     private static final double AGGRO_HOLD_FACTOR = 0.5;
 
-    /** Why the last rollout that returned null did so, for the statistics (only read right after such a rollout). */
-    private static volatile String lastRolloutProblem = "?";
     /** Decisions slower than this are written down in the statistics, with where the time went. */
     private static final long SLOW_DECISION_NANOS = TimeUnit.MILLISECONDS.toNanos(2500);
 
@@ -742,16 +740,19 @@ public final class FlatMonteCarloPicker {
                     if (cand.target != null) { guard.check(Site.AFTER_TARGET); }
                     if (aimed) { value = rollout(player, cand, seed, rcfg, playoutPlays, mode, first, guard); }
                 } catch (final RolloutGuard.Expired expired) {
-                    lastRolloutProblem = "slow";
+                    guard.problem = "SLOW";
                 }
                 final long end = System.nanoTime();
                 stopped = guard.finish(end);
                 if (stopped) {
                     value = null;
-                    lastRolloutProblem = "slow";
+                    guard.problem = "SLOW";
                     if (first != null && first.firstStatus == null) { first.firstStatus = "BOUNDARY_LIMIT"; }
                 }
                 if (stages != null) { stages.transition(null, end); }
+                if (value == null && work != null && work.copiedChoices != null) {
+                    work.failure = !stillWanted ? "REVALIDATION_FAILED" : !aimed ? "TARGET_FAILED" : guard.problem;
+                }
                 if (evidence != null) { evidence.record(r, c, end - t0, value != null, work); }
                 maxRolloutNanos = Math.max(maxRolloutNanos, end - t0);
                 rollouts++;
@@ -768,7 +769,7 @@ public final class FlatMonteCarloPicker {
                 }
                 if (value == null) {
                     invalid[c] = true;
-                    FlatMonteCarloStats.noteUnsimulatable(cand.label() + (!stillWanted ? " [revalidate]" : !aimed ? " [target]" : " [" + lastRolloutProblem + "]"));
+                    FlatMonteCarloStats.noteUnsimulatable(cand.label() + (!stillWanted ? " [revalidate]" : !aimed ? " [target]" : " [" + guard.problem + "]"));
                 } else {
                     sum[c] += value;
                     vals[c][count[c]] = value;
@@ -1864,25 +1865,25 @@ public final class FlatMonteCarloPicker {
             throw e;
         } catch (final RolloutGuard.CopiedTimeout e) {
             if (stages != null) { stages.enter(Stage.CLEANUP); }
-            lastRolloutProblem = "copied-worker-timeout";
+            guard.problem = "COPIED_WORKER_TIMEOUT";
             return null;
         } catch (final RolloutGuard.Expired e) {
             if (stages != null) { stages.enter(Stage.CLEANUP); }
             if (first != null && guard.priorityExpired()) { first.firstStatus = "ROLLOUT_LIMIT"; }
-            lastRolloutProblem = "slow";
+            guard.problem = "SLOW";
             return null;
         } catch (final RuntimeException e) {
             if (stages != null) { stages.enter(Stage.CLEANUP); }
             reportFailure(e);
             if (first != null) { first.firstStatus = "ERROR"; }
-            lastRolloutProblem = "error";
+            guard.problem = "ERROR";
             return null;
         } catch (final StackOverflowError | OutOfMemoryError e) {
             // A runaway copy must not kill the real game either (Android has small heaps).
             if (stages != null) { stages.enter(Stage.CLEANUP); }
             reportFailure(new RuntimeException(e));
             if (first != null) { first.firstStatus = "ERROR"; }
-            lastRolloutProblem = "error";
+            guard.problem = "ERROR";
             return null;
         } finally {
             MyRandom.setRandom(savedRandom);
@@ -1891,9 +1892,11 @@ public final class FlatMonteCarloPicker {
 
     private static boolean apply(GameSimulator sim, Candidate cand, boolean resolve, RolloutGuard guard) {
         guard.check(Site.BEFORE_APPLY);
-        final boolean played = sim.applySpellAbility(cand.sa, resolve);
+        final var result = sim.applyForRollout(cand.sa, resolve);
         guard.check(Site.AFTER_APPLY);
-        return played;
+        if (result == GameSimulator.Application.APPLIED) { return true; }
+        guard.problem = result.name();
+        return false;
     }
 
     private static boolean advanceTurn(PhaseHandler ph, Game game, Player opponent, RolloutGuard guard) {
@@ -1907,7 +1910,6 @@ public final class FlatMonteCarloPicker {
                                     final Config cfg, final int playoutPlays, final RolloutTiming stages, final RolloutGuard guard) {
         if (!cand.isHold()) {
             if (!apply(sim, cand, true, guard)) {
-                lastRolloutProblem = "apply";
                 return null;
             }
             if (stages != null) { stages.enter(Stage.FOLLOW_UP); }
@@ -2062,7 +2064,7 @@ public final class FlatMonteCarloPicker {
         final forge.game.combat.Combat simCombat = ph.getCombat();
         if (simCombat == null || !ph.is(PhaseType.COMBAT_DECLARE_ATTACKERS)
                 || !(simAi.getController() instanceof PlayerControllerAi)) {
-            lastRolloutProblem = "no-combat";
+            guard.problem = "NO_COMBAT";
             return null;
         }
         final Map<Card, GameEntity> mapped = new LinkedHashMap<>();
@@ -2070,7 +2072,7 @@ public final class FlatMonteCarloPicker {
             final Card c = sim.getGameCopier().find(e.getKey());
             final GameEntity d = sim.getGameCopier().find(e.getValue());
             if (c == null || d == null) {
-                lastRolloutProblem = "attack-map";
+                guard.problem = "ATTACK_MAP";
                 return null;
             }
             mapped.put(c, d);
@@ -2187,7 +2189,6 @@ public final class FlatMonteCarloPicker {
         final Player simOpp = simAi.getWeakestOpponent();
         if (!cand.isHold()) {
             if (!apply(sim, cand, false, guard)) {
-                lastRolloutProblem = "apply";
                 return null;
             }
             guard.check(Site.BEFORE_RESOLVE);
@@ -2229,7 +2230,6 @@ public final class FlatMonteCarloPicker {
         final Player simOpp = simAi.getWeakestOpponent();
         if (!cand.isHold()) {
             if (!apply(sim, cand, false, guard)) {
-                lastRolloutProblem = "apply";
                 return null;
             }
             guard.check(Site.BEFORE_RESOLVE);
@@ -2604,7 +2604,6 @@ public final class FlatMonteCarloPicker {
                                        final RolloutTiming stages, final RolloutGuard guard) {
         final Player simOpp = simAi.getWeakestOpponent();
         if (!cand.isHold() && !apply(sim, cand, true, guard)) {
-            lastRolloutProblem = "apply";
             return null;
         }
         if (stages != null) { stages.enter(Stage.FOLLOW_UP); }
@@ -2612,7 +2611,7 @@ public final class FlatMonteCarloPicker {
         if (!simGame.isGameOver()
                 && !advanceTurn(ph, simGame, simOpp, guard)
                 && !simGame.isGameOver()) {
-            lastRolloutProblem = "advance";
+            guard.problem = "ADVANCE";
             return null;
         }
         if (!simGame.isGameOver() && ph.isPlayerTurn(simAi)) {

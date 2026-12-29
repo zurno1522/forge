@@ -85,6 +85,14 @@ def timing_summary(observations):
                 selections=selections, plays=plays)
 
 
+def failures(timing):
+    """A failed sample and the eventual live submission have separate outcomes."""
+    return [dict(call=n, turn=c["turn"], mode=c["mode"], round=a["round"], candidate=a["candidate"],
+                 failure=a["work"]["failure"], searchReason=c["reason"], disposition=c["disposition"])
+            for n, c in enumerate(timing["calls"], 1)
+            for a in c["evidence"]["attempts"] if not a["scored"]]
+
+
 def worker_waits(timing):
     """Index from one for calls, from zero for local attempt and choice indices."""
     return [dict(call=n, turn=call["turn"], mode=call["mode"], reason=call["reason"],
@@ -156,6 +164,8 @@ def report(assignments):
             row.update(workerWaits=worker_waits(timing), progressSha256=progress["progressSha256"], turnsObserved=progress["turnsObserved"],
                        partialTailBytes=progress["partialTailBytes"], finalSearchVerified=progress["finalSearchVerified"],
                        timing=timing_summary([(slot["focalSeat"], timing)]))
+            if version == "COMMANDER_PROGRESS_V14":
+                row["failedSamples"] = failures(timing)
             if progress["finalSearchVerified"]:
                 complete.append((slot["focalSeat"], timing))
     if not games:

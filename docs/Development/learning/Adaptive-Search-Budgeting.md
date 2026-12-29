@@ -3805,3 +3805,20 @@ list before that wait expires. Track this separately under ST4e.4
 and verify it independently of worker waits and outer priority
 expiry. No claim about how the earlier game would have played.
 Continue ST4e.2 before the fresh study.
+
+**ST4e.2 complete.** Each unscored V14 research attempt retains a
+reason. The copied application reports the original rejection point
+without repeating the operation. A failed lookup includes incompatible
+copied casting choices. A payment rejection is separate from an
+invalid target count, a previous rejection, splice or mode failure.
+The report indexes the failure by search, round and candidate and
+shows the eventual live disposition separately. The existing boolean
+entry points retain their behavior.
+
+**Review.** A real unaffordable spell failed at payment. A deliberately
+unmatched copy failed lookup and a revalidation veto prevented lookup.
+A subsequent option could still score. The 98 focused Java tests and
+12 reader tests passed. The V13 report reproduced byte for byte.
+Exceptions remain errors, without guessing the rejected operation.
+No backfill of historical causes. Continue ST4e.3 and keep ST4e.4
+ahead of interpreting larger timing samples.

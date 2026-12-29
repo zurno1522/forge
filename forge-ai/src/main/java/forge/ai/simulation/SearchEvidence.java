@@ -36,6 +36,7 @@ final class SearchEvidence {
         boolean guarded;
         Boundaries boundaries;
         List<Map<String, Long>> copiedChoices;
+        String failure;
         RolloutGuard.Site stopSite;
 
         Work(long startOffsetNanos) { this.startOffsetNanos = startOffsetNanos; }
@@ -46,6 +47,7 @@ final class SearchEvidence {
             if (copiedChoices != null) {
                 final var measured = new LinkedHashMap<>(row);
                 measured.put("copiedChoices", List.copyOf(copiedChoices));
+                if (failure != null) { measured.put("failure", failure); }
                 return measured;
             }
             if (!guarded) { return row; }

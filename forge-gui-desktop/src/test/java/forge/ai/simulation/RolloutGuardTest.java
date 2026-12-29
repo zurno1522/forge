@@ -407,4 +407,30 @@ public class RolloutGuardTest extends FlatMcTestBase {
             return List.of();
         }).isEmpty());
     }
+
+    @Test
+    public void copyLookupAndRevalidationFailuresRemainLocalToTheAttempt() {
+        final var plays = bears();
+        final var unmatched = plays.get(0).copy(plays.get(0).getHostCard(), ai, false, true);
+        unmatched.setDescription("An ability that is absent from the copied card");
+        final var options = List.of(unmatched, plays.get(1));
+        for (boolean allowed : new boolean[] {false, true}) {
+            final var cfg = new Config();
+            cfg.turnClock = FlatMonteCarloPicker.TurnClock.workload(1, 0);
+            cfg.pruning = false;
+            cfg.rolloutsPerCandidate = 1;
+            cfg.targetVariants = 0;
+            cfg.considerHolding = false;
+            final var timing = PickerTiming.research();
+            final var result = FlatMonteCarloPicker.choose(ai, options, List.of(), cfg,
+                    candidate -> allowed || candidate != unmatched, Mode.MAIN, timing);
+            timing.finish(result);
+            Assert.assertEquals(result.reason, "heuristic-unsimulatable");
+            Assert.assertEquals(timing.firstStatus, allowed ? "NO_SCORE" : "REVALIDATION_FAILED");
+            Assert.assertEquals(work(timing, 0).get("failure"), allowed ? "ABILITY_NOT_FOUND" : "REVALIDATION_FAILED");
+            Assert.assertFalse(work(timing, 1).containsKey("failure"));
+            Assert.assertTrue(plays.get(1).getHostCard().isInZone(ZoneType.Hand));
+            Assert.assertTrue(ai.getCreaturesInPlay().isEmpty());
+        }
+    }
 }
