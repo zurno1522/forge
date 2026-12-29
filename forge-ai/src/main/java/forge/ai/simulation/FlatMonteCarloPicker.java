@@ -1565,14 +1565,17 @@ public final class FlatMonteCarloPicker {
         if (approved.size() <= cap) {
             return approved;
         }
+        // A repeat would consume a slot here and then disappear when the picker builds its candidates.
+        final List<SpellAbility> distinct = dedupePlays(approved);
         final List<SpellAbility> out = new ArrayList<>();
-        out.add(approved.get(0));
+        out.add(distinct.get(0));
         final List<List<SpellAbility>> buckets = new ArrayList<>();
         for (int i = 0; i < PlayKind.values().length; i++) {
             buckets.add(new ArrayList<>());
         }
-        for (int i = 1; i < approved.size(); i++) {
-            buckets.get(playKind(approved.get(i)).ordinal()).add(approved.get(i));
+        for (int i = 1; i < distinct.size(); i++) {
+            final SpellAbility play = distinct.get(i);
+            buckets.get(playKind(play).ordinal()).add(play);
         }
         // strategic and interaction plays first: they are the ones that a creature-first ordering buries
         final int[] order = { PlayKind.STRATEGIC.ordinal(), PlayKind.INTERACTION.ordinal(), PlayKind.CREATURE.ordinal(),

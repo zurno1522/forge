@@ -4167,3 +4167,29 @@ ST5f.3e.2 is next because diversification applies a width limit
 before the picker removes repeats. Verify equivalent activations,
 different targets and distinct spells under two widths. Guard the
 heuristic choice and check that widening still admits a new option.
+
+**ST5f.3e.2 finding.** The native two-slot shortlist used both
+places for identical Prodigal Sorcerer activations. The picker then
+merges those plays. Lightning Bolt was omitted with a slot effectively
+unused. All four inputs, including Shock, resolved for the expected
+damage in separate copies. Correct the duplicate ordering before
+additional coverage probes. Keep the original cap, target distinction,
+first option and priority among play kinds.
+
+**ST5f.3e.2 complete.** The width regression failed before the
+change. On an overfull list, equivalent approved plays now merge
+before the width limit. Two slots retained the first activation
+and Lightning Bolt. Three slots also admitted Shock. A distinct
+target kept the second activation. All 148 focused Java tests
+passed. No change to the maximum number of candidates or scoring.
+
+**Review and priority.** PR-027 records this omission. Diversification
+only sees the supplied approvals. The worker can stop scanning
+earlier and guards can reject plays later. ST5f.3e.4 owns a controlled
+check of worker collection and guard ordering before extending the
+approach. Do not increase the worker allowance or assume full coverage.
+ST5f.3e.3 selected first for a V15 integration check of the changed
+picker. Use the next ST68 development block, 5/1 candidate, with a
+fresh JVM home and inspected inputs. Retain 1 GiB, the ST5f research
+clocks and no retries. Verify the receipt, activation counts, timing
+and any failures. Keep the changed build separate. No control launch.

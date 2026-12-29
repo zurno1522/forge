@@ -81,4 +81,43 @@ public class FlatMonteCarloCandidateTest extends FlatMcTestBase {
             Assert.assertEquals(((Map<?, ?>) attempt).get("scored"), Boolean.TRUE);
         }
     }
+
+    @Test
+    public void duplicateActivationsDoNotCrowdOutADistinctSpellBeforeTheWidthLimit() {
+        setUpGame();
+        at(PhaseType.MAIN2, ai);
+        put("Mountain", ai, ZoneType.Battlefield);
+        var pingers = put("Prodigal Sorcerer", 2, ai, ZoneType.Battlefield);
+        pingers.forEach(c -> c.setSickness(false));
+        var first = pingers.get(0).getSpellAbilities().stream()
+                .filter(SpellAbility::isActivatedAbility).findFirst().orElseThrow();
+        var second = pingers.get(1).getSpellAbilities().stream()
+                .filter(SpellAbility::isActivatedAbility).findFirst().orElseThrow();
+        var bolt = put("Lightning Bolt", ai, ZoneType.Hand).getFirstSpellAbility();
+        var shock = put("Shock", ai, ZoneType.Hand).getFirstSpellAbility();
+        var options = List.of(first, second, bolt, shock);
+        for (var option : options) {
+            option.setActivatingPlayer(ai);
+            option.getTargets().add(opp);
+            Assert.assertTrue(option.canPlay());
+            var copy = GameSimulator.forRollout(game, ai, false);
+            Assert.assertTrue(copy.applySpellAbility(option));
+            int damage = option == bolt ? 3 : option == shock ? 2 : 1;
+            Assert.assertEquals(copy.getGameCopier().find(opp).getLife(), opp.getLife() - damage);
+        }
+
+        var narrow = FlatMonteCarloPicker.diversify(options, 2);
+        Assert.assertEquals(narrow.size(), 2);
+        Assert.assertSame(narrow.get(0), first);
+        Assert.assertSame(narrow.get(1), bolt);
+        var wider = FlatMonteCarloPicker.diversify(options, 3);
+        Assert.assertEquals(wider.size(), 3);
+        Assert.assertSame(wider.get(2), shock);
+
+        // A different aim makes the second activation a distinct play.
+        second.resetTargets();
+        second.getTargets().add(pingers.get(0));
+        Assert.assertTrue(second.canPlay());
+        Assert.assertSame(FlatMonteCarloPicker.diversify(options, 2).get(1), second);
+    }
 }

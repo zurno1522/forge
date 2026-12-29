@@ -30,6 +30,7 @@ PR-001/002/006 historical review and upstream validation: **2026-11-14**, upstre
 | PR-024 | Refresh stale defender ratings across simulated resolution | Native AI target selection and stale attack reproduced locally. | Review upstream status and cache scope before proposing. |
 | PR-025 | Reuse a land entry answer within one AI land choice | Disposable prototype reduced repeat computations on fixed hands. | Performance candidate pending broader fidelity, timing and upstream review. |
 | PR-026 | Preserve different flashback payments during Monte Carlo candidate selection | Reproduced and corrected locally on Think Twice. | Recheck upstream picker changes and PR-002 separately. |
+| PR-027 | Prevent equivalent activations from consuming multiple shortlist slots | Reproduced and corrected locally before the picker width limit. | Review diversification and filtering order upstream. |
 
 ## PR-001: temporary grants and expiry in copied games
 
@@ -636,3 +637,14 @@ PR-002 covers a later step, applying the chosen cost in the copy.
 The two FlatMonteCarloCandidateTest regressions failed on the prior
 picker and passed locally with the change. Verify against current
 upstream before proposing a fix. No card script change required.
+
+## PR-027 — Duplicate activations displace distinct spells
+
+With the same target, two Prodigal Sorcerer activations occupied
+both slots before deduplication. Lightning Bolt and Shock were
+both playable. Applying the existing duplicate check before the
+width limit preserves the heuristic favorite and fills the other
+slot with Lightning Bolt. A distinct target keeps the second
+activation eligible. See FlatMonteCarloCandidateTest for the
+two widths and independent copied resolutions. Check upstream
+and controller guard ordering before submission.
