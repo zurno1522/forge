@@ -4293,3 +4293,25 @@ the cutoff and resolve it separately. Include a position with the
 alternative reached early. Keep current live limits, including the
 two-to-one discovery ratio. Decide whether further investigation
 of the supply limit is justified independently of target variants.
+
+**ST5f.3e.6 complete for a two-slot fixture.** On MAIN2 with four
+ready Prodigal Sorcerers, opposing Llanowar Elves and a tapped
+Serra Angel, a fifth Royal Assassin was absent at four raw
+approvals. The two-slot shortlist contained one distinct play.
+Allowing the worker to reach a fifth approval in the fixture, or
+putting the Assassin first at four, yielded two guarded plays.
+The Assassin destroyed the Angel in the copy. A different aim
+for a single one-damage activation cannot reproduce that effect.
+
+**Review.** Sixteen worker calls covered four fifth sources in two
+positions at two limits. Fireslinger and Prodigal Pyromancer also
+entered as distinct approvals when reached. Fireslinger cost one
+life. Thermo-Alchemist entered discovery instead. Do not classify
+unseen plays as refusals or treat every distinct source as a gain.
+No worker change. The ratio matches discovery but the width was
+smaller than the default. Select ST5f.3e.6a to verify the boundary
+at the actual profile width with the Assassin and a separate
+discovery case. Contrast the first and last positions, one
+additional approval in the fixture and copied results. Preserve the
+live profile. Extending work on every priority needs separate
+budget evidence and direction.
