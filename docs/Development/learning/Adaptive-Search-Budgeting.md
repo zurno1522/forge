@@ -4270,3 +4270,26 @@ The 5/1 timing report predates this correction.
 through the native worker with and without the existing legend.
 Distinguish an actual lost comparison from supplying an approval
 that the worker already refuses. Keep guard and scoring policy fixed.
+
+**ST5f.3e.5 complete for the duplicate legend.** With one Plains,
+the three white creatures in hand and Isamaru already in play,
+all three passed engine cast checks. The native worker approved
+Savannah Lions and Elite Vanguard only, with no discovery extras.
+Both survived the two-slot limit and guard. Removing Isamaru from
+the battlefield restored all three approvals and the first two
+survived. PermanentAi.checkApiLogic screens the duplicate before
+diversification.
+
+**Review.** The earlier supplied approval demonstrated where guard
+ordering could matter. It did not reproduce a lost slot on this
+native path. Keep guard ordering unchanged. Reopen ST5f.3e.5 only
+with a real worker approval lost at the guard and a playable
+replacement beyond the width limit.
+
+**ST5f.3e.6 selected.** With native preferences, compare the same
+worker inputs at four and more approvals in an isolated fixture,
+holding shortlist width at two. Check for a distinct effect beyond
+the cutoff and resolve it separately. Include a position with the
+alternative reached early. Keep current live limits, including the
+two-to-one discovery ratio. Decide whether further investigation
+of the supply limit is justified independently of target variants.
