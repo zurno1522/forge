@@ -1,0 +1,181 @@
+{
+  "scope": "Recorded 4 s turn allowance, 750 ms request. Only the time gate is screened. Earlier charges fixed. Outer AI balance and unattempted scores unknown.",
+  "sources": {
+    "1/1/candidate": "612f9dfee35d6e4d03ed4014983d86aec3bd2296ab186021847d444d85d2897a",
+    "3/3/candidate": "e0a231bfe2c1efe62eb141bc463feeae7bbebaff1762b9db5a9a0ecbae72b904"
+  },
+  "cases": [
+    {
+      "slot": "1/1/candidate",
+      "call": 6,
+      "turn": 20,
+      "route": "MAIN",
+      "remainingNs": 4000000000,
+      "limitNs": 1500000000,
+      "reason": "too-slow",
+      "gate": "TIME",
+      "scored": [
+        true
+      ],
+      "checkNs": 763421078,
+      "firstNs": 762932349,
+      "projectedNs": 1526353427
+    },
+    {
+      "slot": "1/1/candidate",
+      "call": 9,
+      "turn": 21,
+      "route": "RESPOND",
+      "remainingNs": 4000000000,
+      "limitNs": 1500000000,
+      "reason": "too-slow",
+      "gate": "TIME",
+      "scored": [
+        true
+      ],
+      "checkNs": 1040903459,
+      "firstNs": 1040815490,
+      "projectedNs": 2081718949
+    },
+    {
+      "slot": "1/1/candidate",
+      "call": 20,
+      "turn": 39,
+      "route": "MAIN",
+      "remainingNs": 2990589217,
+      "limitNs": 1500000000,
+      "reason": "too-slow",
+      "gate": "BOUNDARY",
+      "scored": [
+        false
+      ],
+      "stop": "AFTER_ADVANCE"
+    },
+    {
+      "slot": "1/1/candidate",
+      "call": 21,
+      "turn": 39,
+      "route": "MAIN",
+      "remainingNs": 97498378,
+      "limitNs": 97498378,
+      "reason": "too-slow",
+      "gate": "BOUNDARY",
+      "scored": [
+        false
+      ],
+      "stop": "AFTER_COPY"
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 6,
+      "turn": 13,
+      "route": "LAND",
+      "remainingNs": 4000000000,
+      "limitNs": 1500000000,
+      "reason": "too-slow",
+      "gate": "TIME",
+      "scored": [
+        true
+      ],
+      "checkNs": 765669946,
+      "firstNs": 765573469,
+      "projectedNs": 1531243415
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 7,
+      "turn": 13,
+      "route": "MAIN",
+      "remainingNs": 3234299853,
+      "limitNs": 1500000000,
+      "reason": "too-slow",
+      "gate": "TIME",
+      "scored": [
+        true
+      ],
+      "checkNs": 1339959515,
+      "firstNs": 523974536,
+      "projectedNs": 1863934051
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 21,
+      "turn": 41,
+      "route": "MAIN",
+      "remainingNs": 4000000000,
+      "limitNs": 1500000000,
+      "reason": "no-time",
+      "gate": "ALLOWED",
+      "scored": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "stop": "AFTER_RESOLVE"
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 23,
+      "turn": 44,
+      "route": "MAIN",
+      "remainingNs": 4000000000,
+      "limitNs": 1500000000,
+      "reason": "too-slow",
+      "gate": "TIME",
+      "scored": [
+        true
+      ],
+      "checkNs": 890088024,
+      "firstNs": 883035445,
+      "projectedNs": 1773123469
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 27,
+      "turn": 47,
+      "route": "MAIN",
+      "remainingNs": 4000000000,
+      "limitNs": 1500000000,
+      "reason": "too-slow",
+      "gate": "TIME",
+      "scored": [
+        true
+      ],
+      "checkNs": 833638749,
+      "firstNs": 815741836,
+      "projectedNs": 1649380585
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 28,
+      "turn": 47,
+      "route": "MAIN",
+      "remainingNs": 3166347405,
+      "limitNs": 1500000000,
+      "reason": "too-slow",
+      "gate": "TIME",
+      "scored": [
+        true
+      ],
+      "checkNs": 926629501,
+      "firstNs": 897541597,
+      "projectedNs": 1824171098
+    },
+    {
+      "slot": "3/3/candidate",
+      "call": 37,
+      "turn": 52,
+      "route": "MAIN",
+      "remainingNs": 4000000000,
+      "limitNs": 1500000000,
+      "reason": "no-time",
+      "gate": "ALLOWED",
+      "scored": [
+        true,
+        false
+      ],
+      "stop": "AFTER_SCORE"
+    }
+  ]
+}

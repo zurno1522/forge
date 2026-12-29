@@ -3426,3 +3426,63 @@ only for the benchmark. Leave ordinary Forge at 450/2000.
    ST5e.5d.4 retains native live-position consistency before
    broader validation of the 4 s and 3 s candidates against 2 s.
    Defer 5 s unless a new workload shows persistent clipping.
+
+### ST5e.4c.1 · Four-second fallback review
+
+**Selected offline, F4-E4-T5.** The owner asked about a
+1,500 ms comparison deadline before further test games.
+Review both 4 s ST5e.4b.4 observations first. Reconcile each
+fallback with the original progress and identify the exact
+stop site or second-option projection. Screen base requests
+of 750, 1,000, 1,125 and 1,500 ms against the recorded turn
+balance. Keep the uncaptured outer time and hypothetical second
+attempt cost unknown. Do not infer newly completed decisions,
+card quality or a preferred production setting. Retain ST4e for
+failed revalidation and copied application in the other arms.
+
+**Complete for the archived 4 s games.** Rebuilt the eight-game
+report byte for byte. Both original 4 s progress digests and
+terminal counters match. Of 66 searches there were 52 scored
+comparisons, three immediate simulated wins and 11 fallbacks.
+The [stop records](../assessments/F4-E4-T5/turn-excess/four-second-stops.json)
+separate seven time refusals after a scored first attempt from
+four operations that reached a time check too late.
+
+* Five MAIN, one LAND and one RESPOND search declined to start
+  the challenger. Their projections ranged from 1,526.35 to
+  2,081.72 ms. Each had at least 3 s of turn allowance left.
+* One first attempt stopped after advancing the game. The next
+  search on that turn had only 97.5 ms left and stopped after
+  copying. A higher request cannot overcome that same balance.
+* Two later attempts stopped after resolving or scoring.
+  The picker discarded the late result. No choice can be
+  recovered by changing a timestamp in the report.
+
+For each of the seven refusals add the time at the admission
+check to the first attempt duration. Count the projection if it
+is at most the smaller of twice the proposed base request and
+the remaining allowance. This screens only the timing condition,
+ignoring possible earlier changes in work and AI time remaining.
+
+| Base request | Ordinary extended limit | Recorded projections fitting |
+| ---: | ---: | ---: |
+| 750 ms | 1,500 ms | 0/7 |
+| 1,000 ms | 2,000 ms | 6/7 |
+| 1,125 ms | 2,250 ms | 7/7 |
+| 1,500 ms | 3,000 ms | 7/7 |
+
+**Review and proposed ST5e.4c.2.** The earlier 17/21 result
+used a 1,500 ms extended cutoff on different two-option calls.
+Changing the base request also changes admission of additional
+candidates and rounds. End-step searches double the request
+before the extension. All searches remain subject to the
+controller balance and enclosing AI deadline. No timer changed.
+
+Resolve which limit the owner intends before launching. A
+three-level comparison would use 750, 1,125 and 1,500 ms at
+4 s on the same two assignments in opposite orders, six new
+serial children with the ST5e.4b.4 bounds. Compare fallback
+causes, successful pairs and depth per search, later MAIN
+coverage, budget skips and controller outcomes before throughput.
+Keep the independent consistency check separate. Two games per
+setting cannot determine whether the selected cards improve play.
