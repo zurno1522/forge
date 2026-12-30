@@ -3,6 +3,9 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from collections import Counter
+
+import candidate_scans
 
 import picker_evidence
 import rollout_stages
@@ -21,7 +24,8 @@ CLOCK_POLICIES = {"COMMANDER_PROGRESS_V7": ("reference", "bounded"), "COMMANDER_
                   "COMMANDER_PROGRESS_V9": turn_clock.WORKLOAD_V9, "COMMANDER_PROGRESS_V10": turn_clock.PAIR,
                   "COMMANDER_PROGRESS_V11": ("operations",), "COMMANDER_PROGRESS_V12": ("minimum200",),
                   "COMMANDER_PROGRESS_V13": ("research",), "COMMANDER_PROGRESS_V14": ("research",),
-                  "COMMANDER_PROGRESS_V15": ("research",), "COMMANDER_PROGRESS_V16": ("matched",)}
+                  "COMMANDER_PROGRESS_V15": ("research",), "COMMANDER_PROGRESS_V16": ("matched",),
+                  "COMMANDER_PROGRESS_V17": ("scans",)}
 WORK = {"COMMANDER_PROGRESS_V6"} | CLOCK_POLICIES.keys()
 AVAILABILITY = {"COMMANDER_PROGRESS_V5"} | WORK
 EVIDENCE = {"COMMANDER_PROGRESS_V4"} | AVAILABILITY
@@ -38,7 +42,7 @@ def count(value):
 
 
 def check_counters(rows, slot, previous, calls, turn, elapsed, staged, evidence=False,
-                   availability=None, work=False, clock=None, sessions=None, version=None):
+                   availability=None, work=False, clock=None, sessions=None, version=None, scans=None):
     check_activity(rows, slot)
     current = {}
     fields = {"seat", "priorityCalls", "search"}
@@ -48,6 +52,8 @@ def check_counters(rows, slot, previous, calls, turn, elapsed, staged, evidence=
         fields.add("availability")
     if clock in turn_clock.RESEARCH:
         fields.add("priorityTimings")
+    if clock == "scans":
+        fields.add("mainScans")
     priority_time = 0
     first_call = len(calls) if clock else 0
     for row in rows:
@@ -71,8 +77,10 @@ def check_counters(rows, slot, previous, calls, turn, elapsed, staged, evidence=
                 search_availability.reconcile(row["availability"], observed, delta, availability[seat],
                                               minimum=clock == "minimum200")
             if clock in turn_clock.RESEARCH:
+                if clock == "scans":
+                    candidate_scans.accumulate(scans[seat], row["mainScans"], slot["policies"][seat - 1], delta)
                 samples = row["priorityTimings"]
-                extended = seat == slot["focalSeat"] if clock == "matched" else slot["policies"][seat - 1] == "M"
+                extended = seat == slot["focalSeat"] if clock in turn_clock.MATCHED else slot["policies"][seat - 1] == "M"
                 ceiling = 90 if extended else 5
                 if (not isinstance(samples, list) or len(samples) != delta
                         or any(not isinstance(s, dict) or s.keys() != {"elapsedNanos", "timeoutSeconds"}
@@ -108,6 +116,7 @@ def read_progress(path, plan_id, slot, start, terminal=None):
     last = None
     calls = availability = None
     sessions = []
+    scans = {seat: Counter() for seat in range(1, 5)}
     finished = False
     with path.open("rb") as stream:
         for line in stream:
@@ -120,7 +129,7 @@ def read_progress(path, plan_id, slot, start, terminal=None):
             row = json.loads(line, object_pairs_hook=unique_fields)
             timed = isinstance(row, dict) and row.get("version") in CLOCK_POLICIES
             fields = FIELDS | {"clockPolicy"} if timed else FIELDS
-            if timed and row["version"] == "COMMANDER_PROGRESS_V16":
+            if timed and row["version"] in ("COMMANDER_PROGRESS_V16", "COMMANDER_PROGRESS_V17"):
                 fields = fields | {"focalSeat"}
                 if not valid_seat(row.get("focalSeat")) or row["focalSeat"] != slot["focalSeat"]:
                     raise ValueError("wrong focal seat in matched progress")
@@ -141,7 +150,7 @@ def read_progress(path, plan_id, slot, start, terminal=None):
             previous = check_counters(row["activity"], slot, previous, calls, turns, now - elapsed,
                                       row["version"] in STAGED,
                                       row["version"] in EVIDENCE, availability, row["version"] in WORK,
-                                      row.get("clockPolicy"), sessions, row["version"])
+                                      row.get("clockPolicy"), sessions, row["version"], scans)
             elapsed, cost = now, written
             turn, seat = count(row["turn"]), count(row["seat"])
             if row["kind"] == "TURN_BEGAN":
@@ -172,6 +181,8 @@ def read_progress(path, plan_id, slot, start, terminal=None):
             result["pickerTiming"]["work"] = search_work.summarize(calls)
         if last.get("clockPolicy") in turn_clock.RESEARCH:
             result["pickerTiming"]["priorityTimings"] = sessions
+        if last["version"] == "COMMANDER_PROGRESS_V17":
+            result["mainScansBySeat"] = {seat: candidate_scans.summarize(counts) for seat, counts in scans.items()}
         if last.get("clockPolicy") in turn_clock.OPERATIONS:
             result["pickerTiming"]["operations"] = operation_timing.summarize(calls)
         if last["version"] in EVIDENCE:

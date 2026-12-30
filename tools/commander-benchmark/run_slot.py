@@ -53,7 +53,8 @@ def check_activity(rows, slot):
 
 
 def matched_clock(config):
-    return "-Dforge.benchmark.turnClock=matched" in config["javaCommand"]
+    return any(arg in ("-Dforge.benchmark.turnClock=matched", "-Dforge.benchmark.turnClock=scans")
+               for arg in config["javaCommand"])
 
 
 def verify_assignment(assigned, plan_digest, slot, properties_digest, deck_files=None, matched=False):

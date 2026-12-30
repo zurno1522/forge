@@ -1267,3 +1267,20 @@ process limits still apply. Local Monte Carlo deadlines remain off.
 times. Never mix builds or historical asymmetric receipts into a pair.
 A verified pair checks the setup. Estimating playing strength requires
 a separate predeclared evaluation.
+
+#### Original MAIN candidate scans
+
+Use `prepare_first_run.py --scans "$work"` for a fresh matched root
+with the same ceilings and `-Dforge.benchmark.turnClock=scans`.
+V17 adds a sparse `mainScans` object for each seat on every interval.
+The paired report shows `mainScansBySeat` with `scanScope` set to
+`GAME` for verified final progress or `PREFIX` for partial observations.
+An incomplete trailing line contributes nothing.
+
+`earlyStopFraction` divides stops with unvisited entries by completed
+nonempty scans. An exact stop at the last entry counts only in the
+denominator. Empty and censored scans remain separate. Among early
+stops with known capacity, `capacityFractions` gives the shares below
+distinct width, with discovery space, and with both. Missing denominators
+give null. Unvisited expanded entries may still fail guards or duplicate
+an existing action. These counts cannot establish missed legal choices.

@@ -8,7 +8,8 @@ OPERATIONS = ("operations", "minimum200")
 MINIMUM_NANOS = 200_000_000
 BOUNDED = ("bounded", "guarded", *OPERATIONS, *PAIR)
 WORKLOAD_V9 = ("workload", "workload90")
-RESEARCH = ("research", "matched")
+MATCHED = ("matched", "scans")
+RESEARCH = ("research", *MATCHED)
 WORKLOAD = (*WORKLOAD_V9, *RESEARCH)
 FIELDS = {"turnBudgetNanos", "remainingNanos", "elapsedNanos", "chargedNanos"}
 

@@ -71,7 +71,8 @@ PROGRESS = """
 
 
 class ResearchRunTest(SlotFixture):
-    def configure_research(self, *, matched=False, wrong_clock=False):
+    def configure_research(self, *, matched=False, wrong_clock=False, scans=False):
+        matched = matched or scans
         peer = PEER.replace("sys.argv[1:]", "sys.argv[3:]").replace("    print(json.dumps(row), file=stream)",
                            PROGRESS + "    print(json.dumps(row), file=stream)")
         if matched:
@@ -85,6 +86,12 @@ class ResearchRunTest(SlotFixture):
             peer = peer.replace('a["seat"]==int(mc)', 'a["seat"]==focal').replace(
                 'version="COMMANDER_PROGRESS_V13", clockPolicy="research"',
                 'version="COMMANDER_PROGRESS_V16", clockPolicy="matched", focalSeat=focal')
+        if scans:
+            peer = peer.replace('version="COMMANDER_PROGRESS_V16", clockPolicy="matched"',
+                                'version="COMMANDER_PROGRESS_V17", clockPolicy="scans"')
+            peer = peer.replace("dict(a, priorityCalls=", """dict(a, mainScans=(
+                               dict(entries=1, earlyCap=1, unvisited=2, belowWidth=1, extrasSpace=1, both=1)
+                               if not turn and a["seat"] == int(mc) else {}), priorityCalls=""")
         with patch("test_run_slot.PEER", peer):
             self.configure("pinned" if matched else "v2-normal")
         path = self.work / "config.json"
@@ -92,7 +99,7 @@ class ResearchRunTest(SlotFixture):
         config["javaCommand"][3:3] = ["-Dforge.benchmark.turnClock=research", "-Duser.home=/isolated"]
         if matched:
             config["version"] = "COMMANDER_DEV_EXECUTION_V2"
-            config["javaCommand"][3] = "-Dforge.benchmark.turnClock=matched"
+            config["javaCommand"][3] = "-Dforge.benchmark.turnClock=" + ("scans" if scans else "matched")
             for entry in config["deckFiles"].values():
                 entry["printingsDigest"] = digest({"Commander": [
                     {"request": Path(entry["path"]).name + "|M10|[1]", "artIndex": 1, "count": 1}]})
@@ -180,3 +187,45 @@ class ResearchRunTest(SlotFixture):
             path.write_text(original.replace(before, after, 1))
             with self.assertRaisesRegex(ValueError, "focal seat|ceiling"):
                 paired_report([entry])
+
+    def test_scan_pair_keeps_controls_undefined_and_rejects_inconsistent_seat_evidence(self):
+        self.configure_research(scans=True)
+        for arm in ("candidate", "control"):
+            run = self.run_attempt("0/3/" + arm)
+            self.assertEqual(run.returncode, 0, run.stderr)
+        entry = (self.work, self.work, "0/3")
+        pair, = paired_report([entry])["pairs"]
+        self.assertTrue(pair["verified"])
+        self.assertEqual(pair["candidate"]["scanScope"], "GAME")
+        focal = pair["candidate"]["mainScansBySeat"][4]
+        self.assertEqual(focal["earlyStopFraction"], 1)
+        self.assertEqual(focal["counts"]["unvisited"], 2)
+        self.assertEqual(focal["capacityFractions"]["both"], 1)
+        for counts in pair["control"]["mainScansBySeat"].values():
+            self.assertIsNone(counts["earlyStopFraction"])
+        path = self.work / "runs" / digest(self.plan) / "0/3/candidate/progress.jsonl"
+        lines = path.read_text().splitlines()
+        slot = next(s for s in build_schedule(self.plan)["slots"] if s["id"] == "0/3/candidate")
+        interval = dict(json.loads(lines[1]), kind="TURN_BEGAN", turn=2, seat=2)
+        path.write_text(lines[0] + "\n" + json.dumps(interval) + '\n{"partial"')
+        prefix = read_progress(path, digest(self.plan), slot, 1)
+        self.assertFalse(prefix["finalSearchVerified"])
+        self.assertGreater(prefix["partialTailBytes"], 0)
+        self.assertEqual(prefix["mainScansBySeat"][4], focal)
+        for changes in (dict(entries=2), dict(unvisited=0), dict(expired=1), dict(both=True),
+                        dict(both=2), dict(both=0), dict(unknownCapacity=1), dict(invented=1)):
+            with self.subTest(changes=changes):
+                final = json.loads(lines[1])
+                final["activity"][3]["mainScans"].update(changes)
+                path.write_text(lines[0] + "\n" + json.dumps(final) + "\n")
+                with self.assertRaisesRegex(ValueError, "MAIN scan"):
+                    paired_report([entry])
+        final = json.loads(lines[1])
+        final["activity"][0]["mainScans"] = final["activity"][3]["mainScans"]
+        path.write_text(lines[0] + "\n" + json.dumps(final) + "\n")
+        with self.assertRaisesRegex(ValueError, "seat activity"):
+            paired_report([entry])
+        del final["activity"][0]["mainScans"]
+        path.write_text(lines[0] + "\n" + json.dumps(final) + "\n")
+        with self.assertRaisesRegex(ValueError, "activity fields"):
+            paired_report([entry])

@@ -4522,3 +4522,18 @@ ST5f.3e.6c.2 must exclude such observations from both capacity
 fractions and check the remaining available count. No client yet
 enables measurement. The existing controller and its worker keep
 the same limits.
+
+**ST5f.3e.6c.2 verified.** V17 adds per-seat original MAIN scan
+intervals only under `--scans`. Both arms retain equal focal ceilings.
+The reader rejects missing seats, invalid totals, impossible capacity
+overlap, unvisited counts without an early stop and activity under H.
+Incomplete tails preserve only completed intervals. Empty denominators
+remain null. The V15 and V16 reports reproduced byte for byte.
+The focused Java suite passed 156 cases. The Python suite passed 195
+with two skips. All ten focused reader tests passed again after adding
+a truncated V17 interval to the paired test.
+
+**Review.** A completed scan says nothing about the playability of
+unvisited entries. Early stops also require a second pass over the
+approved shortlist for distinct capacity. Prioritize fixed-position
+timing and fidelity in .3 before interpreting any live frequency.

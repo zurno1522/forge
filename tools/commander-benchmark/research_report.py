@@ -64,7 +64,7 @@ def timing_summary(observations, version=None):
     attempts = [a for c, _ in costs for a in c["evidence"]["attempts"]]
     affected = [a for a in attempts if any(s["workerTimeouts"] for s in a["work"]["copiedChoices"])]
     signals = {}
-    if version in ("COMMANDER_PROGRESS_V15", "COMMANDER_PROGRESS_V16"):
+    if version in ("COMMANDER_PROGRESS_V15", "COMMANDER_PROGRESS_V16", "COMMANDER_PROGRESS_V17"):
         signals = dict(copiedWorkerExpiries=sum(s["workerExpiries"] for s in copied),
                        copiedPriorityExpiries=sum(s["priorityExpiries"] for s in copied),
                        copiedWorkerErrors=sum(s["workerErrors"] for s in copied),
@@ -116,7 +116,8 @@ def load_run(root):
     args = config["javaCommand"]
     if (plan["partition"] != "development" or plan["condition"] != "H/M"
             or [s for s in args if s.startswith("-Dforge.benchmark.turnClock")] not in (
-                ["-Dforge.benchmark.turnClock=research"], ["-Dforge.benchmark.turnClock=matched"])
+                ["-Dforge.benchmark.turnClock=research"], ["-Dforge.benchmark.turnClock=matched"],
+                ["-Dforge.benchmark.turnClock=scans"])
             or (config["gameSeconds"], config["wallSeconds"]) != (900, 960)):
         raise ValueError("expected a development H/M research run with 900/960 s watchdogs")
     # Ignore only the isolated JVM home and the derived plan digest.
@@ -172,6 +173,9 @@ def observations(assignments, *, paired=False):
             if version is not None and version != observed_version:
                 raise ValueError("different research progress versions")
             version = observed_version
+            if "mainScansBySeat" in progress:
+                row["mainScansBySeat"] = progress["mainScansBySeat"]
+                row["scanScope"] = "GAME" if progress["finalSearchVerified"] else "PREFIX"
             timing = progress["pickerTiming"]
             if slot["arm"] == "candidate":
                 row["timing"] = timing_summary([(slot["focalSeat"], timing)], version)
@@ -184,7 +188,7 @@ def observations(assignments, *, paired=False):
                     s["elapsedNanos"] for s in sessions if s["seat"] == slot["focalSeat"])
                 row["opponentPriorityNanos"] = distribution(
                     s["elapsedNanos"] for s in sessions if s["seat"] != slot["focalSeat"])
-            if slot["arm"] == "candidate" and version in {"COMMANDER_PROGRESS_V14", "COMMANDER_PROGRESS_V15", "COMMANDER_PROGRESS_V16"}:
+            if slot["arm"] == "candidate" and version in {"COMMANDER_PROGRESS_V14", "COMMANDER_PROGRESS_V15", "COMMANDER_PROGRESS_V16", "COMMANDER_PROGRESS_V17"}:
                 row["failedSamples"] = failures(timing)
             if not paired and progress["finalSearchVerified"]:
                 complete.append((slot["focalSeat"], timing))
@@ -196,7 +200,7 @@ def observations(assignments, *, paired=False):
 def report(assignments):
     family, host, version, games, complete, _ = observations(assignments)
     return dict(version="COMMANDER_RESEARCH_TIMING_V1", familyDigest=family, host=host,
-                **({"progressVersion": version} if version in {"COMMANDER_PROGRESS_V14", "COMMANDER_PROGRESS_V15", "COMMANDER_PROGRESS_V16"} else {}),
+                **({"progressVersion": version} if version in {"COMMANDER_PROGRESS_V14", "COMMANDER_PROGRESS_V15", "COMMANDER_PROGRESS_V16", "COMMANDER_PROGRESS_V17"} else {}),
                 pastPriorGameLimit=sum(g["process"]["match"] > 180 for g in games if g["finalSearchVerified"]),
                 pastPriorProcessLimit=sum(g["process"]["wall"] > 240 for g in games if "process" in g),
                 gameSeconds=900, wallSeconds=960, copiedAiCeilingSeconds=2,

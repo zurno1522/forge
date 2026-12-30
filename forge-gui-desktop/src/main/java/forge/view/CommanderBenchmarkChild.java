@@ -56,7 +56,7 @@ public final class CommanderBenchmarkChild {
     private static void play(String[] args) throws IOException, InterruptedException {
         final boolean inspect = args.length == 6 && args[0].equals("--inspect");
         final var detail = inspect ? CommanderBenchmarkProgress.Detail.OFF : CommanderBenchmarkProgress.Detail.configured();
-        final boolean matched = detail == CommanderBenchmarkProgress.Detail.CLOCK_MATCHED;
+        final boolean matched = detail.matched();
         if (!inspect && (args.length != (matched ? 10 : 9) || !args[1].matches("[a-f0-9]{64}")
                 || !args[2].matches("[0-9]+/[0-3]/(control|candidate)"))) {
             throw new IllegalArgumentException("expected output-file plan-digest slot seed MC-seat(0=none) deck1 deck2 deck3 deck4 [matched focal seat]");
