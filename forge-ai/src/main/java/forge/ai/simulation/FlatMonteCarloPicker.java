@@ -33,6 +33,7 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.BooleanSupplier;
+import java.util.function.LongSupplier;
 import java.util.function.Predicate;
 
 /**
@@ -69,6 +70,7 @@ public final class FlatMonteCarloPicker {
 
     private static final long HIDDEN_INFO_SALT = 0x5DEECE66DL;
     private static final long REVALIDATE_SALT = 0x2545F4914F6CDD1DL;
+    private static final long BUILD_REVALIDATE_SALT = 0x517CC1B727220A95L;
     private static final long SEED_STEP = 0x9E3779B97F4A7C15L;
     /** The second rollout (needed to compare anything) may take this many budgets in total. */
     private static final int HARD_DEADLINE_FACTOR = 2;
@@ -618,7 +620,17 @@ public final class FlatMonteCarloPicker {
         // When the heuristics approved nothing, "what they would do" is just passing: a discovered play then needs a
         // smaller margin than a play that has to beat the heuristics' own favourite.
         final int bonus0 = approved.isEmpty() && prebuilt == null ? cfg.heuristicBonus / 4 : cfg.heuristicBonus;
-        final List<Candidate> cands = prebuilt != null ? prebuilt : buildCandidates(player, approved, extras, cfg, revalidate, mode);
+        final long[] seedBox = new long[1];
+        final boolean[] seeded = new boolean[1];
+        final LongSupplier seedSource = () -> {
+            if (!seeded[0]) {
+                seedBox[0] = MyRandom.getRandom().nextLong();
+                seeded[0] = true;
+            }
+            return seedBox[0];
+        };
+        final List<Candidate> cands = prebuilt != null ? prebuilt
+                : buildCandidates(player, approved, extras, cfg, revalidate, mode, seedSource);
         final long buildNanos = System.nanoTime() - start;
         final SearchEvidence evidence = timing == null ? null : timing.evidence;
         if (evidence != null) { evidence.candidates = cands.size(); }
@@ -645,7 +657,7 @@ public final class FlatMonteCarloPicker {
         if (bounded && buildNanos >= hardDeadline - start) {
             return Result.keepHeuristic(heuristicChoice, "no-time");
         }
-        final long baseSeed = MyRandom.getRandom().nextLong();
+        final long baseSeed = seedSource.getAsLong();
 
         final PairPolicy pair = mode == Mode.MAIN && cands.size() == 2 && bounded ? cfg.pairPolicy : null;
         final boolean shortPair = pair == PairPolicy.SHORTPAIR;
@@ -881,7 +893,11 @@ public final class FlatMonteCarloPicker {
             // plus ability of a Planeswalker is worth little in the score (two points a loyalty counter) but costs nothing
             // else: it is taken unless the rollouts show it hurting (never worse than passing in the paired rounds).
             int pick = -1;
+            long bestDiff = Long.MIN_VALUE;
             for (int c = 1; c < evaluated; c++) {
+                if (invalid[c] || pruned[c] || count[c] == 0) {
+                    continue;
+                }
                 final Candidate cc = cands.get(c);
                 if (cc.isHold() || !cc.extra || cc.attackers != null || !isLoyaltyPlay(cc.sa)
                         || !ActivationGuard.gainsLoyalty(cc.sa)) {
@@ -892,8 +908,9 @@ public final class FlatMonteCarloPicker {
                 for (int i = 0; i < pairs; i++) {
                     diff += vals[c][i] - vals[0][i];
                 }
-                if (diff >= 0 && (pick < 0 || count[c] > 0 && diff > 0)) {
+                if (diff >= 0 && (pick < 0 || diff > bestDiff)) {
                     pick = c;
+                    bestDiff = diff;
                 }
             }
             if (pick > 0) {
@@ -1026,7 +1043,8 @@ public final class FlatMonteCarloPicker {
 
     private static List<Candidate> buildCandidates(final Player player, final List<SpellAbility> approvedPlays,
                                                    final List<SpellAbility> extras, final Config cfg,
-                                                   final Predicate<SpellAbility> revalidate, final Mode mode) {
+                                                   final Predicate<SpellAbility> revalidate, final Mode mode,
+                                                   final LongSupplier seedSource) {
         final List<SpellAbility> approved = approvedPlays.isEmpty() ? approvedPlays : dedupePlays(approvedPlays);
         final List<Candidate> cands = new ArrayList<>();
         // Index 0 is always what the heuristics would do: their favourite play, or passing when they approved nothing.
@@ -1047,7 +1065,8 @@ public final class FlatMonteCarloPicker {
         int variantsLeft = cfg.targetVariants;
         for (int i = 0; i < plays && variantsLeft > 0; i++) {
             final SpellAbility sa = approved.get(i);
-            if (revalidate != null && !revalidate.test(sa)) {
+            if (revalidate != null && !revalidateIsolated(revalidate, sa,
+                    seedSource.getAsLong() ^ BUILD_REVALIDATE_SALT ^ (i * SEED_STEP))) {
                 continue; // the heuristics have set the target up again, or no longer want the play
             }
             for (final GameObject target : alternativeTargets(player, sa, variantsLeft)) {

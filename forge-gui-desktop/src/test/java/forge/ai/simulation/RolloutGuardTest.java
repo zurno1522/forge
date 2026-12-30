@@ -153,6 +153,45 @@ public class RolloutGuardTest extends FlatMcTestBase {
     }
 
     @Test
+    public void buildCandidatesRevalidationDoesNotScaleLiveRandomnessWithTargetVariants() {
+        final List<Long> nextDraw = new ArrayList<>();
+        for (int extraSpell : new int[] {0, 1}) {
+            setUpGame();
+            at(PhaseType.MAIN2, ai);
+            put("Mountain", 3, ai, ZoneType.Battlefield);
+            put("Grizzly Bears", ai, ZoneType.Battlefield);
+            final List<SpellAbility> plays = new ArrayList<>();
+            plays.add(spell("Lightning Bolt"));
+            if (extraSpell == 1) {
+                plays.add(spell("Shock"));
+            } else {
+                plays.add(spell("Raging Goblin"));
+            }
+            final java.util.Random saved = MyRandom.getRandom();
+            try {
+                MyRandom.setRandom(new java.util.Random(777L));
+                final Config cfg = config();
+                cfg.targetVariants = 2;
+                cfg.rolloutsPerCandidate = 1;
+                final AtomicInteger buildRechecks = new AtomicInteger();
+                FlatMonteCarloPicker.choose(ai, plays, List.of(), cfg, sa -> {
+                    buildRechecks.incrementAndGet();
+                    MyRandom.getRandom().nextInt(100);
+                    MyRandom.getRandom().nextLong();
+                    MyRandom.getRandom().nextInt(50);
+                    return true;
+                }, Mode.MAIN, null);
+                Assert.assertTrue(buildRechecks.get() >= 2);
+                nextDraw.add(MyRandom.getRandom().nextLong());
+            } finally {
+                MyRandom.setRandom(saved);
+            }
+        }
+        Assert.assertEquals(nextDraw.get(1), nextDraw.get(0),
+                "Target-variant revalidation must consume only the single shared baseSeed draw");
+    }
+
+    @Test
     public void aChosenFollowUpCanExpireBeforeSubmission() {
         final var plays = bears();
         put("Forest", 2, ai, ZoneType.Battlefield);

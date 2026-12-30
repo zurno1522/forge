@@ -117,6 +117,41 @@ public class FlatMonteCarloPlaneswalkerTest extends AITest {
                 firstPlayHost());
     }
 
+    @Test(timeOut = 240_000)
+    public void invalidLoyaltyExtraNeverOverridesPassAndValidOneStillQualifies() {
+        setUp();
+        final Card walker = sorin();
+        final SpellAbility plus = ability(walker, "Sacrifice");
+        AssertJUnit.assertNotNull(plus);
+        fillLibrary(ai, 20);
+        fillLibrary(game.getPlayers().get(0), 20);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        game.getAction().checkStateEffects(true);
+
+        final FlatMonteCarloPicker.Config cfg = new FlatMonteCarloPicker.Config();
+        cfg.budgetNanos = java.util.concurrent.TimeUnit.SECONDS.toNanos(10);
+        cfg.rolloutsPerCandidate = 1;
+        cfg.pruning = false;
+        cfg.scaleToDevice = false;
+        cfg.opponentLookaheadPercent = 0;
+        cfg.targetVariants = 0;
+        cfg.guardRollouts();
+        // Force GameSimulator lookup to fail (invalid[1]=true, count[1]=0) without hitting a boundary stop.
+        final SpellAbility unsimulatable = org.mockito.Mockito.spy(plus);
+        org.mockito.Mockito.doReturn("Unmatched loyalty ability").when(unsimulatable).getDescription();
+        final var invalidResult = FlatMonteCarloPicker.choose(ai, List.of(), List.of(unsimulatable), cfg, null,
+                FlatMonteCarloPicker.Mode.MAIN, null);
+        AssertJUnit.assertEquals("failed discovered loyalty line must reach normal selection", "hold", invalidResult.reason);
+        AssertJUnit.assertTrue("unsimulatable discovered loyalty ability must not override pass: " + invalidResult,
+                invalidResult.hold && invalidResult.choice == null);
+
+        final var validResult = FlatMonteCarloPicker.choose(ai, List.of(), List.of(plus), cfg, null,
+                FlatMonteCarloPicker.Mode.MAIN, null);
+        AssertJUnit.assertFalse("valid non-negative discovered loyalty ability still qualifies: " + validResult,
+                validResult.hold);
+        AssertJUnit.assertSame(validResult.choice, plus);
+    }
+
     // ------------------------------------------------------------------------------------------ one of each kind
 
     private Card walker(final String name, final int loyalty) {
