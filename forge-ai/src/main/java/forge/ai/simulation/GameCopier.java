@@ -592,6 +592,11 @@ public class GameCopier {
             newGame.getStackZone().add(newCard);
         } else {
             zoneOwner.getZone(zone).add(newCard);
+            // Zone.add stamps the copy with the current turn because it has no prior zone. Restore the
+            // original entry turn so foretold casts and entered-this-turn checks match the live game.
+            if (!c.isImmutable() && !(PRUNE_HIDDEN_INFO && aiPlayer != null && !c.getView().canBeShownTo(aiPlayer.getView()))) {
+                newCard.setTurnInZone(c.getTurnInZone());
+            }
             // isForetold() depends on being in exile. Refresh the view only after insertion,
             // without firing a turn-face-down event or advancing the game timestamp.
             if (zone == ZoneType.Exile && newCard.isFaceDown()) {

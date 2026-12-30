@@ -49,6 +49,48 @@ public class GameCopierIsolationTest extends SimulationTest {
     }
 
     @Test
+    public void foretoldCastPreservesEntryTurnAndBlocksSameTurnCast() {
+        final Game game = initAndCreateGame(false, 2);
+        final Player ai = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        addCards("Forest", 3, ai);
+        addCards("Plains", 1, ai);
+        final Card soldier = addCardToZone("The Foretold Soldier", ai, ZoneType.Exile);
+        soldier.turnFaceDown(true);
+        soldier.setForetold(true);
+        soldier.addMayLookFaceDownExile(ai);
+        final int exiledTurn = soldier.getTurnInZone();
+
+        // Same turn: foretold card cannot be cast yet.
+        final GameCopier sameTurnCopy = GameSimulator.forRollout(game, ai, false).getGameCopier();
+        Assert.assertTrue(sameTurnCopy.find(soldier).enteredThisTurn());
+        Assert.assertTrue(sameTurnCopy.find(soldier).getAllPossibleAbilities(sameTurnCopy.find(ai), true).isEmpty());
+
+        // Later turn: entry turn must survive the copy so the foretold alternative cost stays available.
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        soldier.setTurnInZone(exiledTurn - 1);
+        final GameSimulator sim = GameSimulator.forRollout(game, ai, false);
+        final Card copiedSoldier = sim.getGameCopier().find(soldier);
+        Assert.assertEquals(copiedSoldier.getTurnInZone(), exiledTurn - 1);
+        Assert.assertFalse(copiedSoldier.enteredThisTurn());
+        final SpellAbility liveCast = soldier.getAllPossibleAbilities(ai, true).stream()
+                .filter(SpellAbility::isForetold).findFirst().orElseThrow();
+        Assert.assertEquals(sim.applyForRollout(liveCast, true), GameSimulator.Application.APPLIED);
+
+        // Opponent hidden foretold card stays hidden from ai while preserving its public entry turn.
+        final Player opponent = game.getPlayers().get(1);
+        final Card oppHidden = addCardToZone("Behold the Multiverse", opponent, ZoneType.Exile);
+        oppHidden.turnFaceDown(true);
+        oppHidden.setForetold(true);
+        oppHidden.addMayLookFaceDownExile(opponent);
+        oppHidden.setTurnInZone(exiledTurn - 2);
+        final GameCopier hiddenCopy = GameSimulator.forRollout(game, ai, false).getGameCopier();
+        Assert.assertFalse(hiddenCopy.find(oppHidden).getView().canBeShownTo(hiddenCopy.find(ai).getView()));
+        Assert.assertEquals(hiddenCopy.find(oppHidden).getTurnInZone(), exiledTurn - 2);
+        Assert.assertFalse(hiddenCopy.find(oppHidden).enteredThisTurn());
+    }
+
+    @Test
     public void detachingEquipmentAndDealingCommanderDamageAffectOnlyOneRollout() {
         final Game game = initAndCreateGame(false, 4);
         final Player ai = game.getPlayers().get(1);
