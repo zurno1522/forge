@@ -55,21 +55,28 @@ public final class CommanderBenchmarkChild {
 
     private static void play(String[] args) throws IOException, InterruptedException {
         final boolean inspect = args.length == 6 && args[0].equals("--inspect");
-        if (!inspect && (args.length != 9 || !args[1].matches("[a-f0-9]{64}")
+        final var detail = inspect ? CommanderBenchmarkProgress.Detail.OFF : CommanderBenchmarkProgress.Detail.configured();
+        final boolean matched = detail == CommanderBenchmarkProgress.Detail.CLOCK_MATCHED;
+        if (!inspect && (args.length != (matched ? 10 : 9) || !args[1].matches("[a-f0-9]{64}")
                 || !args[2].matches("[0-9]+/[0-3]/(control|candidate)"))) {
-            throw new IllegalArgumentException("expected output-file plan-digest slot seed MC-seat(0=none) deck1 deck2 deck3 deck4");
+            throw new IllegalArgumentException("expected output-file plan-digest slot seed MC-seat(0=none) deck1 deck2 deck3 deck4 [matched focal seat]");
         }
         final long seed = inspect ? 0L : Long.parseLong(args[3]);
         final int mcSeat = inspect ? 0 : Integer.parseInt(args[4]);
         if (mcSeat < 0 || mcSeat > 4) {
             throw new IllegalArgumentException("invalid MC seat");
         }
+        final int focalSeat = matched ? Integer.parseInt(args[9]) : 0;
+        if (matched && (focalSeat != Integer.parseInt(args[2].split("/")[1]) + 1
+                || mcSeat != (args[2].endsWith("/candidate") ? focalSeat : 0))) {
+            throw new IllegalArgumentException("Focal seat or Monte Carlo assignment disagrees with rotation and arm");
+        }
         final String decisionMs = System.getProperty("forge.benchmark.decisionMs");
         final String turnMs = System.getProperty("forge.benchmark.turnMs");
         if (turnMs != null && decisionMs == null) {
             throw new IllegalArgumentException("Turn trial requires an explicit decision budget");
         }
-        if (decisionMs != null && CommanderBenchmarkProgress.Detail.configured()
+        if (decisionMs != null && detail
                 != CommanderBenchmarkProgress.Detail.CLOCK_OPERATIONS) {
             throw new IllegalArgumentException("Decision budget trial requires turnClock=operations");
         }
@@ -131,6 +138,9 @@ public final class CommanderBenchmarkChild {
             }
             final Map<String, Object> participant = new LinkedHashMap<>();
             participant.put("seat", seat);
+            if (matched) {
+                participant.put("prioritySeconds", brain.measureMatchedBenchmarkSessions(seat == focalSeat));
+            }
             participant.put("mcEnabled", brain.flatMonteCarloActive());
             participant.put("maxOverride", false);
             participant.put("attackOverride", false);
@@ -154,7 +164,7 @@ public final class CommanderBenchmarkChild {
         final Path output = Path.of(args[inspect ? 1 : 0]);
         try (BufferedWriter out = Files.newBufferedWriter(output, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
              var progress = new CommanderBenchmarkProgress(output, args[1], args[2], activity,
-                     inspect ? CommanderBenchmarkProgress.Detail.OFF : CommanderBenchmarkProgress.Detail.configured());
+                     detail, focalSeat);
              var subscription = game.observeEventEmission(event -> {
                  if (event instanceof GameEventTurnBegan turn) {
                      if (firstSeat[0] == 0) {
@@ -178,7 +188,7 @@ public final class CommanderBenchmarkChild {
                         "formatChecks", formatChecks, "jvm", jvm));
                 return;
             }
-            write(out, Map.of("version", "COMMANDER_CHILD_V3", "kind", "ASSIGNED", "planDigest", args[1],
+            write(out, Map.of("version", matched ? "COMMANDER_CHILD_V4" : "COMMANDER_CHILD_V3", "kind", "ASSIGNED", "planDigest", args[1],
                     "id", args[2], "seed", seed, "participants", participants, "jvm", jvm));
             Files.createFile(output.resolveSibling("ready"));
             final Path release = output.resolveSibling("go");

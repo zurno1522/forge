@@ -1915,6 +1915,9 @@ public class AiController {
     }
 
     private int priorityTimeoutSeconds() {
+        if (benchmarkActivity != null && benchmarkActivity.matchedFocal != null) {
+            return benchmarkActivity.matchedFocal ? 90 : game.getAITimeout();
+        }
         return benchmarkActivity != null && benchmarkActivity.extendedSession
                 && Boolean.TRUE.equals(flatMcOverride) ? 90 : game.getAITimeout();
     }
@@ -3057,7 +3060,7 @@ public class AiController {
             return rows;
         }
         private boolean profileStages, recordEvidence, measureWork;
-        private Boolean boundedClock;
+        private Boolean boundedClock, matchedFocal;
         private boolean guarded, workload, extendedSession, operations, research;
 
         private FlatMonteCarloPicker.PairPolicy pairPolicy;
@@ -3170,6 +3173,16 @@ public class AiController {
         }
         benchmarkActivity = new BenchmarkSearchActivity();
         return benchmarkActivity;
+    }
+
+    /** Dedicated matched research only. Register the clock separately from the search policy. */
+    public int measureMatchedBenchmarkSessions(final boolean focal) {
+        if (benchmarkActivity == null || benchmarkActivity.priorityTimings != null) {
+            throw new IllegalStateException("Expected a fresh benchmark observer");
+        }
+        benchmarkActivity.measureResearchSessions();
+        benchmarkActivity.matchedFocal = focal;
+        return priorityTimeoutSeconds();
     }
 
     private BenchmarkSearchAvailability availability() {

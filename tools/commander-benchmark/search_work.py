@@ -99,7 +99,7 @@ OTHER_FAILURES = {"NO_COMBAT", "ATTACK_MAP", "ADVANCE", "ERROR", "NO_SCORE"}
 
 def check_research_attempts(call, version):
     """V13 allowed scored waits. V14 rejects waits. V15 also rejects expiry, errors and interruption."""
-    detailed = version == "COMMANDER_PROGRESS_V15"
+    detailed = version in ("COMMANDER_PROGRESS_V15", "COMMANDER_PROGRESS_V16")
     fields = SIGNAL_FIELDS if detailed else WAIT_FIELDS
     before_play = PRE_APPLICATION | APPLICATION
     if detailed:

@@ -94,7 +94,8 @@ def research_plan(config, lineup):
     return dict(plan, executionConfigDigest=digest(config))
 
 
-def prepare(work, *, research=False):
+def prepare(work, *, research=False, matched=False):
+    research = research or matched
     java = shutil.which("java")
     if java is None:
         raise ValueError("install the Ubuntu JDK and check java -version")
@@ -110,7 +111,8 @@ def prepare(work, *, research=False):
         if digest(lineup) != LINEUP_DIGEST:
             raise ValueError("lineup changed since review")
         sources = [LINEUP.parent / "clash-2026-12-18" / d["file"] for d in lineup["decks"]]
-        command.extend(["-Djava.awt.headless=true", "-Dforge.benchmark.turnClock=research"])
+        clock = "matched" if matched else "research"
+        command.extend(["-Djava.awt.headless=true", f"-Dforge.benchmark.turnClock={clock}"])
     resources = REPO / "forge-gui/res"
     inputs = [*rules_inputs(resources), file_entry(resources / "ai/Default.ai"),
               file_entry(resources / "formats/Casual/Commander.txt"), *(file_entry(deck) for deck in sources)]
@@ -152,11 +154,14 @@ def prepare(work, *, research=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="a new directory for this development replay")
-    parser.add_argument("--research", action="store_true",
+    profiles = parser.add_mutually_exclusive_group()
+    profiles.add_argument("--matched", action="store_true",
+                          help="prepare V16 Doctor comparisons with 90 seconds for either focal policy")
+    profiles.add_argument("--research", action="store_true",
                         help="prepare the Doctor challenge with V15 timing and 900/960 s watchdogs")
     args = parser.parse_args()
     try:
-        prepare(args.directory.resolve(), research=args.research)
+        prepare(args.directory.resolve(), research=args.research, matched=args.matched)
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError, ET.ParseError) as error:
         parser.exit(2, f"Preparation failed: {error}\n")
     print(f"Prepared four decks, config.json and plan.json in {args.directory.resolve()}")

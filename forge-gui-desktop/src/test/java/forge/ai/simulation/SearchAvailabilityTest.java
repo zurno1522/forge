@@ -259,4 +259,19 @@ public class SearchAvailabilityTest extends FlatMcTestBase {
         brain().chooseSpellAbilityToPlay();
         Assert.assertEquals(activity.drainPriorityTimings().get(0).get("timeoutSeconds"), game.getAITimeout());
     }
+
+    @Test
+    public void matchedPriorityFollowsTheSeatWithoutEnablingSearchInTheControl() {
+        for (boolean focal : new boolean[]{true, false}) {
+            final var activity = landChoice();
+            brain().setFlatMonteCarloOverride(false);
+            int expected = focal ? 90 : game.getAITimeout();
+            Assert.assertEquals(brain().measureMatchedBenchmarkSessions(focal), expected);
+            Assert.assertTrue(brain().chooseSpellAbilityToPlay().get(0).isLandAbility());
+            Assert.assertEquals(activity.drainPriorityTimings().get(0).get("timeoutSeconds"), expected);
+            Assert.assertFalse(brain().flatMonteCarloActive());
+            Assert.assertNull(brain().getLastFlatMonteCarloResult());
+            Assert.expectThrows(IllegalStateException.class, () -> brain().measureMatchedBenchmarkSessions(!focal));
+        }
+    }
 }

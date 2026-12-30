@@ -1,9 +1,11 @@
 import json
 import unittest
 from unittest.mock import patch
+from pathlib import Path
 
 from research_report import MS, paired_report, report, timing_summary, worker_waits
-from schedule import digest, load_json
+from progress_report import read_progress
+from schedule import build_schedule, digest, load_json
 from test_run_slot import PEER, SlotFixture
 
 
@@ -69,14 +71,31 @@ PROGRESS = """
 
 
 class ResearchRunTest(SlotFixture):
-    def configure_research(self):
+    def configure_research(self, *, matched=False, wrong_clock=False):
         peer = PEER.replace("sys.argv[1:]", "sys.argv[3:]").replace("    print(json.dumps(row), file=stream)",
                            PROGRESS + "    print(json.dumps(row), file=stream)")
+        if matched:
+            peer = peer.replace("path = pathlib.Path(path)", "focal = int(files.pop())\npath = pathlib.Path(path)")
+            peer = peer.replace("assigned['version'] = 'COMMANDER_CHILD_V3'",
+                                """assigned['version'] = 'COMMANDER_CHILD_V4'
+        for p in participants:
+            p['prioritySeconds'] = 90 if p['seat'] == focal else 5""")
+            if wrong_clock:
+                peer = peer.replace("p['seat'] == focal", "p['seat'] == int(mc)")
+            peer = peer.replace('a["seat"]==int(mc)', 'a["seat"]==focal').replace(
+                'version="COMMANDER_PROGRESS_V13", clockPolicy="research"',
+                'version="COMMANDER_PROGRESS_V16", clockPolicy="matched", focalSeat=focal')
         with patch("test_run_slot.PEER", peer):
-            self.configure("v2-normal")
+            self.configure("pinned" if matched else "v2-normal")
         path = self.work / "config.json"
         config = load_json(path)
         config["javaCommand"][3:3] = ["-Dforge.benchmark.turnClock=research", "-Duser.home=/isolated"]
+        if matched:
+            config["version"] = "COMMANDER_DEV_EXECUTION_V2"
+            config["javaCommand"][3] = "-Dforge.benchmark.turnClock=matched"
+            for entry in config["deckFiles"].values():
+                entry["printingsDigest"] = digest({"Commander": [
+                    {"request": Path(entry["path"]).name + "|M10|[1]", "artIndex": 1, "count": 1}]})
         config.update(gameSeconds=900, wallSeconds=960)
         path.write_text(json.dumps(config))
         self.plan["executionConfigDigest"] = digest(config)
@@ -127,3 +146,37 @@ class ResearchRunTest(SlotFixture):
         receipt.write_text(json.dumps(data))
         with self.assertRaisesRegex(ValueError, "host limits"):
             report([entry, second])
+
+    def test_control_clock_must_be_registered_before_release(self):
+        self.configure_research(matched=True, wrong_clock=True)
+        run = self.run_attempt("0/2/control")
+        self.assertEqual(json.loads(run.stdout)["result"]["status"], "INVALID_EVIDENCE")
+        self.assertFalse((self.work / "runs" / digest(self.plan) / "0/2/control/go").exists())
+
+    def test_matched_clock_tracks_focal_seat_on_both_arms_and_rejects_progress_drift(self):
+        self.configure_research(matched=True)
+        entry = (self.work, self.work, "0/2")
+        for arm in ("control", "candidate"):
+            run = self.run_attempt("0/2/" + arm)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            result = paired_report([entry])
+            self.assertEqual(result["contrast"], "POLICY_EQUAL_CEILINGS")
+            self.assertEqual(result["verifiedPairs"], int(arm == "candidate"))
+            self.assertEqual(result["focalPrioritySeconds"], {"control": 90, "candidate": 90})
+            self.assertEqual(result["pairs"][0][arm]["focalSeat"], 3)
+            work = self.work / "runs" / digest(self.plan) / "0/2" / arm
+            self.assertIn(f"-Duser.home={work / 'home'}", load_json(work / "assignment.json")["command"])
+        path = self.work / "runs" / digest(self.plan) / "0/2/control/progress.jsonl"
+        original = path.read_text()
+        slot = next(s for s in build_schedule(self.plan)["slots"] if s["id"] == "0/2/control")
+        path.write_text(original.splitlines(keepends=True)[0] + '{"partial"')
+        prefix = read_progress(path, digest(self.plan), slot, 1)
+        self.assertFalse(prefix["finalSearchVerified"])
+        self.assertEqual(prefix["pickerTiming"]["priorityTimings"], [])
+        self.assertGreater(prefix["partialTailBytes"], 0)
+        for before, after in (('"focalSeat": 3', '"focalSeat": 1'),
+                              ('"timeoutSeconds": 90', '"timeoutSeconds": 5'),
+                              ('"timeoutSeconds": 5', '"timeoutSeconds": 90')):
+            path.write_text(original.replace(before, after, 1))
+            with self.assertRaisesRegex(ValueError, "focal seat|ceiling"):
+                paired_report([entry])

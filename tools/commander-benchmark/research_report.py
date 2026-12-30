@@ -8,7 +8,7 @@ from prepare_budget_trial import home_argument
 from progress_report import summarize
 from report import classify, parent_attempts
 from resource_report import distribution, measurement
-from run_slot import check_attempt
+from run_slot import check_attempt, matched_clock
 from schedule import build_schedule, digest, load_json
 
 MS = 1_000_000
@@ -64,7 +64,7 @@ def timing_summary(observations, version=None):
     attempts = [a for c, _ in costs for a in c["evidence"]["attempts"]]
     affected = [a for a in attempts if any(s["workerTimeouts"] for s in a["work"]["copiedChoices"])]
     signals = {}
-    if version == "COMMANDER_PROGRESS_V15":
+    if version in ("COMMANDER_PROGRESS_V15", "COMMANDER_PROGRESS_V16"):
         signals = dict(copiedWorkerExpiries=sum(s["workerExpiries"] for s in copied),
                        copiedPriorityExpiries=sum(s["priorityExpiries"] for s in copied),
                        copiedWorkerErrors=sum(s["workerErrors"] for s in copied),
@@ -115,8 +115,8 @@ def load_run(root):
     config = load_json(runs / digest(plan) / "config.json")
     args = config["javaCommand"]
     if (plan["partition"] != "development" or plan["condition"] != "H/M"
-            or [s for s in args if s.startswith("-Dforge.benchmark.turnClock")] != [
-                "-Dforge.benchmark.turnClock=research"]
+            or [s for s in args if s.startswith("-Dforge.benchmark.turnClock")] not in (
+                ["-Dforge.benchmark.turnClock=research"], ["-Dforge.benchmark.turnClock=matched"])
             or (config["gameSeconds"], config["wallSeconds"]) != (900, 960)):
         raise ValueError("expected a development H/M research run with 900/960 s watchdogs")
     # Ignore only the isolated JVM home and the derived plan digest.
@@ -184,19 +184,19 @@ def observations(assignments, *, paired=False):
                     s["elapsedNanos"] for s in sessions if s["seat"] == slot["focalSeat"])
                 row["opponentPriorityNanos"] = distribution(
                     s["elapsedNanos"] for s in sessions if s["seat"] != slot["focalSeat"])
-            if slot["arm"] == "candidate" and version in {"COMMANDER_PROGRESS_V14", "COMMANDER_PROGRESS_V15"}:
+            if slot["arm"] == "candidate" and version in {"COMMANDER_PROGRESS_V14", "COMMANDER_PROGRESS_V15", "COMMANDER_PROGRESS_V16"}:
                 row["failedSamples"] = failures(timing)
             if not paired and progress["finalSearchVerified"]:
                 complete.append((slot["focalSeat"], timing))
     if not games:
         raise ValueError("no assignments")
-    return family, host, version, games, complete
+    return family, host, version, games, complete, matched_clock(config)
 
 
 def report(assignments):
-    family, host, version, games, complete = observations(assignments)
+    family, host, version, games, complete, _ = observations(assignments)
     return dict(version="COMMANDER_RESEARCH_TIMING_V1", familyDigest=family, host=host,
-                **({"progressVersion": version} if version in {"COMMANDER_PROGRESS_V14", "COMMANDER_PROGRESS_V15"} else {}),
+                **({"progressVersion": version} if version in {"COMMANDER_PROGRESS_V14", "COMMANDER_PROGRESS_V15", "COMMANDER_PROGRESS_V16"} else {}),
                 pastPriorGameLimit=sum(g["process"]["match"] > 180 for g in games if g["finalSearchVerified"]),
                 pastPriorProcessLimit=sum(g["process"]["wall"] > 240 for g in games if "process" in g),
                 gameSeconds=900, wallSeconds=960, copiedAiCeilingSeconds=2,
@@ -208,10 +208,10 @@ def report(assignments):
 
 
 def paired_report(pairs):
-    """Review requested H/M pairs on the existing asymmetric research clock."""
+    """Review requested H/M pairs under the registered research clock."""
     assignments = [(root, f"{key}/{arm}") for control, candidate, key in pairs
                    for arm, root in (("control", control), ("candidate", candidate))]
-    family, host, version, games, _ = observations(assignments, paired=True)
+    family, host, version, games, _, matched = observations(assignments, paired=True)
     rows = []
     for control, candidate in zip(games[::2], games[1::2]):
         starts = [g.get("result", {}).get("startingSeat") for g in (control, candidate)]
@@ -219,9 +219,9 @@ def paired_report(pairs):
                          verified=control["finalSearchVerified"] and candidate["finalSearchVerified"],
                          sameStart=None if None in starts else starts[0] == starts[1],
                          control=control, candidate=candidate))
-    return dict(version="COMMANDER_RESEARCH_PAIRS_V1", familyDigest=family, host=host,
-                progressVersion=version, focalPrioritySeconds={"control": 5, "candidate": 90},
-                contrast="POLICY_AND_TIME", assignedPairs=len(rows), verifiedPairs=sum(r["verified"] for r in rows),
+    return dict(version="COMMANDER_RESEARCH_PAIRS_V2" if matched else "COMMANDER_RESEARCH_PAIRS_V1", familyDigest=family, host=host,
+                progressVersion=version, focalPrioritySeconds={"control": 90 if matched else 5, "candidate": 90},
+                contrast="POLICY_EQUAL_CEILINGS" if matched else "POLICY_AND_TIME", assignedPairs=len(rows), verifiedPairs=sum(r["verified"] for r in rows),
                 blocks=len({r["control"]["seed"] for r in rows}),
                 statuses={arm: Counter(r[arm]["status"] for r in rows) for arm in ("control", "candidate")},
                 pairs=rows)

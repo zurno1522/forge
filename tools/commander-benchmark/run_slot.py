@@ -52,8 +52,13 @@ def check_activity(rows, slot):
             raise ValueError("inconsistent per-participant search evidence")
 
 
-def verify_assignment(assigned, plan_digest, slot, properties_digest, deck_files=None):
-    if (assigned["version"] not in ("COMMANDER_CHILD_V1", "COMMANDER_CHILD_V2", "COMMANDER_CHILD_V3")
+def matched_clock(config):
+    return "-Dforge.benchmark.turnClock=matched" in config["javaCommand"]
+
+
+def verify_assignment(assigned, plan_digest, slot, properties_digest, deck_files=None, matched=False):
+    versions = ("COMMANDER_CHILD_V4",) if matched else ("COMMANDER_CHILD_V1", "COMMANDER_CHILD_V2", "COMMANDER_CHILD_V3")
+    if (assigned["version"] not in versions
             or assigned["kind"] != "ASSIGNED" or assigned["planDigest"] != plan_digest
             or assigned["id"] != slot["id"] or type(assigned["seed"]) is not int
             or assigned["seed"] != slot["seed"]):
@@ -64,11 +69,15 @@ def verify_assignment(assigned, plan_digest, slot, properties_digest, deck_files
         if not valid_seat(seat) or seat in seats:
             raise ValueError("invalid registration")
         seats.add(seat)
+        if matched:
+            seconds = participant.get("prioritySeconds")
+            if type(seconds) is not int or seconds != (90 if seat == slot["focalSeat"] else 5):
+                raise ValueError("registered priority ceiling differs from scheduled focal seat")
         deck_id = slot["seats"][seat - 1]
         if deck_files is not None and "printingsDigest" in deck_files[deck_id]:
             expected = deck_files[deck_id]["printingsDigest"]
             actual = participant.get("resolvedPrintings")
-            if assigned["version"] != "COMMANDER_CHILD_V3" or not actual or digest(actual) != expected:
+            if assigned["version"] not in ("COMMANDER_CHILD_V3", "COMMANDER_CHILD_V4") or not actual or digest(actual) != expected:
                 raise ValueError(f"registered printings differ from inspection at seat {seat}")
         if (digest(participant["deck"]) != deck_id
                 or participant["mcEnabled"] is not (slot["policies"][seat - 1] == "M")
@@ -86,21 +95,21 @@ def first_turn(row):
     return row["startingSeat"]
 
 
-def interrupted_start(path, plan_digest, slot, properties_digest, deck_files=None):
+def interrupted_start(path, plan_digest, slot, properties_digest, deck_files=None, matched=False):
     # A kill may truncate the next UTF-8 record. Decode only complete prefix lines.
     with path.open("rb") as stream:
         header, start = stream.readline(), stream.readline()
     if not header.endswith(b"\n") or not start.endswith(b"\n"):
         return None
     assigned = json.loads(header, object_pairs_hook=unique_fields)
-    verify_assignment(assigned, plan_digest, slot, properties_digest, deck_files)
+    verify_assignment(assigned, plan_digest, slot, properties_digest, deck_files, matched)
     if assigned["version"] == "COMMANDER_CHILD_V1":
         return None
     row = json.loads(start, object_pairs_hook=unique_fields)
     return None if row["kind"] == "OUTCOME" else first_turn(row)
 
 
-def verified_result(path, plan_digest, slot, properties_digest, deck_files=None, *, process=None):
+def verified_result(path, plan_digest, slot, properties_digest, deck_files=None, matched=False, *, process=None):
     with path.open("rb") as stream:
         rows = []
         for line in stream:
@@ -110,7 +119,7 @@ def verified_result(path, plan_digest, slot, properties_digest, deck_files=None,
     if len(rows) < 2 or rows[-1]["kind"] != "OUTCOME":
         raise ValueError("incomplete child outcome")
     assigned, terminal = rows[0], rows[-1]
-    verify_assignment(assigned, plan_digest, slot, properties_digest, deck_files)
+    verify_assignment(assigned, plan_digest, slot, properties_digest, deck_files, matched)
     if assigned["version"] != "COMMANDER_CHILD_V1":
         observed = first_turn(rows[1]) if len(rows) == 3 else None
         if terminal["startingSeat"] != observed:
@@ -137,6 +146,10 @@ def checked_config(plan, config):
         raise ValueError("javaCommand must be an argument array for the direct JVM")
     if any(arg in ("-cp", "-classpath", "--class-path", "-jar") for arg in prefix):
         raise ValueError("supply the frozen classPath separately from javaCommand")
+    if matched_clock(config) and (config["version"] != "COMMANDER_DEV_EXECUTION_V2" or plan["condition"] != "H/M"
+                                  or (config["gameSeconds"], config["wallSeconds"]) != (900, 960)
+                                  or sum(arg.startswith("-Dforge.benchmark.turnClock") for arg in prefix) != 1):
+        raise ValueError("matched clock requires inspected development H/M and 900/960 s watchdogs")
     jars = config["classPath"]
     if not isinstance(jars, list) or not jars:
         raise ValueError("expected an ordered, nonempty list of runtime JARs")
@@ -186,9 +199,17 @@ def run_locked(plan, config, key, runs, scope):
 
 def slot_command(config, plan_id, slot, child_file, classpath):
     mc_seat = next((i for i, policy in enumerate(slot["policies"], 1) if policy == "M"), 0)
-    return [*config["javaCommand"], "-cp", classpath, "forge.view.CommanderBenchmarkChild",
+    command = config["javaCommand"]
+    if matched_clock(config):
+        # Each arm starts with an unused JVM home, even when both share one frozen plan.
+        homes = [arg for arg in command if arg == "-Duser.home" or arg.startswith("-Duser.home=")]
+        if len(homes) != 1 or not homes[0].partition("=")[2]:
+            raise ValueError("matched clock requires one JVM home")
+        command = [f"-Duser.home={child_file.parent / 'home'}" if arg == homes[0] else arg for arg in command]
+    return [*command, "-cp", classpath, "forge.view.CommanderBenchmarkChild",
             str(child_file), plan_id, slot["id"], str(slot["seed"]), str(mc_seat),
-            *(config["deckFiles"][d]["path"] for d in slot["seats"])]
+            *(config["deckFiles"][d]["path"] for d in slot["seats"]),
+            *([str(slot["focalSeat"])] if matched_clock(config) else [])]
 
 
 def run_assigned(plan, config, plan_id, slot, runs, scope, preparation_start, *, before_release=None):
@@ -233,7 +254,7 @@ def run_assigned(plan, config, plan_id, slot, runs, scope, preparation_start, *,
             active.unlink()
         raise
 
-    registration = (plan_id, slot, config["propertiesDigest"], config["deckFiles"])
+    registration = (plan_id, slot, config["propertiesDigest"], config["deckFiles"], matched_clock(config))
 
     def validate_registration():
         try:
@@ -328,7 +349,7 @@ def check_attempt(base, config, slot, receipt, scope=None):
         raise ValueError(f"missing evidence error for {key}")
     if (file_hash(raw) if raw.exists() else None) != receipt.get("childSha256"):
         raise ValueError(f"changed child evidence for {key}")
-    registration = (raw, base.name, slot, config["propertiesDigest"], config["deckFiles"])
+    registration = (raw, base.name, slot, config["propertiesDigest"], config["deckFiles"], matched_clock(config))
     if status == "NORMAL":
         timings = {}
         if (verified_result(*registration, process=timings) != result
@@ -360,7 +381,7 @@ def recover_failure(work, plan_id, slot, config, evidence):
         if (work / "go").is_file():
             try:
                 result["startingSeat"] = interrupted_start(
-                    child, plan_id, slot, config["propertiesDigest"], config["deckFiles"])
+                    child, plan_id, slot, config["propertiesDigest"], config["deckFiles"], matched_clock(config))
             except (OSError, KeyError, TypeError, ValueError) as error:
                 failure["startEvidenceError"] = str(error)
     if evidence is not None:

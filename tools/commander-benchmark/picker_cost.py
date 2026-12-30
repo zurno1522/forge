@@ -91,7 +91,7 @@ def measure(call, *, staged=False, evidence=False, work=False, clock=None):
                 raise ValueError("incorrect first-pair deadline")
         if work:
             search_work.validate(call, guarded=guarded, operations=clock in turn_clock.OPERATIONS,
-                                 research=clock == "research")
+                                 research=clock in turn_clock.RESEARCH)
             if pair and clock == "shortpair":
                 data = call["evidence"]
                 cap = data["playCap"]

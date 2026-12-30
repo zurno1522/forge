@@ -4345,3 +4345,41 @@ Unexamined inputs do not prove a missed legal action. If frequent,
 compare a bounded additional scan on identical positions and measure
 priority cost before proposing a limit change. Existing V15 does
 not supply these counts. No schema or budget change selected.
+
+**ST5f.3c.2 selected.** The owner chose a 90 s priority ceiling for
+the focal player in both research arms. Keep all three opponents at
+5 s, copied AI at 2 s and the game/process watchdogs at 900/960 s.
+This controls the maximum time available. Elapsed time can differ.
+Preserve production settings, V13–V15 and existing asymmetric reports.
+
+1. Add an opt-in matched development profile. Pass the schedule's
+   focal seat independently of Monte Carlo enablement. Verify actual
+   per-seat ceilings at registration before release, including a
+   control with no Monte Carlo seat. Verify the focal seat and every
+   observed priority ceiling again in versioned progress.
+2. Check registration rejection, terminal and interrupted evidence,
+   zero observations, wrong seat, mixed profiles and historical
+   compatibility. Distinguish the comparison in paired reports.
+3. ST5f.3d follows successful review. Run one matched Doctor pair
+   on the same revised build with fresh homes, fixed seating, original
+   arm order and no retries. Use the next development block 6/2.
+   Retain failed receipts. Check actual starts, ceilings, timing,
+   comparisons, copied failures and outcomes. No strength estimate.
+
+**ST5f.3c.2 complete.** The [matched opt-in profile](../../../tools/commander-benchmark/README.md#matched-focal-priority-clocks)
+registers the scheduled focal seat even with all search switches off.
+The V4 child reports actual ceilings before release. V16 progress
+validates focal identity and measured ceilings. Paired reports use V2
+for matched comparisons and preserve V1 for earlier clocks. The Java
+gate passed 153 cases. The benchmark suite ran 194 tests with two
+service skips and no failures.
+
+**Review.** The first draft could reuse a JVM home across arms in
+one root. ST5f.3c.2a closed that gap before launch by deriving the
+home from the fresh slot directory. The supervisor tests verify
+distinct paths, refuse a five-second focal control before release,
+check wrong seats and ceilings, and preserve a truncated prefix.
+ST5f.3d selected after the inspection and schedule matched the
+Doctor inputs. Seed 4460490879017 puts the Doctor in seat three
+with the candidate first. A shared maximum cannot guarantee equal
+elapsed time or matching positions after an action changes.

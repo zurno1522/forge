@@ -20,11 +20,11 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
     private final Map<Integer, AiController.BenchmarkSearchActivity> activity;
     enum Detail {
         OFF, TURN, SEARCH, STAGES, EVIDENCE, AVAILABILITY, WORK, CLOCK_REFERENCE, CLOCK_BOUNDED, CLOCK_GUARDED,
-        CLOCK_OPERATIONS, CLOCK_MINIMUM200, CLOCK_WORKLOAD, CLOCK_WORKLOAD90, CLOCK_RESEARCH, CLOCK_PROJECTED, CLOCK_CARRYOVER, CLOCK_SHORTPAIR;
+        CLOCK_OPERATIONS, CLOCK_MINIMUM200, CLOCK_WORKLOAD, CLOCK_WORKLOAD90, CLOCK_RESEARCH, CLOCK_MATCHED, CLOCK_PROJECTED, CLOCK_CARRYOVER, CLOCK_SHORTPAIR;
 
         boolean workload() { return this == CLOCK_WORKLOAD || this == CLOCK_WORKLOAD90; }
         boolean pair() { return this == CLOCK_PROJECTED || this == CLOCK_CARRYOVER || this == CLOCK_SHORTPAIR; }
-        boolean clock() { return this == CLOCK_MINIMUM200 || this == CLOCK_OPERATIONS || pair() || this == CLOCK_REFERENCE || this == CLOCK_BOUNDED || this == CLOCK_GUARDED || workload() || this == CLOCK_RESEARCH; }
+        boolean clock() { return this == CLOCK_MINIMUM200 || this == CLOCK_OPERATIONS || pair() || this == CLOCK_REFERENCE || this == CLOCK_BOUNDED || this == CLOCK_GUARDED || workload() || this == CLOCK_RESEARCH || this == CLOCK_MATCHED; }
         boolean availability() { return this == AVAILABILITY || this == WORK || clock(); }
 
         static Detail configured() {
@@ -42,6 +42,7 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
                     case "workload" -> CLOCK_WORKLOAD;
                     case "workload90" -> CLOCK_WORKLOAD90;
                     case "research" -> CLOCK_RESEARCH;
+                    case "matched" -> CLOCK_MATCHED;
                     default -> throw new IllegalArgumentException("Unknown benchmark turn clock " + policy);
                 };
             }
@@ -55,6 +56,7 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
     }
 
     private final Detail detail;
+    private final int focalSeat;
     private final boolean timed;
     private BufferedWriter out;
     private long startNanos;
@@ -67,6 +69,15 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
 
     CommanderBenchmarkProgress(Path output, String planDigest, String slot,
                                Map<Integer, AiController.BenchmarkSearchActivity> activity, Detail detail) {
+        this(output, planDigest, slot, activity, detail, 0);
+    }
+
+    CommanderBenchmarkProgress(Path output, String planDigest, String slot,
+                               Map<Integer, AiController.BenchmarkSearchActivity> activity, Detail detail, int focalSeat) {
+        if (detail == Detail.CLOCK_MATCHED ? !activity.containsKey(focalSeat) : focalSeat != 0) {
+            throw new IllegalArgumentException("Unexpected focal seat");
+        }
+        this.focalSeat = focalSeat;
         this.detail = detail;
         timed = detail != Detail.OFF && detail != Detail.TURN;
         this.planDigest = planDigest;
@@ -83,7 +94,7 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
         } else if (detail.pair()) {
             final PairPolicy policy = PairPolicy.valueOf(detail.name().substring("CLOCK_".length()));
             activity.values().forEach(counter -> counter.enablePairTrial(policy));
-        } else if (detail.clock()) {
+        } else if (detail.clock() && detail != Detail.CLOCK_MATCHED) {
             activity.values().forEach(counter -> counter.enableTurnClock(
                     detail != Detail.CLOCK_REFERENCE, detail == Detail.CLOCK_GUARDED));
         }
@@ -132,12 +143,13 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
             row.put("seat", id);
             row.put("priorityCalls", counter.priorityCalls());
             row.put("search", counter.snapshot());
-            if (detail == Detail.CLOCK_RESEARCH) { row.put("priorityTimings", counter.drainPriorityTimings()); }
+            if (detail == Detail.CLOCK_RESEARCH || detail == Detail.CLOCK_MATCHED) { row.put("priorityTimings", counter.drainPriorityTimings()); }
             if (timed) { row.put("pickerCalls", counter.drainTimings()); }
             if (detail.availability()) { row.put("availability", counter.drainAvailability()); }
             rows.add(row);
         });
         final String version = switch (detail) {
+            case CLOCK_MATCHED -> "COMMANDER_PROGRESS_V16";
             case CLOCK_RESEARCH -> "COMMANDER_PROGRESS_V15";
             case CLOCK_MINIMUM200 -> "COMMANDER_PROGRESS_V12";
             case CLOCK_OPERATIONS -> "COMMANDER_PROGRESS_V11";
@@ -159,6 +171,7 @@ final class CommanderBenchmarkProgress implements AutoCloseable {
         if (detail.clock()) {
             event.put("clockPolicy", detail.name().substring("CLOCK_".length()).toLowerCase(java.util.Locale.ROOT));
         }
+        if (detail == Detail.CLOCK_MATCHED) { event.put("focalSeat", focalSeat); }
         SimulationTraceWriter.appendJson(out, event);
         out.newLine();
         out.flush();

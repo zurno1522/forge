@@ -1095,7 +1095,7 @@ descriptive. Inspect the assignment breakdown before pooling counts.
 
 ### Research timing with no local search cutoffs
 
-For new development research use `-Dforge.benchmark.turnClock=research`
+For the original asymmetric research profile use `-Dforge.benchmark.turnClock=research`
 as the sole turn clock option. Use the workload90 safeguards above.
 Set gameSeconds to 900 and wallSeconds to 960 before freezing the
 plan. Omit decisionMs and turnMs overrides. Use fresh output and
@@ -1238,8 +1238,32 @@ plan family. Include incomplete pairs. Each root must contain an
 initialized run with its frozen configuration. A missing receipt
 does not supply a result. Only two verified terminal records make
 a verified pair. Compare the focal priority timings by seat in
-both arms. Only the candidate has search timing. Under the current
+both arms. Only the candidate has search timing. Under the original
 research profile the control has five seconds per priority and
 the Monte Carlo seat has 90. The report labels this comparison
 `POLICY_AND_TIME`. Existing candidate-only `--run` reports remain
 separate.
+
+
+#### Matched focal priority clocks
+
+Use `prepare_first_run.py --matched "$work"` after the documented build
+to prepare a new Doctor development root. Keep both arms in this root.
+Run the scheduled slots serially in their frozen order with
+`run_slot.py`. Each matched slot receives its own JVM home under
+the new slot directory. Supply the same root twice to `--pair`.
+
+The matched profile uses `-Dforge.benchmark.turnClock=matched`.
+The schedule passes the focal seat separately from the Monte Carlo
+seat. The parent checks each V4 participant's registered ceiling before
+release. Both focal policies have 90 seconds per priority decision.
+The other three seats have five seconds each. V16 progress checks the
+focal seat on every snapshot and the ceiling on every observed timing.
+The V15 copied-choice rules and 2/900/960 second copied AI, game and
+process limits still apply. Local Monte Carlo deadlines remain off.
+
+`COMMANDER_RESEARCH_PAIRS_V2` labels this contrast
+`POLICY_EQUAL_CEILINGS`. A common ceiling allows different elapsed
+times. Never mix builds or historical asymmetric receipts into a pair.
+A verified pair checks the setup. Estimating playing strength requires
+a separate predeclared evaluation.
