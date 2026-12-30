@@ -4413,3 +4413,70 @@ ST5f.3e.6b now selected for measurement design only. Audit available
 signals and define the population, counter boundaries, validation
 and conditions for a future instrumented comparison. Do not change
 the V16 wire format, cap, policy or timer.
+
+### ST5f.3e.6b · Measure early stops in candidate collection
+
+**Design complete.** F4-E4-T5 needs the fraction of original MAIN
+collections that stop at the approval cap while more expanded entries
+remain. The question precedes the choice of a wider scan. An observed
+comparison and an early stop can occur in the same decision.
+
+**What existing evidence can establish.** On 6/2 the candidate had
+427 focal priority sessions, 12 search calls and two MAIN_SINGLE
+bypasses. The [availability recorder](../../../forge-ai/src/main/java/forge/ai/BenchmarkSearchAvailability.java)
+summarizes controller exits. V16 reports constructed search width and
+results. Neither tells us how many expanded entries remained at the
+worker break. The two bypasses supply neither a numerator nor a
+denominator. Historical counts stay unknown.
+
+**Population and ownership.** Count once at the original controller's
+MAIN call to chooseSpellAbilitiesToPlayFromList when discovery is
+enabled and extraCandidates is positive. Partition by game and seat.
+Include empty and interrupted calls, including those never reaching
+the picker. Exclude copied games, lands, combat, reactive windows,
+revalidation and plain heuristic selection. A control with no
+eligible calls has an undefined frequency. Record no cards, targets,
+scores, seeds or ordered candidate lists in these counters.
+
+**Counting method for a future opt-in implementation.**
+
+1. The controller owns the entry count. Use the existing expansion
+   once. ComputerUtilAbility.getOriginalAndAltCostAbilities already
+   materializes a list and can ask about optional costs. Repeating
+   it can change the decision. The worker records its size and the
+   number of entries visited, including skipped counterspells.
+2. At the existing break, distinguish reaching maxResults on the last
+   entry from reaching it with unvisited entries. Return primitive
+   facts with EvaluationResult through the existing Future. Only the
+   original controller aggregates a successfully received result.
+   A late worker must never publish to a closed interval.
+3. Give each entry one terminal category. Use empty input, exhausted
+   below cap, exact cap on final entry, cap with remaining entries,
+   cooperative expiry, timed wait, interruption or error. Keep a
+   missing terminal unknown in an incomplete prefix. Never classify
+   partial approvals as an ordinary stop. Preserve abandonment.
+4. For a cap with remaining entries, count distinct raw approvals
+   using the picker's equivalence rules before fuel promotion.
+   Count whether they fall below maxCandidates. Independently count
+   whether raw extras are fewer than extraCandidates. Record the
+   intersection so the two indicators cannot be added twice.
+   These are entry counts before guards and target variants.
+   A later experiment must verify actual playable additions.
+5. Report stops with remaining entries over completed nonempty scans,
+   alongside all entries, empty, censored and unknown counts. Also
+   show each indicator and their intersection over early stops.
+   Show counts per game and by seat before any pooled result. A
+   truncated final interval cannot establish whole-game coverage.
+
+**Review and handoff.** ST5f.3e.6c proposed for an opt-in producer
+and strict consumer under a new diagnostic version. Verify that
+categories sum to entries on complete intervals, the overlap is
+bounded by both counts, and their union never exceeds early stops.
+Test the real worker at the exact end and one entry beyond it,
+a discovery extra, a full distinct list, expiry after approval and
+late completion. Check no duplicate expansion, changes to decisions
+or random consumption on fixed positions. Verify earlier readers,
+missing data, overhead and normal versus partial intervals. Keep
+V16 unchanged. A later scan experiment requires measured frequency,
+a bounded cost proposal and a separate decision on the worker limit.
+No new collection or policy change is implied by this design.
