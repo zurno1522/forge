@@ -4480,3 +4480,45 @@ missing data, overhead and normal versus partial intervals. Keep
 V16 unchanged. A later scan experiment requires measured frequency,
 a bounded cost proposal and a separate decision on the worker limit.
 No new collection or policy change is implied by this design.
+
+**ST5f.3e.6c selected for opt-in measurement.** Apply the design
+above in three reviewable increments under F4-E4-T5. Keep V16,
+the worker approval limit and all policies unchanged.
+
+1. ST5f.3e.6c.1 adds original-controller counters. Test the real
+   expansion, worker break, discovery, copied exclusion, expiry
+   and late completion. No runtime activation in this increment.
+2. ST5f.3e.6c.2 adds V17 on an explicit matched research option.
+   Require all four seats, strict interval checks and per-seat
+   reports. Reject missing or contradictory evidence and verify
+   V16 compatibility using the existing pair.
+3. ST5f.3e.6c.3 compares fixed inputs with observation off and on,
+   including random state and collection cost. After fidelity review,
+   run the next development pair 7/3 in schedule order under the
+   same watchdogs and matched clocks. Record both receipts without
+   retries. Review the observed frequency before deciding what
+   additional evidence is needed. No strength or speedup claim.
+
+**ST5f.3e.6c.1 review finding.** The first random-state regression
+compared a cold board against a warm one. A control with two
+unobserved calls followed by two observed calls consumed 10, 4,
+4 and 4 draws before the next-value probe. Combat danger and trade
+checks accounted for the six additional draws. Prioritize a matched
+warm comparison of draw count, next value, targets and approvals.
+Keep the independent fixed-position check in .3.
+
+**ST5f.3e.6c.1 verified.** All 156 focused Java cases passed.
+The native worker distinguished the last entry, an unvisited
+Assassin, a full distinct shortlist and a Thermo-Alchemist extra.
+Warm controls agreed on approvals, targets, draw count and next
+draw. A late worker did not update the next interval. Error,
+interruption, cooperative expiry, copied exclusion and timed waits
+were distinct. The scan uses the existing expanded list once and
+returns its remaining length on the same Future as approvals.
+
+**Review.** Key generation is diagnostic work before fuel promotion.
+If it fails, retain the early stop and mark its capacity unknown.
+ST5f.3e.6c.2 must exclude such observations from both capacity
+fractions and check the remaining available count. No client yet
+enables measurement. The existing controller and its worker keep
+the same limits.

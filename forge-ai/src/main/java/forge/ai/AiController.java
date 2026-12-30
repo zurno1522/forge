@@ -2524,8 +2524,8 @@ public class AiController {
             final FlatMonteCarloPicker.Config mcCfg = flatMonteCarloConfig();
             final boolean discover = mcCfg != null && mcCfg.discovery && mcCfg.extraCandidates > 0;
             final List<SpellAbility> extras = new ArrayList<>();
-            List<SpellAbility> approved = chooseSpellAbilitiesToPlayFromList(saList, true,
-                    mcCfg == null ? 1 : discover ? mcCfg.maxCandidates * 2 : mcCfg.maxCandidates, discover ? extras : null);
+            List<SpellAbility> approved = discover ? collectMainPlays(saList, mcCfg, extras)
+                    : chooseSpellAbilitiesToPlayFromList(saList, true, mcCfg == null ? 1 : mcCfg.maxCandidates, null);
             approved = fuelPlaysFirst(approved, extras);
             if (discover) {
                 approved = FlatMonteCarloPicker.diversify(approved, mcCfg.maxCandidates);
@@ -3060,6 +3060,16 @@ public class AiController {
             return rows;
         }
         private boolean profileStages, recordEvidence, measureWork;
+        private BenchmarkCandidateScans mainScans;
+
+        public void measureMainScans() {
+            mainScans = new BenchmarkCandidateScans();
+        }
+
+        public Map<String, Long> drainMainScans() {
+            return mainScans.drain();
+        }
+
         private Boolean boundedClock, matchedFocal;
         private boolean guarded, workload, extendedSession, operations, research;
 
@@ -3223,7 +3233,7 @@ public class AiController {
 
     // Publish partial-list status through the same Future as the approvals. A cancelled
     // worker must never write expiry evidence into the controller's next choice.
-    private record EvaluationResult(List<SpellAbility> approvals, boolean expired) {}
+    private record EvaluationResult(List<SpellAbility> approvals, boolean expired, int remaining) {}
 
     public long copiedWorkerTimeouts() {
         return copiedWorkerTimeouts;
@@ -3555,6 +3565,14 @@ public class AiController {
         Sentry.captureMessage("saEvaluator broke the Comparator contract, used stable fallback sort\nverifyTransitivity: " + assertex);
     }
 
+    private List<SpellAbility> collectMainPlays(final List<SpellAbility> all, final FlatMonteCarloPicker.Config cfg,
+                                                final List<SpellAbility> extras) {
+        final var counts = benchmarkActivity == null ? null : benchmarkActivity.mainScans;
+        try (var scan = counts == null || game.isSimulationCopy() ? null : counts.new Scan(cfg.maxCandidates, cfg.extraCandidates)) {
+            return chooseSpellAbilitiesToPlayFromList(all, true, cfg.maxCandidates * 2, extras, null, null, scan);
+        }
+    }
+
     /** Like {@link #chooseSpellAbilityToPlayFromList} but keeps looking until {@code maxResults} plays are approved. */
     private List<SpellAbility> chooseSpellAbilitiesToPlayFromList(final List<SpellAbility> all, boolean skipCounter, final int maxResults) {
         return chooseSpellAbilitiesToPlayFromList(all, skipCounter, maxResults, null);
@@ -3576,7 +3594,14 @@ public class AiController {
 
     private List<SpellAbility> chooseSpellAbilitiesToPlayFromList(final List<SpellAbility> all, boolean skipCounter, final int maxResults,
             final List<SpellAbility> extrasOut, final AiPriorityObservation.Invocation source, final AiPriorityEvaluation evaluation) {
+        return chooseSpellAbilitiesToPlayFromList(all, skipCounter, maxResults, extrasOut, source, evaluation, null);
+    }
+
+    private List<SpellAbility> chooseSpellAbilitiesToPlayFromList(final List<SpellAbility> all, boolean skipCounter, final int maxResults,
+            final List<SpellAbility> extrasOut, final AiPriorityObservation.Invocation source, final AiPriorityEvaluation evaluation,
+            final BenchmarkCandidateScans.Scan scan) {
         if (all == null || all.isEmpty()) {
+            if (scan != null) { scan.empty(); }
             if (source != null) { source.evaluationInputEmpty(evaluation, all != null); }
             return Collections.emptyList();
         }
@@ -3621,8 +3646,11 @@ public class AiController {
                         try {
                             //avoid ComputerUtil.aiLifeInDanger in loops as it slows down a lot.. call this outside loops will generally be fast...
                             final boolean isLifeInDanger = massReanimation && ComputerUtil.aiLifeInDanger(player, true, 0);
-                            for (final SpellAbility sa : ComputerUtilAbility.getOriginalAndAltCostAbilities(all, player)) {
+                            final var expanded = ComputerUtilAbility.getOriginalAndAltCostAbilities(all, player);
+                            int remaining = expanded.size();
+                            for (final SpellAbility sa : expanded) {
                                 AITimeoutTracker.check();
+                                remaining--;
                                 final var assessment = sink == null ? null : sink.beginHeuristic(sa);
                                 AiPlayDecision observedOpinion = null;
                                 Throwable primary = null;
@@ -3744,13 +3772,13 @@ public class AiController {
                             }
 
                             workerOutcome = 1;
-                            return new EvaluationResult(approvedPlays, false);
+                            return new EvaluationResult(approvedPlays, false, remaining);
                         } catch (AITimeoutTracker.Expired e) {
                             if (decision != null) {
                                 decision.interrupted("EVALUATION_TIMEOUT");
                             }
                             workerOutcome = 2;
-                            return new EvaluationResult(approvedPlays, true);
+                            return new EvaluationResult(approvedPlays, true, 0);
                         } finally {
                             if (decision != null) { evaluationDecision.remove(); }
                             AITimeoutTracker.disarm(evalLimit); // matters as soon as this runs on a pooled thread
@@ -3779,11 +3807,15 @@ public class AiController {
                 // wait only for what is left of the shared deadline (not a fresh full timeout per call)
                 final EvaluationResult result = future.get(Math.max(0, deadlineNanos - System.nanoTime()), TimeUnit.NANOSECONDS);
                 chosen = result.approvals();
+                if (scan != null) {
+                    scan.returned(chosen, extrasOut.size(), maxResults, result.remaining(), result.expired());
+                }
                 if (result.expired() && game.isSimulationCopy()) { copiedWorkerExpiries++; }
                 getOutcome = AiPriorityWorkers.GetOutcome.RETURNED;
             } catch (InterruptedException | ExecutionException | TimeoutException e) {
                 getOutcome = e instanceof InterruptedException ? AiPriorityWorkers.GetOutcome.INTERRUPTED
                         : e instanceof ExecutionException ? AiPriorityWorkers.GetOutcome.ERROR : AiPriorityWorkers.GetOutcome.TIMED_OUT;
+                if (scan != null) { scan.failed(getOutcome); }
                 if (game.isSimulationCopy()) {
                     if (e instanceof TimeoutException) { copiedWorkerTimeouts++; }
                     else if (e instanceof ExecutionException) { copiedWorkerErrors++; }

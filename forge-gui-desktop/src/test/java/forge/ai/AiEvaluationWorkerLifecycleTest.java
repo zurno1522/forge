@@ -1,5 +1,6 @@
 package forge.ai;
 
+import forge.ai.simulation.FlatMonteCarloPicker;
 import forge.game.card.CardCollection;
 import forge.game.spellability.SpellAbility;
 import forge.game.zone.ZoneType;
@@ -13,6 +14,7 @@ import org.testng.annotations.Test;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
@@ -49,15 +51,19 @@ public class AiEvaluationWorkerLifecycleTest extends AITest {
         finally { AITimeoutTracker.disarm(token); }
         if (expires) { Mockito.doThrow(expired).when(second).canPlay(); }
         else { Mockito.doReturn(false).when(second).canPlay(); }
-        final var method = AiController.class.getDeclaredMethod("chooseSpellAbilitiesToPlayFromList",
-                List.class, boolean.class, int.class);
+        final var activity = brain.observeBenchmarkSearch();
+        activity.measureMainScans();
+        final var method = AiController.class.getDeclaredMethod("collectMainPlays",
+                List.class, FlatMonteCarloPicker.Config.class, List.class);
         method.setAccessible(true);
         try {
             final Object returned;
             try { returned = method.invoke(brain,
-                    new ArrayList<>(List.of(first, second)), false, 2); }
+                    new ArrayList<>(List.of(first, second)), new FlatMonteCarloPicker.Config(), new ArrayList<>()); }
             catch (InvocationTargetException failure) { throw failure.getCause(); }
             final List<?> batch = (List<?>) returned;
+            Assert.assertEquals(activity.drainMainScans(), copy ? Map.of() :
+                    Map.of("entries", 1L, expires ? "expired" : "exhausted", 1L));
             Assert.assertEquals(batch.size(), 1);
             Assert.assertSame(batch.get(0), first, "Worker expiry retains actual approvals already accumulated");
             Assert.assertEquals(brain.copiedChoiceSignals().workerExpiries(), expires && copy ? 1L : 0L);
@@ -70,18 +76,20 @@ public class AiEvaluationWorkerLifecycleTest extends AITest {
         } finally { game.closeEventObservations(); }
     }
 
-    @Test(groups = {"UnitTest", "fast"})
-    public void copiedWorkerFailuresDistinguishAnExceptionFromAnInterruptedWait() throws Throwable {
+    @Test(dataProvider = "cancellation", groups = {"UnitTest", "fast"})
+    public void workerFailuresDistinguishAnExceptionFromAnInterruptedWait(boolean copy) throws Throwable {
         final var game = initAndCreateGame();
-        game.markAsSimulationCopy();
+        if (copy) { game.markAsSimulationCopy(); }
         final var player = game.getPlayers().get(1);
         final var brain = ((PlayerControllerAi) player.getController()).getAi();
         final var card = addCardToZone("Archivist", player, ZoneType.Battlefield);
         final var ability = Mockito.spy(card.getSpellAbilities().stream()
                 .filter(SpellAbility::isActivatedAbility).findFirst().orElseThrow());
         ability.setActivatingPlayer(player);
-        final var method = AiController.class.getDeclaredMethod("chooseSpellAbilitiesToPlayFromList",
-                List.class, boolean.class, int.class);
+        final var activity = brain.observeBenchmarkSearch();
+        activity.measureMainScans();
+        final var method = AiController.class.getDeclaredMethod("collectMainPlays",
+                List.class, FlatMonteCarloPicker.Config.class, List.class);
         method.setAccessible(true);
         final var caller = Thread.currentThread();
         final var cancelled = new CountDownLatch(1);
@@ -94,9 +102,12 @@ public class AiEvaluationWorkerLifecycleTest extends AITest {
         try {
             for (int attempt = 0; attempt < 3; attempt++) {
                 final var before = brain.copiedChoiceSignals();
-                Assert.assertEquals(method.invoke(brain, new ArrayList<>(List.of(ability)), false, 1), List.of());
+                Assert.assertEquals(method.invoke(brain, new ArrayList<>(List.of(ability)),
+                        new FlatMonteCarloPicker.Config(), new ArrayList<>()), List.of());
+                final String outcome = List.of("error", "interrupted", "exhausted").get(attempt);
+                Assert.assertEquals(activity.drainMainScans(), copy ? Map.of() : Map.of("entries", 1L, outcome, 1L));
                 Assert.assertEquals(brain.copiedChoiceSignals().since(before),
-                        new AiController.CopiedChoiceSignals(0, 0, 0, attempt == 0 ? 1 : 0, attempt == 1 ? 1 : 0));
+                        new AiController.CopiedChoiceSignals(0, 0, 0, copy && attempt == 0 ? 1 : 0, copy && attempt == 1 ? 1 : 0));
                 if (attempt == 1) { Assert.assertEquals(cancelled.getCount(), 0L); }
             }
         } finally {
@@ -183,14 +194,18 @@ public class AiEvaluationWorkerLifecycleTest extends AITest {
             }
             return false;
         }).when(ability).canPlay();
-        final var method = AiController.class.getDeclaredMethod("chooseSpellAbilitiesToPlayFromList",
-                List.class, boolean.class, int.class);
+        final var activity = owner.getAi().observeBenchmarkSearch();
+        activity.measureMainScans();
+        final var method = AiController.class.getDeclaredMethod("collectMainPlays",
+                List.class, FlatMonteCarloPicker.Config.class, List.class);
         method.setAccessible(true);
         try {
             Assert.assertFalse(game.isRecordingAiDecisions());
             final Object returned;
-            try { returned = method.invoke(owner.getAi(), new ArrayList<>(List.of(ability)), false, 1); }
+            try { returned = method.invoke(owner.getAi(), new ArrayList<>(List.of(ability)), new FlatMonteCarloPicker.Config(), new ArrayList<>()); }
             catch (InvocationTargetException failure) { throw failure.getCause(); }
+            Assert.assertEquals(activity.drainMainScans(), simulationCopy ? Map.of() :
+                    Map.of("entries", 1L, "timedOut", 1L));
             Assert.assertEquals(returned, List.of(), "Timed get failure uses the native empty fallback");
             Assert.assertEquals(owner.getAi().copiedWorkerTimeouts(), simulationCopy ? 1L : 0L,
                     "Only a timeout on the copied controller belongs to rollout evidence");
@@ -213,6 +228,7 @@ public class AiEvaluationWorkerLifecycleTest extends AITest {
             }
             Assert.assertEquals(owner.getAi().copiedChoiceSignals().workerExpiries(), 0L,
                     "An expiry after cancellation must not be published as a partial return");
+            Assert.assertTrue(activity.drainMainScans().isEmpty(), "Late completion cannot publish into the next interval");
             Mockito.verify(ability, Mockito.times(1)).canPlay();
             Assert.assertFalse(game.isRecordingAiDecisions());
             Assert.assertNull(game.getEventObservationFailure());
