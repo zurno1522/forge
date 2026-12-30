@@ -574,7 +574,8 @@ public final class FlatMonteCarloPicker {
         if (timing != null) { timing.begin(mode, cfg.budgetNanos); }
         final long start = System.nanoTime();
         final SpellAbility heuristicChoice = approved.isEmpty() ? null : approved.get(0);
-        final Map<SpellAbility, TargetChoices> targets = cfg.boundaryClock == null ? null : new IdentityHashMap<>();
+        final Map<SpellAbility, TargetChoices> targets =
+                cfg.boundaryClock == null && cfg.targetVariants <= 0 ? null : new IdentityHashMap<>();
         try {
             if (targets != null) {
                 for (SpellAbility play : approved) {

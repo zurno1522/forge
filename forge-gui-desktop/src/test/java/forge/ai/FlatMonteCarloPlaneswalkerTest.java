@@ -152,6 +152,85 @@ public class FlatMonteCarloPlaneswalkerTest extends AITest {
         AssertJUnit.assertSame(validResult.choice, plus);
     }
 
+    @Test(timeOut = 240_000)
+    public void prunedLoyaltyExtraCannotOverridePass() {
+        setUp();
+        final Card sorin = sorin();
+        final SpellAbility plus = ability(sorin, "Sacrifice");
+        fillLibrary(ai, 20);
+        fillLibrary(game.getPlayers().get(0), 20);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN2, ai);
+        game.getAction().checkStateEffects(true);
+
+        final FlatMonteCarloPicker.Config unpruned = new FlatMonteCarloPicker.Config();
+        unpruned.budgetNanos = java.util.concurrent.TimeUnit.SECONDS.toNanos(15);
+        unpruned.rolloutsPerCandidate = 2;
+        unpruned.extraRounds = 0;
+        unpruned.pruning = false;
+        unpruned.scaleToDevice = false;
+        unpruned.opponentLookaheadPercent = 0;
+        unpruned.targetVariants = 0;
+        // approved.isEmpty() uses bonus0 = heuristicBonus / 4 = 40; a lone +1 loyalty counter stays below 40
+        // yet >= 0 vs pass, so pruning drops it by > 25 points while unpruned still takes it via ST4d.
+        unpruned.heuristicBonus = 160;
+        unpruned.guardRollouts();
+
+        final var kept = FlatMonteCarloPicker.choose(ai, List.of(), List.of(plus), unpruned, null,
+                FlatMonteCarloPicker.Mode.MAIN, null);
+        AssertJUnit.assertFalse("without pruning the non-negative loyalty line still qualifies: " + kept, kept.hold);
+        AssertJUnit.assertSame(kept.choice, plus);
+        AssertJUnit.assertEquals(0, kept.pruned);
+
+        final FlatMonteCarloPicker.Config prunedCfg = new FlatMonteCarloPicker.Config();
+        prunedCfg.budgetNanos = unpruned.budgetNanos;
+        prunedCfg.rolloutsPerCandidate = 2;
+        prunedCfg.extraRounds = 1;
+        prunedCfg.pruning = true;
+        prunedCfg.scaleToDevice = false;
+        prunedCfg.opponentLookaheadPercent = 0;
+        prunedCfg.targetVariants = 0;
+        prunedCfg.heuristicBonus = 160;
+        prunedCfg.guardRollouts();
+
+        final var prunedResult = FlatMonteCarloPicker.choose(ai, List.of(), List.of(plus), prunedCfg, null,
+                FlatMonteCarloPicker.Mode.MAIN, null);
+        AssertJUnit.assertEquals("pruned loyalty line must be eliminated before ST4d runs", 1, prunedResult.pruned);
+        AssertJUnit.assertTrue("pruned loyalty extra must not override pass: " + prunedResult,
+                prunedResult.hold && prunedResult.choice == null);
+        AssertJUnit.assertEquals("hold", prunedResult.reason);
+    }
+
+    @Test(timeOut = 240_000)
+    public void bestDiffPicksStrongerOfTwoValidLoyaltyExtras() {
+        setUp();
+        final SpellAbility teferiDraw = ability(walker("Teferi, Hero of Dominaria", 4), "Draw");
+        final SpellAbility sorinSac = ability(sorin(), "Sacrifice");
+        fillLibrary(ai, 20);
+        fillLibrary(game.getPlayers().get(0), 20);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN2, ai);
+        game.getAction().checkStateEffects(true);
+
+        final FlatMonteCarloPicker.Config cfg = new FlatMonteCarloPicker.Config();
+        cfg.budgetNanos = java.util.concurrent.TimeUnit.SECONDS.toNanos(15);
+        cfg.rolloutsPerCandidate = 2;
+        cfg.pruning = false;
+        cfg.scaleToDevice = false;
+        cfg.opponentLookaheadPercent = 0;
+        cfg.targetVariants = 0;
+        cfg.maxPlayoutPlays = 0;
+        cfg.adaptivePlayout = false;
+        // High bonus0 (= 250) keeps both positive loyalty extras inside the ST4d loop instead of winning directly.
+        cfg.heuristicBonus = 1000;
+        cfg.guardRollouts();
+
+        // Put the stronger line first: the old "diff > 0" check without bestDiff let sorinSac overwrite teferiDraw.
+        final var result = FlatMonteCarloPicker.choose(ai, List.of(), List.of(teferiDraw, sorinSac), cfg, null,
+                FlatMonteCarloPicker.Mode.MAIN, null);
+        AssertJUnit.assertFalse("stronger loyalty line must override pass: " + result, result.hold);
+        AssertJUnit.assertSame("ST4d bestDiff must retain Teferi's higher-diff +1 over Sorin's +1: " + result,
+                teferiDraw, result.choice);
+    }
+
     // ------------------------------------------------------------------------------------------ one of each kind
 
     private Card walker(final String name, final int loyalty) {
