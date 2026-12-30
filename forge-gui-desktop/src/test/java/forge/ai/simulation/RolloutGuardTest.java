@@ -108,6 +108,51 @@ public class RolloutGuardTest extends FlatMcTestBase {
     }
 
     @Test
+    public void revalidationDoesNotLeakLiveRandomnessAcrossRoundCounts() {
+        final List<Long> afterLiveDraw = new ArrayList<>();
+        for (int rounds : new int[] {1, 4}) {
+            final var plays = bears();
+            final java.util.Random saved = MyRandom.getRandom();
+            try {
+                MyRandom.setRandom(new java.util.Random(12345L));
+                final Config cfg = config();
+                cfg.rolloutsPerCandidate = rounds;
+                final AtomicInteger rechecks = new AtomicInteger();
+                FlatMonteCarloPicker.choose(ai, plays, List.of(), cfg, sa -> {
+                    rechecks.incrementAndGet();
+                    MyRandom.getRandom().nextInt(100);
+                    MyRandom.getRandom().nextLong();
+                    return true;
+                }, Mode.MAIN, null);
+                Assert.assertTrue(rechecks.get() >= rounds * 2);
+                afterLiveDraw.add(MyRandom.getRandom().nextLong());
+            } finally {
+                MyRandom.setRandom(saved);
+            }
+        }
+        Assert.assertEquals(afterLiveDraw.get(1), afterLiveDraw.get(0),
+                "Extra rollout rounds must not advance the live MyRandom stream during revalidation");
+
+        final var plays = bears();
+        final java.util.Random live = MyRandom.getRandom();
+        final java.util.concurrent.atomic.AtomicReference<Object> token = new java.util.concurrent.atomic.AtomicReference<>();
+        try {
+            final var result = FlatMonteCarloPicker.choose(ai, plays, List.of(), config(), sa -> {
+                MyRandom.getRandom().nextLong();
+                token.compareAndSet(null, AITimeoutTracker.arm(System.nanoTime() - 1, false));
+                AITimeoutTracker.check();
+                return true;
+            }, Mode.MAIN, null);
+            Assert.assertEquals(result.reason, "deadline");
+            Assert.assertSame(MyRandom.getRandom(), live);
+        } finally {
+            if (token.get() != null) {
+                AITimeoutTracker.disarm(token.get());
+            }
+        }
+    }
+
+    @Test
     public void aChosenFollowUpCanExpireBeforeSubmission() {
         final var plays = bears();
         put("Forest", 2, ai, ZoneType.Battlefield);

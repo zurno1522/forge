@@ -68,6 +68,7 @@ public final class FlatMonteCarloPicker {
     static final long LOSS_VALUE = -20000;
 
     private static final long HIDDEN_INFO_SALT = 0x5DEECE66DL;
+    private static final long REVALIDATE_SALT = 0x2545F4914F6CDD1DL;
     private static final long SEED_STEP = 0x9E3779B97F4A7C15L;
     /** The second rollout (needed to compare anything) may take this many budgets in total. */
     private static final int HARD_DEADLINE_FACTOR = 2;
@@ -733,7 +734,8 @@ public final class FlatMonteCarloPicker {
                 Long value = null;
                 try {
                     guard.check(Site.BEFORE_REVALIDATE);
-                    stillWanted = cand.isHold() || cand.extra || revalidate == null || revalidate.test(cand.sa);
+                    stillWanted = cand.isHold() || cand.extra || revalidate == null
+                            || revalidateIsolated(revalidate, cand.sa, seed ^ REVALIDATE_SALT ^ (c * SEED_STEP));
                     guard.check(Site.AFTER_REVALIDATE);
                     if (stages != null && stillWanted && cand.target != null) { stages.enter(Stage.TARGET); }
                     aimed = stillWanted && (cand.target == null || applyTarget(cand.sa, cand.target));
@@ -1819,6 +1821,17 @@ public final class FlatMonteCarloPicker {
      *
      * @return the value of the position reached, or null if this candidate cannot be simulated
      */
+    private static boolean revalidateIsolated(final Predicate<SpellAbility> revalidate, final SpellAbility sa,
+                                              final long seed) {
+        final Random savedRandom = MyRandom.getRandom();
+        try {
+            MyRandom.setRandom(new Random(seed));
+            return revalidate.test(sa);
+        } finally {
+            MyRandom.setRandom(savedRandom);
+        }
+    }
+
     private static Long rollout(final Player player, final Candidate cand, final long seed, final Config cfg,
                                 final int playoutPlays, final Mode mode, final PickerTiming first, final RolloutGuard guard) {
         final RolloutTiming stages = first == null ? null : first.stages;
