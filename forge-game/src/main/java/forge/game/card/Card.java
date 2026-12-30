@@ -6778,6 +6778,10 @@ public class Card extends GameEntity implements Comparable<Card>, IHasSVars, ITr
         }
         return true;
     }
+    /** Restores plotted state during snapshot copying without firing BecomesPlotted triggers. */
+    public final void setPlottedNoTrigger(final boolean plotted) {
+        this.plotted = plotted;
+    }
 
     public boolean isForetoldCostByEffect() {
         return foretoldCostByEffect;

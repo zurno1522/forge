@@ -597,6 +597,9 @@ public class GameCopier {
             if (!c.isImmutable() && !(PRUNE_HIDDEN_INFO && aiPlayer != null && !c.getView().canBeShownTo(aiPlayer.getView()))) {
                 newCard.setTurnInZone(c.getTurnInZone());
             }
+            if (zone == ZoneType.Exile && c.isPlotted()) {
+                newCard.setPlottedNoTrigger(true);
+            }
             // isForetold() depends on being in exile. Refresh the view only after insertion,
             // without firing a turn-face-down event or advancing the game timestamp.
             if (zone == ZoneType.Exile && newCard.isFaceDown()) {

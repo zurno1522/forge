@@ -91,6 +91,41 @@ public class GameCopierIsolationTest extends SimulationTest {
     }
 
     @Test
+    public void plottedCastPreservesEntryTurnWithoutFiringBecomesPlottedTrigger() {
+        final Game game = initAndCreateGame(false, 2);
+        final Player ai = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        // Longhorn Sharpshooter triggers in Exile on BecomesPlotted; copying must not fire it.
+        final Card plotted = addCardToZone("Longhorn Sharpshooter", ai, ZoneType.Exile);
+        plotted.setPlottedNoTrigger(true);
+        final int exiledTurn = plotted.getTurnInZone();
+
+        final GameCopier sameTurnCopy = GameSimulator.forRollout(game, ai, false).getGameCopier();
+        Assert.assertTrue(sameTurnCopy.find(plotted).isPlotted());
+        Assert.assertTrue(sameTurnCopy.find(plotted).enteredThisTurn());
+        Assert.assertTrue(sameTurnCopy.find(plotted).getAllPossibleAbilities(sameTurnCopy.find(ai), true).stream()
+                .noneMatch(sa -> sa.isAlternativeCost(forge.game.spellability.AlternativeCost.Plotted)));
+        Assert.assertTrue(sameTurnCopy.getCopiedGame().getStack().isEmpty());
+        Assert.assertTrue(game.getStack().isEmpty());
+        Assert.assertEquals(sameTurnCopy.getCopiedGame().getPlayers().get(1).getLife(), 20);
+
+        plotted.setTurnInZone(exiledTurn - 1);
+        final GameSimulator sim = GameSimulator.forRollout(game, ai, false);
+        final Card copied = sim.getGameCopier().find(plotted);
+        Assert.assertTrue(copied.isPlotted());
+        Assert.assertFalse(copied.enteredThisTurn());
+        Assert.assertTrue(sim.getSimulatedGameState().getStack().isEmpty());
+        final SpellAbility liveCast = plotted.getAllPossibleAbilities(ai, true).stream()
+                .filter(sa -> sa.isAlternativeCost(forge.game.spellability.AlternativeCost.Plotted))
+                .findFirst().orElseThrow();
+        Assert.assertEquals(sim.applyForRollout(liveCast, true), GameSimulator.Application.APPLIED);
+
+        // Mutating the copied plotted flag must never alter the live card.
+        copied.setPlottedNoTrigger(false);
+        Assert.assertTrue(plotted.isPlotted());
+    }
+
+    @Test
     public void detachingEquipmentAndDealingCommanderDamageAffectOnlyOneRollout() {
         final Game game = initAndCreateGame(false, 4);
         final Player ai = game.getPlayers().get(1);
