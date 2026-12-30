@@ -14,6 +14,9 @@ does not authorize implementing every planned epic. Use the
 [current execution plan](learning/Execution-Plan.md) to identify selected work,
 then follow the [planning and gap-review rules](learning/Plan-Governance.md).
 
+Read the [project summary and complete task register](learning/Project-Summary.md)
+for a snapshot of all five features, the matched Commander results and open work.
+
 ## Feature status and design files
 
 | Feature / priority | Outcome | Status and current boundary |
