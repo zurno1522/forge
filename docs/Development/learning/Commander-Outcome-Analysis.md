@@ -508,3 +508,24 @@ In either case a positive result means the lower bound exceeds zero.
 Choose the desired sensitivity and primary interval prospectively.
 This proposal changes no acceptance rule. The observed ST68 completion
 rate still requires improvement before a strength campaign.
+
+### Prospective challenge-pod thresholds selected (F4-E3-T1)
+
+Following the owner's alignment alongside
+[F5-E1-T1](Pilot-Charter-Value-Estimator-V1.md), the Doctor/Yasmin
+challenge pod adopts a two-stage evaluation rule:
+
+1. **Development screen (iteration & weight selection):** 32–64 fresh
+   Development blocks (`256–512` games, focal `M` vs `M+Value` with the
+   three opponents fixed on `Default` heuristic) to qualify learned
+   control, fallback safety, and checkpoint `blendWeight` before freezing.
+2. **Held-out confirmation (strength claim):** ~636 fresh Held-out
+   Evaluation blocks (`5,088` games) targeting **+8 percentage points**
+   sensitivity (`>=97%` power at `<=1%` missing per arm).
+   * **Primary interval:** exploratory mixture (positive strength claim
+     requires lower bound `> 0`); conservative **V1** reported alongside.
+   * **Operational floor:** `>=90%` complete blocks and `<=1%` missing
+     per arm (supported by calibrated higher game/process timeout ceilings
+     and opt-in bounded parallel workers on WSL2).
+   * **Partition lock:** Development (80/20 block train/val + dev screen),
+     Calibration, and Held-out Evaluation remain strictly disjoint.

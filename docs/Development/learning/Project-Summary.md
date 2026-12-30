@@ -283,7 +283,7 @@ Prove which code and strategy ran, how long each decision took and what happened
 
 ## F5 · Build a narrow learned pilot
 
-**Planned.** Train and evaluate one versioned decision policy under Forge legality checks, with the existing AI as fallback. No model, training run or demonstrated learning gain exists yet.
+**In progress (charter complete; implementation authorized).** [Pilot-Charter-Value-Estimator-V1.md](Pilot-Charter-Value-Estimator-V1.md) defines the 4-seat Commander position-value GBDT pilot (`VALUE_STATE_V1`, 72 permitted features, additive blend inside `FlatMonteCarloPicker.scorePosition`, deterministic heuristic fallback). No trained weights or strength gain exist yet.
 
 [Epic acceptance criteria and detailed subtasks](Feature-5-Narrow-Learned-Pilot.md)
 
@@ -293,25 +293,19 @@ Choose a learnable decision, allowed evidence and a success criterion tied to th
 
 | ID | Task or story | Status | Contribution |
 | --- | --- | --- | --- |
-| F5-E1-T1 | Define the pilot charter | Blocked | Select the first decision family, learning signal, supported actions, fallback and acceptance test after applicable input and benchmark decisions. A win alone cannot label every play. |
+| F5-E1-T1 | Define the pilot charter | Delivered (design) | Approved 4-seat Commander position-value GBDT pilot (`VALUE_STATE_V1`) inside `FlatMonteCarloPicker.scorePosition`, with frozen `M` vs `M+Value` challenge-pod arms and two-stage F4 qualification thresholds. |
 
 ### F5-E2 · Engine adapter and fallback
 
-Planned. Translate policy output into a current legal action and fall back safely on stale, unsupported, invalid or late answers.
-
-No task has been defined yet. The pilot charter determines the implementation scope.
+Authorized (`F5-E2-T1`). Pure-Java GBDT JSON scorer inside `FlatMonteCarloPicker.scorePosition` with additive calibrated residual and deterministic fallback to pure heuristic (`weight = 0`) on corrupt/missing/mismatched checkpoint or non-4p Commander states.
 
 ### F5-E3 · Training and checkpoints
 
-Planned. Train from eligible examples, version the data and model, and make updates reproducible and reversible.
-
-No task has been defined yet. The pilot charter determines the implementation scope.
+Authorized (`F5-E3-T1`). Offline Python 4-class softmax GBDT trainer, block-level 80/20 split, calibration checks, versioned JSON export, and Java-vs-Python numerical parity test (`tools/value-pilot/`).
 
 ### F5-E4 · Qualification and rollout
 
-Planned. Verify actual policy use and failure handling, then compare against the frozen baseline on reserved games before expanding scope.
-
-No task has been defined yet. The pilot charter determines the implementation scope.
+Authorized (`F5-E4-T1`). Collect 150–250 fresh WSL2 dev blocks (`MAIN2` snapshots across all 4 seats), train v1 checkpoint, qualify on a 32–64 block dev screen (`M` vs `M+Value`), and run frozen ~636-block `+8pp` held-out confirmation if positive.
 
 ## F4-E4-T5 · Search work in detail
 

@@ -1,9 +1,10 @@
 # F5: Build a narrow learned pilot
 
-Status: **Planned**. No learned policy, trainer, model-serving adapter or accepted
-learning improvement has been implemented. This document defines the feature's
-epics; it does not select a model/framework, authorize training, change recording
-schemas or make existing `trainingReady=false` exports eligible for learning.
+Status: **In progress (charter complete; implementation authorized).** The owner
+approved [F5-E1-T1: 4-seat Commander position-value estimator (`VALUE_STATE_V1`)](Pilot-Charter-Value-Estimator-V1.md)
+together with the prospective F4 challenge-pod thresholds. No trained weights
+or playing-strength gain exist yet; general `trainingReady=false` exports
+remain unchanged.
 
 ## Outcome and place in the project
 
@@ -39,7 +40,7 @@ training signal and check for proxy exploitation before training.
 
 ### F5-E1: Bounded pilot scope and learning objective
 
-Status: **Planned**; implementation is blocked by the earlier-feature contracts.
+Status: **Complete (scoped)** via [F5-E1-T1](Pilot-Charter-Value-Estimator-V1.md).
 
 Contribution: select a learning problem small enough to implement and evaluate
 honestly, with a stated source of supervision and a clear connection to piloting.
@@ -65,19 +66,22 @@ F3 delivery, and F4's comparison/metric decisions.
 
 #### F5-E1-T1: Define the pilot charter and objective
 
-Status: **Blocked** by those dependencies. This is the only instantiated F5 task;
-implementation stories and subtasks are not yet defined because their scope
-depends on the family, objective, data and runtime decisions.
-
-Task output: a reviewable selection rationale, supported/unsupported matrix,
-data and objective specification, fallback/resource boundaries and benchmark
-acceptance references. Record unresolved choices rather than filling them with
-an assumed neural architecture, Python framework, training schedule or model
-size. Completing this design task does not mean a model was trained or evaluated.
+Status: **Complete (scoped)** — see
+[Pilot-Charter-Value-Estimator-V1.md](Pilot-Charter-Value-Estimator-V1.md).
+Selects a 4-seat Commander position-value / win-probability estimator
+(`VALUE_STATE_V1`, 72 permitted features, compact GBDT 4-class softmax
+exported to JSON and scored in-process in pure Java, additive blend inside
+`FlatMonteCarloPicker.scorePosition` with deterministic heuristic fallback).
+Authorized downstream tasks: `F4-E4-T4-ST5` / `F4-E1-T9-ST1` (parallel
+campaign workers + `M` vs `M+Value` arms), `F2-E1-T9` (shared Java
+`VALUE_STATE_V1` extractor + `MAIN2` snapshot writer), `F5-E2-T1` (Java
+GBDT scorer + blend + fallback), `F5-E3-T1` (Python trainer/exporter +
+Java/Python parity test), and `F5-E4-T1` (WSL2 dev collection, Stage 2 dev
+screen, and Stage 3 held-out confirmation).
 
 ### F5-E2: Policy-to-engine adapter and fallback
 
-Status: **Planned**.
+Status: **Authorized (`F5-E2-T1` next after `F4-E4-T4-ST5` and `F2-E1-T9`).**
 
 Contribution: let a model participate in an actual engine decision without
 weakening legality or making failures change game execution unpredictably.

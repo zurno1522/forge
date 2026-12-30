@@ -7,6 +7,25 @@ implementation work.
 
 ## Current authorization envelope
 
+**F4-E3-T1 challenge-pod thresholds locked & F5-E1-T1 pilot charter authorized.**
+The owner froze the current Forge AI + Flat MC defaults (`FLAT_MC_PRUNING=true`,
+`4+2` rounds) on the Doctor/Yasmin challenge pod, locked the two-stage F4
+thresholds (32–64 block dev screen; ~636-block `+8pp` held-out confirmation
+with exploratory mixture primary, V1 alongside, `>=90%` complete blocks and
+`<=1%` missing/arm) in [Commander-Outcome-Analysis.md](Commander-Outcome-Analysis.md#prospective-challenge-pod-thresholds-selected-f4-e3-t1),
+and authorized [Pilot-Charter-Value-Estimator-V1.md](Pilot-Charter-Value-Estimator-V1.md)
+(`VALUE_STATE_V1`, 72 permitted features, 4-seat GBDT win-probability model
+scored in-process in pure Java, additive blend inside
+`FlatMonteCarloPicker.scorePosition`). Execution order:
+1. `F4-E4-T4-ST5` / `F4-E1-T9-ST1`: bounded opt-in `--workers N` in
+   `campaign.py` + `M` vs `M+Value` arm wiring.
+2. `F2-E1-T9`: shared pure-Java `ValueStateFeatures` extractor + opt-in
+   `MAIN2` snapshot writer with hidden-info isolation tests.
+3. `F5-E2-T1`: pure-Java GBDT JSON scorer + `scorePosition` additive blend
+   and fallback/parity tests.
+4. `F5-E3-T1`: offline Python trainer/calibrator/exporter (`tools/value-pilot/`)
+   + Java-vs-Python numerical parity test and WSL2 collection guide.
+
 **F1-E2-T1 complete for optional permanent sacrifice.** The owner selected a reusable design for
 optional choices during resolution, starting with sacrifice. The [ST1 architecture](Optional-Resolution-Choices.md)
 and [F2-E3-T3 visibility review](Optional-Resolution-Choices.md#visibility-and-binding-review)
