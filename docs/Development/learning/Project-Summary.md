@@ -297,15 +297,15 @@ Choose a learnable decision, allowed evidence and a success criterion tied to th
 
 ### F5-E2 · Engine adapter and fallback
 
-Authorized (`F5-E2-T1`). Pure-Java GBDT JSON scorer inside `FlatMonteCarloPicker.scorePosition` with additive calibrated residual and deterministic fallback to pure heuristic (`weight = 0`) on corrupt/missing/mismatched checkpoint or non-4p Commander states.
+Delivered (`F5-E2-T1`). Pure-Java `ValueModel` GBDT JSON scorer inside `FlatMonteCarloPicker.scorePosition` with additive calibrated residual (`PROB_CENTERED` / `LOGIT_CENTERED`), deterministic fallback to pure heuristic (`weight = 0`) on corrupt/missing/mismatched checkpoint or non-4p Commander states, and `M/MV` wiring in `CommanderBenchmarkChild`.
 
 ### F5-E3 · Training and checkpoints
 
-Authorized (`F5-E3-T1`). Offline Python 4-class softmax GBDT trainer, block-level 80/20 split, calibration checks, versioned JSON export, and Java-vs-Python numerical parity test (`tools/value-pilot/`).
+Delivered (`F5-E3-T1`). Offline Python 4-class softmax GBDT trainer (`lightgbm`/`sklearn`/zero-dep `pure`), block-level 80/20 split, temperature calibration, `VALUE_GBDT_V1` export, `prepare_pilot_run.py`, and live Java-vs-Python numerical parity test (`tools/value-pilot/`).
 
 ### F5-E4 · Qualification and rollout
 
-Authorized (`F5-E4-T1`). Collect 150–250 fresh WSL2 dev blocks (`MAIN2` snapshots across all 4 seats), train v1 checkpoint, qualify on a 32–64 block dev screen (`M` vs `M+Value`), and run frozen ~636-block `+8pp` held-out confirmation if positive.
+Ready (`F5-E4-T1`). Run WSL2 collection (`150–250` fresh dev blocks via `prepare_pilot_run.py --collect` + `campaign.py --workers 3`), train `value-v1.json`, qualify on a `32–64` block Stage 2 `M/MV` dev screen, and open frozen ~636-block `+8pp` Stage 3 held-out confirmation if positive.
 
 ## F4-E4-T5 · Search work in detail
 

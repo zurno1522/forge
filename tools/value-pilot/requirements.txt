@@ -1,0 +1,5 @@
+# Optional fast training backends for large WSL2 datasets (100k+ rows).
+# The built-in `pure` backend and all unit/parity tests run with zero external pip dependencies.
+numpy>=1.26
+scikit-learn>=1.4
+lightgbm>=4.3

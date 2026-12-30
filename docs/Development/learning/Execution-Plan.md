@@ -7,7 +7,7 @@ implementation work.
 
 ## Current authorization envelope
 
-**F4-E3-T1 challenge-pod thresholds locked & F5-E1-T1 pilot charter authorized.**
+**F4-E3-T1 challenge-pod thresholds locked & F5-E1-T1 pilot stack delivered.**
 The owner froze the current Forge AI + Flat MC defaults (`FLAT_MC_PRUNING=true`,
 `4+2` rounds) on the Doctor/Yasmin challenge pod, locked the two-stage F4
 thresholds (32–64 block dev screen; ~636-block `+8pp` held-out confirmation
@@ -16,15 +16,21 @@ with exploratory mixture primary, V1 alongside, `>=90%` complete blocks and
 and authorized [Pilot-Charter-Value-Estimator-V1.md](Pilot-Charter-Value-Estimator-V1.md)
 (`VALUE_STATE_V1`, 72 permitted features, 4-seat GBDT win-probability model
 scored in-process in pure Java, additive blend inside
-`FlatMonteCarloPicker.scorePosition`). Execution order:
-1. `F4-E4-T4-ST5` / `F4-E1-T9-ST1`: bounded opt-in `--workers N` in
-   `campaign.py` + `M` vs `M+Value` arm wiring.
-2. `F2-E1-T9`: shared pure-Java `ValueStateFeatures` extractor + opt-in
-   `MAIN2` snapshot writer with hidden-info isolation tests.
-3. `F5-E2-T1`: pure-Java GBDT JSON scorer + `scorePosition` additive blend
-   and fallback/parity tests.
-4. `F5-E3-T1`: offline Python trainer/calibrator/exporter (`tools/value-pilot/`)
-   + Java-vs-Python numerical parity test and WSL2 collection guide.
+`FlatMonteCarloPicker.scorePosition`). Delivered and verified:
+1. **`F4-E4-T4-ST5` / `F4-E1-T9-ST1` (complete):** bounded opt-in `--workers N`
+   in `campaign.py` + `M/MV` arm wiring in `schedule.py`, `run_slot.py`, and
+   `CommanderBenchmarkChild` (`207` Python benchmark tests OK, `2/2` inspection).
+2. **`F2-E1-T9` (complete):** shared pure-Java `ValueStateFeatures` extractor
+   + opt-in `MAIN2` `CommanderValueSnapshotWriter` (`3/3` isolation/rotation tests).
+3. **`F5-E2-T1` (complete):** pure-Java `ValueModel` GBDT JSON loader/scorer +
+   `FlatMonteCarloPicker.scorePosition` additive blend and fallback/parity tests
+   (`36/36` Java tests, `0` Checkstyle violations).
+4. **`F5-E3-T1` (complete):** offline Python trainer, temperature calibrator,
+   `VALUE_GBDT_V1` exporter, `prepare_pilot_run.py`, and live Java-vs-Python
+   numerical parity test (`<=1e-6`, `tools/value-pilot/`).
+5. **Next (`F5-E4-T1`):** collect 150–250 fresh WSL2 dev blocks (`prepare_pilot_run.py --collect`),
+   train `value-v1.json`, run the Stage 2 `M/MV` dev screen (32–64 blocks), and
+   open Stage 3 frozen held-out confirmation (~636 blocks) if Stage 2 is positive.
 
 **F1-E2-T1 complete for optional permanent sacrifice.** The owner selected a reusable design for
 optional choices during resolution, starting with sacrifice. The [ST1 architecture](Optional-Resolution-Choices.md)
