@@ -211,3 +211,122 @@ if os.waitpid(-1, 0)[1] != 0:
         summary = self.launch("--minutes", "1e-15")[-1]
         self.assertEqual(summary["nextSlot"], "0/0/control")
         self.assertEqual(summary["analysis"]["arms"]["candidate"]["verifiedGames"], 1)
+
+    def test_parallel_workers_match_serial_analysis_and_resume_across_worker_counts(self):
+        self.configure("normal")
+        first = self.launch("--workers", "2", "--max-games", "3")
+        self.assertEqual(first[-1]["reason"], "GAME_LIMIT")
+        self.assertEqual(first[-1]["attempted"], 3)
+        self.assertEqual(first[-1]["nextSlot"], "0/1/candidate")
+        self.assertFalse(any((self.work / "runs/active-slots").iterdir()))
+        # Resume with a different worker count (1) and finish the schedule.
+        rest = self.launch("--workers", "1")
+        self.assertEqual(rest[-1]["remaining"], 0)
+        # Compare against a fresh 3-worker parallel run and a serial run.
+        parallel = self.launch("--workers", "3", runs="parallel")
+        serial = self.launch(runs="serial")
+        self.assertEqual(rest[-1]["analysis"], serial[-1]["analysis"])
+        self.assertEqual(parallel[-1]["analysis"], serial[-1]["analysis"])
+        self.assertEqual(parallel[-1]["remaining"], 0)
+        self.assertEqual(
+            analyze(self.plan, collect_attempts(self.plan, self.work / "parallel"), .05),
+            serial[-1]["analysis"],
+        )
+
+    def test_parallel_interrupt_drains_in_flight_slots_without_launching_more(self):
+        self.configure("pause-control")
+        slots = [self.base / "0/0/candidate", self.base / "0/0/control"]
+        with subprocess.Popen(self.command("--workers", "2"), cwd=self.work, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, text=True, start_new_session=True) as job:
+            try:
+                deadline = time.monotonic() + 5
+                while (not all((s / "in-game").exists() for s in slots)
+                       and time.monotonic() < deadline and job.poll() is None):
+                    time.sleep(.01)
+                self.assertTrue(all((s / "in-game").exists() for s in slots))
+                os.killpg(job.pid, signal.SIGINT)
+                time.sleep(.05)
+            finally:
+                for s in slots:
+                    if s.exists():
+                        (s / "finish").touch()
+            stdout, stderr = job.communicate(timeout=10)
+        self.assertEqual(job.returncode, 0, stderr)
+        rows = [json.loads(line) for line in stdout.splitlines()]
+        summary = rows[-1]
+        self.assertEqual(summary["reason"], "PAUSE_REQUESTED")
+        self.assertEqual(summary["attempted"], 2)
+        self.assertEqual(summary["nextSlot"], "0/1/control")
+        self.assertFalse((self.base / "0/1").exists())
+        self.assertFalse(any((self.work / "runs/active-slots").iterdir()))
+
+    def test_parallel_quarantines_stranded_marker_and_rejects_service_unit(self):
+        self.configure("normal")
+        self.assertIn("local mode only", self.launch("--workers", "2", "--service-unit", "bench.service", code=2))
+        self.assertIn("workers >= 1", self.launch("--workers", "0", code=2))
+        self.launch("--workers", "2", "--max-games", "2")
+        (self.work / "runs/active-slots/0-1-control.json").write_text("stranded")
+        self.assertIn("active parallel attempt", self.launch("--workers", "2", code=2))
+        self.assertIn("active parallel attempt", self.launch("--workers", "1", code=2))
+
+    def test_m_vs_mv_condition_binds_value_model_sha_and_rejects_tampering(self):
+        from runtime_inputs import file_hash
+        mv_peer = """
+import hashlib, json, pathlib, sys
+args = sys.argv[1:]
+model_path = None
+model_seat = 0
+cleaned = []
+for a in args:
+    if a.startswith('-Dforge.benchmark.valueModel='):
+        model_path = a.split('=', 1)[1]
+    elif a.startswith('-Dforge.benchmark.valueModelSeat='):
+        model_seat = int(a.split('=', 1)[1])
+    else:
+        cleaned.append(a)
+_, _, _, path, plan, slot, seed, mc, *files = cleaned
+path = pathlib.Path(path)
+sha = hashlib.sha256(pathlib.Path(model_path).read_bytes()).hexdigest() if model_path else None
+participants, activity = [], []
+for seat, name in enumerate(files, 1):
+    p = dict(seat=seat, deck=json.loads(pathlib.Path(name).read_text()), profile='Default',
+             startingLife=40, mcEnabled=seat==int(mc), maxOverride=False,
+             attackOverride=False, properties={'test':'value'})
+    if sha is not None and seat == model_seat:
+        p['valueModelSha256'] = sha
+    participants.append(p)
+    activity.append(dict(seat=seat, search=dict(started=0, returned=0, rollouts=0,
+                                                decidedByRollouts=0, returnedReasons={})))
+assigned = dict(version='COMMANDER_CHILD_V2', kind='ASSIGNED', planDigest=plan, id=slot,
+                seed=int(seed), participants=participants)
+with path.open('x') as stream:
+    print(json.dumps(assigned), file=stream, flush=True)
+    path.with_name('ready').touch()
+    while not path.with_name('go').exists():
+        import time; time.sleep(.005)
+    print(json.dumps(dict(kind='FIRST_TURN', startingSeat=1)), file=stream, flush=True)
+    print(json.dumps(dict(kind='OUTCOME', outcome='WIN', winnerSeat=2, startingSeat=1, activity=activity)), file=stream)
+"""
+        model_file = self.work / "model.json"
+        model_file.write_text('{"schemaVersion":"VALUE_GBDT_V1"}\n')
+        model_entry = {"path": str(model_file), "sha256": file_hash(model_file)}
+        cfg = {"version": "COMMANDER_DEV_EXECUTION_V1", "javaCommand": [sys.executable, "-c", mv_peer],
+               "classPath": [{"path": str(self.jar), "sha256": file_hash(self.jar)}],
+               "workingDirectory": str(self.work), "wallSeconds": 6, "gameSeconds": 3, "cleanupSeconds": 2,
+               "propertiesDigest": digest({"test": "value"}), "buildFiles": [next(iter(self.files.values()))],
+               "deckFiles": self.files, "valueModel": model_entry}
+        self.plan["condition"] = "M/MV"
+        self.plan["executionConfigDigest"] = digest(cfg)
+        (self.work / "config.json").write_text(json.dumps(cfg))
+        (self.work / "plan.json").write_text(json.dumps(self.plan))
+        out = self.launch("--workers", "2", "--max-games", "2")
+        self.assertEqual(out[-1]["attempted"], 2)
+        self.assertEqual(out[-1]["analysis"]["condition"], "M/MV")
+        # Tampering with the frozen valueModel file must block further launches.
+        model_file.write_text('{"schemaVersion":"TAMPERED"}\n')
+        self.assertIn("frozen input differs", self.launch("--workers", "1", code=2))
+        # Providing valueModel on an H/M plan must be rejected.
+        self.plan["condition"] = "H/M"
+        self.plan["executionConfigDigest"] = digest(cfg)
+        (self.work / "plan.json").write_text(json.dumps(self.plan))
+        self.assertIn("only permitted with condition M/MV", self.launch(runs="bad-hm", code=2))

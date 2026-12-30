@@ -28,10 +28,13 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.HashMap;
+import java.util.HexFormat;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -67,8 +70,24 @@ public final class CommanderBenchmarkChild {
             throw new IllegalArgumentException("invalid MC seat");
         }
         final int focalSeat = matched ? Integer.parseInt(args[9]) : 0;
+        final String valueModelPath = System.getProperty("forge.benchmark.valueModel");
+        final String valueModelSeatProp = System.getProperty("forge.benchmark.valueModelSeat");
+        if ((valueModelPath == null) != (valueModelSeatProp == null)) {
+            throw new IllegalArgumentException("Value model requires both -Dforge.benchmark.valueModel and -Dforge.benchmark.valueModelSeat");
+        }
+        final int valueModelSeat = valueModelSeatProp == null ? 0 : Integer.parseInt(valueModelSeatProp);
+        final String valueModelSha;
+        if (valueModelPath != null) {
+            if (inspect || valueModelSeat < 1 || valueModelSeat > 4 || valueModelSeat != mcSeat) {
+                throw new IllegalArgumentException("Value model seat must match an active MC seat (1..4)");
+            }
+            valueModelSha = sha256Hex(Path.of(valueModelPath));
+        } else {
+            valueModelSha = null;
+        }
         if (matched && (focalSeat != Integer.parseInt(args[2].split("/")[1]) + 1
-                || mcSeat != (args[2].endsWith("/candidate") ? focalSeat : 0))) {
+                || (args[2].endsWith("/candidate") ? mcSeat != focalSeat
+                        : (mcSeat != 0 && mcSeat != focalSeat)))) {
             throw new IllegalArgumentException("Focal seat or Monte Carlo assignment disagrees with rotation and arm");
         }
         final String decisionMs = System.getProperty("forge.benchmark.decisionMs");
@@ -160,6 +179,9 @@ public final class CommanderBenchmarkChild {
                 participant.put("prioritySeconds", brain.measureMatchedBenchmarkSessions(seat == focalSeat));
             }
             participant.put("mcEnabled", brain.flatMonteCarloActive());
+            if (valueModelSha != null && seat == valueModelSeat) {
+                participant.put("valueModelSha256", valueModelSha);
+            }
             participant.put("maxOverride", false);
             participant.put("attackOverride", false);
             participant.put("startingLife", registration.getStartingLife());
@@ -284,6 +306,16 @@ public final class CommanderBenchmarkChild {
         checks.put("mainCount", deck.getMain().countAll());
         checks.put("commanders", deck.getCommanders().size());
         return checks;
+    }
+
+    private static String sha256Hex(Path path) throws IOException {
+        try {
+            final MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            digest.update(Files.readAllBytes(path));
+            return HexFormat.of().formatHex(digest.digest());
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException("SHA-256 unavailable", e);
+        }
     }
 
     private static void write(BufferedWriter out, Map<String, ?> record) throws IOException {

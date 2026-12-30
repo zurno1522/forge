@@ -57,7 +57,8 @@ def matched_clock(config):
                for arg in config["javaCommand"])
 
 
-def verify_assignment(assigned, plan_digest, slot, properties_digest, deck_files=None, matched=False):
+def verify_assignment(assigned, plan_digest, slot, properties_digest, deck_files=None, matched=False,
+                      value_model_sha=None):
     versions = ("COMMANDER_CHILD_V4",) if matched else ("COMMANDER_CHILD_V1", "COMMANDER_CHILD_V2", "COMMANDER_CHILD_V3")
     if (assigned["version"] not in versions
             or assigned["kind"] != "ASSIGNED" or assigned["planDigest"] != plan_digest
@@ -80,8 +81,11 @@ def verify_assignment(assigned, plan_digest, slot, properties_digest, deck_files
             actual = participant.get("resolvedPrintings")
             if assigned["version"] not in ("COMMANDER_CHILD_V3", "COMMANDER_CHILD_V4") or not actual or digest(actual) != expected:
                 raise ValueError(f"registered printings differ from inspection at seat {seat}")
+        policy = slot["policies"][seat - 1]
+        expected_model = value_model_sha if policy == "MV" else None
         if (digest(participant["deck"]) != deck_id
-                or participant["mcEnabled"] is not (slot["policies"][seat - 1] == "M")
+                or participant["mcEnabled"] is not (policy in ("M", "MV"))
+                or participant.get("valueModelSha256") != expected_model
                 or participant["maxOverride"] is not False or participant["attackOverride"] is not False
                 or participant["startingLife"] != 40 or participant["profile"] != "Default"
                 or digest(participant["properties"]) != properties_digest):
@@ -96,21 +100,23 @@ def first_turn(row):
     return row["startingSeat"]
 
 
-def interrupted_start(path, plan_digest, slot, properties_digest, deck_files=None, matched=False):
+def interrupted_start(path, plan_digest, slot, properties_digest, deck_files=None, matched=False,
+                      value_model_sha=None):
     # A kill may truncate the next UTF-8 record. Decode only complete prefix lines.
     with path.open("rb") as stream:
         header, start = stream.readline(), stream.readline()
     if not header.endswith(b"\n") or not start.endswith(b"\n"):
         return None
     assigned = json.loads(header, object_pairs_hook=unique_fields)
-    verify_assignment(assigned, plan_digest, slot, properties_digest, deck_files, matched)
+    verify_assignment(assigned, plan_digest, slot, properties_digest, deck_files, matched, value_model_sha)
     if assigned["version"] == "COMMANDER_CHILD_V1":
         return None
     row = json.loads(start, object_pairs_hook=unique_fields)
     return None if row["kind"] == "OUTCOME" else first_turn(row)
 
 
-def verified_result(path, plan_digest, slot, properties_digest, deck_files=None, matched=False, *, process=None):
+def verified_result(path, plan_digest, slot, properties_digest, deck_files=None, matched=False,
+                    value_model_sha=None, *, process=None):
     with path.open("rb") as stream:
         rows = []
         for line in stream:
@@ -120,7 +126,7 @@ def verified_result(path, plan_digest, slot, properties_digest, deck_files=None,
     if len(rows) < 2 or rows[-1]["kind"] != "OUTCOME":
         raise ValueError("incomplete child outcome")
     assigned, terminal = rows[0], rows[-1]
-    verify_assignment(assigned, plan_digest, slot, properties_digest, deck_files, matched)
+    verify_assignment(assigned, plan_digest, slot, properties_digest, deck_files, matched, value_model_sha)
     if assigned["version"] != "COMMANDER_CHILD_V1":
         observed = first_turn(rows[1]) if len(rows) == 3 else None
         if terminal["startingSeat"] != observed:
@@ -137,6 +143,11 @@ def verified_result(path, plan_digest, slot, properties_digest, deck_files=None,
     return result
 
 
+def value_model_sha(config):
+    entry = config.get("valueModel")
+    return entry["sha256"] if entry is not None else None
+
+
 def checked_config(plan, config):
     if (plan["partition"] != "development"
             or config.get("version") not in ("COMMANDER_DEV_EXECUTION_V1", "COMMANDER_DEV_EXECUTION_V2")
@@ -147,10 +158,19 @@ def checked_config(plan, config):
         raise ValueError("javaCommand must be an argument array for the direct JVM")
     if any(arg in ("-cp", "-classpath", "--class-path", "-jar") for arg in prefix):
         raise ValueError("supply the frozen classPath separately from javaCommand")
-    if matched_clock(config) and (config["version"] != "COMMANDER_DEV_EXECUTION_V2" or plan["condition"] != "H/M"
+    if matched_clock(config) and (config["version"] != "COMMANDER_DEV_EXECUTION_V2"
+                                  or plan["condition"] not in ("H/M", "M/MV")
                                   or (config["gameSeconds"], config["wallSeconds"]) != (900, 960)
                                   or sum(arg.startswith("-Dforge.benchmark.turnClock") for arg in prefix) != 1):
-        raise ValueError("matched clock requires inspected development H/M and 900/960 s watchdogs")
+        raise ValueError("matched clock requires inspected development H/M or M/MV and 900/960 s watchdogs")
+    model = config.get("valueModel")
+    if plan["condition"] == "M/MV":
+        if (not isinstance(model, dict) or model.get("kind", "FILE") != "FILE"
+                or not re.fullmatch("[a-f0-9]{64}", model.get("sha256", ""))):
+            raise ValueError("M/MV condition requires a frozen valueModel file with SHA-256")
+        verify_inputs([model])
+    elif model is not None:
+        raise ValueError("valueModel is only permitted with condition M/MV")
     jars = config["classPath"]
     if not isinstance(jars, list) or not jars:
         raise ValueError("expected an ordered, nonempty list of runtime JARs")
@@ -199,21 +219,26 @@ def run_locked(plan, config, key, runs, scope):
 
 
 def slot_command(config, plan_id, slot, child_file, classpath):
-    mc_seat = next((i for i, policy in enumerate(slot["policies"], 1) if policy == "M"), 0)
-    command = config["javaCommand"]
+    mc_seat = next((i for i, policy in enumerate(slot["policies"], 1) if policy in ("M", "MV")), 0)
+    mv_seat = next((i for i, policy in enumerate(slot["policies"], 1) if policy == "MV"), 0)
+    command = list(config["javaCommand"])
     if matched_clock(config):
         # Each arm starts with an unused JVM home, even when both share one frozen plan.
         homes = [arg for arg in command if arg == "-Duser.home" or arg.startswith("-Duser.home=")]
         if len(homes) != 1 or not homes[0].partition("=")[2]:
             raise ValueError("matched clock requires one JVM home")
         command = [f"-Duser.home={child_file.parent / 'home'}" if arg == homes[0] else arg for arg in command]
+    if mv_seat:
+        command.extend([f"-Dforge.benchmark.valueModel={config['valueModel']['path']}",
+                        f"-Dforge.benchmark.valueModelSeat={mv_seat}"])
     return [*command, "-cp", classpath, "forge.view.CommanderBenchmarkChild",
             str(child_file), plan_id, slot["id"], str(slot["seed"]), str(mc_seat),
             *(config["deckFiles"][d]["path"] for d in slot["seats"]),
             *([str(slot["focalSeat"])] if matched_clock(config) else [])]
 
 
-def run_assigned(plan, config, plan_id, slot, runs, scope, preparation_start, *, before_release=None):
+def run_assigned(plan, config, plan_id, slot, runs, scope, preparation_start, *,
+                 before_release=None, active_path=None):
     """Run a materialized assignment with exclusive admission in a fresh supervisor."""
     key = slot["id"]
     checked_config(plan, config)
@@ -223,9 +248,8 @@ def run_assigned(plan, config, plan_id, slot, runs, scope, preparation_start, *,
     child_file = work / "child.jsonl"
     result = {"id": key, "status": "SUPERVISOR_FAILURE", "outcome": None, "winnerSeat": None, "startingSeat": None}
     evidence = {"version": "COMMANDER_ATTEMPT_V1", "planDigest": plan_id, "result": result}
-    # Serialize all plans sharing this run directory. An interrupted parent
-    # leaves its identity here until recovery has established cleanup.
-    active = runs / "active"
+    # Serialize all plans sharing this run directory (or per-slot marker in local parallel mode).
+    active = active_path if active_path is not None else runs / "active"
     if scope is not None:
         if work.exists():
             raise FileExistsError(f"slot already reserved: {work}")
@@ -255,7 +279,8 @@ def run_assigned(plan, config, plan_id, slot, runs, scope, preparation_start, *,
             active.unlink()
         raise
 
-    registration = (plan_id, slot, config["propertiesDigest"], config["deckFiles"], matched_clock(config))
+    registration = (plan_id, slot, config["propertiesDigest"], config["deckFiles"],
+                    matched_clock(config), value_model_sha(config))
 
     def validate_registration():
         try:
@@ -350,7 +375,8 @@ def check_attempt(base, config, slot, receipt, scope=None):
         raise ValueError(f"missing evidence error for {key}")
     if (file_hash(raw) if raw.exists() else None) != receipt.get("childSha256"):
         raise ValueError(f"changed child evidence for {key}")
-    registration = (raw, base.name, slot, config["propertiesDigest"], config["deckFiles"], matched_clock(config))
+    registration = (raw, base.name, slot, config["propertiesDigest"], config["deckFiles"],
+                    matched_clock(config), value_model_sha(config))
     if status == "NORMAL":
         timings = {}
         if (verified_result(*registration, process=timings) != result
@@ -382,7 +408,8 @@ def recover_failure(work, plan_id, slot, config, evidence):
         if (work / "go").is_file():
             try:
                 result["startingSeat"] = interrupted_start(
-                    child, plan_id, slot, config["propertiesDigest"], config["deckFiles"], matched_clock(config))
+                    child, plan_id, slot, config["propertiesDigest"], config["deckFiles"],
+                    matched_clock(config), value_model_sha(config))
             except (OSError, KeyError, TypeError, ValueError) as error:
                 failure["startEvidenceError"] = str(error)
     if evidence is not None:

@@ -64,7 +64,11 @@ def snapshot_classpath(jars, root):
                     if file_hash(pending) != jar["sha256"]:
                         raise ValueError(f"classpath input changed: {jar['path']}")
                     pending.chmod(0o444)
-                    os.link(pending, dest)
+                    try:
+                        os.link(pending, dest)
+                    except FileExistsError:
+                        if file_hash(dest) != jar["sha256"]:
+                            raise ValueError(f"frozen runtime changed: {dest}")
                 finally:
                     pending.unlink()
         elif file_hash(dest) != jar["sha256"]:

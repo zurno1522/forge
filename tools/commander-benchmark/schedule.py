@@ -41,7 +41,7 @@ def build_schedule(plan):
         raise ValueError("expected a COMMANDER_PLAN_V1 plan with all required fields")
     if plan["partition"] not in ("development", "calibration", "evaluation"):
         raise ValueError("unknown partition")
-    if plan["condition"] not in ("H/H", "H/M"):
+    if plan["condition"] not in ("H/H", "H/M", "M/MV"):
         raise ValueError("unknown comparison condition")
     config = plan["executionConfigDigest"]
     if not isinstance(config, str) or not re.fullmatch("[a-f0-9]{64}", config):
@@ -78,6 +78,8 @@ def build_schedule(plan):
                 policies = ["H"] * 4
                 if arm == "candidate" and plan["condition"] == "H/M":
                     policies[rotation] = "M"
+                elif plan["condition"] == "M/MV":
+                    policies[rotation] = "MV" if arm == "candidate" else "M"
                 slots.append({"id": f"{index}/{rotation}/{arm}", "block": index,
                               "rotation": rotation, "arm": arm, "seed": block["seed"],
                               "seats": seats.copy(), "focalSeat": rotation + 1, "policies": policies})
