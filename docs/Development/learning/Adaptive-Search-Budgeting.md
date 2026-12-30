@@ -4811,10 +4811,55 @@ zero unscored attempts or fallbacks and `2.3×–2.4×` search speedup
 from pruning. Combined with the earlier `20/20` convergence check,
 keep `FLAT_MC_PRUNING=true` unchanged.
 
-**Remaining gaps noted (not changed here).**
-- `FlatMonteCarloPicker.buildCandidates` still calls `revalidate`
-  once per non-heuristic candidate outside `revalidateIsolated`
-  (constant across round counts, so it did not affect pruning parity).
-- `GameCopier.addCard` still omits `plotted` state; `setTurnInZone`
-  now preserves its entry turn once plotted copying is added.
-- `ST4d` loyalty fallback checks remain separate.
+**Follow-up items completed (all verified locally, 0 Checkstyle violations).**
+
+1. **`buildCandidates` revalidation RNG isolation (`F4-E4-T5`).**
+   `FlatMonteCarloPicker.chooseImpl` now shares a lazy `LongSupplier`
+   `seedSource` with `buildCandidates` and wraps target-variant
+   `revalidate` calls in `revalidateIsolated` (`BUILD_REVALIDATE_SALT`).
+   If `targetVariants > 0` and `revalidate` runs, it draws at most
+   one `baseSeed` shared with the rollout loop. Covered by
+   `RolloutGuardTest.buildCandidatesRevalidationDoesNotScaleLiveRandomnessWithTargetVariants`.
+2. **Plotted exile copy without triggers (`ST4e.5a`).** Added
+   `Card.setPlottedNoTrigger` (matching `turnFaceDownNoUpdate`) and
+   called it in `GameCopier.addCard` for exiled plotted cards so
+   copying never fires `TriggerType.BecomesPlotted`. Covered by
+   `GameCopierIsolationTest.plottedCastPreservesEntryTurnWithoutFiringBecomesPlottedTrigger`
+   using `Longhorn Sharpshooter` (same-turn cast blocked, prior-turn
+   cast `APPLIED`, zero triggers fired, live card isolated).
+3. **Discovered loyalty fallback checks (`ST4d`).** Skipped
+   `invalid[c] || pruned[c] || count[c] == 0` and tracked `bestDiff`
+   instead of overwriting with any `diff > 0` in
+   `FlatMonteCarloPicker.chooseImpl`. Covered by
+   `FlatMonteCarloPlaneswalkerTest.invalidLoyaltyExtraNeverOverridesPassAndValidOneStillQualifies`
+   (real `Sorin, Imperious Bloodlord` `+1` ability; unmatched copy
+   holds, valid gain overrides pass).
+
+**Verification.** `75/75` targeted Java tests passed across
+`GameCopierIsolationTest`, `RolloutGuardTest`,
+`SearchAvailabilityTest` and `FlatMonteCarloPlaneswalkerTest` (`34/34`),
+with `0` Checkstyle violations.
+
+**Gap review & reprioritized next items.**
+
+1. **`ST5e.5d.4c` (next).** Native fixed-position parity fixture
+   covering hold at index 0/1, target-only change, two nonzero
+   winners, early win, failed line, pruned challenger and majority
+   veto. Keep separate from `ST4d` policy evaluation.
+2. **`ST4d.1` (new, minor).** Add targeted fixtures for a *pruned*
+   discovered loyalty line and *two* valid loyalty lines where the
+   first has the larger positive `diff`. Leave raw sum `diff` vs mean
+   `diff / pairs` explicitly open unless unequal pair counts appear.
+3. **`F4-E4-T5` target snapshot gap (new, minor).**
+   `FlatMonteCarloPicker.choose` only snapshots/restores
+   `TargetChoices` when `cfg.boundaryClock != null`; unguarded calls
+   with `targetVariants > 0` can leave `revalidate`-modified targets
+   on `approved.get(i)`. Note also `seedSource` draws one `baseSeed`
+   even if `cands.size() < 2` when `targetVariants > 0` revalidates.
+4. **`ST4e.5b` (new, deferred until evidenced).** `GameCopier.addCard`
+   still does not copy `exiledSA` (`isWarped()`), `prepared`, or
+   `turnInController`. Defer unless a benchmark deck uses them.
+   (`CardCopyService.setPlotted` was audited and only copies LKI
+   instances, so it does not fire `BecomesPlotted`.)
+5. **F4 closeout / `F5-E1-T1`.** Ready to leave MC tuning closed
+   unless `ST5e.5d.4c` uncovers a parity defect.
