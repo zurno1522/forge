@@ -4722,3 +4722,40 @@ block. Reuse the archived scores, verify the original 20 and 50
 round picks and all six disjoint-design slices per stream. Keep
 the extraction temporary and record its boundaries and result.
 No engine edits, new draws or game launches.
+
+**ST5e.5d.4b verified for two numeric options.** At 10240bd44c2
+copy the Java block beginning at the indented `int best = 0;` after
+“Only lines still in the race can win” up to but excluding the
+`if (best == 0 && approved.isEmpty()` line, retaining whitespace.
+Its UTF-8 SHA-256 is
+`72a5eda9f09c6c740ea70ab7b35762d384e8fa85b6da79a453366bb20f697d87`.
+A temporary Java 21 harness evaluated the unchanged block with two
+valid unpruned options, bonus 80 and majority 50. For each slice
+reset both counts to its length and sum the original long values
+separately, preserving option and sample order.
+
+* Reconcile [scores.csv](../assessments/F4-E4-T5/delayed-pruning/scores.csv)
+  to the archived trials first. All 160 original 20/50 round choices
+  matched the recorded picker index.
+* For each of the 80 longer rows, compare rounds 1, 7, 1–6, 7–12,
+  7–20 and 7–50 with the corresponding answers from
+  [contrasts](../assessments/F4-E4-T5/delayed-pruning/later_draws.py).
+  All 480 matched. All 14 analysis tests passed. The 640 checks
+  contain 296 retentions and 344 overrides across overlapping slices.
+  These are verification counts on existing streams.
+
+**Review and next priorities.**
+
+1. Propose ST5e.5d.4c for native fixed-position parity before any
+   independent Commander sample. Test hold at both index positions,
+   a target-only change, two different nonzero winners, an early
+   win, a failed line, a pruned challenger and the majority veto.
+   Include the discovered loyalty exception as a distinct outcome.
+   Compare the full native result and execution path, ordered indices
+   and next draw. Keep ST4d separate from the parity check.
+2. ST5e.5e and ST74.4 retain independent warm-up streams and repeated
+   identical controls before any speed claim. No nested timer changes.
+3. A live ST5e.5d.4 experiment still needs a separate sampling and
+   resource decision. Keep the 85% initial and 90% preferred
+   repeatability goals. No observed result here estimates those rates
+   for Commander. Keep ST5e.4c.6 deferred until bounded testing resumes.
