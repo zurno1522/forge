@@ -16,8 +16,8 @@ public class BenchmarkEvaluationBoundaryTest {
         BenchmarkEvaluationBoundary.enableForDedicatedProcess();
         final var fixture = new AiEvaluationWorkerLifecycleTest();
         fixture.initializeModel();
-        fixture.nativeWorkerPreservesPriorApprovalWhenALaterEvaluationExpires(false);
-        fixture.nativeWorkerPreservesPriorApprovalWhenALaterEvaluationExpires(true);
+        fixture.nativeWorkerPreservesPriorApprovalWhenALaterEvaluationExpires(false, false);
+        fixture.nativeWorkerPreservesPriorApprovalWhenALaterEvaluationExpires(true, false);
         fixture.exerciseTimedNativeEvaluation(false);
         Files.writeString(Path.of(args[0]), "completed and cooperative cases returned");
         fixture.exerciseTimedNativeEvaluation(true);
