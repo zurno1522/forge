@@ -4678,3 +4678,47 @@ pruning. Select ST5e.5d.4a for a source-only feasibility review
 of the proposed independent repeat. Identify the smallest native
 selector boundary, its randomness and what the current records
 can establish. No simulations, new scoring, timing or policy changes.
+
+### ST5e.5d.4a · Native selector feasibility
+
+**Source review complete.** In [FlatMonteCarloPicker](../../../forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java)
+each decision takes a base draw. Round r uses baseSeed plus r times
+SEED_STEP for each candidate. A rollout temporarily replaces MyRandom,
+shuffles hidden information with a salted stream and restores the
+previous generator in finally. Target setup and revalidation occur
+outside that replacement. Replaying the search in a live decision
+could change later draws, targets and the remaining clock.
+
+1. The smallest deterministic numeric boundary starts after early
+   exits and ends at the paired majority veto. Preserve evaluated
+   order, valid and pruned flags, per-option sums, counts and paired
+   scores, actual bonus and majority percentage. Slice scores and
+   recompute sums and counts inside each disjoint block. Keep ties,
+   the single-sample rule and the never-worse exception.
+2. The full native answer also depends on immediate wins, fallbacks,
+   pass at index zero, target variants, attackers and the discovered
+   loyalty exception. ST4d already owns the invalid/pruned loyalty
+   case. Keep it separate. A numeric replay alone cannot validate
+   these routes. Compare local indices in the same ordered list with
+   the hold flag and reason. Track switches between two alternatives
+   separately from reversals against the heuristic.
+3. Keep full-field and native pruning questions separate. Pruning,
+   failed samples and immediate wins can leave incomplete rounds.
+   Do not impute them or reuse a winner's later samples as evidence
+   for its competitors. The observed widths sum to 39 on 6/2 and
+   147 on 7/3. Twenty unpruned rounds at every observed position
+   would require 780 and 2,940 attempts respectively if all completed.
+   These are counts at fixed widths, with no runtime projection.
+4. Before any live experiment, isolate a fixed two-option numeric
+   check. Then require a native fixture covering all nonnumeric exits,
+   equal candidate order, unchanged decision, targets, draw count and
+   next draw, plus separate warm-up streams under ST5e.5e. A future
+   live design must bound sampling cost and use isolated positions.
+   Do not persist hidden scores or feed the result to gameplay.
+
+**Review.** ST5e.5d.4b selected for offline verification of the
+existing two-option reader against the exact current Java numeric
+block. Reuse the archived scores, verify the original 20 and 50
+round picks and all six disjoint-design slices per stream. Keep
+the extraction temporary and record its boundaries and result.
+No engine edits, new draws or game launches.
