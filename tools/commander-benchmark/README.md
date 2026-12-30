@@ -1284,3 +1284,8 @@ stops with known capacity, `capacityFractions` gives the shares below
 distinct width, with discovery space, and with both. Missing denominators
 give null. Unvisited expanded entries may still fail guards or duplicate
 an existing action. These counts cannot establish missed legal choices.
+
+The report checks discovery and extra slots against the registered
+profile. Each MAIN return and MAIN_SINGLE bypass needs a nonempty
+scan in its seat interval when discovery is active. LAND uses MAIN
+picker mode but has its own controller route and adds no such requirement.

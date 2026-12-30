@@ -3,10 +3,8 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-from collections import Counter
 
 import candidate_scans
-
 import picker_evidence
 import rollout_stages
 import search_availability
@@ -78,7 +76,7 @@ def check_counters(rows, slot, previous, calls, turn, elapsed, staged, evidence=
                                               minimum=clock == "minimum200")
             if clock in turn_clock.RESEARCH:
                 if clock == "scans":
-                    candidate_scans.accumulate(scans[seat], row["mainScans"], slot["policies"][seat - 1], delta)
+                    scans.record(row, slot["policies"][seat - 1], delta)
                 samples = row["priorityTimings"]
                 extended = seat == slot["focalSeat"] if clock in turn_clock.MATCHED else slot["policies"][seat - 1] == "M"
                 ceiling = 90 if extended else 5
@@ -108,7 +106,7 @@ def check_counters(rows, slot, previous, calls, turn, elapsed, staged, evidence=
     return current
 
 
-def read_progress(path, plan_id, slot, start, terminal=None):
+def read_progress(path, plan_id, slot, start, terminal=None, *, discovery=None):
     """Accept only newline-terminated observations. An interrupted final write is unknown."""
     sha = hashlib.sha256()
     turns = elapsed = cost = tail = 0
@@ -116,7 +114,7 @@ def read_progress(path, plan_id, slot, start, terminal=None):
     last = None
     calls = availability = None
     sessions = []
-    scans = {seat: Counter() for seat in range(1, 5)}
+    scans = candidate_scans.ScanIntervals(discovery)
     finished = False
     with path.open("rb") as stream:
         for line in stream:
@@ -182,7 +180,7 @@ def read_progress(path, plan_id, slot, start, terminal=None):
         if last.get("clockPolicy") in turn_clock.RESEARCH:
             result["pickerTiming"]["priorityTimings"] = sessions
         if last["version"] == "COMMANDER_PROGRESS_V17":
-            result["mainScansBySeat"] = {seat: candidate_scans.summarize(counts) for seat, counts in scans.items()}
+            result["mainScansBySeat"] = scans.by_seat()
         if last.get("clockPolicy") in turn_clock.OPERATIONS:
             result["pickerTiming"]["operations"] = operation_timing.summarize(calls)
         if last["version"] in EVIDENCE:
@@ -190,6 +188,15 @@ def read_progress(path, plan_id, slot, start, terminal=None):
         if last["version"] in STAGED:
             result["pickerTiming"]["stagesByStatus"] = rollout_stages.summarize(calls)
     return result
+
+
+def registered_profile(work, config):
+    with (work / "child.jsonl").open("rb") as stream:
+        registration = json.loads(stream.readline(), object_pairs_hook=unique_fields)
+    properties = registration["participants"][0]["properties"]
+    if digest(properties) != config["propertiesDigest"]:
+        raise ValueError("unexpected clock profile")
+    return properties
 
 
 def summarize(plan, runs):
@@ -223,16 +230,16 @@ def summarize(plan, runs):
         if status == "NORMAL":
             terminal = json.loads((work / "child.jsonl").read_bytes().splitlines()[-1],
                                   object_pairs_hook=unique_fields)
-        progress = read_progress(path, plan_id, slot, receipt["result"]["startingSeat"], terminal)
+        properties = registered_profile(work, config) if policies == ["scans"] else None
+        discovery = candidate_scans.enabled(properties) if properties is not None else None
+        progress = read_progress(path, plan_id, slot, receipt["result"]["startingSeat"], terminal,
+                                 discovery=discovery)
         last = progress["lastSnapshot"]
         if last and policies != ([last["clockPolicy"]] if "clockPolicy" in last else []):
             raise ValueError("progress clock disagrees with frozen command")
         if last and policies and (decision or progress["pickerTiming"]["calls"]):
-            with (work / "child.jsonl").open("rb") as stream:
-                registration = json.loads(stream.readline(), object_pairs_hook=unique_fields)
-            properties = registration["participants"][0]["properties"]
-            if digest(properties) != config["propertiesDigest"]:
-                raise ValueError("unexpected clock profile")
+            if properties is None:
+                properties = registered_profile(work, config)
             if decision and (properties["FLAT_MC_DECISION_BUDGET_MS"] != decision
                              or properties["FLAT_MC_TURN_BUDGET_MS"] != (turn or "2000")):
                 raise ValueError("registered trial budget differs from frozen command")

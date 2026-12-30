@@ -87,6 +87,9 @@ class ResearchRunTest(SlotFixture):
                 'version="COMMANDER_PROGRESS_V13", clockPolicy="research"',
                 'version="COMMANDER_PROGRESS_V16", clockPolicy="matched", focalSeat=focal')
         if scans:
+            profile = {"FLAT_MC_DISCOVERY": "true", "FLAT_MC_EXTRA_CANDIDATES": "3"}
+            peer = peer.replace("{'test':'value'}", repr(profile)).replace(
+                '{"EMPTY":1}', '{"MAIN_SINGLE":1} if a["seat"] == int(mc) else {"EMPTY":1}')
             peer = peer.replace('version="COMMANDER_PROGRESS_V16", clockPolicy="matched"',
                                 'version="COMMANDER_PROGRESS_V17", clockPolicy="scans"')
             peer = peer.replace("dict(a, priorityCalls=", """dict(a, mainScans=(
@@ -96,6 +99,8 @@ class ResearchRunTest(SlotFixture):
             self.configure("pinned" if matched else "v2-normal")
         path = self.work / "config.json"
         config = load_json(path)
+        if scans:
+            config["propertiesDigest"] = digest(profile)
         config["javaCommand"][3:3] = ["-Dforge.benchmark.turnClock=research", "-Duser.home=/isolated"]
         if matched:
             config["version"] = "COMMANDER_DEV_EXECUTION_V2"
@@ -208,10 +213,18 @@ class ResearchRunTest(SlotFixture):
         slot = next(s for s in build_schedule(self.plan)["slots"] if s["id"] == "0/3/candidate")
         interval = dict(json.loads(lines[1]), kind="TURN_BEGAN", turn=2, seat=2)
         path.write_text(lines[0] + "\n" + json.dumps(interval) + '\n{"partial"')
-        prefix = read_progress(path, digest(self.plan), slot, 1)
+        with self.assertRaisesRegex(ValueError, "missing registered MAIN scan profile"):
+            read_progress(path, digest(self.plan), slot, 1)
+        prefix = read_progress(path, digest(self.plan), slot, 1, discovery=True)
         self.assertFalse(prefix["finalSearchVerified"])
         self.assertGreater(prefix["partialTailBytes"], 0)
         self.assertEqual(prefix["mainScansBySeat"][4], focal)
+        for missing in ({}, dict(entries=1, empty=1)):
+            final = json.loads(lines[1])
+            final["activity"][3]["mainScans"] = missing
+            path.write_text(lines[0] + "\n" + json.dumps(final) + "\n")
+            with self.assertRaisesRegex(ValueError, "missing MAIN scan"):
+                paired_report([entry])
         for changes in (dict(entries=2), dict(unvisited=0), dict(expired=1), dict(both=True),
                         dict(both=2), dict(both=0), dict(unknownCapacity=1), dict(invented=1)):
             with self.subTest(changes=changes):

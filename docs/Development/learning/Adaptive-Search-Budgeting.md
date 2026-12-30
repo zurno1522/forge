@@ -4537,3 +4537,24 @@ a truncated V17 interval to the paired test.
 unvisited entries. Early stops also require a second pass over the
 approved shortlist for distinct capacity. Prioritize fixed-position
 timing and fidelity in .3 before interpreting any live frequency.
+
+**ST5f.3e.6c.2a selected during .3 review.** On the registered
+discovery profile, an empty object can conceal missing original MAIN
+observations even when the same interval proves a spell comparison.
+Before interpreting the pair, reconcile nonempty scan entries against
+MAIN returns and MAIN_SINGLE bypasses by seat and interval. Use the
+controller route because LAND also uses picker mode MAIN. A disabled
+discovery profile cannot report eligible entries. Preserve the raw
+progress and both original launches.
+
+**ST5f.3e.6c.2a verified.** The receipt reader checks the registered
+profile even when no picker call survived. Tests reject a missing or
+empty-only scan for MAIN_SINGLE, accept LAND without a spell scan, and
+reject disabled discovery with recorded scans. All three real reports
+(V15 through V17) reproduced exactly. The Python suite passed 196 tests
+with two systemd user-manager checks skipped.
+
+**Review.** This is a lower bound. A scan can precede a bypass, and
+multiple scans within the same interval have no individual IDs.
+Keep the aggregate scope and avoid assigning an early stop to a
+specific picker call.

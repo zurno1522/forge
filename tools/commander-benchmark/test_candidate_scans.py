@@ -1,7 +1,7 @@
 from collections import Counter
 import unittest
 
-from candidate_scans import accumulate, summarize
+from candidate_scans import accumulate, enabled, reconcile, summarize
 
 
 class ScanAccountingTest(unittest.TestCase):
@@ -24,3 +24,17 @@ class ScanAccountingTest(unittest.TestCase):
         for both in (1, 4):
             with self.assertRaisesRegex(ValueError, "capacity overlap"):
                 accumulate(Counter(), dict(early, both=both), "M", 5)
+
+    def test_only_spell_routes_require_scans_when_discovery_is_enabled(self):
+        profile = dict(FLAT_MC_DISCOVERY="true", FLAT_MC_EXTRA_CANDIDATES="3")
+        activity = dict(returns=[dict(route="LAND")], prioritySkips={"LAND_SINGLE": 1})
+        reconcile({}, enabled(profile), activity)
+        activity["returns"].append(dict(route="MAIN"))
+        with self.assertRaisesRegex(ValueError, "missing MAIN scan"):
+            reconcile({}, enabled(profile), activity)
+        reconcile(dict(entries=1, expired=1), enabled(profile), activity)
+        for override in (dict(FLAT_MC_DISCOVERY="false"), dict(FLAT_MC_EXTRA_CANDIDATES="0")):
+            discovery = enabled({**profile, **override})
+            reconcile({}, discovery, activity)
+            with self.assertRaisesRegex(ValueError, "without discovery"):
+                reconcile(dict(entries=1, exhausted=1), discovery, activity)

@@ -7,6 +7,41 @@ TERMINALS = (*NORMAL, *CENSORED, "empty")
 FIELDS = {"entries", *TERMINALS, "unvisited", "unknownCapacity", "belowWidth", "extrasSpace", "both"}
 
 
+class ScanIntervals:
+    def __init__(self, discovery):
+        self.discovery = discovery
+        self.totals = {seat: Counter() for seat in range(1, 5)}
+
+    def record(self, row, policy, priority_calls):
+        if self.discovery is None:
+            raise ValueError("missing registered MAIN scan profile")
+        data = row["mainScans"]
+        accumulate(self.totals[row["seat"]], data, policy, priority_calls)
+        reconcile(data, self.discovery, row["availability"])
+
+    def by_seat(self):
+        return {seat: summarize(counts) for seat, counts in self.totals.items()}
+
+
+def enabled(properties):
+    flag = properties.get("FLAT_MC_DISCOVERY")
+    extra = properties.get("FLAT_MC_EXTRA_CANDIDATES")
+    if not isinstance(flag, str) or not isinstance(extra, str):
+        raise ValueError("missing MAIN scan profile")
+    return flag.lower() == "true" and int(extra) > 0
+
+
+def reconcile(data, discovery, availability):
+    # Land and spell searches share picker mode MAIN. Only the spell route collects this list.
+    required = sum(row["route"] == "MAIN" for row in availability["returns"])
+    required += availability["prioritySkips"].get("MAIN_SINGLE", 0)
+    entries = data.get("entries", 0)
+    if discovery and entries - data.get("empty", 0) < required:
+        raise ValueError("missing MAIN scan for spell route")
+    if not discovery and entries:
+        raise ValueError("MAIN scan without discovery")
+
+
 def accumulate(totals, data, policy, priority_calls):
     # The producer drains only completed intervals. Missing trailing lines stay outside the denominator.
     if (not isinstance(data, dict) or data.keys() - FIELDS
