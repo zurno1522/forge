@@ -4558,3 +4558,67 @@ with two systemd user-manager checks skipped.
 multiple scans within the same interval have no individual IDs.
 Keep the aggregate scope and avoid assigning an early stop to a
 specific picker call.
+
+**ST5f.3e.6c.3 fixed-position check.** The [timing rows](../assessments/F4-E4-T5/scan-fidelity.json)
+cover three, four and five offered entries on the warmed MAIN2 board
+from BenchmarkCandidateScansTest. Use the first three or four Sorcerers,
+then append the Assassin. Hold width at two and extra slots at one.
+Use the same search observer on both sides and toggle only its scan
+counter. Reset targets and the random stream for each invocation.
+Each size used 24 warm-up pairs followed by 24 measured pairs in
+alternating order.
+
+| Expanded entries | Median off (ms) | Median on (ms) | Median paired change (ms) |
+| --- | ---: | ---: | ---: |
+| 3, exhausted | 4.126 | 4.554 | +0.774 |
+| 4, exact cap | 3.874 | 3.933 | +0.120 |
+| 5, early stop | 3.212 | 3.475 | +0.450 |
+
+Ordered approvals, targets, extras, draw counts and next draws matched
+in all 72 timed pairs. The worker counts matched the expected terminal
+and remaining capacity in every observed call. At four entries the
+median change ranged from −2.196 to +1.085 ms by order. Accept this
+for opt-in evidence collection only. One JVM with a synthetic width
+cannot establish general overhead or qualify any timing change.
+
+**ST5f.3e.6c.3 verified on 7/3.** The [matched report](../assessments/F4-E4-T5/research-scans.json)
+covers one Doctor/Yasmin development seed on c54c8b119d0. Re-read it
+with the .2a checks. Both fresh homes used the same inspected printings,
+seat 4 start and 90 s focal, 5 s opponent, 2 s copied AI and 900/960 s
+game/process ceilings. Both attempts finished normally without retries.
+
+| Arm in launch order | Turns | Match / process (s) | Focal calls | Longest (s) | Winner |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Monte Carlo | 52 | 184.29 / 197.47 | 683 | 16.244 | Y'shtola |
+| Heuristic | 48 | 80.37 / 95.34 | 627 | 0.403 | Doctor/Yasmin |
+
+Every one of the 68 original seat 4 MAIN scans exhausted its list
+below the raw approval cap. No empty, censored, exact or early stops.
+The early-stop rate was 0/68. Capacity fractions are undefined.
+All other seats and all four control seats had zero eligible scans.
+The candidate had 37 spell searches, five MAIN_SINGLE bypasses,
+three land searches, nine responses and one end-step search. Bypasses
+and guards prevent a one-to-one mapping between scans and searches.
+
+All 450 rollout attempts scored. All 50 searches compared options,
+35 against a pruned alternative and 15 with a surviving comparison.
+Of 23 overrides, 18 heuristic retentions and nine holds, 41 returned
+abilities were played successfully and nine passed. No copied errors,
+expiry, timeouts, budget skips or pauses. Four focal priority sessions
+exceeded five seconds. Total search time was 132.07 s. At the
+1,500/3,000/4,000 ms references with end-step multipliers, 32 full
+searches exceeded the base, 13 the extension, and 10 of 22 active
+turns the cumulative allowance. The slowest first pair took 2.618 s.
+These are elapsed observations without local search limits.
+
+**Review and priorities.** Keep the approval threshold unchanged.
+ST5f.3e.6d defers widening until repeated early stops appear in
+other planned V17 observations and fixed cases show playable additions
+at a bounded cost. No new games solely to populate that counter.
+Prioritize ST5f.3f, an offline review of the existing V16 and V17
+matched candidates. For each separately, count paired rounds by
+comparison and recommendation, full calls past the 3 s extension
+reference (6 s for end step), and first-pair timing. Assess whether
+the observed samples support the ST5e.5d.4 repeat design. Preserve
+the distinct registrations. No simulated cutoff, strength estimate,
+policy change or new launches.

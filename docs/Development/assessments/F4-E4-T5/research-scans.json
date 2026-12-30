@@ -1,0 +1,457 @@
+{
+  "version": "COMMANDER_RESEARCH_PAIRS_V2",
+  "familyDigest": "913de2d0b36d12e29a932e3b80c414da3f2388d52d7f9ac02d9e90a4b8a0f9dc",
+  "host": {
+    "os": "Linux",
+    "kernel": "6.18.64",
+    "architecture": "x86_64",
+    "affinityCpuCount": 3,
+    "cgroupV2Limits": [
+      {
+        "cpu.max": "200000 100000",
+        "memory.max": "8589934592"
+      }
+    ]
+  },
+  "progressVersion": "COMMANDER_PROGRESS_V17",
+  "focalPrioritySeconds": {
+    "control": 90,
+    "candidate": 90
+  },
+  "contrast": "POLICY_EQUAL_CEILINGS",
+  "assignedPairs": 1,
+  "verifiedPairs": 1,
+  "blocks": 1,
+  "statuses": {
+    "control": {
+      "NORMAL": 1
+    },
+    "candidate": {
+      "NORMAL": 1
+    }
+  },
+  "pairs": [
+    {
+      "assignment": "7/3",
+      "verified": true,
+      "sameStart": true,
+      "control": {
+        "slot": "7/3/control",
+        "seed": 165778986771338,
+        "focalSeat": 4,
+        "status": "NORMAL",
+        "finalSearchVerified": true,
+        "focalOutcome": "win",
+        "focalPriorityNanos": {
+          "observed": 627,
+          "median": 13297178,
+          "p95": 105669985,
+          "maximum": 403163598
+        },
+        "opponentPriorityNanos": {
+          "observed": 1613,
+          "median": 6282996,
+          "p95": 85511458,
+          "maximum": 526354305
+        },
+        "planDigest": "e7bedcf4e6fcafacf67c8c29dff7b21be7a931f99cff320892a87d58c4307831",
+        "result": {
+          "id": "7/3/control",
+          "status": "NORMAL",
+          "startingSeat": 4,
+          "winnerSeat": 4,
+          "outcome": "WIN"
+        },
+        "process": {
+          "wall": 95.33878230099799,
+          "startup": 14.894149789994117,
+          "peak": null,
+          "status": "NORMAL",
+          "prep": 2.842140319989994,
+          "cleanup": 0.0005995589890517294,
+          "match": 80.369424527,
+          "cpu": 177.245585,
+          "timeoutClock": null
+        },
+        "mainScansBySeat": {
+          "1": {
+            "counts": {
+              "belowWidth": 0,
+              "both": 0,
+              "earlyCap": 0,
+              "empty": 0,
+              "entries": 0,
+              "error": 0,
+              "exactCap": 0,
+              "exhausted": 0,
+              "expired": 0,
+              "extrasSpace": 0,
+              "interrupted": 0,
+              "timedOut": 0,
+              "unknownCapacity": 0,
+              "unvisited": 0
+            },
+            "completedNonempty": 0,
+            "censored": 0,
+            "earlyStopFraction": null,
+            "capacityObserved": 0,
+            "capacityFractions": {
+              "belowWidth": null,
+              "extrasSpace": null,
+              "both": null
+            }
+          },
+          "2": {
+            "counts": {
+              "belowWidth": 0,
+              "both": 0,
+              "earlyCap": 0,
+              "empty": 0,
+              "entries": 0,
+              "error": 0,
+              "exactCap": 0,
+              "exhausted": 0,
+              "expired": 0,
+              "extrasSpace": 0,
+              "interrupted": 0,
+              "timedOut": 0,
+              "unknownCapacity": 0,
+              "unvisited": 0
+            },
+            "completedNonempty": 0,
+            "censored": 0,
+            "earlyStopFraction": null,
+            "capacityObserved": 0,
+            "capacityFractions": {
+              "belowWidth": null,
+              "extrasSpace": null,
+              "both": null
+            }
+          },
+          "3": {
+            "counts": {
+              "belowWidth": 0,
+              "both": 0,
+              "earlyCap": 0,
+              "empty": 0,
+              "entries": 0,
+              "error": 0,
+              "exactCap": 0,
+              "exhausted": 0,
+              "expired": 0,
+              "extrasSpace": 0,
+              "interrupted": 0,
+              "timedOut": 0,
+              "unknownCapacity": 0,
+              "unvisited": 0
+            },
+            "completedNonempty": 0,
+            "censored": 0,
+            "earlyStopFraction": null,
+            "capacityObserved": 0,
+            "capacityFractions": {
+              "belowWidth": null,
+              "extrasSpace": null,
+              "both": null
+            }
+          },
+          "4": {
+            "counts": {
+              "belowWidth": 0,
+              "both": 0,
+              "earlyCap": 0,
+              "empty": 0,
+              "entries": 0,
+              "error": 0,
+              "exactCap": 0,
+              "exhausted": 0,
+              "expired": 0,
+              "extrasSpace": 0,
+              "interrupted": 0,
+              "timedOut": 0,
+              "unknownCapacity": 0,
+              "unvisited": 0
+            },
+            "completedNonempty": 0,
+            "censored": 0,
+            "earlyStopFraction": null,
+            "capacityObserved": 0,
+            "capacityFractions": {
+              "belowWidth": null,
+              "extrasSpace": null,
+              "both": null
+            }
+          }
+        },
+        "scanScope": "GAME",
+        "progressSha256": "8297f763eb798079e92fa0b2bc474243e5d79d23419e56df9ec1460ed47ebc1c",
+        "turnsObserved": 48,
+        "partialTailBytes": 0
+      },
+      "candidate": {
+        "slot": "7/3/candidate",
+        "seed": 165778986771338,
+        "focalSeat": 4,
+        "status": "NORMAL",
+        "finalSearchVerified": true,
+        "timing": {
+          "copiedWorkerExpiries": 0,
+          "copiedPriorityExpiries": 0,
+          "copiedWorkerErrors": 0,
+          "copiedInterruptedWaits": 0,
+          "attemptsWithWorkerTimeout": 0,
+          "scoredAttemptsWithWorkerTimeout": 0,
+          "rolloutNanos": {
+            "observed": 450,
+            "median": 217497341.0,
+            "p95": 823824008,
+            "maximum": 2016995825
+          },
+          "unscoredAttempts": 0,
+          "budgetSkips": 0,
+          "pauseSkips": 0,
+          "focalPriorityPastFiveSeconds": 4,
+          "copiedChoicesPastTwoSeconds": 0,
+          "searchNanos": {
+            "observed": 50,
+            "median": 1767828040.0,
+            "p95": 9399307546,
+            "maximum": 15833015848
+          },
+          "recommendationNanos": {
+            "observed": 50,
+            "median": 1767828040.0,
+            "p95": 9399307546,
+            "maximum": 15833015848
+          },
+          "firstPairNanos": {
+            "observed": 50,
+            "median": 409384044.5,
+            "p95": 1465376133,
+            "maximum": 2618211078
+          },
+          "activeSeatTurnNanos": {
+            "observed": 22,
+            "median": 3583566621.0,
+            "p95": 12754394257,
+            "maximum": 19812317083
+          },
+          "totalSearchNanos": 132068042625,
+          "thresholds": [
+            {
+              "baseMs": 450,
+              "extendedMs": 900,
+              "turnMs": 2000,
+              "callsPastBase": 50,
+              "callsPastExtension": 43,
+              "firstPairsPastExtension": 10,
+              "activeSeatTurnsPastBudget": 20
+            },
+            {
+              "baseMs": 1500,
+              "extendedMs": 3000,
+              "turnMs": 4000,
+              "callsPastBase": 32,
+              "callsPastExtension": 13,
+              "firstPairsPastExtension": 0,
+              "activeSeatTurnsPastBudget": 10
+            }
+          ],
+          "priorityNanosByCeilingSeconds": {
+            "5": {
+              "observed": 1693,
+              "median": 4376695,
+              "p95": 45653785,
+              "maximum": 586167133
+            },
+            "90": {
+              "observed": 683,
+              "median": 4989357,
+              "p95": 1461356855,
+              "maximum": 16244270425
+            }
+          },
+          "copiedChoiceNanos": {
+            "observed": 764,
+            "median": 17396037.5,
+            "p95": 108798997,
+            "maximum": 470195888
+          },
+          "copiedWorkerTimeouts": 0,
+          "truncatedCalls": 0,
+          "comparisons": {
+            "PRUNED_PAIR": 35,
+            "PAIRED": 15
+          },
+          "reasons": {
+            "kept-heuristic": 18,
+            "hold": 9,
+            "override": 23
+          },
+          "prioritySkips": {
+            "BYPASS": 88,
+            "EMPTY": 105,
+            "INELIGIBLE": 426,
+            "LAND_SINGLE": 9,
+            "MAIN_SINGLE": 5
+          },
+          "selections": {
+            "SAME_ABILITY": 41,
+            "PASS": 9
+          },
+          "plays": {
+            "SUCCEEDED": 41
+          }
+        },
+        "focalOutcome": "loss",
+        "focalPriorityNanos": {
+          "observed": 683,
+          "median": 4989357,
+          "p95": 1461356855,
+          "maximum": 16244270425
+        },
+        "opponentPriorityNanos": {
+          "observed": 1693,
+          "median": 4376695,
+          "p95": 45653785,
+          "maximum": 586167133
+        },
+        "planDigest": "e7bedcf4e6fcafacf67c8c29dff7b21be7a931f99cff320892a87d58c4307831",
+        "result": {
+          "id": "7/3/candidate",
+          "status": "NORMAL",
+          "startingSeat": 4,
+          "winnerSeat": 2,
+          "outcome": "WIN"
+        },
+        "process": {
+          "wall": 197.47206420698785,
+          "startup": 13.08079291699687,
+          "peak": 878776,
+          "status": "NORMAL",
+          "prep": 3.285454649012536,
+          "cleanup": 0.0019360409933142364,
+          "match": 184.286498014,
+          "cpu": 341.237971,
+          "timeoutClock": null
+        },
+        "mainScansBySeat": {
+          "1": {
+            "counts": {
+              "belowWidth": 0,
+              "both": 0,
+              "earlyCap": 0,
+              "empty": 0,
+              "entries": 0,
+              "error": 0,
+              "exactCap": 0,
+              "exhausted": 0,
+              "expired": 0,
+              "extrasSpace": 0,
+              "interrupted": 0,
+              "timedOut": 0,
+              "unknownCapacity": 0,
+              "unvisited": 0
+            },
+            "completedNonempty": 0,
+            "censored": 0,
+            "earlyStopFraction": null,
+            "capacityObserved": 0,
+            "capacityFractions": {
+              "belowWidth": null,
+              "extrasSpace": null,
+              "both": null
+            }
+          },
+          "2": {
+            "counts": {
+              "belowWidth": 0,
+              "both": 0,
+              "earlyCap": 0,
+              "empty": 0,
+              "entries": 0,
+              "error": 0,
+              "exactCap": 0,
+              "exhausted": 0,
+              "expired": 0,
+              "extrasSpace": 0,
+              "interrupted": 0,
+              "timedOut": 0,
+              "unknownCapacity": 0,
+              "unvisited": 0
+            },
+            "completedNonempty": 0,
+            "censored": 0,
+            "earlyStopFraction": null,
+            "capacityObserved": 0,
+            "capacityFractions": {
+              "belowWidth": null,
+              "extrasSpace": null,
+              "both": null
+            }
+          },
+          "3": {
+            "counts": {
+              "belowWidth": 0,
+              "both": 0,
+              "earlyCap": 0,
+              "empty": 0,
+              "entries": 0,
+              "error": 0,
+              "exactCap": 0,
+              "exhausted": 0,
+              "expired": 0,
+              "extrasSpace": 0,
+              "interrupted": 0,
+              "timedOut": 0,
+              "unknownCapacity": 0,
+              "unvisited": 0
+            },
+            "completedNonempty": 0,
+            "censored": 0,
+            "earlyStopFraction": null,
+            "capacityObserved": 0,
+            "capacityFractions": {
+              "belowWidth": null,
+              "extrasSpace": null,
+              "both": null
+            }
+          },
+          "4": {
+            "counts": {
+              "belowWidth": 0,
+              "both": 0,
+              "earlyCap": 0,
+              "empty": 0,
+              "entries": 68,
+              "error": 0,
+              "exactCap": 0,
+              "exhausted": 68,
+              "expired": 0,
+              "extrasSpace": 0,
+              "interrupted": 0,
+              "timedOut": 0,
+              "unknownCapacity": 0,
+              "unvisited": 0
+            },
+            "completedNonempty": 68,
+            "censored": 0,
+            "earlyStopFraction": 0.0,
+            "capacityObserved": 0,
+            "capacityFractions": {
+              "belowWidth": null,
+              "extrasSpace": null,
+              "both": null
+            }
+          }
+        },
+        "scanScope": "GAME",
+        "workerWaits": [],
+        "progressSha256": "0fa1745ebcf00633474bc3ad118c30be1eeca5634b3a2bb35f75e4185c91b8bd",
+        "turnsObserved": 52,
+        "partialTailBytes": 0,
+        "failedSamples": []
+      }
+    }
+  ]
+}
