@@ -321,15 +321,18 @@ These are grouped milestones and open follow-ups within one task. The full exper
 | --- | --- | --- | --- |
 | ST1–ST3 | Delivered | Define and verify comparison evidence | Check that competing lines both scored in a shared round. Counting rollout attempts alone can overstate coverage. |
 | ST4a–c | Delivered | Trace recommendations to submissions | Separate unavailable searches, actual selection, later checks and submitted actions. |
-| ST4d | Deferred | Review loyalty decisions | Keep the proposed loyalty policy change separate from measuring whether an action reached execution. |
+| ST4d and ST4d.1 | Delivered (safety); policy deferred | Harden and test loyalty fallback | Skip `invalid`, `pruned` and zero-count lines and retain `bestDiff` across valid loyalty extras. Native tests pass. Leave raw sum `diff` vs mean `diff / pairs` open unless unequal pair counts appear. |
 | ST4e.1–7 | Delivered | Check copied-game reliability | Reject failed simulated actions, timeouts and worker errors as scoring evidence. Preserve distinct failure reasons. |
-| ST4e.5a | Conditional | Reproduce a copied ability lookup failure | Reopen when a fresh occurrence identifies enough context to recover the failing ability. |
+| ST4e.5 and ST4e.5a | Delivered | Preserve foretold and plotted exile state | Restore `turnInZone` and copy plotted flags without firing `BecomesPlotted` triggers in `GameCopier.addCard`. |
+| ST4e.5b | Deferred | Copy `exiledSA`, `prepared` and `turnInController` | Defer until a benchmark deck exercises warped, prepared or controller-turn-dependent cards. |
 | ST5a–c | Delivered | Establish a common time policy | Measure follow-up work on copies and specify the same allowance across deck strategies. |
 | ST5d | Delivered | Study depth, pruning and cost | Compare first pairs, later rounds, ranking changes and board complexity in bounded and deadline-free diagnostics. |
 | ST5e.1–4c.5 | Delivered | Compare candidate budgets | Study 450, 750 and 1,500 ms requests and 2–5 second turn limits in separate trials. Retain the production defaults. |
 | ST5e.4c.6 | Deferred | Test pause eligibility | When bounded testing resumes, separate clipped calls from genuinely slow searches before tuning the pause rule. |
 | ST5e.5a–5d.3 | Delivered | Assess repeatability | Examine fixed positions, heuristic bonuses and independent sample design. Treat 85% as the initial agreement goal and 90% as preferred. |
-| ST5e.5d.4 and ST5e.5e | Deferred | Validate consistency on live positions | Use independently sampled comparable positions and separate warm-up streams with F4-E4-T1-ST74.4. |
+| ST5e.5d.4a–c | Delivered | Verify native selection parity | Verify two-option numerics and native fixed-position exits (hold 0/1, target-override, two nonzero winners, early win, failures, pruning and majority veto). |
+| ST5e.5d.4 and ST5e.5e | Deferred | Validate live repeatability | Live Commander experiment and separate warm-up streams with F4-E4-T1-ST74.4 await sampling/resource decisions. |
+| Pruning parity, RNG and target fixes | Delivered | Isolate revalidation RNG and restore targets | Isolate rollout and `buildCandidates` revalidation RNG, restore `TargetChoices` on exit when `targetVariants > 0` and verify Doctor 6/2+7/3 pruning ON (4+2) vs OFF (6) parity 34/34 (2.3×–2.4× search speedup). |
 | ST5f.1–2a | Delivered | Record research timings | Measure priority, search, rollout and copied decisions without local search deadlines. Keep the outer watchdogs. |
 | ST5f.3a–b | Design complete | Plan matched strategy comparisons | Align absolute seats and seeds. The 29-block schedule preview checks assignments only. |
 | ST5f.3c.1 | Delivered | Read earlier matched receipts | Keep incomplete pairs visible and label the original 5 versus 90 second setup as a combined strategy and clock comparison. |
@@ -343,7 +346,7 @@ These are grouped milestones and open follow-ups within one task. The full exper
 | ST5f.3e.5 | Delivered | Review guard ordering | The actual worker already rejected duplicate Isamaru. Both other creatures survived, so no guard change was warranted. |
 | ST5f.3e.6 and .6a | Delivered | Demonstrate the approval cutoff | At the default width, ten repeat approvals could hide a later Assassin or a discovery option. The live frequency is unknown. |
 | ST5f.3e.6b | Design complete | Define early-stop measurements | Count unseen entries separately from timed-out evaluations and distinguish raw approvals from discovery capacity. |
-| ST5f.3e.6c | Proposed | Measure early stops in real games | Add opt-in counters and reader validation, prove fidelity and quantify the frequency before trying a wider scan. |
+| ST5f.3e.6c | Delivered | Measure early stops in real games | Verified through `.3` on Doctor 7/3 (`V17`); `.6d` widening deferred until repeated early stops appear. |
 
 ## Source guide
 
