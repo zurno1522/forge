@@ -4,6 +4,11 @@
 If you continue with B, the first pair counts toward all eight games.
 C and D answer separate questions. No new games are required for the history audit.
 
+> **Looking for the `FLAT_MC_PRUNING` on/off diagnostic (F4-E4-T5)?**
+> Jump straight to **section 7** below (*Compare `FLAT_MC_PRUNING` on vs off*).
+> It uses the matched `--scans` profile on Doctor slots `6/2` and `7/3` instead
+> of `local_replay.py`.
+
 | Run | What it tells us | Time after setup | File to upload |
 | --- | --- | --- | --- |
 | A · Quiet PC | Can both pilot settings finish on your PC? | 2 games, allow 5 minutes | `idle-2-attempts.zip` |
@@ -304,6 +309,189 @@ explorer.exe .
 
 Upload the `runs-…-attempts.zip` if produced. If the files are gone or
 the old format fails to load, skip this step. No replay is needed.
+
+## 7. Compare `FLAT_MC_PRUNING` on vs off (Doctor 6/2 and 7/3)
+
+This one-shot diagnostic belongs to **F4 → F4-E4 → F4-E4-T5**. It runs
+candidate seats on the same build and the same WSL2 host with `--scans`
+(`COMMANDER_PROGRESS_V17`, 90 s focal ceiling, 900 s gameplay / 960 s process
+watchdogs, local MC deadlines off):
+
+| Slot | Seed | Focal seat | Policies |
+| --- | ---: | ---: | --- |
+| `6/2/candidate` | `4460490879017` | 3 | `['H', 'H', 'M', 'H']` |
+| `7/3/candidate` | `165778986771338` | 4 | `['H', 'H', 'H', 'M']` |
+
+> **Important `maxRounds` note (`FlatMonteCarloPicker.java:659`):**
+> `maxRounds = cfg.rolloutsPerCandidate + (cfg.pruning ? Math.max(0, cfg.extraRounds) : 0);`
+> With `forge-gui/res/ai/Default.ai` defaults (`FLAT_MC_ROLLOUTS_PER_CANDIDATE=4`,
+> `FLAT_MC_EXTRA_ROUNDS=2`), setting **`FLAT_MC_PRUNING=false`** alone runs
+> **4 unpruned rounds**, not 6. To compare against **6 unpruned rounds**, also
+> change `FLAT_MC_ROLLOUTS_PER_CANDIDATE=6` in step 7.3 below. Unpruned runs
+> take noticeably longer per game, so allow extra time (up to ~16 min per
+> slot at the 960 s watchdog).
+
+This workflow does **not** require a Java patch or a second Maven build.
+`Default.ai` is loaded at runtime from `../forge-gui/res/ai/Default.ai`
+relative to `forge-gui-desktop`, and `prepare_first_run.py --scans` hashes it
+into `config.json` (`buildFiles` and `propertiesDigest`) for each prepared root.
+
+### 7.1 Update and build once (skip if already built at this revision)
+
+Run in Ubuntu inside `~/forge-benchmark`. Use `goldfish-trace` at `bed194cae`
+or newer with a clean working tree.
+
+```bash
+cd ~/forge-benchmark
+git status --short
+git branch --show-current
+git pull --ff-only origin goldfish-trace
+git rev-parse --short HEAD
+```
+
+If you have not yet built this revision, run:
+
+```bash
+cd ~/forge-benchmark
+xvfb-run -a mvn -B -pl forge-gui-desktop -am -Dtest=CommanderPodInspectionTest -Dsurefire.failIfNoSpecifiedTests=false clean test
+```
+
+Wait for **BUILD SUCCESS**.
+
+### 7.2 Run the pruning ON baseline (`Default.ai` untouched)
+
+Keep `Default.ai` clean for this arm so both arms are measured on the same
+host and JVM. Run the two slots serially (each command launches a fresh JVM).
+If `run_slot.py` exits with code `1`, check its printed JSON for `TIMEOUT` or
+another non-`NORMAL` status; keep the receipt and do not rerun the slot to
+replace it.
+
+```bash
+cd ~/forge-benchmark
+tools=tools/commander-benchmark
+on="$HOME/forge-pruning-on"
+python3 -B "$tools/prepare_first_run.py" --scans "$on"
+python3 -B "$tools/run_slot.py" "$on/plan.json" "$on/config.json" 6/2/candidate "$on/runs"
+python3 -B "$tools/run_slot.py" "$on/plan.json" "$on/config.json" 7/3/candidate "$on/runs"
+```
+
+Export the baseline report and per-call depth CSVs (`research_depth.py`
+requires a verified `NORMAL` candidate receipt, so skip a CSV only if that slot
+timed out):
+
+```bash
+cd ~/forge-benchmark
+tools=tools/commander-benchmark
+on="$HOME/forge-pruning-on"
+python3 -B "$tools/research_report.py" --run "$on" 6/2/candidate \
+  --run "$on" 7/3/candidate > "$on/on-report.json"
+python3 -B "$tools/research_depth.py" "$on" 6/2 > "$on/on-6-2.csv" || rm -f "$on/on-6-2.csv"
+python3 -B "$tools/research_depth.py" "$on" 7/3 > "$on/on-7-3.csv" || rm -f "$on/on-7-3.csv"
+```
+
+### 7.3 Flip `FLAT_MC_PRUNING=false` and run the unpruned arm
+
+Edit `forge-gui/res/ai/Default.ai` temporarily (no Maven rebuild needed).
+Run **one** of the two choices below:
+
+- **Option A — 4 unpruned rounds** (`FLAT_MC_PRUNING=false` only):
+
+```bash
+cd ~/forge-benchmark
+sed -i 's/^FLAT_MC_PRUNING=true$/FLAT_MC_PRUNING=false/' forge-gui/res/ai/Default.ai
+git diff forge-gui/res/ai/Default.ai
+```
+
+- **Option B — 6 unpruned rounds** (matches the pruned arm's `4 + 2` ceiling):
+
+```bash
+cd ~/forge-benchmark
+sed -i 's/^FLAT_MC_PRUNING=true$/FLAT_MC_PRUNING=false/' forge-gui/res/ai/Default.ai
+sed -i 's/^FLAT_MC_ROLLOUTS_PER_CANDIDATE=4$/FLAT_MC_ROLLOUTS_PER_CANDIDATE=6/' forge-gui/res/ai/Default.ai
+git diff forge-gui/res/ai/Default.ai
+```
+
+Confirm `git diff` shows **only** the expected line(s), then prepare a fresh
+root (`~/forge-pruning-off`) and run both slots serially:
+
+```bash
+cd ~/forge-benchmark
+tools=tools/commander-benchmark
+off="$HOME/forge-pruning-off"
+python3 -B "$tools/prepare_first_run.py" --scans "$off"
+python3 -B "$tools/run_slot.py" "$off/plan.json" "$off/config.json" 6/2/candidate "$off/runs"
+python3 -B "$tools/run_slot.py" "$off/plan.json" "$off/config.json" 7/3/candidate "$off/runs"
+```
+
+Export the unpruned report and depth CSVs:
+
+```bash
+cd ~/forge-benchmark
+tools=tools/commander-benchmark
+off="$HOME/forge-pruning-off"
+python3 -B "$tools/research_report.py" --run "$off" 6/2/candidate \
+  --run "$off" 7/3/candidate > "$off/off-report.json"
+python3 -B "$tools/research_depth.py" "$off" 6/2 > "$off/off-6-2.csv" || rm -f "$off/off-6-2.csv"
+python3 -B "$tools/research_depth.py" "$off" 7/3 > "$off/off-7-3.csv" || rm -f "$off/off-7-3.csv"
+```
+
+### 7.4 Restore `Default.ai` and package the comparison ZIP
+
+Restore the repository immediately so `Default.ai` stays untouched on
+`goldfish-trace`:
+
+```bash
+cd ~/forge-benchmark
+git checkout -- forge-gui/res/ai/Default.ai
+git status --short
+```
+
+Expect no output from `git status --short`.
+
+Note that `research_report.py` refuses to mix both roots in one `--run` call
+because `Default.ai` is hashed into each root's `buildFiles` and
+`propertiesDigest`. That is expected. Package both arms separately into a
+single upload ZIP (excludes raw logs, JARs and unrelated files):
+
+```bash
+cd ~
+python3 -B - <<'PY'
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
+
+out = Path.home() / "forge-pruning-comparison.zip"
+if out.exists():
+    raise SystemExit(f"Refusing to overwrite existing {out}")
+
+roots = {"on": Path.home() / "forge-pruning-on", "off": Path.home() / "forge-pruning-off"}
+slots = ("6/2/candidate", "7/3/candidate")
+with ZipFile(out, "w", compression=ZIP_DEFLATED) as zf:
+    for label, root in roots.items():
+        for name in ("plan.json", "config.json", "inspection.json", f"{label}-report.json",
+                     f"{label}-6-2.csv", f"{label}-7-3.csv"):
+            path = root / name
+            if path.is_file():
+                zf.write(path, f"{label}/{name}")
+        for slot in slots:
+            for slot_dir in (root / "runs").glob(f"*/{slot}"):
+                for name in ("attempt.json", "assignment.json", "child.jsonl", "progress.jsonl"):
+                    path = slot_dir / name
+                    if path.is_file():
+                        zf.write(path, f"{label}/{slot}/{name}")
+print(f"Saved {out}")
+PY
+explorer.exe .
+```
+
+Copy **`forge-pruning-comparison.zip`** to Windows Downloads and upload it
+along with a quick note of whether you chose **Option A (4 rounds)** or
+**Option B (6 rounds)** and whether anything else heavy was running on the PC.
+Review the ZIP before sharing; it includes decklists, JVM and host details.
+
+**Decision rule:** If `6/2` and `7/3` choices in the unpruned arm closely match
+the pruned baseline, stop tuning MC pruning/budgets and move on to closing F4
+gates and starting `F5-E1-T1`. Revisit pruning thresholds only if unpruned
+runs produce meaningfully different decisions.
 
 ## If something goes wrong
 

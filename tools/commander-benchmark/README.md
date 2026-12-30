@@ -1317,3 +1317,6 @@ alone. Check the exit status before using a redirected file.
 * `extensionMs` is a reference for elapsed time, doubled at end step.
   The export cannot reconstruct what the picker would have chosen
   under that deadline. Call numbers are local to the game.
+
+For a local WSL2 on/off diagnostic of `FLAT_MC_PRUNING` on Doctor slots `6/2`
+and `7/3`, see section 7 of [Windows-Local-Runs.md](Windows-Local-Runs.md).
