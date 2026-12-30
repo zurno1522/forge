@@ -202,9 +202,11 @@ public final class CommanderBenchmarkChild {
                 "maxHeapBytes", runtime.maxMemory());
         final int[] firstSeat = {0};
         final Path output = Path.of(args[inspect ? 1 : 0]);
+        final boolean recordSnapshots = !inspect && CommanderValueSnapshotWriter.configured();
         try (BufferedWriter out = Files.newBufferedWriter(output, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
              var progress = new CommanderBenchmarkProgress(output, args[1], args[2], activity,
                      detail, focalSeat);
+             var snapshots = new CommanderValueSnapshotWriter(output, args[1], args[2], seed, recordSnapshots);
              var subscription = game.observeEventEmission(event -> {
                  if (event instanceof GameEventTurnBegan turn) {
                      if (firstSeat[0] == 0) {
@@ -216,6 +218,8 @@ public final class CommanderBenchmarkChild {
                          }
                      }
                      progress.turn(turn, playerSeats);
+                 } else if (event instanceof forge.game.event.GameEventTurnPhase phaseEvent) {
+                     snapshots.onPhase(game, phaseEvent, playerSeats);
                  }
              })) {
             if (inspect) {
