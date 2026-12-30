@@ -4842,24 +4842,81 @@ with `0` Checkstyle violations.
 
 **Gap review & reprioritized next items.**
 
-1. **`ST5e.5d.4c` (next).** Native fixed-position parity fixture
-   covering hold at index 0/1, target-only change, two nonzero
-   winners, early win, failed line, pruned challenger and majority
-   veto. Keep separate from `ST4d` policy evaluation.
-2. **`ST4d.1` (new, minor).** Add targeted fixtures for a *pruned*
-   discovered loyalty line and *two* valid loyalty lines where the
-   first has the larger positive `diff`. Leave raw sum `diff` vs mean
-   `diff / pairs` explicitly open unless unequal pair counts appear.
-3. **`F4-E4-T5` target snapshot gap (new, minor).**
-   `FlatMonteCarloPicker.choose` only snapshots/restores
-   `TargetChoices` when `cfg.boundaryClock != null`; unguarded calls
-   with `targetVariants > 0` can leave `revalidate`-modified targets
-   on `approved.get(i)`. Note also `seedSource` draws one `baseSeed`
-   even if `cands.size() < 2` when `targetVariants > 0` revalidates.
-4. **`ST4e.5b` (new, deferred until evidenced).** `GameCopier.addCard`
-   still does not copy `exiledSA` (`isWarped()`), `prepared`, or
+1. **`ST5e.5d.4c` (complete).** Added native fixed-position parity suite
+   in `FlatMonteCarloSelectionParityTest` exercising the real
+   `FlatMonteCarloPicker.choose`, `GameSimulator`, `GameStateEvaluator`,
+   `PickerTiming`, and `SearchEvidence`:
+   * Hold at index 0 (`Wrath of God` extra vs empty approved) and index 1
+     (`Wrath of God` approved, `Lightning Bolt` in hand for
+     `isHoldPossible`), checking `hold`, `reason="hold"`, `selected`, and
+     ordered `(round, candidate)` attempts.
+   * Target-only override (`Lightning Bolt` on `Llanowar Elves` vs
+     `Mantis Rider` with `heuristicBonus=40`), checking
+     `reason="target-override"`, `target`, `selected >= 1`, and restored
+     original target on exit.
+   * Two different nonzero winners (`Pelakka Wurm` at index 1 and 2)
+     returning `override` with matching `selected`.
+   * Early win (`Lightning Bolt` at lethal life 3) returning `wins`
+     immediately after `rollouts=2`, `candidatesEvaluated=2`.
+   * Failed challenger (`invalid[1]`, `scored=false`, `kept-heuristic`)
+     and failed baseline (`invalid[0]`, `heuristic-unsimulatable`,
+     `decidedByRollouts=false`, `selected=null`).
+   * Pruned challenger (`pruning=true` vs `false`) confirming
+     `pruned=1`, `evidence.pruned=[1]`, identical decision, and exact
+     same next live `MyRandom.getRandom().nextLong()` draw.
+   * Majority veto (`Transmogrify` over `[Emrakul, the Aeons Torn,
+     Fugitive Wizard]` on a deterministic split 2-round seed) returning
+     `kept-heuristic` at `overrideMajorityPercent=50` and `override` at
+     `40` on identical draws.
+2. **`ST4d.1` (complete).** Added two native tests in
+   `FlatMonteCarloPlaneswalkerTest`:
+   * `prunedLoyaltyExtraCannotOverridePass` (`Sorin, Imperious
+     Bloodlord` `+1` with `heuristicBonus=160` -> `bonus0=40`): takes
+     the non-negative `+1` when `pruning=false`, prunes it (`pruned=1`)
+     and holds when `pruning=true`.
+   * `bestDiffPicksStrongerOfTwoValidLoyaltyExtras` (`Teferi, Hero of
+     Dominaria` `+1` before `Sorin` `+1`, `maxPlayoutPlays=0`,
+     `heuristicBonus=1000`): retains `Teferi` instead of letting `Sorin`
+     overwrite it.
+3. **`F4-E4-T5` target snapshot gap (fixed on exit).**
+   `FlatMonteCarloPicker.choose` now snapshots and restores
+   `TargetChoices` on `approved` whenever
+   `cfg.boundaryClock != null || cfg.targetVariants > 0` (previously
+   only when `boundaryClock != null`, skipping normal unguarded games).
+   Verified by
+   `targetVariantsWithoutGuardStillPreserveApprovedTargetsOnExit`.
+
+**Verification.** `119/119` targeted Java tests passed across
+`FlatMonteCarloSelectionParityTest`, `FlatMonteCarloPlaneswalkerTest`,
+`RolloutGuardTest`, `GameCopierIsolationTest`,
+`SearchAvailabilityTest`, and `FlatMonteCarloEnhancementTest`, with `0`
+Checkstyle violations across all six Maven modules.
+
+**Remaining minor / deferred items.**
+
+1. **Inter-round target reset for `revalidate == null` (minor,
+   deferred).** Inside `chooseImpl`, when `revalidate == null` and
+   `targetVariants > 0` across `>= 2` rounds, `applyTarget` mutates
+   `cand.sa` before round `r >= 1` evaluates the baseline
+   (`cand.target == null`). Production callers either pass `revalidate`
+   (`AiController.java:2929`) or set `targetVariants = 0`
+   (`AiController.java:2037`). Defer unless a direct caller requires it.
+2. **Eager single `baseSeed` draw on `targetVariants > 0` (minor,
+   deferred).** `seedSource` draws one `baseSeed` even if
+   `cands.size() < 2` when `targetVariants > 0 && revalidate != null &&
+   !approved.isEmpty()`. Bounded to one draw and constant across rounds.
+3. **`ST4d` sum-vs-mean & `playOut` ordering note (open, deferred).**
+   Leave raw sum `diff` vs mean `diff / pairs` open unless unequal pair
+   counts appear. (During `ST4d.1` tracing with `playOut` enabled,
+   activating `Teferi` then `Sorin` scored `363` vs `Sorin` then
+   `Teferi` at `365`; leave `ST4d` policy unchanged.)
+4. **`ST4e.5b` (deferred until evidenced).** `GameCopier.addCard` still
+   does not copy `exiledSA` (`isWarped()`), `prepared`, or
    `turnInController`. Defer unless a benchmark deck uses them.
    (`CardCopyService.setPlotted` was audited and only copies LKI
    instances, so it does not fire `BecomesPlotted`.)
-5. **F4 closeout / `F5-E1-T1`.** Ready to leave MC tuning closed
-   unless `ST5e.5d.4c` uncovers a parity defect.
+5. **F4 closeout / `F5-E1-T1`.** `ST5e.5d.4c`, `ST4d.1`, and the
+   target snapshot exit gap are all green with no parity defects found.
+   Ready to close out F4 Monte Carlo hardening and proceed to
+   `F5-E1-T1` (pilot learning) or any explicitly authorized benchmark
+   campaign.
