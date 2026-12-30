@@ -2808,6 +2808,7 @@ public class AiController {
             flatMcTurnSpentNanos = 0;
         }
         final FlatMonteCarloPicker.Config cfg = FlatMonteCarloPicker.Config.fromProfile(this, player);
+        cfg.valueModel = this.valueModel;
         if (flatMcMaxOverride != null ? flatMcMaxOverride : game.getAIFlatMonteCarloMax()) {
             cfg.maximized();
         } else if (game.getAIFlatMonteCarloLite()) {
@@ -3286,9 +3287,20 @@ public class AiController {
         }
     }
 
+    private forge.ai.simulation.ValueModel valueModel;
+
     /** Forces Monte Carlo on or off for this player only (null: follow the game setting). Used for A/B comparisons. */
     public void setFlatMonteCarloOverride(final Boolean enabled) {
         flatMcOverride = enabled;
+    }
+
+    /** Attaches an optional learned position-value model to this seat's Flat MC search (null: pure heuristic). */
+    public void setValueModel(final forge.ai.simulation.ValueModel model) {
+        valueModel = model;
+    }
+
+    public forge.ai.simulation.ValueModel getValueModel() {
+        return valueModel;
     }
 
     private Boolean flatMcAttackOverride;

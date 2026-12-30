@@ -206,6 +206,8 @@ public final class FlatMonteCarloPicker {
         public TurnClock turnClock;
         // Opt-in research policy. Still applies if progress output stops or the attempt trace fills.
         public boolean rejectFailedCopies;
+        /** Optional learned 4-seat Commander position-value residual model (F5-E2-T1). Null preserves exact baseline. */
+        public ValueModel valueModel;
         java.util.function.ToLongFunction<Site> boundaryClock;
 
         private PairPolicy pairPolicy;
@@ -2209,6 +2211,9 @@ public final class FlatMonteCarloPicker {
         if (cand != null && cand.sa != null) {
             value += StrategicEvaluator.selectionBonus(cand.sa, cfg) + TutorPlan.bonus(cand.sa, cfg) + SpecialActions.bonus(cand.sa, cfg)
                     + HandAbilities.bonus(cand.sa, cfg);
+        }
+        if (cfg.valueModel != null) {
+            value += cfg.valueModel.scoreDelta(simGame, simAi);
         }
         return Math.max(LOSS_VALUE + 1, Math.min(WIN_VALUE - 1, value));
     }

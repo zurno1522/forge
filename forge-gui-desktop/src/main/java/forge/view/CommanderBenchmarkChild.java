@@ -77,13 +77,17 @@ public final class CommanderBenchmarkChild {
         }
         final int valueModelSeat = valueModelSeatProp == null ? 0 : Integer.parseInt(valueModelSeatProp);
         final String valueModelSha;
+        final forge.ai.simulation.ValueModel loadedValueModel;
         if (valueModelPath != null) {
             if (inspect || valueModelSeat < 1 || valueModelSeat > 4 || valueModelSeat != mcSeat) {
                 throw new IllegalArgumentException("Value model seat must match an active MC seat (1..4)");
             }
-            valueModelSha = sha256Hex(Path.of(valueModelPath));
+            final Path modelFile = Path.of(valueModelPath);
+            valueModelSha = sha256Hex(modelFile);
+            loadedValueModel = forge.ai.simulation.ValueModel.load(modelFile);
         } else {
             valueModelSha = null;
+            loadedValueModel = null;
         }
         if (matched && (focalSeat != Integer.parseInt(args[2].split("/")[1]) + 1
                 || (args[2].endsWith("/candidate") ? mcSeat != focalSeat
@@ -164,6 +168,7 @@ public final class CommanderBenchmarkChild {
                 activity.get(seat).trialPruning(false, rollouts);
             }
             brain.setFlatMonteCarloOverride(seat == mcSeat);
+            brain.setValueModel(seat == valueModelSeat ? loadedValueModel : null);
             brain.setFlatMonteCarloMaxOverride(false);
             brain.setFlatMonteCarloAttackOverride(false);
             if (brain.flatMonteCarloActive() != (seat == mcSeat)) {
