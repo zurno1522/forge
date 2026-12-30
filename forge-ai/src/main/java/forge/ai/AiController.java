@@ -1653,13 +1653,21 @@ public class AiController {
                 && benchmarkActivity.turnMs != null) {
             return benchmarkActivity.turnMs;
         }
+        if (propName == AiProps.FLAT_MC_PRUNING && benchmarkActivity != null
+                && benchmarkActivity.pruningOverride != null) {
+            return benchmarkActivity.pruningOverride;
+        }
+        if (propName == AiProps.FLAT_MC_ROLLOUTS_PER_CANDIDATE && benchmarkActivity != null
+                && benchmarkActivity.rolloutsOverride != null) {
+            return benchmarkActivity.rolloutsOverride;
+        }
         return AiProfileUtil.getProperty(getPlayer(), propName);
     }
     public int getIntProperty(AiProps propName) {
         return Integer.parseInt(getProperty(propName));
     }
     public boolean getBoolProperty(AiProps propName) {
-        return AiProfileUtil.getBoolProperty(getPlayer(), propName);
+        return Boolean.parseBoolean(getProperty(propName));
     }
 
     public AiPlayDecision canPlayFromEffectAI(Spell spell, boolean mandatory, boolean withoutPayingManaCost) {
@@ -3076,6 +3084,7 @@ public class AiController {
         private FlatMonteCarloPicker.PairPolicy pairPolicy;
         private boolean minimum200;
         private String decisionMs, turnMs;
+        private String pruningOverride, rolloutsOverride;
 
         /** Only the dedicated child sets this before inspecting or registering any seat. */
         public void trialDecisionBudget(String millis, String turnMillis) {
@@ -3088,6 +3097,15 @@ public class AiController {
             }
             decisionMs = millis;
             turnMs = turnMillis;
+        }
+
+        /** Only the dedicated child disables pruning (optionally with 6 rounds) before registration. */
+        public void trialPruning(boolean enabled, String rollouts) {
+            if (enabled || (rollouts != null && !"6".equals(rollouts))) {
+                throw new IllegalArgumentException("Unsupported benchmark pruning override");
+            }
+            pruningOverride = "false";
+            rolloutsOverride = rollouts;
         }
 
         public void trialMinimum200() {

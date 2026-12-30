@@ -80,6 +80,17 @@ public final class CommanderBenchmarkChild {
                 != CommanderBenchmarkProgress.Detail.CLOCK_OPERATIONS) {
             throw new IllegalArgumentException("Decision budget trial requires turnClock=operations");
         }
+        final String pruning = System.getProperty("forge.benchmark.pruning");
+        final String rollouts = System.getProperty("forge.benchmark.rolloutsPerCandidate");
+        if (rollouts != null && pruning == null) {
+            throw new IllegalArgumentException("Rollout override requires -Dforge.benchmark.pruning=false");
+        }
+        if (pruning != null && (!"false".equals(pruning) || (!inspect && !matched))) {
+            throw new IllegalArgumentException("Pruning trial requires -Dforge.benchmark.pruning=false in matched/scans mode");
+        }
+        if (rollouts != null && !"6".equals(rollouts)) {
+            throw new IllegalArgumentException("Unsupported benchmark rollout override");
+        }
         BenchmarkEvaluationBoundary.enableForDedicatedProcess();
         if (System.getProperty("java.awt.headless") == null) {
             System.setProperty("java.awt.headless", "true");
@@ -125,6 +136,13 @@ public final class CommanderBenchmarkChild {
                     throw new IllegalStateException("Decision budget trial requires the original 450/2000 ms profile");
                 }
                 activity.get(seat).trialDecisionBudget(decisionMs, turnMs);
+            }
+            if (pruning != null) {
+                if (!brain.getBoolProperty(AiProps.FLAT_MC_PRUNING)
+                        || brain.getIntProperty(AiProps.FLAT_MC_ROLLOUTS_PER_CANDIDATE) != 4) {
+                    throw new IllegalStateException("Pruning trial requires the original Default pruning=true and rollouts=4 profile");
+                }
+                activity.get(seat).trialPruning(false, rollouts);
             }
             brain.setFlatMonteCarloOverride(seat == mcSeat);
             brain.setFlatMonteCarloMaxOverride(false);

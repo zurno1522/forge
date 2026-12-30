@@ -85,16 +85,44 @@ def pinned_decks(inspection, work):
     return decks
 
 
-def research_plan(config, lineup):
+def research_plan(config, lineup, inspection=None, *, no_pruning=False, rollouts=None):
     """Bind the reviewed Doctor schedule to the current build without selecting or launching slots."""
     plan = load_json(LINEUP.parents[1] / "F4-E4-T1/clash-reliability-plan.json")
+    checked = config
+    if rollouts is not None and (not no_pruning or rollouts not in ("4", "6")):
+        raise ValueError("rollouts override requires --no-pruning with 4 or 6")
+    if no_pruning:
+        if inspection is None:
+            raise ValueError("no-pruning plan requires inspected properties")
+        seats = inspection.get("participants", [])
+        if len(seats) != 4 or {seat.get("seat") for seat in seats} != {1, 2, 3, 4}:
+            raise ValueError("expected four inspected seats")
+        expected_rollouts = rollouts or "4"
+        restored = set()
+        for seat in seats:
+            props = dict(seat["properties"])
+            if digest(props) != config["propertiesDigest"]:
+                raise ValueError("inspected properties differ from config digest")
+            if props.get("FLAT_MC_PRUNING") != "false" or props.get("FLAT_MC_ROLLOUTS_PER_CANDIDATE") != expected_rollouts:
+                raise ValueError("inspected properties do not match requested pruning override")
+            props["FLAT_MC_PRUNING"] = "true"
+            if rollouts == "6":
+                props["FLAT_MC_ROLLOUTS_PER_CANDIDATE"] = "4"
+            restored.add(digest(props))
+        if len(restored) != 1:
+            raise ValueError("expected identical baseline properties at every seat")
+        checked = dict(config, propertiesDigest=restored.pop())
     if (plan["partition"] != "development" or plan["condition"] != "H/M"
-            or plan["decks"] != check_lineup(config, lineup)):
+            or plan["decks"] != check_lineup(checked, lineup)):
         raise ValueError("unexpected research plan or deck order")
     return dict(plan, executionConfigDigest=digest(config))
 
 
-def prepare(work, *, research=False, matched=False, scans=False):
+def prepare(work, *, research=False, matched=False, scans=False, no_pruning=False, rollouts=None):
+    if no_pruning and not scans:
+        raise ValueError("--no-pruning requires --scans")
+    if rollouts is not None and not no_pruning:
+        raise ValueError("--rollouts requires --no-pruning")
     matched = matched or scans
     research = research or matched
     java = shutil.which("java")
@@ -114,6 +142,10 @@ def prepare(work, *, research=False, matched=False, scans=False):
         sources = [LINEUP.parent / "clash-2026-12-18" / d["file"] for d in lineup["decks"]]
         clock = "scans" if scans else "matched" if matched else "research"
         command.extend(["-Djava.awt.headless=true", f"-Dforge.benchmark.turnClock={clock}"])
+        if no_pruning:
+            command.append("-Dforge.benchmark.pruning=false")
+            if rollouts == "6":
+                command.append("-Dforge.benchmark.rolloutsPerCandidate=6")
     resources = REPO / "forge-gui/res"
     inputs = [*rules_inputs(resources), file_entry(resources / "ai/Default.ai"),
               file_entry(resources / "formats/Casual/Commander.txt"), *(file_entry(deck) for deck in sources)]
@@ -140,7 +172,7 @@ def prepare(work, *, research=False, matched=False, scans=False):
               "buildFiles": [*inputs, file_entry(inspection), *(file_entry(TOOLS / name) for name in scripts)]}
     if research:
         config.update(wallSeconds=960, gameSeconds=900)
-        plan = research_plan(config, lineup)
+        plan = research_plan(config, lineup, result, no_pruning=no_pruning, rollouts=rollouts)
     else:
         # Replay the published H/M development block, including its launch order.
         plan = {"version": "COMMANDER_PLAN_V1", "executionConfigDigest": digest(config),
@@ -162,9 +194,14 @@ if __name__ == "__main__":
                           help="prepare V16 Doctor comparisons with 90 seconds for either focal policy")
     profiles.add_argument("--research", action="store_true",
                         help="prepare the Doctor challenge with V15 timing and 900/960 s watchdogs")
+    parser.add_argument("--no-pruning", action="store_true",
+                        help="disable FLAT_MC_PRUNING via JVM flag (requires --scans; leaves Default.ai untouched)")
+    parser.add_argument("--rollouts", choices=("4", "6"),
+                        help="override FLAT_MC_ROLLOUTS_PER_CANDIDATE when --no-pruning is set")
     args = parser.parse_args()
     try:
-        prepare(args.directory.resolve(), research=args.research, matched=args.matched, scans=args.scans)
+        prepare(args.directory.resolve(), research=args.research, matched=args.matched, scans=args.scans,
+                no_pruning=args.no_pruning, rollouts=args.rollouts)
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError, ET.ParseError) as error:
         parser.exit(2, f"Preparation failed: {error}\n")
     print(f"Prepared four decks, config.json and plan.json in {args.directory.resolve()}")

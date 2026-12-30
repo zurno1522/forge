@@ -47,6 +47,28 @@ class SplitReviewTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "printings"):
             research_plan(self.config, self.lineup)
 
+    def test_research_no_pruning_accepts_only_requested_property_overrides(self):
+        base_props = {"FLAT_MC_PRUNING": "true", "FLAT_MC_ROLLOUTS_PER_CANDIDATE": "4", "OTHER": "1"}
+        self.lineup["propertiesDigest"] = digest(base_props)
+        self.config.update(gameSeconds=900, wallSeconds=960, javaCommand=["java", "-Dforge.benchmark.turnClock=scans"])
+
+        for rollouts in (None, "4", "6"):
+            props = dict(base_props, FLAT_MC_PRUNING="false")
+            if rollouts == "6":
+                props["FLAT_MC_ROLLOUTS_PER_CANDIDATE"] = "6"
+            config = dict(self.config, propertiesDigest=digest(props))
+            inspection = {"participants": [{"seat": seat, "properties": dict(props)} for seat in range(1, 5)]}
+            plan = research_plan(config, self.lineup, inspection, no_pruning=True, rollouts=rollouts)
+            self.assertEqual(plan["executionConfigDigest"], digest(config))
+
+        tampered = dict(base_props, FLAT_MC_PRUNING="false", OTHER="2")
+        bad_config = dict(self.config, propertiesDigest=digest(tampered))
+        bad_inspection = {"participants": [{"seat": seat, "properties": dict(tampered)} for seat in range(1, 5)]}
+        with self.assertRaisesRegex(ValueError, "reviewed Default properties"):
+            research_plan(bad_config, self.lineup, bad_inspection, no_pruning=True)
+        with self.assertRaisesRegex(ValueError, "requires --no-pruning"):
+            research_plan(self.config, self.lineup, bad_inspection, no_pruning=False, rollouts="6")
+
     def test_alias_exclusions_preserve_distinct_schedules_and_assignment_counts(self):
         result = review(self.calibration, self.evaluation, self.config)
         self.assertEqual(len(self.history), result["priorEffectiveSeeds"])

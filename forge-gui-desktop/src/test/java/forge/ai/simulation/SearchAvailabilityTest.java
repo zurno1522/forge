@@ -97,6 +97,27 @@ public class SearchAvailabilityTest extends FlatMcTestBase {
     }
 
     @Test
+    public void pruningTrialDisablesPruningAndOptionallySetsSixRounds() {
+        final var activity = landChoice();
+        Assert.assertTrue(brain().getBoolProperty(AiProps.FLAT_MC_PRUNING));
+        Assert.assertEquals(brain().getIntProperty(AiProps.FLAT_MC_ROLLOUTS_PER_CANDIDATE), 4);
+        Assert.expectThrows(IllegalArgumentException.class, () -> activity.trialPruning(true, null));
+        Assert.expectThrows(IllegalArgumentException.class, () -> activity.trialPruning(false, "5"));
+        activity.trialPruning(false, null);
+        Assert.assertEquals(brain().getProperty(AiProps.FLAT_MC_PRUNING), "false");
+        Assert.assertFalse(brain().getBoolProperty(AiProps.FLAT_MC_PRUNING));
+        Assert.assertEquals(brain().getIntProperty(AiProps.FLAT_MC_ROLLOUTS_PER_CANDIDATE), 4);
+        final var fourRounds = FlatMonteCarloPicker.Config.fromProfile(brain(), ai);
+        Assert.assertFalse(fourRounds.pruning);
+        Assert.assertEquals(fourRounds.rolloutsPerCandidate, 4);
+        activity.trialPruning(false, "6");
+        final var sixRounds = FlatMonteCarloPicker.Config.fromProfile(brain(), ai);
+        Assert.assertFalse(sixRounds.pruning);
+        Assert.assertEquals(sixRounds.rolloutsPerCandidate, 6);
+        Assert.assertEquals(brain().getProperty(AiProps.FLAT_MC_ROLLOUTS_PER_CANDIDATE), "6");
+    }
+
+    @Test
     public void minimumKeepsAPlayableMainChoiceWithoutStartingSearch() throws Exception {
         setUpGame();
         at(PhaseType.MAIN2, ai);

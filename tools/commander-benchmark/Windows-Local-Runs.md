@@ -331,15 +331,15 @@ watchdogs, local MC deadlines off):
 > take noticeably longer per game, so allow extra time (up to ~16 min per
 > slot at the 960 s watchdog).
 
-This workflow does **not** require a Java patch or a second Maven build.
-`Default.ai` is loaded at runtime from `../forge-gui/res/ai/Default.ai`
-relative to `forge-gui-desktop`, and `prepare_first_run.py --scans` hashes it
-into `config.json` (`buildFiles` and `propertiesDigest`) for each prepared root.
+This workflow keeps [Default.ai](../../forge-gui/res/ai/Default.ai) untouched.
+Use `--no-pruning` (and optional `--rollouts 6`) on `prepare_first_run.py --scans`;
+it passes `-Dforge.benchmark.pruning=false` (and `-Dforge.benchmark.rolloutsPerCandidate=6`)
+while keeping all `split_review.py` deck and resource-tree checks intact.
 
 ### 7.1 Update and build once (skip if already built at this revision)
 
-Run in Ubuntu inside `~/forge-benchmark`. Use `goldfish-trace` at `bed194cae`
-or newer with a clean working tree.
+Run in Ubuntu inside `~/forge-benchmark`. Use `goldfish-trace` with a clean
+working tree.
 
 ```bash
 cd ~/forge-benchmark
@@ -349,7 +349,7 @@ git pull --ff-only origin goldfish-trace
 git rev-parse --short HEAD
 ```
 
-If you have not yet built this revision, run:
+Rebuild once after pulling:
 
 ```bash
 cd ~/forge-benchmark
@@ -358,11 +358,11 @@ xvfb-run -a mvn -B -pl forge-gui-desktop -am -Dtest=CommanderPodInspectionTest -
 
 Wait for **BUILD SUCCESS**.
 
-### 7.2 Run the pruning ON baseline (`Default.ai` untouched)
+### 7.2 Run the pruning ON baseline
 
-Keep `Default.ai` clean for this arm so both arms are measured on the same
-host and JVM. Run the two slots serially (each command launches a fresh JVM).
-If `run_slot.py` exits with code `1`, check its printed JSON for `TIMEOUT` or
+Skip this step if `~/forge-pruning-on` already has both completed games.
+Run the two slots serially (each command launches a fresh JVM). If
+`run_slot.py` exits with code `1`, check its printed JSON for `TIMEOUT` or
 another non-`NORMAL` status; keep the receipt and do not rerun the slot to
 replace it.
 
@@ -370,8 +370,8 @@ replace it.
 cd ~/forge-benchmark
 tools=tools/commander-benchmark
 on="$HOME/forge-pruning-on"
-python3 -B "$tools/prepare_first_run.py" --scans "$on"
-python3 -B "$tools/run_slot.py" "$on/plan.json" "$on/config.json" 6/2/candidate "$on/runs"
+python3 -B "$tools/prepare_first_run.py" --scans "$on" && \
+python3 -B "$tools/run_slot.py" "$on/plan.json" "$on/config.json" 6/2/candidate "$on/runs" && \
 python3 -B "$tools/run_slot.py" "$on/plan.json" "$on/config.json" 7/3/candidate "$on/runs"
 ```
 
@@ -389,37 +389,30 @@ python3 -B "$tools/research_depth.py" "$on" 6/2 > "$on/on-6-2.csv" || rm -f "$on
 python3 -B "$tools/research_depth.py" "$on" 7/3 > "$on/on-7-3.csv" || rm -f "$on/on-7-3.csv"
 ```
 
-### 7.3 Flip `FLAT_MC_PRUNING=false` and run the unpruned arm
+### 7.3 Run the unpruned arm (`--no-pruning`)
 
-Edit `forge-gui/res/ai/Default.ai` temporarily (no Maven rebuild needed).
-Run **one** of the two choices below:
+If `~/forge-pruning-off` was left behind by a failed preparation, remove it
+first (`rm -rf "$HOME/forge-pruning-off"`). Run **one** of the two choices:
 
-- **Option A — 4 unpruned rounds** (`FLAT_MC_PRUNING=false` only):
+- **Option A — 4 unpruned rounds** (`--no-pruning` only):
 
 ```bash
 cd ~/forge-benchmark
-sed -i 's/^FLAT_MC_PRUNING=true$/FLAT_MC_PRUNING=false/' forge-gui/res/ai/Default.ai
-git diff forge-gui/res/ai/Default.ai
+tools=tools/commander-benchmark
+off="$HOME/forge-pruning-off"
+python3 -B "$tools/prepare_first_run.py" --scans --no-pruning "$off" && \
+python3 -B "$tools/run_slot.py" "$off/plan.json" "$off/config.json" 6/2/candidate "$off/runs" && \
+python3 -B "$tools/run_slot.py" "$off/plan.json" "$off/config.json" 7/3/candidate "$off/runs"
 ```
 
 - **Option B — 6 unpruned rounds** (matches the pruned arm's `4 + 2` ceiling):
 
 ```bash
 cd ~/forge-benchmark
-sed -i 's/^FLAT_MC_PRUNING=true$/FLAT_MC_PRUNING=false/' forge-gui/res/ai/Default.ai
-sed -i 's/^FLAT_MC_ROLLOUTS_PER_CANDIDATE=4$/FLAT_MC_ROLLOUTS_PER_CANDIDATE=6/' forge-gui/res/ai/Default.ai
-git diff forge-gui/res/ai/Default.ai
-```
-
-Confirm `git diff` shows **only** the expected line(s), then prepare a fresh
-root (`~/forge-pruning-off`) and run both slots serially:
-
-```bash
-cd ~/forge-benchmark
 tools=tools/commander-benchmark
 off="$HOME/forge-pruning-off"
-python3 -B "$tools/prepare_first_run.py" --scans "$off"
-python3 -B "$tools/run_slot.py" "$off/plan.json" "$off/config.json" 6/2/candidate "$off/runs"
+python3 -B "$tools/prepare_first_run.py" --scans --no-pruning --rollouts 6 "$off" && \
+python3 -B "$tools/run_slot.py" "$off/plan.json" "$off/config.json" 6/2/candidate "$off/runs" && \
 python3 -B "$tools/run_slot.py" "$off/plan.json" "$off/config.json" 7/3/candidate "$off/runs"
 ```
 
@@ -435,23 +428,12 @@ python3 -B "$tools/research_depth.py" "$off" 6/2 > "$off/off-6-2.csv" || rm -f "
 python3 -B "$tools/research_depth.py" "$off" 7/3 > "$off/off-7-3.csv" || rm -f "$off/off-7-3.csv"
 ```
 
-### 7.4 Restore `Default.ai` and package the comparison ZIP
-
-Restore the repository immediately so `Default.ai` stays untouched on
-`goldfish-trace`:
-
-```bash
-cd ~/forge-benchmark
-git checkout -- forge-gui/res/ai/Default.ai
-git status --short
-```
-
-Expect no output from `git status --short`.
+### 7.4 Package the comparison ZIP
 
 Note that `research_report.py` refuses to mix both roots in one `--run` call
-because `Default.ai` is hashed into each root's `buildFiles` and
-`propertiesDigest`. That is expected. Package both arms separately into a
-single upload ZIP (excludes raw logs, JARs and unrelated files):
+because the two arms intentionally have different `propertiesDigest` values.
+Package both arms separately into a single upload ZIP (excludes raw logs, JARs
+and unrelated files):
 
 ```bash
 cd ~
