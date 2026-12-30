@@ -1,0 +1,234 @@
+{
+  "version": "COMMANDER_RESEARCH_PAIRS_V2",
+  "familyDigest": "203c9f7937153e5416615f395cec73a29b14ea4805b4b79c5e5f52b09353f863",
+  "host": {
+    "os": "Linux",
+    "kernel": "6.18.64",
+    "architecture": "x86_64",
+    "affinityCpuCount": 3,
+    "cgroupV2Limits": [
+      {
+        "cpu.max": "200000 100000",
+        "memory.max": "8589934592"
+      }
+    ]
+  },
+  "progressVersion": "COMMANDER_PROGRESS_V16",
+  "focalPrioritySeconds": {
+    "control": 90,
+    "candidate": 90
+  },
+  "contrast": "POLICY_EQUAL_CEILINGS",
+  "assignedPairs": 1,
+  "verifiedPairs": 1,
+  "blocks": 1,
+  "statuses": {
+    "control": {
+      "NORMAL": 1
+    },
+    "candidate": {
+      "NORMAL": 1
+    }
+  },
+  "pairs": [
+    {
+      "assignment": "6/2",
+      "verified": true,
+      "sameStart": true,
+      "control": {
+        "slot": "6/2/control",
+        "seed": 4460490879017,
+        "focalSeat": 3,
+        "status": "NORMAL",
+        "finalSearchVerified": true,
+        "focalOutcome": "loss",
+        "focalPriorityNanos": {
+          "observed": 300,
+          "median": 8424429.0,
+          "p95": 44792998,
+          "maximum": 290801739
+        },
+        "opponentPriorityNanos": {
+          "observed": 949,
+          "median": 4150614,
+          "p95": 23599883,
+          "maximum": 373551709
+        },
+        "planDigest": "6eae53dcd7b226ed2c87a38e1e5e471193ef40e99befce1a0aa203b6199eeef9",
+        "result": {
+          "id": "6/2/control",
+          "status": "NORMAL",
+          "startingSeat": 3,
+          "winnerSeat": 1,
+          "outcome": "WIN"
+        },
+        "process": {
+          "wall": 34.79962314499426,
+          "startup": 11.577016275987262,
+          "peak": null,
+          "status": "NORMAL",
+          "prep": 3.0712488549761474,
+          "cleanup": 3.441699664108455e-05,
+          "match": 23.137020419,
+          "cpu": 66.388198,
+          "timeoutClock": null
+        },
+        "progressSha256": "ddd6d76305c46729ce1b67515b94b05ec689907ffc7c3d799f76b8e29d4b2549",
+        "turnsObserved": 28,
+        "partialTailBytes": 0
+      },
+      "candidate": {
+        "slot": "6/2/candidate",
+        "seed": 4460490879017,
+        "focalSeat": 3,
+        "status": "NORMAL",
+        "finalSearchVerified": true,
+        "timing": {
+          "copiedWorkerExpiries": 0,
+          "copiedPriorityExpiries": 0,
+          "copiedWorkerErrors": 0,
+          "copiedInterruptedWaits": 0,
+          "attemptsWithWorkerTimeout": 0,
+          "scoredAttemptsWithWorkerTimeout": 0,
+          "rolloutNanos": {
+            "observed": 86,
+            "median": 252217452.0,
+            "p95": 717462586,
+            "maximum": 1421222751
+          },
+          "unscoredAttempts": 0,
+          "budgetSkips": 0,
+          "pauseSkips": 0,
+          "focalPriorityPastFiveSeconds": 1,
+          "copiedChoicesPastTwoSeconds": 0,
+          "searchNanos": {
+            "observed": 12,
+            "median": 1557826377.0,
+            "p95": 5725109607,
+            "maximum": 5725109607
+          },
+          "recommendationNanos": {
+            "observed": 12,
+            "median": 1557826377.0,
+            "p95": 5725109607,
+            "maximum": 5725109607
+          },
+          "firstPairNanos": {
+            "observed": 12,
+            "median": 527305211.5,
+            "p95": 2641018179,
+            "maximum": 2641018179
+          },
+          "activeSeatTurnNanos": {
+            "observed": 9,
+            "median": 1976607108,
+            "p95": 7261111384,
+            "maximum": 7261111384
+          },
+          "totalSearchNanos": 27024913469,
+          "thresholds": [
+            {
+              "baseMs": 450,
+              "extendedMs": 900,
+              "turnMs": 2000,
+              "callsPastBase": 12,
+              "callsPastExtension": 10,
+              "firstPairsPastExtension": 2,
+              "activeSeatTurnsPastBudget": 4
+            },
+            {
+              "baseMs": 1500,
+              "extendedMs": 3000,
+              "turnMs": 4000,
+              "callsPastBase": 8,
+              "callsPastExtension": 3,
+              "firstPairsPastExtension": 0,
+              "activeSeatTurnsPastBudget": 2
+            }
+          ],
+          "priorityNanosByCeilingSeconds": {
+            "5": {
+              "observed": 1379,
+              "median": 4100964,
+              "p95": 19429635,
+              "maximum": 138432789
+            },
+            "90": {
+              "observed": 427,
+              "median": 7226531,
+              "p95": 41460675,
+              "maximum": 6013995338
+            }
+          },
+          "copiedChoiceNanos": {
+            "observed": 157,
+            "median": 27455756,
+            "p95": 69112094,
+            "maximum": 356219453
+          },
+          "copiedWorkerTimeouts": 0,
+          "truncatedCalls": 0,
+          "comparisons": {
+            "PRUNED_PAIR": 11,
+            "PAIRED": 1
+          },
+          "reasons": {
+            "kept-heuristic": 9,
+            "override": 1,
+            "target-override": 2
+          },
+          "prioritySkips": {
+            "INELIGIBLE": 304,
+            "EMPTY": 67,
+            "BYPASS": 40,
+            "MAIN_SINGLE": 2,
+            "LAND_SINGLE": 2
+          },
+          "selections": {
+            "SAME_ABILITY": 12
+          },
+          "plays": {
+            "SUCCEEDED": 12
+          }
+        },
+        "focalOutcome": "loss",
+        "focalPriorityNanos": {
+          "observed": 427,
+          "median": 7226531,
+          "p95": 41460675,
+          "maximum": 6013995338
+        },
+        "opponentPriorityNanos": {
+          "observed": 1379,
+          "median": 4100964,
+          "p95": 19429635,
+          "maximum": 138432789
+        },
+        "planDigest": "6eae53dcd7b226ed2c87a38e1e5e471193ef40e99befce1a0aa203b6199eeef9",
+        "result": {
+          "id": "6/2/candidate",
+          "status": "NORMAL",
+          "startingSeat": 3,
+          "winnerSeat": 2,
+          "outcome": "WIN"
+        },
+        "process": {
+          "wall": 68.76534926201566,
+          "startup": 14.375059551995946,
+          "peak": 841304,
+          "status": "NORMAL",
+          "prep": 2.8553309499984607,
+          "cleanup": 3.4294003853574395e-05,
+          "match": 54.32401251,
+          "cpu": 133.871456,
+          "timeoutClock": null
+        },
+        "workerWaits": [],
+        "progressSha256": "6a0e8dbadb91d7c5ed531a5cc1b63ff6aa3f21e294f76ae84c1ed8d40fc36d61",
+        "turnsObserved": 38,
+        "partialTailBytes": 0,
+        "failedSamples": []
+      }
+    }
+  ]
+}

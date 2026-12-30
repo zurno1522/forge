@@ -4383,3 +4383,33 @@ ST5f.3d selected after the inspection and schedule matched the
 Doctor inputs. Seed 4460490879017 puts the Doctor in seat three
 with the candidate first. A shared maximum cannot guarantee equal
 elapsed time or matching positions after an action changes.
+
+**ST5f.3d verified for one development pair.** The [V16 report](../assessments/F4-E4-T5/research-matched.json)
+uses 67d276b8c82, slot 6/2, one inspected build, 1 GiB heap
+and distinct JVM homes. Both games started in seat three. The
+same seed and order placed Atarka, Y'shtola, Doctor/Yasmin and
+Emmara in seats one through four. Each registered seat and all
+observed ceilings matched the schedule. No slot was repeated.
+
+| Arm in launch order | Winner | Game / process seconds | Focal priorities | Longest focal priority | Searches |
+| --- | --- | --- | ---: | ---: | ---: |
+| Monte Carlo | Y'shtola | 54.32 / 68.77 | 427 | 6.014 s | 12 |
+| Heuristic | Atarka | 23.14 / 34.80 | 300 | 0.291 s | 0 |
+
+All 12 searches scored comparisons, 11 with pruning. The picker
+kept nine actions, changed one action and changed two targets.
+All 12 submissions succeeded. There were 86 scored attempts,
+157 copied choices, zero recorded copied failures and no budget
+or pause skips. The median first pair took 527 ms and the slowest
+2.64 s. Three full searches crossed the extension reference.
+The focal player lost both games. The control used the ceiling
+without enabling search. The archived 5/1 V15 report still
+reproduced byte for byte.
+
+**Review.** This establishes clock and assignment behavior on one
+seed. The games followed different paths. Do not use matching call
+indices as evidence of repeatability or estimate a win advantage.
+ST5f.3e.6b now selected for measurement design only. Audit available
+signals and define the population, counter boundaries, validation
+and conditions for a future instrumented comparison. Do not change
+the V16 wire format, cap, policy or timer.
