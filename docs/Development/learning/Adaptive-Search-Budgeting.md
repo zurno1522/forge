@@ -4664,3 +4664,17 @@ partial and truncated search evidence explicitly. Refuse missing
 or partial games. Check late selections, land route, end-step
 multipliers and a pruned field with a surviving pair. Keep historical
 JSON reports unchanged. This is an offline tool only.
+
+**ST5f.3f.1 verified.** The [offline CSV export](../../../tools/commander-benchmark/README.md#review-how-far-a-matched-search-got)
+reproduced all 15 prior fields across 62 rows. Added observed
+unscored counts and truncation flags, zero and false throughout.
+The suite passed 200 Python cases with two systemd checks skipped.
+Tests exercise a later land candidate, surviving pair after pruning,
+failed alternative, truncated depth, missing receipt and completed
+game with no calls. V15 and V16 JSON remain byte-identical.
+
+**Review.** Scoring time alone cannot recover preferences before
+pruning. Select ST5e.5d.4a for a source-only feasibility review
+of the proposed independent repeat. Identify the smallest native
+selector boundary, its randomness and what the current records
+can establish. No simulations, new scoring, timing or policy changes.

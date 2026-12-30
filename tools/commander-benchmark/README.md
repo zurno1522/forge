@@ -1289,3 +1289,31 @@ The report checks discovery and extra slots against the registered
 profile. Each MAIN return and MAIN_SINGLE bypass needs a nonempty
 scan in its seat interval when discovery is active. LAND uses MAIN
 picker mode but has its own controller route and adds no such requirement.
+
+#### Review how far a matched search got
+
+For a completed matched candidate, supply its prepared root and
+block/rotation. For example, from the repository root run
+
+```sh
+python3 -B tools/commander-benchmark/research_depth.py "$work" 7/3 > depth.csv
+```
+
+The reader requires a verified normal candidate receipt. It checks
+one game independently of its control. Use the paired report to
+review both arms. A verified game with zero calls yields the header
+alone. Check the exit status before using a redirected file.
+
+* The three elapsed times start at picker entry. `firstTwoNanos`
+  requires scores for indices 0 and 1 in the first round.
+  `firstSelectedComparisonNanos` uses index 0 and the eventual choice
+  (index 1 as the comparator if 0 won). `firstFullRoundNanos`
+  requires scores for all initial candidates.
+* `pairedRounds` follows the recommendation evidence in the paired
+  report. `fullRounds` counts rounds scored across the entire initial
+  field. These may differ after pruning. A missing measurement stays
+  blank. Truncation suppresses final depth but keeps observed first
+  round timings and the count of observed unscored attempts.
+* `extensionMs` is a reference for elapsed time, doubled at end step.
+  The export cannot reconstruct what the picker would have chosen
+  under that deadline. Call numbers are local to the game.

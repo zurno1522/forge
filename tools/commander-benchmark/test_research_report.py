@@ -1,8 +1,10 @@
+import io
 import json
 import unittest
 from unittest.mock import patch
 from pathlib import Path
 
+from research_depth import write_game
 from research_report import MS, paired_report, report, timing_summary, worker_waits
 from progress_report import read_progress
 from schedule import build_schedule, digest, load_json
@@ -242,3 +244,14 @@ class ResearchRunTest(SlotFixture):
         path.write_text(lines[0] + "\n" + json.dumps(final) + "\n")
         with self.assertRaisesRegex(ValueError, "activity fields"):
             paired_report([entry])
+
+    def test_depth_export_distinguishes_a_missing_game_from_zero_picker_calls(self):
+        self.configure_research(matched=True)
+        self.assertEqual(self.run_attempt("0/2/candidate").returncode, 0)
+        output = io.StringIO()
+        with self.assertRaisesRegex(ValueError, "verified matched candidate"):
+            write_game(self.work, "0/3", output)
+        self.assertEqual(output.getvalue(), "")
+        write_game(self.work, "0/2", output)
+        self.assertEqual(len(output.getvalue().splitlines()), 1)
+        self.assertIn("firstFullRoundNanos", output.getvalue())
