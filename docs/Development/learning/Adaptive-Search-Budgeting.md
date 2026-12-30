@@ -4622,3 +4622,45 @@ reference (6 s for end step), and first-pair timing. Assess whether
 the observed samples support the ST5e.5d.4 repeat design. Preserve
 the distinct registrations. No simulated cutoff, strength estimate,
 policy change or new launches.
+
+### ST5f.3f · Depth behind matched recommendations
+
+**Verified offline.** Evaluate the [6/2](../assessments/F4-E4-T5/research-matched.json)
+and [7/3](../assessments/F4-E4-T5/research-scans.json) candidate receipts
+separately. Both reports reproduced exactly. The [call rows](../assessments/F4-E4-T5/research-depth.csv)
+use one-based picker calls and zero-based candidate indices. Paired
+depth compares the selected option with the heuristic, or the best
+sampled comparison depth when the heuristic survived. Full rounds
+require every initial candidate to have a score. One round can
+contain several rollout attempts.
+
+| Assignment | Paired rounds | Kept heuristic | Override | Target override | Hold | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 6/2 | 2 | 9 | 0 | 2 | 0 | 11 |
+| 6/2 | 6 | 0 | 1 | 0 | 0 | 1 |
+| 7/3 | 2 | 16 | 14 | 0 | 2 | 32 |
+| 7/3 | 3 | 0 | 1 | 0 | 0 | 1 |
+| 7/3 | 5 | 1 | 1 | 0 | 0 | 2 |
+| 7/3 | 6 | 1 | 7 | 0 | 7 | 15 |
+
+All depth-two to depth-five rows relied on a pruned comparison.
+Only 1/12 and 13/50 calls respectively scored six rounds across
+the whole list. Neither receipt reaches round seven. Neither supports
+the independent repeat in ST5e.5d.4 or a pruning accuracy estimate.
+The two-round evidence includes genuine overrides and holds.
+
+Three 6/2 calls exceeded the extension reference, two retentions and
+one override. For 7/3 the 13 comprised four retentions, eight overrides
+and one hold. The first two options scored within the reference in
+every call. In one 6/2 and seven 7/3 calls the eventual choice was
+later in the list. On 6/2 turn 29 the first two scored by 2.641 s but
+the third took the first full round to 3.516 s. All first full rounds
+in 7/3 finished by 2.707 s. These observations cannot predict the
+choice under a cutoff.
+
+**Review.** Prioritize ST5f.3f.1 to reproduce these three distinct
+time points from a verified candidate receipt. Retain failed,
+partial and truncated search evidence explicitly. Refuse missing
+or partial games. Check late selections, land route, end-step
+multipliers and a pruned field with a surviving pair. Keep historical
+JSON reports unchanged. This is an offline tool only.
