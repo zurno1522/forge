@@ -4759,3 +4759,62 @@ separately, preserving option and sample order.
    resource decision. Keep the 85% initial and 90% preferred
    repeatability goals. No observed result here estimates those rates
    for Commander. Keep ST5e.4c.6 deferred until bounded testing resumes.
+
+**F4-E4-T5 follow-up: rollout revalidation RNG leak and foretell
+entry-turn copy fix.** Running `FLAT_MC_PRUNING=false` with six
+rounds against the default `4 + 2` pruned arm on Doctor slots `6/2`
+and `7/3` (WSL2 `forge-pruning-comparison.zip`, `COMMANDER_PROGRESS_V17`)
+exposed two bugs before either game disagreed on a Monte Carlo pick:
+
+1. **Rollout revalidation RNG leak.** Inside
+   `FlatMonteCarloPicker.chooseImpl`, `revalidate.test(cand.sa)` ran
+   outside `rollout`'s `MyRandom` isolation on every round. On `6/2`
+   Turn 13 (`Skyshroud Claim`), each extra round consumed six live
+   `MyRandom` calls (`+24` steps for eight extra rollouts), causing
+   `ChangeZoneAi` to shuffle `fetchList` differently (`Sheltered
+   Thicket` vs `Cinder Glade`) and diverge into foretelling `The
+   Foretold Soldier` even though calls `#1–#4` chose identically.
+   Fixed by wrapping the rollout-loop `revalidate` call in
+   `revalidateIsolated` with a deterministic seed derived from
+   `seed ^ REVALIDATE_SALT ^ (c * SEED_STEP)` and restoring
+   `MyRandom` in `finally`. Covered by
+   `RolloutGuardTest.revalidationDoesNotLeakLiveRandomnessAcrossRoundCounts`
+   (including `AITimeoutTracker` expiry during revalidation).
+2. **Foretold entry-turn loss (`ST4e.5`).** `GameCopier.addCard`
+   relies on `Zone.add`, which stamped copied exile cards with the
+   current turn, so `enteredThisTurn()` returned `true` and
+   `GameActionUtil` omitted foretold alternative casts (logging
+   `[sim] no match for: The Foretold Soldier - Creature 6 / 6 in []`).
+   Fixed by restoring `newCard.setTurnInZone(c.getTurnInZone())` for
+   non-immutable cards after `Zone.add`. Covered by
+   `GameCopierIsolationTest.foretoldCastPreservesEntryTurnAndBlocksSameTurnCast`
+   (same-turn cast blocked, prior-turn cast `APPLIED`, opponent card
+   identity remains hidden).
+
+**Post-fix verification.** Rebuilding passed with zero Checkstyle
+violations and `52/52` targeted tests (`GameCopierIsolationTest`,
+`RolloutGuardTest`, `GameSimulatorSpellChoiceTest`,
+`GameSimulationFlashbackTest`, `SearchAvailabilityTest`) plus
+`2/2` in `CommanderPodInspectionTest`. Replaying both matched Doctor
+games (`--scans` vs `--scans --no-pruning --rollouts 6`, Linux
+4-CPU VM) produced identical full-game trajectories and winners:
+
+| Slot | Arm | Winner | Match / Search seconds | Calls / Attempts | Comparisons | Differing calls |
+| --- | --- | ---: | ---: | ---: | --- | ---: |
+| `6/2/candidate` | ON (`4+2`) | Seat 2 | 63.97 / 30.49 | 13 / 102 | 12 `PRUNED_PAIR`, 1 `PAIRED` | 0 |
+| `6/2/candidate` | OFF (`6`) | Seat 2 | 103.47 / 70.51 | 13 / 258 | 13 `PAIRED` | 0 |
+| `7/3/candidate` | ON (`4+2`) | Seat 1 | 106.51 / 62.64 | 21 / 174 | 19 `PRUNED_PAIR`, 2 `PAIRED` | 0 |
+| `7/3/candidate` | OFF (`6`) | Seat 1 | 192.50 / 149.57 | 21 / 432 | 21 `PAIRED` | 0 |
+
+All `34/34` decisions matched (`31/34` pruned at round 2 in ON), with
+zero unscored attempts or fallbacks and `2.3×–2.4×` search speedup
+from pruning. Combined with the earlier `20/20` convergence check,
+keep `FLAT_MC_PRUNING=true` unchanged.
+
+**Remaining gaps noted (not changed here).**
+- `FlatMonteCarloPicker.buildCandidates` still calls `revalidate`
+  once per non-heuristic candidate outside `revalidateIsolated`
+  (constant across round counts, so it did not affect pruning parity).
+- `GameCopier.addCard` still omits `plotted` state; `setTurnInZone`
+  now preserves its entry turn once plotted copying is added.
+- `ST4d` loyalty fallback checks remain separate.
