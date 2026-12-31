@@ -28,9 +28,30 @@ scored in-process in pure Java, additive blend inside
 4. **`F5-E3-T1` (complete):** offline Python trainer, temperature calibrator,
    `VALUE_GBDT_V1` exporter, `prepare_pilot_run.py`, and live Java-vs-Python
    numerical parity test (`<=1e-6`, `tools/value-pilot/`).
-5. **Next (`F5-E4-T1`):** collect 150–250 fresh WSL2 dev blocks (`prepare_pilot_run.py --collect`),
-   train `value-v1.json`, run the Stage 2 `M/MV` dev screen (32–64 blocks), and
-   open Stage 3 frozen held-out confirmation (~636 blocks) if Stage 2 is positive.
+5. **`F5-E4-T1` Stage 2 screen-v1 (complete — operational pass, strength flat; Stage 3 held):**
+   - 160-block WSL2 dev collection (`1,280` slots, `H/M`, `--workers 3`, `360s/420s`):
+     `1,273` verified `NORMAL` winning games (`H`: `28/637` = `4.40%`, `M`: `31/636` = `4.87%`,
+     `<0.7%` missing/arm).
+   - First 32-block Stage 2 dev screen (`M/MV` with pooled `value-v1-d6.json`, `256` slots):
+     `MV` completed `128/128` (`100%`, `0` timeouts/errors), `M` `127/128`, paired starts
+     `128/128` agreed; wins `6/128` (`MV`) vs `7/127` (`M`), `diffWinner=56/127`.
+   - **Root cause (diagnosed via sensitivity probe):** Pooling all 4 seats without deck
+     identity caused **cross-deck Simpson's paradox**: because Doctor/Yasmin uniquely uses
+     impulse exile and wins `~4.8%` vs opponents `~95%`, `value-v1-d6.json` learned an
+     inverted penalty on `own_exile_playable_count` (`0->0.3355`, `1->0.1637`, `≈ -290` pts)
+     and `s0_creature_power_sum` (`2->0.5394`, `10->0.3093`), while ignoring
+     `s0_commanders_in_play`.
+6. **`F5-E3-T2` (complete):** added `--observer focal` filtering, `--objective binary-focal`
+   (folded into `VALUE_GBDT_V1` with zero Java changes), `--weight-by-game`, exact
+   2-parameter Platt / prior-preserving calibration (fixing imbalanced focal calibration
+   drift), `focalAuroc`/`focalLogLoss` vs baseline reporting, export parity self-checks,
+   and `inspect_model.py` sensitivity/sign-warning/deck-win/screen CLI (`7/7` value-pilot
+   tests including live Java `ValueModel` parity + `207/207` benchmark tests).
+7. **Next (`F5-E4-T1` v1.1 check):** retrain on the existing 1,273 WSL2 games with
+   `--observer focal --objective binary-focal` (and `--observer focal --objective multiclass`),
+   inspect signs, deck win rates, and validation `focalAuroc`/`focalLogLoss` via
+   `inspect_model.py`, then either run Stage 2 screen-v2 on `VALUE_STATE_V1` or design
+   `VALUE_STATE_V2` residual/deck features before opening Stage 3 (~636 blocks).
 
 **F1-E2-T1 complete for optional permanent sacrifice.** The owner selected a reusable design for
 optional choices during resolution, starting with sacrifice. The [ST1 architecture](Optional-Resolution-Choices.md)

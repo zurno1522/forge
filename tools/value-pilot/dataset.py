@@ -15,19 +15,25 @@ def block_split(block_id, val_fraction=0.20, salt="VALUE_PILOT_V1"):
     return "val" if unit < val_fraction else "train"
 
 
-def load_verified_snapshots(run_dirs, *, arms="all"):
+def load_verified_snapshots(run_dirs, *, arms="all", observer="all"):
     """
     Collect eligible VALUE_STATE_V1 rows from one or more campaign/run directories.
 
     Only slots whose immutable parent `attempt.json` has status=="NORMAL" and outcome=="WIN"
     with a valid single winnerSeat (1..4) are admitted. Timeouts, errors, draws, and unverified
     directories are strictly excluded.
+
+    When observer=="focal", only rows recorded from the slot's focal seat (rotation + 1 in
+    COMMANDER_SCHEDULE_V1) are kept, eliminating cross-deck confounding in asymmetric pods.
     """
     if arms not in ("all", "candidate", "control"):
         raise ValueError("arms must be 'all', 'candidate', or 'control'")
+    if observer not in ("all", "focal"):
+        raise ValueError("observer must be 'all' or 'focal'")
     rows = []
     stats = {"admitted_games": 0, "skipped_non_normal": 0, "skipped_draws": 0,
-             "skipped_missing_snapshots": 0, "skipped_arm_filter": 0, "rows": 0}
+             "skipped_missing_snapshots": 0, "skipped_arm_filter": 0,
+             "skipped_non_focal_rows": 0, "rows": 0}
     seen_keys = set()
     for root in run_dirs:
         root_path = Path(root)
@@ -41,7 +47,15 @@ def load_verified_snapshots(run_dirs, *, arms="all"):
             parts = slot_id.split("/")
             if len(parts) != 3 or parts[2] not in ("control", "candidate"):
                 raise ValueError(f"malformed slot id {slot_id} in {attempt_path}")
+            try:
+                rotation = int(parts[1])
+            except ValueError as err:
+                raise ValueError(f"malformed rotation in slot id {slot_id}: {attempt_path}") from err
+            if not 0 <= rotation < NUM_SEATS:
+                raise ValueError(f"rotation out of range in slot id {slot_id}: {attempt_path}")
+            focal_seat = rotation + 1
             block_id = f"{plan_digest}:{parts[0]}"
+            game_id = f"{plan_digest}:{slot_id}"
             arm = parts[2]
             dedupe_key = (plan_digest, slot_id)
             if dedupe_key in seen_keys:
@@ -77,14 +91,20 @@ def load_verified_snapshots(run_dirs, *, arms="all"):
                             or not isinstance(rel, list) or len(rel) != NUM_SEATS
                             or sorted(rel) != [1, 2, 3, 4]):
                         raise ValueError(f"invalid snapshot payload at {snap_path}:{line_no}")
+                    obs_seat = rec.get("observerSeat")
+                    if observer == "focal" and obs_seat != focal_seat:
+                        stats["skipped_non_focal_rows"] += 1
+                        continue
                     target = rel.index(winner_seat)
                     rows.append({
                         "block_id": block_id,
+                        "game_id": game_id,
                         "plan_digest": plan_digest,
                         "slot": slot_id,
                         "arm": arm,
                         "turn": rec["turn"],
-                        "observer_seat": rec["observerSeat"],
+                        "focal_seat": focal_seat,
+                        "observer_seat": obs_seat,
                         "features": [float(v) for v in feats],
                         "target": target,
                     })

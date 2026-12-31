@@ -37,24 +37,44 @@ python3 -B tools/commander-benchmark/campaign.py \
 Press `Ctrl-C` anytime to drain in-flight games cleanly and resume later with
 `--workers 1`, `2`, `3`, or `4`.
 
-## 3. Train, calibrate, and export a `VALUE_GBDT_V1` checkpoint
+## 3. Train, calibrate, inspect, and export a `VALUE_GBDT_V1` checkpoint
+
+For asymmetric pods (such as Doctor/Yasmin vs Atarka/Emmara/Y'shtola), train with
+`--observer focal` so every row is strictly from the focal deck's perspective (avoiding
+cross-deck Simpson's paradox where pooled models penalize focal-only mechanics like
+`own_exile_playable_count`):
 
 ```bash
 python3 -B tools/value-pilot/train.py "$dev/runs" \
-  --output "$dev/models/value-v1.json" \
+  --output "$dev/models/value-v1-focal-bin.json" \
   --arms all \
+  --observer focal \
+  --objective binary-focal \
+  --weight-by-game \
   --backend auto \
-  --n-estimators 80 \
-  --max-depth 4 \
+  --n-estimators 120 \
+  --max-depth 3 \
+  --min-samples-leaf 80 \
+  --l2-reg 10.0 \
   --learning-rate 0.05 \
-  --blend-mode PROB_CENTERED \
-  --blend-weight 400
+  --blend-mode LOGIT_CENTERED \
+  --blend-weight 150
+```
+
+Inspect top splits, feature sensitivity signs, per-deck win rates, and paired screen outcomes:
+
+```bash
+python3 -B tools/value-pilot/inspect_model.py \
+  --model "$dev/models/value-v1-focal-bin.json" \
+  --runs "$dev/runs"
 ```
 
 - Only verified `NORMAL` games with a single winner enter training; timeouts,
   errors, and draws are excluded automatically.
-- Splits are strictly block-level (80% train / 20% validation) and post-hoc
-  temperature calibration is fitted on the validation blocks.
+- Splits are strictly block-level (80% train / 20% validation). `binary-focal` fits
+  2-parameter Platt calibration `(T, beta)` folded into `VALUE_GBDT_V1` (exact
+  `sigmoid(z/T + beta)` in unchanged Java `ValueModel`); `multiclass` fits
+  prior-preserving temperature scaling.
 - Use `--arms candidate` to ablate `M`-only vs `H+M` (`--arms all`).
 
 ## 4. Stage 2 development screen: Frozen Flat MC (`M`) vs `M+Value` (`M/MV`)

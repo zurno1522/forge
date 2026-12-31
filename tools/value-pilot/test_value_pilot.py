@@ -209,6 +209,241 @@ class ValuePilotTest(unittest.TestCase):
             self.assertIn(b["opponentOrder"], range(6))
             self.assertIsInstance(b["candidateFirst"], bool)
 
+    def test_focal_observer_filter_and_simpsons_paradox_elimination(self):
+        from inspect_model import inspect_model, neutral_board
+
+        rng = random.Random(31415)
+        plan_digest = "b" * 64
+        exile_idx = FEATURE_NAMES.index("own_exile_playable_count")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            # Construct an asymmetric pod matching Doctor/Yasmin's real regime:
+            # focal deck uniquely uses exile-playable cards, wins 20% with exile=2 vs 0% with exile=0,
+            # while opponents always have exile=0 and average ~30% win rate each (90% combined).
+            # Pooled across seats: exile=2 => 20% < exile=0 => ~26% (Simpson's paradox!).
+            # Filtered to observer="focal": exile=2 => 20% >> exile=0 => 0% (true positive signal!).
+            for block in range(20):
+                for rot in range(4):
+                    slot_id = f"{block}/{rot}/candidate"
+                    focal_seat = rot + 1
+                    exile_val = 2.0 if (block * 4 + rot) % 2 == 0 else 0.0
+                    # Exactly 20% of exile=2 games win for focal; 0% of exile=0 games win for focal.
+                    focal_wins = (exile_val > 0) and (((block * 4 + rot) // 2) % 5 == 0)
+                    if focal_wins:
+                        winner = focal_seat
+                    else:
+                        opps = [s for s in range(1, 5) if s != focal_seat]
+                        winner = opps[(block + rot) % 3]
+                    slot_dir = root / plan_digest / slot_id
+                    slot_dir.mkdir(parents=True)
+                    (slot_dir / "attempt.json").write_text(json.dumps({
+                        "version": "COMMANDER_ATTEMPT_V1",
+                        "planDigest": plan_digest,
+                        "result": {"id": slot_id, "status": "NORMAL", "outcome": "WIN",
+                                   "winnerSeat": winner, "startingSeat": 1},
+                    }))
+                    lines = []
+                    for turn in (4, 6, 8):
+                        for obs_seat in range(1, 5):
+                            rel = [((obs_seat - 1 + k) % 4) + 1 for k in range(4)]
+                            feats = neutral_board()
+                            feats[0] = float(turn)
+                            feats[exile_idx] = exile_val if obs_seat == focal_seat else 0.0
+                            lines.append(json.dumps({
+                                "version": CONTRACT_VERSION,
+                                "planDigest": plan_digest,
+                                "slot": slot_id,
+                                "seed": 1000 + block,
+                                "turn": turn,
+                                "activeSeat": obs_seat,
+                                "observerSeat": obs_seat,
+                                "relativeSeats": rel,
+                                "features": feats,
+                            }))
+                    (slot_dir / "value-snapshots.jsonl").write_text("\n".join(lines) + "\n")
+
+            all_rows, all_stats = load_verified_snapshots([root], arms="all", observer="all")
+            focal_rows, focal_stats = load_verified_snapshots([root], arms="all", observer="focal")
+            self.assertEqual(len(all_rows), 4 * len(focal_rows))
+            self.assertEqual(focal_stats["skipped_non_focal_rows"], 3 * len(focal_rows))
+            self.assertTrue(all(r["observer_seat"] == r["focal_seat"] for r in focal_rows))
+
+            # Pooling all seats reproduces Simpson's paradox (exile=2 hurts p0 because only the underdog has it).
+            tr_all, va_all, _ = split_by_block(all_rows, val_fraction=0.25)
+            pooled_model = train_and_export(
+                tr_all, va_all, backend="pure", objective="multiclass",
+                n_estimators=8, max_depth=2, learning_rate=0.2, min_samples_leaf=5,
+                blend_mode="LOGIT_CENTERED", blend_weight=200.0, calibrate=True,
+            )
+            pooled_report = inspect_model(pooled_model)
+            pooled_exile = pooled_report["sensitivity"]["own_exile_playable_count"]
+            self.assertLess(pooled_exile[-1]["p0"], pooled_exile[0]["p0"])
+            self.assertTrue(any("own_exile_playable_count" in w for w in pooled_report["signWarnings"]))
+
+            # Filtering to observer="focal" eliminates Simpson's paradox under both objectives.
+            tr_foc, va_foc, _ = split_by_block(focal_rows, val_fraction=0.25)
+            for objective in ("multiclass", "binary-focal"):
+                focal_model = train_and_export(
+                    tr_foc, va_foc, backend="pure", objective=objective,
+                    n_estimators=8, max_depth=2, learning_rate=0.2, min_samples_leaf=5,
+                    blend_mode="LOGIT_CENTERED", blend_weight=200.0, calibrate=True,
+                )
+                focal_report = inspect_model(focal_model)
+                focal_exile = focal_report["sensitivity"]["own_exile_playable_count"]
+                self.assertGreater(
+                    focal_exile[-1]["p0"], focal_exile[0]["p0"],
+                    msg=f"focal {objective} should reward exile_playable_count",
+                )
+                self.assertFalse(any("own_exile_playable_count" in w for w in focal_report["signWarnings"]))
+                val_m = focal_model["training"]["valMetricsCalibrated"]
+                self.assertGreater(val_m["focalAuroc"], 0.70)
+                self.assertLess(val_m["focalLogLoss"], val_m["focalBaseLogLoss"])
+
+    def test_binary_focal_calibration_and_live_java_parity(self):
+        rng = random.Random(9001)
+        rows = []
+        for block in range(12):
+            for game in range(2):
+                target = 0 if (block + game) % 3 == 0 else rng.randint(1, 3)
+                # Give game 0 three times as many rows as game 1 to exercise --weight-by-game too.
+                n_turns = 9 if game == 0 else 3
+                for _ in range(n_turns):
+                    rows.append({
+                        "block_id": f"plan:{block}",
+                        "game_id": f"plan:{block}/{game}",
+                        "features": _make_feature_row(rng, target),
+                        "target": target,
+                    })
+        train_rows, val_rows, _ = split_by_block(rows, val_fraction=0.25)
+
+        ai_classes = REPO_ROOT / "forge-ai/target/classes"
+        if not (ai_classes / "forge/ai/simulation/ValueModel.class").is_file():
+            self.skipTest("forge-ai classes not compiled yet")
+        cp = ":".join(str(REPO_ROOT / p) for p in (
+            "forge-ai/target/classes",
+            "forge-game/target/classes",
+            "forge-core/target/classes",
+        ))
+
+        for blend_mode in ("PROB_CENTERED", "LOGIT_CENTERED"):
+            model = train_and_export(
+                train_rows,
+                val_rows,
+                backend="pure",
+                objective="binary-focal",
+                weight_by_game=True,
+                n_estimators=10,
+                max_depth=3,
+                learning_rate=0.15,
+                min_samples_leaf=4,
+                l2_reg=1.0,
+                blend_mode=blend_mode,
+                blend_weight=250.0,
+                calibrate=True,
+            )
+            validate_model(model)
+            self.assertEqual(model["temperature"], 1.0)
+            self.assertEqual(len(model["trees"]), 10)
+            self.assertTrue(all(t["classIndex"] == 0 for t in model["trees"]))
+            for c in (1, 2, 3):
+                self.assertAlmostEqual(model["baseScores"][c], -math.log(3.0), places=12)
+
+            with tempfile.TemporaryDirectory() as tmp:
+                model_path = Path(tmp) / "binary.json"
+                vectors_path = Path(tmp) / "vectors.jsonl"
+                write_checkpoint(model, model_path)
+                test_vectors = [r["features"] for r in val_rows[:25]]
+                vectors_path.write_text(
+                    "\n".join(json.dumps({"features": v}) for v in test_vectors) + "\n",
+                    encoding="utf-8",
+                )
+                proc = subprocess.run(
+                    ["java", "-cp", cp, "forge.ai.simulation.ValueModel",
+                     str(model_path), str(vectors_path)],
+                    capture_output=True,
+                    text=True,
+                    timeout=30,
+                )
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                java_lines = [json.loads(line) for line in proc.stdout.splitlines() if line.strip()]
+                self.assertEqual(len(java_lines), len(test_vectors))
+                for vec, java_out in zip(test_vectors, java_lines):
+                    py_probs = predict_probabilities(model, vec)
+                    py_delta = delta_from_probabilities(model, py_probs)
+                    # Verify opponent probability symmetry (1 - p0) / 3
+                    expected_opp = (1.0 - py_probs[0]) / 3.0
+                    for c in (1, 2, 3):
+                        self.assertAlmostEqual(py_probs[c], expected_opp, places=12)
+                    for c in range(4):
+                        self.assertAlmostEqual(java_out["probs"][c], py_probs[c], delta=1e-6)
+                    self.assertEqual(java_out["delta"], py_delta)
+
+    def test_focal_auroc_game_weights_and_campaign_summaries(self):
+        from inspect_model import summarize_deck_wins, summarize_paired_screen
+        from train import compute_sample_weights, focal_auroc
+
+        self.assertAlmostEqual(focal_auroc([0.1, 0.2, 0.8, 0.9], [0, 0, 1, 1]), 1.0)
+        self.assertAlmostEqual(focal_auroc([0.9, 0.8, 0.2, 0.1], [0, 0, 1, 1]), 0.0)
+        self.assertAlmostEqual(focal_auroc([0.5, 0.5, 0.5, 0.5], [0, 1, 0, 1]), 0.5)
+        self.assertIsNone(focal_auroc([0.2, 0.8], [0, 0]))
+
+        weighted_rows = [
+            {"block_id": "b0", "game_id": "g1"},
+            {"block_id": "b0", "game_id": "g1"},
+            {"block_id": "b0", "game_id": "g1"},
+            {"block_id": "b0", "game_id": "g2"},
+        ]
+        ws = compute_sample_weights(weighted_rows, weight_by_game=True)
+        self.assertAlmostEqual(sum(ws), 4.0, places=12)
+        self.assertAlmostEqual(sum(ws[:3]), ws[3], places=12)
+
+        plan_digest = "c" * 64
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            entries = [
+                ("0/0/control", "NORMAL", "WIN", 1),
+                ("0/0/candidate", "NORMAL", "WIN", 2),
+                ("0/1/control", "NORMAL", "WIN", 2),
+                ("0/1/candidate", "NORMAL", "WIN", 2),
+                ("0/2/control", "TIMEOUT", None, None),
+                ("0/2/candidate", "NORMAL", "WIN", 3),
+            ]
+            for slot_id, status, outcome, winner in entries:
+                d = root / plan_digest / slot_id
+                d.mkdir(parents=True)
+                (d / "attempt.json").write_text(json.dumps({
+                    "version": "COMMANDER_ATTEMPT_V1",
+                    "planDigest": plan_digest,
+                    "result": {"id": slot_id, "status": status, "outcome": outcome,
+                               "winnerSeat": winner, "startingSeat": 1},
+                }))
+                (d / "child.jsonl").write_text(json.dumps({
+                    "kind": "ASSIGNED",
+                    "participants": [
+                        {"seat": 1, "deck": {"Commander": [
+                            {"name": "The Thirteenth Doctor", "count": 1},
+                            {"name": "Yasmin Khan", "count": 1},
+                        ]}},
+                        {"seat": 2, "deck": {"Commander": [{"name": "Y'shtola, Night's Blessed", "count": 1}]}},
+                        {"seat": 3, "deck": {"Commander": [{"name": "Atarka, World Render", "count": 1}]}},
+                        {"seat": 4, "deck": {"Commander": [{"name": "Emmara, Soul of the Accord", "count": 1}]}},
+                    ],
+                }) + "\n")
+            decks = summarize_deck_wins(root)
+            self.assertEqual(decks["verifiedWinningGames"], 5)
+            by_name = {x["deck"]: x["wins"] for x in decks["byDeck"]}
+            self.assertEqual(by_name, {
+                "Y'shtola, Night's Blessed": 3,
+                "The Thirteenth Doctor + Yasmin Khan": 1,
+                "Atarka, World Render": 1,
+            })
+
+            screen = summarize_paired_screen(root)
+            self.assertEqual(screen["pairedNormalWinningGames"], 2)
+            self.assertEqual(screen["sameWinner"], 1)
+            self.assertEqual(screen["diffWinner"], 1)
+            self.assertEqual(screen["focalWins"], {"both": 1, "controlOnly": 1, "candidateOnly": 0})
+
 
 if __name__ == "__main__":
     unittest.main()
