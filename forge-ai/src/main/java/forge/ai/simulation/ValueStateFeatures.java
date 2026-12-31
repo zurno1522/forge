@@ -220,6 +220,7 @@ public final class ValueStateFeatures {
             int powerSum = 0;
             int toughnessSum = 0;
             int evasionPowerSum = 0;
+            int commandersInPlay = 0;
             for (final Card c : seat.getCardsIn(ZoneType.Battlefield)) {
                 final boolean isLand = c.isLand();
                 if (isLand) {
@@ -240,10 +241,9 @@ public final class ValueStateFeatures {
                         evasionPowerSum += power;
                     }
                 }
-            }
-            int commandersInPlay = 0;
-            for (final Card cmd : seat.getCommanders()) {
-                if (cmd.isInZone(ZoneType.Battlefield)) {
+                // Count live battlefield objects directly: Player.getCommanders() retains pre-zone-change
+                // Card references after Command -> Stack -> Battlefield casts create new Card instances.
+                if (c.isCommander()) {
                     commandersInPlay++;
                 }
             }

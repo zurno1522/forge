@@ -47,11 +47,22 @@ scored in-process in pure Java, additive blend inside
    drift), `focalAuroc`/`focalLogLoss` vs baseline reporting, export parity self-checks,
    and `inspect_model.py` sensitivity/sign-warning/deck-win/screen CLI (`7/7` value-pilot
    tests including live Java `ValueModel` parity + `207/207` benchmark tests).
-7. **Next (`F5-E4-T1` v1.1 check):** retrain on the existing 1,273 WSL2 games with
-   `--observer focal --objective binary-focal` (and `--observer focal --objective multiclass`),
-   inspect signs, deck win rates, and validation `focalAuroc`/`focalLogLoss` via
-   `inspect_model.py`, then either run Stage 2 screen-v2 on `VALUE_STATE_V1` or design
-   `VALUE_STATE_V2` residual/deck features before opening Stage 3 (~636 blocks).
+   Focal-only `value-v1-focal-bin.json` on the existing 1,273 WSL2 games reached
+   `focalAuroc = 0.7314`, `focalLogLoss = 0.1503` (baseline `0.1660`), `focalEce = 0.0042`,
+   `0` sign warnings; pod breakdown confirmed Y'shtola `57.0%`, Atarka `28.3%`,
+   Emmara `10.1%`, Doctor/Yasmin `4.6%`.
+7. **`F2-E1-T9` defect fix (complete):** empirical audit of all `44,863` focal snapshots
+   revealed `s{k}_commanders_in_play` was `0` on every row because `Player.getCommanders()`
+   retains pre-zone-change `Card` references after `Command -> Stack -> Battlefield` casts
+   create new `Card` instances (`GameAction.java:207`). Fixed `ValueStateFeatures.extract`
+   to count live battlefield commanders directly via `c.isCommander()` and added a real
+   cast-path + `GameCopier` regression test (`8/8` Java tests, `0` Checkstyle violations,
+   `7/7` Python parity tests).
+8. **Next (`F2-E1-T10` / `F5-E4-T1` decision):** inspect real mid-game snapshots
+   (global turns `20..36`, Rounds 5–9) and decide whether to (a) test `VALUE_STATE_V2`
+   (permutation-invariant opponent aggregates + engine/value-deck features + fixed
+   `commanders_in_play`) with a single clean re-collection, or (b) run Stage 2 screen-v2
+   first with `value-v1-focal-bin.json`.
 
 **F1-E2-T1 complete for optional permanent sacrifice.** The owner selected a reusable design for
 optional choices during resolution, starting with sacrifice. The [ST1 architecture](Optional-Resolution-Choices.md)

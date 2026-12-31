@@ -207,4 +207,48 @@ public class ValueStateFeaturesTest extends FlatMcTestBase {
         Assert.assertEquals(fromP1[idx("s3_commanders_in_play")], 1.0);
         Assert.assertEquals(fromP1[idx("own_exile_playable_count")], 0.0);
     }
+
+    @Test
+    public void castCommanderAcrossZoneChangesAndGameCopyCountsAsInPlay() {
+        final Game g = createFourPlayerCommanderGame();
+        final Player p0 = g.getRegisteredPlayers().get(0);
+        final Player p3 = g.getRegisteredPlayers().get(3);
+
+        // Simulate real casting (Command -> Stack -> Battlefield), which creates a new Card instance
+        // distinct from the pre-cast reference stored in Player.getCommanders().
+        final Card origDoctor = p0.getCommanders().get(0);
+        final Card origYasmin = p0.getCommanders().get(1);
+        final Card origYshtola = p3.getCommanders().get(0);
+
+        final Card docStack = g.getAction().moveToStack(origDoctor, null);
+        final Card docPlay = g.getAction().moveToPlay(docStack, null, null);
+        Assert.assertNotSame(docPlay, origDoctor, "Real cast path should create a new Card instance");
+
+        final Card yasStack = g.getAction().moveToStack(origYasmin, null);
+        g.getAction().moveToPlay(yasStack, null, null);
+
+        final Card yshStack = g.getAction().moveToStack(origYshtola, null);
+        g.getAction().moveToPlay(yshStack, null, null);
+
+        final double[] live = ValueStateFeatures.extract(g, p0);
+        Assert.assertNotNull(live);
+        Assert.assertEquals(live[idx("s0_commanders_in_play")], 2.0,
+                "Both cast partner commanders must be counted on the battlefield");
+        Assert.assertEquals(live[idx("s3_commanders_in_play")], 1.0,
+                "Opponent cast commander must be counted on the battlefield");
+
+        // Verify GameCopier simulation copies preserve live commander counts identically.
+        final GameCopier copier = new GameCopier(g);
+        final Game simGame = copier.makeCopy();
+        final Player simP0 = (Player) copier.find(p0);
+        final double[] copied = ValueStateFeatures.extract(simGame, simP0);
+        Assert.assertNotNull(copied);
+        Assert.assertEquals(copied[idx("s0_commanders_in_play")], 2.0);
+        Assert.assertEquals(copied[idx("s3_commanders_in_play")], 1.0);
+
+        // Removing one commander back to command zone decrements count cleanly.
+        g.getAction().moveTo(ZoneType.Command, docPlay, null, null);
+        final double[] afterBounce = ValueStateFeatures.extract(g, p0);
+        Assert.assertEquals(afterBounce[idx("s0_commanders_in_play")], 1.0);
+    }
 }
