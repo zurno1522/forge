@@ -58,11 +58,28 @@ scored in-process in pure Java, additive blend inside
    to count live battlefield commanders directly via `c.isCommander()` and added a real
    cast-path + `GameCopier` regression test (`8/8` Java tests, `0` Checkstyle violations,
    `7/7` Python parity tests).
-8. **Next (`F2-E1-T10` / `F5-E4-T1` decision):** inspect real mid-game snapshots
-   (global turns `20..36`, Rounds 5–9) and decide whether to (a) test `VALUE_STATE_V2`
-   (permutation-invariant opponent aggregates + engine/value-deck features + fixed
-   `commanders_in_play`) with a single clean re-collection, or (b) run Stage 2 screen-v2
-   first with `value-v1-focal-bin.json`.
+8. **`F2-E1-T10` / `F5-E2-T2` / `F5-E3-T3` (`VALUE_STATE_V2`, complete):**
+   - Extended `ValueStateFeatures` to `VALUE_STATE_V2` (`116` features = `72` V1 prefix +
+     `4 × 7` per-seat combat & non-combat engine trackers [`cmd_casts`, `nonland_mv_sum`,
+     `mana_rocks_dorks`, `noncreature_permanents`, `creatures_with_counters`,
+     `untapped_blocker_power`, `untapped_tap_abilities`] + `16` permutation-invariant
+     opponent & table-relative standing features).
+   - Preserved strict backward compatibility for `VALUE_STATE_V1` (`72`) in `ValueModel`,
+     `schema.py`, `dataset.py`, `train.py`, and `inspect_model.py` (with physically
+     consistent Block-C recomputation during V2 sensitivity sweeps and mixed-contract
+     rejection).
+   - Verified `9/9` Java tests (`ValueStateFeaturesTest` + `ValueModelTest`, including
+     eliminated-player `GameCopier` 116-feature bit-for-bit parity and live V1 + V2
+     Commander search steering), `0` Checkstyle violations, `7/7` Python value-pilot tests
+     (including live Java `ValueModel.class` parity `<= 1e-6` for both V1 and V2), and
+     `207/207` benchmark tests (`skipped=2`).
+9. **Next (`F5-E4-T1` v2 collection & Stage 2 screen-v2):** rebuild on WSL2, collect
+   160 fresh `VALUE_STATE_V2` dev blocks (strictly excluding prior `v1` collection and
+   `screen-v1` plans), train `value-v2-focal-bin.json`, verify `focalAuroc`, `focalLogLoss`,
+   and opponent-threat sensitivity via `inspect_model.py`, and run Stage 2 screen-v2 (`M/MV`)
+   before considering Stage 3 (~636 blocks). *(Note: enabling `FlatMonteCarloPicker.chooseAttack`
+   to let MC+Value compare attacking vs holding tap-ability creatures like Yasmin Khan remains
+   a separate post-v2 experiment.)*
 
 **F1-E2-T1 complete for optional permanent sacrifice.** The owner selected a reusable design for
 optional choices during resolution, starting with sacrifice. The [ST1 architecture](Optional-Resolution-Choices.md)

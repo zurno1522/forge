@@ -81,6 +81,32 @@ eliminating train/serve feature skew.
 
 *(Any change to feature count, order, or definition requires incrementing the contract identifier from `VALUE_STATE_V1` to `VALUE_STATE_V2`.)*
 
+### Contract extension (`VALUE_STATE_V2`, 116 features — `F2-E1-T10`)
+
+`VALUE_STATE_V2` preserves the exact 72 `VALUE_STATE_V1` features at indices `0..71`
+(with `s{k}_commanders_in_play` counted directly from live battlefield `Card.isCommander()`
+objects to avoid stale pre-zone-change references) and appends 44 permitted public features
+balancing combat-centric and non-combat/engine-centric Commander decks:
+
+- **Per-seat combat & non-combat engine summary (`72..99`, 4 seats × 7 features = 28 features):**
+  1. `s{k}_cmd_casts`: total times seat `k` has cast their commander(s) (`[0, 20]`).
+  2. `s{k}_nonland_mv_sum`: total mana value of nonland permanents on battlefield (`[0, 200]`).
+  3. `s{k}_mana_rocks_dorks`: nonland permanents with mana abilities.
+  4. `s{k}_noncreature_permanents`: nonland, noncreature permanents (artifacts, enchantments, planeswalkers, battles).
+  5. `s{k}_creatures_with_counters`: creatures with counters on them.
+  6. `s{k}_untapped_blocker_power`: sum of net power of untapped creatures.
+  7. `s{k}_untapped_tap_abilities`: untapped, non-summoning-sick nonland permanents with a non-mana `{T}` activated ability.
+- **Permutation-invariant opponent & table-relative standing (`100..115`, 16 features, over alive opponents `k ∈ {1, 2, 3}`):**
+  `opp_max_life`, `opp_min_alive_life`, `opp_sum_life`, `opp_max_power`, `opp_sum_power`,
+  `opp_max_evasion_power`, `opp_max_nonland_mv`, `opp_max_noncreature_permanents`,
+  `opp_max_hand_size`, `opp_cmd_in_play_sum`, `s0_life_minus_opp_max`,
+  `s0_power_minus_opp_max`, `s0_nonland_mv_minus_opp_max`, `s0_lands_minus_opp_max`,
+  `s0_hand_minus_opp_max`, and `s0_life_share`.
+
+`ValueModel` and `tools/value-pilot/` support both `VALUE_STATE_V1` (72) and
+`VALUE_STATE_V2` (116) strictly by declared `featureContract`, rejecting mixed-contract
+runs or out-of-range tree splits. `CommanderValueSnapshotWriter` emits `VALUE_STATE_V2`.
+
 ## 3. Training data, supervision objective, and splits (`F5-E3`)
 
 - **Collection source:** ~150–250 fresh **Development** blocks (1,200–2,000 games) on the owner's local WSL2 PC using the frozen Doctor/Yasmin lineup (`H` and `M` arms), with per-slot isolation and immutable receipts.

@@ -9,11 +9,13 @@ import sys
 
 from dataset import load_verified_snapshots, split_by_block
 from schema import (
-    CONTRACT_VERSION,
-    FEATURE_COUNT,
-    FEATURE_NAMES,
+    CONTRACT_VERSION_V1,
+    CONTRACT_VERSION_V2,
     NUM_SEATS,
     SCHEMA_VERSION,
+    V1_FEATURE_COUNT,
+    V2_FEATURE_COUNT,
+    feature_names_for_contract,
     predict_logits,
     softmax,
     validate_model,
@@ -185,6 +187,7 @@ def compute_sample_weights(rows, weight_by_game=False):
 
 def _fit_pure_tree(xs, grads, hess, max_depth, min_samples_leaf, l2_reg, max_thresholds=16):
     """Fit one shallow Newton-step regression tree (pure Python, zero dependencies)."""
+    n_features = len(xs[0])
     feature = []
     threshold = []
     left = []
@@ -207,7 +210,7 @@ def _fit_pure_tree(xs, grads, hess, max_depth, min_samples_leaf, l2_reg, max_thr
         best_gain = 1e-9
         best_feat = -1
         best_thr = 0.0
-        for f_idx in range(FEATURE_COUNT):
+        for f_idx in range(n_features):
             vals = sorted({xs[i][f_idx] for i in indices})
             if len(vals) < 2:
                 continue
@@ -481,13 +484,37 @@ def _fold_binary_platt(model, temp, beta):
     model["temperature"] = 1.0
 
 
-def train_and_export(train_rows, val_rows, *, backend="auto", objective="multiclass",
+def _infer_contract(train_rows, val_rows, explicit=None):
+    if not train_rows or not val_rows:
+        raise ValueError("train_rows and val_rows must both be non-empty")
+    if explicit is not None:
+        contract = explicit
+    elif train_rows[0].get("contract"):
+        contract = train_rows[0]["contract"]
+    else:
+        width = len(train_rows[0]["features"])
+        if width == V2_FEATURE_COUNT:
+            contract = CONTRACT_VERSION_V2
+        elif width == V1_FEATURE_COUNT:
+            contract = CONTRACT_VERSION_V1
+        else:
+            raise ValueError(f"cannot infer feature contract for feature length {width}")
+    expected_names = feature_names_for_contract(contract)
+    expected_len = len(expected_names)
+    for row in (*train_rows, *val_rows):
+        if len(row["features"]) != expected_len:
+            raise ValueError(f"feature length {len(row['features'])} disagrees with {contract} ({expected_len})")
+    return contract, expected_names
+
+
+def train_and_export(train_rows, val_rows, *, contract=None, backend="auto", objective="multiclass",
                      weight_by_game=False, n_estimators=20, max_depth=3,
                      learning_rate=0.1, min_samples_leaf=5, l2_reg=1.0,
                      blend_mode="PROB_CENTERED", blend_weight=400.0,
                      calibrate=True, seed=42, metadata=None):
     if objective not in ("multiclass", "binary-focal"):
         raise ValueError(f"unknown objective: {objective}")
+    resolved_contract, feature_names = _infer_contract(train_rows, val_rows, explicit=contract)
     chosen = resolve_backend(backend)
     train_x = [r["features"] for r in train_rows]
     train_y = [r["target"] for r in train_rows]
@@ -518,8 +545,8 @@ def train_and_export(train_rows, val_rows, *, backend="auto", objective="multicl
 
     model = {
         "schemaVersion": SCHEMA_VERSION,
-        "featureContract": CONTRACT_VERSION,
-        "featureNames": list(FEATURE_NAMES),
+        "featureContract": resolved_contract,
+        "featureNames": list(feature_names),
         "numClasses": NUM_SEATS,
         "temperature": 1.0,
         "blendMode": blend_mode,
@@ -615,6 +642,7 @@ def main():
     model = train_and_export(
         train_rows,
         val_rows,
+        contract=stats["contract"],
         backend=args.backend,
         objective=args.objective,
         weight_by_game=args.weight_by_game,
@@ -639,6 +667,7 @@ def main():
     summary = {
         "output": str(args.output.resolve()),
         "sha256": sha,
+        "featureContract": model["featureContract"],
         "backend": model["training"]["backend"],
         "objective": args.objective,
         "observer": args.observer,

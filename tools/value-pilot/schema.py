@@ -1,15 +1,17 @@
-"""VALUE_STATE_V1 feature schema and VALUE_GBDT_V1 model validation/inference (F5-E3-T1)."""
+"""VALUE_STATE_V1/V2 feature schemas and VALUE_GBDT_V1 model validation/inference (F5-E3-T1/T3)."""
 import json
 import math
 
-CONTRACT_VERSION = "VALUE_STATE_V1"
+CONTRACT_VERSION_V1 = "VALUE_STATE_V1"
+CONTRACT_VERSION_V2 = "VALUE_STATE_V2"
+CONTRACT_VERSION = CONTRACT_VERSION_V2
 SCHEMA_VERSION = "VALUE_GBDT_V1"
 NUM_SEATS = 4
 UNIFORM_FOUR_SEAT_PROB = 0.25
 UNIFORM_FOUR_SEAT_LOGIT = math.log(UNIFORM_FOUR_SEAT_PROB / (1.0 - UNIFORM_FOUR_SEAT_PROB))
 PROB_EPS = 1e-6
 
-_SEAT_SUFFIXES = (
+_SEAT_SUFFIXES_V1 = (
     "in_game",
     "life",
     "max_cmd_dmg_taken",
@@ -26,7 +28,36 @@ _SEAT_SUFFIXES = (
     "commanders_in_play",
 )
 
-FEATURE_NAMES = (
+_SEAT_SUFFIXES_V2_EXTRA = (
+    "cmd_casts",
+    "nonland_mv_sum",
+    "mana_rocks_dorks",
+    "noncreature_permanents",
+    "creatures_with_counters",
+    "untapped_blocker_power",
+    "untapped_tap_abilities",
+)
+
+_RELATIVE_FEATURES_V2 = (
+    "opp_max_life",
+    "opp_min_alive_life",
+    "opp_sum_life",
+    "opp_max_power",
+    "opp_sum_power",
+    "opp_max_evasion_power",
+    "opp_max_nonland_mv",
+    "opp_max_noncreature_permanents",
+    "opp_max_hand_size",
+    "opp_cmd_in_play_sum",
+    "s0_life_minus_opp_max",
+    "s0_power_minus_opp_max",
+    "s0_nonland_mv_minus_opp_max",
+    "s0_lands_minus_opp_max",
+    "s0_hand_minus_opp_max",
+    "s0_life_share",
+)
+
+V1_FEATURE_NAMES = (
     "turn_number",
     "is_own_turn",
     "active_seat_offset",
@@ -43,11 +74,32 @@ FEATURE_NAMES = (
     "own_hand_castable_now",
     "own_exile_visible_count",
     "own_exile_playable_count",
-    *(f"s{k}_{suffix}" for k in range(NUM_SEATS) for suffix in _SEAT_SUFFIXES),
+    *(f"s{k}_{suffix}" for k in range(NUM_SEATS) for suffix in _SEAT_SUFFIXES_V1),
 )
 
-FEATURE_COUNT = len(FEATURE_NAMES)
-assert FEATURE_COUNT == 72
+V2_FEATURE_NAMES = (
+    *V1_FEATURE_NAMES,
+    *(f"s{k}_{suffix}" for k in range(NUM_SEATS) for suffix in _SEAT_SUFFIXES_V2_EXTRA),
+    *_RELATIVE_FEATURES_V2,
+)
+
+FEATURES_BY_CONTRACT = {
+    CONTRACT_VERSION_V1: V1_FEATURE_NAMES,
+    CONTRACT_VERSION_V2: V2_FEATURE_NAMES,
+}
+
+V1_FEATURE_COUNT = len(V1_FEATURE_NAMES)
+V2_FEATURE_COUNT = len(V2_FEATURE_NAMES)
+FEATURE_NAMES = V2_FEATURE_NAMES
+FEATURE_COUNT = V2_FEATURE_COUNT
+assert V1_FEATURE_COUNT == 72
+assert V2_FEATURE_COUNT == 116
+
+
+def feature_names_for_contract(contract):
+    if contract not in FEATURES_BY_CONTRACT:
+        raise ValueError(f"unsupported featureContract: {contract}")
+    return FEATURES_BY_CONTRACT[contract]
 
 
 def unique_fields(pairs):
@@ -69,10 +121,11 @@ def validate_model(model):
         raise ValueError("model must be a JSON object")
     if model.get("schemaVersion") != SCHEMA_VERSION:
         raise ValueError(f"unsupported schemaVersion: {model.get('schemaVersion')}")
-    if model.get("featureContract") != CONTRACT_VERSION:
-        raise ValueError(f"unsupported featureContract: {model.get('featureContract')}")
-    if tuple(model.get("featureNames", ())) != FEATURE_NAMES:
-        raise ValueError("featureNames disagree with VALUE_STATE_V1")
+    contract = model.get("featureContract")
+    expected_names = feature_names_for_contract(contract)
+    expected_count = len(expected_names)
+    if tuple(model.get("featureNames", ())) != expected_names:
+        raise ValueError(f"featureNames disagree with {contract}")
     if model.get("numClasses") != NUM_SEATS:
         raise ValueError(f"expected numClasses=4, got {model.get('numClasses')}")
     temp = model.get("temperature")
@@ -103,7 +156,7 @@ def validate_model(model):
             if not math.isfinite(t_val) or not math.isfinite(v_val):
                 raise ValueError(f"trees[{idx}] contains non-finite value")
             if f_idx >= 0:
-                if not 0 <= f_idx < FEATURE_COUNT or not (0 <= l_idx < n and 0 <= r_idx < n):
+                if not 0 <= f_idx < expected_count or not (0 <= l_idx < n and 0 <= r_idx < n):
                     raise ValueError(f"trees[{idx}] invalid split index")
     return model
 

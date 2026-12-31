@@ -1,10 +1,11 @@
-# Forge Commander Position-Value Pilot (`F5-E3-T1` / `VALUE_STATE_V1`)
+# Forge Commander Position-Value Pilot (`F5-E3` / `VALUE_STATE_V2`)
 
-Offline 4-seat softmax GBDT training, temperature calibration, and `VALUE_GBDT_V1`
-JSON export for `FlatMonteCarloPicker.scorePosition`.
+Offline 4-seat softmax and binary-focal GBDT training, calibration, inspection, and
+`VALUE_GBDT_V1` JSON export for `FlatMonteCarloPicker.scorePosition` (`VALUE_STATE_V2`
+116 features, with full backward compatibility for `VALUE_STATE_V1` 72-feature checkpoints).
 
 See [Pilot-Charter-Value-Estimator-V1.md](../../docs/Development/learning/Pilot-Charter-Value-Estimator-V1.md)
-for the feature contract, blend formula, fallback guarantees, and two-stage F4 thresholds.
+for the feature contracts, blend formula, fallback guarantees, and two-stage F4 thresholds.
 
 ## 1. Build & run tests (including live Java-vs-Python parity)
 

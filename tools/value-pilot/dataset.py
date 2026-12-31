@@ -1,9 +1,9 @@
-"""Load and verify MAIN2 VALUE_STATE_V1 snapshots joined strictly against parent receipts (F5-E3-T1)."""
+"""Load and verify MAIN2 VALUE_STATE_V1/V2 snapshots joined strictly against parent receipts (F5-E3-T1/T3)."""
 import hashlib
 import json
 from pathlib import Path
 
-from schema import CONTRACT_VERSION, FEATURE_COUNT, NUM_SEATS, load_json, unique_fields
+from schema import FEATURES_BY_CONTRACT, NUM_SEATS, load_json, unique_fields
 
 
 def block_split(block_id, val_fraction=0.20, salt="VALUE_PILOT_V1"):
@@ -17,11 +17,11 @@ def block_split(block_id, val_fraction=0.20, salt="VALUE_PILOT_V1"):
 
 def load_verified_snapshots(run_dirs, *, arms="all", observer="all"):
     """
-    Collect eligible VALUE_STATE_V1 rows from one or more campaign/run directories.
+    Collect eligible VALUE_STATE_V1 or VALUE_STATE_V2 rows from one or more campaign/run directories.
 
     Only slots whose immutable parent `attempt.json` has status=="NORMAL" and outcome=="WIN"
     with a valid single winnerSeat (1..4) are admitted. Timeouts, errors, draws, and unverified
-    directories are strictly excluded.
+    directories are strictly excluded. All admitted snapshots must share one feature contract.
 
     When observer=="focal", only rows recorded from the slot's focal seat (rotation + 1 in
     COMMANDER_SCHEDULE_V1) are kept, eliminating cross-deck confounding in asymmetric pods.
@@ -31,7 +31,8 @@ def load_verified_snapshots(run_dirs, *, arms="all", observer="all"):
     if observer not in ("all", "focal"):
         raise ValueError("observer must be 'all' or 'focal'")
     rows = []
-    stats = {"admitted_games": 0, "skipped_non_normal": 0, "skipped_draws": 0,
+    detected_contract = None
+    stats = {"contract": None, "admitted_games": 0, "skipped_non_normal": 0, "skipped_draws": 0,
              "skipped_missing_snapshots": 0, "skipped_arm_filter": 0,
              "skipped_non_focal_rows": 0, "rows": 0}
     seen_keys = set()
@@ -81,13 +82,22 @@ def load_verified_snapshots(run_dirs, *, arms="all", observer="all"):
                     if not raw.strip():
                         continue
                     rec = json.loads(raw, object_pairs_hook=unique_fields)
-                    if (rec.get("version") != CONTRACT_VERSION
-                            or rec.get("planDigest") != plan_digest
-                            or rec.get("slot") != slot_id):
+                    rec_ver = rec.get("version")
+                    if rec_ver not in FEATURES_BY_CONTRACT:
+                        raise ValueError(f"unsupported snapshot contract {rec_ver} at {snap_path}:{line_no}")
+                    if detected_contract is None:
+                        detected_contract = rec_ver
+                        stats["contract"] = detected_contract
+                    elif rec_ver != detected_contract:
+                        raise ValueError(
+                            f"mixed snapshot contracts ({detected_contract} vs {rec_ver}) at {snap_path}:{line_no}"
+                        )
+                    if rec.get("planDigest") != plan_digest or rec.get("slot") != slot_id:
                         raise ValueError(f"snapshot provenance mismatch at {snap_path}:{line_no}")
                     feats = rec.get("features")
                     rel = rec.get("relativeSeats")
-                    if (not isinstance(feats, list) or len(feats) != FEATURE_COUNT
+                    expected_len = len(FEATURES_BY_CONTRACT[detected_contract])
+                    if (not isinstance(feats, list) or len(feats) != expected_len
                             or not isinstance(rel, list) or len(rel) != NUM_SEATS
                             or sorted(rel) != [1, 2, 3, 4]):
                         raise ValueError(f"invalid snapshot payload at {snap_path}:{line_no}")
@@ -97,6 +107,7 @@ def load_verified_snapshots(run_dirs, *, arms="all", observer="all"):
                         continue
                     target = rel.index(winner_seat)
                     rows.append({
+                        "contract": detected_contract,
                         "block_id": block_id,
                         "game_id": game_id,
                         "plan_digest": plan_digest,

@@ -59,6 +59,8 @@ public final class ValueModel {
         }
     }
 
+    private final String featureContract;
+    private final int featureCount;
     private final int numClasses;
     private final double temperature;
     private final BlendMode blendMode;
@@ -69,8 +71,11 @@ public final class ValueModel {
     private final AtomicLong fallbackUnsupported = new AtomicLong();
     private final AtomicLong fallbackErrors = new AtomicLong();
 
-    private ValueModel(final int numClasses, final double temperature, final BlendMode blendMode,
-                       final double blendWeight, final double[] baseScores, final Tree[] trees) {
+    private ValueModel(final String featureContract, final int featureCount, final int numClasses,
+                       final double temperature, final BlendMode blendMode, final double blendWeight,
+                       final double[] baseScores, final Tree[] trees) {
+        this.featureContract = featureContract;
+        this.featureCount = featureCount;
         this.numClasses = numClasses;
         this.temperature = temperature;
         this.blendMode = blendMode;
@@ -104,16 +109,15 @@ public final class ValueModel {
             throw new IllegalArgumentException("Unsupported schemaVersion: " + schema);
         }
         final String contract = requireString(root, "featureContract");
-        if (!ValueStateFeatures.CONTRACT_VERSION.equals(contract)) {
-            throw new IllegalArgumentException("Unsupported featureContract: " + contract);
-        }
+        final List<String> expectedNames = ValueStateFeatures.featureNamesForContract(contract);
+        final int expectedCount = expectedNames.size();
         final List<Object> names = requireArray(root, "featureNames");
-        if (names.size() != ValueStateFeatures.FEATURE_COUNT) {
-            throw new IllegalArgumentException("featureNames length mismatch: " + names.size());
+        if (names.size() != expectedCount) {
+            throw new IllegalArgumentException("featureNames length mismatch for " + contract + ": " + names.size());
         }
         for (int i = 0; i < names.size(); i++) {
             final String actual = requireStringValue(names.get(i), "featureNames[" + i + "]");
-            final String expected = ValueStateFeatures.FEATURE_NAMES.get(i);
+            final String expected = expectedNames.get(i);
             if (!expected.equals(actual)) {
                 throw new IllegalArgumentException("featureNames[" + i + "] expected " + expected + " got " + actual);
             }
@@ -144,12 +148,13 @@ public final class ValueModel {
         final List<Object> rawTrees = requireArray(root, "trees");
         final Tree[] trees = new Tree[rawTrees.size()];
         for (int t = 0; t < rawTrees.size(); t++) {
-            trees[t] = parseTree(requireObject(rawTrees.get(t), "trees[" + t + "]"), numClasses, t);
+            trees[t] = parseTree(requireObject(rawTrees.get(t), "trees[" + t + "]"), numClasses, expectedCount, t);
         }
-        return new ValueModel(numClasses, temperature, blendMode, blendWeight, baseScores, trees);
+        return new ValueModel(contract, expectedCount, numClasses, temperature, blendMode, blendWeight, baseScores, trees);
     }
 
-    private static Tree parseTree(final Map<String, Object> obj, final int numClasses, final int treeIndex) {
+    private static Tree parseTree(final Map<String, Object> obj, final int numClasses,
+                                  final int featureCount, final int treeIndex) {
         final int classIndex = requireInt(obj, "classIndex");
         if (classIndex < 0 || classIndex >= numClasses) {
             throw new IllegalArgumentException("trees[" + treeIndex + "].classIndex out of range: " + classIndex);
@@ -164,12 +169,12 @@ public final class ValueModel {
             throw new IllegalArgumentException("trees[" + treeIndex + "] node arrays must be non-empty and equal length");
         }
         final int[] state = new int[n]; // 0=unvisited, 1=visiting, 2=visited
-        validateAcyclic(0, feature, left, right, state, treeIndex);
+        validateAcyclic(0, feature, left, right, state, featureCount, treeIndex);
         return new Tree(classIndex, feature, threshold, left, right, value);
     }
 
     private static void validateAcyclic(final int node, final int[] feature, final int[] left, final int[] right,
-                                        final int[] state, final int treeIndex) {
+                                        final int[] state, final int featureCount, final int treeIndex) {
         if (node < 0 || node >= feature.length) {
             throw new IllegalArgumentException("trees[" + treeIndex + "] node index out of range: " + node);
         }
@@ -182,13 +187,21 @@ public final class ValueModel {
         state[node] = 1;
         final int feat = feature[node];
         if (feat >= 0) {
-            if (feat >= ValueStateFeatures.FEATURE_COUNT) {
+            if (feat >= featureCount) {
                 throw new IllegalArgumentException("trees[" + treeIndex + "] feature out of range: " + feat);
             }
-            validateAcyclic(left[node], feature, left, right, state, treeIndex);
-            validateAcyclic(right[node], feature, left, right, state, treeIndex);
+            validateAcyclic(left[node], feature, left, right, state, featureCount, treeIndex);
+            validateAcyclic(right[node], feature, left, right, state, featureCount, treeIndex);
         }
         state[node] = 2;
+    }
+
+    public String getFeatureContract() {
+        return featureContract;
+    }
+
+    public int getFeatureCount() {
+        return featureCount;
     }
 
     public double getBlendWeight() {
@@ -219,10 +232,10 @@ public final class ValueModel {
         return fallbackErrors.get();
     }
 
-    /** Computes calibrated 4-seat win probabilities {@code [p0, p1, p2, p3]} from a 72-element feature vector. */
+    /** Computes calibrated 4-seat win probabilities {@code [p0, p1, p2, p3]} from a contract-sized feature vector. */
     public double[] predictProbabilities(final double[] features) {
-        if (features == null || features.length != ValueStateFeatures.FEATURE_COUNT) {
-            throw new IllegalArgumentException("Expected " + ValueStateFeatures.FEATURE_COUNT + " features");
+        if (features == null || features.length != featureCount) {
+            throw new IllegalArgumentException("Expected " + featureCount + " features for " + featureContract);
         }
         final double[] logits = new double[numClasses];
         System.arraycopy(baseScores, 0, logits, 0, numClasses);
@@ -280,7 +293,7 @@ public final class ValueModel {
             return 0L;
         }
         try {
-            final double[] features = ValueStateFeatures.extract(simGame, simAi);
+            final double[] features = ValueStateFeatures.extractForContract(featureContract, simGame, simAi);
             if (features == null) {
                 fallbackUnsupported.incrementAndGet();
                 return 0L;

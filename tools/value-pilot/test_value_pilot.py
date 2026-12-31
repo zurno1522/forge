@@ -10,8 +10,14 @@ import unittest
 from dataset import load_verified_snapshots, split_by_block
 from schema import (
     CONTRACT_VERSION,
+    CONTRACT_VERSION_V1,
+    CONTRACT_VERSION_V2,
     FEATURE_COUNT,
     FEATURE_NAMES,
+    V1_FEATURE_COUNT,
+    V1_FEATURE_NAMES,
+    V2_FEATURE_COUNT,
+    V2_FEATURE_NAMES,
     delta_from_probabilities,
     predict_probabilities,
     validate_model,
@@ -21,8 +27,11 @@ from train import train_and_export, write_checkpoint
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
-def _make_feature_row(rng, winning_rel_seat):
-    feats = [0.0] * FEATURE_COUNT
+def _make_feature_row(rng, winning_rel_seat, contract=CONTRACT_VERSION_V2):
+    from inspect_model import recompute_v2_derived
+
+    n = V2_FEATURE_COUNT if contract == CONTRACT_VERSION_V2 else V1_FEATURE_COUNT
+    feats = [0.0] * n
     feats[0] = float(rng.randint(2, 18))  # turn_number
     feats[1] = float(rng.randint(0, 1))   # is_own_turn
     feats[3] = 3.0                        # phase_code = MAIN2
@@ -40,16 +49,36 @@ def _make_feature_row(rng, winning_rel_seat):
         feats[base + 10] = 4.0 + (10.0 if k == winning_rel_seat else 0.0) + rng.uniform(-3.0, 3.0)
         feats[base + 11] = feats[base + 10]
         feats[base + 13] = 1.0 if k == winning_rel_seat else float(rng.randint(0, 1))
+        if contract == CONTRACT_VERSION_V2:
+            v2_base = 72 + 7 * k
+            feats[v2_base] = float(rng.randint(0, 3))
+            feats[v2_base + 1] = 6.0 + (8.0 if k == winning_rel_seat else 0.0)
+            feats[v2_base + 2] = float(rng.randint(0, 3))
+            feats[v2_base + 3] = 1.0 + (2.0 if k == winning_rel_seat else 0.0)
+            feats[v2_base + 4] = 1.0 if k == winning_rel_seat else 0.0
+            feats[v2_base + 5] = feats[base + 10] * 0.5
+            feats[v2_base + 6] = 1.0 if k == winning_rel_seat else 0.0
+    if contract == CONTRACT_VERSION_V2:
+        recompute_v2_derived(feats)
     return feats
 
 
 class ValuePilotTest(unittest.TestCase):
     def test_feature_names_match_java_contract_verbatim(self):
+        from schema import _SEAT_SUFFIXES_V1, _SEAT_SUFFIXES_V2_EXTRA
+
         java_src = (REPO_ROOT / "forge-ai/src/main/java/forge/ai/simulation/ValueStateFeatures.java").read_text()
-        for name in FEATURE_NAMES[:16]:
+        for name in V1_FEATURE_NAMES[:16]:
             self.assertIn(f'names.add("{name}")', java_src)
-        self.assertEqual(len(FEATURE_NAMES), 72)
-        self.assertEqual(len(set(FEATURE_NAMES)), 72)
+        for suffix in (*_SEAT_SUFFIXES_V1, *_SEAT_SUFFIXES_V2_EXTRA):
+            self.assertIn(f'"{suffix}"', java_src)
+        for name in V2_FEATURE_NAMES[100:]:
+            self.assertIn(f'names.add("{name}")', java_src)
+        self.assertEqual(len(V1_FEATURE_NAMES), 72)
+        self.assertEqual(len(set(V1_FEATURE_NAMES)), 72)
+        self.assertEqual(len(V2_FEATURE_NAMES), 116)
+        self.assertEqual(len(set(V2_FEATURE_NAMES)), 116)
+        self.assertEqual(V2_FEATURE_NAMES[:72], V1_FEATURE_NAMES)
 
     def test_verified_snapshot_ingestion_excludes_non_normal_and_splits_by_block(self):
         rng = random.Random(7)
@@ -98,6 +127,7 @@ class ValuePilotTest(unittest.TestCase):
                 (slot_dir / "value-snapshots.jsonl").write_text("\n".join(lines) + "\n")
 
             rows, stats = load_verified_snapshots([root], arms="all")
+            self.assertEqual(stats["contract"], CONTRACT_VERSION_V2)
             self.assertEqual(stats["admitted_games"], 4)
             self.assertEqual(stats["skipped_non_normal"], 2)
             self.assertEqual(stats["skipped_draws"], 1)
@@ -120,19 +150,30 @@ class ValuePilotTest(unittest.TestCase):
             self.assertTrue(train_blocks and val_blocks)
             self.assertTrue(train_blocks.isdisjoint(val_blocks))
 
-    def test_pure_gbdt_training_calibration_and_live_java_parity(self):
-        rng = random.Random(2026)
-        rows = []
-        for block in range(10):
-            for _ in range(16):
-                target = rng.randint(0, 3)
-                rows.append({
-                    "block_id": f"plan:{block}",
-                    "features": _make_feature_row(rng, target),
-                    "target": target,
-                })
-        train_rows, val_rows, _ = split_by_block(rows, val_fraction=0.25)
+            # Mixing V1 and V2 snapshots in one ingestion call must fail loudly.
+            v1_dir = root / plan_digest / "4/0/candidate"
+            v1_dir.mkdir(parents=True)
+            (v1_dir / "attempt.json").write_text(json.dumps({
+                "version": "COMMANDER_ATTEMPT_V1",
+                "planDigest": plan_digest,
+                "result": {"id": "4/0/candidate", "status": "NORMAL", "outcome": "WIN",
+                           "winnerSeat": 1, "startingSeat": 1},
+            }))
+            (v1_dir / "value-snapshots.jsonl").write_text(json.dumps({
+                "version": CONTRACT_VERSION_V1,
+                "planDigest": plan_digest,
+                "slot": "4/0/candidate",
+                "seed": 456,
+                "turn": 5,
+                "activeSeat": 1,
+                "observerSeat": 1,
+                "relativeSeats": [1, 2, 3, 4],
+                "features": _make_feature_row(rng, 0, contract=CONTRACT_VERSION_V1),
+            }) + "\n")
+            with self.assertRaisesRegex(ValueError, "mixed snapshot contracts"):
+                load_verified_snapshots([root], arms="all")
 
+    def test_pure_gbdt_training_calibration_and_live_java_parity(self):
         ai_classes = REPO_ROOT / "forge-ai/target/classes"
         if not (ai_classes / "forge/ai/simulation/ValueModel.class").is_file():
             self.skipTest("forge-ai classes not compiled yet")
@@ -142,56 +183,71 @@ class ValuePilotTest(unittest.TestCase):
             "forge-core/target/classes",
         ))
 
-        for blend_mode in ("PROB_CENTERED", "LOGIT_CENTERED"):
-            model = train_and_export(
-                train_rows,
-                val_rows,
-                backend="pure",
-                n_estimators=10,
-                max_depth=3,
-                learning_rate=0.15,
-                min_samples_leaf=4,
-                l2_reg=1.0,
-                blend_mode=blend_mode,
-                blend_weight=400.0,
-                calibrate=True,
-            )
-            validate_model(model)
-            val_loss = model["training"]["valMetricsCalibrated"]["logLoss"]
-            # Must substantially beat uniform 4-seat baseline ln(4) ≈ 1.386
-            self.assertLess(val_loss, math.log(4.0) - 0.3)
+        for contract in (CONTRACT_VERSION_V2, CONTRACT_VERSION_V1):
+            rng = random.Random(2026)
+            rows = []
+            for block in range(10):
+                for _ in range(16):
+                    target = rng.randint(0, 3)
+                    rows.append({
+                        "contract": contract,
+                        "block_id": f"plan:{block}",
+                        "features": _make_feature_row(rng, target, contract=contract),
+                        "target": target,
+                    })
+            train_rows, val_rows, _ = split_by_block(rows, val_fraction=0.25)
 
-            with tempfile.TemporaryDirectory() as tmp:
-                model_path = Path(tmp) / "model.json"
-                vectors_path = Path(tmp) / "vectors.jsonl"
-                write_checkpoint(model, model_path)
-                test_vectors = [r["features"] for r in val_rows[:25]]
-                vectors_path.write_text(
-                    "\n".join(json.dumps({"features": v}) for v in test_vectors) + "\n",
-                    encoding="utf-8",
+            for blend_mode in ("PROB_CENTERED", "LOGIT_CENTERED"):
+                model = train_and_export(
+                    train_rows,
+                    val_rows,
+                    backend="pure",
+                    n_estimators=8,
+                    max_depth=3,
+                    learning_rate=0.15,
+                    min_samples_leaf=4,
+                    l2_reg=1.0,
+                    blend_mode=blend_mode,
+                    blend_weight=400.0,
+                    calibrate=True,
                 )
-                proc = subprocess.run(
-                    ["java", "-cp", cp, "forge.ai.simulation.ValueModel",
-                     str(model_path), str(vectors_path)],
-                    capture_output=True,
-                    text=True,
-                    timeout=30,
-                )
-                self.assertEqual(proc.returncode, 0, proc.stderr)
-                java_lines = [json.loads(line) for line in proc.stdout.splitlines() if line.strip()]
-                self.assertEqual(len(java_lines), len(test_vectors))
-                for vec, java_out in zip(test_vectors, java_lines):
-                    py_probs = predict_probabilities(model, vec)
-                    py_delta = delta_from_probabilities(model, py_probs)
-                    for c in range(4):
-                        self.assertAlmostEqual(
-                            java_out["probs"][c], py_probs[c], delta=1e-6,
-                            msg=f"Java/Python probability mismatch on class {c} ({blend_mode})",
-                        )
-                    self.assertEqual(
-                        java_out["delta"], py_delta,
-                        msg=f"Java/Python residual delta mismatch ({blend_mode})",
+                validate_model(model)
+                self.assertEqual(model["featureContract"], contract)
+                val_loss = model["training"]["valMetricsCalibrated"]["logLoss"]
+                # Must substantially beat uniform 4-seat baseline ln(4) ≈ 1.386
+                self.assertLess(val_loss, math.log(4.0) - 0.3)
+
+                with tempfile.TemporaryDirectory() as tmp:
+                    model_path = Path(tmp) / "model.json"
+                    vectors_path = Path(tmp) / "vectors.jsonl"
+                    write_checkpoint(model, model_path)
+                    test_vectors = [r["features"] for r in val_rows[:25]]
+                    vectors_path.write_text(
+                        "\n".join(json.dumps({"features": v}) for v in test_vectors) + "\n",
+                        encoding="utf-8",
                     )
+                    proc = subprocess.run(
+                        ["java", "-cp", cp, "forge.ai.simulation.ValueModel",
+                         str(model_path), str(vectors_path)],
+                        capture_output=True,
+                        text=True,
+                        timeout=30,
+                    )
+                    self.assertEqual(proc.returncode, 0, proc.stderr)
+                    java_lines = [json.loads(line) for line in proc.stdout.splitlines() if line.strip()]
+                    self.assertEqual(len(java_lines), len(test_vectors))
+                    for vec, java_out in zip(test_vectors, java_lines):
+                        py_probs = predict_probabilities(model, vec)
+                        py_delta = delta_from_probabilities(model, py_probs)
+                        for c in range(4):
+                            self.assertAlmostEqual(
+                                java_out["probs"][c], py_probs[c], delta=1e-6,
+                                msg=f"Java/Python probability mismatch on class {c} ({contract}/{blend_mode})",
+                            )
+                        self.assertEqual(
+                            java_out["delta"], py_delta,
+                            msg=f"Java/Python residual delta mismatch ({contract}/{blend_mode})",
+                        )
 
     def test_prepare_pilot_samples_disjoint_seeds_and_excludes_prior_plans(self):
         from prepare_pilot_run import gather_excluded_seeds, sample_blocks

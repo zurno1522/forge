@@ -167,7 +167,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="new output directory for plan.json and config.json")
     mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--collect", action="store_true", help="prepare fresh H/M blocks with MAIN2 VALUE_STATE_V1 snapshots")
+    mode.add_argument("--collect", action="store_true", help="prepare fresh H/M blocks with MAIN2 VALUE_STATE_V2 snapshots")
     mode.add_argument("--evaluate", action="store_true", help="prepare fresh M/MV blocks comparing Frozen MC vs MC+Value")
     parser.add_argument("--blocks", type=int, required=True, help="number of 8-game blocks to sample")
     parser.add_argument("--value-model", type=Path, help="validated VALUE_GBDT_V1 JSON path (required with --evaluate)")

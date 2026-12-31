@@ -19,7 +19,7 @@ import forge.game.phase.PhaseType;
 import forge.game.player.Player;
 
 /**
- * Opt-in {@code MAIN2} {@code VALUE_STATE_V1} snapshot writer for Commander benchmark runs (F2-E1-T9).
+ * Opt-in {@code MAIN2} {@code VALUE_STATE_V2} snapshot writer for Commander benchmark runs (F2-E1-T9 / F2-E1-T10).
  *
  * <p>Disabled unless {@code -Dforge.benchmark.valueSnapshots=true} is set. Writes one compact JSONL
  * record per alive seat on each turn's {@link PhaseType#MAIN2} entry using {@link ValueStateFeatures}

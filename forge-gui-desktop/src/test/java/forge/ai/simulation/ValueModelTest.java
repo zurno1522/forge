@@ -38,18 +38,19 @@ import forge.util.MyRandom;
  * games or corrupt files, zero-weight baseline parity, and live 4-player Commander search steering.
  */
 public class ValueModelTest extends FlatMcTestBase {
-    private static String featureNamesJson() {
-        return ValueStateFeatures.FEATURE_NAMES.stream()
+    private static String featureNamesJson(final String contract) {
+        return ValueStateFeatures.featureNamesForContract(contract).stream()
                 .map(n -> "\"" + n + "\"")
                 .collect(Collectors.joining(",", "[", "]"));
     }
 
-    private static String modelJson(final String blendMode, final double blendWeight, final double temperature,
-                                    final int splitFeature, final double threshold, final double lowVal, final double highVal) {
+    private static String modelJson(final String contract, final String blendMode, final double blendWeight,
+                                    final double temperature, final int splitFeature, final double threshold,
+                                    final double lowVal, final double highVal) {
         return "{"
                 + "\"schemaVersion\":\"VALUE_GBDT_V1\","
-                + "\"featureContract\":\"VALUE_STATE_V1\","
-                + "\"featureNames\":" + featureNamesJson() + ","
+                + "\"featureContract\":\"" + contract + "\","
+                + "\"featureNames\":" + featureNamesJson(contract) + ","
                 + "\"numClasses\":4,"
                 + "\"temperature\":" + temperature + ","
                 + "\"blendMode\":\"" + blendMode + "\","
@@ -63,6 +64,12 @@ public class ValueModelTest extends FlatMcTestBase {
                 + "\"right\":[2,-1,-1],"
                 + "\"value\":[0.0," + lowVal + "," + highVal + "]"
                 + "}]}";
+    }
+
+    private static String modelJson(final String blendMode, final double blendWeight, final double temperature,
+                                    final int splitFeature, final double threshold, final double lowVal, final double highVal) {
+        return modelJson(ValueStateFeatures.CONTRACT_VERSION_V2, blendMode, blendWeight, temperature,
+                splitFeature, threshold, lowVal, highVal);
     }
 
     private Game createFourPlayerCommanderGame() {
@@ -110,6 +117,8 @@ public class ValueModelTest extends FlatMcTestBase {
         final int powerIdx = ValueStateFeatures.FEATURE_NAMES.indexOf("s0_creature_power_sum");
         final ValueModel probModel = ValueModel.parseJson(
                 modelJson("PROB_CENTERED", 1000.0, 2.0, powerIdx, 3.0, -1.0, 2.0));
+        Assert.assertEquals(probModel.getFeatureContract(), ValueStateFeatures.CONTRACT_VERSION_V2);
+        Assert.assertEquals(probModel.getFeatureCount(), 116);
         final double[] low = new double[ValueStateFeatures.FEATURE_COUNT];
         low[powerIdx] = 2.0;
         final double[] high = new double[ValueStateFeatures.FEATURE_COUNT];
@@ -128,35 +137,48 @@ public class ValueModelTest extends FlatMcTestBase {
         Assert.assertTrue(probsLow[0] < 0.25);
         Assert.assertTrue(probModel.deltaFromProbabilities(probsLow) < 0L);
 
-        // LOGIT_CENTERED mode
-        final ValueModel logitModel = ValueModel.parseJson(
-                modelJson("LOGIT_CENTERED", 200.0, 1.0, powerIdx, 3.0, 0.0, 1.5));
-        final double[] pLogit = logitModel.predictProbabilities(high);
+        // LOGIT_CENTERED mode on backward-compatible V1 checkpoint
+        final ValueModel v1Logit = ValueModel.parseJson(
+                modelJson(ValueStateFeatures.CONTRACT_VERSION_V1, "LOGIT_CENTERED", 200.0, 1.0, powerIdx, 3.0, 0.0, 1.5));
+        Assert.assertEquals(v1Logit.getFeatureContract(), ValueStateFeatures.CONTRACT_VERSION_V1);
+        Assert.assertEquals(v1Logit.getFeatureCount(), 72);
+        final double[] highV1 = new double[ValueStateFeatures.V1_FEATURE_COUNT];
+        highV1[powerIdx] = 5.0;
+        final double[] pLogit = v1Logit.predictProbabilities(highV1);
         final double expectedDelta = Math.round(200.0 * (Math.log(pLogit[0] / (1.0 - pLogit[0]))
                 - Math.log(0.25 / 0.75)));
-        Assert.assertEquals(logitModel.deltaFromProbabilities(pLogit), (long) expectedDelta);
+        Assert.assertEquals(v1Logit.deltaFromProbabilities(pLogit), (long) expectedDelta);
     }
 
     @Test
     public void strictLoaderRejectsCorruptOrMismatchedModelsAndTryLoadFallsBack() throws Exception {
-        final String valid = modelJson("PROB_CENTERED", 100.0, 1.0, 0, 1.0, 0.0, 0.5);
+        final String validV2 = modelJson("PROB_CENTERED", 100.0, 1.0, 0, 1.0, 0.0, 0.5);
+        final String validV1 = modelJson(ValueStateFeatures.CONTRACT_VERSION_V1, "PROB_CENTERED", 100.0, 1.0, 0, 1.0, 0.0, 0.5);
         // Wrong schema version
         Assert.expectThrows(IllegalArgumentException.class,
-                () -> ValueModel.parseJson(valid.replace("VALUE_GBDT_V1", "VALUE_GBDT_V9")));
-        // Wrong feature contract
+                () -> ValueModel.parseJson(validV2.replace("VALUE_GBDT_V1", "VALUE_GBDT_V9")));
+        // Unsupported feature contract
         Assert.expectThrows(IllegalArgumentException.class,
-                () -> ValueModel.parseJson(valid.replace("VALUE_STATE_V1", "VALUE_STATE_V2")));
+                () -> ValueModel.parseJson(validV2.replace("VALUE_STATE_V2", "VALUE_STATE_V9")));
+        // Contract/feature-list length mismatch (V1 names under V2 header and vice versa)
+        Assert.expectThrows(IllegalArgumentException.class,
+                () -> ValueModel.parseJson(validV1.replace("VALUE_STATE_V1", "VALUE_STATE_V2")));
+        Assert.expectThrows(IllegalArgumentException.class,
+                () -> ValueModel.parseJson(validV2.replace("VALUE_STATE_V2", "VALUE_STATE_V1")));
+        // Tree split feature index out of range for V1 (index 72 is V2-only)
+        Assert.expectThrows(IllegalArgumentException.class,
+                () -> ValueModel.parseJson(modelJson(ValueStateFeatures.CONTRACT_VERSION_V1, "PROB_CENTERED", 100.0, 1.0, 72, 1.0, 0.0, 0.5)));
         // Wrong feature name
         Assert.expectThrows(IllegalArgumentException.class,
-                () -> ValueModel.parseJson(valid.replace("turn_number", "wrong_feature")));
+                () -> ValueModel.parseJson(validV2.replace("turn_number", "wrong_feature")));
         // Non-positive temperature
         Assert.expectThrows(IllegalArgumentException.class,
                 () -> ValueModel.parseJson(modelJson("PROB_CENTERED", 100.0, 0.0, 0, 1.0, 0.0, 0.5)));
         // Duplicate JSON key
         Assert.expectThrows(IllegalArgumentException.class,
-                () -> ValueModel.parseJson(valid.replace("\"numClasses\":4,", "\"numClasses\":4,\"numClasses\":4,")));
+                () -> ValueModel.parseJson(validV2.replace("\"numClasses\":4,", "\"numClasses\":4,\"numClasses\":4,")));
         // Cyclic tree
-        final String cyclic = valid.replace("\"left\":[1,-1,-1]", "\"left\":[0,-1,-1]");
+        final String cyclic = validV2.replace("\"left\":[1,-1,-1]", "\"left\":[0,-1,-1]");
         Assert.expectThrows(IllegalArgumentException.class, () -> ValueModel.parseJson(cyclic));
 
         // tryLoad returns null for missing or corrupt files instead of throwing.
@@ -180,17 +202,22 @@ public class ValueModelTest extends FlatMcTestBase {
     @Test(timeOut = 240_000)
     public void zeroBlendWeightMatchesFrozenBaselineAndPositiveWeightSteersCommanderDecision() {
         final int nonlandPermIdx = ValueStateFeatures.FEATURE_NAMES.indexOf("s0_nonland_permanents");
-        final int creatureCountIdx = ValueStateFeatures.FEATURE_NAMES.indexOf("s0_creature_count");
+        final int untappedBlockerIdx = ValueStateFeatures.V2_FEATURE_NAMES.indexOf("s0_untapped_blocker_power");
+        final int creatureCountIdx = ValueStateFeatures.V1_FEATURE_NAMES.indexOf("s0_creature_count");
         final ValueModel zeroModel = ValueModel.parseJson(
                 modelJson("PROB_CENTERED", 0.0, 1.0, nonlandPermIdx, 0.5, -2.0, 2.0));
-        // Strongly reward putting a creature on board (Grizzly Bears) over mana rock (Arcane Signet):
-        // split on s0_creature_count <= 0.5 -> low (-3.0) when no creature, high (+3.0) when creature played.
-        final ValueModel steerModel = ValueModel.parseJson(
-                modelJson("PROB_CENTERED", 4000.0, 1.0, creatureCountIdx, 0.5, -3.0, 3.0));
+        // V2 model splitting on V2-only feature s0_untapped_blocker_power (>0.5 => Grizzly Bears over Arcane Signet)
+        final ValueModel steerV2 = ValueModel.parseJson(
+                modelJson(ValueStateFeatures.CONTRACT_VERSION_V2, "PROB_CENTERED", 4000.0, 1.0,
+                        untappedBlockerIdx, 0.5, -3.0, 3.0));
+        // Backward-compatible V1 model splitting on s0_creature_count (>0.5 => Grizzly Bears over Arcane Signet)
+        final ValueModel steerV1 = ValueModel.parseJson(
+                modelJson(ValueStateFeatures.CONTRACT_VERSION_V1, "PROB_CENTERED", 4000.0, 1.0,
+                        creatureCountIdx, 0.5, -3.0, 3.0));
 
-        final List<String> baselineChoice = new ArrayList<>();
+        final List<String> choices = new ArrayList<>();
         final List<Long> nextDraws = new ArrayList<>();
-        for (final ValueModel candidateModel : new ValueModel[] {null, zeroModel, steerModel}) {
+        for (final ValueModel candidateModel : new ValueModel[] {null, zeroModel, steerV2, steerV1}) {
             final Game g = createFourPlayerCommanderGame();
             final Player p0 = g.getRegisteredPlayers().get(0);
             for (int i = 0; i < 4; i++) {
@@ -219,7 +246,7 @@ public class ValueModelTest extends FlatMcTestBase {
                 MyRandom.setRandom(new Random(4242L));
                 final Result res = FlatMonteCarloPicker.choose(
                         p0, List.of(signet, bears), List.of(), cfg, null, Mode.MAIN, null);
-                baselineChoice.add(res.choice.getHostCard().getName() + ":" + res.reason);
+                choices.add(res.choice.getHostCard().getName() + ":" + res.reason);
                 nextDraws.add(MyRandom.getRandom().nextLong());
             } finally {
                 MyRandom.setRandom(saved);
@@ -227,22 +254,26 @@ public class ValueModelTest extends FlatMcTestBase {
         }
 
         // Null model and weight=0.0 model must match choice, reason, and live MyRandom draw identically.
-        Assert.assertEquals(baselineChoice.get(1), baselineChoice.get(0),
+        Assert.assertEquals(choices.get(1), choices.get(0),
                 "blendWeight=0.0 must reproduce frozen baseline identically");
         Assert.assertEquals(nextDraws.get(1), nextDraws.get(0),
                 "blendWeight=0.0 must not alter MyRandom stream");
         Assert.assertEquals(zeroModel.evaluations(), 0L);
 
-        // Positive steering model must evaluate real copied Commander states and flip Arcane Signet -> Grizzly Bears.
-        Assert.assertEquals(baselineChoice.get(0), "Arcane Signet:kept-heuristic",
-                "Expected Arcane Signet baseline, got " + baselineChoice.get(0));
-        Assert.assertEquals(baselineChoice.get(2), "Grizzly Bears:override",
-                "Loaded ValueModel must steer FlatMonteCarloPicker to Grizzly Bears");
-        Assert.assertEquals(nextDraws.get(2), nextDraws.get(0),
-                "Loaded ValueModel evaluation must not advance live MyRandom stream");
-        Assert.assertTrue(steerModel.evaluations() >= 4L,
-                "Expected >= 4 real rollout leaf evaluations, got " + steerModel.evaluations());
-        Assert.assertEquals(steerModel.fallbackUnsupported(), 0L);
-        Assert.assertEquals(steerModel.fallbackErrors(), 0L);
+        // Both V2 and legacy V1 steering models must flip Arcane Signet -> Grizzly Bears without altering RNG.
+        Assert.assertEquals(choices.get(0), "Arcane Signet:kept-heuristic",
+                "Expected Arcane Signet baseline, got " + choices.get(0));
+        Assert.assertEquals(choices.get(2), "Grizzly Bears:override",
+                "Loaded V2 ValueModel must steer FlatMonteCarloPicker to Grizzly Bears");
+        Assert.assertEquals(choices.get(3), "Grizzly Bears:override",
+                "Backward-compatible V1 ValueModel must steer FlatMonteCarloPicker to Grizzly Bears");
+        Assert.assertEquals(nextDraws.get(2), nextDraws.get(0));
+        Assert.assertEquals(nextDraws.get(3), nextDraws.get(0));
+        Assert.assertTrue(steerV2.evaluations() >= 4L);
+        Assert.assertTrue(steerV1.evaluations() >= 4L);
+        Assert.assertEquals(steerV2.fallbackUnsupported(), 0L);
+        Assert.assertEquals(steerV2.fallbackErrors(), 0L);
+        Assert.assertEquals(steerV1.fallbackUnsupported(), 0L);
+        Assert.assertEquals(steerV1.fallbackErrors(), 0L);
     }
 }
