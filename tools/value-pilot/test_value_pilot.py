@@ -500,6 +500,160 @@ class ValuePilotTest(unittest.TestCase):
             self.assertEqual(screen["diffWinner"], 1)
             self.assertEqual(screen["focalWins"], {"both": 1, "controlOnly": 1, "candidateOnly": 0})
 
+    def test_deck_balanced_compact_v2_eliminates_simpsons_paradox_and_matches_java(self):
+        from collections import defaultdict
+        from inspect_model import inspect_model, neutral_board, recompute_v2_derived
+        from schema import V2_COMPACT_INDICES
+        from train import compute_sample_weights
+
+        plan_digest = "d" * 64
+        idx = {n: i for i, n in enumerate(V2_FEATURE_NAMES)}
+        deck_names = [
+            "The Thirteenth Doctor + Yasmin Khan",
+            "Y'shtola, Night's Blessed",
+            "Atarka, World Render",
+            "Emmara, Soul of the Accord",
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            # Asymmetric 4-deck pod: focal deck wins 10% overall (20% with exile=2 vs 0% with exile=0),
+            # while Y'shtola wins 55%, Atarka 25%, Emmara 10% (all with exile=0).
+            # Nonland MV helps whichever seat holds it win.
+            for block in range(20):
+                for rot in range(4):
+                    slot_id = f"{block}/{rot}/candidate"
+                    focal_seat = rot + 1
+                    exile_val = 2.0 if (block * 4 + rot) % 2 == 0 else 0.0
+                    # Rotate deck assignment across seats matching COMMANDER_SCHEDULE_V1
+                    seat_decks = {((rot + k) % 4) + 1: deck_names[k] for k in range(4)}
+                    g_idx = block * 4 + rot
+                    if exile_val > 0 and (g_idx // 2) % 5 == 0:
+                        winner_deck = deck_names[0]  # 10% overall focal win rate (20% with exile)
+                    elif g_idx % 20 < 11:
+                        winner_deck = deck_names[1]  # ~55% Y'shtola
+                    elif g_idx % 20 < 16:
+                        winner_deck = deck_names[2]  # ~25% Atarka
+                    else:
+                        winner_deck = deck_names[3]  # ~10% Emmara
+                    winner_seat = next(s for s, d in seat_decks.items() if d == winner_deck)
+
+                    d = root / plan_digest / slot_id
+                    d.mkdir(parents=True)
+                    (d / "attempt.json").write_text(json.dumps({
+                        "version": "COMMANDER_ATTEMPT_V1",
+                        "planDigest": plan_digest,
+                        "result": {"id": slot_id, "status": "NORMAL", "outcome": "WIN",
+                                   "winnerSeat": winner_seat, "startingSeat": 1},
+                    }))
+                    (d / "child.jsonl").write_text(json.dumps({
+                        "kind": "ASSIGNED",
+                        "participants": [
+                            {"seat": s, "deck": {"Commander": [{"name": name, "count": 1}]}}
+                            for s, name in sorted(seat_decks.items())
+                        ],
+                    }) + "\n")
+                    lines = []
+                    for turn in (22, 28):
+                        for obs_seat in range(1, 5):
+                            rel = [((obs_seat - 1 + k) % 4) + 1 for k in range(4)]
+                            feats = neutral_board(CONTRACT_VERSION_V2)
+                            feats[idx["turn_number"]] = float(turn)
+                            feats[idx["own_exile_playable_count"]] = exile_val if obs_seat == focal_seat else 0.0
+                            # Put strong nonland MV on the eventual winner seat + noisy distractor on rotated s1
+                            for k, seat_num in enumerate(rel):
+                                feats[idx[f"s{k}_nonland_mv_sum"]] = 18.0 if seat_num == winner_seat else 6.0
+                            feats[idx["s1_graveyard_size"]] = 99.0 if winner_seat == obs_seat else 0.0
+                            recompute_v2_derived(feats)
+                            lines.append(json.dumps({
+                                "version": CONTRACT_VERSION_V2,
+                                "planDigest": plan_digest,
+                                "slot": slot_id,
+                                "seed": 2000 + block,
+                                "turn": turn,
+                                "activeSeat": obs_seat,
+                                "observerSeat": obs_seat,
+                                "relativeSeats": rel,
+                                "features": feats,
+                            }))
+                    (d / "value-snapshots.jsonl").write_text("\n".join(lines) + "\n")
+
+            all_rows, stats = load_verified_snapshots([root], arms="all", observer="all")
+            self.assertEqual(stats["contract"], CONTRACT_VERSION_V2)
+            self.assertEqual({r["deck"] for r in all_rows}, set(deck_names))
+
+            tr, va, _ = split_by_block(all_rows, val_fraction=0.25)
+            # Verify deck-balanced weights give exact 25%/75% per deck and exact 2x total mass on focal deck.
+            ws = compute_sample_weights(tr, weighting="deck-balanced", focal_boost=2.0)
+            by_deck_pos = defaultdict(float)
+            by_deck_tot = defaultdict(float)
+            for w, r in zip(ws, tr):
+                by_deck_tot[r["deck"]] += w
+                if r["target"] == 0:
+                    by_deck_pos[r["deck"]] += w
+            for dname in deck_names:
+                self.assertAlmostEqual(by_deck_pos[dname] / by_deck_tot[dname], 0.25, places=9)
+            focal_mass = by_deck_tot[deck_names[0]]
+            for opp in deck_names[1:]:
+                self.assertAlmostEqual(focal_mass / by_deck_tot[opp], 2.0, places=9)
+
+            model = train_and_export(
+                tr, va, backend="pure", objective="binary-focal",
+                weighting="deck-balanced", focal_boost=2.0,
+                feature_set="compact-v2", calibrate_on="auto",
+                n_estimators=8, max_depth=2, learning_rate=0.2, min_samples_leaf=8,
+                blend_mode="LOGIT_CENTERED", blend_weight=200.0, calibrate=True,
+            )
+            validate_model(model)
+            self.assertEqual(model["featureContract"], CONTRACT_VERSION_V2)
+            self.assertEqual(len(model["featureNames"]), 116)
+            self.assertEqual(model["training"]["calibrateOn"], "focal")
+            self.assertEqual(model["training"]["activeFeatureCount"], 53)
+            # Every tree split must map strictly inside V2_COMPACT_INDICES (no raw rotated s1/s2/s3 splits).
+            compact_set = set(V2_COMPACT_INDICES)
+            for tree in model["trees"]:
+                for feat_idx in tree["feature"]:
+                    if feat_idx >= 0:
+                        self.assertIn(feat_idx, compact_set)
+
+            report = inspect_model(model)
+            self.assertEqual(report["signWarnings"], [])
+            # Focal validation calibration must reflect Doctor's true low base rate (well below 0.25).
+            val_m = model["training"]["valMetricsCalibrated"]
+            self.assertLess(val_m["focalPositiveRate"], 0.20)
+            self.assertGreater(val_m["focalAuroc"], 0.80)
+            self.assertIsNotNone(val_m.get("focalTurn20Auroc"))
+
+            # Live Java ValueModel.class parity on remapped compact-v2 trees over full 116-element vectors.
+            ai_classes = REPO_ROOT / "forge-ai/target/classes"
+            if (ai_classes / "forge/ai/simulation/ValueModel.class").is_file():
+                cp = ":".join(str(REPO_ROOT / p) for p in (
+                    "forge-ai/target/classes",
+                    "forge-game/target/classes",
+                    "forge-core/target/classes",
+                ))
+                model_path = Path(tmp) / "compact_v2.json"
+                vectors_path = Path(tmp) / "vectors.jsonl"
+                write_checkpoint(model, model_path)
+                test_vectors = [r["features"] for r in va[:20]]
+                vectors_path.write_text(
+                    "\n".join(json.dumps({"features": v}) for v in test_vectors) + "\n",
+                    encoding="utf-8",
+                )
+                proc = subprocess.run(
+                    ["java", "-cp", cp, "forge.ai.simulation.ValueModel",
+                     str(model_path), str(vectors_path)],
+                    capture_output=True, text=True, timeout=30,
+                )
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                java_lines = [json.loads(line) for line in proc.stdout.splitlines() if line.strip()]
+                self.assertEqual(len(java_lines), len(test_vectors))
+                for vec, java_out in zip(test_vectors, java_lines):
+                    py_probs = predict_probabilities(model, vec)
+                    py_delta = delta_from_probabilities(model, py_probs)
+                    for c in range(4):
+                        self.assertAlmostEqual(java_out["probs"][c], py_probs[c], delta=1e-6)
+                    self.assertEqual(java_out["delta"], py_delta)
+
 
 if __name__ == "__main__":
     unittest.main()

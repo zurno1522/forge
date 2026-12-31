@@ -163,12 +163,16 @@ def inspect_model(model, *, top_k=15, base_vector=None):
     return {
         "schemaVersion": model["schemaVersion"],
         "featureContract": contract,
+        "featureSet": training.get("featureSet", "all"),
         "blendMode": model["blendMode"],
         "blendWeight": model["blendWeight"],
         "temperature": model["temperature"],
         "trees": len(model["trees"]),
         "objective": training.get("objective", "multiclass"),
         "observer": training.get("observer", "all"),
+        "weighting": training.get("weighting", "game" if training.get("weightByGame") else "uniform"),
+        "focalBoost": training.get("focalBoost", 1.0),
+        "calibrateOn": training.get("calibrateOn", "all"),
         "valMetrics": training.get("valMetricsCalibrated"),
         "topSplitFeatures": splits.most_common(top_k),
         "neutralBase": {"p0": round(base_probs[0], 6), "delta": base_delta},
@@ -178,26 +182,8 @@ def inspect_model(model, *, top_k=15, base_vector=None):
 
 
 def _seat_deck_labels(slot_dir):
-    child_path = slot_dir / "child.jsonl"
-    if not child_path.is_file():
-        return {}
-    with child_path.open(encoding="utf-8") as stream:
-        first_line = stream.readline().strip()
-    if not first_line:
-        return {}
-    assigned = json.loads(first_line)
-    labels = {}
-    for part in assigned.get("participants", ()):
-        seat = part.get("seat")
-        deck = part.get("deck", {})
-        cmd_entries = deck.get("Commander") if isinstance(deck, dict) else None
-        if isinstance(cmd_entries, list) and cmd_entries:
-            name = " + ".join(str(c["name"]) for c in cmd_entries if isinstance(c, dict) and "name" in c)
-        else:
-            name = (deck.get("name") if isinstance(deck, dict) else None) or f"seat-{seat}"
-        if seat is not None:
-            labels[int(seat)] = str(name)
-    return labels
+    from dataset import seat_deck_labels
+    return seat_deck_labels(slot_dir)
 
 
 def summarize_deck_wins(run_dir):

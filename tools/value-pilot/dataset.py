@@ -15,6 +15,30 @@ def block_split(block_id, val_fraction=0.20, salt="VALUE_PILOT_V1"):
     return "val" if unit < val_fraction else "train"
 
 
+def seat_deck_labels(slot_dir):
+    """Read commander deck labels by seat (1..4) from child.jsonl's ASSIGNED header if present."""
+    child_path = Path(slot_dir) / "child.jsonl"
+    if not child_path.is_file():
+        return {}
+    with child_path.open(encoding="utf-8") as stream:
+        first_line = stream.readline().strip()
+    if not first_line:
+        return {}
+    assigned = json.loads(first_line)
+    labels = {}
+    for part in assigned.get("participants", ()):
+        seat = part.get("seat")
+        deck = part.get("deck", {})
+        cmd_entries = deck.get("Commander") if isinstance(deck, dict) else None
+        if isinstance(cmd_entries, list) and cmd_entries:
+            name = " + ".join(str(c["name"]) for c in cmd_entries if isinstance(c, dict) and "name" in c)
+        else:
+            name = (deck.get("name") if isinstance(deck, dict) else None) or f"seat-{seat}"
+        if seat is not None:
+            labels[int(seat)] = str(name)
+    return labels
+
+
 def load_verified_snapshots(run_dirs, *, arms="all", observer="all"):
     """
     Collect eligible VALUE_STATE_V1 or VALUE_STATE_V2 rows from one or more campaign/run directories.
@@ -76,6 +100,7 @@ def load_verified_snapshots(run_dirs, *, arms="all", observer="all"):
             if not snap_path.is_file():
                 stats["skipped_missing_snapshots"] += 1
                 continue
+            deck_labels = seat_deck_labels(attempt_path.parent)
             stats["admitted_games"] += 1
             with snap_path.open(encoding="utf-8") as stream:
                 for line_no, raw in enumerate(stream, 1):
@@ -116,6 +141,7 @@ def load_verified_snapshots(run_dirs, *, arms="all", observer="all"):
                         "turn": rec["turn"],
                         "focal_seat": focal_seat,
                         "observer_seat": obs_seat,
+                        "deck": deck_labels.get(obs_seat, f"seat-{obs_seat}"),
                         "features": [float(v) for v in feats],
                         "target": target,
                     })

@@ -1,6 +1,6 @@
 """Offline 4-seat softmax / binary-focal GBDT trainer, calibrator, and VALUE_GBDT_V1 exporter (F5-E3-T1/T2)."""
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import hashlib
 import json
 import math
@@ -17,6 +17,7 @@ from schema import (
     V2_FEATURE_COUNT,
     feature_names_for_contract,
     predict_logits,
+    resolve_feature_indices,
     softmax,
     validate_model,
 )
@@ -171,16 +172,47 @@ def fit_focal_platt(val_logits, val_targets, lo=0.25, hi=5.0, steps=40):
     return best_t, best_beta
 
 
-def compute_sample_weights(rows, weight_by_game=False):
-    """Return normalized sample weights (mean 1.0); optionally uniform per game rather than per turn."""
+def compute_sample_weights(rows, weight_by_game=False, *, weighting=None, focal_boost=1.0):
+    """
+    Return normalized sample weights (mean 1.0).
+
+    - 'uniform': equal weight per snapshot row.
+    - 'game': uniform total weight per game so long games do not dominate.
+    - 'deck-balanced': per-game weighting rebalanced inside each deck to an exact 25%/75%
+      win/loss split so deck-identity proxies have zero marginal gain (no Simpson's paradox),
+      optionally boosting focal-deck mass by focal_boost.
+    """
+    mode = weighting if weighting is not None else ("game" if weight_by_game else "uniform")
+    if mode not in ("uniform", "game", "deck-balanced"):
+        raise ValueError(f"unknown weighting mode: {mode}")
+    if focal_boost <= 0.0:
+        raise ValueError(f"focal_boost must be positive: {focal_boost}")
     n = len(rows)
     if n == 0:
         return []
-    if not weight_by_game:
+    if mode == "uniform":
         return [1.0] * n
     keys = [r.get("game_id", r["block_id"]) for r in rows]
     counts = Counter(keys)
     raw = [1.0 / counts[k] for k in keys]
+    if mode == "deck-balanced":
+        by_deck_y = defaultdict(float)
+        deck_is_focal = defaultdict(bool)
+        for w, r in zip(raw, rows):
+            deck = r.get("deck", f"seat-{r.get('observer_seat', 0)}")
+            yb = 1 if r["target"] == 0 else 0
+            by_deck_y[(deck, yb)] += w
+            if r.get("observer_seat") is not None and r.get("observer_seat") == r.get("focal_seat"):
+                deck_is_focal[deck] = True
+        balanced = []
+        for w, r in zip(raw, rows):
+            deck = r.get("deck", f"seat-{r.get('observer_seat', 0)}")
+            yb = 1 if r["target"] == 0 else 0
+            mass = by_deck_y[(deck, yb)]
+            deck_mult = float(focal_boost) if deck_is_focal[deck] else 1.0
+            target_mass = (0.25 if yb == 1 else 0.75) * deck_mult
+            balanced.append(w * target_mass / max(1e-12, mass))
+        raw = balanced
     scale = n / sum(raw)
     return [w * scale for w in raw]
 
@@ -328,6 +360,14 @@ def _export_lgbm_tree(node_dict, class_index):
             "left": left, "right": right, "value": value}
 
 
+def _remap_trees(trees, feature_indices):
+    if feature_indices is None:
+        return trees
+    for tree in trees:
+        tree["feature"] = [int(feature_indices[f]) if f >= 0 else -1 for f in tree["feature"]]
+    return trees
+
+
 def _verify_exported_probs(base_scores, trees, sample_x, expected_probs, *, binary=False):
     """Fail loudly if exported VALUE_GBDT_V1 trees diverge from the training library's predictions."""
     probe = {"baseScores": base_scores, "trees": trees}
@@ -347,59 +387,62 @@ def _verify_exported_probs(base_scores, trees, sample_x, expected_probs, *, bina
 
 
 def train_lightgbm(train_x, train_y, *, objective="multiclass", sample_weights=None,
+                   feature_indices=None, full_sample_x=None,
                    n_estimators=80, max_depth=4, learning_rate=0.05,
-                   min_samples_leaf=20, l2_reg=1.0, seed=42):
+                   min_samples_leaf=20, l2_reg=1.0, colsample_bytree=1.0,
+                   subsample=1.0, seed=42):
     import lightgbm as lgb
     import numpy as np
 
     x_arr = np.asarray(train_x, dtype=np.float64)
     w_arr = None if sample_weights is None else np.asarray(sample_weights, dtype=np.float64)
-    if objective == "binary-focal":
-        y_bin = np.asarray([1 if y == 0 else 0 for y in train_y], dtype=np.int64)
-        clf = lgb.LGBMClassifier(
-            objective="binary",
-            n_estimators=n_estimators,
-            max_depth=max_depth,
-            learning_rate=learning_rate,
-            min_child_samples=min_samples_leaf,
-            reg_lambda=l2_reg,
-            random_state=seed,
-            verbosity=-1,
-        )
-        clf.fit(x_arr, y_bin, sample_weight=w_arr)
-        dump = clf.booster_.dump_model()
-        trees = [_export_lgbm_tree(info["tree_structure"], 0) for info in dump["tree_info"]]
-        base_scores = [0.0, NEG_LN_3, NEG_LN_3, NEG_LN_3]
-        check_n = min(16, len(train_x))
-        expected = clf.predict_proba(x_arr[:check_n])[:, 1]
-        _verify_exported_probs(base_scores, trees, train_x[:check_n], expected, binary=True)
-        return base_scores, trees
-
-    clf = lgb.LGBMClassifier(
-        objective="multiclass",
-        num_class=NUM_SEATS,
+    common = dict(
         n_estimators=n_estimators,
         max_depth=max_depth,
         learning_rate=learning_rate,
         min_child_samples=min_samples_leaf,
         reg_lambda=l2_reg,
+        colsample_bytree=colsample_bytree,
+        subsample=subsample,
+        subsample_freq=1 if subsample < 1.0 else 0,
         random_state=seed,
         verbosity=-1,
     )
+    verify_x = train_x if full_sample_x is None else full_sample_x
+    if objective == "binary-focal":
+        y_bin = np.asarray([1 if y == 0 else 0 for y in train_y], dtype=np.int64)
+        clf = lgb.LGBMClassifier(objective="binary", **common)
+        clf.fit(x_arr, y_bin, sample_weight=w_arr)
+        dump = clf.booster_.dump_model()
+        trees = _remap_trees(
+            [_export_lgbm_tree(info["tree_structure"], 0) for info in dump["tree_info"]],
+            feature_indices,
+        )
+        base_scores = [0.0, NEG_LN_3, NEG_LN_3, NEG_LN_3]
+        check_n = min(16, len(train_x))
+        expected = clf.predict_proba(x_arr[:check_n])[:, 1]
+        _verify_exported_probs(base_scores, trees, verify_x[:check_n], expected, binary=True)
+        return base_scores, trees
+
+    clf = lgb.LGBMClassifier(objective="multiclass", num_class=NUM_SEATS, **common)
     clf.fit(x_arr, np.asarray(train_y, dtype=np.int64), sample_weight=w_arr)
     dump = clf.booster_.dump_model()
-    trees = [_export_lgbm_tree(info["tree_structure"], t_idx % NUM_SEATS)
-             for t_idx, info in enumerate(dump["tree_info"])]
+    trees = _remap_trees(
+        [_export_lgbm_tree(info["tree_structure"], t_idx % NUM_SEATS)
+         for t_idx, info in enumerate(dump["tree_info"])],
+        feature_indices,
+    )
     base_scores = [0.0] * NUM_SEATS
     check_n = min(16, len(train_x))
     expected = clf.predict_proba(x_arr[:check_n])
-    _verify_exported_probs(base_scores, trees, train_x[:check_n], expected, binary=False)
+    _verify_exported_probs(base_scores, trees, verify_x[:check_n], expected, binary=False)
     return base_scores, trees
 
 
 def train_sklearn(train_x, train_y, *, objective="multiclass", sample_weights=None,
+                  feature_indices=None, full_sample_x=None,
                   n_estimators=60, max_depth=3, learning_rate=0.08,
-                  min_samples_leaf=20, seed=42):
+                  min_samples_leaf=20, subsample=1.0, seed=42):
     import numpy as np
     from sklearn.ensemble import GradientBoostingClassifier
 
@@ -410,8 +453,10 @@ def train_sklearn(train_x, train_y, *, objective="multiclass", sample_weights=No
         max_depth=max_depth,
         learning_rate=learning_rate,
         min_samples_leaf=min_samples_leaf,
+        subsample=subsample,
         random_state=seed,
     )
+    verify_x = train_x if full_sample_x is None else full_sample_x
     if objective == "binary-focal":
         y_bin = np.asarray([1 if y == 0 else 0 for y in train_y], dtype=np.int64)
         clf.fit(x_arr, y_bin, sample_weight=w_arr)
@@ -430,10 +475,11 @@ def train_sklearn(train_x, train_y, *, objective="multiclass", sample_weights=No
             val = [float(t.value[i, 0, 0]) * lr if feat[i] < 0 else 0.0 for i in range(len(feat))]
             trees.append({"classIndex": 0, "feature": feat, "threshold": thr,
                           "left": left, "right": right, "value": val})
+        _remap_trees(trees, feature_indices)
         base_scores = [b0, NEG_LN_3, NEG_LN_3, NEG_LN_3]
         check_n = min(16, len(train_x))
         expected = clf.predict_proba(x_arr[:check_n])[:, 1]
-        _verify_exported_probs(base_scores, trees, train_x[:check_n], expected, binary=True)
+        _verify_exported_probs(base_scores, trees, verify_x[:check_n], expected, binary=True)
         return base_scores, trees
 
     clf.fit(x_arr, np.asarray(train_y, dtype=np.int64), sample_weight=w_arr)
@@ -453,9 +499,10 @@ def train_sklearn(train_x, train_y, *, objective="multiclass", sample_weights=No
             val = [float(t.value[i, 0, 0]) * lr if feat[i] < 0 else 0.0 for i in range(len(feat))]
             trees.append({"classIndex": cls, "feature": feat, "threshold": thr,
                           "left": left, "right": right, "value": val})
+    _remap_trees(trees, feature_indices)
     check_n = min(16, len(train_x))
     expected = clf.predict_proba(x_arr[:check_n])
-    _verify_exported_probs(base_scores, trees, train_x[:check_n], expected, binary=False)
+    _verify_exported_probs(base_scores, trees, verify_x[:check_n], expected, binary=False)
     return base_scores, trees
 
 
@@ -507,32 +554,52 @@ def _infer_contract(train_rows, val_rows, explicit=None):
     return contract, expected_names
 
 
+def _filter_focal_rows(rows):
+    focal = [r for r in rows if r.get("observer_seat") is not None and r.get("observer_seat") == r.get("focal_seat")]
+    return focal if focal else rows
+
+
 def train_and_export(train_rows, val_rows, *, contract=None, backend="auto", objective="multiclass",
-                     weight_by_game=False, n_estimators=20, max_depth=3,
-                     learning_rate=0.1, min_samples_leaf=5, l2_reg=1.0,
+                     weight_by_game=False, weighting=None, focal_boost=1.0,
+                     feature_set="all", calibrate_on="auto",
+                     n_estimators=20, max_depth=3, learning_rate=0.1,
+                     min_samples_leaf=5, l2_reg=1.0, colsample_bytree=1.0, subsample=1.0,
                      blend_mode="PROB_CENTERED", blend_weight=400.0,
                      calibrate=True, seed=42, metadata=None):
     if objective not in ("multiclass", "binary-focal"):
         raise ValueError(f"unknown objective: {objective}")
+    if calibrate_on not in ("auto", "all", "focal"):
+        raise ValueError(f"unknown calibrate_on: {calibrate_on}")
     resolved_contract, feature_names = _infer_contract(train_rows, val_rows, explicit=contract)
+    feature_indices = resolve_feature_indices(resolved_contract, feature_set)
+    use_subset = len(feature_indices) != len(feature_names)
+    resolved_weighting = weighting if weighting is not None else ("game" if weight_by_game else "uniform")
+    resolved_cal_on = ("focal" if resolved_weighting == "deck-balanced" else "all") if calibrate_on == "auto" else calibrate_on
+
     chosen = resolve_backend(backend)
-    train_x = [r["features"] for r in train_rows]
+    full_train_x = [r["features"] for r in train_rows]
+    train_x = [[x[i] for i in feature_indices] for x in full_train_x] if use_subset else full_train_x
     train_y = [r["target"] for r in train_rows]
-    val_x = [r["features"] for r in val_rows]
-    val_y = [r["target"] for r in val_rows]
-    sample_weights = compute_sample_weights(train_rows, weight_by_game=weight_by_game)
+    sample_weights = compute_sample_weights(
+        train_rows, weight_by_game=weight_by_game, weighting=resolved_weighting, focal_boost=focal_boost,
+    )
 
     if chosen == "lightgbm":
         base_scores, trees = train_lightgbm(
             train_x, train_y, objective=objective, sample_weights=sample_weights,
+            feature_indices=feature_indices if use_subset else None,
+            full_sample_x=full_train_x if use_subset else None,
             n_estimators=n_estimators, max_depth=max_depth, learning_rate=learning_rate,
-            min_samples_leaf=min_samples_leaf, l2_reg=l2_reg, seed=seed,
+            min_samples_leaf=min_samples_leaf, l2_reg=l2_reg,
+            colsample_bytree=colsample_bytree, subsample=subsample, seed=seed,
         )
     elif chosen == "sklearn":
         base_scores, trees = train_sklearn(
             train_x, train_y, objective=objective, sample_weights=sample_weights,
+            feature_indices=feature_indices if use_subset else None,
+            full_sample_x=full_train_x if use_subset else None,
             n_estimators=n_estimators, max_depth=max_depth, learning_rate=learning_rate,
-            min_samples_leaf=min_samples_leaf, seed=seed,
+            min_samples_leaf=min_samples_leaf, subsample=subsample, seed=seed,
         )
     elif chosen == "pure":
         base_scores, trees = train_pure_gbdt(
@@ -540,6 +607,8 @@ def train_and_export(train_rows, val_rows, *, contract=None, backend="auto", obj
             n_estimators=n_estimators, max_depth=max_depth, learning_rate=learning_rate,
             min_samples_leaf=min_samples_leaf, l2_reg=l2_reg,
         )
+        if use_subset:
+            _remap_trees(trees, feature_indices)
     else:
         raise ValueError(f"unknown backend: {chosen}")
 
@@ -554,18 +623,22 @@ def train_and_export(train_rows, val_rows, *, contract=None, backend="auto", obj
         "baseScores": base_scores,
         "trees": trees,
     }
-    val_logits_uncal = [predict_logits(model, x) for x in val_x]
-    uncal_val = evaluate_metrics(val_logits_uncal, val_y, 1.0)
+    cal_rows = _filter_focal_rows(val_rows) if resolved_cal_on == "focal" else val_rows
+    cal_x = [r["features"] for r in cal_rows]
+    cal_y = [r["target"] for r in cal_rows]
+
+    val_logits_uncal = [predict_logits(model, x) for x in cal_x]
+    uncal_val = evaluate_metrics(val_logits_uncal, cal_y, 1.0)
     beta = 0.0
     if objective == "binary-focal":
         if calibrate:
-            temp, beta = fit_focal_platt(val_logits_uncal, val_y)
+            temp, beta = fit_focal_platt(val_logits_uncal, cal_y)
             _fold_binary_platt(model, temp, beta)
         else:
             temp = 1.0
-        val_logits_cal = [predict_logits(model, x) for x in val_x]
-        train_logits_cal = [predict_logits(model, x) for x in train_x]
-        cal_val = evaluate_metrics(val_logits_cal, val_y, 1.0)
+        val_logits_cal = [predict_logits(model, x) for x in cal_x]
+        train_logits_cal = [predict_logits(model, x) for x in full_train_x]
+        cal_val = evaluate_metrics(val_logits_cal, cal_y, 1.0)
         train_metrics = evaluate_metrics(train_logits_cal, train_y, 1.0)
     else:
         w_tot = sum(sample_weights)
@@ -573,20 +646,31 @@ def train_and_export(train_rows, val_rows, *, contract=None, backend="auto", obj
             math.log(max(1e-6, sum(sample_weights[i] for i in range(len(train_y)) if train_y[i] == c)) / w_tot)
             for c in range(NUM_SEATS)
         ]
-        temp = fit_temperature(val_logits_uncal, val_y, log_priors=log_priors) if calibrate else 1.0
+        temp = fit_temperature(val_logits_uncal, cal_y, log_priors=log_priors) if calibrate else 1.0
         if calibrate:
             for c in range(NUM_SEATS):
                 model["baseScores"][c] += (temp - 1.0) * log_priors[c]
         model["temperature"] = temp
-        val_logits_cal = [predict_logits(model, x) for x in val_x]
-        train_logits_cal = [predict_logits(model, x) for x in train_x]
-        cal_val = evaluate_metrics(val_logits_cal, val_y, temp)
+        val_logits_cal = [predict_logits(model, x) for x in cal_x]
+        train_logits_cal = [predict_logits(model, x) for x in full_train_x]
+        cal_val = evaluate_metrics(val_logits_cal, cal_y, temp)
         train_metrics = evaluate_metrics(train_logits_cal, train_y, temp)
+
+    late_pairs = [(z, y) for z, y, r in zip(val_logits_cal, cal_y, cal_rows) if r.get("turn", 0) >= 20]
+    if late_pairs:
+        late_p0 = [softmax(z, model["temperature"])[0] for z, _ in late_pairs]
+        late_yb = [1 if y == 0 else 0 for _, y in late_pairs]
+        cal_val["focalTurn20Auroc"] = focal_auroc(late_p0, late_yb)
 
     model["training"] = {
         "backend": chosen,
         "objective": objective,
-        "weightByGame": bool(weight_by_game),
+        "weighting": resolved_weighting,
+        "weightByGame": resolved_weighting != "uniform",
+        "focalBoost": float(focal_boost),
+        "featureSet": feature_set,
+        "activeFeatureCount": len(feature_indices),
+        "calibrateOn": resolved_cal_on,
         "calibratedTemperature": temp,
         "calibratedIntercept": beta,
         "nEstimators": n_estimators,
@@ -594,6 +678,8 @@ def train_and_export(train_rows, val_rows, *, contract=None, backend="auto", obj
         "learningRate": learning_rate,
         "minSamplesLeaf": min_samples_leaf,
         "l2Reg": l2_reg,
+        "colsampleBytree": colsample_bytree,
+        "subsample": subsample,
         "trainMetrics": train_metrics,
         "valMetricsUncalibrated": uncal_val,
         "valMetricsCalibrated": cal_val,
@@ -617,11 +703,19 @@ def main():
     parser.add_argument("--output", type=Path, required=True, help="destination VALUE_GBDT_V1 JSON path")
     parser.add_argument("--arms", choices=("all", "candidate", "control"), default="all")
     parser.add_argument("--observer", choices=("all", "focal"), default="all",
-                        help="keep all 4 seat perspectives or only the focal seat (recommended for asymmetric pods)")
+                        help="keep all 4 seat perspectives or only the focal seat")
     parser.add_argument("--objective", choices=("multiclass", "binary-focal"), default="multiclass",
                         help="4-seat softmax or focal-win binary GBDT folded into VALUE_GBDT_V1")
+    parser.add_argument("--weighting", choices=("uniform", "game", "deck-balanced"), default=None,
+                        help="row weighting: uniform, per-game, or deck-balanced (25%% win rate per deck)")
     parser.add_argument("--weight-by-game", action="store_true",
-                        help="weight rows inversely by per-game snapshot count so long games do not dominate")
+                        help="alias for --weighting game")
+    parser.add_argument("--focal-boost", type=float, default=1.0,
+                        help="extra relative mass for the focal deck under --weighting deck-balanced")
+    parser.add_argument("--feature-set", choices=("all", "compact-v2"), default="all",
+                        help="all contract features or compact-v2 (53 permutation-invariant columns)")
+    parser.add_argument("--calibrate-on", choices=("auto", "all", "focal"), default="auto",
+                        help="validation rows used for Platt/temperature calibration (auto -> focal for deck-balanced)")
     parser.add_argument("--backend", choices=("auto", "lightgbm", "sklearn", "pure"), default="auto")
     parser.add_argument("--val-fraction", type=float, default=0.20)
     parser.add_argument("--n-estimators", type=int, default=60)
@@ -629,6 +723,8 @@ def main():
     parser.add_argument("--learning-rate", type=float, default=0.05)
     parser.add_argument("--min-samples-leaf", type=int, default=20)
     parser.add_argument("--l2-reg", type=float, default=1.0)
+    parser.add_argument("--colsample-bytree", type=float, default=1.0)
+    parser.add_argument("--subsample", type=float, default=1.0)
     parser.add_argument("--blend-mode", choices=("PROB_CENTERED", "LOGIT_CENTERED"), default="PROB_CENTERED")
     parser.add_argument("--blend-weight", type=float, default=400.0)
     parser.add_argument("--no-calibrate", action="store_true")
@@ -646,11 +742,17 @@ def main():
         backend=args.backend,
         objective=args.objective,
         weight_by_game=args.weight_by_game,
+        weighting=args.weighting,
+        focal_boost=args.focal_boost,
+        feature_set=args.feature_set,
+        calibrate_on=args.calibrate_on,
         n_estimators=args.n_estimators,
         max_depth=args.max_depth,
         learning_rate=args.learning_rate,
         min_samples_leaf=args.min_samples_leaf,
         l2_reg=args.l2_reg,
+        colsample_bytree=args.colsample_bytree,
+        subsample=args.subsample,
         blend_mode=args.blend_mode,
         blend_weight=args.blend_weight,
         calibrate=not args.no_calibrate,
@@ -668,10 +770,14 @@ def main():
         "output": str(args.output.resolve()),
         "sha256": sha,
         "featureContract": model["featureContract"],
+        "featureSet": model["training"]["featureSet"],
+        "activeFeatureCount": model["training"]["activeFeatureCount"],
         "backend": model["training"]["backend"],
         "objective": args.objective,
         "observer": args.observer,
-        "weightByGame": args.weight_by_game,
+        "weighting": model["training"]["weighting"],
+        "focalBoost": args.focal_boost,
+        "calibrateOn": model["training"]["calibrateOn"],
         "trees": len(model["trees"]),
         "temperature": model["temperature"],
         "calibratedTemperature": model["training"]["calibratedTemperature"],

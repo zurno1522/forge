@@ -40,43 +40,50 @@ Press `Ctrl-C` anytime to drain in-flight games cleanly and resume later with
 
 ## 3. Train, calibrate, inspect, and export a `VALUE_GBDT_V1` checkpoint
 
-For asymmetric pods (such as Doctor/Yasmin vs Atarka/Emmara/Y'shtola), train with
-`--observer focal` so every row is strictly from the focal deck's perspective (avoiding
-cross-deck Simpson's paradox where pooled models penalize focal-only mechanics like
-`own_exile_playable_count`):
+For asymmetric pods (such as Doctor/Yasmin vs Atarka/Emmara/Y'shtola), train on all
+4 seats with `--weighting deck-balanced --focal-boost 2.0 --feature-set compact-v2`
+(exact 25%/75% win/loss weighting per deck kills cross-deck Simpson's paradox while
+learning general Commander fundamentals from 20× more winning trajectories, and Platt
+calibration is fitted automatically on focal validation rows):
 
 ```bash
-python3 -B tools/value-pilot/train.py "$dev/runs" \
-  --output "$dev/models/value-v1-focal-bin.json" \
+python3 -B tools/value-pilot/train.py "$dev2/runs" \
+  --output "$dev2/models/value-v2-compact-bal.json" \
   --arms all \
-  --observer focal \
+  --observer all \
   --objective binary-focal \
-  --weight-by-game \
-  --backend auto \
-  --n-estimators 120 \
+  --weighting deck-balanced \
+  --focal-boost 2.0 \
+  --feature-set compact-v2 \
+  --calibrate-on focal \
+  --backend lightgbm \
+  --n-estimators 150 \
   --max-depth 3 \
-  --min-samples-leaf 80 \
-  --l2-reg 10.0 \
-  --learning-rate 0.05 \
+  --min-samples-leaf 200 \
+  --l2-reg 25.0 \
+  --colsample-bytree 0.6 \
+  --subsample 0.8 \
+  --learning-rate 0.04 \
   --blend-mode LOGIT_CENTERED \
-  --blend-weight 150
+  --blend-weight 250
 ```
 
 Inspect top splits, feature sensitivity signs, per-deck win rates, and paired screen outcomes:
 
 ```bash
 python3 -B tools/value-pilot/inspect_model.py \
-  --model "$dev/models/value-v1-focal-bin.json" \
-  --runs "$dev/runs"
+  --model "$dev2/models/value-v2-compact-bal.json" \
+  --runs "$dev2/runs"
 ```
 
 - Only verified `NORMAL` games with a single winner enter training; timeouts,
   errors, and draws are excluded automatically.
 - Splits are strictly block-level (80% train / 20% validation). `binary-focal` fits
   2-parameter Platt calibration `(T, beta)` folded into `VALUE_GBDT_V1` (exact
-  `sigmoid(z/T + beta)` in unchanged Java `ValueModel`); `multiclass` fits
-  prior-preserving temperature scaling.
-- Use `--arms candidate` to ablate `M`-only vs `H+M` (`--arms all`).
+  `sigmoid(z/T + beta)` in unchanged Java `ValueModel`); `compact-v2` remaps tree
+  splits back into canonical `VALUE_STATE_V2` indices `0..115` with a post-fit parity check.
+- Use `--arms candidate` to ablate `M`-only vs `H+M` (`--arms all`), or `--observer focal`
+  for focal-only ablations.
 
 ## 4. Stage 2 development screen: Frozen Flat MC (`M`) vs `M+Value` (`M/MV`)
 

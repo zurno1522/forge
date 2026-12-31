@@ -95,11 +95,32 @@ FEATURE_COUNT = V2_FEATURE_COUNT
 assert V1_FEATURE_COUNT == 72
 assert V2_FEATURE_COUNT == 116
 
+# 53 permutation-invariant VALUE_STATE_V2 columns: global + own private (0..15),
+# seat 0 V1 (16..29), seat 0 V2 engine/combat (72..78), and Block-C relative aggregates (100..115).
+# Excludes raw rotated opponent seat columns (s1/s2/s3) to prevent seat-order overfitting.
+V2_COMPACT_INDICES = (
+    *range(0, 30),
+    *range(72, 79),
+    *range(100, 116),
+)
+assert len(V2_COMPACT_INDICES) == 53
+
 
 def feature_names_for_contract(contract):
     if contract not in FEATURES_BY_CONTRACT:
         raise ValueError(f"unsupported featureContract: {contract}")
     return FEATURES_BY_CONTRACT[contract]
+
+
+def resolve_feature_indices(contract, feature_set="all"):
+    names = feature_names_for_contract(contract)
+    if feature_set == "all":
+        return tuple(range(len(names)))
+    if feature_set == "compact-v2":
+        if contract != CONTRACT_VERSION_V2:
+            raise ValueError("feature_set='compact-v2' requires VALUE_STATE_V2 snapshots")
+        return V2_COMPACT_INDICES
+    raise ValueError(f"unknown feature_set: {feature_set}")
 
 
 def unique_fields(pairs):

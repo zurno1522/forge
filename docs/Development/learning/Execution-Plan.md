@@ -73,13 +73,30 @@ scored in-process in pure Java, additive blend inside
      Commander search steering), `0` Checkstyle violations, `7/7` Python value-pilot tests
      (including live Java `ValueModel.class` parity `<= 1e-6` for both V1 and V2), and
      `207/207` benchmark tests (`skipped=2`).
-9. **Next (`F5-E4-T1` v2 collection & Stage 2 screen-v2):** rebuild on WSL2, collect
-   160 fresh `VALUE_STATE_V2` dev blocks (strictly excluding prior `v1` collection and
-   `screen-v1` plans), train `value-v2-focal-bin.json`, verify `focalAuroc`, `focalLogLoss`,
-   and opponent-threat sensitivity via `inspect_model.py`, and run Stage 2 screen-v2 (`M/MV`)
-   before considering Stage 3 (~636 blocks). *(Note: enabling `FlatMonteCarloPicker.chooseAttack`
-   to let MC+Value compare attacking vs holding tap-ability creatures like Yasmin Khan remains
-   a separate post-v2 experiment.)*
+9. **`F5-E3-T4` (complete — V2 160-block collection, 5-fold CV, and Recipe 7 trainer):**
+   - Completed 160-block WSL2 `VALUE_STATE_V2` collection (`1,273 / 1,280` verified winning
+     games; pod win rates: Y'shtola `55.6%`, Atarka `28.9%`, Emmara `10.4%`, Doctor/Yasmin `5.0%`).
+   - 5-fold block CV evaluated strictly on out-of-fold Doctor/Yasmin focal rows proved monotonic
+     gains from V1 (`AUROC=0.6317`, `Turn>=20=0.7208`, `focalLL=0.2093`) → V2 focal-only
+     (`0.6469` / `0.7431` / `0.2066`) → V2-compact + strong reg (`0.6640` / `0.7620` / `0.2049`) →
+     **Recipe 7: `V2-compact` (53 permutation-invariant features) + deck-balanced 4-seat
+     weighting (`25%` per deck, `2x` focal boost) + focal Platt calibration**
+     (`AUROC=0.6697`, `Turn>=20=0.7730`, `focalLL=0.2014` vs baseline `0.2201`, all 7 combat +
+     non-combat engine + opponent-threat logit signs properly oriented, zero Simpson's paradox).
+   - Wired `--weighting deck-balanced`, `--focal-boost`, `--feature-set compact-v2` (with exact
+     tree split-index remapping back to canonical `VALUE_STATE_V2` `0..115` and post-fit export
+     verification), `--calibrate-on focal`, `--colsample-bytree`, and `--subsample` into
+     `tools/value-pilot/` with zero Java changes required (`8/8` value-pilot tests including live
+     compiled Java `ValueModel.class` parity `<= 1e-6`, `207/207` benchmark tests).
+10. **Next (`F5-E4-T1` Stage 2 screen-v2):** train `value-v2-compact-bal.json` on the existing
+    160-block V2 data, inspect sensitivity via `inspect_model.py`, and run a 32-block fresh
+    Stage 2 `M/MV` screen before deciding on Stage 3 (~636 blocks) or V3 upgrades.
+    *(Planned future candidates if Stage 2 needs further lift: **`F2-E1-T11` (`VALUE_STATE_V3`)**
+    recording a variable-length `commanders[]` array in snapshots plus fixed-width set/role
+    commander aggregates [`commanders_total`, `in_play_ratio`, `cmd_in_play_mv_sum`,
+    `cmd_in_play_tap_abilities`, `cmd_min_zone_tax`, `cmd_max_casts`] so partner/multi-commander
+    decks transfer cleanly across rule changes; and enabling `FlatMonteCarloPicker.chooseAttack`
+    for combat vs. tap-ability trade-offs.)*
 
 **F1-E2-T1 complete for optional permanent sacrifice.** The owner selected a reusable design for
 optional choices during resolution, starting with sacrifice. The [ST1 architecture](Optional-Resolution-Choices.md)
